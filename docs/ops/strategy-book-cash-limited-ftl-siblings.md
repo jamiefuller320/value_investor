@@ -41,9 +41,14 @@ back-labelling of prior marks.
 - **Stake:** `available_cash / (trailing_60_session_mean_signals_per_session × 21)`.
 - **Daily cap:** 12% of available cash; scale stakes down; skip remainder with
   reason `daily_spend_cap`.
-- **Minimum stake:** **10** units (10% of fixed-stake v0 `100`). Aligns with the
-  paper-fund minimum notional dust floor so fair **%-of-notional** costs from
-  [market-trading-costs.md](market-trading-costs.md) stay decision-grade.
+- **Minimum stake:** **1** unit. Fair costs
+  ([market-trading-costs.md](market-trading-costs.md)) are **proportional only**
+  (no per-order fixed fee), so the “fixed cost ≤ 0.5% of stake” bar holds at any
+  positive stake; 1 unit is a numeric stability floor.
+- **Marks / exits:** Enter every signal (including still-open episodes). NAV uses
+  daily fair-cost marks from committed charts. Exits step forward session by
+  session with the walker's primary vs ladder_no_deadline rules (no survivorship /
+  no future exit data at entry).
 
 ## Pseudo-deposit ramp (both books)
 
@@ -51,8 +56,9 @@ back-labelling of prior marks.
    `trailing_signal_rate × average_stake × 21`.
 2. **Monthly credit:** `trailing_signal_rate × average_stake` at each month
    boundary until self-funding.
-3. **Stop deposits** when cumulative **exit proceeds** over the trailing 21
-   sessions cover that month's spend target
+3. **Stop deposits** when cumulative **gross exit proceeds** (stake + fair-cost
+   gain, not profit alone) over the trailing 21 sessions cover that month's spend
+   target
    (`trailing_signal_rate × average_stake × 21`).
 4. Every deposit is logged in the store (`book_a.deposits` mirrors `book_b`).
 
@@ -66,7 +72,8 @@ back-labelling of prior marks.
 | Average stake | Mean stake on taken signals |
 | A minus B | Book A minus book B on each headline |
 
-Exit paths reuse committed walk episodes: column `primary` vs `ladder_no_deadline`.
+Exit paths are simulated forward per book: column `primary` (with session-63 FTL)
+vs `ladder_no_deadline`.
 
 ## Store
 

@@ -11,21 +11,27 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import statistics
 from collections import defaultdict
-from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_memo_ranking_shadow import collect_candidates
+from value_investor import strategy_book_observe as ob
+from value_investor.strategy_book_forward import (
+    _head_commit,
+    _load_forward_specs,
+    _read_log,
+)
 from value_investor.strategy_book_observe import (
     COLUMN_LADDER,
     COLUMN_PRIMARY,
     capital_days_return,
+    options_for,
 )
+from value_investor.strategy_book_rules import GATE_LOG_NAME, forward_start_date
 from value_investor.strategy_book_rules import (
     CAPITAL_YEAR_DAYS,
     FAIL_TO_LAUNCH_INDEX,
@@ -62,10 +68,25 @@ STAKE_DIVISOR_SESSIONS = 21
 DAILY_SPEND_CAP_SHARE = 0.12
 SESSIONS_PER_MONTH = 21
 
-# Minimum stake: 10% of fixed-stake v0 (100 units). Matches the paper-fund dust
-# floor (`min_rebalance_notional_gbp` = 10) so each name stays above noise notional
-# under fair %-of-notional costs (see docs/ops/market-trading-costs.md).
-MIN_STAKE_UNITS = STAKE_UNITS * 0.1
+_MIN_STAKE_RATIONALE: str = ""
+
+
+def minimum_stake_units() -> tuple[float, str]:
+    """Fair-cost-derived minimum stake (no per-order fixed fee in the model)."""
+    from value_investor.market_trading_costs import MARKET_TRADING_COSTS
+
+    max_buy = max(cost.buy_pct for cost in MARKET_TRADING_COSTS.values())
+    rationale = (
+        "Fair costs (`market_trading_costs.MarketTradingCosts`) are proportional "
+        "only: each side charges `buy_pct` / `sell_pct` of notional with no fixed "
+        "£/$ per order. The stop rule 'per-order fixed cost ≤ 0.5% of stake' therefore "
+        f"holds for every positive stake (largest one-side rate ≈ {max_buy:.6f}). "
+        "Minimum tracked stake is 1 unit so cash splits remain numerically stable."
+    )
+    return 1.0, rationale
+
+
+MIN_STAKE_UNITS, _MIN_STAKE_RATIONALE = minimum_stake_units()
 
 STORE_NAME = "strategy_book_cash_limited_ftl_siblings.json"
 REGISTRATION_A_PATH = "docs/data/strategy_book_sibling_cash_ftl_primary_registration.json"
@@ -113,12 +134,15 @@ def _episode_key(episode: dict[str, Any]) -> tuple[str, str, str]:
     )
 
 
-def _rank_key(row: dict[str, Any], episode_map: dict[tuple[str, str, str], dict[str, Any]]) -> tuple:
+def _rank_key(
+    row: dict[str, Any],
+    episode_map: dict[tuple[str, str, str], dict[str, Any]] | None = None,
+) -> tuple:
     fill = _iso(row.get("fill_session"))
     market = str(row.get("market") or "")
     ticker = str(row.get("ticker") or "")
     session = _iso(row.get("session"))
-    episode = episode_map.get((market, ticker, session))
+    episode = (episode_map or {}).get((market, ticker, session))
     snap = episode.get("snapshot") if isinstance(episode, dict) else {}
     if not isinstance(snap, dict):
         snap = {}
@@ -146,7 +170,7 @@ def buy_signals(
         if row.get("disposition") not in {"filled", "skipped_no_slot"}:
             continue
         session = _iso(row.get("session"))
-        if not session or _parse_day(session) < not_before:
+        if not session:
             continue
         fill = _iso(row.get("fill_session"))
         if not fill:
@@ -157,26 +181,14 @@ def buy_signals(
                 fill = _iso(episode.get("fill_session"))
         if not fill:
             continue
+        entry_day = _parse_day(fill)
+        if entry_day < not_before:
+            continue
         row = dict(row)
         row["fill_session"] = fill
         rows.append(row)
     rows.sort(key=lambda r: _rank_key(r, episode_map))
     return rows
-
-
-def _episode_maps(episodes: list[dict[str, Any]] | None) -> dict[str, dict[tuple[str, str, str], dict[str, Any]]]:
-    out: dict[str, dict[tuple[str, str, str], dict[str, Any]]] = {
-        COLUMN_PRIMARY: {},
-        COLUMN_LADDER: {},
-    }
-    for episode in episodes or []:
-        if not isinstance(episode, dict):
-            continue
-        column = str(episode.get("column") or "")
-        if column not in out:
-            continue
-        out[column][_episode_key(episode)] = episode
-    return out
 
 
 def _trailing_signal_rate(signals_by_day: dict[str, int], calendar: list[str], index: int) -> float:
@@ -229,29 +241,151 @@ def _annualise_simple(ratio: float | None, span_days: int) -> float | None:
     return base ** (CAPITAL_YEAR_DAYS / span_days) - 1.0
 
 
-@dataclass
-class _OpenPosition:
-    stake: float
-    fill_session: str
-    exit_session: str
-    ret: float
-    capital_return: float | None
-    held_days: int
-    market: str
-    ticker: str
-    signal_session: str
+def _build_forward_names(
+    specs: list[ob.NameSpec], options: ob.WalkOptions
+) -> tuple[list[ob._Name], dict[str, ob._Name]]:
+    built: list[ob._Name] = []
+    for spec in specs:
+        downloads = ob._downloads_of(spec)
+        book = ob.PriceBook(downloads)
+        refusal = ob.series_refusal(book.calendar) if book.calendar else "no_chart"
+        built.append(ob._Name(spec=spec, prices=book, refusal=refusal))
+    names = ob._Book(built, options)
+    ob._link_siblings(names)
+    by_key = {f"{item.spec.market}:{item.spec.ticker}": item for item in names}
+    return list(names), by_key
+
+
+def _load_forward_context(
+    paths: Any,
+    moment: datetime,
+    cold_start: date,
+) -> dict[str, Any]:
+    decision = moment.date()
+    start = forward_start_date(paths.registration, decision=decision)
+    commit = _head_commit(paths.root)
+    options = options_for("forward")
+    options.entry_not_before = start
+    options.scoring_date = decision
+    options.data_commit = commit
+    options.boards = False
+    options.include_controls = False
+    log_rows = _read_log(paths.data / GATE_LOG_NAME)
+    loaded = _load_forward_specs(
+        paths,
+        start=start,
+        now=moment,
+        commit=commit,
+        log_rows=log_rows,
+    )
+    entry_floor = max(cold_start, start)
+    names, _ = _build_forward_names(loaded["specs"], options)
+    calendar = sorted(
+        {day for name in names for day in name.prices.calendar if day >= entry_floor}
+    )
+    if not calendar:
+        calendar = [entry_floor]
+    return {
+        "specs": loaded["specs"],
+        "options": options,
+        "calendar": calendar,
+        "entry_floor": entry_floor,
+        "scoring_date": decision,
+        "errors": list(loaded.get("errors") or []),
+    }
+
+
+def _mark_to_market(
+    cash: float,
+    names: list[ob._Name],
+    managed: set[int],
+    session: date,
+) -> float:
+    nav = float(cash)
+    for name in names:
+        if not name.open_positions:
+            continue
+        download = name.prices.download_for(session)
+        if download is None:
+            nav += sum(
+                pos.stake for pos in name.open_positions if id(pos) in managed
+            )
+            continue
+        close = download.close(session)
+        for position in name.open_positions:
+            if id(position) not in managed:
+                continue
+            if close is None:
+                nav += position.stake
+                continue
+            entry_px = download.close(position.fill_session)
+            if entry_px is None or entry_px <= 0:
+                entry_px = position.entry_first_seen
+            nav += position.stake * (
+                1.0 + ob._fair(float(entry_px), float(close), position.market)
+            )
+    return nav
+
+
+def _settle_closes(
+    *,
+    names: list[ob._Name],
+    managed: set[int],
+    settled: set[int],
+    session: date,
+    cash: float,
+    exit_proceeds_by_day: dict[str, float],
+    closed_episodes: list[dict[str, Any]],
+    exit_column: str,
+) -> float:
+    for name in names:
+        for position in name.positions:
+            if id(position) not in managed or id(position) in settled:
+                continue
+            if position.status != "closed" or position.exit_session is None:
+                continue
+            if position.exit_session > session:
+                continue
+            ret = float(position.fair_cost_return or 0.0)
+            proceeds = float(position.stake) * (1.0 + ret)
+            cash += proceeds
+            day_key = session.isoformat()
+            exit_proceeds_by_day[day_key] = exit_proceeds_by_day.get(day_key, 0.0) + proceeds
+            settled.add(id(position))
+            held = max((position.exit_session - position.fill_session).days, 1)
+            closed_episodes.append(
+                {
+                    "stake": position.stake,
+                    "capital_return": position.capital_return
+                    if position.capital_return is not None
+                    else ret,
+                    "held_calendar_days": held,
+                    "market": position.market,
+                    "ticker": position.ticker,
+                    "signal_session": position.signal_session.isoformat(),
+                    "fill_session": position.fill_session.isoformat(),
+                    "exit_session": position.exit_session.isoformat(),
+                    "column": exit_column,
+                }
+            )
+    return cash
 
 
 def simulate_cash_book(
     *,
+    names: list[ob._Name],
+    name_by_key: dict[str, ob._Name],
+    calendar: list[date],
+    calendar_text: list[str],
+    options: ob.WalkOptions,
     signals: list[dict[str, Any]],
-    episode_column: dict[tuple[str, str, str], dict[str, Any]],
-    calendar: list[str],
     cold_start: date,
-    exit_label: str,
-    signal_rate_by_day: dict[str, int] | None = None,
+    exit_column: str,
+    signal_rate_by_day: dict[str, int],
+    scoring_date: date,
+    min_stake: float,
 ) -> dict[str, Any]:
-    """One sibling book: cash sizing, pseudo-deposit ramp, skipped-signal log."""
+    """Forward cash book: session exits from the walker, daily fair-cost marks."""
     by_fill: dict[str, list[dict[str, Any]]] = defaultdict(list)
     signals_by_day: dict[str, int] = defaultdict(int)
     for row in signals:
@@ -259,10 +393,9 @@ def simulate_cash_book(
         if not fill:
             continue
         by_fill[fill].append(row)
-    for day, count in (signal_rate_by_day or {}).items():
+    for day, count in signal_rate_by_day.items():
         signals_by_day[day] = count
 
-    # Bootstrap monthly spend from first month signal count after cold start.
     initial_rate = 0.0
     for row in signals:
         if _parse_day(_iso(row.get("fill_session"))) >= cold_start:
@@ -276,10 +409,11 @@ def simulate_cash_book(
     deposits: list[dict[str, Any]] = []
     deposit_flows: dict[str, float] = {}
     deposits_stopped = False
-    month_starts = _month_start_sessions(calendar)
+    month_starts = _month_start_sessions(calendar_text)
     month_start_index = 0
 
-    open_positions: list[_OpenPosition] = []
+    managed: set[int] = set()
+    settled: set[int] = set()
     skipped: list[dict[str, Any]] = []
     taken: list[dict[str, Any]] = []
     closed_episodes: list[dict[str, Any]] = []
@@ -289,32 +423,29 @@ def simulate_cash_book(
     exit_proceeds_by_day: dict[str, float] = defaultdict(float)
     opening_applied = False
 
-    def invested_nav() -> float:
-        return cash + sum(position.stake for position in open_positions)
-
     for index, session in enumerate(calendar):
-        if _parse_day(session) >= cold_start and not opening_applied:
-            rate = _trailing_signal_rate(signals_by_day, calendar, index + 1) or initial_rate
+        session_text = session.isoformat()
+        if session >= cold_start and not opening_applied:
+            rate = _trailing_signal_rate(signals_by_day, calendar_text, index + 1) or initial_rate
             avg_stake = statistics.fmean(stake_path) if stake_path else stake_guess
             opening_cash = rate * avg_stake * SESSIONS_PER_MONTH
             cash = opening_cash
             deposits.append(
                 {
-                    "session": session,
+                    "session": session_text,
                     "amount": opening_cash,
                     "kind": "opening_one_month_expected_spend",
                     "trailing_signal_rate": rate,
                     "average_stake": avg_stake,
                 }
             )
-            deposit_flows[session] = opening_cash
+            deposit_flows[session_text] = opening_cash
             opening_applied = True
 
-        # Monthly deposit credit (identical ramp rule for both books).
         while month_start_index < len(month_starts) and month_starts[month_start_index] == index:
-            month_day = calendar[index]
+            month_day = calendar_text[index]
             if _parse_day(month_day) >= cold_start and opening_applied and not deposits_stopped:
-                rate = _trailing_signal_rate(signals_by_day, calendar, index + 1)
+                rate = _trailing_signal_rate(signals_by_day, calendar_text, index + 1)
                 avg_stake = statistics.fmean(stake_path) if stake_path else stake_guess
                 month_spend = rate * avg_stake * SESSIONS_PER_MONTH
                 if month_start_index > 0:
@@ -332,167 +463,235 @@ def simulate_cash_book(
                     )
                     deposit_flows[month_day] = deposit_flows.get(month_day, 0.0) + credit
                 trailing_start = max(0, index - SESSIONS_PER_MONTH)
-                trailing_days = calendar[trailing_start:index]
+                trailing_days = calendar_text[trailing_start:index]
                 exit_sum = sum(exit_proceeds_by_day.get(d, 0.0) for d in trailing_days)
                 if month_start_index > 0 and exit_sum >= month_spend and month_spend > 0:
                     deposits_stopped = True
             month_start_index += 1
 
-        # Exits at session open (release stake × (1+ret)).
-        still: list[_OpenPosition] = []
-        for position in open_positions:
-            if position.exit_session == session:
-                proceeds = position.stake * (1.0 + position.ret)
-                cash += proceeds
-                exit_proceeds_by_day[session] += max(proceeds - position.stake, 0.0)
-                closed_episodes.append(
-                    {
-                        "stake": position.stake,
-                        "capital_return": position.capital_return
-                        if position.capital_return is not None
-                        else position.ret,
-                        "held_calendar_days": position.held_days,
-                        "market": position.market,
-                        "ticker": position.ticker,
-                        "signal_session": position.signal_session,
-                        "fill_session": position.fill_session,
-                        "exit_session": position.exit_session,
-                        "column": exit_label,
-                    }
-                )
-            else:
-                still.append(position)
-        open_positions = still
+        for name in names:
+            if not name.open_positions and not name.pendings:
+                continue
+            if not name.prices.has_session(session):
+                continue
+            ob._consume_observations(name, session, options)
+            ob._fill_exits(name, session, names)
+            ob._step_positions(name, session, options, names)
 
-        # Entries.
-        if _parse_day(session) >= cold_start:
-            daily_cap = DAILY_SPEND_CAP_SHARE * max(cash, invested_nav())
+        cash = _settle_closes(
+            names=names,
+            managed=managed,
+            settled=settled,
+            session=session,
+            cash=cash,
+            exit_proceeds_by_day=exit_proceeds_by_day,
+            closed_episodes=closed_episodes,
+            exit_column=exit_column,
+        )
+
+        holding = [name for name in names if name.open_positions]
+        share, open_count = ob._recovery_share(holding)
+        blocked = bool(
+            share is not None
+            and open_count >= ob.RECOVERY_SHARE_MIN_OPEN
+            and share >= ob.RECOVERY_SHARE_LINE
+        )
+
+        if session >= cold_start and not blocked:
+            rate = _trailing_signal_rate(signals_by_day, calendar_text, index + 1)
+            daily_cap = DAILY_SPEND_CAP_SHARE * cash if cash > 0 else 0.0
             day_spend = 0.0
-            for row in by_fill.get(session, []):
+            for row in by_fill.get(session_text, []):
                 market = str(row.get("market") or "")
                 ticker = str(row.get("ticker") or "")
-                signal_session = _iso(row.get("session"))
-                episode = episode_column.get((market, ticker, signal_session))
-                if episode is None:
+                signal_text = _iso(row.get("session"))
+                signal_day = _parse_day(signal_text)
+                name = name_by_key.get(f"{market}:{ticker}")
+                if name is None or name.refusal:
                     skipped.append(
                         {
                             "market": market,
                             "ticker": ticker,
-                            "signal_session": signal_session,
-                            "fill_session": session,
-                            "reason": "missing_exit_episode",
+                            "signal_session": signal_text,
+                            "fill_session": session_text,
+                            "reason": "no_chart",
                         }
                     )
                     continue
-                ret = episode.get("fair_cost_return")
-                if ret is None:
+                if ob._book_busy(name, exit_column):
                     skipped.append(
                         {
                             "market": market,
                             "ticker": ticker,
-                            "signal_session": signal_session,
-                            "fill_session": session,
-                            "reason": "open_no_return_yet",
+                            "signal_session": signal_text,
+                            "fill_session": session_text,
+                            "reason": "already_open",
                         }
                     )
                     continue
-                nav = invested_nav()
-                rate = _trailing_signal_rate(signals_by_day, calendar, index + 1)
-                target_stake = nav / (rate * STAKE_DIVISOR_SESSIONS) if rate > 0 and nav > 0 else MIN_STAKE_UNITS
-                stake = min(target_stake, cash)
+                download = name.prices.download_for(session)
+                if download is None:
+                    skipped.append(
+                        {
+                            "market": market,
+                            "ticker": ticker,
+                            "signal_session": signal_text,
+                            "fill_session": session_text,
+                            "reason": "no_bar",
+                        }
+                    )
+                    continue
+                close = download.close(session)
+                if close is None:
+                    skipped.append(
+                        {
+                            "market": market,
+                            "ticker": ticker,
+                            "signal_session": signal_text,
+                            "fill_session": session_text,
+                            "reason": "no_close",
+                        }
+                    )
+                    continue
+                memo = None
+                if options.apply_memo and exit_column in (
+                    COLUMN_PRIMARY,
+                    ob.COLUMN_DECLINE_SHADOW,
+                    ob.COLUMN_SECTOR_SHADOW,
+                ):
+                    outcome, memo = ob._memo_outcome(name.spec, session)
+                    if outcome != "ok":
+                        skipped.append(
+                            {
+                                "market": market,
+                                "ticker": ticker,
+                                "signal_session": signal_text,
+                                "fill_session": session_text,
+                                "reason": outcome,
+                            }
+                        )
+                        continue
+                elif options.apply_memo:
+                    outcome, memo = ob._memo_outcome(name.spec, session)
+                    if outcome != "ok":
+                        memo = None
+
+                target_stake = (
+                    cash / (rate * STAKE_DIVISOR_SESSIONS)
+                    if rate > 0 and cash > 0
+                    else min_stake
+                )
+                stake = min(float(target_stake), cash)
                 if day_spend + stake > daily_cap:
                     if daily_cap <= day_spend:
                         skipped.append(
                             {
                                 "market": market,
                                 "ticker": ticker,
-                                "signal_session": signal_session,
-                                "fill_session": session,
+                                "signal_session": signal_text,
+                                "fill_session": session_text,
                                 "reason": "daily_spend_cap",
                             }
                         )
                         continue
                     stake = max(daily_cap - day_spend, 0.0)
-                if stake < MIN_STAKE_UNITS:
+                if stake < min_stake:
                     skipped.append(
                         {
                             "market": market,
                             "ticker": ticker,
-                            "signal_session": signal_session,
-                            "fill_session": session,
+                            "signal_session": signal_text,
+                            "fill_session": session_text,
                             "reason": "below_minimum_stake"
                             if stake > 0
                             else "insufficient_cash",
                         }
                     )
                     continue
+
+                position = ob._open_position_record(
+                    name,
+                    column=exit_column,
+                    signal_session=signal_day,
+                    fill_session=session,
+                    entry_px=float(close),
+                    download=download,
+                    options=options,
+                    memo=memo,
+                    names=names,
+                )
+                position.stake = stake
+                name.positions.append(position)
+                name.open_positions.append(position)
+                managed.add(id(position))
                 cash -= stake
                 day_spend += stake
-                exit_session = _iso(episode.get("exit_session")) or session
-                held = max((_parse_day(exit_session) - _parse_day(session)).days, 1)
-                cap_ret = episode.get("capital_return")
-                if cap_ret is None:
-                    cap_ret = ret
-                position = _OpenPosition(
-                    stake=stake,
-                    fill_session=session,
-                    exit_session=exit_session,
-                    ret=float(ret),
-                    capital_return=float(cap_ret) if cap_ret is not None else None,
-                    held_days=held,
-                    market=market,
-                    ticker=ticker,
-                    signal_session=signal_session,
-                )
-                open_positions.append(position)
+                stake_path.append(stake)
                 taken.append(
                     {
                         "market": market,
                         "ticker": ticker,
-                        "signal_session": signal_session,
-                        "fill_session": session,
-                        "exit_session": exit_session,
+                        "signal_session": signal_text,
+                        "fill_session": session_text,
                         "stake": stake,
-                        "fair_cost_return": float(ret),
-                        "exit_reason": episode.get("exit_reason"),
+                        "status": "open",
                     }
                 )
-                stake_path.append(stake)
 
-        end_nav = invested_nav()
+        end_nav = _mark_to_market(cash, names, managed, session)
         nav_path.append(end_nav)
         cash_path.append(cash / end_nav if end_nav > 0 else 1.0)
 
     episodes_for_cdr = list(closed_episodes)
-    for position in open_positions:
-        ret = position.capital_return if position.capital_return is not None else position.ret
-        episodes_for_cdr.append(
-            {
-                "stake": position.stake,
-                "capital_return": ret,
-                "held_calendar_days": position.held_days,
-                "market": position.market,
-                "ticker": position.ticker,
-                "signal_session": position.signal_session,
-                "fill_session": position.fill_session,
-                "exit_session": position.exit_session,
-                "column": exit_label,
-            }
-        )
+    for name in names:
+        for position in name.open_positions:
+            if id(position) not in managed:
+                continue
+            download = name.prices.download_for(scoring_date)
+            mark_ret = None
+            if download is not None:
+                entry_px = download.close(position.fill_session)
+                close = download.close(scoring_date)
+                if entry_px and close:
+                    mark_ret = ob._fair(float(entry_px), float(close), position.market)
+            if mark_ret is None:
+                mark_ret = position.capital_return or position.fair_cost_return
+            if mark_ret is None:
+                mark_ret = 0.0
+            held = max((scoring_date - position.fill_session).days, 1)
+            episodes_for_cdr.append(
+                {
+                    "stake": position.stake,
+                    "capital_return": mark_ret,
+                    "held_calendar_days": held,
+                    "market": position.market,
+                    "ticker": position.ticker,
+                    "signal_session": position.signal_session.isoformat(),
+                    "fill_session": position.fill_session.isoformat(),
+                    "exit_session": scoring_date.isoformat(),
+                    "column": exit_column,
+                }
+            )
 
     span_days = 1
     if len(calendar) >= 2:
-        span_days = max((_parse_day(calendar[-1]) - _parse_day(calendar[0])).days, 1)
-    twr = _time_weighted_return(calendar, nav_path, deposit_flows)
+        span_days = max((calendar[-1] - calendar[0]).days, 1)
+    twr = _time_weighted_return(calendar_text, nav_path, deposit_flows)
     idle_share = statistics.fmean([1.0 - share for share in cash_path]) if cash_path else None
     avg_stake = statistics.fmean(stake_path) if stake_path else None
     return {
-        "exit_column": exit_label,
-        "registration_id": REGISTRATION_A if exit_label == COLUMN_PRIMARY else REGISTRATION_B,
+        "exit_column": exit_column,
+        "registration_id": REGISTRATION_A if exit_column == COLUMN_PRIMARY else REGISTRATION_B,
         "trades_taken": len(taken),
         "trades_skipped": len(skipped),
         "skipped": skipped,
         "taken": taken,
+        "open_managed": sum(
+            1
+            for name in names
+            for pos in name.open_positions
+            if id(pos) in managed
+        ),
         "deposits": deposits,
         "deposits_stopped": deposits_stopped,
         "metrics": {
@@ -502,31 +701,10 @@ def simulate_cash_book(
             "idle_cash_share": idle_share,
             "average_stake": avg_stake,
             "end_nav": nav_path[-1] if nav_path else cash,
-            "min_stake_units": MIN_STAKE_UNITS,
+            "end_cash": cash,
+            "min_stake_units": min_stake,
         },
     }
-
-
-def build_calendar(episodes: list[dict[str, Any]], cold_start: date) -> list[str]:
-    days = {
-        _iso(ep.get("fill_session"))
-        for ep in episodes
-        if ep.get("column") == COLUMN_PRIMARY and _iso(ep.get("fill_session"))
-    }
-    days |= {
-        _iso(ep.get("exit_session"))
-        for ep in episodes
-        if ep.get("column") == COLUMN_PRIMARY and _iso(ep.get("exit_session"))
-    }
-    days |= {
-        _iso(ep.get("signal_session"))
-        for ep in episodes
-        if ep.get("column") == COLUMN_PRIMARY and _iso(ep.get("signal_session"))
-    }
-    ordered = sorted(day for day in days if day and _parse_day(day) >= cold_start)
-    if not ordered:
-        ordered = [cold_start.isoformat()]
-    return ordered
 
 
 def refresh_cash_limited_ftl_siblings(
@@ -586,53 +764,65 @@ def refresh_cash_limited_ftl_siblings(
         )
 
     episodes = list(observe.get("episodes") or [])
-    maps = _episode_maps(episodes)
-    primary_map = maps[COLUMN_PRIMARY]
-    ladder_map = maps[COLUMN_LADDER]
+    rank_map: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for episode in episodes:
+        if isinstance(episode, dict) and episode.get("column") == COLUMN_PRIMARY:
+            rank_map[_episode_key(episode)] = episode
     events = list(observe.get("events") or [])
     roster = list(status.get("candidates") or [])
     signals = buy_signals(
         events,
         episodes,
         roster,
-        episode_map=primary_map,
+        episode_map=rank_map,
         not_before=COLD_START_DATE,
     )
     rate_signals = buy_signals(
         events,
         episodes,
         roster,
-        episode_map=primary_map,
+        episode_map=rank_map,
         not_before=date(2000, 1, 1),
     )
-    calendar = build_calendar(episodes, COLD_START_DATE)
-    # Extend calendar for trailing-rate warmup when cold start follows forward history.
-    for row in rate_signals:
-        fill = _iso(row.get("fill_session"))
-        if fill and fill not in calendar:
-            calendar.append(fill)
-    calendar = sorted(calendar)
     signals_by_day_all: dict[str, int] = defaultdict(int)
     for row in rate_signals:
         fill = _iso(row.get("fill_session"))
         if fill:
             signals_by_day_all[fill] += 1
 
+    forward_ctx = _load_forward_context(paths, moment, COLD_START_DATE)
+    calendar_dates = list(forward_ctx["calendar"])
+    calendar_text = [day.isoformat() for day in calendar_dates]
+    options = forward_ctx["options"]
+    min_stake, min_rationale = minimum_stake_units()
+
+    names_a, by_key_a = _build_forward_names(forward_ctx["specs"], options)
     book_a = simulate_cash_book(
+        names=names_a,
+        name_by_key=by_key_a,
+        calendar=calendar_dates,
+        calendar_text=calendar_text,
+        options=options,
         signals=signals,
-        episode_column=primary_map,
-        calendar=calendar,
         cold_start=COLD_START_DATE,
-        exit_label=COLUMN_PRIMARY,
+        exit_column=COLUMN_PRIMARY,
         signal_rate_by_day=dict(signals_by_day_all),
+        scoring_date=forward_ctx["scoring_date"],
+        min_stake=min_stake,
     )
+    names_b, by_key_b = _build_forward_names(forward_ctx["specs"], options)
     book_b = simulate_cash_book(
+        names=names_b,
+        name_by_key=by_key_b,
+        calendar=calendar_dates,
+        calendar_text=calendar_text,
+        options=options,
         signals=signals,
-        episode_column=ladder_map,
-        calendar=calendar,
         cold_start=COLD_START_DATE,
-        exit_label=COLUMN_LADDER,
+        exit_column=COLUMN_LADDER,
         signal_rate_by_day=dict(signals_by_day_all),
+        scoring_date=forward_ctx["scoring_date"],
+        min_stake=min_stake,
     )
 
     def _delta(a: Any, b: Any) -> float | None:
@@ -674,11 +864,10 @@ def refresh_cash_limited_ftl_siblings(
         "sizing": {
             "stake_formula": "available_cash / (trailing_60_session_mean_signals * 21)",
             "daily_spend_cap_share": DAILY_SPEND_CAP_SHARE,
-            "min_stake_units": MIN_STAKE_UNITS,
-            "min_stake_rationale": (
-                "10% of fixed-stake v0 (100 units); aligns with paper-fund min notional £10 "
-                "so fair %-of-notional costs stay decision-grade."
-            ),
+            "min_stake_units": min_stake,
+            "min_stake_rationale": min_rationale,
+            "marking": "daily_fair_cost_from_committed_charts",
+            "exits": "forward_session_step_primary_vs_step_ladder",
             "rank_order": "signal_session fill_session, signal_rank, composite_score, market, ticker",
             "pseudo_deposit": {
                 "opening": "one_month = trailing_signal_rate * average_stake * 21",
@@ -688,7 +877,8 @@ def refresh_cash_limited_ftl_siblings(
         },
         "generated_at": moment.isoformat(),
         "signal_count": len(signals),
-        "calendar_sessions": len(calendar),
+        "calendar_sessions": len(calendar_dates),
+        "forward_load_errors": forward_ctx.get("errors"),
         "sibling_slots": [row.get("slot") for row in occupied_slots(load_registry(root))],
         "book_a": book_a,
         "book_b": book_b,
