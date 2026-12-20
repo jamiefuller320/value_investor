@@ -1,44 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T16:53:13.032156+00:00",
-  "occasion_count": 499,
+  "updated_at": "2026-12-20T17:28:59.831927+00:00",
+  "occasion_count": 500,
   "occasions": [
-    {
-      "id": "prf-20260916-001",
-      "recorded_at": "2026-09-16T12:02:32.843630+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "ruff_format",
-      "pr_number": 673,
-      "branch": "cursor/pr-fix-occasion-log-5bee",
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "test"
-      ],
-      "notes": "CI ruff format on changed Python",
-      "details": {}
-    },
-    {
-      "id": "prf-20260919-001",
-      "recorded_at": "2026-09-19T13:21:43.326468+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "dirty merge: deferred-ideas.json / deferred-review.md vs main after L424-L426 landings",
-      "pr_number": 725,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "human request: fix merge on PR 725 and 729",
-      "details": {}
-    },
     {
       "id": "prf-20260919-002",
       "recorded_at": "2026-09-19T13:21:43.371292+00:00",
@@ -9045,11 +9009,30 @@
     },
     {
       "id": "prf-20261220-006",
-      "recorded_at": "2026-12-20T15:56:25.540509+00:00",
+      "recorded_at": "2026-12-20T13:18:34.355342+00:00",
       "source": "human_request",
       "kind": "ci_check",
-      "failure_reason": "test shards 1-3 failed on f57bacb121a",
-      "pr_number": 1645,
+      "failure_reason": "Ruff I001/B007 and ruff format on strategy_book_memo_job",
+      "pr_number": 1640,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / validate"
+      ],
+      "notes": "Commits d48a5d1, 4085ad4",
+      "details": {}
+    },
+    {
+      "id": "prf-20261220-007",
+      "recorded_at": "2026-12-20T13:35:01.161631+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "docs write guard (latest.json) + pound-cap 247 vs 248",
+      "pr_number": 1640,
       "branch": null,
       "title": null,
       "url": null,
@@ -9058,18 +9041,55 @@
       "mergeable_state": null,
       "failed_check_names": [
         "CI / test (1)",
-        "CI / test (2)",
         "CI / test (3)"
       ],
       "notes": null,
       "details": {}
     },
     {
-      "id": "prf-20261220-007",
-      "recorded_at": "2026-12-20T16:53:13.032156+00:00",
+      "id": "prf-20261220-008",
+      "recorded_at": "2026-12-20T15:47:53.058353+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
-      "failure_reason": "hunter-fix reverted ingest.py during rebase",
+      "failure_reason": "Automated CI-fix commit 3f302f2 duplicated main's write-guard stub and pound-cap fix (#1640); conflicts resolved to main's side",
+      "pr_number": 1644,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (1)",
+        "test (2)",
+        "test (3)"
+      ],
+      "notes": "write guard on latest.json and pound cap 247 vs 248 are fixed on main via be4f1855/83f1f95",
+      "details": {}
+    },
+    {
+      "id": "prf-20261220-009",
+      "recorded_at": "2026-12-20T16:30:38.174581+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "deferred-ideas ID guard: idea L761 missing on base",
+      "pr_number": 1637,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": null,
+      "details": {}
+    },
+    {
+      "id": "prf-20261220-010",
+      "recorded_at": "2026-12-20T17:28:59.831927+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "main merge: pr_fix_occasions + ingest_improvement publish dirs",
       "pr_number": 1645,
       "branch": null,
       "title": null,
@@ -9197,17 +9217,6 @@
         ]
       },
       {
-        "failure_reason": "ruff_format",
-        "count": 2,
-        "sources": {
-          "human_request": 2
-        },
-        "recent_prs": [
-          673,
-          1180
-        ]
-      },
-      {
         "failure_reason": "CI / validate failed",
         "count": 2,
         "sources": {
@@ -9324,12 +9333,23 @@
           1527,
           1528
         ]
+      },
+      {
+        "failure_reason": "Base main broken by #1625 freeze lookup (fix commit missed merge); merged main and cherry-picked #1631 fix",
+        "count": 2,
+        "sources": {
+          "human_request": 2
+        },
+        "recent_prs": [
+          1622,
+          1624
+        ]
       }
     ],
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 266
+        "count": 267
       },
       {
         "kind": "merge_conflict",
@@ -9343,7 +9363,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 493
+        "count": 494
       },
       {
         "source": "traffic_controller",

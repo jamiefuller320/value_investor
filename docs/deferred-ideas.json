@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T10:59:17+00:00",
+  "updated_at": "2026-12-20T13:17:03+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -19410,6 +19410,31 @@
       "status": "open",
       "source": "owner session 2026-12-19 (footprint containment)",
       "added_at": "2026-12-19T10:18:19+00:00"
+    },
+    {
+      "id": "L761",
+      "category": "later",
+      "section": "ops",
+      "title": "Review backup-skip effect on newly complete names",
+      "summary": "GitHub schedule backups on ingest-loop, the three library ingest lanes and the archive now skip when the cron-job.org primary covered the slot (about 26 fewer library passes a week). Compare newly_complete_per_day_7d against the pre-change week (to 2026-12-20) and restore backups for any lane that lost completes.",
+      "revisit_when": "2026-12-28: one full week after the backup-skip guard merged",
+      "tags": [
+        "ingest",
+        "schedule",
+        "backups",
+        "complete-names",
+        "runner-hours"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-f545c9ca-6aa7-54b2-bbf5-2230cd1610a4",
+      "added_at": "2026-12-20T13:17:03+00:00",
+      "trigger": {
+        "all": [
+          {
+            "on_or_after": "2026-12-28"
+          }
+        ]
+      }
     }
   ],
   "fragments": [

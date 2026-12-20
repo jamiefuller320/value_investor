@@ -59,6 +59,55 @@ register_catalogue_merge_drivers() {
   fi
 }
 
+# Paths from <list> that are blobs in <ref>, one per line, in list order.
+# A path missing from <ref> is left out, as a per-path checkout used to skip it.
+paths_present_in_ref() {
+  local ref="$1" list="$2"
+  [ -s "$list" ] || return 0
+  paste -d '\t' "$list" <(sed "s|^|${ref}:|" "$list" | git cat-file --batch-check='%(objecttype)') |
+    awk -F '\t' '$2 == "blob" { print $1 }'
+}
+
+# One checkout and one add for every listed path. A per-path git call rewrites
+# the ~216k-entry index each time: a 488-file overlay took ~5 minutes per push
+# attempt (run 50532576876), so main always moved before the push.
+restore_paths_from_ref() {
+  local ref="$1" list="$2" present
+  present="$(mktemp)"
+  paths_present_in_ref "$ref" "$list" >"$present"
+  if [ -s "$present" ] &&
+    ! GIT_LITERAL_PATHSPECS=1 git checkout "$ref" --pathspec-from-file="$present" 2>/dev/null; then
+    while IFS= read -r path; do
+      git checkout "$ref" -- "$path" 2>/dev/null || true
+    done <"$present"
+  fi
+  rm -f "$present"
+}
+
+stage_listed_paths() {
+  local list="$1" existing missing path
+  existing="$(mktemp)"
+  missing="$(mktemp)"
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    if [ -e "$path" ] || [ -L "$path" ]; then
+      printf '%s\n' "$path" >>"$existing"
+    else
+      printf '%s\n' "$path" >>"$missing"
+    fi
+  done <"$list"
+  if [ -s "$existing" ] &&
+    ! GIT_LITERAL_PATHSPECS=1 git add --pathspec-from-file="$existing" 2>/dev/null; then
+    while IFS= read -r path; do
+      git add -- "$path" 2>/dev/null || true
+    done <"$existing"
+  fi
+  while IFS= read -r path; do
+    git add -u -- "$path" 2>/dev/null || true
+  done <"$missing"
+  rm -f "$existing" "$missing"
+}
+
 # Replay HEAD onto <onto>. Prints ok, conflict, or empty on stdout.
 # --merge runs the catalogue union drivers. Rebase progress stays on stderr
 # so the caller can capture the token.

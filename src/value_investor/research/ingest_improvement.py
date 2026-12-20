@@ -43,16 +43,6 @@ from value_investor.research.gap_fill_sources import (
 )
 from value_investor.research.ingest import ingest_research_sources
 
-_REPO_ROOT = Path(__file__).resolve().parents[2]
-_DEFAULT_OUTPUT_DIR = (_REPO_ROOT / "output").resolve()
-
-
-def _uses_committed_docs_paths(output_dir: Path) -> bool:
-    """True when ingest-improvement should touch committed ``docs/data`` artifacts."""
-    try:
-        return Path(output_dir).resolve() == _DEFAULT_OUTPUT_DIR
-    except OSError:
-        return False
 from value_investor.research.ingest_bootstrap import (
     BOOTSTRAP_SEED_CAP,
     bootstrap_buy_tier_research,
@@ -64,6 +54,47 @@ from value_investor.storage import read_json, resolve_json_path, write_json
 from value_investor.summary import CompanyReport
 
 logger = logging.getLogger(__name__)
+
+
+def _output_dir_under_docs(output_dir: Path) -> bool:
+    """True when ``output_dir`` sits under cwd ``docs/`` (same anchor as legacy hard-coded paths)."""
+    docs_root = Path("docs").resolve()
+    try:
+        output_dir.resolve().relative_to(docs_root)
+    except ValueError:
+        return False
+    return True
+
+
+def _ensure_scratch_latest_json(data_dir: Path) -> None:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    latest = data_dir / "latest.json"
+    if not latest.is_file():
+        write_json(latest, {"research": [], "reports": []}, compact=True)
+
+
+def _committed_publish_dirs(
+    output_dir: Path,
+    *,
+    committed_data_dir: Path | None,
+    committed_dest_dir: Path | None,
+) -> tuple[Path, Path]:
+    if committed_data_dir is not None:
+        data_dir = Path(committed_data_dir)
+    elif not _output_dir_under_docs(output_dir):
+        data_dir = output_dir.parent / "committed_docs" / "data"
+        _ensure_scratch_latest_json(data_dir)
+    else:
+        data_dir = Path("docs/data")
+
+    if committed_dest_dir is not None:
+        dest_dir = Path(committed_dest_dir)
+    elif committed_data_dir is not None or not _output_dir_under_docs(output_dir):
+        dest_dir = data_dir.parent if data_dir.name == "data" else data_dir
+    else:
+        dest_dir = Path("docs")
+
+    return data_dir, dest_dir
 
 
 def refetch_ir_allowlist_filing_bodies(
@@ -1198,6 +1229,8 @@ def run_ingest_improvement_pass(
     prune_failed_residual_fetches: bool = False,
     discovery_scan: bool = True,
     discovery_scan_cap: int | None = None,
+    committed_data_dir: Path | None = None,
+    committed_dest_dir: Path | None = None,
 ) -> IngestImprovementSummary:
     """Run one ingest-improvement pass, flushing a partial summary on SIGTERM."""
     _push_ingest_sigterm_handler()
@@ -1219,6 +1252,8 @@ def run_ingest_improvement_pass(
             prune_failed_residual_fetches=prune_failed_residual_fetches,
             discovery_scan=discovery_scan,
             discovery_scan_cap=discovery_scan_cap,
+            committed_data_dir=committed_data_dir,
+            committed_dest_dir=committed_dest_dir,
         )
     except IngestPassInterrupted as exc:
         logger.warning(
@@ -1262,6 +1297,8 @@ def _execute_ingest_improvement_pass(
     prune_failed_residual_fetches: bool = False,
     discovery_scan: bool = True,
     discovery_scan_cap: int | None = None,
+    committed_data_dir: Path | None = None,
+    committed_dest_dir: Path | None = None,
 ) -> IngestImprovementSummary:
     """
     Run bounded ingest hardening on thin buy-tier tickers before gap-fill.
@@ -1683,30 +1720,34 @@ def _execute_ingest_improvement_pass(
         runtime_cutoff=summary.runtime_cutoff,
         path=backlog_path,
     )
-    if _uses_committed_docs_paths(output_dir):
-        try:
-            from value_investor.research.ingest import (
-                reconcile_committed_research_publish,
-                research_publish_triangle_metrics,
-            )
+    try:
+        from value_investor.research.ingest import (
+            reconcile_committed_research_publish,
+            research_publish_triangle_metrics,
+        )
 
-            # Index gaps from Sunday research (e.g. HBR.L / MKS.L) are often outside the
-            # ingest-improvement batch — reconcile every missing committed verdict.
-            summary.research_publish_reconcile = reconcile_committed_research_publish(
-                data_dir=Path("docs/data"),
-                dest_dir=Path("docs"),
-                output_dir=output_dir,
-            )
-            summary.research_index_reconcile = (
-                summary.research_publish_reconcile.get("index")
-                if isinstance(summary.research_publish_reconcile, dict)
-                else None
-            )
-            summary.research_publish_triangle = research_publish_triangle_metrics(
-                data_dir=Path("docs/data"),
-            )
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("Research publish reconcile skipped: %s", exc)
+        # Index gaps from Sunday research (e.g. HBR.L / MKS.L) are often outside the
+        # ingest-improvement batch — reconcile every missing committed verdict.
+        publish_data_dir, publish_dest_dir = _committed_publish_dirs(
+            output_dir,
+            committed_data_dir=committed_data_dir,
+            committed_dest_dir=committed_dest_dir,
+        )
+        summary.research_publish_reconcile = reconcile_committed_research_publish(
+            data_dir=publish_data_dir,
+            dest_dir=publish_dest_dir,
+            output_dir=output_dir,
+        )
+        summary.research_index_reconcile = (
+            summary.research_publish_reconcile.get("index")
+            if isinstance(summary.research_publish_reconcile, dict)
+            else None
+        )
+        summary.research_publish_triangle = research_publish_triangle_metrics(
+            data_dir=publish_data_dir,
+        )
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Research publish reconcile skipped: %s", exc)
     write_json(
         output_dir / "ingest_improvement_summary.json",
         {
