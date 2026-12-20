@@ -528,22 +528,6 @@ def _sync_snapshot_cashflow_metrics_block(
         snapshot["cashflow_metrics"] = nested
 
 
-def refresh_financials_cashflow_metrics(
-    financials: dict[str, Any],
-    *,
-    sources_dir: Path | None = None,
-) -> dict[str, Any]:
-    """
-    Recompute ``cashflow_metrics`` (annual OCF/FCF and aligned TTM lines) from merged statements.
-
-    Vendor carry-forward can restore ``cash_flow`` rows after the initial Yahoo fetch built
-    ``cashflow_metrics``; refresh before persisting so ``CompanyMetrics`` backfill sees OCF.
-    """
-    from value_investor.research.filings import _financials_with_merged_yahoo_cashflow
-
-    return _financials_with_merged_yahoo_cashflow(financials, sources_dir=sources_dir)
-
-
 def _financials_with_merged_cashflow_metrics(financials: dict[str, Any]) -> dict[str, Any]:
     """Ensure ``cashflow_metrics`` reflects Yahoo ``cash_flow`` rows for fetch backfill."""
     extracted = _reference_cashflow_metrics_from_financials(financials)
@@ -1235,15 +1219,12 @@ def fetch_annual_financials(ticker: str, *, years: int = FINANCIAL_YEARS) -> dic
         stock,
         ticker=resolved_ticker,
     )
-    annual_cashflow_df = getattr(stock, "cashflow", None)
-    if annual_cashflow_df is not None and not annual_cashflow_df.empty:
-        annual_cashflow_df = _normalize_yfinance_cashflow_df(annual_cashflow_df)
     payload: dict[str, Any] = {
         "ticker": ticker,
         "fetched_at": datetime.now(UTC).isoformat(),
         "income_statement": _df_years(stock.financials, max_years=years),
         "balance_sheet": _df_years(stock.balance_sheet, max_years=years),
-        "cash_flow": _df_years(annual_cashflow_df, max_years=years),
+        "cash_flow": _df_years(stock.cashflow, max_years=years),
         "quarterly_income": _df_periods(
             quarterly_income_df,
             max_periods=FINANCIAL_QUARTERS,
@@ -1496,7 +1477,6 @@ def ingest_research_sources(
         previous_financials, merge_quarterly_history(previous_financials, financials)
     )
     financials = apply_xbrl_eps_fills(financials, load_xbrl_eps_source(sources_dir))
-    financials = refresh_financials_cashflow_metrics(financials, sources_dir=sources_dir)
     write_json(financials_path, financials, compact=True, compress=False)
 
     snapshot_path = sources_dir / "screening_snapshot.json"
