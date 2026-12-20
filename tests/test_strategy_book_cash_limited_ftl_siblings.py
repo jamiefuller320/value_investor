@@ -11,7 +11,6 @@ import pytest
 from value_investor.strategy_book_cash_limited_ftl_siblings import (
     COLUMN_LADDER,
     COLUMN_PRIMARY,
-    COLD_START_DATE,
     DAILY_SPEND_CAP_SHARE,
     MIN_STAKE_UNITS,
     OPENING_RATE_ANCHOR,
