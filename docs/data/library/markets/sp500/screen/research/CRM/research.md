@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 69 · Updated 2026-12-19T14:19:55.000914+00:00 · Mode: structured_verdict_update_
+_Version 70 · Updated 2026-12-20T09:02:46.011857+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: inline
-Rationale: Support break and Morgan Stanley budget-war pressure weaken sentiment, partly offset by Seeking Alpha Strong Buy, but soft guidance and 10-Q leverage still temper the Strong Buy screen.
+Rationale: Research weakens the Strong Buy case: soft cRPO/Q4 guidance, 10-Q leverage, broken support and bearish analyst cuts outweigh filing-backed FCF and quant cheapness.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -341,3 +341,8 @@ No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) a
 The 14:19 UTC news batch adds no articles since the 13:55 UTC refresh.  
 No new primary filings; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.  
 No material change.
+
+### 2026-12-20T09:02:46.011857+00:00
+The 20 Dec batch is mostly syndicated KeyBanc Underweight recap, options pages, and Yahoo on single-digit paid AI-upgrade adoption at CRM—not issuer disclosure.  
+No new primary filings; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.  
+Post-earnings soft cRPO/Q4 guidance, ~$158 support break, and 3 Dec 10-Q leverage/Braze context are unchanged.

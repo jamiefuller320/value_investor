@@ -1,6 +1,6 @@
 # Amcor plc (AMCR) — Research memo
 
-_Version 3 · Updated 2026-12-19T14:18:25.073150+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-20T09:00:47.215267+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.58
 Call63: underperform
-Rationale: Research still weakens the buy case: lowered outlook narrative and Sep-2026 FCF outflow sit against thin dividend coverage; no new filings or news to revise that view.
+Rationale: Research still weakens the buy case: Sep-2026 cash stress and thin FCF dividend cover persist; new commentary adds no filing-backed relief versus a buy screen with zero models passed.
 RiskTags: cyclical, leverage, pension, accounting
 
 ## Weekly updates
@@ -23,3 +23,8 @@ Screen remains buy with `models_passed=0`; dividend was raised to USD 0.66 per q
 ### 2026-12-19T14:18:25.073150+00:00
 No material change: news batch since the prior refresh returned no articles.
 Sep-2026 cash-flow stress, lowered earnings outlook commentary, and buy screen with `models_passed=0` are unchanged in on-file sources.
+
+### 2026-12-20T09:00:47.215267+00:00
+Two third-party items since the prior refresh: Simply Wall St on AMCR trading below fair value around earnings, and a Yahoo piece favouring Verizon over Amcor for long-term dividend income.
+On-file financials are unchanged: Sep-2026 operating cash flow USD −527m and free cash flow USD −828m; TTM free cash flow USD 772m remains below FY2026 dividends USD 1,195m.
+Screen still buy with `models_passed=0`; no new filings in this batch.

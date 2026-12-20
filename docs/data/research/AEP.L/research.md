@@ -1,6 +1,6 @@
 # AEP Plantations Plc (AEP.L) — Research memo
 
-_Version 9 · Updated 2026-11-24T05:52:43.392897+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-20T07:52:56.406887+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: October Q3 filings and timing still support Strong Buy, but no new disclosures, 2027 weather risk and filing–screen FCF divergence limit conviction to accumulate.
+Call63: outperform
+Rationale: Q3 filings and buybacks still support Strong Buy, but only routine disclosures since October, 2027 weather risk and filing–screen FCF divergence keep overlay at accumulate.
 RiskTags: cyclical, regulatory, customer_concentration, competitive, other
 
 ## Weekly updates
@@ -53,3 +54,8 @@ Strong Buy screen remains stable (~10 weeks); timing overlay Accumulate (~13% be
 No material change: the news pull since the 23 November memo is empty and there are no new group results or trading updates after the 12 October nine‑month RNS.  
 Filings remain routine buybacks and admin (latest 23 November transaction in own shares in the index); no verified Indonesia operating or policy news.  
 Strong Buy screen stable at ~10 weeks with Accumulate timing (~13% below 200‑day MA); statutory versus screen FCF basis mismatch unchanged.
+
+### 2026-12-20T07:52:56.406887+00:00
+No new group results or trading updates since the 12 October nine‑month RNS; late November–December RNS is buybacks only, plus 1 December total voting rights.  
+Coverage is syndicated Kalkine buyback, palm‑oil and Pinago/IPO commentary, with options‑page ticker noise—no verified Indonesia operating or policy news.  
+Strong Buy screen ~79% composite (17 weeks, stable); timing overlay neutral (~17% below 200‑day MA); statutory versus screen FCF basis mismatch unchanged.
