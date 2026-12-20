@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T15:14:38.232604+00:00",
-  "occasion_count": 498,
+  "updated_at": "2026-12-20T15:47:53.058353+00:00",
+  "occasion_count": 500,
   "occasions": [
     {
       "id": "prf-20260916-001",
@@ -9045,10 +9045,49 @@
     },
     {
       "id": "prf-20261220-006",
-      "recorded_at": "2026-12-20T15:14:38.232604+00:00",
+      "recorded_at": "2026-12-20T13:18:34.355342+00:00",
       "source": "human_request",
       "kind": "ci_check",
-      "failure_reason": "docs write guard on latest.json; pound cap 247 vs 248",
+      "failure_reason": "Ruff I001/B007 and ruff format on strategy_book_memo_job",
+      "pr_number": 1640,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / validate"
+      ],
+      "notes": "Commits d48a5d1, 4085ad4",
+      "details": {}
+    },
+    {
+      "id": "prf-20261220-007",
+      "recorded_at": "2026-12-20T13:35:01.161631+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "docs write guard (latest.json) + pound-cap 247 vs 248",
+      "pr_number": 1640,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (1)",
+        "CI / test (3)"
+      ],
+      "notes": null,
+      "details": {}
+    },
+    {
+      "id": "prf-20261220-008",
+      "recorded_at": "2026-12-20T15:47:53.058353+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "Automated CI-fix commit 3f302f2 duplicated main's write-guard stub and pound-cap fix (#1640); conflicts resolved to main's side",
       "pr_number": 1644,
       "branch": null,
       "title": null,
@@ -9061,7 +9100,7 @@
         "test (2)",
         "test (3)"
       ],
-      "notes": null,
+      "notes": "write guard on latest.json and pound cap 247 vs 248 are fixed on main via be4f1855/83f1f95",
       "details": {}
     }
   ],
@@ -9312,11 +9351,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 266
+        "count": 267
       },
       {
         "kind": "merge_conflict",
-        "count": 231
+        "count": 232
       },
       {
         "kind": "ci_and_merge",
@@ -9326,7 +9365,7 @@
     "by_source": [
       {
         "source": "human_request",
-        "count": 492
+        "count": 494
       },
       {
         "source": "traffic_controller",

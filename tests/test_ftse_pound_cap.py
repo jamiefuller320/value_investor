@@ -7,15 +7,24 @@ from pathlib import Path
 
 from value_investor.ftse_pound_cap import (
     SCREEN_PRICE_RUN_PREFIX,
+    _financial_shares,
     _fx_to_gbp,
     _fx_usd_per_unit,
     _library_caps,
+    _screen_prices,
+    _sourced_shares,
     _stable_cap,
     compute_ftse350_pound_caps,
     normalize_issuer_name,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# The screen price run is pinned, so every constituent swap in latest.json can
+# only lower coverage (250 on 2026-10-16, 247 on 2026-12-20). 225 leaves room
+# for about two index reviews of churn; a broken price, share or FX path drops
+# far below it.
+MIN_COMPUTABLE_CAPS = 225
 
 
 def test_issuer_name_keeps_group_and_folds_plc():
@@ -32,9 +41,11 @@ def test_ftse350_pound_caps_cover_priced_names():
     missing = [row for row in rows if row.cap_gbp is None]
     by_ticker = {row.ticker: row for row in rows}
 
-    # SPI.L left the FTSE 350 screen; IGET.L joined with no stored price or cap.
-    assert len(computable) == 247
-    assert len(missing) == 103
+    prices = _screen_prices(ROOT)
+    shares = _financial_shares(ROOT).keys() | _sourced_shares(ROOT).keys()
+    priced_with_shares = [row for row in rows if row.ticker in prices and row.ticker in shares]
+    assert [row.ticker for row in priced_with_shares if row.cap_gbp is None] == []
+    assert len(computable) >= MIN_COMPUTABLE_CAPS
 
     shel = by_ticker["SHEL.L"]
     assert shel.method == "price_x_financials_shares"

@@ -11,11 +11,15 @@ from value_investor.strategy_book_memo_job import (
     TITLE_BEHIND,
     TITLE_NOT_RUN,
     TITLE_REFRESHED,
+    MemoRequest,
     findings_from_memo_job,
     memo_routine_falling_behind,
     plan_sessions,
+    run_pending_fill_memo_pass,
     run_strategy_book_memo_job,
+    sort_memo_requests,
 )
+from value_investor.strategy_book_rules import COLUMN_PRIMARY
 from value_investor.strategy_book_signals import (
     ALT_RSI_LEVEL,
     ALT_SMA_DISTANCE,
@@ -894,3 +898,231 @@ def test_call_coverage_budget_skip(tmp_path: Path) -> None:
     week = summary["weeks"]["2026-W44"]
     assert week["call_skipped_budget"] == 1
     assert week.get("skipped_budget", 0) == 0
+
+
+def _extend_signal_chart(root: Path, extra_days: list[date], extra_closes: list[float]) -> None:
+    path = root / "docs" / "data" / "charts" / f"{TICKER}.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["dates"] = list(payload["dates"]) + [day.isoformat() for day in extra_days]
+    payload["closes"] = list(payload["closes"]) + list(extra_closes)
+    _write_json(path, payload)
+
+
+def _seed_budget_skip(tmp_path: Path, *, session: str = SESSION.isoformat()) -> None:
+    _green(tmp_path)
+    _write_json(
+        tmp_path / "docs" / "data" / "strategy_book_registration.json",
+        {"signed": True, "spend_enabled": True},
+    )
+    skipped = run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 10, 31, 10, tzinfo=UTC),
+        markets=["ftse350"],
+        sessions_by_market={"ftse350": [session]},
+        persist=True,
+        runner=lambda **_kwargs: (_ for _ in ()).throw(AssertionError("runner")),
+        budget_status=lambda: {"constraining": True, "remaining_weekly_ops_usd": 0.0},
+        record_spend=lambda _amount: None,
+    )
+    assert skipped["logged"][0]["skip_reason"] == "memo_not_ready_budget"
+
+
+def test_imminent_budget_skip_retry_only_before_fill_close(tmp_path: Path) -> None:
+    _seed_budget_skip(tmp_path)
+    _extend_signal_chart(tmp_path, [date(2026, 10, 31)], [39.0])
+    calls: list[str] = []
+
+    def runner(**kwargs):
+        calls.append(kwargs["ticker"])
+        return {"verdict": "hold", "finished_at": "2026-10-31T14:00:00+00:00"}
+
+    run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 10, 31, 14, tzinfo=UTC),
+        markets=[],
+        persist=True,
+        runner=runner,
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    assert calls == [TICKER]
+
+    calls.clear()
+    run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 3, 20, tzinfo=UTC),
+        markets=[],
+        persist=True,
+        runner=lambda **_kwargs: calls.append("late"),
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    assert calls == []
+
+
+def test_imminent_budget_skip_respects_spend_and_headroom(tmp_path: Path) -> None:
+    _seed_budget_skip(tmp_path)
+    _extend_signal_chart(tmp_path, [date(2026, 10, 31)], [39.0])
+    calls: list[str] = []
+
+    run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 10, 31, 14, tzinfo=UTC),
+        markets=[],
+        persist=True,
+        runner=lambda **_kwargs: calls.append("x"),
+        budget_status=lambda: {"constraining": True, "remaining_weekly_ops_usd": 0.0},
+        record_spend=lambda _amount: None,
+    )
+    assert calls == []
+
+    calls.clear()
+    (tmp_path / "docs" / "data" / "strategy_book_registration.json").unlink()
+    _green(tmp_path)
+    log = tmp_path / "docs" / "data" / "strategy_book_memo_log.jsonl"
+    log.write_text(log.read_text(encoding="utf-8"), encoding="utf-8")
+    run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 10, 31, 14, tzinfo=UTC),
+        markets=[],
+        persist=True,
+        runner=lambda **_kwargs: calls.append("x"),
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    assert calls == []
+
+
+def test_run_pending_fill_memo_pass_requests_signal_day_for_primary(tmp_path: Path) -> None:
+    _green(tmp_path)
+    _write_json(
+        tmp_path / "docs" / "data" / "strategy_book_registration.json",
+        {"signed": True, "spend_enabled": True},
+    )
+    observe = {
+        "events": [
+            {
+                "kind": "pending_fill",
+                "column": COLUMN_PRIMARY,
+                "market": "ftse350",
+                "ticker": TICKER,
+                "session": SESSION.isoformat(),
+            },
+            {
+                "kind": "pending_fill",
+                "column": "buy_on_signal",
+                "market": "ftse350",
+                "ticker": "SKIP.L",
+                "session": SESSION.isoformat(),
+            },
+        ]
+    }
+
+    def runner(**_kwargs):
+        return {"verdict": "hold", "finished_at": "2026-11-05T12:00:00+00:00"}
+
+    summary = run_pending_fill_memo_pass(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 2, 12, tzinfo=UTC),
+        persist=True,
+        observe=observe,
+        runner=runner,
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    requested = [row for row in summary["logged"] if row.get("action") == "requested"]
+    assert len(requested) == 1
+    assert requested[0]["kind"] == "signal_day"
+    assert requested[0]["ticker"] == TICKER
+    assert summary["pending_fill_candidates"] == 1
+
+
+def test_run_pending_fill_memo_pass_uses_call_coverage_when_f9_blocks_signal_day(
+    tmp_path: Path,
+) -> None:
+    call_ticker = "CALL.L"
+    days = _weekdays_ending(SESSION, 30)
+    _chart(tmp_path, call_ticker, days, _decline_closes(len(days)))
+    _screen(tmp_path, date(2026, 10, 23), [_screen_row(ticker=call_ticker)])
+    _write_json(
+        tmp_path / "docs" / "data" / "operating_decline_gate.json",
+        {"as_of": "2026-11-05", "names": {call_ticker: {"verdict": "clear", "market": "ftse350"}}},
+    )
+    _write_json(
+        tmp_path / "docs" / "data" / "sector_headwind_gate.json",
+        {
+            "as_of": "2026-11-05",
+            "names_by_market": {
+                "ftse350": {call_ticker: {"sector_verdict": "sound", "sector_basis": "own_market"}}
+            },
+        },
+    )
+    _filings(tmp_path, call_ticker, "2026-10-20T00:00:00+00:00")
+    _write_json(
+        tmp_path / "docs" / "data" / "strategy_book_registration.json",
+        {"signed": True, "spend_enabled": True},
+    )
+    observe = {
+        "events": [
+            {
+                "kind": "pending_fill",
+                "column": COLUMN_PRIMARY,
+                "market": "ftse350",
+                "ticker": call_ticker,
+                "session": SESSION.isoformat(),
+            }
+        ]
+    }
+    summary = run_pending_fill_memo_pass(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 2, 12, tzinfo=UTC),
+        persist=True,
+        observe=observe,
+        runner=lambda **_kwargs: {
+            "verdict": "hold",
+            "finished_at": "2026-11-05T12:00:00+00:00",
+        },
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    requested = [row for row in summary["logged"] if row.get("action") == "requested"]
+    assert len(requested) == 1
+    assert requested[0]["kind"] == "call_coverage"
+
+
+def test_memo_finished_after_fill_close_fails_memo_recent_at_fill(tmp_path: Path) -> None:
+    _green(tmp_path)
+    fill_day = date(2026, 10, 31)
+    _extend_signal_chart(tmp_path, [fill_day], [39.0])
+    _memo(tmp_path, TICKER, "2026-10-31T17:00:00+00:00")
+    name = _one(tmp_path)
+    memo = name.checks["memo_recent"]
+    assert memo.passed is False
+    assert name.memo_needed is True
+
+
+def test_sort_memo_requests_prefers_holdings_then_soonest_fill(tmp_path: Path) -> None:
+    paths = repo_paths(tmp_path)
+    days = _weekdays_ending(date(2026, 11, 20), 12)
+    _chart(tmp_path, "HL.L", days, _decline_closes(len(days)))
+    _chart(tmp_path, "LL.L", days, _decline_closes(len(days)))
+    holdings = {("ftse350", "HL.L")}
+    now = datetime(2026, 11, 21, 8, 0, tzinfo=UTC)
+    soon = MemoRequest(
+        market="ftse350",
+        ticker="LL.L",
+        kind="signal_day",
+        session="2026-11-20",
+        review_index=None,
+        input_paths=[],
+    )
+    held = MemoRequest(
+        market="ftse350",
+        ticker="HL.L",
+        kind="signal_day",
+        session="2026-11-18",
+        review_index=None,
+        input_paths=[],
+    )
+    ordered = sort_memo_requests([soon, held], paths=paths, holdings=holdings, now=now)
+    assert [row.ticker for row in ordered] == ["HL.L", "LL.L"]

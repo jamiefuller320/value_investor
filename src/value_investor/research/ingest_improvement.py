@@ -54,8 +54,6 @@ from value_investor.summary import CompanyReport
 
 logger = logging.getLogger(__name__)
 
-_COMMITTED_DATA_DIR = Path(__file__).resolve().parents[3] / "docs" / "data"
-
 
 def refetch_ir_allowlist_filing_bodies(
     filings_dir: Path,
@@ -1680,22 +1678,21 @@ def _execute_ingest_improvement_pass(
             research_publish_triangle_metrics,
         )
 
-        if output_dir.resolve() == _COMMITTED_DATA_DIR.resolve():
-            # Index gaps from Sunday research (e.g. HBR.L / MKS.L) are often outside the
-            # ingest-improvement batch — reconcile every missing committed verdict.
-            summary.research_publish_reconcile = reconcile_committed_research_publish(
-                data_dir=_COMMITTED_DATA_DIR,
-                dest_dir=_COMMITTED_DATA_DIR.parent.parent,
-                output_dir=output_dir,
-            )
-            summary.research_index_reconcile = (
-                summary.research_publish_reconcile.get("index")
-                if isinstance(summary.research_publish_reconcile, dict)
-                else None
-            )
-            summary.research_publish_triangle = research_publish_triangle_metrics(
-                data_dir=_COMMITTED_DATA_DIR,
-            )
+        # Index gaps from Sunday research (e.g. HBR.L / MKS.L) are often outside the
+        # ingest-improvement batch — reconcile every missing committed verdict.
+        summary.research_publish_reconcile = reconcile_committed_research_publish(
+            data_dir=Path("docs/data"),
+            dest_dir=Path("docs"),
+            output_dir=output_dir,
+        )
+        summary.research_index_reconcile = (
+            summary.research_publish_reconcile.get("index")
+            if isinstance(summary.research_publish_reconcile, dict)
+            else None
+        )
+        summary.research_publish_triangle = research_publish_triangle_metrics(
+            data_dir=Path("docs/data"),
+        )
     except Exception as exc:  # noqa: BLE001
         logger.warning("Research publish reconcile skipped: %s", exc)
     write_json(
