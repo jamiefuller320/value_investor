@@ -988,16 +988,28 @@ def statutory_fcf_moat_leverage_overlay_triggered(
     )
 
 
+_VERDICTS_AT_OR_BELOW_ACCUMULATE = frozenset({"accumulate", "neutral", "caution", "pass"})
+_SLUGS_ABOVE_ACCUMULATE = frozenset({"strong_buy", "strongbuy"})
+
+
 def cap_research_verdict_at_accumulate(verdict: str | None) -> str | None:
-    """Ceiling research verdict slugs at accumulate (buy/confirm cannot exceed accumulate)."""
+    """Ceiling research verdict slugs at accumulate.
+
+    Vocabulary, highest first: accumulate > neutral > caution > pass. Those pass
+    through unchanged; anything above accumulate (buy, confirm, strong_buy) becomes
+    accumulate. A ceiling never raises a verdict.
+    """
     if verdict is None:
         return None
     from value_investor.research.verdict import coerce_research_verdict
 
     coerced = coerce_research_verdict(verdict)
     if coerced is None:
-        return str(verdict).strip() or None
-    if coerced in ("caution", "pass"):
+        raw = str(verdict).strip()
+        if re.sub(r"[\s\-]+", "_", raw.lower()) in _SLUGS_ABOVE_ACCUMULATE:
+            return "accumulate"
+        return raw or None
+    if coerced in _VERDICTS_AT_OR_BELOW_ACCUMULATE:
         return coerced
     return "accumulate"
 
