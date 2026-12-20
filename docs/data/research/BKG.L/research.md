@@ -1,6 +1,6 @@
 # The Berkeley Group Holdings plc (BKG.L) — Research memo
 
-_Version 11 · Updated 2026-12-18T01:24:55.072183+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-20T08:07:08.953934+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.70
-Rationale: Screen cheapness persists, but H1 profit decline, cut FY27 guidance and weaker reservations still weaken the buy case versus cyclical, regulatory and litigation overhangs; nothing new here.
+Call63: inline
+Rationale: Screen cheapness persists, but filed H1 declines and cut FY27 guidance weaken the buy case versus unchanged cyclical, regulatory and litigation overhangs; this batch adds no new disclosure.
 RiskTags: cyclical, regulatory, litigation, competitive, leverage, governance
 
 ## Weekly updates
@@ -62,4 +63,9 @@ June housebuilder litigation and the April land-buy pause remain unchanged overh
 ### 2026-12-18T01:24:55.072183+00:00
 Since 16 Dec, the only item in this batch is a Yahoo Finance page for Bkg Property Group Se (BKC.DE), not Berkeley Group Holdings plc; it adds no UK disclosure.  
 No new trading statement, results RNS or filings in supplied sources.  
+June housebuilder litigation and the April land-buy pause remain unchanged overhangs.
+
+### 2026-12-20T08:07:08.953934+00:00
+Since 18 Dec, one Kalkine piece speculates on re-rating above reported NAV; it is commentary only and adds no new RNS or filings.  
+H1 filing extracts (revenue −12.7%, operating profit −27.2%) and the cut FY27 PBT guidance narrative are unchanged in supplied sources.  
 June housebuilder litigation and the April land-buy pause remain unchanged overhangs.

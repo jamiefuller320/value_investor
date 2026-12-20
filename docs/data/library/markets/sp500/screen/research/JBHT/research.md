@@ -1,6 +1,6 @@
 # J.B. Hunt Transport Services, Inc. (JBHT) — Research memo
 
-_Version 3 · Updated 2026-12-19T14:23:39.940383+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-20T09:03:24.806699+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.66
 Call63: inline
-Rationale: TTM free cash flow and dividends remain well covered on refreshed Yahoo data, but thin cash, negative working capital, margin commentary and a sparse screen snapshot still weaken the buy case.
+Rationale: Research still weakens the buy case: TTM FCF covers dividends, but ~$17m year-end cash, negative working capital and zero screen model families passed cap conviction.
 RiskTags: cyclical, liquidity, competitive, customer_concentration
 
 ## Weekly updates
@@ -22,3 +22,8 @@ No new SEC filings since the October Q3 release; the refreshed buy screen snapsh
 
 ### 2026-12-19T14:23:39.940383+00:00
 No material change.
+
+### 2026-12-20T09:03:24.806699+00:00
+News batch since the 19 December afternoon refresh is empty; no new articles in this pull.  
+20 December financial and screen refresh is unchanged: TTM FCF ~$966m, FY2025 cash ~$17m, negative working capital, 0/5 model families passed.  
+No new SEC disclosures since the October Q3 10-Q.

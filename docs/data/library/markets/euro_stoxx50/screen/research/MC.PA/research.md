@@ -1,6 +1,6 @@
 # LVMH Moët Hennessy - Louis Vuitton, Société Européenne (MC.PA) — Research memo
 
-_Version 5 · Updated 2026-12-18T02:31:11.733435+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-20T08:53:53.976764+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: Bernstein’s 17 Dec luxury downgrades extend broker caution; no new filings, but retained FY2025 cash-flow evidence still mildly supports the screen buy, tempered by cyclical and competitive risks.
+Call63: inline
+Rationale: No new headlines since 18 Dec; retained FY2025 cash-flow evidence still mildly supports the screen buy, while December luxury downgrades keep cyclical and competitive risks in focus.
 RiskTags: cyclical, competitive
 
 ## Weekly updates
@@ -28,4 +29,18 @@ No new primary filings; screening cash-flow inputs unchanged.
 One batch item was off-ticker noise; a thin third-party price-target headline added little.
 
 ### 2026-12-18T02:31:11.733435+00:00
+No material change.
+
+### 2026-12-20T08:45:57.482145+00:00
+News batch since 18 December contained no LVMH-specific articles.  
+No new primary filings; screening cash-flow inputs unchanged.  
+No material change.
+
+### 2026-12-20T08:48:08.750888+00:00
+No material change.
+
+### 2026-12-20T08:51:48.123431+00:00
+No material change.
+
+### 2026-12-20T08:53:53.976764+00:00
 No material change.

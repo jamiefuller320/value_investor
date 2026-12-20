@@ -1,6 +1,6 @@
 # H & M Hennes & Mauritz AB (publ) (HM-B.ST) — Research memo
 
-_Version 3 · Updated 2026-12-19T13:49:25.895927+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-20T09:00:12.389746+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -22,3 +22,8 @@ Supplied quarterly data to Aug 2026 still show strong operating and free cash fl
 
 ### 2026-12-19T13:49:25.895927+00:00
 No material change. Incremental news batch since the prior 2026-12-19 verdict refresh is empty; judgment still rests on December sell-side cuts, EU discard disclosure, and filing/quarterly cash-flow data already in sources.
+
+### 2026-12-20T09:00:12.389746+00:00
+No material change: the incremental news batch since the 2026-12-19 verdict refresh is empty.
+Judgement still rests on early-December Citi and Deutsche Bank Sell downgrades, the EU discard disclosure, and quarterly cash-flow data already in sources.
+No new issuer filing or results release in this batch.
