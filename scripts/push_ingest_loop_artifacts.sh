@@ -51,21 +51,24 @@ path_is_allowed() {
   return 1
 }
 
-# Stage only the files this job changed. `git add` of docs/data/research walks
-# the whole tree and keeps the fetch-to-push gap open while the next commit lands.
-stage_dirty_artifacts() {
+allowed_dirty_list() {
   local path
   while IFS= read -r path; do
     [ -n "$path" ] || continue
-    if ! path_is_allowed "$path"; then
-      continue
-    fi
-    if [ -e "$path" ] || [ -L "$path" ]; then
-      git add -- "$path" 2>/dev/null || true
-    else
-      git add -u -- "$path" 2>/dev/null || true
+    if path_is_allowed "$path"; then
+      printf '%s\n' "$path"
     fi
   done < "$DIRTY_LIST"
+}
+
+# Stage only the files this job changed. `git add` of docs/data/research walks
+# the whole tree and keeps the fetch-to-push gap open while the next commit lands.
+stage_dirty_artifacts() {
+  local allowed
+  allowed="$(mktemp)"
+  allowed_dirty_list >"$allowed"
+  stage_listed_paths "$allowed"
+  rm -f "$allowed"
 }
 
 # True when every path this job changed already matches HEAD (origin/main
@@ -164,12 +167,11 @@ overlay_and_commit() {
   if [ -n "$ref" ]; then
     # Restore only files this job actually changed. Checking out the whole
     # stash tree would clobber concurrent engineering_tasks.json updates.
-    while IFS= read -r path; do
-      [ -z "$path" ] && continue
-      if path_is_allowed "$path"; then
-        git checkout "$ref" -- "$path" 2>/dev/null || true
-      fi
-    done < "$DIRTY_LIST"
+    local plain
+    plain="$(mktemp)"
+    allowed_dirty_list >"$plain"
+    restore_paths_from_ref "$ref" "$plain"
+    rm -f "$plain"
   fi
 
   stage_dirty_artifacts
