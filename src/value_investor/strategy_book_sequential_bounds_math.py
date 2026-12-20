@@ -104,9 +104,7 @@ def sequential_boundary_trace(
         "winsor_episode_sigmas": WINSOR_EPISODE_SIGMAS,
         "winsor_block_sigmas": WINSOR_BLOCK_SIGMAS,
         "nominal_se_factor_at_ref_blocks": (
-            NOMINAL_SE_FACTOR_GENTLE_AT_REF
-            if tier == "gentle"
-            else NOMINAL_SE_FACTOR_LARGE_AT_REF
+            NOMINAL_SE_FACTOR_GENTLE_AT_REF if tier == "gentle" else NOMINAL_SE_FACTOR_LARGE_AT_REF
         ),
         "promotion_e_values": promo_e,
         "futility_e_values": fut_e,

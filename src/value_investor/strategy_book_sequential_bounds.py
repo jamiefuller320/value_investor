@@ -119,9 +119,7 @@ def _hard_gates_bench_filter(episodes: list[dict[str, Any]], column: str) -> dic
     primary = _mature_primary(episodes)
     counted_primary = [episode for episode in primary if not episode.get("provenance_missing")]
     kept_counted = [
-        episode
-        for episode in counted_primary
-        if (episode.get("bench") or {}).get(column)
+        episode for episode in counted_primary if (episode.get("bench") or {}).get(column)
     ]
     first_half, second_half = period_halves(counted_primary)
     first_diff = _mean(
@@ -138,7 +136,9 @@ def _hard_gates_bench_filter(episodes: list[dict[str, Any]], column: str) -> dic
         )
     )
     all_second = _mean(_decision_values(second_half, "decision_return_floor"))
-    half_contrast_first = None if first_diff is None or all_first is None else first_diff - all_first
+    half_contrast_first = (
+        None if first_diff is None or all_first is None else first_diff - all_first
+    )
     half_contrast_second = (
         None if second_diff is None or all_second is None else second_diff - all_second
     )
@@ -146,9 +146,7 @@ def _hard_gates_bench_filter(episodes: list[dict[str, Any]], column: str) -> dic
     kept_capital = capital_days_return(kept_counted)
     primary_capital = capital_days_return(counted_primary)
     capital_days_met = bool(
-        kept_capital is not None
-        and primary_capital is not None
-        and kept_capital >= primary_capital
+        kept_capital is not None and primary_capital is not None and kept_capital >= primary_capital
     )
     count_met = len(kept_counted) >= BENCH_MIN_COUNTED
     return {
@@ -164,7 +162,9 @@ def _hard_gates_bench_filter(episodes: list[dict[str, Any]], column: str) -> dic
     }
 
 
-def _implied_se_factor(mean_diff_fraction: float | None, entry_week_se: float | None) -> float | None:
+def _implied_se_factor(
+    mean_diff_fraction: float | None, entry_week_se: float | None
+) -> float | None:
     if mean_diff_fraction is None or entry_week_se in (None, 0):
         return None
     if mean_diff_fraction <= 0:
