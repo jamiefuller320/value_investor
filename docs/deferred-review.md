@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-20T10:59:17+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-20T16:49:38+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -830,6 +830,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L758 | **Scan full logs for data-workflow warnings** | Data self-heal treats a failed step inside a green run as a warning via the jobs API. A full-log or annotation scan of every successful data run was left out because it downloads every log. | A data workflow keeps shipping continue-on-error warnings that the jobs API does not mark as a failed step. |
 | L759 | **Short-of-session closes trigger prices-only heal** | Ops-monitor only dispatches the prices-only close refresh for 'Strategy book closes stale'. 'Closes short of session' (info, one session behind) waits for the next weekday forward slot even though the findings loop lists it as delegated to that heal. Add a bounded prices-only retry for short-of-session buy-tier names once the source has the missing close. | Short-of-session buy-tier names persist across a forward slot on a session day |
 | L760 | **Move bulk library data out of git** | docs/data/library is 4 GB of the 5 GB data tree and the repo is 2.9 GB packed and growing. Move filing bodies and other bulk library artifacts to a separate data repo or object store, keeping manifests in git, so clones, CI checkouts and history stay small without losing any ingested data. | Repo packed size passes 4 GB, GitHub warns on repo size, or clone/checkout time becomes a CI bottleneck |
+| L761 | **Review backup-skip effect on newly complete names** | GitHub schedule backups on ingest-loop, the three library ingest lanes and the archive now skip when the cron-job.org primary covered the slot (about 26 fewer library passes a week). Compare newly_complete_per_day_7d against the pre-change week (to 2026-12-20) and restore backups for any lane that lost completes. | 2026-12-28: one full week after the backup-skip guard merged _(machine-checked)_ |
 
 ---
 
