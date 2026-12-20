@@ -875,6 +875,14 @@
           "doc_anchor": "owner-sign-off"
         },
         {
+          "id": "adhoc-strategy-book-stop-or-change-2027-05-11",
+          "title": "Strategy book stop-or-change read (2027-05-11)",
+          "summary": "On or after 2027-05-11 (Europe/London), after the 26-week interim read is published (boards.interim_read.published; finding Strategy book 26-week interim read published), apply the regime-aware owner policy in docs/ops/strategy-reorientation-plan.md (evaluation order): (a) overall n < 12 -> Narrow; (b) Stop if matched-excess bootstrap upper < +2% (overall n >= 12) OR (stressed n >= 12 and overall fair-cost upper <= 0 and stressed market-proxy upper <= 0); fair-cost name leg minus gross whole-market charted proxy for stressed metric (derive — not stored); (c) stressed n < 12 or supportive n < 12 -> Narrow; (d) Continue if supportive/stressed fair-cost and proxy legs pass (each n >= 12), overall matched excess >= +2%, and memo discriminates; (e) else Narrow. Regime per registration section 8 (supportive above/sideways; sideways reserved). Stop does not flip forward_live. Log stamp. Not adhoc-strategy-book-step-5-5-decision.",
+          "automated": false,
+          "doc_path": "docs/ops/strategy-reorientation-plan.md",
+          "doc_anchor": "owner-stop-or-change-policy-owner-strategy-book-v0-pre-registered-2026-12-20-regime-aware-amend"
+        },
+        {
           "id": "adhoc-stale-open-pr-rebase",
           "title": "Rebase or close open PRs that conflict with main",
           "summary": "When ops-monitor raises 'Open PR conflicts with main', the named PR no longer merges cleanly into main. Engineering preflight reports it as a non-blocking stale_pr note instead of blocking every task, so the queue keeps moving, but the PR itself stays stuck until someone acts. The PR owner merges main / rebases, or closes the PR if it is superseded. For cursor/eng-* branches the project-traffic conflict-resolve agent may already be dispatched. Ops-monitor never rebases or closes PRs.",
