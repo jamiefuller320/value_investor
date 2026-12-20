@@ -1,6 +1,6 @@
 {
   "registration_id": "hsr-v2",
-  "registered_at": "2026-10-13T12:59:43.482443+00:00",
+  "registered_at": "2026-12-20T12:48:13.035218+00:00",
   "status": "registered_holdout_sealed",
   "learning_question": "In a survivorship-free point-in-time US universe, does the frozen value screen's buy tier (buy + strong_buy) beat a plain top-30% earnings-yield sort of the same names, after costs on both? Both legs carry the same value exposure, so the answer does not hinge on whether value or growth led the period. Whether value beats the market is the published factor question (value-factor-base-rate.md); the spread over the equal-weight universe is reported as context, split by value regime.",
   "closes": [
@@ -11,7 +11,7 @@
     "L565",
     "hsr-v1"
   ],
-  "screen_code_fingerprint": "7a8397337b38df1f4495daad9f575606e89c00ddae07871efba03d9ed14d4ffb",
+  "screen_code_fingerprint": "a56c66ce6a65957578821ff69287f0cf459fac7d64245d9a8f1efb7622b9ea6e",
   "screen_code_paths": [
     "src/value_investor/models/",
     "src/value_investor/scoring/__init__.py",
@@ -119,6 +119,12 @@
       "before_data": false,
       "change": "Open hsr-v2 after hsr-v1 holdout reveal: normalise Yahoo-style dividend_yield percent\u2192fraction at fetch/library load (L571). Spent holdout evidence stays labelled under spent_epochs; do not reattribute v1 verdicts to this fingerprint.",
       "reason": "hsr-v1 holdout_reveals already fired (trigger on L571). Unit mismatch made dividend floors pass almost any payer and inflated Neff PEGY. Fix at load changes the screen fingerprint; new registration_id required."
+    },
+    {
+      "at": "2026-12-20",
+      "before_data": false,
+      "change": "library_screen.py now writes a slim gzip run_* snapshot aligned with each stamped signals CSV (signal rows only; empty prices) so strategy-book close refresh and newest_screen_run match latest_signals buy tier.",
+      "reason": "P1 chart regression: inventory and complete-names scope followed latest_signals while history run_* lagged the CSV; scoring logic unchanged."
     }
   ],
   "reporting": {
