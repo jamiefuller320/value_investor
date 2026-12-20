@@ -65,6 +65,18 @@ Post-run review in the email bundle feeds Analysis tab themes; clearance policy:
 | `engineering-agent.yml` | Queue / manual | No | No |
 | `ci.yml` / `pages.yml` | Push to `docs/**` on `main`; **also** `email-report.yml` dispatches after dashboard commit (`[skip ci]` blocks push-triggered Pages) | No | No |
 
+**Slot-skip backups (ingest lanes).** `ingest-loop.yml`, the three library ingest
+lanes and `universe-filing-archive-pack.yml` put `schedule` runs in a separate
+`<group>-backup` concurrency group and start with a `backup_guard` job
+(`scripts/schedule_backup_guard.js`). The guard skips the backup (run concludes
+`success`, no work) when a `workflow_dispatch` run created from 15 minutes before
+its cron slot onward concluded `success`, or when a primary run is still active. A
+primary that failed or was cancelled does not suppress its backup. Before this, a backup
+arriving 3–6 hours late sat in the primary's group and superseded the queued
+primary (GitHub keeps one pending run per group): 37 runs lost that way in the
+7 days to 2026-12-20. The heavy job carries a `<group>-work` group so a backup that
+does run, because the primary missed, still waits for any primary run.
+
 ## One-time external cron setup
 
 Two layers:
