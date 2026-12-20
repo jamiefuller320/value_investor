@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -130,7 +131,10 @@ def refresh_dashboard_bundle(
     Uses ``CompanyReport.from_dict`` so Sunday filing-derived EPS / FCF / overlay
     flags survive the weekday rebuild instead of being zeroed.
     """
-    install_gap_fill_sec_companyfacts_refresh_hook()
+    # Ingest-improvement calls this before gap-fill batches; install the full hook
+    # chain (peer manifest scope + SEC/Yahoo refresh) even when library inventory
+    # was not imported in-process.
+    install_gap_fill_peer_manifest_scope_guard()
     bundle_path = Path(bundle_path)
     bundle = read_json(bundle_path)
     if not isinstance(bundle, dict):
@@ -166,6 +170,9 @@ def refresh_dashboard_bundle(
             )
         )
     bundle["reports"] = stamped
+    # Ops freshness uses updated_at before run_at; overlay reconcile should not
+    # leave latest.json looking a week stale after ingest-improvement.
+    bundle["updated_at"] = datetime.now(UTC).isoformat()
     write_json(bundle_path, bundle, compact=True)
     return len(documents)
 
