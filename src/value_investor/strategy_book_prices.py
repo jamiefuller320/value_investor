@@ -31,6 +31,7 @@ from value_investor.sector_gate_chart_members import (
     load_sector_gate_members_by_market,
     sector_pool_reports,
 )
+from value_investor.sector_headwind_gate import market_price_chart_coverage_ranks
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_rules import (
     CLOSES_STATE_NAME,
@@ -53,6 +54,9 @@ from value_investor.strategy_book_signals import (
 
 # One run may download this many names. The rest wait for the next weekday.
 NAMES_PER_RUN = 500
+# Sector-pool rotation must not let one large market spend the whole post-buy cap.
+SECTOR_POOL_MAX_PER_MARKET_PER_RUN = 48
+SECTOR_HEADWIND_GATE_STORE = "sector_headwind_gate.json"
 # Pause between market batches. Tests pass 0.
 PAUSE_SECONDS = 1.0
 SAMPLE_TICKERS = 8
@@ -122,6 +126,87 @@ def _buy_rows(history: Path, session: date) -> dict[str, dict[str, Any]]:
     for ticker, row in screen_rows(payload).items():
         if str(row.get("signal") or "").strip() in BUY_SIGNALS:
             rows[ticker] = row
+    return rows
+
+
+def _sector_pool_order_key(paths: RepoPaths) -> dict[str, float]:
+    """Per-market lowest sector price coverage; lower values sort earlier."""
+    gate_path = paths.data / SECTOR_HEADWIND_GATE_STORE
+    if not gate_path.is_file():
+        return {}
+    try:
+        payload = read_json(gate_path)
+    except (OSError, ValueError, TypeError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    return market_price_chart_coverage_ranks(payload)
+
+
+def _allocate_sector_pool_takes(
+    sector_order: list[dict[str, Any]],
+    *,
+    remaining: int,
+) -> dict[str, list[str]]:
+    """Capped fair share first, then spend leftover budget in the same order."""
+    takes: dict[str, list[str]] = {item["market"]: [] for item in sector_order}
+    budget = max(int(remaining), 0)
+    for item in sector_order:
+        if budget <= 0:
+            break
+        market = item["market"]
+        rotated: list[str] = list(item["rotated"])
+        cap = min(len(rotated), SECTOR_POOL_MAX_PER_MARKET_PER_RUN)
+        take = rotated[: min(cap, budget)]
+        takes[market] = take
+        budget -= len(take)
+    for item in sector_order:
+        if budget <= 0:
+            break
+        market = item["market"]
+        rotated = list(item["rotated"])
+        rest = rotated[len(takes[market]) :]
+        if not rest:
+            continue
+        extra = rest[:budget]
+        takes[market] = [*takes[market], *extra]
+        budget -= len(extra)
+    return takes
+
+
+def _library_inventory_buy_rows(paths: RepoPaths, market: str) -> dict[str, dict[str, Any]]:
+    """Buy-tier rows from the library decision-input inventory (P1 scope).
+
+    ``latest_signals.csv`` can list more buy-tier names than the newest archived
+    ``run_*`` history file exposes to ``newest_screen_run``. The inventory and
+    complete-names scoreboard follow the CSV; close refresh must refresh their
+    charts too or buy-tier charts go stale while the job thinks it is current.
+    """
+    inventory_path = paths.data / "library_decision_input_inventory.json"
+    if not inventory_path.is_file():
+        return {}
+    try:
+        payload = read_json(inventory_path)
+    except (OSError, ValueError, TypeError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    rows: dict[str, dict[str, Any]] = {}
+    for row in payload.get("rows") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("market_id") or "").strip() != market:
+            continue
+        if str(row.get("signal") or "").strip() not in BUY_SIGNALS:
+            continue
+        ticker = str(row.get("ticker") or "").strip().upper()
+        if not ticker:
+            continue
+        rows[ticker] = {
+            "ticker": ticker,
+            "name": str(row.get("name") or ticker),
+            "signal": str(row.get("signal") or ""),
+        }
     return rows
 
 
@@ -285,6 +370,8 @@ def plan_close_refresh(
             continue
         prior = previous_weekday(completed)
         rows = _buy_rows(history_dir_for(paths, market), completed)
+        for ticker, row in _library_inventory_buy_rows(paths, market).items():
+            rows.setdefault(ticker, row)
         wanted = list(rows)
         for ticker in sorted(extras.get(market) or ()):
             if ticker not in rows:
@@ -362,10 +449,17 @@ def plan_close_refresh(
         take_buy = item["buy_due"][:remaining]
         remaining -= len(take_buy)
         takes[item["market"]] = {"buy": take_buy, "sector": []}
-    for item in pending:
-        take_sector = item["rotated"][:remaining]
-        remaining -= len(take_sector)
-        takes[item["market"]]["sector"] = take_sector
+    coverage_rank = _sector_pool_order_key(paths)
+    sector_order = sorted(
+        pending,
+        key=lambda item: (
+            coverage_rank.get(item["market"], 1.0),
+            item["market"],
+        ),
+    )
+    sector_takes = _allocate_sector_pool_takes(sector_order, remaining=remaining)
+    for market, take_sector in sector_takes.items():
+        takes[market]["sector"] = take_sector
 
     for item in pending:
         market = item["market"]
