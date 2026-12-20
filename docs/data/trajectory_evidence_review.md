@@ -1,21 +1,21 @@
 # Trajectory evidence review
 
-Generated: 2026-12-13T10:39:25.353939+00:00
+Generated: 2026-12-20T10:39:48.216349+00:00
 Archive snapshots: 42
 Transition events: 2139
-Boundary watch panel: 79
+Boundary watch panel: 100
 Loser snapshot cards: 78
 
 ## Boundary watch
 
-- Panel count: 79 (core tags only; mean weeks on boundary=7.09)
+- Panel count: 100 (core tags only; mean weeks on boundary=5.9)
 - avoid_recovery_candidate: 2
 - buy_weakening: 2
 - hold_deteriorating: 3
 - hold_improving: 2
-- pre_avoid: 20
-- pre_buy: 35
-- strong_buy_candidate: 17
+- pre_avoid: 27
+- pre_buy: 36
+- strong_buy_candidate: 33
 - timing_wait_on_buy_tier: 2
 
 ## Outcome summary (1-week forward)
