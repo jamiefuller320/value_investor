@@ -183,6 +183,9 @@ jobs:
       - name: Walk the forward book
         env:
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          # Pending-fill memo requests run inside the forward job after the walk
+          # (signal-day / call_coverage only; same weekly_ops cap as ops-monitor).
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY_V2 || secrets.CURSOR_API_KEY }}
         run: |
           set -euo pipefail
           if [ "${DRY_RUN}" = "true" ]; then
