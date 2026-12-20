@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "capital_epoch_id": "cash-limited-ftl-pair-v0",
+  "freeze_marker_id": "cash-limited-ftl-pair-seal-2026-12-20",
+  "cold_start_session": "2026-12-20",
+  "learning_question": "In a cash-limited book that buys every primary buy signal at the same entry and fill sessions as owner-strategy-book-v0, does dropping the 63-session fail-to-launch sale beat keeping it once stuck-cash opportunity cost and recycling into later signals are counted?",
+  "influences_live": false,
+  "observe_only": true,
+  "owner_approved_depart_fixed_stake_v0": "2026-12-20",
+  "sizing": {
+    "stake_formula": "available_cash / (trailing_60_session_mean_signals * 21)",
+    "daily_spend_cap_share": 0.12,
+    "min_stake_units": 10.0,
+    "min_stake_rationale": "10% of fixed-stake v0 (100 units); aligns with paper-fund min notional £10 so fair %-of-notional costs stay decision-grade.",
+    "rank_order": "signal_session fill_session, signal_rank, composite_score, market, ticker",
+    "pseudo_deposit": {
+      "opening": "one_month = trailing_signal_rate * average_stake * 21",
+      "monthly_credit": "trailing_signal_rate * average_stake",
+      "self_funding": "trailing_21_session_exit_proceeds >= month_spend_target"
+    }
+  },
+  "generated_at": "2026-12-20T22:19:57.407485+00:00",
+  "signal_count": 0,
+  "calendar_sessions": 21,
+  "sibling_slots": [
+    1,
+    2
+  ],
+  "book_a": {
+    "exit_column": "primary",
+    "registration_id": "sibling-cash-limited-ftl-primary-v0",
+    "trades_taken": 0,
+    "trades_skipped": 0,
+    "skipped": [],
+    "taken": [],
+    "deposits": [
+      {
+        "session": "2026-12-20",
+        "amount": 9500.0,
+        "kind": "opening_one_month_expected_spend",
+        "trailing_signal_rate": 4.523809523809524,
+        "average_stake": 100
+      }
+    ],
+    "deposits_stopped": false,
+    "metrics": {
+      "time_weighted_return": 0.0,
+      "time_weighted_return_annualised": 0.0,
+      "capital_days_return": null,
+      "idle_cash_share": 0.0,
+      "average_stake": null,
+      "end_nav": 9500.0,
+      "min_stake_units": 10.0
+    }
+  },
+  "book_b": {
+    "exit_column": "ladder_no_deadline",
+    "registration_id": "sibling-cash-limited-ftl-no-deadline-v0",
+    "trades_taken": 0,
+    "trades_skipped": 0,
+    "skipped": [],
+    "taken": [],
+    "deposits": [
+      {
+        "session": "2026-12-20",
+        "amount": 9500.0,
+        "kind": "opening_one_month_expected_spend",
+        "trailing_signal_rate": 4.523809523809524,
+        "average_stake": 100
+      }
+    ],
+    "deposits_stopped": false,
+    "metrics": {
+      "time_weighted_return": 0.0,
+      "time_weighted_return_annualised": 0.0,
+      "capital_days_return": null,
+      "idle_cash_share": 0.0,
+      "average_stake": null,
+      "end_nav": 9500.0,
+      "min_stake_units": 10.0
+    }
+  },
+  "comparison": {
+    "time_weighted_return_a_minus_b": 0.0,
+    "capital_days_return_a_minus_b": null,
+    "idle_cash_share_a_minus_b": 0.0,
+    "average_stake_a_minus_b": null,
+    "sign": "a_minus_b",
+    "book_a_exit": "primary_with_session_63_ftl",
+    "book_b_exit": "ladder_no_deadline"
+  },
+  "ops_doc": "docs/ops/strategy-book-cash-limited-ftl-siblings.md",
+  "registration_paths": {
+    "book_a": "docs/data/strategy_book_sibling_cash_ftl_primary_registration.json",
+    "book_b": "docs/data/strategy_book_sibling_cash_ftl_no_deadline_registration.json"
+  }
+}
