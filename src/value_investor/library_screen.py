@@ -10,6 +10,7 @@ from typing import Any
 
 import pandas as pd
 
+from value_investor.backtest import HISTORY_DIR
 from value_investor.data_library import market_dir
 from value_investor.data_quality import add_data_quality_scores
 from value_investor.library_maintenance import prune_screen_dir
@@ -29,6 +30,51 @@ from value_investor.summary import CompanyReport, build_company_reports
 logger = logging.getLogger(__name__)
 
 DEFAULT_MIN_METRICS_FOR_SCREEN = 25
+
+_LIBRARY_RUN_SNAPSHOT_COLS = (
+    "ticker",
+    "signal",
+    "conviction_score",
+    "data_quality_score",
+    "name",
+    "sector",
+)
+
+
+def _save_library_screen_run_snapshot(
+    screen_dir: Path,
+    *,
+    run_at: datetime,
+    signals: pd.DataFrame,
+) -> Path:
+    """Write ``run_{stamp}.json.gz`` for ``newest_screen_run`` without Yahoo prices.
+
+    Full ``save_run_snapshot`` pulls live quotes for every ticker; library screens
+    run often and the strategy book only needs signal rows here. ``prune_screen_dir``
+    already thins dated ``history/run_*`` artifacts on the same schedule as
+    ``signals_*`` (not unbounded growth).
+    """
+    frame = signals.copy()
+    if "conviction_score" not in frame.columns:
+        if "composite_score" in frame.columns:
+            frame["conviction_score"] = frame["composite_score"]
+        else:
+            frame["conviction_score"] = 0.0
+    if "data_quality_score" not in frame.columns:
+        frame["data_quality_score"] = 0.0
+    for col in _LIBRARY_RUN_SNAPSHOT_COLS:
+        if col not in frame.columns:
+            frame[col] = "" if col in {"ticker", "signal", "name", "sector"} else 0.0
+    signal_rows = frame[list(_LIBRARY_RUN_SNAPSHOT_COLS)].to_dict(orient="records")
+    history_dir = screen_dir / HISTORY_DIR
+    history_dir.mkdir(parents=True, exist_ok=True)
+    stamp = run_at.strftime("%Y%m%d_%H%M%S")
+    payload = {
+        "run_at": run_at.isoformat(),
+        "prices": {},
+        "signals": signal_rows,
+    }
+    return write_json(history_dir / f"run_{stamp}.json", payload, compact=True, compress=True)
 
 
 def effective_min_metrics_for_screen(
@@ -371,6 +417,7 @@ def run_library_screen(
     shortlist.to_csv(screen_dir / "latest_shortlist.csv", index=False)
 
     save_model_snapshot(screen_dir, run_at=run_at, model_results=model_results)
+    _save_library_screen_run_snapshot(screen_dir, run_at=run_at, signals=signals)
     append_signal_history(screen_dir, signals, run_at=run_at)
 
     counts = signals["signal"].value_counts().to_dict() if not signals.empty else {}

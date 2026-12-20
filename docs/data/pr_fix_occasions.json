@@ -6371,6 +6371,25 @@
       "details": {}
     },
     {
+      "id": "prf-20261110-008",
+      "recorded_at": "2026-11-10T10:26:40.246243+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "validate check failed",
+      "pr_number": 1352,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "validate"
+      ],
+      "notes": null,
+      "details": {}
+    },
+    {
       "id": "prf-20261110-004",
       "recorded_at": "2026-11-10T10:27:46.377598+00:00",
       "source": "human_request",
@@ -6388,39 +6407,20 @@
       "details": {}
     },
     {
-      "id": "prf-20261110-005",
-      "recorded_at": "2026-11-10T10:45:08.621536+00:00",
+      "id": "prf-20261110-006",
+      "recorded_at": "2026-11-10T10:30:21.726774+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
-      "failure_reason": "merge_conflict: shared files after #1347 and #1349 merged (registration change_markers, strategy_book_forward loader, ops_monitor, deferred-store IDs)",
-      "pr_number": 1350,
-      "branch": "cursor/forward-refresh-reliability-567c",
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": "e26a9766bc1c79c7d7b3efdc1d22288c58e722b7",
-      "mergeable_state": "CONFLICTING",
-      "failed_check_names": [],
-      "notes": "Resolve by git merge origin/main; ftse-defer rebase-ids renumbered this branch's L699 -> L700 and N262 -> N263 (main's L699 gate-history retention and N262 memo use tracking kept)",
-      "details": {}
-    },
-    {
-      "id": "prf-20261110-008",
-      "recorded_at": "2026-11-10T10:26:40.246243+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "validate check failed",
-      "pr_number": 1352,
+      "failure_reason": "deferred store updated_at timestamp conflict after #1349 merged into main",
+      "pr_number": 1348,
       "branch": null,
       "title": null,
       "url": null,
       "task_id": null,
       "head_sha": null,
       "mergeable_state": null,
-      "failed_check_names": [
-        "validate"
-      ],
-      "notes": null,
+      "failed_check_names": [],
+      "notes": "Took main's timestamp, re-rendered; rebase-ids found no collisions",
       "details": {}
     },
     {
@@ -6462,6 +6462,23 @@
       "details": {}
     },
     {
+      "id": "prf-20261110-005",
+      "recorded_at": "2026-11-10T10:45:08.621536+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "merge_conflict: shared files after #1347 and #1349 merged (registration change_markers, strategy_book_forward loader, ops_monitor, deferred-store IDs)",
+      "pr_number": 1350,
+      "branch": "cursor/forward-refresh-reliability-567c",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": "e26a9766bc1c79c7d7b3efdc1d22288c58e722b7",
+      "mergeable_state": "CONFLICTING",
+      "failed_check_names": [],
+      "notes": "Resolve by git merge origin/main; ftse-defer rebase-ids renumbered this branch's L699 -> L700 and N262 -> N263 (main's L699 gate-history retention and N262 memo use tracking kept)",
+      "details": {}
+    },
+    {
       "id": "prf-20261110-011",
       "recorded_at": "2026-11-10T10:45:33.129464+00:00",
       "source": "human_request",
@@ -6479,40 +6496,6 @@
       "details": {}
     },
     {
-      "id": "prf-20261110-012",
-      "recorded_at": "2026-11-10T11:10:21.400997+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "merge_conflict: ops_monitor collect_ops_findings (_guarded_check wrap on main) and fix-occasion ID collision after #1350 merged",
-      "pr_number": 1352,
-      "branch": "cursor/cold-store-auto-widen-17d1",
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": "CONFLICTING",
-      "failed_check_names": [],
-      "notes": "Took main's _guarded_check block and added check_universe_filing_archive_auto_widen guarded; re-IDed branch occasions prf-20261110-005..008 -> 008..011 (main's 005 kept; avoids #1348's 006/007); deferred store auto-merged, N261 done, check-ids OK",
-      "details": {}
-    },
-    {
-      "id": "prf-20261110-006",
-      "recorded_at": "2026-11-10T10:30:21.726774+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "deferred store updated_at timestamp conflict after #1349 merged into main",
-      "pr_number": 1348,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "Took main's timestamp, re-rendered; rebase-ids found no collisions",
-      "details": {}
-    },
-    {
       "id": "prf-20261110-007",
       "recorded_at": "2026-11-10T11:08:14.831008+00:00",
       "source": "human_request",
@@ -6527,6 +6510,23 @@
       "mergeable_state": "CONFLICTING",
       "failed_check_names": [],
       "notes": "One change_markers array (gate-dating, partial-bar-clip, fund-insufficient-data); rebase-ids renumbered L700->L704, L701->L705, L702->L706 (main's L700 partial-bar kept); branch occasion re-IDed prf-20261110-006",
+      "details": {}
+    },
+    {
+      "id": "prf-20261110-012",
+      "recorded_at": "2026-11-10T11:10:21.400997+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "merge_conflict: ops_monitor collect_ops_findings (_guarded_check wrap on main) and fix-occasion ID collision after #1350 merged",
+      "pr_number": 1352,
+      "branch": "cursor/cold-store-auto-widen-17d1",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": "CONFLICTING",
+      "failed_check_names": [],
+      "notes": "Took main's _guarded_check block and added check_universe_filing_archive_auto_widen guarded; re-IDed branch occasions prf-20261110-005..008 -> 008..011 (main's 005 kept; avoids #1348's 006/007); deferred store auto-merged, N261 done, check-ids OK",
       "details": {}
     },
     {
@@ -7051,6 +7051,25 @@
       "details": {}
     },
     {
+      "id": "prf-20261119-005",
+      "recorded_at": "2026-11-19T21:42:24.697341+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "test shard 3 failed",
+      "pr_number": 1455,
+      "branch": "cursor/stream1-catalogue-explore-447b",
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (3)"
+      ],
+      "notes": null,
+      "details": {}
+    },
+    {
       "id": "prf-20261119-004",
       "recorded_at": "2026-11-19T22:03:52.297819+00:00",
       "source": "human_request",
@@ -7083,25 +7102,6 @@
       "head_sha": null,
       "mergeable_state": null,
       "failed_check_names": [],
-      "notes": null,
-      "details": {}
-    },
-    {
-      "id": "prf-20261119-005",
-      "recorded_at": "2026-11-19T21:42:24.697341+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "test shard 3 failed",
-      "pr_number": 1455,
-      "branch": "cursor/stream1-catalogue-explore-447b",
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "test (3)"
-      ],
       "notes": null,
       "details": {}
     },
@@ -7314,39 +7314,23 @@
       "details": {}
     },
     {
-      "id": "prf-20261125-003",
-      "recorded_at": "2026-11-25T16:25:43.519760+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "PR 1476 conflicted with main after the screen-pin refresh landed",
-      "pr_number": 1476,
-      "branch": "cursor/eng-20261125-03-1de3",
-      "title": null,
-      "url": "https://github.com/jamiefuller320/value_investor/pull/1476",
-      "task_id": "eng-20261125-03",
-      "head_sha": "04f64455919eb83b56f6f95e302d4c767d23dea1",
-      "mergeable_state": "dirty",
-      "failed_check_names": [],
-      "notes": "Kept main's SBRY fixture bridge guard and prf-20261125-001. Renumbered this PR's CI occasion to prf-20261125-002. Feature diff stays filings.py and test_research_filings.py.",
-      "details": {}
-    },
-    {
-      "id": "prf-20261125-004",
-      "recorded_at": "2026-11-25T19:41:22.066886+00:00",
+      "id": "prf-20261125-009",
+      "recorded_at": "2026-11-25T16:24:37.051534+00:00",
       "source": "human_request",
       "kind": "ci_check",
-      "failure_reason": "CI / test (0): committed GOOG post-sale matched_excess drifted from the observe store",
-      "pr_number": 1480,
-      "branch": "cursor/record-memo-calibration-5641",
-      "title": null,
-      "url": "https://github.com/jamiefuller320/value_investor/pull/1480",
+      "failure_reason": "pytest: stored screen figures drifted (test_ftse_gap_scan, test_summary SBRY filing primary)",
+      "pr_number": 1478,
+      "branch": "cursor/tighten-floor-on-thesis-break-edc1",
+      "title": "Queue N279: do not sell a rising thesis break",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1478",
       "task_id": null,
-      "head_sha": "8d43a9681e",
-      "mergeable_state": null,
+      "head_sha": "9d427bbad8e3e995b984670a47250607e229a678",
+      "mergeable_state": "unstable",
       "failed_check_names": [
-        "CI / test (0)"
+        "test (0)",
+        "test (1)"
       ],
-      "notes": "tests/test_strategy_book_post_sale_notes.py::test_committed_notes_match_the_observe_store. Recorded after merging origin/main so the occasion id follows main.",
+      "notes": "James asked to fix and merge. Re-recorded after main also logged the same drift on PR 1479. Renumbered from prf-20261125-004 because main already used that id.",
       "details": {}
     },
     {
@@ -7364,6 +7348,23 @@
       "mergeable_state": "dirty",
       "failed_check_names": [],
       "notes": "PR 1479 landed the same files after the green CI run. Kept N279 and the unpinned screen checks.",
+      "details": {}
+    },
+    {
+      "id": "prf-20261125-003",
+      "recorded_at": "2026-11-25T16:25:43.519760+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "PR 1476 conflicted with main after the screen-pin refresh landed",
+      "pr_number": 1476,
+      "branch": "cursor/eng-20261125-03-1de3",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1476",
+      "task_id": "eng-20261125-03",
+      "head_sha": "04f64455919eb83b56f6f95e302d4c767d23dea1",
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "Kept main's SBRY fixture bridge guard and prf-20261125-001. Renumbered this PR's CI occasion to prf-20261125-002. Feature diff stays filings.py and test_research_filings.py.",
       "details": {}
     },
     {
@@ -7401,6 +7402,25 @@
       "details": {}
     },
     {
+      "id": "prf-20261125-004",
+      "recorded_at": "2026-11-25T19:41:22.066886+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "CI / test (0): committed GOOG post-sale matched_excess drifted from the observe store",
+      "pr_number": 1480,
+      "branch": "cursor/record-memo-calibration-5641",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1480",
+      "task_id": null,
+      "head_sha": "8d43a9681e",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (0)"
+      ],
+      "notes": "tests/test_strategy_book_post_sale_notes.py::test_committed_notes_match_the_observe_store. Recorded after merging origin/main so the occasion id follows main.",
+      "details": {}
+    },
+    {
       "id": "prf-20261125-008",
       "recorded_at": "2026-11-25T19:42:33.721786+00:00",
       "source": "human_request",
@@ -7417,26 +7437,6 @@
         "test (0)"
       ],
       "notes": null,
-      "details": {}
-    },
-    {
-      "id": "prf-20261125-009",
-      "recorded_at": "2026-11-25T16:24:37.051534+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "pytest: stored screen figures drifted (test_ftse_gap_scan, test_summary SBRY filing primary)",
-      "pr_number": 1478,
-      "branch": "cursor/tighten-floor-on-thesis-break-edc1",
-      "title": "Queue N279: do not sell a rising thesis break",
-      "url": "https://github.com/jamiefuller320/value_investor/pull/1478",
-      "task_id": null,
-      "head_sha": "9d427bbad8e3e995b984670a47250607e229a678",
-      "mergeable_state": "unstable",
-      "failed_check_names": [
-        "test (0)",
-        "test (1)"
-      ],
-      "notes": "James asked to fix and merge. Re-recorded after main also logged the same drift on PR 1479. Renumbered from prf-20261125-004 because main already used that id.",
       "details": {}
     },
     {
@@ -8345,6 +8345,25 @@
       "details": {}
     },
     {
+      "id": "prf-20261210-007",
+      "recorded_at": "2026-12-10T07:54:04.849706+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "Stale test asserted empty L702 shadow manifest; scheduled job imported 3 pairs (main red too)",
+      "pr_number": 1571,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (2)"
+      ],
+      "notes": "Re-id from prf-20261210-001 after that id was already used on main for PR 1569.",
+      "details": {}
+    },
+    {
       "id": "prf-20261210-004",
       "recorded_at": "2026-12-10T08:15:26.562167+00:00",
       "source": "human_request",
@@ -8398,6 +8417,23 @@
       "details": {}
     },
     {
+      "id": "prf-20261211-003",
+      "recorded_at": "2026-12-11T21:21:29.354945+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "Merge conflict: pr_fix_occasions id collision and superseded shadow-manifest test",
+      "pr_number": 1572,
+      "branch": "cursor/shadow-manifest-test-5ced",
+      "title": "Fix stale L702 shadow manifest test now that pairs are imported",
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1572",
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": "dirty",
+      "failed_check_names": [],
+      "notes": "Kept main's test_committed_manifest_keeps_the_scaled_rule, which already accepts imported pairs. Re-id'd this branch's PR 1571 occasion off the colliding prf-20261210-001. Re-id after #1574 took prf-20261211-001.",
+      "details": {}
+    },
+    {
       "id": "prf-20261211-001",
       "recorded_at": "2026-12-11T21:22:40.813404+00:00",
       "source": "human_request",
@@ -8434,42 +8470,6 @@
         "engineering-path-guard"
       ],
       "notes": "Outside allowed_paths: docs/data/companies_house_numbers.json, docs/deferred-ideas.json, docs/deferred-review.md, tests/test_ftse_gap_scan.py. Expand the task allowlist.",
-      "details": {}
-    },
-    {
-      "id": "prf-20261210-007",
-      "recorded_at": "2026-12-10T07:54:04.849706+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "Stale test asserted empty L702 shadow manifest; scheduled job imported 3 pairs (main red too)",
-      "pr_number": 1571,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "test (2)"
-      ],
-      "notes": "Re-id from prf-20261210-001 after that id was already used on main for PR 1569.",
-      "details": {}
-    },
-    {
-      "id": "prf-20261211-003",
-      "recorded_at": "2026-12-11T21:21:29.354945+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "Merge conflict: pr_fix_occasions id collision and superseded shadow-manifest test",
-      "pr_number": 1572,
-      "branch": "cursor/shadow-manifest-test-5ced",
-      "title": "Fix stale L702 shadow manifest test now that pairs are imported",
-      "url": "https://github.com/jamiefuller320/value_investor/pull/1572",
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": "dirty",
-      "failed_check_names": [],
-      "notes": "Kept main's test_committed_manifest_keeps_the_scaled_rule, which already accepts imported pairs. Re-id'd this branch's PR 1571 occasion off the colliding prf-20261210-001. Re-id after #1574 took prf-20261211-001.",
       "details": {}
     },
     {
@@ -8668,6 +8668,25 @@
       "details": {}
     },
     {
+      "id": "prf-20261218-006",
+      "recorded_at": "2026-12-18T12:33:19.304870+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "docs write guard: MONY.L screen_run_manifest",
+      "pr_number": 1604,
+      "branch": "cursor/mony-manifest-write-guard-2809",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1604",
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (2)"
+      ],
+      "notes": "Same failure on main run 50288140903. Peer-manifest fallback wrote docs/data/research. Also blocked #1603.",
+      "details": {}
+    },
+    {
       "id": "prf-20261218-002",
       "recorded_at": "2026-12-18T12:40:12.214436+00:00",
       "source": "human_request",
@@ -8741,25 +8760,6 @@
         "CI / test (2)"
       ],
       "notes": null,
-      "details": {}
-    },
-    {
-      "id": "prf-20261218-006",
-      "recorded_at": "2026-12-18T12:33:19.304870+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "docs write guard: MONY.L screen_run_manifest",
-      "pr_number": 1604,
-      "branch": "cursor/mony-manifest-write-guard-2809",
-      "title": null,
-      "url": "https://github.com/jamiefuller320/value_investor/pull/1604",
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "test (2)"
-      ],
-      "notes": "Same failure on main run 50288140903. Peer-manifest fallback wrote docs/data/research. Also blocked #1603.",
       "details": {}
     },
     {
@@ -8926,25 +8926,6 @@
       "details": {}
     },
     {
-      "id": "prf-20261220-001",
-      "recorded_at": "2026-12-20T09:01:21.068010+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "hunter-fix reverted intended eng-20261219-07 ingest_gap_closure change",
-      "pr_number": 1629,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "hunter-merge-gate"
-      ],
-      "notes": "Restore feat commit 8e7cb83; empty diff after hunter-fix; merge conflict in pr_fix_occasions",
-      "details": {}
-    },
-    {
       "id": "prf-20261220-002",
       "recorded_at": "2026-12-20T09:00:58.851067+00:00",
       "source": "human_request",
@@ -8963,6 +8944,25 @@
         "test (3)"
       ],
       "notes": null,
+      "details": {}
+    },
+    {
+      "id": "prf-20261220-001",
+      "recorded_at": "2026-12-20T09:01:21.068010+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "hunter-fix reverted intended eng-20261219-07 ingest_gap_closure change",
+      "pr_number": 1629,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "hunter-merge-gate"
+      ],
+      "notes": "Restore feat commit 8e7cb83; empty diff after hunter-fix; merge conflict in pr_fix_occasions",
       "details": {}
     },
     {
@@ -9085,12 +9085,12 @@
       "details": {}
     },
     {
-      "id": "prf-20261220-009",
-      "recorded_at": "2026-12-20T16:30:38.174581+00:00",
+      "id": "prf-20261220-010",
+      "recorded_at": "2026-12-20T16:21:49.880659+00:00",
       "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "deferred-ideas ID guard: idea L761 missing on base",
-      "pr_number": 1637,
+      "kind": "merge_conflict",
+      "failure_reason": "catalogue explorer batch after main merge during PR 1636",
+      "pr_number": 1636,
       "branch": null,
       "title": null,
       "url": null,
@@ -9102,12 +9102,12 @@
       "details": {}
     },
     {
-      "id": "prf-20261220-010",
-      "recorded_at": "2026-12-20T16:21:49.880659+00:00",
+      "id": "prf-20261220-009",
+      "recorded_at": "2026-12-20T16:30:38.174581+00:00",
       "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "catalogue explorer batch after main merge during PR 1636",
-      "pr_number": 1636,
+      "kind": "ci_check",
+      "failure_reason": "deferred-ideas ID guard: idea L761 missing on base",
+      "pr_number": 1637,
       "branch": null,
       "title": null,
       "url": null,
