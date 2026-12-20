@@ -476,6 +476,10 @@ budget skips. This check does not repeat the missed-run title. The two checks
 together cover the registration's "memo share or the job has not run" line
 without firing the same title twice for one missed run.
 
+When `forward_live` is true, each forward slot also runs `run_pending_fill_memo_pass`
+after the walk so a signal seen on refreshed charts can still receive a memo
+before its fill close (see [strategy-book-memo-job.md](strategy-book-memo-job.md)).
+
 ## Writers
 
 `strategy-book-forward.yml` owns, and email-report excludes:
