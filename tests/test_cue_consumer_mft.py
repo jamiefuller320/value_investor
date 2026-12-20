@@ -444,7 +444,7 @@ def test_refresh_persists_stores_and_findings(tmp_path: Path):
     assert (tmp_path / "cue_consumer_mft_registration.json").is_file()
     assert (tmp_path / "cue_consumer_mft_start_gate.json").is_file()
 
-    findings = ops_findings_from_cue_consumer_mft(payload)
+    findings = ops_findings_from_cue_consumer_mft(payload, data_dir=tmp_path)
     assert findings
     assert all(f["auto_fixable"] is False for f in findings)
     assert any("Cue-consumer MFT lab refreshed" == f["title"] for f in findings)

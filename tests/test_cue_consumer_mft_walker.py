@@ -140,7 +140,7 @@ def test_gated_walker_when_start_gate_blocks(tmp_path: Path):
     assert payload["episode_walker"]["status"] == "gated"
     assert payload["open_lab_episodes"] == 0
     assert payload["observe_shadow_pass"]["fills"] is False
-    findings = ops_findings_from_cue_consumer_mft(payload)
+    findings = ops_findings_from_cue_consumer_mft(payload, data_dir=tmp_path)
     assert not any(f["title"] == WALKER_FINDING_TITLE for f in findings)
 
 
@@ -225,7 +225,7 @@ def test_refresh_runs_walker_when_eligible(tmp_path: Path):
     assert store["open_episodes_sample"]
     assert store["open_episodes_sample"][0]["evidence"]["pit_ok"] is True
 
-    findings = ops_findings_from_cue_consumer_mft(payload)
+    findings = ops_findings_from_cue_consumer_mft(payload, data_dir=tmp_path)
     assert any(f["title"] == WALKER_FINDING_TITLE for f in findings)
     assert all(f["auto_fixable"] is False for f in findings)
 
