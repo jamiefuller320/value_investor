@@ -275,12 +275,19 @@ def enforce_dividend_yield_family_in_snapshot(
             _hydrate_fcf_bundle_from_basis_registry(dict(fcf_raw)),
         )
         updated = surface_primary_fcf_on_overlay_record(updated, fcf_bundle=hydrated)
+    from value_investor.scoring.dividend_sustainability_overlay import (
+        enforce_dividend_filing_headline_reconciliation_in_snapshot,
+    )
+
     if not dividend_yield_family_fcf_basis_suppressed(
         ticker=str(updated.get("ticker") or ""),
         row=updated,
         output_dir=output_dir,
     ):
-        return updated
+        return enforce_dividend_filing_headline_reconciliation_in_snapshot(
+            updated,
+            output_dir=output_dir,
+        )
     screen_signal = str(updated.get("signal") or "hold")
     existing_adjusted = updated.get("adjusted_signal")
     existing_adjusted_str = (
