@@ -1,0 +1,44 @@
+name: CI committed data invariants
+
+# Lean daily pass over committed docs/data invariants that PR CI skips when
+# dashboard jobs commit with [skip ci]. Primary: cron-job.org daily
+# workflow_dispatch; GitHub schedule is backup. See docs/ops/ops-monitor.md.
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-data-invariants
+  cancel-in-progress: false
+
+jobs:
+  invariants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package + test deps
+        run: pip install -e ".[dev]"
+
+      - name: Check committed data JSON integrity
+        run: python3 scripts/check_committed_data_json.py
+
+      - name: Committed data invariant tests
+        run: |
+          set -euo pipefail
+          /usr/bin/time -f 'elapsed_sec=%e' pytest -q -m committed_data --durations=5
+
+      - name: Invariant assessment (CLI)
+        run: ftse-committed-data-invariants check --json

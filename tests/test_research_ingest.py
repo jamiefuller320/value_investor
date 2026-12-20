@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from value_investor.research.ingest import _strip_html, ingest_research_sources, merge_news_articles
 
 
@@ -372,6 +374,7 @@ def test_attach_filing_interim_financials_when_yahoo_quarterlies_empty(tmp_path:
     assert (tmp_path / "filing_interim_financials.json").is_file()
 
 
+@pytest.mark.committed_data
 def test_research_index_cohesion_matches_committed_verdict_count_in_repo():
     """CI: committed verdict memos must appear in latest.json research[] (eng-20261025-05)."""
     from pathlib import Path
@@ -385,6 +388,7 @@ def test_research_index_cohesion_matches_committed_verdict_count_in_repo():
     assert metrics["committed_with_verdict"] > 0
 
 
+@pytest.mark.committed_data
 def test_research_overlay_cohesion_wires_in_universe_committed_verdicts_in_repo():
     """CI: every in-universe committed verdict must bind to latest.json reports[] (eng-20261028-04)."""
     from pathlib import Path
@@ -399,6 +403,7 @@ def test_research_overlay_cohesion_wires_in_universe_committed_verdicts_in_repo(
     assert metrics["buy_tier_wired_count"] <= metrics["buy_tier_count"]
 
 
+@pytest.mark.committed_data
 def test_research_publish_triangle_cohesive_in_repo():
     """eng-20261213-04: committed, research[] index, and reports[] overlay must agree."""
     from pathlib import Path

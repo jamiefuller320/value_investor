@@ -53,6 +53,7 @@ Post-run review in the email bundle feeds Analysis tab themes; clearance policy:
 | `project-traffic.yml` | External **primary** | Weekdays `30 12 * * 1-5` + `30 17 * * 1-5` → `project-traffic.yml` | Weekdays 12:30 + 17:30 |
 | `gha-secret-hygiene.yml` | External **primary** | `20 6 * * *` → `gha-secret-hygiene.yml` (skips if no merges / workflow touches in 36h) | Daily 06:20 |
 | `ci-main-nightly.yml` | External **primary** | `30 7 * * *` → `ci-main-nightly.yml` | Daily 07:30 |
+| `ci-data-invariants.yml` | External **primary** | `15 6 * * *` → `ci-data-invariants.yml` | Daily 06:15 |
 | `data-backup.yml` | External **primary** | `30 12 * * 0` → `data-backup.yml` | Sun 12:30 (after email) |
 | `engineering-queue.yml` | External **primary** | `15 * * * 1-5` → `engineering-queue.yml` (hourly :15 UTC) | Hourly weekdays (backup) |
 | `dashboard-bridge.yml` | External **primary** | Every day every **10m** (`0/10/20/30/40/50` × all hours; `wdays` `[-1]`) → `dashboard-bridge.yml` | `*/10 * * * *` (backup; often drifts hours) |
