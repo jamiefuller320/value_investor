@@ -284,6 +284,8 @@ def test_ops_monitor_commit_optional_includes_observe_instrument_stores() -> Non
     assert "strategy_book_memo_log.jsonl" in optional_line
     assert "strategy_book_memo_job.json" in optional_line
     assert "strategy_book_review_queue.json" in optional_line
+    assert "strategy_book_review_pack.json" in optional_line
+    assert "strategy-book-version-review-*-pack.generated.md" in optional_line
     assert "strategy_book_post_sale_notes.json" in optional_line
     assert "strategy_book_post_exit_counterfactual.json" in optional_line
     assert "strategy_book_review_labels.json" in optional_line

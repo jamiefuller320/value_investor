@@ -1,46 +1,15 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-14T07:44:30.714695+00:00",
+    "local_time": "2026-12-20T08:21:52.512413+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-14T08:00:00+00:00",
-    "settle_at": "2026-12-14T09:15:00+00:00",
+    "market_open_at": "2026-12-20T08:00:00+00:00",
+    "settle_at": "2026-12-20T09:15:00+00:00",
     "can_act": false,
-    "reason": "before market open"
+    "reason": "waiting for open settle (75 min after 08:00 Europe/London)"
   },
-  "trades": [
-    {
-      "id": "01cdccca-de3d-4ccf-a575-6ae1780c417e",
-      "fund_id": "3dac62e6-d20e-4e03-9467-f9858b18e921",
-      "acted_at": "2026-12-14T07:44:30.714695+00:00",
-      "ticker": "SGO.PA",
-      "side": "buy",
-      "sizing_mode": "cash",
-      "shares": 1.117478,
-      "price": 74.56,
-      "gross": 83.32,
-      "cost": 0.02,
-      "net_cash": -83.34,
-      "note": "Automated buy",
-      "name": "Compagnie de Saint-Gobain S.A."
-    },
-    {
-      "id": "5ff72153-341b-4066-a8ab-1f2563cbc1da",
-      "fund_id": "3dac62e6-d20e-4e03-9467-f9858b18e921",
-      "acted_at": "2026-12-14T07:44:30.714695+00:00",
-      "ticker": "VIE.PA",
-      "side": "buy",
-      "sizing_mode": "cash",
-      "shares": 2.185216,
-      "price": 35.96,
-      "gross": 78.58,
-      "cost": 0.02,
-      "net_cash": -78.6,
-      "note": "Automated buy",
-      "name": "Veolia Environnement SA"
-    }
-  ],
+  "trades": [],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -54,8 +23,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1083.38,
-    "cash": -0.0,
+    "nav": 1076.73,
+    "cash": 0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -67,132 +36,159 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 83.34,
+    "target_sleeve_value": 89.73,
     "targets": [
       {
         "ticker": "TTE.PA",
         "name": "TotalEnergies SE",
         "signal": "strong_buy",
-        "conviction_score": 0.8019000000000001,
-        "price": 76.13
-      },
-      {
-        "ticker": "DG.PA",
-        "name": "Vinci SA",
-        "signal": "strong_buy",
-        "conviction_score": 0.769,
-        "price": 118.7
+        "conviction_score": 0.8103,
+        "price": 76.57
       },
       {
         "ticker": "FGR.PA",
         "name": "Eiffage SA",
         "signal": "strong_buy",
         "conviction_score": 0.7412000000000001,
-        "price": 111.1
+        "price": 112.35
       },
       {
         "ticker": "URW.PA",
         "name": "Unibail-Rodamco-Westfield SE",
         "signal": "buy",
-        "conviction_score": 0.7256,
-        "price": 94.68
+        "conviction_score": 0.7111000000000001,
+        "price": 95.24
       },
       {
         "ticker": "CAP.PA",
         "name": "Capgemini SE",
         "signal": "strong_buy",
         "conviction_score": 0.6267,
-        "price": 124.95
-      },
-      {
-        "ticker": "SGO.PA",
-        "name": "Compagnie de Saint-Gobain S.A.",
-        "signal": "buy",
-        "conviction_score": 0.5836,
-        "price": 74.56
+        "price": 127.9
       },
       {
         "ticker": "MC.PA",
         "name": "LVMH Mo\u00ebt Hennessy - Louis Vuitton, Soci\u00e9t\u00e9 Europ\u00e9enne",
         "signal": "buy",
         "conviction_score": 0.5633,
-        "price": 388.0
+        "price": 368.05
       },
       {
         "ticker": "ORA.PA",
         "name": "Orange S.A.",
         "signal": "strong_buy",
-        "conviction_score": 0.5590449999999999,
-        "price": 15.825
+        "conviction_score": 0.543745,
+        "price": 16.88
       },
       {
         "ticker": "VIE.PA",
         "name": "Veolia Environnement SA",
         "signal": "buy",
         "conviction_score": 0.524,
-        "price": 35.96
-      },
-      {
-        "ticker": "CA.PA",
-        "name": "Carrefour SA",
-        "signal": "strong_buy",
-        "conviction_score": 0.5212,
-        "price": 13.55
+        "price": 35.86
       },
       {
         "ticker": "PUB.PA",
         "name": "Publicis Groupe S.A.",
         "signal": "buy",
-        "conviction_score": 0.4952,
-        "price": 105.6
+        "conviction_score": 0.5044000000000001,
+        "price": 101.7
+      },
+      {
+        "ticker": "CA.PA",
+        "name": "Carrefour SA",
+        "signal": "strong_buy",
+        "conviction_score": 0.44301999999999997,
+        "price": 13.085
       },
       {
         "ticker": "EN.PA",
         "name": "Bouygues SA",
         "signal": "buy",
-        "conviction_score": 0.4593,
-        "price": 45.64
+        "conviction_score": 0.4393,
+        "price": 46.84
+      },
+      {
+        "ticker": "SGO.PA",
+        "name": "Compagnie de Saint-Gobain S.A.",
+        "signal": "strong_buy",
+        "conviction_score": 0.4002,
+        "price": 71.12
       },
       {
         "ticker": "RI.PA",
         "name": "Pernod Ricard SA",
         "signal": "buy",
         "conviction_score": 0.315605,
-        "price": 71.12
+        "price": 68.4
       }
     ],
-    "anticipated_exits": [],
+    "anticipated_exits": [
+      {
+        "action": "sell",
+        "ticker": "DG.PA",
+        "name": "Vinci SA",
+        "reason": "No longer in the top conviction target set",
+        "shares": 0.702105,
+        "price": 117.4,
+        "value": 82.43
+      }
+    ],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [],
+    "anticipated_buys": [
+      {
+        "action": "buy",
+        "ticker": "MC.PA",
+        "name": "LVMH Mo\u00ebt Hennessy - Louis Vuitton, Soci\u00e9t\u00e9 Europ\u00e9enne",
+        "reason": "Top-up to equal weight",
+        "value": 10.67,
+        "price": 368.05,
+        "target_value": 89.73,
+        "conviction_score": 0.5633,
+        "signal": "buy"
+      },
+      {
+        "action": "buy",
+        "ticker": "VIE.PA",
+        "name": "Veolia Environnement SA",
+        "reason": "Top-up to equal weight",
+        "value": 11.36,
+        "price": 35.86,
+        "target_value": 89.73,
+        "conviction_score": 0.524,
+        "signal": "buy"
+      },
+      {
+        "action": "buy",
+        "ticker": "SGO.PA",
+        "name": "Compagnie de Saint-Gobain S.A.",
+        "reason": "Top-up to equal weight",
+        "value": 10.25,
+        "price": 71.12,
+        "target_value": 89.73,
+        "conviction_score": 0.4002,
+        "signal": "strong_buy"
+      }
+    ],
     "anticipated_holds": [
       {
         "action": "hold",
         "ticker": "TTE.PA",
         "name": "TotalEnergies SE",
-        "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
-        "conviction_score": 0.8019000000000001,
-        "signal": "strong_buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "DG.PA",
-        "name": "Vinci SA",
-        "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
-        "conviction_score": 0.769,
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 83.82,
+        "target_value": 89.73,
+        "conviction_score": 0.8103,
         "signal": "strong_buy"
       },
       {
         "action": "hold",
         "ticker": "FGR.PA",
         "name": "Eiffage SA",
-        "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 84.28,
+        "target_value": 89.73,
         "conviction_score": 0.7412000000000001,
         "signal": "strong_buy"
       },
@@ -200,94 +196,82 @@
         "action": "hold",
         "ticker": "URW.PA",
         "name": "Unibail-Rodamco-Westfield SE",
-        "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
-        "conviction_score": 0.7256,
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 83.83,
+        "target_value": 89.73,
+        "conviction_score": 0.7111000000000001,
         "signal": "buy"
       },
       {
         "action": "hold",
-        "ticker": "SGO.PA",
-        "name": "Compagnie de Saint-Gobain S.A.",
+        "ticker": "CAP.PA",
+        "name": "Capgemini SE",
         "reason": "Already near equal-weight target",
-        "value": 83.32,
-        "target_value": 83.34,
-        "conviction_score": 0.5836,
-        "signal": "buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "MC.PA",
-        "name": "LVMH Mo\u00ebt Hennessy - Louis Vuitton, Soci\u00e9t\u00e9 Europ\u00e9enne",
-        "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
-        "conviction_score": 0.5633,
-        "signal": "buy"
+        "value": 90.17,
+        "target_value": 89.73,
+        "conviction_score": 0.6267,
+        "signal": "strong_buy"
       },
       {
         "action": "hold",
         "ticker": "ORA.PA",
         "name": "Orange S.A.",
         "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
-        "conviction_score": 0.5590449999999999,
-        "signal": "strong_buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "CA.PA",
-        "name": "Carrefour SA",
-        "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
-        "conviction_score": 0.5212,
+        "value": 88.89,
+        "target_value": 89.73,
+        "conviction_score": 0.543745,
         "signal": "strong_buy"
       },
       {
         "action": "hold",
         "ticker": "PUB.PA",
         "name": "Publicis Groupe S.A.",
-        "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
-        "conviction_score": 0.4952,
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 80.26,
+        "target_value": 89.73,
+        "conviction_score": 0.5044000000000001,
         "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "CA.PA",
+        "name": "Carrefour SA",
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 80.48,
+        "target_value": 89.73,
+        "conviction_score": 0.44301999999999997,
+        "signal": "strong_buy"
       },
       {
         "action": "hold",
         "ticker": "EN.PA",
         "name": "Bouygues SA",
-        "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
-        "conviction_score": 0.4593,
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 85.53,
+        "target_value": 89.73,
+        "conviction_score": 0.4393,
         "signal": "buy"
       },
       {
         "action": "hold",
         "ticker": "RI.PA",
         "name": "Pernod Ricard SA",
-        "reason": "Already near equal-weight target",
-        "value": 83.34,
-        "target_value": 83.34,
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 80.15,
+        "target_value": 89.73,
         "conviction_score": 0.315605,
         "signal": "buy"
       }
     ],
-    "skipped": [
-      {
-        "ticker": "VIE.PA",
-        "name": "Veolia Environnement SA",
-        "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 83.34,
-        "conviction_score": 0.524,
-        "signal": "buy"
-      }
-    ],
+    "skipped": [],
     "waitlisted": [
+      {
+        "ticker": "DG.PA",
+        "name": "Vinci SA",
+        "signal": "strong_buy",
+        "conviction_score": 0.769,
+        "reason": "timing_signal=wait \u2014 skipped until timing improves"
+      },
       {
         "ticker": "SAN.PA",
         "name": "Sanofi",
@@ -296,19 +280,19 @@
         "reason": "timing_signal=wait \u2014 skipped until timing improves"
       }
     ],
-    "summary": "Next rebalance would target 13 equal-weight sleeve(s); leave 11 near-target holding(s)."
+    "summary": "Next rebalance would target 12 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 3 buy(s); leave 9 near-target holding(s)."
   },
   "alerts": [
     {
       "ticker": "DG.PA",
       "name": "Vinci SA",
       "source": "paper",
-      "severity": "info",
-      "message": "No stop/target breach; continue monitoring",
-      "mark": 118.7,
+      "severity": "watch",
+      "message": "Technical timing is wait \u2014 avoid adding size",
+      "mark": 117.4,
       "stop_loss": null,
       "take_profit": null,
-      "timing_signal": "neutral"
+      "timing_signal": "wait"
     },
     {
       "ticker": "TTE.PA",
@@ -316,7 +300,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 76.13,
+      "mark": 76.57,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -327,7 +311,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 15.825,
+      "mark": 16.88,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -338,7 +322,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 94.68,
+      "mark": 95.24,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -349,7 +333,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 388.0,
+      "mark": 368.05,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -360,7 +344,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 45.64,
+      "mark": 46.84,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -370,8 +354,8 @@
       "name": "Carrefour SA",
       "source": "paper",
       "severity": "watch",
-      "message": "Underwater \u2014 re-check hypothesis: research verdict neutral; still strong_buy",
-      "mark": 13.55,
+      "message": "Underwater \u2014 re-check hypothesis: research verdict caution; still strong_buy",
+      "mark": 13.085,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -382,7 +366,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 111.1,
+      "mark": 112.35,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -393,7 +377,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 105.6,
+      "mark": 101.7,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -404,7 +388,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 124.95,
+      "mark": 127.9,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -415,7 +399,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 71.12,
+      "mark": 68.4,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -426,7 +410,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 74.56,
+      "mark": 71.12,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -437,7 +421,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 35.96,
+      "mark": 35.86,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -458,7 +442,7 @@
       "id": "3dac62e6-d20e-4e03-9467-f9858b18e921",
       "created_at": "2026-09-25T07:28:44.365633+00:00"
     },
-    "cash": -0.0,
+    "cash": 0.0,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
@@ -3694,22 +3678,104 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-15T12:04:49.172842+00:00",
+        "portfolio_value": 1083.38,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 13,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-16T14:18:21.740607+00:00",
+        "portfolio_value": 1083.38,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 13,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-17T14:18:35.583646+00:00",
+        "portfolio_value": 1083.38,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 13,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-18T14:18:26.478385+00:00",
+        "portfolio_value": 1083.38,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 13,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-20T08:21:52.512413+00:00",
+        "portfolio_value": 1076.73,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 13,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-14T07:44:30.714695+00:00",
+    "last_mark_at": "2026-12-20T08:21:52.512413+00:00",
     "rebalance_state": {
-      "exit_streak": {},
+      "exit_streak": {
+        "DG.PA": 1
+      },
       "reentry_cooldown": {}
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (2 trade(s)).",
+  "note": "Rebalanced after open settle (0 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "cac40",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-14T07:44:30.724476+00:00",
+    "generated_at": "2026-12-20T08:21:52.522052+00:00",
     "observe_only": true,
     "open_count": 12,
     "closed_count": 0,
@@ -3783,12 +3849,12 @@
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
     "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 0
+    "checkpoints_added_this_pass": 4
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-14T07:44:30.725915+00:00",
+    "generated_at": "2026-12-20T08:21:52.523223+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -3842,27 +3908,28 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 11,
+      "hold_closed_count": 12,
       "swap_closed_count": 0,
-      "hold_with_data_quality_count": 20,
+      "hold_with_data_quality_count": 22,
       "gaps": [
-        "hold_recovery closed episodes=11 (target >=15)",
+        "hold_recovery closed episodes=12 (target >=15)",
         "swap_rotation closed rotations=0 (target >=10)"
       ],
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
     },
     "hold_recovery": {
       "open": {
-        "count": 10,
-        "recovered_to_breakeven": 9,
+        "count": 11,
+        "recovered_to_breakeven": 8,
         "close_reasons": {
-          "open": 10
+          "open": 11
         }
       },
       "closed": {
-        "count": 11,
-        "recovered_to_breakeven": 10,
+        "count": 12,
+        "recovered_to_breakeven": 11,
         "close_reasons": {
+          "recovered_max_window": 1,
           "sold_while_recovered": 10,
           "sold_while_underwater": 1
         }
@@ -3881,12 +3948,12 @@
     },
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
-      "hold_episodes": 0,
+      "hold_episodes": 2,
       "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 0,
-      "swap_rotations": 0
+      "hold_episodes": 4,
+      "swap_rotations": 2
     }
   },
   "hypothesis_integrity": {
@@ -3894,8 +3961,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-12-14T07:44:30.728234+00:00",
-    "as_of": "2026-12-14T07:44:30.714695+00:00",
+    "updated_at": "2026-12-20T08:21:52.525219+00:00",
+    "as_of": "2026-12-20T08:21:52.512413+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -3919,7 +3986,7 @@
       "holding_count": 13,
       "loser_count": 1,
       "loser_share": 0.0769,
-      "loser_nav_share": 0.0769,
+      "loser_nav_share": 0.0747,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
@@ -3954,132 +4021,12 @@
         "recommended_action": "watch_review",
         "underwater": true,
         "deep_underwater": false,
-        "unrealized_pct": -0.0713,
-        "mark": 13.55,
+        "unrealized_pct": -0.1032,
+        "mark": 13.085,
         "avg_cost": 14.5908,
         "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.5212,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "dividend",
-          "risk"
-        ],
-        "failed_families": [
-          "quality",
-          "garp"
-        ],
-        "research_verdict": "neutral",
-        "reasons": [
-          "research verdict neutral",
-          "still strong_buy",
-          "cheapness family still passes"
-        ],
-        "intact_reasons": [
-          "still strong_buy",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 52%"
-        ],
-        "weaken_reasons": [
-          "research verdict neutral"
-        ],
-        "broken_reasons": []
-      },
-      {
-        "ticker": "TTE.PA",
-        "name": "TotalEnergies SE",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": -0.0469,
-        "mark": 76.13,
-        "avg_cost": 79.8803,
-        "signal": "strong_buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.8019,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "still strong_buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 80%"
-        ],
-        "intact_reasons": [
-          "still strong_buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 80%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
-      },
-      {
-        "ticker": "CAP.PA",
-        "name": "Capgemini SE",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": -0.0185,
-        "mark": 124.95,
-        "avg_cost": 127.3019,
-        "signal": "strong_buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.6267,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "risk"
-        ],
-        "failed_families": [
-          "garp"
-        ],
-        "research_verdict": "neutral",
-        "reasons": [
-          "research verdict neutral",
-          "still strong_buy",
-          "cheapness family still passes"
-        ],
-        "intact_reasons": [
-          "still strong_buy",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 63%"
-        ],
-        "weaken_reasons": [
-          "research verdict neutral"
-        ],
-        "broken_reasons": []
-      },
-      {
-        "ticker": "RI.PA",
-        "name": "Pernod Ricard SA",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": -0.0023,
-        "mark": 71.12,
-        "avg_cost": 71.2809,
-        "signal": "buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.3156,
+        "conviction_score": 0.443,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -4093,18 +4040,17 @@
         "research_verdict": "caution",
         "reasons": [
           "research verdict caution",
-          "conviction 32% below intact floor",
-          "still buy",
+          "still strong_buy",
           "cheapness family still passes"
         ],
         "intact_reasons": [
-          "still buy",
+          "still strong_buy",
           "cheapness family still passes",
-          "data_quality 1.00"
+          "data_quality 1.00",
+          "conviction 44%"
         ],
         "weaken_reasons": [
-          "research verdict caution",
-          "conviction 32% below intact floor"
+          "research verdict caution"
         ],
         "broken_reasons": []
       },
@@ -4115,12 +4061,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0,
-        "mark": 74.56,
+        "unrealized_pct": -0.0461,
+        "mark": 71.12,
         "avg_cost": 74.56,
-        "signal": "buy",
+        "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.5836,
+        "conviction_score": 0.4002,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -4133,59 +4079,18 @@
         ],
         "research_verdict": "accumulate",
         "reasons": [
-          "still buy",
+          "still strong_buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 58%"
+          "conviction 40%"
         ],
         "intact_reasons": [
-          "still buy",
+          "still strong_buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 58%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
-      },
-      {
-        "ticker": "VIE.PA",
-        "name": "Veolia Environnement SA",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0,
-        "mark": 35.96,
-        "avg_cost": 35.96,
-        "signal": "buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.524,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "risk"
-        ],
-        "failed_families": [
-          "garp"
-        ],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 52%"
-        ],
-        "intact_reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 52%"
+          "conviction 40%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -4197,8 +4102,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0059,
-        "mark": 388.0,
+        "unrealized_pct": -0.0458,
+        "mark": 368.05,
         "avg_cost": 385.7178,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -4232,18 +4137,99 @@
         "broken_reasons": []
       },
       {
+        "ticker": "TTE.PA",
+        "name": "TotalEnergies SE",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": -0.0414,
+        "mark": 76.57,
+        "avg_cost": 79.8803,
+        "signal": "strong_buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.8103,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "garp",
+          "risk"
+        ],
+        "failed_families": [],
+        "research_verdict": "accumulate",
+        "reasons": [
+          "still strong_buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 81%"
+        ],
+        "intact_reasons": [
+          "still strong_buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 81%"
+        ],
+        "weaken_reasons": [],
+        "broken_reasons": []
+      },
+      {
+        "ticker": "RI.PA",
+        "name": "Pernod Ricard SA",
+        "thesis_status": "weakening",
+        "recommended_action": "watch_review",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": -0.0404,
+        "mark": 68.4,
+        "avg_cost": 71.2809,
+        "signal": "buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.3156,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "dividend",
+          "risk"
+        ],
+        "failed_families": [
+          "quality",
+          "garp"
+        ],
+        "research_verdict": "caution",
+        "reasons": [
+          "research verdict caution",
+          "conviction 32% below intact floor",
+          "still buy",
+          "cheapness family still passes"
+        ],
+        "intact_reasons": [
+          "still buy",
+          "cheapness family still passes",
+          "data_quality 1.00"
+        ],
+        "weaken_reasons": [
+          "research verdict caution",
+          "conviction 32% below intact floor"
+        ],
+        "broken_reasons": []
+      },
+      {
         "ticker": "PUB.PA",
         "name": "Publicis Groupe S.A.",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0292,
-        "mark": 105.6,
+        "unrealized_pct": -0.0088,
+        "mark": 101.7,
         "avg_cost": 102.6002,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.4952,
+        "conviction_score": 0.5044,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -4273,43 +4259,84 @@
         "broken_reasons": []
       },
       {
-        "ticker": "URW.PA",
-        "name": "Unibail-Rodamco-Westfield SE",
+        "ticker": "VIE.PA",
+        "name": "Veolia Environnement SA",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0575,
-        "mark": 94.68,
-        "avg_cost": 89.5333,
+        "unrealized_pct": -0.0028,
+        "mark": 35.86,
+        "avg_cost": 35.96,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.7256,
+        "conviction_score": 0.524,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
           "quality",
           "dividend",
-          "garp",
           "risk"
         ],
-        "failed_families": [],
+        "failed_families": [
+          "garp"
+        ],
         "research_verdict": "accumulate",
         "reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 73%"
+          "conviction 52%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 73%"
+          "conviction 52%"
         ],
         "weaken_reasons": [],
+        "broken_reasons": []
+      },
+      {
+        "ticker": "CAP.PA",
+        "name": "Capgemini SE",
+        "thesis_status": "weakening",
+        "recommended_action": "watch_review",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": 0.0047,
+        "mark": 127.9,
+        "avg_cost": 127.3019,
+        "signal": "strong_buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.6267,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "risk"
+        ],
+        "failed_families": [
+          "garp"
+        ],
+        "research_verdict": "neutral",
+        "reasons": [
+          "research verdict neutral",
+          "still strong_buy",
+          "cheapness family still passes"
+        ],
+        "intact_reasons": [
+          "still strong_buy",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 63%"
+        ],
+        "weaken_reasons": [
+          "research verdict neutral"
+        ],
         "broken_reasons": []
       },
       {
@@ -4319,11 +4346,11 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0746,
-        "mark": 118.7,
+        "unrealized_pct": 0.0628,
+        "mark": 117.4,
         "avg_cost": 110.4646,
         "signal": "strong_buy",
-        "timing_signal": "neutral",
+        "timing_signal": "wait",
         "conviction_score": 0.769,
         "data_quality_score": 1.0,
         "passed_families": [
@@ -4353,43 +4380,43 @@
         "broken_reasons": []
       },
       {
-        "ticker": "EN.PA",
-        "name": "Bouygues SA",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
+        "ticker": "URW.PA",
+        "name": "Unibail-Rodamco-Westfield SE",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0867,
-        "mark": 45.64,
-        "avg_cost": 41.9993,
+        "unrealized_pct": 0.0637,
+        "mark": 95.24,
+        "avg_cost": 89.5333,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.4593,
+        "conviction_score": 0.7111,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
+          "quality",
           "dividend",
+          "garp",
           "risk"
         ],
-        "failed_families": [
-          "quality",
-          "garp"
-        ],
-        "research_verdict": "neutral",
+        "failed_families": [],
+        "research_verdict": "accumulate",
         "reasons": [
-          "research verdict neutral",
           "still buy",
-          "cheapness family still passes"
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 71%"
         ],
         "intact_reasons": [
           "still buy",
+          "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 46%"
+          "conviction 71%"
         ],
-        "weaken_reasons": [
-          "research verdict neutral"
-        ],
+        "weaken_reasons": [],
         "broken_reasons": []
       },
       {
@@ -4399,8 +4426,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0896,
-        "mark": 111.1,
+        "unrealized_pct": 0.1019,
+        "mark": 112.35,
         "avg_cost": 101.9597,
         "signal": "strong_buy",
         "timing_signal": "neutral",
@@ -4434,18 +4461,58 @@
         "broken_reasons": []
       },
       {
+        "ticker": "EN.PA",
+        "name": "Bouygues SA",
+        "thesis_status": "weakening",
+        "recommended_action": "watch_review",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": 0.1153,
+        "mark": 46.84,
+        "avg_cost": 41.9993,
+        "signal": "buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.4393,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "dividend",
+          "risk"
+        ],
+        "failed_families": [
+          "quality",
+          "garp"
+        ],
+        "research_verdict": "neutral",
+        "reasons": [
+          "research verdict neutral",
+          "still buy",
+          "cheapness family still passes"
+        ],
+        "intact_reasons": [
+          "still buy",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 44%"
+        ],
+        "weaken_reasons": [
+          "research verdict neutral"
+        ],
+        "broken_reasons": []
+      },
+      {
         "ticker": "ORA.PA",
         "name": "Orange S.A.",
         "thesis_status": "weakening",
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0966,
-        "mark": 15.825,
+        "unrealized_pct": 0.1697,
+        "mark": 16.88,
         "avg_cost": 14.4314,
         "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.559,
+        "conviction_score": 0.5437,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -4466,7 +4533,7 @@
           "still strong_buy",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 56%"
+          "conviction 54%"
         ],
         "weaken_reasons": [
           "research verdict caution"
@@ -4481,28 +4548,28 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-14T07:44:30.731188+00:00",
+    "generated_at": "2026-12-20T08:21:52.527870+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 11,
+      "closed_total": 12,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 10,
+      "open_with_thesis": 11,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 9,
-          "recovery_rate": 0.8889,
-          "sold_underwater_rate": 0.1111,
-          "mean_peak_unrealized_pct": 0.1202,
-          "mean_trough_unrealized_pct": 0.0331,
+          "closed_count": 10,
+          "recovery_rate": 0.9,
+          "sold_underwater_rate": 0.1,
+          "mean_peak_unrealized_pct": 0.1136,
+          "mean_trough_unrealized_pct": 0.0217,
           "outcome_labels": {
-            "sold_underwater": 1,
-            "recovered": 8
+            "recovered": 9,
+            "sold_underwater": 1
           }
         },
         "broken": {
@@ -4541,7 +4608,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
-      "hold_closed_with_thesis": 11,
+      "hold_closed_with_thesis": 12,
       "swap_sell_legs_with_thesis": 0,
       "gaps": [
         "hold thesis buckets thin (broken=2; target >=3 each)",
@@ -4556,7 +4623,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-12-14T07:44:30.736355+00:00",
+    "generated_at": "2026-12-20T08:21:52.532341+00:00",
     "open_count": 2,
     "closed_count": 12,
     "scored_count": 8,
@@ -4618,14 +4685,14 @@
       "recommit_scored": 4
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
-    "ingested_this_pass": 2,
-    "marked_this_pass": 0,
+    "ingested_this_pass": 0,
+    "marked_this_pass": 2,
     "closed_this_pass": 0
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-14T07:44:30.714695+00:00",
+    "generated_at": "2026-12-20T08:21:52.512413+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -4675,14 +4742,14 @@
     "ingested_this_pass": {
       "opened": 0,
       "closed": 0,
-      "tagged_on_book": 2,
+      "tagged_on_book": 0,
       "tagged_off_book": 0
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-14T07:44:30.714695+00:00",
+    "generated_at": "2026-12-20T08:21:52.512413+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -4690,348 +4757,39 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 3,
-    "card_count": 3,
+    "proposal_count": 0,
+    "card_count": 0,
     "verdict_counts": {
-      "agree": 3,
+      "agree": 0,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {
-      "rebuy_skip": {
-        "agree": 1,
-        "veto": 0,
-        "abstain": 0
-      },
-      "buy": {
-        "agree": 2,
-        "veto": 0,
-        "abstain": 0
-      }
-    },
+    "by_algo_action": {},
     "disagree_vs_heuristic_count": 0,
-    "cards": [
-      {
-        "ticker": "VIE.PA",
-        "name": "Veolia Environnement SA",
-        "algo_action": "rebuy_skip",
-        "algo_reason": "Insufficient cash after higher-conviction fills",
-        "shadow_verdict": "agree",
-        "reasons": [
-          "Algo cites insufficient cash after higher-conviction fills rather than a leave-buy-cohort signal.",
-          "still_buyish is true with screen_signal buy, research_verdict accumulate, and rank_drop 0 below the hold gate\u2014skipping rebuy is capacity-priority, not a discretionary exit."
-        ],
-        "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Insufficient cash after higher-conviction fills"
-          },
-          {
-            "kind": "screen_signal",
-            "source": "candidates",
-            "detail": "Effective signal at decision time",
-            "value": "buy"
-          },
-          {
-            "kind": "conviction_rank",
-            "source": "candidates",
-            "detail": "1-based conviction rank among buyish names",
-            "value": 10
-          },
-          {
-            "kind": "entry_rank",
-            "source": "rebalance_state",
-            "detail": "Conviction rank recorded at sleeve entry",
-            "value": 10
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
-          },
-          {
-            "kind": "research_verdict",
-            "source": "candidates",
-            "detail": "Research overlay verdict at decision time",
-            "value": "accumulate"
-          },
-          {
-            "kind": "still_buyish",
-            "source": "derived",
-            "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": true
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
-          }
-        ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
-        "influences_live": false,
-        "observe_only": true,
-        "track_id": "buy_tier_level_native",
-        "logged_at": "2026-12-14T07:44:30.714695+00:00",
-        "proposal_id": "buy_tier_level_native:VIE.PA:rebuy_skip:2026-12-14T07:44:30.714695+00:00",
-        "meta": {
-          "still_buyish": true,
-          "rank_drop": 0,
-          "rank_drop_exit_min": 3,
-          "research_verdict": "accumulate",
-          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-          "judge_spec_id": "heuristic.v1",
-          "p1_live_inputs": {
-            "fcf_basis_overlay": false,
-            "key_filing_bodies": null,
-            "filings_with_body": null,
-            "overlay_bound": true,
-            "interim_eps_decline_pct": null,
-            "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
-        },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
-      },
-      {
-        "ticker": "SGO.PA",
-        "name": "Compagnie de Saint-Gobain S.A.",
-        "algo_action": "buy",
-        "algo_reason": "Automated buy",
-        "shadow_verdict": "agree",
-        "reasons": [
-          "Effective screen_signal is buy with still_buyish true and research overlay bound with accumulate verdict.",
-          "rank_drop 0 at conviction_rank 7 matches sleeve entry_rank\u2014no rank deterioration contradicting a new buy."
-        ],
-        "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Automated buy"
-          },
-          {
-            "kind": "screen_signal",
-            "source": "candidates",
-            "detail": "Effective signal at decision time",
-            "value": "buy"
-          },
-          {
-            "kind": "conviction_rank",
-            "source": "candidates",
-            "detail": "1-based conviction rank among buyish names",
-            "value": 7
-          },
-          {
-            "kind": "entry_rank",
-            "source": "rebalance_state",
-            "detail": "Conviction rank recorded at sleeve entry",
-            "value": 7
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
-          },
-          {
-            "kind": "research_verdict",
-            "source": "candidates",
-            "detail": "Research overlay verdict at decision time",
-            "value": "accumulate"
-          },
-          {
-            "kind": "still_buyish",
-            "source": "derived",
-            "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": true
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
-          }
-        ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
-        "influences_live": false,
-        "observe_only": true,
-        "track_id": "buy_tier_level_native",
-        "logged_at": "2026-12-14T07:44:30.714695+00:00",
-        "proposal_id": "buy_tier_level_native:SGO.PA:buy:2026-12-14T07:44:30.714695+00:00",
-        "meta": {
-          "still_buyish": true,
-          "rank_drop": 0,
-          "rank_drop_exit_min": 3,
-          "research_verdict": "accumulate",
-          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-          "judge_spec_id": "heuristic.v1",
-          "p1_live_inputs": {
-            "fcf_basis_overlay": false,
-            "key_filing_bodies": null,
-            "filings_with_body": null,
-            "overlay_bound": true,
-            "interim_eps_decline_pct": null,
-            "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Buy into buyish target set \u2014 agree with algo selection."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
-        },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
-      },
-      {
-        "ticker": "VIE.PA",
-        "name": "Veolia Environnement SA",
-        "algo_action": "buy",
-        "algo_reason": "Automated buy",
-        "shadow_verdict": "agree",
-        "reasons": [
-          "Buy aligns with buy screen_signal, still_buyish true, and accumulate research_verdict with overlay_bound.",
-          "rank_drop 0 at entry_rank 10 shows stable cohort membership supporting entry rather than churn."
-        ],
-        "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Automated buy"
-          },
-          {
-            "kind": "screen_signal",
-            "source": "candidates",
-            "detail": "Effective signal at decision time",
-            "value": "buy"
-          },
-          {
-            "kind": "conviction_rank",
-            "source": "candidates",
-            "detail": "1-based conviction rank among buyish names",
-            "value": 10
-          },
-          {
-            "kind": "entry_rank",
-            "source": "rebalance_state",
-            "detail": "Conviction rank recorded at sleeve entry",
-            "value": 10
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
-          },
-          {
-            "kind": "research_verdict",
-            "source": "candidates",
-            "detail": "Research overlay verdict at decision time",
-            "value": "accumulate"
-          },
-          {
-            "kind": "conviction_score",
-            "source": "candidates",
-            "detail": "Conviction score at decision time",
-            "value": 0.524
-          },
-          {
-            "kind": "still_buyish",
-            "source": "derived",
-            "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": true
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
-          }
-        ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
-        "influences_live": false,
-        "observe_only": true,
-        "track_id": "buy_tier_level_native",
-        "logged_at": "2026-12-14T07:44:30.714695+00:00",
-        "proposal_id": "buy_tier_level_native:VIE.PA:buy:2026-12-14T07:44:30.714695+00:00",
-        "meta": {
-          "still_buyish": true,
-          "rank_drop": 0,
-          "rank_drop_exit_min": 3,
-          "research_verdict": "accumulate",
-          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-          "judge_spec_id": "heuristic.v1",
-          "p1_live_inputs": {
-            "fcf_basis_overlay": false,
-            "key_filing_bodies": null,
-            "filings_with_body": null,
-            "overlay_bound": true,
-            "interim_eps_decline_pct": null,
-            "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Buy into buyish target set \u2014 agree with algo selection."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
-        },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
-      }
-    ],
+    "cards": [],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null,
-      "llm_card_count": 3
+      "fallback": null
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-12-14T07:44:30.714695+00:00",
+      "generated_at": "2026-12-20T08:21:52.512413+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 3,
+      "card_count": 0,
       "verdict_counts": {
-        "agree": 3,
+        "agree": 0,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {
-        "rebuy_skip": {
-          "agree": 1,
-          "veto": 0,
-          "abstain": 0
-        },
-        "buy": {
-          "agree": 2,
-          "veto": 0,
-          "abstain": 0
-        }
-      },
+      "by_algo_action": {},
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -5047,7 +4805,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-14T07:44:41.370267+00:00",
+  "generated_at": "2026-12-20T08:21:52.540583+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (EUR reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,

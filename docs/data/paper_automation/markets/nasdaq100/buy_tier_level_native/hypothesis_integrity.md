@@ -1,85 +1,64 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-14T07:43:59.343023+00:00
+Track: `buy_tier_level_native` · updated 2026-12-20T08:21:43.723979+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **14** / 38 (37% count, 39% NAV)
+- Losers: **14** / 38 (37% count, 38% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
 ## Holding reviews
 
-### SNDK — weakening / watch_review (-64.2%)
+### ADI — broken / exit_candidate (+4.9%)
+- cheapness lost and not in buy tier
+
+### CSCO — broken / exit_candidate (+27.2%)
+- cheapness lost and not in buy tier
+
+### SNDK — weakening / watch_review (-61.4%)
 - research verdict caution
 - still strong_buy
 - cheapness family still passes
 
-### NVDA — weakening / watch_review (-23.3%)
+### INTU — intact / watch_review (-16.6%)
+- deep drawdown (-16.6%) — re-check facts; thesis still intact
+- price drawdown alone does not invalidate value thesis
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+
+### NVDA — weakening / watch_review (-15.0%)
 - research verdict caution
 - still strong_buy
 - cheapness family still passes
 
-### WDC — intact / watch_review (-18.6%)
-- deep drawdown (-18.5%) — re-check facts; thesis still intact
+### ROST — intact / hold_tolerate (-14.6%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
+- conviction 69%
 
-### ROST — intact / watch_review (-18.4%)
-- deep drawdown (-18.4%) — re-check facts; thesis still intact
+### GOOG — intact / hold_tolerate (-13.2%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
+- conviction 55%
 
-### TER — weakening / watch_review (-17.7%)
-- research verdict caution
-- cheapness family no longer passes
-- still buy
-- data_quality 1.00
-
-### GOOG — intact / watch_review (-17.5%)
-- deep drawdown (-17.5%) — re-check facts; thesis still intact
-- price drawdown alone does not invalidate value thesis
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-
-### INTU — intact / watch_review (-16.7%)
-- deep drawdown (-16.7%) — re-check facts; thesis still intact
+### BKR — intact / hold_tolerate (-13.1%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
+- conviction 68%
 
-### QCOM — weakening / watch_review (-16.5%)
-- research verdict caution
-- still strong_buy
-- cheapness family still passes
-
-### MU — intact / watch_review (-16.2%)
-- deep drawdown (-16.2%) — re-check facts; thesis still intact
-- price drawdown alone does not invalidate value thesis
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-
-### BKR — intact / hold_tolerate (-14.6%)
-- price drawdown alone does not invalidate value thesis
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 52%
-
-### MSFT — intact / hold_tolerate (-13.5%)
+### MSFT — intact / hold_tolerate (-11.0%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
@@ -87,23 +66,7 @@ Track: `buy_tier_level_native` · updated 2026-12-14T07:43:59.343023+00:00
 - data_quality 1.00
 - conviction 68%
 
-### FANG — intact / hold_tolerate (-9.5%)
-- price drawdown alone does not invalidate value thesis
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 67%
-
-### KDP — intact / hold_tolerate (-7.4%)
-- price drawdown alone does not invalidate value thesis
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 57%
-
-### GEHC — intact / hold_tolerate (-5.9%)
+### MU — intact / hold_tolerate (-10.7%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
@@ -111,153 +74,186 @@ Track: `buy_tier_level_native` · updated 2026-12-14T07:43:59.343023+00:00
 - data_quality 1.00
 - conviction 90%
 
-### TMUS — intact / hold_tolerate (-5.0%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 69%
-
-### CEG — weakening / watch_review (-4.8%)
-- research verdict neutral
-- still buy
-- cheapness family still passes
-
-### MCHP — weakening / watch_review (-4.2%)
-- research verdict neutral
+### TER — weakening / watch_review (-10.5%)
+- research verdict caution
 - cheapness family no longer passes
 - still buy
 - data_quality 1.00
 
-### PYPL — intact / hold_tolerate (-4.2%)
+### FANG — intact / hold_tolerate (-9.6%)
+- price drawdown alone does not invalidate value thesis
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 67%
+
+### QCOM — weakening / watch_review (-9.4%)
+- research verdict caution
+- still strong_buy
+- cheapness family still passes
+
+### GEHC — intact / hold_tolerate (-6.5%)
+- price drawdown alone does not invalidate value thesis
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 90%
+
+### KDP — intact / hold_tolerate (-6.3%)
+- price drawdown alone does not invalidate value thesis
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 57%
+
+### PCAR — weakening / watch_review (-5.3%)
+- research verdict neutral
+- still strong_buy
+- cheapness family still passes
+
+### PYPL — intact / hold_tolerate (-4.3%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 53%
 
-### CPRT — intact / hold_tolerate (-3.5%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 42%
-
-### ADI — weakening / watch_review (-3.2%)
-- cheapness family no longer passes
-- still buy
-- research accumulate
-
-### CSX — intact / hold_tolerate (-2.7%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 40%
-
-### AMAT — weakening / watch_review (-2.4%)
-- research verdict neutral
-- still buy
-- cheapness family still passes
-
-### PCAR — weakening / watch_review (-2.2%)
-- research verdict neutral
-- still strong_buy
-- cheapness family still passes
-
-### ODFL — intact / hold_tolerate (-1.9%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 67%
-
-### BKNG — weakening / watch_review (-1.2%)
-- conviction 33% below intact floor
-- still buy
-- research accumulate
-
-### NXPI — intact / hold_tolerate (-0.5%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 66%
-
-### MAR — intact / hold_tolerate (+0.0%)
+### MAR — intact / hold_tolerate (-3.5%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 0.90
 - conviction 56%
 
-### LRCX — intact / hold_tolerate (+0.0%)
+### CSX — intact / hold_tolerate (-3.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 62%
+- conviction 41%
 
-### ROP — intact / hold_tolerate (+0.0%)
-- still strong_buy
+### BKNG — weakening / watch_review (-2.7%)
+- conviction 33% below intact floor
+- still buy
 - research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 89%
 
-### HON — weakening / watch_review (+2.9%)
-- research verdict neutral
-- still strong_buy
-- cheapness family still passes
-
-### ADP — intact / hold_tolerate (+3.2%)
+### CPRT — intact / hold_tolerate (-2.6%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 51%
+- conviction 42%
 
-### PEP — intact / hold_tolerate (+4.5%)
+### ROP — intact / hold_tolerate (-2.6%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 82%
+- conviction 91%
 
-### REGN — intact / hold_tolerate (+6.0%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 74%
-
-### MDLZ — intact / hold_tolerate (+6.1%)
+### WDC — intact / hold_tolerate (-2.1%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 71%
 
-### AMGN — weakening / watch_review (+6.4%)
+### ODFL — intact / hold_tolerate (-2.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 67%
+
+### TMUS — intact / hold_tolerate (-0.9%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 69%
+
+### GOOGL — intact / hold_tolerate (+1.9%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 49%
+
+### HON — weakening / watch_review (+2.7%)
+- research verdict neutral
+- still strong_buy
+- cheapness family still passes
+
+### ADP — intact / hold_tolerate (+3.1%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 53%
+
+### AMAT — weakening / watch_review (+3.4%)
+- research verdict neutral
+- cheapness family no longer passes
+- still buy
+- data_quality 0.90
+
+### MDLZ — intact / hold_tolerate (+3.7%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 71%
+
+### MCHP — weakening / watch_review (+3.9%)
+- research verdict neutral
+- cheapness family no longer passes
+- still buy
+- data_quality 1.00
+
+### AMGN — weakening / watch_review (+7.1%)
 - cheapness family no longer passes
 - still buy
 - research accumulate
 
-### PAYX — intact / hold_tolerate (+8.9%)
+### NXPI — intact / hold_tolerate (+8.1%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 54%
+- conviction 65%
 
-### CSCO — intact / hold_tolerate (+14.2%)
+### PAYX — intact / hold_tolerate (+8.1%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 62%
+
+### LRCX — intact / hold_tolerate (+8.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 50%
+- conviction 62%
 
-### CMCSA — intact / hold_tolerate (+19.2%)
+### PEP — intact / hold_tolerate (+8.8%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 82%
+
+### CEG — weakening / watch_review (+15.3%)
+- left buy tier (hold)
+- research verdict neutral
+- conviction 33% below intact floor
+- cheapness family still passes
+- data_quality 1.00
+
+### CMCSA — intact / hold_tolerate (+20.3%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
