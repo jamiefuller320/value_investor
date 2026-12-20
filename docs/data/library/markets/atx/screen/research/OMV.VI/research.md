@@ -1,14 +1,21 @@
 # OMV Aktiengesellschaft (OMV.VI) — Research memo
 
-_Version 1 · Updated 2026-12-20T08:05:59.325685+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-20T08:43:58.084162+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: caution
 Risk: medium
-Confidence: 0.68
+Confidence: 0.72
 Call63: inline
-Rationale: AR25 supports valuation and dividend policy (FCF €2,461 mn), but screen TTM/Yahoo FCF and ~89% statutory earnings growth diverge from filing EPS decline and thin FCF after dividends (€180 mn; payout 141%).
-RiskTags: cyclical, governance, leverage
+Rationale: AR25 leverage and valuation fit the screen, but 2025 EPS fell, the proposed €4.40 dividend exceeds earnings and FY free cash flow stays thin—research weakens the strong buy case.
+RiskTags: cyclical, governance, other
+
+## Weekly updates
+
+### 2026-12-20T08:43:58.084162+00:00
+News since 18 Dec highlights Neptun Deep drilling completion (Petrom/Romgaz) and progress on the Vienna geothermal “deeep” project—headlines only, no new issuer releases in the batch.  
+Vendor financials refreshed 20 Dec: 2025 diluted EPS €3.11 (from €4.24), FY free cash flow €1.37bn and TTM ~€2.53bn; AR25 leverage and dividend themes unchanged.  
+German commentary notes a long ATX dividend record and the share trading above its 200-day line.

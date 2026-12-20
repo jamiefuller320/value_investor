@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 16 · Updated 2026-12-18T01:21:04.863378+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-20T08:24:51.729595+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Reported Investec UK broking acquisition is strategic colour only, not new accounts; the stable buy screen and on-file metrics still support accumulate while regulatory, leverage and litigation risks stay unresolved.
+Call63: outperform
+Rationale: Empty news batch adds nothing; the stable buy screen and on-file metrics still support accumulate while regulatory, leverage and litigation risks stay unresolved.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -88,3 +89,13 @@ Earlier regulatory, leverage and litigation concerns remain unresolved and are n
 Since 16 Dec, headlines report Barclays agreeing to acquire Investec’s UK corporate broking and equities franchise, plus third-party European-bank sector commentary—not new issuer accounts.  
 The buy screen (16 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
 Earlier regulatory, leverage and litigation concerns remain unresolved; deal size and capital impact are not in this batch.
+
+### 2026-12-20T08:06:09.709182+00:00
+Since 18 Dec, the batch only reiterates reported acquisition of Investec’s UK corporate broking and equities arm; no new issuer accounts.  
+Buy screen remains buy (16 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
+Regulatory, leverage and litigation concerns raised earlier are still unresolved and not addressed in this batch.
+
+### 2026-12-20T08:24:51.729595+00:00
+No new headlines in the batch since the 20 Dec morning refresh (`articles` is empty).  
+The buy screen (16 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
