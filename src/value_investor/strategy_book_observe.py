@@ -501,7 +501,9 @@ class WalkOptions:
     # entries. Empty on every registered walk.
     exit_lab: tuple[LabExit, ...] = ()
     # Optional per-session callbacks (report-only shadows). Default empty: no effect.
-    session_hooks: tuple[Callable[[list[Any], date, list[date], WalkOptions, list[dict[str, Any]]], None], ...] = ()
+    session_hooks: tuple[
+        Callable[[list[Any], date, list[date], WalkOptions, list[dict[str, Any]]], None], ...
+    ] = ()
 
 
 def options_for(mode: str) -> WalkOptions:

@@ -184,12 +184,10 @@ def _make_session_hook(ob: Any, state: _ShadowState) -> Any:
                     }
                 )
                 if ok and not ob._book_busy(name, COLUMN_REGIME_WAIT_SHADOW):
-                    state.pair_at_signal[
-                        (market, name.spec.ticker, session.isoformat())
-                    ] = orig.isoformat()
-                    ob._schedule(
-                        name, COLUMN_REGIME_WAIT_SHADOW, session, options, events
+                    state.pair_at_signal[(market, name.spec.ticker, session.isoformat())] = (
+                        orig.isoformat()
                     )
+                    ob._schedule(name, COLUMN_REGIME_WAIT_SHADOW, session, options, events)
             state.pending[key] = still
 
     return hook
@@ -420,10 +418,22 @@ def run_regime_wait_shadow(
 
 def public_summary(store: dict[str, Any]) -> dict[str, Any]:
     boards = store.get("boards") if isinstance(store.get("boards"), dict) else {}
-    paired = boards.get("paired_below_regime") if isinstance(boards.get("paired_below_regime"), dict) else {}
+    paired = (
+        boards.get("paired_below_regime")
+        if isinstance(boards.get("paired_below_regime"), dict)
+        else {}
+    )
     primary = boards.get("primary") if isinstance(boards.get("primary"), dict) else {}
-    wait = boards.get("regime_wait_shadow") if isinstance(boards.get("regime_wait_shadow"), dict) else {}
-    expired = boards.get("regime_wait_expired") if isinstance(boards.get("regime_wait_expired"), dict) else {}
+    wait = (
+        boards.get("regime_wait_shadow")
+        if isinstance(boards.get("regime_wait_shadow"), dict)
+        else {}
+    )
+    expired = (
+        boards.get("regime_wait_expired")
+        if isinstance(boards.get("regime_wait_expired"), dict)
+        else {}
+    )
     return {
         "episodes": len(store.get("episodes") or []),
         "primary_mature": primary.get("mature"),
@@ -463,8 +473,7 @@ def findings_from_store(
             _finding(
                 "warn",
                 TITLE_STALE,
-                f"Shadow store is older than the {slot.isoformat()} slot "
-                f"(generated_at {seen}).",
+                f"Shadow store is older than the {slot.isoformat()} slot (generated_at {seen}).",
             )
         ]
     summary = public_summary(store)

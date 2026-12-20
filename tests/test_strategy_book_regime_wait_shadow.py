@@ -45,9 +45,7 @@ def test_forward_walk_has_no_regime_wait_shadow_column() -> None:
     start = forward_start_date(paths.registration, decision=moment.date())
     commit = _head_commit(paths.root)
     log_rows = _read_log(paths.data / GATE_LOG_NAME)
-    loaded = _load_forward_specs(
-        paths, start=start, now=moment, commit=commit, log_rows=log_rows
-    )
+    loaded = _load_forward_specs(paths, start=start, now=moment, commit=commit, log_rows=log_rows)
     options = options_for("forward")
     options.entry_not_before = start
     options.scoring_date = moment.date()
@@ -70,9 +68,7 @@ def test_forward_walk_matches_main_observe_hash() -> None:
     start = forward_start_date(paths.registration, decision=moment.date())
     commit = _head_commit(paths.root)
     log_rows = _read_log(paths.data / GATE_LOG_NAME)
-    loaded = _load_forward_specs(
-        paths, start=start, now=moment, commit=commit, log_rows=log_rows
-    )
+    loaded = _load_forward_specs(paths, start=start, now=moment, commit=commit, log_rows=log_rows)
     options = options_for("forward")
     options.entry_not_before = start
     options.scoring_date = moment.date()
