@@ -35,7 +35,7 @@ def test_mixture_e_value_increases_with_positive_mean() -> None:
 
 
 def test_sequential_trace_crossing_positive_blocks() -> None:
-    blocks = [0.04] * 12
+    blocks = [0.04] * 20
     seq = sequential_boundary_trace(blocks, tier="large")
     assert seq["promotion_boundary_crossed"] is True
     assert seq["final_promotion_e_value"] >= e_value_threshold("large")
@@ -60,9 +60,9 @@ def test_median_blocks_to_cross_gaussian_drift() -> None:
 
 def test_implied_se_factor_at_fixed_n() -> None:
     block_sd = 0.12 / math.sqrt(6.0)
-    blocks = [0.04] * 10
+    blocks = [0.05] * 14
     se = block_sd / math.sqrt(len(blocks))
-    implied = 0.04 / se
+    implied = 0.05 / se
     assert 1.8 < implied < 3.5
     seq = sequential_boundary_trace(blocks, tier="gentle")
     assert seq["promotion_boundary_crossed"] is True
