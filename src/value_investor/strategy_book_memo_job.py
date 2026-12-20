@@ -830,9 +830,7 @@ def _run_imminent_budget_skip_retries(
             imminent.append(item)
     if not imminent:
         return reserved, []
-    wanted = {
-        (item["market"], item["ticker"], item["kind"], item["session"]) for item in imminent
-    }
+    wanted = {(item["market"], item["ticker"], item["kind"], item["session"]) for item in imminent}
     sessions_by_market: dict[str, list[str]] = {}
     for item in imminent:
         bucket = sessions_by_market.setdefault(item["market"], [])
@@ -901,9 +899,7 @@ def _run_imminent_budget_skip_retries(
                                 screen_row=dict(name.screen_row),
                             )
                         )
-                batch = sort_memo_requests(
-                    batch, paths=paths, holdings=holdings, now=moment
-                )
+                batch = sort_memo_requests(batch, paths=paths, holdings=holdings, now=moment)
                 for request in batch:
                     logged, reserved = _execute_request(
                         request,
@@ -990,13 +986,14 @@ def run_pending_fill_memo_pass(
             _append_log(paths.memo_log, logged)
     return {
         "spend_enabled": spend,
-        "pending_fill_candidates": len(_pending_fill_keys(payload if isinstance(payload, dict) else None)),
+        "pending_fill_candidates": len(
+            _pending_fill_keys(payload if isinstance(payload, dict) else None)
+        ),
         "requested": sum(1 for row in logged_rows if row.get("action") == "requested"),
         "skipped_budget": sum(
             1
             for row in logged_rows
-            if row.get("action") == "skipped"
-            and row.get("skip_reason") == "memo_not_ready_budget"
+            if row.get("action") == "skipped" and row.get("skip_reason") == "memo_not_ready_budget"
         ),
         "logged": logged_rows,
         "written_paths": sorted(set(written)),
@@ -1257,9 +1254,7 @@ def run_strategy_book_memo_job(
                     )
                 )
                 requests.extend(_review_requests(paths, market, session, observe))
-                requests = sort_memo_requests(
-                    requests, paths=paths, holdings=holdings, now=moment
-                )
+                requests = sort_memo_requests(requests, paths=paths, holdings=holdings, now=moment)
                 for request in requests:
                     logged, reserved = _execute_request(
                         request,
