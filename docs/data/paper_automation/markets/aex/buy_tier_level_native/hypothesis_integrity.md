@@ -1,34 +1,32 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-14T07:46:22.026972+00:00
+Track: `buy_tier_level_native` · updated 2026-12-20T08:22:42.711105+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **4** / 9 (44% count, 43% NAV)
-- Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
-- Balancing hint: `trim_weakening_losers`
+- Losers: **3** / 9 (33% count, 33% NAV)
+- Tolerance: count ≤ 40%, NAV ≤ 35% → within band
+- Balancing hint: `tolerate_intact_losers`
 
 ## Holding reviews
 
-### ASM.AS — intact / hold_tolerate (-11.2%)
+### PRX.AS — intact / hold_tolerate (-7.4%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 63%
+- conviction 71%
 
-### PRX.AS — weakening / watch_review (-8.6%)
-- research verdict neutral
+### ASM.AS — intact / hold_tolerate (-6.2%)
+- price drawdown alone does not invalidate value thesis
 - still buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 52%
 
-### ASML.AS — weakening / watch_review (-8.6%)
-- research verdict neutral
-- still buy
-- cheapness family still passes
-
-### ADYEN.AS — intact / hold_tolerate (-6.4%)
+### ADYEN.AS — intact / hold_tolerate (-5.5%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
@@ -36,33 +34,38 @@ Track: `buy_tier_level_native` · updated 2026-12-14T07:46:22.026972+00:00
 - data_quality 1.00
 - conviction 39%
 
-### AD.AS — intact / hold_tolerate (+0.6%)
+### AD.AS — intact / hold_tolerate (-0.8%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 89%
 
-### RAND.AS — weakening / watch_review (+1.0%)
+### ASML.AS — weakening / watch_review (-0.5%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
 
-### KPN.AS — intact / hold_tolerate (+3.9%)
+### RAND.AS — weakening / watch_review (+4.9%)
+- research verdict neutral
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 53%
 
-### WKL.AS — intact / hold_tolerate (+4.2%)
+### WKL.AS — intact / hold_tolerate (+5.5%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 64%
 
-### AKZA.AS — intact / hold_tolerate (+11.8%)
+### KPN.AS — intact / hold_tolerate (+8.3%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 51%
+
+### AKZA.AS — intact / hold_tolerate (+9.6%)
 - still buy
 - research accumulate
 - cheapness family still passes

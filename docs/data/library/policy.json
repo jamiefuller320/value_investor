@@ -367,15 +367,15 @@
     "plan_monthly_usd": 20.0,
     "plan_refresh_day_of_month": 8,
     "surplus_day_before_refresh": true,
-    "estimated_spend_usd_this_cycle": 1332.82,
-    "estimated_spend_usd_this_week": 208.38,
+    "estimated_spend_usd_this_cycle": 1335.62,
+    "estimated_spend_usd_this_week": 211.18,
     "week_id": "2026-W51",
     "cycle_id": "2026-12-d8",
     "weekly_ops_cap_usd": 640.0,
     "weekly_ops_plan_credit_share_cap": 0.15,
     "token_usage_weekly_warning_raw_usd": null,
     "enforce_weekly_ops_cap": true,
-    "estimated_spend_weekly_ops_usd_this_week": 196.38,
+    "estimated_spend_weekly_ops_usd_this_week": 199.18,
     "note": "Cursor Ultra $200 included pool is surplus-math metadata. weekly_ops_cap_usd ring-fences orchestrator Sunday runs (email + ladder) and strategy-book memos. On 2026-11-22 the owner lifted the practical memo cap because Composer credit is spare. The safety ceiling is $640 a week, four times the busier of the previous $160 L694 observe ceiling and the $124.50 weekly_ops cap. Current memo volume cannot reach it. A cycle-surplus revert stays at this ceiling. Ad-hoc depth passes use ladder.spend_since_checkpoint_usd. Rememo daily cap stays at 3.",
     "cycle_surplus_provisional": {
       "status": "provisional",
@@ -581,7 +581,7 @@
       "note": "Re-live-fetch allowlist URLs from recently merged hunter tasks in the scoped library markets. Known canonical replacements are applied in filings.py; otherwise queue verify-rework or a low-priority hunter_url_repair engineering task."
     }
   },
-  "updated_at": "2026-12-19T13:52:47.665071+00:00",
+  "updated_at": "2026-12-20T08:28:38.297271+00:00",
   "ingest_parity_markets": [
     "aex",
     "aim",
@@ -593,8 +593,12 @@
     "omxs30",
     "psi20"
   ],
-  "ingest_parallel_sprint": [],
-  "ingest_parallel_sprint_2": [],
+  "ingest_parallel_sprint": [
+    "sp500"
+  ],
+  "ingest_parallel_sprint_2": [
+    "euro_stoxx50"
+  ],
   "ladder": {
     "enabled": true,
     "layers": [
@@ -607,10 +611,10 @@
     "research_hard_cap": 100,
     "research_all_graduated": false,
     "last_run": {
-      "run_at": "2026-12-14T06:55:27.960728+00:00",
+      "run_at": "2026-12-20T06:26:38.484083+00:00",
       "focus_market": "euro_depth",
       "focus_market_after": "euro_depth",
-      "screen_shortlist": 41,
+      "screen_shortlist": 40,
       "research": {
         "model": "composer-2.5",
         "research_cap": 100,
@@ -645,11 +649,11 @@
         "spend_checkpoint_usd": 60.0,
         "spend_since_checkpoint_usd": 10.4,
         "weekly_ops_cap_usd": 640.0,
-        "estimated_spend_weekly_ops_usd_this_week": 2.8,
+        "estimated_spend_weekly_ops_usd_this_week": 199.18,
         "constraining": false,
         "near_limit": false,
         "budget_flag": "enforced",
-        "remaining_usd_before": 640.0,
+        "remaining_usd_before": 443.62,
         "dedupe": {
           "already_researched_count": 572,
           "fresh_skipped_count": 565,
@@ -673,18 +677,18 @@
             },
             {
               "ticker": "TTE.PA",
-              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_accumulate"
+              "reason": "strong_grade_large_body_lag_43"
             },
             {
               "ticker": "UMI.BR",
-              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_accumulate"
+              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_caution"
             },
             {
               "ticker": "VOE.VI",
               "reason": "overlay_stale_adjusted_buy_vs_verdict_accumulate"
             }
           ],
-          "skipped_count": 385,
+          "skipped_count": 383,
           "skipped_sample": [
             {
               "market": "sp500",
@@ -708,12 +712,22 @@
             },
             {
               "market": "sp500",
+              "ticker": "SWK",
+              "reason": "fresh_memo"
+            },
+            {
+              "market": "sp500",
               "ticker": "APA",
               "reason": "fresh_memo"
             },
             {
               "market": "sp500",
-              "ticker": "SWK",
+              "ticker": "GL",
+              "reason": "fresh_memo"
+            },
+            {
+              "market": "sp500",
+              "ticker": "ACN",
               "reason": "fresh_memo"
             },
             {
@@ -723,7 +737,12 @@
             },
             {
               "market": "sp500",
-              "ticker": "GL",
+              "ticker": "ROP",
+              "reason": "fresh_memo"
+            },
+            {
+              "market": "sp500",
+              "ticker": "INTU",
               "reason": "fresh_memo"
             },
             {
@@ -738,21 +757,6 @@
             },
             {
               "market": "sp500",
-              "ticker": "ROP",
-              "reason": "fresh_memo"
-            },
-            {
-              "market": "sp500",
-              "ticker": "ACN",
-              "reason": "fresh_memo"
-            },
-            {
-              "market": "sp500",
-              "ticker": "VST",
-              "reason": "fresh_memo"
-            },
-            {
-              "market": "sp500",
               "ticker": "HIG",
               "reason": "fresh_memo"
             },
@@ -763,12 +767,12 @@
             },
             {
               "market": "sp500",
-              "ticker": "VZ",
+              "ticker": "GEHC",
               "reason": "fresh_memo"
             },
             {
               "market": "sp500",
-              "ticker": "CMI",
+              "ticker": "VST",
               "reason": "fresh_memo"
             },
             {
@@ -796,28 +800,28 @@
             "ticker": "UMI.BR",
             "name": "Umicore SA",
             "signal": "strong_buy",
-            "conviction_score": 0.8736
+            "conviction_score": 0.8698
           },
           {
             "market": "euro_stoxx50",
             "ticker": "TTE.PA",
             "name": "TotalEnergies SE",
             "signal": "strong_buy",
-            "conviction_score": 0.821
+            "conviction_score": 0.8095
           },
           {
             "market": "atx",
             "ticker": "OMV.VI",
             "name": "OMV Aktiengesellschaft",
             "signal": "strong_buy",
-            "conviction_score": 0.6577
+            "conviction_score": 0.6466
           },
           {
             "market": "euro_depth",
             "ticker": "STR.VI",
             "name": "Strabag SE",
             "signal": "strong_buy",
-            "conviction_score": 0.7591
+            "conviction_score": 0.738
           },
           {
             "market": "atx",
@@ -828,17 +832,17 @@
           },
           {
             "market": "euro_depth",
-            "ticker": "MELE.BR",
-            "name": "Melexis NV",
-            "signal": "buy",
-            "conviction_score": 0.5048
-          },
-          {
-            "market": "atx",
             "ticker": "VOE.VI",
             "name": "Voestalpine AG",
             "signal": "buy",
-            "conviction_score": 0.4957
+            "conviction_score": 0.555
+          },
+          {
+            "market": "euro_depth",
+            "ticker": "MELE.BR",
+            "name": "Melexis NV",
+            "signal": "buy",
+            "conviction_score": 0.4637
           }
         ],
         "executed": 7,
@@ -860,9 +864,9 @@
             "focus_market": "euro_stoxx50",
             "action": "home_ahead_or_same_store",
             "home_market": "euro_stoxx50",
-            "canonical_bodies": 161,
-            "home_bodies_before": 161,
-            "home_bodies_after": 161
+            "canonical_bodies": 166,
+            "home_bodies_before": 166,
+            "home_bodies_after": 166
           },
           {
             "ticker": "OMV.VI",
@@ -892,6 +896,15 @@
             "home_bodies_after": 3
           },
           {
+            "ticker": "VOE.VI",
+            "focus_market": "euro_depth",
+            "action": "home_ahead_or_same_store",
+            "home_market": "euro_depth",
+            "canonical_bodies": 4,
+            "home_bodies_before": 4,
+            "home_bodies_after": 4
+          },
+          {
             "ticker": "MELE.BR",
             "focus_market": "euro_depth",
             "action": "home_ahead_or_same_store",
@@ -899,19 +912,10 @@
             "canonical_bodies": 5,
             "home_bodies_before": 5,
             "home_bodies_after": 5
-          },
-          {
-            "ticker": "VOE.VI",
-            "focus_market": "atx",
-            "action": "home_ahead_or_same_store",
-            "home_market": "euro_depth",
-            "canonical_bodies": 4,
-            "home_bodies_before": 4,
-            "home_bodies_after": 4
           }
         ],
         "estimated_spend_usd": 2.8,
-        "remaining_usd_after": 637.2
+        "remaining_usd_after": 440.82
       },
       "graduation": {
         "graduated": false,
@@ -1009,26 +1013,6 @@
   },
   "parallel_sprint_graduation": {
     "history": [
-      {
-        "at": "2026-11-15T21:20:15.470079+00:00",
-        "parallel_stream": 1,
-        "from_market": "hang_seng",
-        "to_market": "sti",
-        "stream_markets_after": [
-          "sti"
-        ],
-        "ingest_parity_recorded": false
-      },
-      {
-        "at": "2026-11-16T07:31:50.485700+00:00",
-        "parallel_stream": 2,
-        "from_market": "ftse_smallcap",
-        "to_market": "sp500",
-        "stream_markets_after": [
-          "sp500"
-        ],
-        "ingest_parity_recorded": false
-      },
       {
         "at": "2026-11-16T13:50:07.220847+00:00",
         "parallel_stream": 1,
@@ -2527,6 +2511,96 @@
           "thin": 0,
           "indexed_without_body": 0,
           "filing_gaps": 0
+        }
+      },
+      {
+        "reseeded": true,
+        "market_queue_appended": false,
+        "at": "2026-12-20T08:26:48.936239+00:00",
+        "parallel_stream": 1,
+        "from_market": null,
+        "to_market": "sp500",
+        "stream_markets_after": [
+          "sp500"
+        ],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "sp500",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 10,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 10,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        },
+        "screen_refresh": {
+          "refreshed": true,
+          "market_id": "sp500",
+          "forced": true,
+          "prior_screen_at": "2026-12-20T06:26:38.484083+00:00",
+          "prior_age_days": 0,
+          "run_at": "2026-12-20T08:26:48.937289+00:00",
+          "shortlist_count": 140,
+          "ticker_count": 503
+        }
+      },
+      {
+        "reseeded": true,
+        "market_queue_appended": false,
+        "at": "2026-12-20T08:26:59.798810+00:00",
+        "parallel_stream": 2,
+        "from_market": null,
+        "to_market": "euro_stoxx50",
+        "stream_markets_after": [
+          "euro_stoxx50"
+        ],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "euro_stoxx50",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 1,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 1,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        },
+        "screen_refresh": {
+          "refreshed": true,
+          "market_id": "euro_stoxx50",
+          "forced": true,
+          "prior_screen_at": "2026-12-20T06:26:38.484083+00:00",
+          "prior_age_days": 0,
+          "run_at": "2026-12-20T08:26:59.799632+00:00",
+          "shortlist_count": 11,
+          "ticker_count": 50
         }
       }
     ]

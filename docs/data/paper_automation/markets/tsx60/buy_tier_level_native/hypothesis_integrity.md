@@ -1,21 +1,16 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-14T07:42:58.508077+00:00
+Track: `buy_tier_level_native` · updated 2026-12-20T08:21:13.285493+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **3** / 8 (38% count, 36% NAV)
+- Losers: **3** / 8 (38% count, 37% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
-- Balancing hint: `trim_weakening_losers`
+- Balancing hint: `hold_intact_review_selection`
 
 ## Holding reviews
 
-### OTEX.TO — weakening / watch_review (-8.3%)
-- research verdict caution
-- still strong_buy
-- cheapness family still passes
-
-### TECK-B.TO — intact / hold_tolerate (-8.1%)
+### TECK-B.TO — intact / hold_tolerate (-9.9%)
 - price drawdown alone does not invalidate value thesis
 - still strong_buy
 - research accumulate
@@ -23,37 +18,45 @@ Track: `buy_tier_level_native` · updated 2026-12-14T07:42:58.508077+00:00
 - data_quality 1.00
 - conviction 78%
 
-### ABX.TO — intact / hold_tolerate (-5.6%)
+### ABX.TO — intact / hold_tolerate (-6.8%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 45%
+- conviction 59%
 
-### SAP.TO — weakening / watch_review (-0.4%)
+### OTEX.TO — intact / hold_tolerate (-6.7%)
+- price drawdown alone does not invalidate value thesis
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 86%
+
+### MG.TO — weakening / watch_review (-2.7%)
+- research verdict neutral
+- still buy
+- cheapness family still passes
+
+### SAP.TO — weakening / watch_review (-2.6%)
 - research verdict caution
 - still buy
 - cheapness family still passes
 
-### MRU.TO — weakening / watch_review (+0.9%)
+### MRU.TO — weakening / watch_review (-1.1%)
 - conviction 29% below intact floor
 - still buy
 - research accumulate
 
-### L.TO — intact / hold_tolerate (+3.4%)
+### L.TO — intact / hold_tolerate (+0.9%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 61%
 
-### MG.TO — weakening / watch_review (+5.9%)
-- research verdict neutral
-- still buy
-- cheapness family still passes
-
-### WSP.TO — intact / hold_tolerate (+9.2%)
+### WSP.TO — intact / hold_tolerate (+11.5%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes

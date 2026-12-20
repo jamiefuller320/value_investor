@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-14T07:48:22.449567+00:00
+Track: `buy_tier_level_native` · updated 2026-12-20T08:23:20.357355+00:00
 
 ## Portfolio loser feedback
 
@@ -10,7 +10,7 @@ Track: `buy_tier_level_native` · updated 2026-12-14T07:48:22.449567+00:00
 
 ## Holding reviews
 
-### PGHN.SW — intact / hold_tolerate (-7.9%)
+### PGHN.SW — intact / hold_tolerate (-7.7%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
@@ -18,27 +18,27 @@ Track: `buy_tier_level_native` · updated 2026-12-14T07:48:22.449567+00:00
 - data_quality 1.00
 - conviction 52%
 
-### LOGN.SW — intact / hold_tolerate (-2.9%)
+### LOGN.SW — intact / hold_tolerate (+0.4%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 42%
+- conviction 41%
 
-### ALC.SW — weakening / watch_review (+1.3%)
+### ALC.SW — weakening / watch_review (+4.3%)
 - research verdict caution
 - conviction 33% below intact floor
 - still buy
 - cheapness family still passes
 
-### NOVN.SW — intact / hold_tolerate (+7.2%)
+### NOVN.SW — intact / hold_tolerate (+5.9%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 43%
 
-### AMRZ.SW — intact / hold_tolerate (+17.2%)
+### AMRZ.SW — intact / hold_tolerate (+17.3%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
