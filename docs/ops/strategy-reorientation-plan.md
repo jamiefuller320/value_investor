@@ -245,7 +245,7 @@ Meeting every bar lets the owner consider step 5.5. It does not open live capita
 | 5.4 | **Binding kill switch** and position / drawdown limits on the live path | N13 | Tested by drill |
 | 5.5 | **Small live capital** under the Phase 3 proof standard | N13 | Owner decision |
 
-### Owner stop-or-change policy (`owner-strategy-book-v0`, pre-registered 2026-12-20)
+### Owner stop-or-change policy (`owner-strategy-book-v0`, pre-registered 2026-12-20; regime-aware amend)
 
 The thickness gate and step 3.2 proof bars say when the learning question is
 false or when live capital may be considered. They do not say what the owner
@@ -270,46 +270,68 @@ publishes the paired-exit interim read when
 true (finding **Strategy book 26-week interim read published**). The owner
 decision is due on or after that date, not before.
 
-**Metric and match (forward book only).**
+**Episode pool (forward book only).** **Mature** primary forward episodes:
+fill at least 63 chart sessions before the scoring date; exclude
+`provenance_missing`, archive, controls, shadows, and bench columns (same
+pool as `boards.matched_excess` in `docs/data/strategy_book_observe.json`).
+**Uncertainty** on any median below: 90% interval from **10,000 block-bootstrap
+resamples of whole ISO entry weeks** (5th–95th percentile of resampled medians;
+same method as step 3.2 **Uncertainty** in [strategy-book-proof.md](strategy-book-proof.md)).
+Prefer the forward block of `docs/data/strategy_book_proof_board.json` when
+populated; otherwise derive from the observe episodes and the proof scorer.
 
-| Field | Definition |
-|-------|------------|
-| **Metric** | **Median matched excess** (percent points per episode) on the primary column |
-| **Episodes** | **Mature** primary forward episodes only: fill at least 63 chart sessions before the scoring date; excludes `provenance_missing`, archive, controls, shadows, and bench columns (same pool as `boards.matched_excess` in the observe store) |
-| **Match** | For each episode, gross return from entry fill to exit fill (or floor for a mature open launched position) minus the gross return of the **benchmark basket** over the same sessions: equal-weight every charted name in that market whose raw `signal` was `buy` or `strong_buy` on the screen run for the entry session, traded name included, whole-screen fallback when fewer than five buy-tier names chart ([registration section 1](strategy-book-registration.md#1-learning-question)) |
-| **Point estimate** | `boards.matched_excess.median` in `docs/data/strategy_book_observe.json` at the decision read |
-| **Uncertainty** | 90% interval of the median from **10,000 block-bootstrap resamples of whole ISO entry weeks** (5th–95th percentile of resampled medians; same method as step 3.2 **Uncertainty** in [strategy-book-proof.md](strategy-book-proof.md)). Prefer the forward block of `docs/data/strategy_book_proof_board.json` when it is populated; otherwise read the interval from the observe boards plus the proof scorer |
+**Regime buckets (frozen at this policy).** Split mature episodes by the
+**signal-session** `regime` field already stored on each episode — the same
+market-regime rule as registration §8 ([registration section 8](strategy-book-registration.md#8-scoring)):
+on the signal session, count charted names in that market with at least 200
+sessions of history; if fewer than five count, `regime_unknown`; otherwise
+`above` when at least half closed above their own 200-session average, else
+`below`. **Supportive** bucket: `regime` is `above` or `sideways`. **Stressed**
+bucket: `regime` is `below`. Episodes with `regime_unknown` sit out of both
+buckets for this read (they still count toward **overall** medians below).
 
-**Minimum worthwhile edge (fixed).** **+2%** median matched excess per episode
-(+0.02 as a fraction). Below that, the overlay's complexity is treated as not
-worth carrying; it is also roughly the smallest edge the forward book can
-confirm within a planning horizon at realistic entry rates.
+**Note:** the forward store today emits only `above`, `below`, and
+`regime_unknown` on `regime`; `sideways` is reserved so a future label matches
+this policy without rewriting it. Until then, supportive means `above` only.
 
-**Memo layer (second leg for Continue).** The replay already showed timing near
-market drift; Continue requires the memo / research layer to show **its own**
-signal, not only positive matched excess. At the decision read, use committed
-stores in order:
+**Regime-aware success metrics**
 
-1. `docs/data/strategy_book_memo_calls.json` — readout verdict
-   `calls_discriminate` per [strategy-book-memo-calls.md](strategy-book-memo-calls.md)
-   (200 matured 63-session calls gate).
-2. If readout is still `awaiting_data`, read `docs/data/strategy_book_memo_ranking_shadow.json`
+| Bucket | Episodes | Per-episode figure | Pass at decision read |
+|--------|----------|-------------------|------------------------|
+| **Supportive** | Mature primary with `regime` in the supportive set | **Fair-cost episode %** — `decision_return_floor` on the mature episode (same as registration decision median / `boards.overall.median_fair_cost` split) | Median **&gt; 0** and bootstrap **lower** bound **&gt; 0** (requires supportive **n ≥ 12**) |
+| **Stressed** | Mature primary with `regime` = `below` | **Market-proxy excess** — **fair-cost** episode return from fill to exit (or floor while open), minus the **same-hold gross return** of the **whole-market proxy basket** (equal-weight every **charted** name in that market over the same sessions; registration whole-screen basket; not buy-tier only). Costs apply on the name leg only; the proxy leg is gross. **Not stored** in `strategy_book_observe.json` today — derive at the decision read from episode dates and chart closes, or add persisted `market_proxy_excess` later | Median **&gt; 0** and bootstrap **lower** bound **&gt; 0** (requires stressed **n ≥ 12**) |
+| **Overall (overlay)** | All mature primary in the pool | **Matched excess** vs the buy-tier benchmark basket ([registration section 1](strategy-book-registration.md#1-learning-question)) — `boards.matched_excess.median` | Point median **≥ +2%** (+0.02 as a fraction) for **Continue**; bootstrap **upper** bound **&lt; +2%** contributes to **Stop overlay** |
+
+**Minimum worthwhile overlay edge (fixed).** **+2%** median matched excess per
+episode on the overall pool, as in the first draft of this policy.
+
+**Memo layer (required for Continue).** Unchanged: at the decision read,
+
+1. `docs/data/strategy_book_memo_calls.json` — readout `calls_discriminate`
+   when the 200-call gate is met ([strategy-book-memo-calls.md](strategy-book-memo-calls.md)).
+2. If `awaiting_data`, `docs/data/strategy_book_memo_ranking_shadow.json`
    (`counts_as_evidence` and the 1.5 percentage-point half hurdle).
-3. Beside those, read `docs/data/strategy_book_memo_free_shadow.json` and the
-   memo Call63 calibration board for direction only.
+3. Memo-free shadow and Call63 calibration boards for direction only.
 
-**Outcomes on the decision date** (owner stamps; nothing auto-applies; F8):
+**Evaluation order (first match wins).** At the decision read, count **overall**
+*n*, **supportive** *n*, and **stressed** *n* among mature primary episodes.
+Apply in order; do not skip steps.
 
-| Outcome | When it applies | What the owner does next |
-|---------|-----------------|---------------------------|
-| **Continue** | Median matched excess **≥ +2%** **and** the memo layer satisfies the second leg above | Keep `owner-strategy-book-v0` as the live-path candidate. Pursue execution steps 5.2–5.5 only when step 3.2 proof bars are met (`adhoc-strategy-book-step-5-5-decision`). No new overlay labs needed for this decision |
-| **Stop overlay** | The bootstrap **upper** bound of the 90% interval is **&lt; +2%** | Freeze `owner-strategy-book-v0` as forward archive; stop funding new overlay-only instruments and labs. Name the **simple-form** live-path candidate: hold the buy-tier basket (the matched basket definition above) with its **own** proof bar against a stated market index after costs (assessment prose only until a registration exists). Does not by itself flip `forward_live`, open live capital, or delete history |
-| **Narrow** (inconclusive) | Any other case at the decision date | Forward book keeps running untouched under v0. No new overlay instruments or overlay-only deferred ideas start until the next owner review. Agent and engineering effort shifts to testing whether buy-tier selection itself beats the market after costs |
+1. **(a) Overall sample.** If overall **n &lt; 12** → stamp **Narrow** (stop).
+2. **(b) Stop overlay** (overall **n ≥ 12** required; reached only if step 1 did not fire):
+   - If **matched-excess** bootstrap **upper** bound **&lt; +2%** → **Stop overlay** (stop).
+   - Else if stressed **n ≥ 12**, **overall** fair-cost bootstrap **upper** bound **≤ 0**, **and** stressed **market-proxy** bootstrap **upper** bound **≤ 0** → **Stop overlay** (stop). The fair-cost + stressed-proxy leg does not apply when stressed **n &lt; 12**.
+3. **(c) Regime bucket samples.** If stressed **n &lt; 12** or supportive **n &lt; 12** → **Narrow** (stop).
+4. **(d) Continue** — all of: supportive fair-cost median **&gt; 0** with bootstrap **lower** **&gt; 0**; stressed market-proxy median **&gt; 0** with bootstrap **lower** **&gt; 0**; overall matched-excess point median **≥ +2%**; memo layer passes (section above).
+5. **(e) Otherwise** → **Narrow**.
 
-**Cannot classify (treat as Narrow).** Fewer than **12** mature primary
-episodes with a non-null matched excess at the decision read (no stable
-bootstrap; same order of magnitude as the regime-spread half minimum in step
-3.2).
+**Outcomes (what each stamp does)** — owner only; nothing auto-applies (F8):
+
+| Outcome | What the owner does next |
+|---------|---------------------------|
+| **Narrow** (inconclusive) | Forward book keeps running untouched under v0. No new overlay instruments or overlay-only deferred ideas until the next owner review. Effort shifts to testing whether buy-tier selection beats the market after costs |
+| **Stop overlay** | Freeze `owner-strategy-book-v0` as forward archive; stop funding new overlay-only instruments and labs. Name the **simple-form** live-path candidate: hold the buy-tier basket with its **own** proof bar against a stated market index after costs (assessment prose only until a registration exists). Does not flip `forward_live`, open live capital, or delete history |
+| **Continue** | Keep `owner-strategy-book-v0` as the live-path candidate. Pursue steps 5.2–5.5 only when step 3.2 proof bars are met (`adhoc-strategy-book-step-5-5-decision`) |
 
 **Replacement rules.** A successor `registration_id` from version review shares
 this same decision date and must state its own minimum edge **before** its

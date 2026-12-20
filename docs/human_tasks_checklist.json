@@ -877,10 +877,10 @@
         {
           "id": "adhoc-strategy-book-stop-or-change-2027-05-11",
           "title": "Strategy book stop-or-change read (2027-05-11)",
-          "summary": "On or after 2027-05-11 (Europe/London), after the 26-week interim read is published (docs/data/strategy_book_observe.json boards.interim_read.published; finding Strategy book 26-week interim read published), apply the pre-registered owner policy in docs/ops/strategy-reorientation-plan.md (Owner stop-or-change policy): read forward boards.matched_excess and the proof-board bootstrap interval on mature primary episodes versus the same-market buy-tier basket; minimum edge +2% median matched excess. Stamp Continue (median >= +2% and memo layer discriminates per memo calls / ranking shadow), Stop overlay (interval upper < +2%), or Narrow (otherwise, including <12 mature episodes). Stop does not flip forward_live or open live capital; it freezes overlay effort and names the simple-form buy-tier basket candidate. Log the stamp in operational_switches or the next strategy version-review row. Does not replace adhoc-strategy-book-step-5-5-decision.",
+          "summary": "On or after 2027-05-11 (Europe/London), after the 26-week interim read is published (boards.interim_read.published; finding Strategy book 26-week interim read published), apply the regime-aware owner policy in docs/ops/strategy-reorientation-plan.md (evaluation order): (a) overall n < 12 -> Narrow; (b) Stop if matched-excess bootstrap upper < +2% (overall n >= 12) OR (stressed n >= 12 and overall fair-cost upper <= 0 and stressed market-proxy upper <= 0); fair-cost name leg minus gross whole-market charted proxy for stressed metric (derive — not stored); (c) stressed n < 12 or supportive n < 12 -> Narrow; (d) Continue if supportive/stressed fair-cost and proxy legs pass (each n >= 12), overall matched excess >= +2%, and memo discriminates; (e) else Narrow. Regime per registration section 8 (supportive above/sideways; sideways reserved). Stop does not flip forward_live. Log stamp. Not adhoc-strategy-book-step-5-5-decision.",
           "automated": false,
           "doc_path": "docs/ops/strategy-reorientation-plan.md",
-          "doc_anchor": "owner-stop-or-change-policy-owner-strategy-book-v0-pre-registered-2026-12-20"
+          "doc_anchor": "owner-stop-or-change-policy-owner-strategy-book-v0-pre-registered-2026-12-20-regime-aware-amend"
         },
         {
           "id": "adhoc-stale-open-pr-rebase",
