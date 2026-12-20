@@ -619,7 +619,7 @@ def _merge_task_rows(
             prior_status = str(prior.get("status") or "open")
             if prior_status != "open":
                 row["status"] = prior_status
-            for field in (
+            for attr in (
                 "result_path",
                 "branch_name",
                 "pr_url",
@@ -640,8 +640,8 @@ def _merge_task_rows(
                 "failure_count",
                 "last_failed_at",
             ):
-                if prior.get(field) is not None:
-                    row[field] = prior[field]
+                if prior.get(attr) is not None:
+                    row[attr] = prior[attr]
             if prior_status != "open" and prior.get("id"):
                 row["id"] = prior["id"]
         merged.append(row)
@@ -1671,12 +1671,24 @@ def mark_task_status(
         fields["completed_at"] = datetime.now(UTC).isoformat()
     if status == "merged":
         fields["merged_at"] = datetime.now(UTC).isoformat()
-    return _update_task_queue(
+    updated = _update_task_queue(
         task_id,
         path=path,
         committed_path=_mirror_committed_path_for_queue(path, committed_path),
         **fields,
     )
+    if status == "merged" and prior_row is not None:
+        source = str(prior_row.get("source") or "")
+        if source in {"ingest_gap_closure", "ingest_trial"}:
+            try:
+                from value_investor.complete_names import record_ingest_gap_closure_merge_log
+
+                record_ingest_gap_closure_merge_log({**prior_row, **fields, "id": task_id})
+            except Exception:  # noqa: BLE001 — scoreboard log must not block merge stamp
+                logging.getLogger(__name__).exception(
+                    "complete-names gap-closure merge log failed for %s", task_id
+                )
+    return updated
 
 
 def mark_task_merged_for_branch(
