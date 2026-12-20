@@ -34,7 +34,9 @@ from value_investor.research.timeline import get_research_as_of
 from value_investor.research.weekday_rememo import DEFAULT_MIN_HEADROOM_USD
 from value_investor.sector_headwind_gate import FTSE_MARKET
 from value_investor.storage import write_json
+from value_investor.price_charts import chart_filename
 from value_investor.strategy_book_rules import (
+    COLUMN_PRIMARY,
     UnknownMarketClose,
     registration_record,
     registration_signed,
@@ -48,6 +50,7 @@ from value_investor.strategy_book_signals import (
     RepoPaths,
     _load_json,
     _memo_age_days,
+    _next_session,
     evaluate_market,
     history_dir_for,
     load_chart_closes,
@@ -86,6 +89,75 @@ class MemoRequest:
     review_index: int | None
     input_paths: list[str]
     screen_row: dict[str, Any] = field(default_factory=dict)
+
+
+def open_primary_holdings(paths: RepoPaths) -> set[tuple[str, str]]:
+    """Open primary episodes with a fill, for memo request prioritisation."""
+    observe = _load_json(paths.observe)
+    if not isinstance(observe, dict):
+        return set()
+    out: set[tuple[str, str]] = set()
+    for episode in observe.get("episodes") or []:
+        if not isinstance(episode, dict) or episode.get("column") != COLUMN_PRIMARY:
+            continue
+        if str(episode.get("status") or "") != "open" or episode.get("exit_session"):
+            continue
+        if not episode.get("fill_session"):
+            continue
+        market = str(episode.get("market") or "").strip()
+        ticker = str(episode.get("ticker") or "").strip().upper()
+        if market and ticker:
+            out.add((market, ticker))
+    return out
+
+
+def fill_close_for_signal_session(
+    market: str,
+    signal_session: str,
+    *,
+    paths: RepoPaths,
+    ticker: str,
+) -> datetime | None:
+    """Cash close of the charted fill session after ``signal_session``, if known."""
+    try:
+        session = date.fromisoformat(str(signal_session)[:10])
+    except ValueError:
+        return None
+    chart_path = paths.charts / chart_filename(str(ticker).strip().upper())
+    _prefix_days, _closes, all_days = load_chart_closes(chart_path, session)
+    if not all_days:
+        return None
+    next_day, stored = _next_session(all_days, session)
+    if not stored:
+        return None
+    try:
+        return session_close(market, next_day)
+    except UnknownMarketClose:
+        return None
+
+
+def sort_memo_requests(
+    requests: list[MemoRequest],
+    *,
+    paths: RepoPaths,
+    holdings: set[tuple[str, str]],
+    now: datetime,
+) -> list[MemoRequest]:
+    """Holdings first, then soonest fill close, then ticker."""
+
+    def _key(request: MemoRequest) -> tuple[int, float, str, str]:
+        token = (request.market, str(request.ticker).strip().upper())
+        holding = 0 if token in holdings else 1
+        deadline = fill_close_for_signal_session(
+            request.market, request.session, paths=paths, ticker=request.ticker
+        )
+        if deadline is None:
+            urgency = float("inf")
+        else:
+            urgency = max(0.0, (deadline - now).total_seconds())
+        return (holding, urgency, request.market, str(request.ticker))
+
+    return sorted(requests, key=_key)
 
 
 def spend_enabled(registration_path: Path) -> bool:
@@ -624,6 +696,315 @@ def _signal_requests(result: MarketSignals) -> list[MemoRequest]:
     return requests
 
 
+def _pending_fill_keys(observe: dict[str, Any] | None) -> set[tuple[str, str, str]]:
+    if not isinstance(observe, dict):
+        return set()
+    out: set[tuple[str, str, str]] = set()
+    for event in observe.get("events") or []:
+        if not isinstance(event, dict):
+            continue
+        if event.get("column") != COLUMN_PRIMARY or event.get("kind") != "pending_fill":
+            continue
+        market = str(event.get("market") or "").strip()
+        ticker = str(event.get("ticker") or "").strip().upper()
+        session = str(event.get("session") or "").strip()
+        if market and ticker and session:
+            out.add((market, ticker, session))
+    return out
+
+
+def memo_requests_for_pending_fills(
+    observe: dict[str, Any] | None,
+    *,
+    paths: RepoPaths,
+    gate_history: GateHistory,
+) -> list[MemoRequest]:
+    """Memo requests for primary signals awaiting their fill bar (forward walk)."""
+    keys = _pending_fill_keys(observe)
+    if not keys:
+        return []
+    by_market: dict[str, set[str]] = {}
+    for market, ticker, session in keys:
+        by_market.setdefault(market, set()).add(session)
+    requests: list[MemoRequest] = []
+    for market, sessions in sorted(by_market.items()):
+        for session_iso in sorted(sessions):
+            session = date.fromisoformat(session_iso)
+            decline, sector = gate_history.in_force(session)
+            evaluated = evaluate_market(
+                market,
+                session,
+                paths=paths,
+                decline_payload=decline,
+                sector_payload=sector,
+                load_stores=False,
+            )
+            signal_requests: list[MemoRequest] = []
+            for name in evaluated.names:
+                token = (market, str(name.ticker).strip().upper(), session_iso)
+                if token not in keys:
+                    continue
+                if name.memo_needed:
+                    signal_requests.append(
+                        MemoRequest(
+                            market=name.market,
+                            ticker=name.ticker,
+                            kind="signal_day",
+                            session=name.session,
+                            review_index=None,
+                            input_paths=list(name.input_paths),
+                            screen_row=dict(name.screen_row),
+                        )
+                    )
+                elif _call_coverage_needed(name, paths=paths, market=market):
+                    signal_requests.append(
+                        MemoRequest(
+                            market=name.market,
+                            ticker=name.ticker,
+                            kind="call_coverage",
+                            session=name.session,
+                            review_index=None,
+                            input_paths=list(name.input_paths),
+                            screen_row=dict(name.screen_row),
+                        )
+                    )
+            requests.extend(
+                _call_coverage_requests(
+                    evaluated,
+                    paths=paths,
+                    market=market,
+                    signal_requests=signal_requests,
+                )
+            )
+            requests.extend(signal_requests)
+    # De-duplicate identical (market, ticker, kind, session) rows.
+    seen: set[tuple[str, str, str, str]] = set()
+    unique: list[MemoRequest] = []
+    for request in requests:
+        key = (request.market, request.ticker, request.kind, request.session)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(request)
+    return unique
+
+
+def _run_imminent_budget_skip_retries(
+    *,
+    rows: list[dict[str, Any]],
+    paths: RepoPaths,
+    repo_root: Path,
+    moment: datetime,
+    spend: bool,
+    commit: str,
+    cache: dict[str, str],
+    runner: Any,
+    budget_status: Any,
+    record_spend: Any,
+    reserved: float,
+    written: list[str],
+    summary: dict[str, Any],
+) -> tuple[float, list[dict[str, Any]]]:
+    """Re-request budget skips whose fill close is still in the future."""
+    if not spend:
+        return reserved, []
+    from value_investor.strategy_book_memo_catchup import (
+        drop_pinned_screens,
+        plan_budget_skip_catchup,
+        restore_pinned_screens,
+    )
+
+    plan = plan_budget_skip_catchup(rows)
+    pending = list(plan.get("pending") or [])
+    if not pending:
+        return reserved, []
+    imminent: list[dict[str, str]] = []
+    for item in pending:
+        deadline = fill_close_for_signal_session(
+            item["market"],
+            item["session"],
+            paths=paths,
+            ticker=item["ticker"],
+        )
+        if deadline is not None and deadline > moment:
+            imminent.append(item)
+    if not imminent:
+        return reserved, []
+    wanted = {
+        (item["market"], item["ticker"], item["kind"], item["session"]) for item in imminent
+    }
+    sessions_by_market: dict[str, list[str]] = {}
+    for item in imminent:
+        bucket = sessions_by_market.setdefault(item["market"], [])
+        if item["session"] not in bucket:
+            bucket.append(item["session"])
+    for market in sessions_by_market:
+        sessions_by_market[market].sort()
+    needed_paths: set[str] = set()
+    for item in imminent:
+        for row in rows:
+            if (
+                row.get("action") == "skipped"
+                and row.get("skip_reason") == "memo_not_ready_budget"
+                and str(row.get("market") or "") == item["market"]
+                and str(row.get("ticker") or "") == item["ticker"]
+                and str(row.get("session") or "") == item["session"]
+                and str(row.get("kind") or "") == item["kind"]
+            ):
+                for input_row in row.get("inputs") or []:
+                    if isinstance(input_row, dict):
+                        needed_paths.add(str(input_row.get("path") or ""))
+    snapshots = [
+        item
+        for item in (plan.get("screen_snapshots") or [])
+        if isinstance(item, dict) and str(item.get("path") or "") in needed_paths
+    ]
+    gate_history = GateHistory.load(paths.decline, paths.sector)
+    restored: list[str] = []
+    new_rows: list[dict[str, Any]] = []
+    holdings = open_primary_holdings(paths)
+    try:
+        if snapshots:
+            restored = restore_pinned_screens(repo_root, snapshots)
+        for market in sorted(sessions_by_market):
+            for session_iso in sessions_by_market[market]:
+                session = date.fromisoformat(session_iso)
+                decline, sector = gate_history.in_force(session)
+                evaluated = evaluate_market(
+                    market,
+                    session,
+                    paths=paths,
+                    decline_payload=decline,
+                    sector_payload=sector,
+                    load_stores=False,
+                )
+                batch: list[MemoRequest] = []
+                for name in evaluated.names:
+                    for kind in ("signal_day", "call_coverage"):
+                        key = (market, name.ticker, kind, session_iso)
+                        if key not in wanted:
+                            continue
+                        if kind == "signal_day" and not name.memo_needed:
+                            continue
+                        if kind == "call_coverage" and not _call_coverage_needed(
+                            name, paths=paths, market=market
+                        ):
+                            continue
+                        batch.append(
+                            MemoRequest(
+                                market=name.market,
+                                ticker=name.ticker,
+                                kind=kind,
+                                session=name.session,
+                                review_index=None,
+                                input_paths=list(name.input_paths),
+                                screen_row=dict(name.screen_row),
+                            )
+                        )
+                batch = sort_memo_requests(
+                    batch, paths=paths, holdings=holdings, now=moment
+                )
+                for request in batch:
+                    logged, reserved = _execute_request(
+                        request,
+                        spend=spend,
+                        rows=rows,
+                        repo_root=repo_root,
+                        commit=commit,
+                        cache=cache,
+                        runner=runner,
+                        budget_status=budget_status,
+                        record_spend=record_spend,
+                        reserved=reserved,
+                        written=written,
+                    )
+                    if logged is None:
+                        continue
+                    rows.append(logged)
+                    new_rows.append(logged)
+                    _add_log_action(summary, logged)
+    finally:
+        if restored:
+            drop_pinned_screens(repo_root, restored)
+    return reserved, new_rows
+
+
+def run_pending_fill_memo_pass(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+    persist: bool = True,
+    observe: dict[str, Any] | None = None,
+    runner: Any = None,
+    budget_status: Any = None,
+    record_spend: Any = None,
+) -> dict[str, Any]:
+    """After the forward walk: request memos for primary ``pending_fill`` signals.
+
+    Uses ``call_coverage`` when F9-B blocks ``signal_day``. Observe-only; respects
+    ``weekly_ops`` headroom and the registration spend gate.
+    """
+    root = Path(repo_root) if repo_root is not None else Path()
+    paths = repo_paths(root)
+    moment = now or datetime.now(UTC)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=UTC)
+    spend = spend_enabled(paths.registration)
+    payload = observe if observe is not None else _load_json(paths.observe)
+    gate_history = GateHistory.load(paths.decline, paths.sector)
+    requests = memo_requests_for_pending_fills(
+        payload if isinstance(payload, dict) else None,
+        paths=paths,
+        gate_history=gate_history,
+    )
+    holdings = open_primary_holdings(paths)
+    requests = sort_memo_requests(requests, paths=paths, holdings=holdings, now=moment)
+    commit = data_commit(root)
+    rows = _log_rows(paths.memo_log)
+    cache: dict[str, str] = {}
+    call_runner = runner or default_memo_runner
+    call_budget = budget_status or _default_budget
+    call_record = record_spend or _default_record
+    reserved = 0.0
+    written: list[str] = []
+    logged_rows: list[dict[str, Any]] = []
+    for request in requests:
+        logged, reserved = _execute_request(
+            request,
+            spend=spend,
+            rows=rows,
+            repo_root=root,
+            commit=commit,
+            cache=cache,
+            runner=call_runner,
+            budget_status=call_budget,
+            record_spend=call_record,
+            reserved=reserved,
+            written=written,
+        )
+        if logged is None:
+            continue
+        rows.append(logged)
+        logged_rows.append(logged)
+        if persist:
+            _append_log(paths.memo_log, logged)
+    return {
+        "spend_enabled": spend,
+        "pending_fill_candidates": len(_pending_fill_keys(payload if isinstance(payload, dict) else None)),
+        "requested": sum(1 for row in logged_rows if row.get("action") == "requested"),
+        "skipped_budget": sum(
+            1
+            for row in logged_rows
+            if row.get("action") == "skipped"
+            and row.get("skip_reason") == "memo_not_ready_budget"
+        ),
+        "logged": logged_rows,
+        "written_paths": sorted(set(written)),
+        "observe_only": True,
+        "influences_live": False,
+    }
+
+
 def _review_requests(
     paths: RepoPaths,
     market: str,
@@ -773,6 +1154,23 @@ def run_strategy_book_memo_job(
     reserved = 0.0
     new_rows: list[dict[str, Any]] = []
     written: list[str] = []
+    holdings = open_primary_holdings(paths)
+    reserved, retry_rows = _run_imminent_budget_skip_retries(
+        rows=rows,
+        paths=paths,
+        repo_root=root,
+        moment=moment,
+        spend=spend,
+        commit=commit,
+        cache=cache,
+        runner=call_runner,
+        budget_status=call_budget,
+        record_spend=call_record,
+        reserved=reserved,
+        written=written,
+        summary=summary,
+    )
+    new_rows.extend(retry_rows)
 
     for market in chosen:
         try:
@@ -859,6 +1257,9 @@ def run_strategy_book_memo_job(
                     )
                 )
                 requests.extend(_review_requests(paths, market, session, observe))
+                requests = sort_memo_requests(
+                    requests, paths=paths, holdings=holdings, now=moment
+                )
                 for request in requests:
                     logged, reserved = _execute_request(
                         request,
