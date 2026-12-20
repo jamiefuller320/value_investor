@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T11:23:24.905707+00:00",
+  "generated_at": "2026-12-20T13:45:27.911777+00:00",
   "note": "Current automation settings and a dated achievement log assembled from library policy, ladder artifacts, and paper automation files. Paper/ladder runs currently keep only the latest snapshot plus cumulative fund trades.",
   "settings": {
     "paper": {
@@ -1226,16 +1226,16 @@
     ]
   },
   "engineering_queue": {
-    "compiled_at": "2026-12-20T11:17:32.784287+00:00",
-    "queue_ui_updated_at": "2026-12-20T11:23:24.466198+00:00",
-    "task_count": 381,
+    "compiled_at": "2026-12-20T13:37:54.516377+00:00",
+    "queue_ui_updated_at": "2026-12-20T13:45:27.623567+00:00",
+    "task_count": 380,
     "status": {
-      "open_count": 3,
+      "open_count": 6,
       "pr_open_count": 1,
-      "parked_count": 1,
+      "parked_count": 2,
       "merged_count": 289,
       "failed_count": 0,
-      "next_task_id": "eng-20261220-07",
+      "next_task_id": "eng-20261220-01",
       "in_flight_branch": "cursor/eng-20261220-04-1de3",
       "in_flight_pr": 1634,
       "spend_since_checkpoint_usd": 10.4,
@@ -1244,13 +1244,13 @@
     },
     "queued_tasks": [
       {
-        "id": "eng-20261220-07",
-        "area": "ingest",
-        "title": "Root cause 5fb2c7a3f7da0571: FTSE decision-input utilization gap",
+        "id": "eng-20261220-01",
+        "area": "scoring",
+        "title": "fcf: Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net ",
         "priority": "high",
-        "priority_score": 90.0,
+        "priority_score": 99.0,
         "status": "open",
-        "source": "data_self_heal",
+        "source": "post_run_review",
         "pr_url": null,
         "pr_number": null,
         "branch_name": null,
@@ -1262,7 +1262,8 @@
             "task_id": null,
             "title": "in-flight allowlist overlap",
             "clash_files": [
-              "src/value_investor/research/overlay_refresh.py"
+              "src/value_investor/scoring/snapshot.py",
+              "tests/test_pipeline.py"
             ],
             "kind": "allowlist_overlap"
           }
@@ -1271,13 +1272,13 @@
         "clash_scan": "full"
       },
       {
-        "id": "eng-20261220-06",
-        "area": "ingest",
-        "title": "Finding family 815d94815b887451: Dashboard bundle is stale",
+        "id": "eng-20261220-02",
+        "area": "scoring",
+        "title": "dividend: Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L",
         "priority": "high",
-        "priority_score": 90.0,
+        "priority_score": 99.0,
         "status": "open",
-        "source": "data_self_heal",
+        "source": "post_run_review",
         "pr_url": null,
         "pr_number": null,
         "branch_name": null,
@@ -1289,7 +1290,8 @@
             "task_id": null,
             "title": "in-flight allowlist overlap",
             "clash_files": [
-              "src/value_investor/research/overlay_refresh.py"
+              "src/value_investor/scoring/snapshot.py",
+              "tests/test_pipeline.py"
             ],
             "kind": "allowlist_overlap"
           }
@@ -1298,13 +1300,13 @@
         "clash_scan": "full"
       },
       {
-        "id": "eng-20261220-05",
+        "id": "eng-20261220-03",
         "area": "ingest",
-        "title": "Root cause 8f365801b8121b3e: Sector headwind gate coverage gap",
+        "title": "Wire Yahoo annual cash-flow `operating_cashflow` (and aligned TTM fields) into `CompanyMetrics` fetch path with regression on MEGP.L",
         "priority": "high",
-        "priority_score": 90.0,
+        "priority_score": 98.0,
         "status": "open",
-        "source": "data_self_heal",
+        "source": "post_run_review",
         "pr_url": null,
         "pr_number": null,
         "branch_name": null,
@@ -1315,18 +1317,78 @@
       },
       {
         "id": "eng-20261220-04",
+        "area": "scoring",
+        "title": "Normalize statutory vs screen “adjusted” EPS growth on the value/GARP path (ALFA.L −15% vs +17.4%; AEP.L 3.1% vs 35.4%; PAF.L extreme growth) with explicit sour",
+        "priority": "high",
+        "priority_score": 98.0,
+        "status": "pr_open",
+        "source": "post_run_review",
+        "pr_url": null,
+        "pr_number": 1634,
+        "branch_name": "cursor/eng-20261220-04-1de3"
+      },
+      {
+        "id": "eng-20261220-08",
         "area": "ingest",
-        "title": "Finding family 6e2ae9802c9b96ff: Source hosts blocking cloud fetches",
+        "title": "Finding family 815d94815b887451: Dashboard bundle is stale",
         "priority": "high",
         "priority_score": 90.0,
-        "status": "pr_open",
+        "status": "open",
         "source": "data_self_heal",
         "pr_url": null,
         "pr_number": null,
-        "branch_name": "cursor/eng-20261220-04-1de3"
+        "branch_name": null,
+        "dispatch_eligible": true,
+        "blocked_by": [],
+        "effective_dispatch_rank": 2,
+        "clash_scan": "full"
+      },
+      {
+        "id": "eng-20261219-11",
+        "area": "ingest",
+        "title": "Finding family c8ccffa441ac04ff: Gate fields missing on newly reported fiscal year (holdings / buy tier)",
+        "priority": "high",
+        "priority_score": 90.0,
+        "status": "open",
+        "source": "data_self_heal",
+        "pr_url": null,
+        "pr_number": null,
+        "branch_name": null,
+        "dispatch_eligible": true,
+        "blocked_by": [],
+        "effective_dispatch_rank": 3,
+        "clash_scan": "full"
+      },
+      {
+        "id": "eng-20261219-10",
+        "area": "ingest",
+        "title": "Finding family 5fb2c7a3f7da0571: FTSE decision-input utilization gap",
+        "priority": "high",
+        "priority_score": 90.0,
+        "status": "open",
+        "source": "data_self_heal",
+        "pr_url": null,
+        "pr_number": null,
+        "branch_name": null,
+        "dispatch_eligible": true,
+        "blocked_by": [],
+        "effective_dispatch_rank": 4,
+        "clash_scan": "full"
       }
     ],
     "attention_tasks": [
+      {
+        "id": "eng-20261220-05",
+        "area": "ingest",
+        "title": "Close committed↔index↔overlay verdict drift: index AMC.L, resolve 2 `wired_missing_committed_verdicts`, and align `research_index_count` with `live_committed.co",
+        "priority": "high",
+        "priority_score": 95.0,
+        "status": "parked",
+        "source": "post_run_review",
+        "pr_url": null,
+        "pr_number": null,
+        "branch_name": null
+      },
       {
         "id": "eng-20261218-01",
         "area": "ingest",
@@ -1341,8 +1403,8 @@
       }
     ],
     "clash_summary": {
-      "open_task_count": 3,
-      "dispatch_eligible_count": 1,
+      "open_task_count": 6,
+      "dispatch_eligible_count": 4,
       "blocked_count": 2
     }
   },
@@ -1437,7 +1499,7 @@
   },
   "queue_health": {
     "schema_version": 1,
-    "generated_at": "2026-12-20T11:23:24.905707+00:00",
+    "generated_at": "2026-12-20T13:45:27.911777+00:00",
     "overall": "blocked",
     "headline": "queue ready — dispatch next open task",
     "merge_lane": {
@@ -1464,19 +1526,19 @@
       "should_dispatch": true,
       "pause_active": false,
       "traffic_pause_active": false,
-      "attention_parked_count": 1,
-      "open_count": 3,
+      "attention_parked_count": 2,
+      "open_count": 6,
       "pr_open_count": 1,
-      "dispatch_eligible_count": 1,
+      "dispatch_eligible_count": 4,
       "blocked_task_count": 2,
-      "next_task_id": "eng-20261220-07",
+      "next_task_id": "eng-20261220-01",
       "reason": "queue ready — dispatch next open task",
       "detail": "queue ready — dispatch next open task"
     },
     "queue_clearing": {
       "pause_active": false,
-      "attention_parked_count": 1,
-      "evaluated_at": "2026-12-20T11:23:23.759962+00:00"
+      "attention_parked_count": 2,
+      "evaluated_at": "2026-12-20T13:45:26.890658+00:00"
     },
     "traffic_control": {
       "pause_active": false,
@@ -1491,23 +1553,23 @@
     },
     "merges_today": [
       {
-        "task_id": "eng-20261219-14",
-        "title": "Finding family d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier",
-        "area": "ingest",
-        "pr_number": 1630,
-        "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1630",
-        "merged_at": "2026-12-20T10:08:47.555210+00:00",
-        "merge_class": "data_self_heal",
-        "auto_merge": true,
-        "independently_verified": true
-      },
-      {
         "task_id": "eng-20261219-07",
         "title": "Finding family 8f365801b8121b3e: Sector headwind gate coverage gap",
         "area": "ingest",
         "pr_number": 1629,
         "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1629",
-        "merged_at": "2026-12-20T09:31:57.989327+00:00",
+        "merged_at": "2026-12-20T13:45:20.823021+00:00",
+        "merge_class": "data_self_heal",
+        "auto_merge": true,
+        "independently_verified": true
+      },
+      {
+        "task_id": "eng-20261219-14",
+        "title": "Finding family d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier",
+        "area": "ingest",
+        "pr_number": 1630,
+        "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1630",
+        "merged_at": "2026-12-20T13:45:19.040813+00:00",
         "merge_class": "data_self_heal",
         "auto_merge": true,
         "independently_verified": true
@@ -1697,23 +1759,23 @@
       ],
       "merges_today": [
         {
-          "task_id": "eng-20261219-14",
-          "title": "Finding family d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier",
-          "area": "ingest",
-          "pr_number": 1630,
-          "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1630",
-          "merged_at": "2026-12-20T10:08:47.555210+00:00",
-          "merge_class": "data_self_heal",
-          "auto_merge": true,
-          "independently_verified": true
-        },
-        {
           "task_id": "eng-20261219-07",
           "title": "Finding family 8f365801b8121b3e: Sector headwind gate coverage gap",
           "area": "ingest",
           "pr_number": 1629,
           "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1629",
-          "merged_at": "2026-12-20T09:31:57.989327+00:00",
+          "merged_at": "2026-12-20T13:45:20.823021+00:00",
+          "merge_class": "data_self_heal",
+          "auto_merge": true,
+          "independently_verified": true
+        },
+        {
+          "task_id": "eng-20261219-14",
+          "title": "Finding family d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier",
+          "area": "ingest",
+          "pr_number": 1630,
+          "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1630",
+          "merged_at": "2026-12-20T13:45:19.040813+00:00",
           "merge_class": "data_self_heal",
           "auto_merge": true,
           "independently_verified": true
@@ -1724,7 +1786,7 @@
     "library_stall_parks": [],
     "observe_utilization": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T11:23:24.787003+00:00",
+      "generated_at": "2026-12-20T13:45:27.830514+00:00",
       "observe_only": true,
       "headline": "Observe utilization surface is stale/incomplete — do not trust absolute counts.",
       "surface_freshness": "stale",
@@ -1847,9 +1909,9 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Last refresh 3.6h ago.",
+            "detail": "Last refresh 6.0h ago.",
             "as_of": "2026-12-20T07:48:33.323188+00:00",
-            "age_hours": 3.58,
+            "age_hours": 5.95,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -1889,9 +1951,9 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Last refresh 3.6h ago.",
+            "detail": "Last refresh 5.9h ago.",
             "as_of": "2026-12-20T07:49:01.723012+00:00",
-            "age_hours": 3.57,
+            "age_hours": 5.94,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -2063,9 +2125,9 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Last refresh 3.6h ago.",
+            "detail": "Last refresh 5.9h ago.",
             "as_of": "2026-12-20T07:49:04.438033+00:00",
-            "age_hours": 3.57,
+            "age_hours": 5.94,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -2099,9 +2161,9 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Last refresh 3.6h ago.",
+            "detail": "Last refresh 5.9h ago.",
             "as_of": "2026-12-20T07:49:05.047279+00:00",
-            "age_hours": 3.57,
+            "age_hours": 5.94,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -2135,9 +2197,9 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Last refresh 3.6h ago.",
+            "detail": "Last refresh 5.9h ago.",
             "as_of": "2026-12-20T07:49:05.050826+00:00",
-            "age_hours": 3.57,
+            "age_hours": 5.94,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -2210,9 +2272,9 @@
           "freshness": {
             "state": "stale",
             "label": "Stale",
-            "detail": "Last refresh 507.6h ago (limit 30h).",
+            "detail": "Last refresh 510.0h ago (limit 30h).",
             "as_of": "2026-11-29T07:47:47.877311+00:00",
-            "age_hours": 507.59,
+            "age_hours": 509.96,
             "store_lag_hours": 504.01,
             "stale_after_hours": 30.0
           },
@@ -2251,9 +2313,9 @@
           "freshness": {
             "state": "stale",
             "label": "Stale",
-            "detail": "Last refresh 507.6h ago (limit 30h).",
+            "detail": "Last refresh 510.0h ago (limit 30h).",
             "as_of": "2026-11-29T07:47:48.096053+00:00",
-            "age_hours": 507.59,
+            "age_hours": 509.96,
             "store_lag_hours": 504.01,
             "stale_after_hours": 30.0
           },
@@ -2356,9 +2418,9 @@
           "freshness": {
             "state": "stale",
             "label": "Stale",
-            "detail": "Last refresh 507.6h ago (limit 30h).",
+            "detail": "Last refresh 510.0h ago (limit 30h).",
             "as_of": "2026-11-29T07:47:47.877311+00:00",
-            "age_hours": 507.59,
+            "age_hours": 509.96,
             "store_lag_hours": 504.01,
             "stale_after_hours": 30.0
           },
@@ -3581,7 +3643,7 @@
     },
     "lifecycle_maturity_trajectory": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T11:23:24.843544+00:00",
+      "generated_at": "2026-12-20T13:45:27.842155+00:00",
       "observe_only": true,
       "instrument_id": "lifecycle_maturity_trajectory",
       "separation": {
@@ -3595,16 +3657,16 @@
         ],
         "note": "Composition / j-curve observe twin only. Ultimate book health stays on cumulative beat_market; post-exit path on exit_shadow."
       },
-      "headline": "Focus EU depth composite (STOXX50 + periphery) still early-lifecycle-heavy (100% just_bought+growth) — expected for young books; not a heal cue.",
+      "headline": "Focus EU depth composite (STOXX50 + periphery) still early-lifecycle-heavy (88% just_bought+growth) — expected for young books; not a heal cue.",
       "surface_freshness": "fresh",
       "ops_run_at": "2026-12-20T07:48:32.134955+00:00",
-      "board_generated_at": "2026-12-20T02:38:03.892825+00:00",
+      "board_generated_at": "2026-12-20T11:02:47.502194+00:00",
       "board_path": "docs/data/lifecycle_board.json",
       "market_count": 23,
       "trajectory_summary": {
-        "improving": 0,
+        "improving": 11,
         "worsening": 0,
-        "flat": 23,
+        "flat": 12,
         "unknown": 0,
         "history_points": 28,
         "note": "Deltas vs prior dashboard cycle on early_share % (lower = more mature). UW-by-stage is secondary context; raw column counts are spot only."
@@ -3625,92 +3687,92 @@
           "metrics": {
             "held_count": 67,
             "sold_count": 21,
-            "just_bought_count": 8,
+            "just_bought_count": 5,
             "growth_count": 44,
-            "near_sell_count": 15,
+            "near_sell_count": 18,
             "just_sold_count": 6,
             "post_sale_count": 15,
-            "early_count": 52,
-            "early_share": 0.7761,
-            "near_sell_share": 0.2239,
+            "early_count": 49,
+            "early_share": 0.7313,
+            "near_sell_share": 0.2687,
             "sold_share": 0.2386,
             "shares": {
-              "just_bought": 0.1194,
+              "just_bought": 0.0746,
               "growth": 0.6567,
-              "near_sell": 0.2239
+              "near_sell": 0.2687
             },
-            "median_days_held": 103.0,
+            "median_days_held": 104.0,
             "median_days_by_column": {
               "just_bought": 4.0,
-              "growth": 103.0,
-              "near_sell": 103.0
+              "growth": 104.0,
+              "near_sell": 104.0
             },
             "uw_rate_by_column": {
-              "just_bought": 0.5,
-              "growth": 0.575,
-              "near_sell": 0.7333
+              "just_bought": 0.6,
+              "growth": 0.6,
+              "near_sell": 0.5556
             },
-            "uw_rate_growth": 0.575,
-            "uw_rate_held": 0.6032,
-            "uw_count_held": 38,
+            "uw_rate_growth": 0.6,
+            "uw_rate_held": 0.5873,
+            "uw_count_held": 37,
             "uw_known_held": 63,
             "by_column": {
               "just_bought": {
-                "count": 8,
+                "count": 5,
                 "truncated": 0,
                 "median_days_in_column": 4.0,
-                "uw_count": 4,
-                "uw_known": 8,
-                "uw_rate": 0.5,
-                "shown_with_days": 8
+                "uw_count": 3,
+                "uw_known": 5,
+                "uw_rate": 0.6,
+                "shown_with_days": 5
               },
               "growth": {
                 "count": 44,
                 "truncated": 4,
-                "median_days_in_column": 103.0,
-                "uw_count": 23,
+                "median_days_in_column": 104.0,
+                "uw_count": 24,
                 "uw_known": 40,
-                "uw_rate": 0.575,
+                "uw_rate": 0.6,
                 "shown_with_days": 40
               },
               "near_sell": {
-                "count": 15,
+                "count": 18,
                 "truncated": 0,
-                "median_days_in_column": 103.0,
-                "uw_count": 11,
-                "uw_known": 15,
-                "uw_rate": 0.7333,
-                "shown_with_days": 15
+                "median_days_in_column": 104.0,
+                "uw_count": 10,
+                "uw_known": 18,
+                "uw_rate": 0.5556,
+                "shown_with_days": 18
               }
             },
             "shown_truncated": true,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 77.61
+            "primary_value_pct": 73.13
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 77.61,
+          "primary_value": 73.13,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -4.48,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 77.61,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": 2.5,
+            "direction": "worsening",
+            "label": "Worse since last cycle (earlier / more UW)"
           }
         },
         {
@@ -3728,92 +3790,92 @@
           "metrics": {
             "held_count": 34,
             "sold_count": 25,
-            "just_bought_count": 2,
-            "growth_count": 32,
-            "near_sell_count": 0,
+            "just_bought_count": 1,
+            "growth_count": 29,
+            "near_sell_count": 4,
             "just_sold_count": 2,
             "post_sale_count": 23,
-            "early_count": 34,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
+            "early_count": 30,
+            "early_share": 0.8824,
+            "near_sell_share": 0.1176,
             "sold_share": 0.4237,
             "shares": {
-              "just_bought": 0.0588,
-              "growth": 0.9412,
-              "near_sell": 0.0
+              "just_bought": 0.0294,
+              "growth": 0.8529,
+              "near_sell": 0.1176
             },
-            "median_days_held": 71.0,
+            "median_days_held": 71.5,
             "median_days_by_column": {
-              "just_bought": 8.0,
+              "just_bought": 4.0,
               "growth": 73.0,
-              "near_sell": null
+              "near_sell": 45.5
             },
             "uw_rate_by_column": {
-              "just_bought": 0.5,
-              "growth": 0.5,
-              "near_sell": null
+              "just_bought": 1.0,
+              "growth": 0.4828,
+              "near_sell": 0.25
             },
-            "uw_rate_growth": 0.5,
-            "uw_rate_held": 0.5,
-            "uw_count_held": 17,
+            "uw_rate_growth": 0.4828,
+            "uw_rate_held": 0.4706,
+            "uw_count_held": 16,
             "uw_known_held": 34,
             "by_column": {
               "just_bought": {
-                "count": 2,
+                "count": 1,
                 "truncated": 0,
-                "median_days_in_column": 8.0,
+                "median_days_in_column": 4.0,
                 "uw_count": 1,
-                "uw_known": 2,
-                "uw_rate": 0.5,
-                "shown_with_days": 2
+                "uw_known": 1,
+                "uw_rate": 1.0,
+                "shown_with_days": 1
               },
               "growth": {
-                "count": 32,
+                "count": 29,
                 "truncated": 0,
                 "median_days_in_column": 73.0,
-                "uw_count": 16,
-                "uw_known": 32,
-                "uw_rate": 0.5,
-                "shown_with_days": 32
+                "uw_count": 14,
+                "uw_known": 29,
+                "uw_rate": 0.4828,
+                "shown_with_days": 29
               },
               "near_sell": {
-                "count": 0,
+                "count": 4,
                 "truncated": 0,
-                "median_days_in_column": null,
-                "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "median_days_in_column": 45.5,
+                "uw_count": 1,
+                "uw_known": 4,
+                "uw_rate": 0.25,
+                "shown_with_days": 4
               }
             },
             "shown_truncated": false,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 88.24
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 88.24,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -11.76,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": -1.72,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)"
           }
         },
         {
@@ -3832,33 +3894,33 @@
             "held_count": 9,
             "sold_count": 3,
             "just_bought_count": 0,
-            "growth_count": 9,
-            "near_sell_count": 0,
+            "growth_count": 8,
+            "near_sell_count": 1,
             "just_sold_count": 0,
             "post_sale_count": 3,
-            "early_count": 9,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
+            "early_count": 8,
+            "early_share": 0.8889,
+            "near_sell_share": 0.1111,
             "sold_share": 0.25,
             "shares": {
               "just_bought": 0.0,
-              "growth": 1.0,
-              "near_sell": 0.0
+              "growth": 0.8889,
+              "near_sell": 0.1111
             },
-            "median_days_held": 33.0,
+            "median_days_held": 34.0,
             "median_days_by_column": {
               "just_bought": null,
-              "growth": 33.0,
-              "near_sell": null
+              "growth": 34.0,
+              "near_sell": 81.0
             },
             "uw_rate_by_column": {
               "just_bought": null,
-              "growth": 0.4444,
-              "near_sell": null
+              "growth": 0.625,
+              "near_sell": 0.0
             },
-            "uw_rate_growth": 0.4444,
-            "uw_rate_held": 0.4444,
-            "uw_count_held": 4,
+            "uw_rate_growth": 0.625,
+            "uw_rate_held": 0.5556,
+            "uw_count_held": 5,
             "uw_known_held": 9,
             "by_column": {
               "just_bought": {
@@ -3871,52 +3933,52 @@
                 "shown_with_days": 0
               },
               "growth": {
-                "count": 9,
+                "count": 8,
                 "truncated": 0,
-                "median_days_in_column": 33.0,
-                "uw_count": 4,
-                "uw_known": 9,
-                "uw_rate": 0.4444,
-                "shown_with_days": 9
+                "median_days_in_column": 34.0,
+                "uw_count": 5,
+                "uw_known": 8,
+                "uw_rate": 0.625,
+                "shown_with_days": 8
               },
               "near_sell": {
-                "count": 0,
+                "count": 1,
                 "truncated": 0,
-                "median_days_in_column": null,
+                "median_days_in_column": 81.0,
                 "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "uw_known": 1,
+                "uw_rate": 0.0,
+                "shown_with_days": 1
               }
             },
             "shown_truncated": false,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 88.89
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 88.89,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -11.11,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": 18.06,
+            "direction": "worsening",
+            "label": "Worse since last cycle (earlier / more UW)"
           }
         },
         {
@@ -3937,8 +3999,8 @@
             "just_bought_count": 3,
             "growth_count": 14,
             "near_sell_count": 0,
-            "just_sold_count": 2,
-            "post_sale_count": 3,
+            "just_sold_count": 1,
+            "post_sale_count": 4,
             "early_count": 17,
             "early_share": 1.0,
             "near_sell_share": 0.0,
@@ -3948,38 +4010,38 @@
               "growth": 0.8235,
               "near_sell": 0.0
             },
-            "median_days_held": 36.0,
+            "median_days_held": 37.0,
             "median_days_by_column": {
               "just_bought": 3.0,
-              "growth": 49.0,
+              "growth": 50.0,
               "near_sell": null
             },
             "uw_rate_by_column": {
-              "just_bought": 0.0,
-              "growth": 0.9286,
+              "just_bought": 0.3333,
+              "growth": 0.7857,
               "near_sell": null
             },
-            "uw_rate_growth": 0.9286,
-            "uw_rate_held": 0.7647,
-            "uw_count_held": 13,
+            "uw_rate_growth": 0.7857,
+            "uw_rate_held": 0.7059,
+            "uw_count_held": 12,
             "uw_known_held": 17,
             "by_column": {
               "just_bought": {
                 "count": 3,
                 "truncated": 0,
                 "median_days_in_column": 3.0,
-                "uw_count": 0,
+                "uw_count": 1,
                 "uw_known": 3,
-                "uw_rate": 0.0,
+                "uw_rate": 0.3333,
                 "shown_with_days": 3
               },
               "growth": {
                 "count": 14,
                 "truncated": 0,
-                "median_days_in_column": 49.0,
-                "uw_count": 13,
+                "median_days_in_column": 50.0,
+                "uw_count": 11,
                 "uw_known": 14,
-                "uw_rate": 0.9286,
+                "uw_rate": 0.7857,
                 "shown_with_days": 14
               },
               "near_sell": {
@@ -4002,10 +4064,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4014,12 +4076,12 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": -14.29,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)"
           }
         },
         {
@@ -4035,94 +4097,94 @@
           "warn_active": false,
           "severity": "ok",
           "metrics": {
-            "held_count": 28,
-            "sold_count": 17,
+            "held_count": 29,
+            "sold_count": 16,
             "just_bought_count": 3,
-            "growth_count": 25,
-            "near_sell_count": 0,
-            "just_sold_count": 4,
+            "growth_count": 24,
+            "near_sell_count": 2,
+            "just_sold_count": 3,
             "post_sale_count": 13,
-            "early_count": 28,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
-            "sold_share": 0.3778,
+            "early_count": 27,
+            "early_share": 0.931,
+            "near_sell_share": 0.069,
+            "sold_share": 0.3556,
             "shares": {
-              "just_bought": 0.1071,
-              "growth": 0.8929,
-              "near_sell": 0.0
+              "just_bought": 0.1034,
+              "growth": 0.8276,
+              "near_sell": 0.069
             },
-            "median_days_held": 32.5,
+            "median_days_held": 32.0,
             "median_days_by_column": {
-              "just_bought": 5.0,
-              "growth": 33.0,
-              "near_sell": null
+              "just_bought": 6.0,
+              "growth": 40.0,
+              "near_sell": 16.0
             },
             "uw_rate_by_column": {
-              "just_bought": 0.0,
-              "growth": 0.48,
-              "near_sell": null
+              "just_bought": 0.3333,
+              "growth": 0.4167,
+              "near_sell": 0.0
             },
-            "uw_rate_growth": 0.48,
-            "uw_rate_held": 0.4286,
-            "uw_count_held": 12,
-            "uw_known_held": 28,
+            "uw_rate_growth": 0.4167,
+            "uw_rate_held": 0.3793,
+            "uw_count_held": 11,
+            "uw_known_held": 29,
             "by_column": {
               "just_bought": {
                 "count": 3,
                 "truncated": 0,
-                "median_days_in_column": 5.0,
-                "uw_count": 0,
+                "median_days_in_column": 6.0,
+                "uw_count": 1,
                 "uw_known": 3,
-                "uw_rate": 0.0,
+                "uw_rate": 0.3333,
                 "shown_with_days": 3
               },
               "growth": {
-                "count": 25,
+                "count": 24,
                 "truncated": 0,
-                "median_days_in_column": 33.0,
-                "uw_count": 12,
-                "uw_known": 25,
-                "uw_rate": 0.48,
-                "shown_with_days": 25
+                "median_days_in_column": 40.0,
+                "uw_count": 10,
+                "uw_known": 24,
+                "uw_rate": 0.4167,
+                "shown_with_days": 24
               },
               "near_sell": {
-                "count": 0,
+                "count": 2,
                 "truncated": 0,
-                "median_days_in_column": null,
+                "median_days_in_column": 16.0,
                 "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "uw_known": 2,
+                "uw_rate": 0.0,
+                "shown_with_days": 2
               }
             },
             "shown_truncated": false,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 93.1
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 93.1,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -6.9,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": -6.33,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)"
           }
         },
         {
@@ -4141,33 +4203,33 @@
             "held_count": 4,
             "sold_count": 3,
             "just_bought_count": 0,
-            "growth_count": 4,
-            "near_sell_count": 0,
+            "growth_count": 3,
+            "near_sell_count": 1,
             "just_sold_count": 0,
             "post_sale_count": 3,
-            "early_count": 4,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
+            "early_count": 3,
+            "early_share": 0.75,
+            "near_sell_share": 0.25,
             "sold_share": 0.4286,
             "shares": {
               "just_bought": 0.0,
-              "growth": 1.0,
-              "near_sell": 0.0
+              "growth": 0.75,
+              "near_sell": 0.25
             },
-            "median_days_held": 37.0,
+            "median_days_held": 38.0,
             "median_days_by_column": {
               "just_bought": null,
-              "growth": 37.0,
-              "near_sell": null
+              "growth": 38.0,
+              "near_sell": 75.0
             },
             "uw_rate_by_column": {
               "just_bought": null,
-              "growth": 0.75,
-              "near_sell": null
+              "growth": 0.6667,
+              "near_sell": 0.0
             },
-            "uw_rate_growth": 0.75,
-            "uw_rate_held": 0.75,
-            "uw_count_held": 3,
+            "uw_rate_growth": 0.6667,
+            "uw_rate_held": 0.5,
+            "uw_count_held": 2,
             "uw_known_held": 4,
             "by_column": {
               "just_bought": {
@@ -4180,52 +4242,52 @@
                 "shown_with_days": 0
               },
               "growth": {
-                "count": 4,
+                "count": 3,
                 "truncated": 0,
-                "median_days_in_column": 37.0,
-                "uw_count": 3,
-                "uw_known": 4,
-                "uw_rate": 0.75,
-                "shown_with_days": 4
+                "median_days_in_column": 38.0,
+                "uw_count": 2,
+                "uw_known": 3,
+                "uw_rate": 0.6667,
+                "shown_with_days": 3
               },
               "near_sell": {
-                "count": 0,
+                "count": 1,
                 "truncated": 0,
-                "median_days_in_column": null,
+                "median_days_in_column": 75.0,
                 "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "uw_known": 1,
+                "uw_rate": 0.0,
+                "shown_with_days": 1
               }
             },
             "shown_truncated": false,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 75.0
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 75.0,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -25,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": -8.33,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)"
           }
         },
         {
@@ -4257,10 +4319,10 @@
               "growth": 1.0,
               "near_sell": 0.0
             },
-            "median_days_held": 80.0,
+            "median_days_held": 81.0,
             "median_days_by_column": {
               "just_bought": null,
-              "growth": 80.0,
+              "growth": 81.0,
               "near_sell": null
             },
             "uw_rate_by_column": {
@@ -4285,7 +4347,7 @@
               "growth": {
                 "count": 1,
                 "truncated": 0,
-                "median_days_in_column": 80.0,
+                "median_days_in_column": 81.0,
                 "uw_count": 0,
                 "uw_known": 1,
                 "uw_rate": 0.0,
@@ -4311,10 +4373,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4323,7 +4385,7 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
             "delta": 0,
@@ -4347,91 +4409,91 @@
             "held_count": 13,
             "sold_count": 2,
             "just_bought_count": 2,
-            "growth_count": 11,
-            "near_sell_count": 0,
-            "just_sold_count": 1,
-            "post_sale_count": 1,
-            "early_count": 13,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
+            "growth_count": 10,
+            "near_sell_count": 1,
+            "just_sold_count": 0,
+            "post_sale_count": 2,
+            "early_count": 12,
+            "early_share": 0.9231,
+            "near_sell_share": 0.0769,
             "sold_share": 0.1333,
             "shares": {
               "just_bought": 0.1538,
-              "growth": 0.8462,
-              "near_sell": 0.0
+              "growth": 0.7692,
+              "near_sell": 0.0769
             },
-            "median_days_held": 73.0,
+            "median_days_held": 74.0,
             "median_days_by_column": {
-              "just_bought": 5.0,
-              "growth": 73.0,
-              "near_sell": null
+              "just_bought": 6.0,
+              "growth": 74.0,
+              "near_sell": 89.0
             },
             "uw_rate_by_column": {
-              "just_bought": 0.0,
-              "growth": 0.3636,
-              "near_sell": null
+              "just_bought": 1.0,
+              "growth": 0.5,
+              "near_sell": 0.0
             },
-            "uw_rate_growth": 0.3636,
-            "uw_rate_held": 0.3077,
-            "uw_count_held": 4,
+            "uw_rate_growth": 0.5,
+            "uw_rate_held": 0.5385,
+            "uw_count_held": 7,
             "uw_known_held": 13,
             "by_column": {
               "just_bought": {
                 "count": 2,
                 "truncated": 0,
-                "median_days_in_column": 5.0,
-                "uw_count": 0,
+                "median_days_in_column": 6.0,
+                "uw_count": 2,
                 "uw_known": 2,
-                "uw_rate": 0.0,
+                "uw_rate": 1.0,
                 "shown_with_days": 2
               },
               "growth": {
-                "count": 11,
+                "count": 10,
                 "truncated": 0,
-                "median_days_in_column": 73.0,
-                "uw_count": 4,
-                "uw_known": 11,
-                "uw_rate": 0.3636,
-                "shown_with_days": 11
+                "median_days_in_column": 74.0,
+                "uw_count": 5,
+                "uw_known": 10,
+                "uw_rate": 0.5,
+                "shown_with_days": 10
               },
               "near_sell": {
-                "count": 0,
+                "count": 1,
                 "truncated": 0,
-                "median_days_in_column": null,
+                "median_days_in_column": 89.0,
                 "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "uw_known": 1,
+                "uw_rate": 0.0,
+                "shown_with_days": 1
               }
             },
             "shown_truncated": false,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 92.31
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 92.31,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -7.69,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": 13.64,
+            "direction": "worsening",
+            "label": "Worse since last cycle (earlier / more UW)"
           }
         },
         {
@@ -4447,54 +4509,54 @@
           "warn_active": false,
           "severity": "ok",
           "metrics": {
-            "held_count": 3,
-            "sold_count": 12,
-            "just_bought_count": 0,
+            "held_count": 4,
+            "sold_count": 11,
+            "just_bought_count": 1,
             "growth_count": 3,
             "near_sell_count": 0,
-            "just_sold_count": 3,
+            "just_sold_count": 2,
             "post_sale_count": 9,
-            "early_count": 3,
+            "early_count": 4,
             "early_share": 1.0,
             "near_sell_share": 0.0,
-            "sold_share": 0.8,
+            "sold_share": 0.7333,
             "shares": {
-              "just_bought": 0.0,
-              "growth": 1.0,
+              "just_bought": 0.25,
+              "growth": 0.75,
               "near_sell": 0.0
             },
-            "median_days_held": 38.0,
+            "median_days_held": 31.0,
             "median_days_by_column": {
-              "just_bought": null,
+              "just_bought": 0.0,
               "growth": 38.0,
               "near_sell": null
             },
             "uw_rate_by_column": {
-              "just_bought": null,
-              "growth": 1.0,
+              "just_bought": 0.0,
+              "growth": 0.3333,
               "near_sell": null
             },
-            "uw_rate_growth": 1.0,
-            "uw_rate_held": 1.0,
-            "uw_count_held": 3,
-            "uw_known_held": 3,
+            "uw_rate_growth": 0.3333,
+            "uw_rate_held": 0.25,
+            "uw_count_held": 1,
+            "uw_known_held": 4,
             "by_column": {
               "just_bought": {
-                "count": 0,
+                "count": 1,
                 "truncated": 0,
-                "median_days_in_column": null,
+                "median_days_in_column": 0.0,
                 "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "uw_known": 1,
+                "uw_rate": 0.0,
+                "shown_with_days": 1
               },
               "growth": {
                 "count": 3,
                 "truncated": 0,
                 "median_days_in_column": 38.0,
-                "uw_count": 3,
+                "uw_count": 1,
                 "uw_known": 3,
-                "uw_rate": 1.0,
+                "uw_rate": 0.3333,
                 "shown_with_days": 3
               },
               "near_sell": {
@@ -4517,10 +4579,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4529,12 +4591,12 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": -66.67,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)"
           }
         },
         {
@@ -4550,54 +4612,54 @@
           "warn_active": false,
           "severity": "ok",
           "metrics": {
-            "held_count": 8,
-            "sold_count": 9,
-            "just_bought_count": 1,
+            "held_count": 9,
+            "sold_count": 8,
+            "just_bought_count": 2,
             "growth_count": 7,
             "near_sell_count": 0,
-            "just_sold_count": 1,
+            "just_sold_count": 0,
             "post_sale_count": 8,
-            "early_count": 8,
+            "early_count": 9,
             "early_share": 1.0,
             "near_sell_share": 0.0,
-            "sold_share": 0.5294,
+            "sold_share": 0.4706,
             "shares": {
-              "just_bought": 0.125,
-              "growth": 0.875,
+              "just_bought": 0.2222,
+              "growth": 0.7778,
               "near_sell": 0.0
             },
             "median_days_held": 73.0,
             "median_days_by_column": {
-              "just_bought": 5.0,
-              "growth": 73.0,
+              "just_bought": 3.0,
+              "growth": 74.0,
               "near_sell": null
             },
             "uw_rate_by_column": {
-              "just_bought": 0.0,
-              "growth": 0.4286,
+              "just_bought": 0.5,
+              "growth": 0.7143,
               "near_sell": null
             },
-            "uw_rate_growth": 0.4286,
-            "uw_rate_held": 0.375,
-            "uw_count_held": 3,
-            "uw_known_held": 8,
+            "uw_rate_growth": 0.7143,
+            "uw_rate_held": 0.6667,
+            "uw_count_held": 6,
+            "uw_known_held": 9,
             "by_column": {
               "just_bought": {
-                "count": 1,
+                "count": 2,
                 "truncated": 0,
-                "median_days_in_column": 5.0,
-                "uw_count": 0,
-                "uw_known": 1,
-                "uw_rate": 0.0,
-                "shown_with_days": 1
+                "median_days_in_column": 3.0,
+                "uw_count": 1,
+                "uw_known": 2,
+                "uw_rate": 0.5,
+                "shown_with_days": 2
               },
               "growth": {
                 "count": 7,
                 "truncated": 0,
-                "median_days_in_column": 73.0,
-                "uw_count": 3,
+                "median_days_in_column": 74.0,
+                "uw_count": 5,
                 "uw_known": 7,
-                "uw_rate": 0.4286,
+                "uw_rate": 0.7143,
                 "shown_with_days": 7
               },
               "near_sell": {
@@ -4620,10 +4682,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4632,12 +4694,12 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": 28.57,
+            "direction": "worsening",
+            "label": "Worse since last cycle (earlier / more UW)"
           }
         },
         {
@@ -4653,51 +4715,51 @@
           "warn_active": false,
           "severity": "ok",
           "metrics": {
-            "held_count": 3,
-            "sold_count": 11,
-            "just_bought_count": 1,
+            "held_count": 4,
+            "sold_count": 10,
+            "just_bought_count": 2,
             "growth_count": 2,
             "near_sell_count": 0,
-            "just_sold_count": 2,
-            "post_sale_count": 9,
-            "early_count": 3,
+            "just_sold_count": 0,
+            "post_sale_count": 10,
+            "early_count": 4,
             "early_share": 1.0,
             "near_sell_share": 0.0,
-            "sold_share": 0.7857,
+            "sold_share": 0.7143,
             "shares": {
-              "just_bought": 0.3333,
-              "growth": 0.6667,
+              "just_bought": 0.5,
+              "growth": 0.5,
               "near_sell": 0.0
             },
-            "median_days_held": 54.0,
+            "median_days_held": 30.0,
             "median_days_by_column": {
-              "just_bought": 5.0,
-              "growth": 68.0,
+              "just_bought": 3.0,
+              "growth": 68.5,
               "near_sell": null
             },
             "uw_rate_by_column": {
-              "just_bought": 0.0,
+              "just_bought": 0.5,
               "growth": 1.0,
               "near_sell": null
             },
             "uw_rate_growth": 1.0,
-            "uw_rate_held": 0.6667,
-            "uw_count_held": 2,
-            "uw_known_held": 3,
+            "uw_rate_held": 0.75,
+            "uw_count_held": 3,
+            "uw_known_held": 4,
             "by_column": {
               "just_bought": {
-                "count": 1,
+                "count": 2,
                 "truncated": 0,
-                "median_days_in_column": 5.0,
-                "uw_count": 0,
-                "uw_known": 1,
-                "uw_rate": 0.0,
-                "shown_with_days": 1
+                "median_days_in_column": 3.0,
+                "uw_count": 1,
+                "uw_known": 2,
+                "uw_rate": 0.5,
+                "shown_with_days": 2
               },
               "growth": {
                 "count": 2,
                 "truncated": 0,
-                "median_days_in_column": 68.0,
+                "median_days_in_column": 68.5,
                 "uw_count": 2,
                 "uw_known": 2,
                 "uw_rate": 1.0,
@@ -4723,10 +4785,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4735,7 +4797,7 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
             "delta": 0,
@@ -4756,51 +4818,51 @@
           "warn_active": false,
           "severity": "ok",
           "metrics": {
-            "held_count": 3,
-            "sold_count": 11,
-            "just_bought_count": 0,
+            "held_count": 4,
+            "sold_count": 10,
+            "just_bought_count": 1,
             "growth_count": 3,
             "near_sell_count": 0,
-            "just_sold_count": 1,
+            "just_sold_count": 0,
             "post_sale_count": 10,
-            "early_count": 3,
+            "early_count": 4,
             "early_share": 1.0,
             "near_sell_share": 0.0,
-            "sold_share": 0.7857,
+            "sold_share": 0.7143,
             "shares": {
-              "just_bought": 0.0,
-              "growth": 1.0,
+              "just_bought": 0.25,
+              "growth": 0.75,
               "near_sell": 0.0
             },
-            "median_days_held": 36.0,
+            "median_days_held": 34.0,
             "median_days_by_column": {
-              "just_bought": null,
-              "growth": 36.0,
+              "just_bought": 0.0,
+              "growth": 37.0,
               "near_sell": null
             },
             "uw_rate_by_column": {
-              "just_bought": null,
+              "just_bought": 0.0,
               "growth": 1.0,
               "near_sell": null
             },
             "uw_rate_growth": 1.0,
-            "uw_rate_held": 1.0,
+            "uw_rate_held": 0.75,
             "uw_count_held": 3,
-            "uw_known_held": 3,
+            "uw_known_held": 4,
             "by_column": {
               "just_bought": {
-                "count": 0,
+                "count": 1,
                 "truncated": 0,
-                "median_days_in_column": null,
+                "median_days_in_column": 0.0,
                 "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "uw_known": 1,
+                "uw_rate": 0.0,
+                "shown_with_days": 1
               },
               "growth": {
                 "count": 3,
                 "truncated": 0,
-                "median_days_in_column": 36.0,
+                "median_days_in_column": 37.0,
                 "uw_count": 3,
                 "uw_known": 3,
                 "uw_rate": 1.0,
@@ -4826,10 +4888,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4838,7 +4900,7 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
             "delta": 0,
@@ -4859,94 +4921,94 @@
           "warn_active": false,
           "severity": "ok",
           "metrics": {
-            "held_count": 14,
+            "held_count": 15,
             "sold_count": 15,
             "just_bought_count": 3,
-            "growth_count": 11,
-            "near_sell_count": 0,
+            "growth_count": 10,
+            "near_sell_count": 2,
             "just_sold_count": 2,
             "post_sale_count": 13,
-            "early_count": 14,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
-            "sold_share": 0.5172,
+            "early_count": 13,
+            "early_share": 0.8667,
+            "near_sell_share": 0.1333,
+            "sold_share": 0.5,
             "shares": {
-              "just_bought": 0.2143,
-              "growth": 0.7857,
-              "near_sell": 0.0
+              "just_bought": 0.2,
+              "growth": 0.6667,
+              "near_sell": 0.1333
             },
-            "median_days_held": 66.0,
+            "median_days_held": 60.0,
             "median_days_by_column": {
-              "just_bought": 9.0,
-              "growth": 73.0,
-              "near_sell": null
+              "just_bought": 6.0,
+              "growth": 73.5,
+              "near_sell": 18.0
             },
             "uw_rate_by_column": {
-              "just_bought": 0.3333,
-              "growth": 0.5455,
-              "near_sell": null
+              "just_bought": 0.0,
+              "growth": 0.6,
+              "near_sell": 0.0
             },
-            "uw_rate_growth": 0.5455,
-            "uw_rate_held": 0.5,
-            "uw_count_held": 7,
-            "uw_known_held": 14,
+            "uw_rate_growth": 0.6,
+            "uw_rate_held": 0.4,
+            "uw_count_held": 6,
+            "uw_known_held": 15,
             "by_column": {
               "just_bought": {
                 "count": 3,
                 "truncated": 0,
-                "median_days_in_column": 9.0,
-                "uw_count": 1,
+                "median_days_in_column": 6.0,
+                "uw_count": 0,
                 "uw_known": 3,
-                "uw_rate": 0.3333,
+                "uw_rate": 0.0,
                 "shown_with_days": 3
               },
               "growth": {
-                "count": 11,
+                "count": 10,
                 "truncated": 0,
-                "median_days_in_column": 73.0,
+                "median_days_in_column": 73.5,
                 "uw_count": 6,
-                "uw_known": 11,
-                "uw_rate": 0.5455,
-                "shown_with_days": 11
+                "uw_known": 10,
+                "uw_rate": 0.6,
+                "shown_with_days": 10
               },
               "near_sell": {
-                "count": 0,
+                "count": 2,
                 "truncated": 0,
-                "median_days_in_column": null,
+                "median_days_in_column": 18.0,
                 "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "uw_known": 2,
+                "uw_rate": 0.0,
+                "shown_with_days": 2
               }
             },
             "shown_truncated": false,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 86.67
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 86.67,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -13.33,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": 5.45,
+            "direction": "worsening",
+            "label": "Worse since last cycle (earlier / more UW)"
           }
         },
         {
@@ -4978,20 +5040,20 @@
               "growth": 1.0,
               "near_sell": 0.0
             },
-            "median_days_held": 33.0,
+            "median_days_held": 34.0,
             "median_days_by_column": {
               "just_bought": null,
-              "growth": 33.0,
+              "growth": 34.0,
               "near_sell": null
             },
             "uw_rate_by_column": {
               "just_bought": null,
-              "growth": 0.6667,
+              "growth": 1.0,
               "near_sell": null
             },
-            "uw_rate_growth": 0.6667,
-            "uw_rate_held": 0.6667,
-            "uw_count_held": 2,
+            "uw_rate_growth": 1.0,
+            "uw_rate_held": 1.0,
+            "uw_count_held": 3,
             "uw_known_held": 3,
             "by_column": {
               "just_bought": {
@@ -5006,10 +5068,10 @@
               "growth": {
                 "count": 3,
                 "truncated": 0,
-                "median_days_in_column": 33.0,
-                "uw_count": 2,
+                "median_days_in_column": 34.0,
+                "uw_count": 3,
                 "uw_known": 3,
-                "uw_rate": 0.6667,
+                "uw_rate": 1.0,
                 "shown_with_days": 3
               },
               "near_sell": {
@@ -5032,10 +5094,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5044,12 +5106,12 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": 33.33,
+            "direction": "worsening",
+            "label": "Worse since last cycle (earlier / more UW)"
           }
         },
         {
@@ -5083,7 +5145,7 @@
             },
             "median_days_held": 27.5,
             "median_days_by_column": {
-              "just_bought": 9.0,
+              "just_bought": 10.0,
               "growth": 29.0,
               "near_sell": null
             },
@@ -5100,7 +5162,7 @@
               "just_bought": {
                 "count": 1,
                 "truncated": 0,
-                "median_days_in_column": 9.0,
+                "median_days_in_column": 10.0,
                 "uw_count": 1,
                 "uw_known": 1,
                 "uw_rate": 1.0,
@@ -5135,10 +5197,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5147,7 +5209,7 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
             "delta": 0,
@@ -5170,92 +5232,92 @@
           "metrics": {
             "held_count": 38,
             "sold_count": 12,
-            "just_bought_count": 6,
-            "growth_count": 32,
-            "near_sell_count": 0,
+            "just_bought_count": 4,
+            "growth_count": 30,
+            "near_sell_count": 4,
             "just_sold_count": 2,
             "post_sale_count": 10,
-            "early_count": 38,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
+            "early_count": 34,
+            "early_share": 0.8947,
+            "near_sell_share": 0.1053,
             "sold_share": 0.24,
             "shares": {
-              "just_bought": 0.1579,
-              "growth": 0.8421,
-              "near_sell": 0.0
+              "just_bought": 0.1053,
+              "growth": 0.7895,
+              "near_sell": 0.1053
             },
-            "median_days_held": 42.0,
+            "median_days_held": 43.0,
             "median_days_by_column": {
-              "just_bought": 5.5,
-              "growth": 56.5,
-              "near_sell": null
+              "just_bought": 6.0,
+              "growth": 57.0,
+              "near_sell": 18.0
             },
             "uw_rate_by_column": {
-              "just_bought": 0.3333,
-              "growth": 0.7812,
-              "near_sell": null
+              "just_bought": 0.75,
+              "growth": 0.6333,
+              "near_sell": 0.0
             },
-            "uw_rate_growth": 0.7812,
-            "uw_rate_held": 0.7105,
-            "uw_count_held": 27,
+            "uw_rate_growth": 0.6333,
+            "uw_rate_held": 0.5789,
+            "uw_count_held": 22,
             "uw_known_held": 38,
             "by_column": {
               "just_bought": {
-                "count": 6,
+                "count": 4,
                 "truncated": 0,
-                "median_days_in_column": 5.5,
-                "uw_count": 2,
-                "uw_known": 6,
-                "uw_rate": 0.3333,
-                "shown_with_days": 6
+                "median_days_in_column": 6.0,
+                "uw_count": 3,
+                "uw_known": 4,
+                "uw_rate": 0.75,
+                "shown_with_days": 4
               },
               "growth": {
-                "count": 32,
+                "count": 30,
                 "truncated": 0,
-                "median_days_in_column": 56.5,
-                "uw_count": 25,
-                "uw_known": 32,
-                "uw_rate": 0.7812,
-                "shown_with_days": 32
+                "median_days_in_column": 57.0,
+                "uw_count": 19,
+                "uw_known": 30,
+                "uw_rate": 0.6333,
+                "shown_with_days": 30
               },
               "near_sell": {
-                "count": 0,
+                "count": 4,
                 "truncated": 0,
-                "median_days_in_column": null,
+                "median_days_in_column": 18.0,
                 "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "uw_known": 4,
+                "uw_rate": 0.0,
+                "shown_with_days": 4
               }
             },
             "shown_truncated": false,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 89.47
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 89.47,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -10.53,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": -14.79,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)"
           }
         },
         {
@@ -5287,35 +5349,35 @@
               "growth": 0.8182,
               "near_sell": 0.0
             },
-            "median_days_held": 73.0,
+            "median_days_held": 74.0,
             "median_days_by_column": {
-              "just_bought": 5.0,
-              "growth": 73.0,
+              "just_bought": 6.0,
+              "growth": 74.0,
               "near_sell": null
             },
             "uw_rate_by_column": {
-              "just_bought": 0.0,
+              "just_bought": 1.0,
               "growth": 0.5556,
               "near_sell": null
             },
             "uw_rate_growth": 0.5556,
-            "uw_rate_held": 0.4545,
-            "uw_count_held": 5,
+            "uw_rate_held": 0.6364,
+            "uw_count_held": 7,
             "uw_known_held": 11,
             "by_column": {
               "just_bought": {
                 "count": 2,
                 "truncated": 0,
-                "median_days_in_column": 5.0,
-                "uw_count": 0,
+                "median_days_in_column": 6.0,
+                "uw_count": 2,
                 "uw_known": 2,
-                "uw_rate": 0.0,
+                "uw_rate": 1.0,
                 "shown_with_days": 2
               },
               "growth": {
                 "count": 9,
                 "truncated": 0,
-                "median_days_in_column": 73.0,
+                "median_days_in_column": 74.0,
                 "uw_count": 5,
                 "uw_known": 9,
                 "uw_rate": 0.5556,
@@ -5341,10 +5403,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5353,7 +5415,7 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
             "delta": 0,
@@ -5390,10 +5452,10 @@
               "growth": 1.0,
               "near_sell": 0.0
             },
-            "median_days_held": 33.0,
+            "median_days_held": 34.0,
             "median_days_by_column": {
               "just_bought": null,
-              "growth": 33.0,
+              "growth": 34.0,
               "near_sell": null
             },
             "uw_rate_by_column": {
@@ -5418,7 +5480,7 @@
               "growth": {
                 "count": 2,
                 "truncated": 0,
-                "median_days_in_column": 33.0,
+                "median_days_in_column": 34.0,
                 "uw_count": 2,
                 "uw_known": 2,
                 "uw_rate": 1.0,
@@ -5444,10 +5506,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5456,7 +5518,7 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
             "delta": 0,
@@ -5480,33 +5542,33 @@
             "held_count": 5,
             "sold_count": 0,
             "just_bought_count": 0,
-            "growth_count": 5,
-            "near_sell_count": 0,
+            "growth_count": 4,
+            "near_sell_count": 1,
             "just_sold_count": 0,
             "post_sale_count": 0,
-            "early_count": 5,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
+            "early_count": 4,
+            "early_share": 0.8,
+            "near_sell_share": 0.2,
             "sold_share": 0.0,
             "shares": {
               "just_bought": 0.0,
-              "growth": 1.0,
-              "near_sell": 0.0
+              "growth": 0.8,
+              "near_sell": 0.2
             },
-            "median_days_held": 75.0,
+            "median_days_held": 76.0,
             "median_days_by_column": {
               "just_bought": null,
-              "growth": 75.0,
-              "near_sell": null
+              "growth": 64.5,
+              "near_sell": 76.0
             },
             "uw_rate_by_column": {
               "just_bought": null,
-              "growth": 0.4,
-              "near_sell": null
+              "growth": 0.25,
+              "near_sell": 0.0
             },
-            "uw_rate_growth": 0.4,
-            "uw_rate_held": 0.4,
-            "uw_count_held": 2,
+            "uw_rate_growth": 0.25,
+            "uw_rate_held": 0.2,
+            "uw_count_held": 1,
             "uw_known_held": 5,
             "by_column": {
               "just_bought": {
@@ -5519,52 +5581,52 @@
                 "shown_with_days": 0
               },
               "growth": {
-                "count": 5,
+                "count": 4,
                 "truncated": 0,
-                "median_days_in_column": 75.0,
-                "uw_count": 2,
-                "uw_known": 5,
-                "uw_rate": 0.4,
-                "shown_with_days": 5
+                "median_days_in_column": 64.5,
+                "uw_count": 1,
+                "uw_known": 4,
+                "uw_rate": 0.25,
+                "shown_with_days": 4
               },
               "near_sell": {
-                "count": 0,
+                "count": 1,
                 "truncated": 0,
-                "median_days_in_column": null,
+                "median_days_in_column": 76.0,
                 "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "uw_known": 1,
+                "uw_rate": 0.0,
+                "shown_with_days": 1
               }
             },
             "shown_truncated": false,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 80.0
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 80.0,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -20,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": -15,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)"
           }
         },
         {
@@ -5582,87 +5644,87 @@
           "metrics": {
             "held_count": 120,
             "sold_count": 67,
-            "just_bought_count": 21,
-            "growth_count": 99,
-            "near_sell_count": 0,
+            "just_bought_count": 16,
+            "growth_count": 97,
+            "near_sell_count": 7,
             "just_sold_count": 13,
             "post_sale_count": 54,
-            "early_count": 120,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
+            "early_count": 113,
+            "early_share": 0.9417,
+            "near_sell_share": 0.0583,
             "sold_share": 0.3583,
             "shares": {
-              "just_bought": 0.175,
-              "growth": 0.825,
-              "near_sell": 0.0
+              "just_bought": 0.1333,
+              "growth": 0.8083,
+              "near_sell": 0.0583
             },
-            "median_days_held": 31.0,
+            "median_days_held": 35.0,
             "median_days_by_column": {
               "just_bought": 9.0,
-              "growth": 49.0,
-              "near_sell": null
+              "growth": 51.0,
+              "near_sell": 31.0
             },
             "uw_rate_by_column": {
-              "just_bought": 0.5714,
+              "just_bought": 0.625,
               "growth": 0.775,
-              "near_sell": null
+              "near_sell": 0.5714
             },
             "uw_rate_growth": 0.775,
-            "uw_rate_held": 0.7049,
-            "uw_count_held": 43,
-            "uw_known_held": 61,
+            "uw_rate_held": 0.7143,
+            "uw_count_held": 45,
+            "uw_known_held": 63,
             "by_column": {
               "just_bought": {
-                "count": 21,
+                "count": 16,
                 "truncated": 0,
                 "median_days_in_column": 9.0,
-                "uw_count": 12,
-                "uw_known": 21,
-                "uw_rate": 0.5714,
-                "shown_with_days": 21
+                "uw_count": 10,
+                "uw_known": 16,
+                "uw_rate": 0.625,
+                "shown_with_days": 16
               },
               "growth": {
-                "count": 99,
-                "truncated": 59,
-                "median_days_in_column": 49.0,
+                "count": 97,
+                "truncated": 57,
+                "median_days_in_column": 51.0,
                 "uw_count": 31,
                 "uw_known": 40,
                 "uw_rate": 0.775,
                 "shown_with_days": 40
               },
               "near_sell": {
-                "count": 0,
+                "count": 7,
                 "truncated": 0,
-                "median_days_in_column": null,
-                "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "median_days_in_column": 31.0,
+                "uw_count": 4,
+                "uw_known": 7,
+                "uw_rate": 0.5714,
+                "shown_with_days": 7
               }
             },
             "shown_truncated": true,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 94.17
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 94.17,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -5.83,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
             "delta": 0,
@@ -5686,31 +5748,31 @@
             "held_count": 4,
             "sold_count": 7,
             "just_bought_count": 0,
-            "growth_count": 4,
-            "near_sell_count": 0,
-            "just_sold_count": 1,
-            "post_sale_count": 6,
-            "early_count": 4,
-            "early_share": 1.0,
-            "near_sell_share": 0.0,
+            "growth_count": 3,
+            "near_sell_count": 1,
+            "just_sold_count": 0,
+            "post_sale_count": 7,
+            "early_count": 3,
+            "early_share": 0.75,
+            "near_sell_share": 0.25,
             "sold_share": 0.6364,
             "shares": {
               "just_bought": 0.0,
-              "growth": 1.0,
-              "near_sell": 0.0
+              "growth": 0.75,
+              "near_sell": 0.25
             },
             "median_days_held": 46.0,
             "median_days_by_column": {
               "just_bought": null,
               "growth": 46.0,
-              "near_sell": null
+              "near_sell": 78.0
             },
             "uw_rate_by_column": {
               "just_bought": null,
-              "growth": 0.75,
-              "near_sell": null
+              "growth": 0.6667,
+              "near_sell": 1.0
             },
-            "uw_rate_growth": 0.75,
+            "uw_rate_growth": 0.6667,
             "uw_rate_held": 0.75,
             "uw_count_held": 3,
             "uw_known_held": 4,
@@ -5725,52 +5787,52 @@
                 "shown_with_days": 0
               },
               "growth": {
-                "count": 4,
+                "count": 3,
                 "truncated": 0,
                 "median_days_in_column": 46.0,
-                "uw_count": 3,
-                "uw_known": 4,
-                "uw_rate": 0.75,
-                "shown_with_days": 4
+                "uw_count": 2,
+                "uw_known": 3,
+                "uw_rate": 0.6667,
+                "shown_with_days": 3
               },
               "near_sell": {
-                "count": 0,
+                "count": 1,
                 "truncated": 0,
-                "median_days_in_column": null,
-                "uw_count": 0,
-                "uw_known": 0,
-                "uw_rate": null,
-                "shown_with_days": 0
+                "median_days_in_column": 78.0,
+                "uw_count": 1,
+                "uw_known": 1,
+                "uw_rate": 1.0,
+                "shown_with_days": 1
               }
             },
             "shown_truncated": false,
             "underwater_threshold_pct": 0.0,
-            "primary_value_pct": 100.0
+            "primary_value_pct": 75.0
           },
           "primary_metric": "early_share_pct",
-          "primary_value": 100.0,
+          "primary_value": 75.0,
           "primary_label": "Early share % (just_bought+growth)/held — lower = more mature",
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
           "trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle",
+            "delta": -25,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": -8.33,
+            "direction": "improving",
+            "label": "Better since last cycle (more mature / less UW)"
           }
         },
         {
@@ -5810,12 +5872,12 @@
             },
             "uw_rate_by_column": {
               "just_bought": null,
-              "growth": 0.5,
+              "growth": 0.75,
               "near_sell": null
             },
-            "uw_rate_growth": 0.5,
-            "uw_rate_held": 0.5,
-            "uw_count_held": 4,
+            "uw_rate_growth": 0.75,
+            "uw_rate_held": 0.75,
+            "uw_count_held": 6,
             "uw_known_held": 8,
             "by_column": {
               "just_bought": {
@@ -5831,9 +5893,9 @@
                 "count": 8,
                 "truncated": 0,
                 "median_days_in_column": 100.0,
-                "uw_count": 4,
+                "uw_count": 6,
                 "uw_known": 8,
-                "uw_rate": 0.5,
+                "uw_rate": 0.75,
                 "shown_with_days": 8
               },
               "near_sell": {
@@ -5856,10 +5918,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5868,12 +5930,12 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
-            "delta": 0,
-            "direction": "flat",
-            "label": "Unchanged vs last cycle"
+            "delta": 25,
+            "direction": "worsening",
+            "label": "Worse since last cycle (earlier / more UW)"
           }
         },
         {
@@ -5959,10 +6021,10 @@
           "freshness": {
             "state": "fresh",
             "label": "Fresh",
-            "detail": "Board last refresh 8.8h ago.",
-            "as_of": "2026-12-20T02:38:03.892825+00:00",
-            "store_as_of": "2026-12-20T11:23:24.843544+00:00",
-            "age_hours": 8.76,
+            "detail": "Board last refresh 2.7h ago.",
+            "as_of": "2026-12-20T11:02:47.502194+00:00",
+            "store_as_of": "2026-12-20T13:45:27.842155+00:00",
+            "age_hours": 2.71,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5971,7 +6033,7 @@
             "direction": "flat",
             "label": "Unchanged vs last cycle",
             "prior_value": 100.0,
-            "prior_at": "2026-12-20T02:38:04.216611+00:00"
+            "prior_at": "2026-12-20T09:08:56.902298+00:00"
           },
           "uw_growth_trajectory": {
             "delta": 0,
@@ -5981,216 +6043,6 @@
         }
       ],
       "history": [
-        {
-          "at": "2026-11-30T07:52:13.530656+00:00",
-          "ftse350": {
-            "primary_value": 44.44,
-            "early_share": 0.4444,
-            "uw_rate_growth": 0.6071,
-            "uw_rate_held": 0.5079,
-            "median_days_held": 83.0,
-            "held_count": 63,
-            "freshness_state": "fresh"
-          },
-          "euro_depth": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.4074,
-            "uw_rate_held": 0.4242,
-            "median_days_held": 53.0,
-            "held_count": 33,
-            "freshness_state": "fresh"
-          },
-          "aex": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.5714,
-            "uw_rate_held": 0.4444,
-            "median_days_held": 14.0,
-            "held_count": 9,
-            "freshness_state": "fresh"
-          },
-          "aim": {
-            "primary_value": 94.44,
-            "early_share": 0.9444,
-            "uw_rate_growth": 0.9091,
-            "uw_rate_held": 0.8333,
-            "median_days_held": 29.5,
-            "held_count": 18,
-            "freshness_state": "fresh"
-          },
-          "asx200": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.6471,
-            "uw_rate_held": 0.5333,
-            "median_days_held": 28.0,
-            "held_count": 30,
-            "freshness_state": "fresh"
-          },
-          "atx": {
-            "primary_value": 80.0,
-            "early_share": 0.8,
-            "uw_rate_growth": 0.75,
-            "uw_rate_held": 0.6,
-            "median_days_held": 18.0,
-            "held_count": 5,
-            "freshness_state": "fresh"
-          },
-          "bel20": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 1.0,
-            "uw_rate_held": 1.0,
-            "median_days_held": 61.0,
-            "held_count": 1,
-            "freshness_state": "fresh"
-          },
-          "cac40": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.1667,
-            "uw_rate_held": 0.2143,
-            "median_days_held": 53.0,
-            "held_count": 14,
-            "freshness_state": "fresh"
-          },
-          "dax": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 1.0,
-            "uw_rate_held": 0.5,
-            "median_days_held": 11.0,
-            "held_count": 4,
-            "freshness_state": "fresh"
-          },
-          "euro_stoxx50": {
-            "primary_value": 90.0,
-            "early_share": 0.9,
-            "uw_rate_growth": 0.2857,
-            "uw_rate_held": 0.2,
-            "median_days_held": 53.0,
-            "held_count": 10,
-            "freshness_state": "fresh"
-          },
-          "ftse_mib": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.5,
-            "uw_rate_held": 0.5,
-            "median_days_held": 31.5,
-            "held_count": 6,
-            "freshness_state": "fresh"
-          },
-          "ftse_smallcap": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 1.0,
-            "uw_rate_held": 0.75,
-            "median_days_held": 13.5,
-            "held_count": 4,
-            "freshness_state": "fresh"
-          },
-          "hang_seng": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.6364,
-            "uw_rate_held": 0.6154,
-            "median_days_held": 53.0,
-            "held_count": 13,
-            "freshness_state": "fresh"
-          },
-          "ibex35": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.5,
-            "uw_rate_held": 0.6667,
-            "median_days_held": 14.0,
-            "held_count": 3,
-            "freshness_state": "fresh"
-          },
-          "iseq20": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.0,
-            "uw_rate_held": 0.3333,
-            "median_days_held": 9.0,
-            "held_count": 3,
-            "freshness_state": "fresh"
-          },
-          "nasdaq100": {
-            "primary_value": 97.22,
-            "early_share": 0.9722,
-            "uw_rate_growth": 0.7273,
-            "uw_rate_held": 0.5278,
-            "median_days_held": 32.0,
-            "held_count": 36,
-            "freshness_state": "fresh"
-          },
-          "omxs30": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.375,
-            "uw_rate_held": 0.2727,
-            "median_days_held": 53.0,
-            "held_count": 11,
-            "freshness_state": "fresh"
-          },
-          "psi20": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 1.0,
-            "uw_rate_held": 1.0,
-            "median_days_held": 32.0,
-            "held_count": 1,
-            "freshness_state": "fresh"
-          },
-          "smi": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.0,
-            "uw_rate_held": 0.0,
-            "median_days_held": 56.0,
-            "held_count": 5,
-            "freshness_state": "fresh"
-          },
-          "sp500": {
-            "primary_value": 99.17,
-            "early_share": 0.9917,
-            "uw_rate_growth": 0.725,
-            "uw_rate_held": 0.5395,
-            "median_days_held": 19.5,
-            "held_count": 120,
-            "freshness_state": "fresh"
-          },
-          "sti": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 1.0,
-            "uw_rate_held": 1.0,
-            "median_days_held": 19.5,
-            "held_count": 6,
-            "freshness_state": "fresh"
-          },
-          "tsx60": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": 0.25,
-            "uw_rate_held": 0.3333,
-            "median_days_held": 80.0,
-            "held_count": 9,
-            "freshness_state": "fresh"
-          },
-          "us_adr_asia": {
-            "primary_value": 100.0,
-            "early_share": 1.0,
-            "uw_rate_growth": null,
-            "uw_rate_held": 0.0,
-            "median_days_held": 7.5,
-            "held_count": 2,
-            "freshness_state": "fresh"
-          }
-        },
         {
           "at": "2026-12-01T02:39:26.146333+00:00",
           "ftse350": {
@@ -11860,12 +11712,222 @@
             "held_count": 2,
             "freshness_state": "fresh"
           }
+        },
+        {
+          "at": "2026-12-20T13:44:52.841760+00:00",
+          "ftse350": {
+            "primary_value": 73.13,
+            "early_share": 0.7313,
+            "uw_rate_growth": 0.6,
+            "uw_rate_held": 0.5873,
+            "median_days_held": 104.0,
+            "held_count": 67,
+            "freshness_state": "fresh"
+          },
+          "euro_depth": {
+            "primary_value": 88.24,
+            "early_share": 0.8824,
+            "uw_rate_growth": 0.4828,
+            "uw_rate_held": 0.4706,
+            "median_days_held": 71.5,
+            "held_count": 34,
+            "freshness_state": "fresh"
+          },
+          "aex": {
+            "primary_value": 88.89,
+            "early_share": 0.8889,
+            "uw_rate_growth": 0.625,
+            "uw_rate_held": 0.5556,
+            "median_days_held": 34.0,
+            "held_count": 9,
+            "freshness_state": "fresh"
+          },
+          "aim": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 0.7857,
+            "uw_rate_held": 0.7059,
+            "median_days_held": 37.0,
+            "held_count": 17,
+            "freshness_state": "fresh"
+          },
+          "asx200": {
+            "primary_value": 93.1,
+            "early_share": 0.931,
+            "uw_rate_growth": 0.4167,
+            "uw_rate_held": 0.3793,
+            "median_days_held": 32.0,
+            "held_count": 29,
+            "freshness_state": "fresh"
+          },
+          "atx": {
+            "primary_value": 75.0,
+            "early_share": 0.75,
+            "uw_rate_growth": 0.6667,
+            "uw_rate_held": 0.5,
+            "median_days_held": 38.0,
+            "held_count": 4,
+            "freshness_state": "fresh"
+          },
+          "bel20": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 0.0,
+            "uw_rate_held": 0.0,
+            "median_days_held": 81.0,
+            "held_count": 1,
+            "freshness_state": "fresh"
+          },
+          "cac40": {
+            "primary_value": 92.31,
+            "early_share": 0.9231,
+            "uw_rate_growth": 0.5,
+            "uw_rate_held": 0.5385,
+            "median_days_held": 74.0,
+            "held_count": 13,
+            "freshness_state": "fresh"
+          },
+          "dax": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 0.3333,
+            "uw_rate_held": 0.25,
+            "median_days_held": 31.0,
+            "held_count": 4,
+            "freshness_state": "fresh"
+          },
+          "euro_stoxx50": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 0.7143,
+            "uw_rate_held": 0.6667,
+            "median_days_held": 73.0,
+            "held_count": 9,
+            "freshness_state": "fresh"
+          },
+          "ftse_mib": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 1.0,
+            "uw_rate_held": 0.75,
+            "median_days_held": 30.0,
+            "held_count": 4,
+            "freshness_state": "fresh"
+          },
+          "ftse_smallcap": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 1.0,
+            "uw_rate_held": 0.75,
+            "median_days_held": 34.0,
+            "held_count": 4,
+            "freshness_state": "fresh"
+          },
+          "hang_seng": {
+            "primary_value": 86.67,
+            "early_share": 0.8667,
+            "uw_rate_growth": 0.6,
+            "uw_rate_held": 0.4,
+            "median_days_held": 60.0,
+            "held_count": 15,
+            "freshness_state": "fresh"
+          },
+          "ibex35": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 1.0,
+            "uw_rate_held": 1.0,
+            "median_days_held": 34.0,
+            "held_count": 3,
+            "freshness_state": "fresh"
+          },
+          "iseq20": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 0.6667,
+            "uw_rate_held": 0.75,
+            "median_days_held": 27.5,
+            "held_count": 4,
+            "freshness_state": "fresh"
+          },
+          "nasdaq100": {
+            "primary_value": 89.47,
+            "early_share": 0.8947,
+            "uw_rate_growth": 0.6333,
+            "uw_rate_held": 0.5789,
+            "median_days_held": 43.0,
+            "held_count": 38,
+            "freshness_state": "fresh"
+          },
+          "omxs30": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 0.5556,
+            "uw_rate_held": 0.6364,
+            "median_days_held": 74.0,
+            "held_count": 11,
+            "freshness_state": "fresh"
+          },
+          "psi20": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 1.0,
+            "uw_rate_held": 1.0,
+            "median_days_held": 34.0,
+            "held_count": 2,
+            "freshness_state": "fresh"
+          },
+          "smi": {
+            "primary_value": 80.0,
+            "early_share": 0.8,
+            "uw_rate_growth": 0.25,
+            "uw_rate_held": 0.2,
+            "median_days_held": 76.0,
+            "held_count": 5,
+            "freshness_state": "fresh"
+          },
+          "sp500": {
+            "primary_value": 94.17,
+            "early_share": 0.9417,
+            "uw_rate_growth": 0.775,
+            "uw_rate_held": 0.7143,
+            "median_days_held": 35.0,
+            "held_count": 120,
+            "freshness_state": "fresh"
+          },
+          "sti": {
+            "primary_value": 75.0,
+            "early_share": 0.75,
+            "uw_rate_growth": 0.6667,
+            "uw_rate_held": 0.75,
+            "median_days_held": 46.0,
+            "held_count": 4,
+            "freshness_state": "fresh"
+          },
+          "tsx60": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 0.75,
+            "uw_rate_held": 0.75,
+            "median_days_held": 100.0,
+            "held_count": 8,
+            "freshness_state": "fresh"
+          },
+          "us_adr_asia": {
+            "primary_value": 100.0,
+            "early_share": 1.0,
+            "uw_rate_growth": 0.5,
+            "uw_rate_held": 0.5,
+            "median_days_held": 27.5,
+            "held_count": 2,
+            "freshness_state": "fresh"
+          }
         }
       ]
     },
     "n200_pipeline_health": {
       "schema_version": 2,
-      "generated_at": "2026-12-20T11:23:24.855540+00:00",
+      "generated_at": "2026-12-20T13:45:27.856491+00:00",
       "observe_only": true,
       "influences_live": false,
       "not_alpha_signal": true,
@@ -11922,9 +11984,9 @@
       "freshness": {
         "state": "fresh",
         "label": "Fresh",
-        "detail": "Last refresh 2.3h ago.",
+        "detail": "Last refresh 4.7h ago.",
         "as_of": "2026-12-20T09:06:00.347558+00:00",
-        "age_hours": 2.29,
+        "age_hours": 4.66,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
@@ -11933,13 +11995,13 @@
         "ops_check_ok": true,
         "ops_finding_present": true,
         "ops_run_at": "2026-12-20T07:48:32.134955+00:00",
-        "detail": "Observe refresh path looks alive. Ops finding: N200 tech-timing observe refreshed Last refresh 2.3h ago. Entry lever win; exit lever lose (fair costs; independent of path P&L)."
+        "detail": "Observe refresh path looks alive. Ops finding: N200 tech-timing observe refreshed Last refresh 4.7h ago. Entry lever win; exit lever lose (fair costs; independent of path P&L)."
       },
       "ops_doc": "docs/ops/n200-tech-timing-observe.md"
     },
     "n201_pipeline_health": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T11:23:24.856241+00:00",
+      "generated_at": "2026-12-20T13:45:27.857283+00:00",
       "observe_only": true,
       "influences_live": false,
       "not_alpha_signal": true,
@@ -11988,9 +12050,9 @@
       "freshness": {
         "state": "fresh",
         "label": "Fresh",
-        "detail": "Last refresh 2.2h ago.",
+        "detail": "Last refresh 4.6h ago.",
         "as_of": "2026-12-20T09:08:22.272924+00:00",
-        "age_hours": 2.25,
+        "age_hours": 4.62,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
@@ -11999,13 +12061,13 @@
         "ops_check_ok": true,
         "ops_finding_present": true,
         "ops_run_at": "2026-12-20T07:48:32.134955+00:00",
-        "detail": "Ops finding: N201 value-mom observe refreshed Last refresh 2.2h ago."
+        "detail": "Ops finding: N201 value-mom observe refreshed Last refresh 4.6h ago."
       },
       "ops_doc": "docs/ops/n201-value-mom-observe.md"
     },
     "n210_pipeline_health": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T11:23:24.857195+00:00",
+      "generated_at": "2026-12-20T13:45:27.858473+00:00",
       "observe_only": true,
       "influences_live": false,
       "not_alpha_signal": true,
@@ -12069,9 +12131,9 @@
       "freshness": {
         "state": "fresh",
         "label": "Fresh",
-        "detail": "Last refresh 2.2h ago.",
+        "detail": "Last refresh 4.6h ago.",
         "as_of": "2026-12-20T09:08:22.642575+00:00",
-        "age_hours": 2.25,
+        "age_hours": 4.62,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
@@ -12080,13 +12142,13 @@
         "ops_check_ok": true,
         "ops_finding_present": true,
         "ops_run_at": "2026-12-20T07:48:32.134955+00:00",
-        "detail": "Ops finding: N210 AI-judgment observe refreshed Last refresh 2.2h ago."
+        "detail": "Ops finding: N210 AI-judgment observe refreshed Last refresh 4.6h ago."
       },
       "ops_doc": "docs/ops/n210-ai-judgment-observe.md"
     },
     "n206_pipeline_health": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T11:23:24.857530+00:00",
+      "generated_at": "2026-12-20T13:45:27.858879+00:00",
       "observe_only": true,
       "influences_live": false,
       "not_alpha_signal": true,
@@ -12138,9 +12200,9 @@
       "freshness": {
         "state": "fresh",
         "label": "Fresh",
-        "detail": "Last refresh 2.2h ago.",
+        "detail": "Last refresh 4.6h ago.",
         "as_of": "2026-12-20T09:08:42.409547+00:00",
-        "age_hours": 2.25,
+        "age_hours": 4.61,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
@@ -12149,13 +12211,13 @@
         "ops_check_ok": true,
         "ops_finding_present": true,
         "ops_run_at": "2026-12-20T07:48:32.134955+00:00",
-        "detail": "Ops finding: N206 plain-EY observe refreshed Last refresh 2.2h ago."
+        "detail": "Ops finding: N206 plain-EY observe refreshed Last refresh 4.6h ago."
       },
       "ops_doc": "docs/ops/n206-plain-ey-observe.md"
     },
     "ingest_occupancy": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T11:23:24.928769+00:00",
+      "generated_at": "2026-12-20T13:45:27.932149+00:00",
       "focus_market": "euro_depth",
       "dispatch_mode": "exhausted",
       "should_run_sprint_ingest": false,
@@ -12163,11 +12225,11 @@
       "euro_ingest": "maintenance",
       "euro_ingest_reason": "Ingest avenues exhausted — parked 8 leftover thin/IWB name(s) (ACKB.BR, APAM.AS, BAS.DE, DQ7A.IR, ESSITY-B.ST, IFX.DE, UCB.BR, UNA.AS); sprint stops so the cascade can move on; unparked names stay on FTSE-volume maintenance",
       "mismatch": false,
-      "cold_store_gate_at": "2026-12-20T08:01:22.719193+00:00",
+      "cold_store_gate_at": "2026-12-20T11:03:09.346550+00:00",
       "cold_store_focus_pressure_reasons": [],
       "dispatch_evaluated_at": "2026-12-20T08:27:50.339890+00:00",
       "spare_should_run_parallel_ingest": true,
-      "eng_open_count": 3,
+      "eng_open_count": 6,
       "auto_fixable": false,
       "note": "Priority slot is occupied only while head_needs_fat_slot is true. Badge/bit mismatch is observe-only."
     }
