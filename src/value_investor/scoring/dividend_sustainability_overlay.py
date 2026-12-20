@@ -517,29 +517,28 @@ def enforce_filing_aligned_dividend_coverage_in_snapshot(
     output_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Recompute statutory net dividend cover when screen TTM diverges from filing FCF."""
-    from value_investor.scoring.fcf import (
-        _float_or_none,
-        fcf_dividend_coverage,
-        fcf_filing_screen_mismatch,
+    from value_investor.scoring.fcf import recompute_snapshot_filing_aligned_dividend_coverage_net
+
+    return recompute_snapshot_filing_aligned_dividend_coverage_net(
+        snapshot,
+        output_dir=output_dir,
     )
 
-    updated = dict(snapshot)
-    bundle_kwargs = _dividend_fcf_bundle_overlay_kwargs(updated, output_dir=output_dir)
-    if not fcf_filing_screen_mismatch(
-        filing_aligned=bundle_kwargs.get("filing_aligned"),
-        screen_ttm=bundle_kwargs.get("screen_ttm"),
-        divergence_flagged=bool(bundle_kwargs.get("divergence_flagged")),
-    ) and not bool(bundle_kwargs.get("fcf_definition_divergence")):
-        return updated
-    overlay_fcf = resolve_dividend_overlay_free_cashflow(updated, output_dir=output_dir)
-    dividends_paid = _float_or_none(updated.get("dividends_paid"))
-    if overlay_fcf is None or dividends_paid is None:
-        return updated
-    recomputed = fcf_dividend_coverage(overlay_fcf, dividends_paid)
-    if recomputed is None or (isinstance(recomputed, float) and pd.isna(recomputed)):
-        return updated
-    updated["fcf_dividend_coverage_net"] = float(recomputed)
-    return updated
+
+def enforce_dividend_filing_headline_reconciliation_in_snapshot(
+    snapshot: dict[str, Any],
+    *,
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Reconcile headline yield vs filing FCF cover and surface ordinary vs special DPS."""
+    from value_investor.scoring.fcf import (
+        enrich_screening_snapshot_headline_dividend_fcf_reconciliation,
+    )
+
+    return enrich_screening_snapshot_headline_dividend_fcf_reconciliation(
+        snapshot,
+        output_dir=output_dir,
+    )
 
 
 def apply_dividend_sustainability_export_enforcement(

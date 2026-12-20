@@ -2639,6 +2639,96 @@ def test_guard_screening_snapshot_export_flags_headline_yield_fcf_mismatch():
     assert guarded["adjusted_signal"] == "strong_buy"
 
 
+def test_write_screening_snapshot_persists_alfa_headline_yield_fcf_mismatch(tmp_path: Path):
+    from value_investor.scoring.fcf import HEADLINE_DIVIDEND_YIELD_FCF_NOTE_MARKER
+
+    sources = tmp_path / "research" / "ALFA.L" / "sources"
+    filing_fcf = 31_800_000.0
+    dividends = 26_000_000.0
+    write_screening_snapshot(
+        sources,
+        {
+            "ticker": "ALFA.L",
+            "signal": "strong_buy",
+            "adjusted_signal": "strong_buy",
+            "market_cap": 476_000_000.0,
+            "dividends_paid": dividends,
+            "fcf_dividend_coverage_net": filing_fcf / dividends,
+            "free_cashflow": filing_fcf,
+            "screening_inputs": {"dividend_yield_raw": 0.91},
+            "fcf": {"filing_aligned": filing_fcf, "currency": "GBP"},
+        },
+    )
+    written = json.loads((sources / "screening_snapshot.json").read_text(encoding="utf-8"))
+    assert written["headline_dividend_yield_fcf_mismatch_flagged"] is True
+    assert HEADLINE_DIVIDEND_YIELD_FCF_NOTE_MARKER in str(written.get("action_note") or "")
+
+
+def test_enforce_fcf_basis_recomputes_megp_net_cover_before_dividend_overlay():
+    from value_investor.scoring.snapshot import enforce_fcf_basis_in_snapshot
+
+    snapshot = {
+        "ticker": "MEGP.L",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.9,
+        "fcf_definition_divergence": True,
+        "fcf_dividend_coverage_net": 1.68,
+        "fcf_dividend_coverage_gross": 1.68,
+        "dividends_paid": 29_769_000.0,
+        "free_cashflow": 15_565_750.0,
+        "fcf": {
+            "filing_aligned": 25_153_000.0,
+            "screen_ttm": 15_565_750.0,
+            "currency": "GBP",
+            "fcf_definition_divergence": True,
+        },
+    }
+    enforced = enforce_fcf_basis_in_snapshot(snapshot)
+    assert enforced["fcf_dividend_coverage_net"] == pytest.approx(25_153_000.0 / 29_769_000.0)
+
+
+def test_enforce_dividend_yield_family_flags_ordinary_vs_special_dps(tmp_path: Path):
+    from value_investor.scoring.dividend_yield_overlay import (
+        enforce_dividend_yield_family_in_snapshot,
+    )
+
+    ticker = "ZZORD.L"
+    sources = tmp_path / "research" / ticker / "sources"
+    sources.mkdir(parents=True)
+    (sources / "ir_presentation_metrics.json").write_text(
+        json.dumps(
+            {
+                "bridges": [{"bridge_type": "profit_to_cash_bridge", "period": "annual"}],
+                "dividend_policy": [
+                    {
+                        "period": "annual",
+                        "ordinary_dividend_pence": 1.5,
+                        "total_dividend_pence": 4.6,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    enriched = enforce_dividend_yield_family_in_snapshot(
+        {
+            "ticker": ticker,
+            "signal": "buy",
+            "market_cap": 500_000_000.0,
+            "dividends_paid": 20_000_000.0,
+            "fcf_dividend_coverage_net": 1.2,
+            "free_cashflow": 24_000_000.0,
+            "screening_inputs": {"dividend_yield_raw": 0.04},
+            "fcf": {"filing_aligned": 24_000_000.0, "currency": "GBP"},
+        },
+        output_dir=tmp_path,
+    )
+    assert enriched["dividend_ordinary_special_flagged"] is True
+    assert enriched["dividend_ordinary_pence"] == pytest.approx(1.5)
+    assert enriched["dividend_special_pence"] == pytest.approx(3.1)
+
+
 def _itv_three_way_research_tree(tmp_path: Path) -> None:
     sources = tmp_path / "research" / "ITV.L" / "sources"
     filings = sources / "filings" / "bodies"

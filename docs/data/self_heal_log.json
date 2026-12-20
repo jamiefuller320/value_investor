@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T20:43:06.521803+00:00",
-  "updated_at": "2026-12-20T20:43:06.521803+00:00",
+  "generated_at": "2026-12-20T21:16:38.943358+00:00",
+  "updated_at": "2026-12-20T21:16:38.943358+00:00",
   "entries": [
     {
       "id": "sh-f219315bbb0be19a-201300",
@@ -830,11 +830,16 @@
       "playbook": "",
       "task_id": "eng-20261219-11",
       "model": "composer-2.5",
-      "status": "cancelled",
+      "status": "awaiting_verify",
       "reason": "existing batching, observe-only alert, or human review already owns this family",
       "at": "2026-12-19T13:32:59.239888+00:00",
       "family_opened_at": "2026-12-19T08:14:18.886365+00:00",
-      "workflow_file": ""
+      "workflow_file": "",
+      "merged": true,
+      "merge_sha": "99703fa89f6f8b994ccc5300fd28fad8903353f8",
+      "merged_at": "2026-12-20T21:16:38.943358+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1654",
+      "pr_number": 1654
     },
     {
       "id": "ff-3b8f4418aa90d631-133259",
@@ -2680,6 +2685,37 @@
         "pr_number": 1629
       },
       {
+        "id": "ff-c8ccffa441ac04ff-133259",
+        "kind": "finding",
+        "signature": "c8ccffa441ac04ff",
+        "title": "Gate fields missing on newly reported fiscal year (holdings / buy tier)",
+        "classification": "data_input",
+        "markets": [
+          "ftse_buy_tier",
+          "library_buy_tier"
+        ],
+        "names": [
+          "ASHM.L",
+          "IMB.L",
+          "OIZ.IR"
+        ],
+        "count": 1,
+        "action": "dispatch",
+        "playbook": "",
+        "task_id": "eng-20261219-11",
+        "model": "composer-2.5",
+        "status": "awaiting_verify",
+        "reason": "existing batching, observe-only alert, or human review already owns this family",
+        "at": "2026-12-19T13:32:59.239888+00:00",
+        "family_opened_at": "2026-12-19T08:14:18.886365+00:00",
+        "workflow_file": "",
+        "merged": true,
+        "merge_sha": "99703fa89f6f8b994ccc5300fd28fad8903353f8",
+        "merged_at": "2026-12-20T21:16:38.943358+00:00",
+        "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1654",
+        "pr_number": 1654
+      },
+      {
         "id": "ff-d589daf00a336e20-133259",
         "kind": "finding",
         "signature": "d589daf00a336e20",
@@ -2807,7 +2843,7 @@
       "max_merges_per_day": 6,
       "max_playbook_actions_per_signature_per_day": 2,
       "dispatches_today": 4,
-      "merges_today": 4,
+      "merges_today": 5,
       "dispatch_cap_reached": false,
       "merge_cap_reached": false
     }

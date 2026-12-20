@@ -251,13 +251,229 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
     install_gap_fill_sec_companyfacts_refresh_hook()
 
 
-def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
-    """Refresh SEC companyfacts and Yahoo cash-flow rows during US gap-fill batches.
+def _backfill_gate_fields_from_xbrl_extract(
+    financials: dict[str, Any],
+    source: dict[str, Any] | None,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Fill gate-read income rows from cached XBRL profit when the vendor omitted them."""
+    from value_investor.research.xbrl_annual_eps import (
+        BASIC_EPS,
+        BASIC_SHARES,
+        DILUTED_EPS,
+        DILUTED_SHARES,
+        FILL_KEY,
+        NET_INCOME_LABELS,
+        PROFIT_FIELDS,
+    )
 
-    ``ingest_filings`` already writes ``sec_companyfacts.json`` on full US ingest;
-    ingest-improvement and thin-body deepen paths often call ``prepare_gap_fill_source_pack``
-    without that pass. Hydrate both SEC filed FCF and Yahoo ``financials_annual`` cash-flow
-    here so gap-closure agents see comparable bases (L544 divergence observe lane).
+    annual = (source or {}).get("annual") if isinstance(source, dict) else None
+    if not isinstance(annual, dict) or not annual:
+        return financials, []
+
+    income = dict(financials.get("income_statement") or {})
+    if not income:
+        return financials, []
+
+    entries: list[dict[str, Any]] = list(financials.get(FILL_KEY) or [])
+    logged = {(str(e.get("year")), str(e.get("label"))) for e in entries if isinstance(e, dict)}
+    changed = False
+
+    def _usable(value: Any) -> bool:
+        return isinstance(value, (int, float)) and value == value
+
+    def _profit(row: dict[str, Any]) -> float | None:
+        for key in PROFIT_FIELDS:
+            value = row.get(key)
+            if _usable(value):
+                return float(value)
+        return None
+
+    for year, xbrl_row in annual.items():
+        if not isinstance(xbrl_row, dict):
+            continue
+        row = income.get(str(year))
+        if not isinstance(row, dict):
+            continue
+        if not any(_usable(row.get(label)) for label in NET_INCOME_LABELS):
+            profit = _profit(xbrl_row)
+            if profit is not None:
+                row["Net Income Common Stockholders"] = profit
+                entries.append(
+                    {
+                        "year": str(year),
+                        "label": "Net Income Common Stockholders",
+                        "value": profit,
+                        "basis": "xbrl_profit_attributable",
+                    }
+                )
+                changed = True
+        profit = _profit(xbrl_row)
+        if profit is not None:
+            for eps_label, share_label in (
+                (BASIC_EPS, BASIC_SHARES),
+                (DILUTED_EPS, DILUTED_SHARES),
+            ):
+                eps = row.get(eps_label)
+                if not _usable(eps) or _usable(row.get(share_label)):
+                    continue
+                shares = round(profit / float(eps))
+                if shares <= 0:
+                    continue
+                row[share_label] = float(shares)
+                key = (str(year), share_label)
+                if key not in logged:
+                    entries.append(
+                        {
+                            "year": str(year),
+                            "label": share_label,
+                            "value": float(shares),
+                            "basis": "xbrl_derived_profit_over_eps",
+                            "profit": profit,
+                            "eps_label": eps_label,
+                            "eps": float(eps),
+                        }
+                    )
+                    logged.add(key)
+                    changed = True
+
+    if not changed:
+        return financials, entries
+
+    updated = dict(financials)
+    updated["income_statement"] = income
+    if entries:
+        updated[FILL_KEY] = entries
+    return updated, entries
+
+
+def _refresh_gate_fields_on_sources(
+    *,
+    ticker: str,
+    company_name: str,
+    sources_dir: Path,
+) -> dict[str, Any]:
+    """Hydrate gate-read annual rows during ESEF / UK gap-fill when a new FY is thin."""
+    from value_investor.quarterly_history_backfill import load_financials_dict
+    from value_investor.research.xbrl_annual_eps import (
+        load_xbrl_eps_source,
+        reapply_from_source,
+        refresh_xbrl_annual_eps,
+    )
+    from value_investor.storage import write_json
+    from value_investor.vendor_row_carry_forward import gate_fields_missing
+
+    sources_dir = Path(sources_dir)
+    financials_path = sources_dir / "financials_annual.json"
+    financials = load_financials_dict(financials_path)
+    if not financials:
+        return {"skipped": True, "note": "no_financials", "ticker": ticker}
+
+    gap_before = gate_fields_missing(financials)
+    if gap_before is None:
+        return {"skipped": True, "note": "no_gate_field_gap", "ticker": ticker}
+
+    out: dict[str, Any] = {
+        "ticker": ticker,
+        "skipped": False,
+        "gap_before": gap_before,
+    }
+
+    results_text: dict[str, Any] | None = None
+    try:
+        from value_investor.research.xbrl_annual_eps import _refresh_results_text
+
+        results_text = _refresh_results_text(sources_dir) or {"note": "skipped"}
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("results_text_eps gap-fill refresh failed for %s: %s", ticker, exc)
+        results_text = {"updated": False, "note": str(exc)}
+    out["results_text_eps_refresh"] = results_text
+
+    xbrl_refresh: dict[str, Any] | None = None
+    try:
+        xbrl_refresh = refresh_xbrl_annual_eps(
+            ticker=ticker,
+            sources_dir=sources_dir,
+            company_name=company_name,
+            force=True,
+        )
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("XBRL annual EPS gap-fill refresh failed for %s: %s", ticker, exc)
+        xbrl_refresh = {"note": str(exc), "network": False}
+    out["xbrl_annual_eps_refresh"] = xbrl_refresh
+
+    try:
+        out["xbrl_reapply"] = reapply_from_source(sources_dir)
+    except Exception as exc:  # noqa: BLE001
+        out["xbrl_reapply"] = {"note": str(exc)}
+
+    financials = load_financials_dict(financials_path) or financials
+    before_backfill = financials
+    financials, _ = _backfill_gate_fields_from_xbrl_extract(
+        financials, load_xbrl_eps_source(sources_dir)
+    )
+    if financials != before_backfill:
+        write_json(financials_path, financials, compact=True, compress=False)
+
+    statement_refresh: dict[str, Any] | None = None
+    try:
+        from value_investor.ftse_statement_fetch import fetch_one_annual_statement
+
+        fetched = fetch_one_annual_statement(
+            ticker,
+            sources_dir=sources_dir,
+        )
+        statement_refresh = {
+            "dry_run": fetched.dry_run,
+            "written": str(fetched.written) if fetched.written else None,
+        }
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Yahoo annual statement gap-fill refresh failed for %s: %s", ticker, exc)
+        statement_refresh = {"written": None, "note": str(exc)}
+    out["yahoo_annual_statement_refresh"] = statement_refresh
+
+    try:
+        out["xbrl_reapply_after_yahoo"] = reapply_from_source(sources_dir)
+    except Exception as exc:  # noqa: BLE001
+        out["xbrl_reapply_after_yahoo"] = {"note": str(exc)}
+
+    financials = load_financials_dict(financials_path) or financials
+    before_backfill = financials
+    financials, _ = _backfill_gate_fields_from_xbrl_extract(
+        financials, load_xbrl_eps_source(sources_dir)
+    )
+    if financials != before_backfill:
+        write_json(financials_path, financials, compact=True, compress=False)
+
+    cashflow_refresh: dict[str, Any] | None = None
+    try:
+        from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
+        from value_investor.research.ingest import refresh_financials_cashflow_metrics
+
+        refreshed = refresh_financials_cashflow_metrics(financials, sources_dir=sources_dir)
+        if refreshed != financials:
+            write_json(financials_path, refreshed, compact=True, compress=False)
+            financials = refreshed
+        cashflow_refresh = refresh_sources_yahoo_cashflow_metrics(
+            ticker=ticker,
+            sources_dir=sources_dir,
+        )
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Cash-flow metrics gap-fill refresh failed for %s: %s", ticker, exc)
+        cashflow_refresh = {"updated": False, "note": str(exc)}
+    out["cashflow_metrics_refresh"] = cashflow_refresh
+
+    gap_after = gate_fields_missing(load_financials_dict(financials_path))
+    out["gap_after"] = gap_after
+    return out
+
+
+def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
+    """Refresh filed fundamentals during gap-fill ``prepare_gap_fill_source_pack`` runs.
+
+    US: SEC companyfacts and Yahoo cash-flow rows (eng-20261219-14).
+    UK / ESEF: XBRL EPS, results text, Yahoo annual rewrite, and profit-derived share
+    counts when gate-read rows are missing on a newly reported fiscal year
+    (eng-20261219-11).
     """
     if getattr(install_gap_fill_sec_companyfacts_refresh_hook, "_installed", False):
         return
@@ -271,10 +487,39 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
         payload = original_prepare(**kwargs)
         ticker = str(kwargs.get("ticker") or "")
         market = kwargs.get("market")
-        if gap_fill_sources._market_bucket(market, ticker) != "us":
-            return payload
-
         sources_dir = Path(kwargs["sources_dir"])
+        bucket = gap_fill_sources._market_bucket(market, ticker)
+        if bucket != "us":
+            if bucket in {"uk", "euro", "asx"}:
+                gate_refresh = _refresh_gate_fields_on_sources(
+                    ticker=ticker,
+                    company_name=str(kwargs.get("company_name") or ""),
+                    sources_dir=sources_dir,
+                )
+                if not gate_refresh.get("skipped"):
+                    payload = dict(payload)
+                    payload["gate_fields_refresh"] = gate_refresh
+                    payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
+                    map_path = sources_dir / "gap_fill_source_map.json"
+                    resolved = resolve_json_path(map_path)
+                    if resolved is not None:
+                        try:
+                            source_map = read_json(resolved)
+                        except (OSError, ValueError, TypeError):
+                            source_map = dict(payload)
+                        else:
+                            source_map = dict(source_map)
+                        source_map["gate_fields_refresh"] = gate_refresh
+                        source_map["inventory"] = payload["inventory"]
+                        instructions = str(source_map.get("instructions") or "")
+                        if "gate_fields_refresh" not in instructions:
+                            source_map["instructions"] = (
+                                instructions.rstrip()
+                                + " Review gate_fields_refresh.gap_after when the vendor "
+                                "left gate-read rows empty on a newly reported fiscal year."
+                            )
+                        write_json(map_path, source_map, compact=False, compress=False)
+            return payload
         companyfacts_refresh: dict[str, Any] | None = None
         try:
             from value_investor.research.sec_companyfacts import refresh_sec_companyfacts_source

@@ -187,6 +187,63 @@ def test_refresh_dashboard_bundle_stamps_updated_at_for_ops_freshness(tmp_path: 
     assert datetime.now(UTC) - parsed < timedelta(minutes=5)
 
 
+def test_backfill_gate_fields_derives_average_shares_from_xbrl_profit() -> None:
+    """eng-20261219-11: profit ÷ EPS fills share counts the vendor omitted on new FY rows."""
+    from value_investor.research.overlay_refresh import _backfill_gate_fields_from_xbrl_extract
+
+    financials = {
+        "income_statement": {
+            "2026": {"Basic EPS": 0.5, "Net Income Common Stockholders": 100.0},
+        },
+        "fiscal_years_first_fetched": [{"year": "2026"}],
+    }
+    source = {
+        "annual": {
+            "2026": {"profit_attributable": 100.0, "basic_eps": 0.5, "currency": "GBP"},
+        }
+    }
+    updated, _ = _backfill_gate_fields_from_xbrl_extract(financials, source)
+    row = updated["income_statement"]["2026"]
+    assert row["Basic Average Shares"] == pytest.approx(200.0)
+
+
+@patch("value_investor.research.overlay_refresh._refresh_gate_fields_on_sources")
+def test_gap_fill_uk_prepare_runs_gate_fields_refresh(
+    mock_gate: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261219-11: UK gap-fill must hydrate gate-read rows after source pack prep."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_sec_companyfacts_refresh_hook,
+    )
+
+    install_gap_fill_sec_companyfacts_refresh_hook()
+    mock_gate.return_value = {  # type: ignore[attr-defined]
+        "skipped": False,
+        "gap_before": {"latest_year": "2026", "missing": ["average_shares"]},
+        "gap_after": None,
+    }
+
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="ASHM.L",
+            company_name="Ashmore Group",
+            sources_dir=tmp_path,
+            open_questions=["average shares on latest fiscal year"],
+            market="ftse350",
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_gate.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["gate_fields_refresh"]["gap_after"] is None
+
+
 def test_refresh_dashboard_bundle_installs_gap_fill_hooks(tmp_path: Path) -> None:
     """eng-20261220-08: ingest-improvement overlay path must wire gap-fill hooks in-process."""
     from value_investor.research.overlay_refresh import (

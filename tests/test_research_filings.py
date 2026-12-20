@@ -11129,6 +11129,21 @@ def test_parked_source_hunter_skip_2020_hk_hang_seng():
     assert fetch_filing_body(scanx) is None
 
 
+def test_parked_source_hunter_skip_0027_hk_hang_seng():
+    """eng-20261220-09: 0027.HK leftover IWB is AD HOC NEWS shell, not missing HKEX filings."""
+    assert "0027.HK" in PARKED_SOURCE_HUNTER_SKIP
+    reason = PARKED_SOURCE_HUNTER_SKIP["0027.HK"]
+    assert "AD HOC NEWS" in reason
+    assert "google_news_asia" in reason
+    assert "hkex_direct" in reason
+    assert fetch_filings_ir_allowlist("0027.HK") == []
+    ad_hoc = (
+        "https://www.ad-hoc-news.de/boerse/news/ueberblick/"
+        "galaxy-entertainment-stock-trades-steady-as-cotai-revenue-recovers/69787407"
+    )
+    assert fetch_filing_body(ad_hoc) is None
+
+
 def test_fetch_filings_ir_allowlist_1109_hk_builtins_eng_20261018_05(tmp_path: Path):
     """eng-20261018-05: hang_seng parked 1109.HK — HKEX annual/interim statutory PDF seeds."""
     allowlist_path = tmp_path / "ir.json"
