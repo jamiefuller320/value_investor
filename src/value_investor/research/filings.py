@@ -1508,6 +1508,12 @@ PARKED_SOURCE_HUNTER_SKIP: dict[str, str] = {
         "(fetch_filing_body None); hkex_direct annual/interim HKEX PDFs including "
         "FY2025 annual report and results announcement are already bodied."
     ),
+    "0027.HK": (
+        "hang_seng leftover IWB: indexed-without-body row is google_news_asia "
+        "AD HOC NEWS third-party stock-overview HTML (fetch_filing_body None); "
+        "hkex_direct annual/interim HKEX PDFs including FY2025/FY2026 annual "
+        "results, Annual Report 2025, and Interim Report 2026 are already bodied."
+    ),
 }
 
 # Yahoo base symbol → SEC EDGAR ticker for verified dual-listed EU issuers.
