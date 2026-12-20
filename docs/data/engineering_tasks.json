@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-20T00:12:25.018143+00:00",
+  "compiled_at": "2026-12-20T11:17:32.784287+00:00",
   "run_at": null,
-  "task_count": 378,
+  "task_count": 381,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -6697,6 +6697,135 @@
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
     },
     {
+      "id": "eng-20261220-07",
+      "area": "ingest",
+      "title": "Root cause 5fb2c7a3f7da0571: FTSE decision-input utilization gap",
+      "summary": "root cause for FTSE decision-input utilization gap. P1 decision-input gap is refused by the scheduled memo job. Markets: none named. Names: AEP.L, ALFA.L, MGNS.L, BTRW.L, DOCS.L, FGP.L, IAG.L, VCT.L. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "5fb2c7a3f7da0571",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": [
+          "AEP.L",
+          "ALFA.L",
+          "MGNS.L",
+          "BTRW.L",
+          "DOCS.L",
+          "FGP.L",
+          "IAG.L",
+          "VCT.L"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py",
+        "tests/test_overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261220-06",
+      "area": "ingest",
+      "title": "Finding family 815d94815b887451: Dashboard bundle is stale",
+      "summary": "data defect for Dashboard bundle is stale. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "815d94815b887451",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261220-05",
+      "area": "ingest",
+      "title": "Root cause 8f365801b8121b3e: Sector headwind gate coverage gap",
+      "summary": "root cause for Sector headwind gate coverage gap. P1 sector coverage gap has no scheduled closer and no named ticker to pin through gap-closure batching. Markets: aex, atx, cac40, euro_stoxx50, ftse_mib, iseq20, omxs30, psi20, sti. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "8f365801b8121b3e",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [
+          "aex",
+          "atx",
+          "cac40",
+          "euro_stoxx50",
+          "ftse_mib",
+          "iseq20",
+          "omxs30",
+          "psi20",
+          "sti"
+        ],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/ingest_gap_closure.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/ingest_gap_closure.py",
+        "tests/test_ingest_gap_closure_orchestration.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261220-04",
       "area": "ingest",
       "title": "Finding family 6e2ae9802c9b96ff: Source hosts blocking cloud fetches",
@@ -6733,7 +6862,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "pr_open",
+      "result_path": "output/engineering_result_eng-20261220-04.md",
+      "branch_name": "cursor/eng-20261220-04-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-20T10:20:52.340239+00:00"
     },
     {
       "id": "eng-20261220-03",
@@ -6771,7 +6904,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "info family; no data task",
+      "cancelled_at": "2026-12-20T00:16:41.129416+00:00"
     },
     {
       "id": "eng-20261220-02",
@@ -6807,7 +6942,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "non-data workflow or human review belongs on the ops hub",
+      "cancelled_at": "2026-12-20T00:16:41.129416+00:00"
     },
     {
       "id": "eng-20261220-01",
@@ -6846,7 +6983,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "non-data workflow or human review belongs on the ops hub",
+      "cancelled_at": "2026-12-20T00:16:41.129416+00:00"
     },
     {
       "id": "eng-20261219-14",
@@ -6925,7 +7064,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261219-12",
@@ -6961,7 +7102,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261219-11",
@@ -7004,7 +7147,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261219-10",
@@ -7048,7 +7193,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261219-09",
@@ -7084,7 +7231,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261219-08",
@@ -7122,7 +7271,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261219-07",
@@ -7212,7 +7363,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261219-05",
@@ -7248,7 +7401,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261219-04",
@@ -7284,7 +7439,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261219-03",
@@ -7320,7 +7477,9 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "cancelled",
+      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
+      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
     },
     {
       "id": "eng-20261112-02",
@@ -24465,7 +24624,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-20T10:08:56.854891+00:00",
+    "evaluated_at": "2026-12-20T11:23:23.759962+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -24494,7 +24653,7 @@
   "reprioritized_after_task": "eng-20261214-01",
   "workflow_failure_compiled": true,
   "data_self_heal_compiled": true,
-  "generated_at": "2026-12-20T00:12:25.018143+00:00",
+  "generated_at": "2026-12-20T11:17:32.784287+00:00",
   "queue_block_notify": {
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
     "last_sent_at": "2026-12-20T09:32:22.104306+00:00",

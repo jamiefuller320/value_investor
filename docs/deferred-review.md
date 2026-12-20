@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-20T10:53:23+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-20T10:59:17+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -86,6 +86,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | frag-20261213-02 | Positive historical alpha at **u5** with negative **u2** selection suggests the ladder optimizer may be trading off pool size vs tail quality—cluster whether **u5** lift is concentrated in avoid/timing-wait names or conviction tails before any rung storytelling. | exclusion, hypothesis |
 | frag-20261214-01 | With `weeks_to_realization.median_weeks` **1.0** but 12w `prediction_hit_rate` still **47.8%**, monthly scan: treat “fast label resolution” as a separate scoring objective from multi-week hold predictions—optimizing 1w flip metrics may be the wrong loss function for a 30-position monthly rebalance book. | calibration, hypothesis |
 | frag-20261214-02 | **35** names on `trajectory_evidence.boundary_summary.by_core_tag.pre_buy` vs primary `hypothesis_integrity` showing all **9** holdings **intact** suggests the actionable pain sits in the pre-buy cloud, not funded positions—what if sleeve allocation optimized boundary clearance rate instead of in-book conviction rank? | cohort_drift, hypothesis |
+| frag-20261220-01 | What if we scored “opinion stability” (weeks at signal unchanged) as a separate latent from directional conviction—given `signal_unchanged` dominates transition volume but 1w hits stay ~38%? | hypothesis, trajectory, lag_structure |
+| frag-20261220-02 | What if promotion criteria used **positive-alpha streak windows** on u5 rather than single full-sample cumulative alpha—reconciling u2 recommendation vs u5 **+1.55%** tail without auto-applying either rung? | hypothesis, exclusion, ladder |
 
 ---
 
@@ -329,7 +331,7 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | N303 | **Let data self-heal edit contended push and archive-pack files** | Push races are rerun. The loop does not edit gha_commit_artifacts.sh, the ingest push scripts, or universe-filing-archive-pack.yml while the main-push and archive-pack workers are in flight. | The main push contention and archive-pack nightly timeout changes have merged to main. |
 | N304 | **Batch engineering-queue monitor commits** | Engineering-queue recovery and monitor commits were about 62 of the 3,557 main commits on 17 Dec 2026. They already use the fast rebase retry. Batching them was set aside because the 10x cut comes from the per-name ingest and catalogue loops. | The Scheduled run lost to push race finding is still present after the ingest batches land, and engineering-queue commits are a large share of main. |
 | N305 | **Version review 1: remove the 63-session fail-to-launch deadline** | Owner decision pack at docs/ops/strategy-book-version-review-1-pack.md: remove the primary exit's 63-session fail-to-launch sale (keep the ladder and 252-session cap), or keep it until the thickness gate. The no-deadline ladder leads on every replay; its capital view is the one figure still to compute. | Owner decision on docs/ops/strategy-book-version-review-1-pack.md before the first forward fail-to-launch sale (~mid-February 2027); flagged from 2027-02-01 _(machine-checked)_ |
-| N306 | **Strategy book stop-or-change owner read (2027-05-11)** | Pre-registered owner policy for owner-strategy-book-v0: on or after 2027-05-11 after the 26-week interim read, stamp Continue (+2% median matched excess and memo discriminates), Stop overlay (bootstrap upper below +2% or inside US replay interval), or Narrow. Human task adhoc-strategy-book-stop-or-change-2027-05-11; plan section Owner stop-or-change policy. | On or after 2027-05-11 (Europe/London) once strategy_book_observe interim_read is published _(machine-checked)_ |
+| N306 | **Strategy book stop-or-change owner read (2027-05-11)** | Pre-registered owner policy for owner-strategy-book-v0: on or after 2027-05-11 after the 26-week interim read, stamp Continue (+2% median matched excess and memo discriminates), Stop overlay (bootstrap upper below +2%), or Narrow. Human task adhoc-strategy-book-stop-or-change-2027-05-11; plan section Owner stop-or-change policy. | On or after 2027-05-11 (Europe/London) once strategy_book_observe interim_read is published _(machine-checked)_ |
 
 ---
 
