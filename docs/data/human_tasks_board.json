@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T18:40:41.264787+00:00",
+  "generated_at": "2026-12-20T19:21:56.066180+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -8,10 +8,10 @@
   "checklist_updated_at": "2026-12-20",
   "counts": {
     "new_info": 5,
-    "unacked": 12,
+    "unacked": 13,
     "acked": 33,
     "automated": 22,
-    "human": 50,
+    "human": 51,
     "dormant": 8
   },
   "dormant_task_ids": [
@@ -118,12 +118,12 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "3 attention-parked eng tasks",
+        "headline": "4 attention-parked eng tasks",
         "updated_at": "2026-12-20T13:37:54.516377+00:00",
         "fingerprint": "4915f1f5125e6210",
         "bullets": [
-          "Parked tasks: 4 (attention ~3)",
-          "Queue-clearing pause active: False — evaluated 2026-12-20T18:00:28.365379+00:00",
+          "Parked tasks: 4 (attention ~4)",
+          "Queue-clearing pause active: False — evaluated 2026-12-20T18:44:00.751343+00:00",
           "Traffic pause active: False",
           "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
           "eng-20261220-05: Close committed↔index↔overlay verdict drift: index AMC.L, resolve 2 `wired_missing_committed_verdicts`, and align `research_index_count` with `live_committed.co",
@@ -474,6 +474,37 @@
         "headline": "See runbook for analysis inputs",
         "updated_at": null,
         "fingerprint": "e1abd08201e8f9f2",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "adhoc-strategy-book-version-review-1-regime-wait-bench",
+      "title": "Strategy book version review 1 — consider sealing skip_entry_regime_below",
+      "summary": "Owner decision (2026-12-20): after reading docs/ops/strategy-book-bench-regime-wait-review.md and the regime-wait shadow store (docs/data/strategy_book_regime_wait_shadow.json), decide whether to seal bench filter skip_entry_regime_below at version review 1. Needs a free bench slot (retire one incumbent or wait for the retirement bar). Shadow marks are development evidence only and do not count toward a sealed column's promotion bar; bench scoring starts from the seal date. May be declined with no seal. Does not flip forward_live or open live capital.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/strategy-book-bench-regime-wait-review.md",
+      "doc_anchor": null,
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/strategy-book-bench-regime-wait-review.md",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "936d4e98e5af9dcd",
         "bullets": [],
         "source_keys": []
       },

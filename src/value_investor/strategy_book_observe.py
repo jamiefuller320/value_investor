@@ -500,6 +500,10 @@ class WalkOptions:
     # Exploratory exit variants (``strategy_book_exit_lab``), paired on primary
     # entries. Empty on every registered walk.
     exit_lab: tuple[LabExit, ...] = ()
+    # Optional per-session callbacks (report-only shadows). Default empty: no effect.
+    session_hooks: tuple[
+        Callable[[list[Any], date, list[date], WalkOptions, list[dict[str, Any]]], None], ...
+    ] = ()
 
 
 def options_for(mode: str) -> WalkOptions:
@@ -856,9 +860,12 @@ class _Name:
             else:
                 self.tie_first.append(position)
         gates = self.spec.gates
-        self.gates: GateTape | _GateList = (
-            gates if isinstance(gates, GateTape) else _GateList(list(gates or []))
-        )
+        if isinstance(gates, list):
+            self.gates = _GateList(gates)
+        elif gates is None:
+            self.gates = _GateList([])
+        else:
+            self.gates = gates
         self.screen_pos = 0
         self.gate_pos = 0
         self._gate_fact: tuple[int, GateFact] | None = None
@@ -3184,6 +3191,8 @@ def walk_book(
                 flags = _price_flags_at(name, session) if alt_ok else None
                 if alt_ok and flags and flags["alternative"]:
                     _schedule(name, COLUMN_ALTERNATIVE, session, options, events)
+        for hook in options.session_hooks:
+            hook(names, session, calendar, options, events)
     _close_delisted(names, calendar)
     scoring = options.scoring_date or (calendar[-1] if calendar else date.today())
     for name in names:

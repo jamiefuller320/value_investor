@@ -621,6 +621,13 @@
           "doc_anchor": "owner-decision"
         },
         {
+          "id": "adhoc-strategy-book-version-review-1-regime-wait-bench",
+          "title": "Strategy book version review 1 — consider sealing skip_entry_regime_below",
+          "summary": "Owner decision (2026-12-20): after reading docs/ops/strategy-book-bench-regime-wait-review.md and the regime-wait shadow store (docs/data/strategy_book_regime_wait_shadow.json), decide whether to seal bench filter skip_entry_regime_below at version review 1. Needs a free bench slot (retire one incumbent or wait for the retirement bar). Shadow marks are development evidence only and do not count toward a sealed column's promotion bar; bench scoring starts from the seal date. May be declined with no seal. Does not flip forward_live or open live capital.",
+          "automated": false,
+          "doc_path": "docs/ops/strategy-book-bench-regime-wait-review.md"
+        },
+        {
           "id": "adhoc-strategy-uk-replay-delete-caches",
           "title": "Delete the UK replay's licensed EODHD caches by 2026-12-10",
           "summary": "Plan step 3.3, still open, due 2026-12-10. The EODHD subscription was cancelled 2026-11-18 (Europe/London, James Fuller); that does not delete these caches. The reveal removed the raw prices and statements from the working cache, but older encrypted GitHub Actions caches (keys strategy-book-uk-replay-*, about 560 MB each) still hold them until evicted. Delete every strategy-book-uk-replay-* cache under Actions > Caches (or gh cache delete <key> for each). Also remove the GitHub secret EODHD_API_TOKEN if it is still set. Do not stamp deleted_at (that is adhoc-strategy-uk-replay-confirm-deleted). Do not commit licensed numbers.",
