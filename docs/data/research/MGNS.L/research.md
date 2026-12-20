@@ -1,6 +1,6 @@
 # Morgan Sindall Group plc (MGNS.L) — Research memo
 
-_Version 9 · Updated 2026-10-28T10:50:49.083589+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-20T08:48:05.434556+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.76
-Rationale: Filing-backed net-cash and quality still support the Strong Buy screen; thin post-H1 commentary since 7 Oct and no new RNS leave cyclical risks unchanged—phased accumulate overlay.
-RiskTags: cyclical, regulatory, competitive, other
+Confidence: 0.78
+Call63: outperform
+Rationale: Nov RNS sees FY26 slightly ahead, £75m buyback and strong net cash reinforce filings; housing profit miss leaves cyclical risks—accumulate overlay still confirms Strong Buy.
+RiskTags: cyclical, regulatory, competitive, key_person, other
 
 ## Weekly updates
 
@@ -53,3 +54,8 @@ Filings thesis and risk register unchanged pending the next trading update.
 Strong Buy persists (28 weeks, composite ~80%); timing neutral (~10% below the 200-day MA, RSI ~53).  
 News since 7 Oct is thin (Kalkine post-H1 commentary, Simply Wall Street undervalued list, LSE quote); no new RNS or trading statement.  
 Filings thesis and risk register unchanged pending the next trading update.
+
+### 2026-12-20T08:48:05.434556+00:00
+Strong Buy persists (42 weeks, composite ~78%); timing neutral (~2% below the 200-day MA, RSI ~51).  
+5 Nov RNS: FY2026 slightly ahead of prior view; £75m buyback with ongoing repurchases; Partnership Housing profits below expectations.  
+News flags John Morgan voting stake below 6%; otherwise routine Sharesave admissions.

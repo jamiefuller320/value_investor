@@ -1,6 +1,6 @@
 # Moonpig Group PLC (MOON.L) — Research memo
 
-_Version 3 · Updated 2026-11-25T11:38:50.751059+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T02:36:22.817177+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: H1 FY27 buyback completed (£32.5m) with no trading update before 8 Dec results; unchanged FCF basis, leverage and liquidity flags still support the screen hold.
+Confidence: 0.66
+Rationale: No new disclosure since 8 Dec H1; profit and LTM FCF still affirm FY27 cash guidance, but softer orders and Experiences partly weaken the screen buy on growth.
 RiskTags: leverage, liquidity, competitive, cyclical
 
 ## Weekly updates
@@ -23,3 +23,23 @@ News batch is mostly off-topic; screen remains hold (5w, stable) with FCF and li
 2 Nov RNS: H1 FY27 share buyback programme completed (£32.5m cancelled); group may conduct up to £65m buybacks in FY27.  
 Since 30 Oct: routine transaction-in-own-shares notices through 20 Nov only; half-year results still due 8 Dec—no new trading data.  
 Screen remains hold (11w, stable); FCF basis mismatch and weak liquidity unchanged.
+
+### 2026-12-16T22:29:44.115888+00:00
+8 Dec RNS: H1 revenue +4.4%, adjusted EPS +23.9%, LTM FCF £76.3m; H2 revenue growth similar to H1 with Experiences below prior year; FY27 profit and cash still on track.  
+Second £32.5m buyback from 3 Nov; interim dividend 1.56p; net leverage 1.29x at 31 Oct.  
+Screen is now **buy** (2w, stable); filing and news highlight softer orders and selective UK spending.
+
+### 2026-12-17T02:39:22.003161+00:00
+No material change: the 17 Dec news batch adds no articles since the 16 Dec refresh.  
+No new RNS or trading updates since the 8 Dec H1 results already captured in the memo.  
+Screen remains buy (2w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-18T01:52:32.410094+00:00
+No material change: the 18 Dec news batch adds no articles since the 17 Dec refresh.  
+Since 17 Dec: only a routine 14 Dec transaction-in-own-shares RNS under the ongoing buyback; no trading update.  
+Screen remains buy (2w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-19T02:36:22.817177+00:00
+No material change: the 19 Dec news batch adds no articles since the 18 Dec refresh.  
+No new RNS since the 14 Dec transaction-in-own-shares notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains buy (2w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.

@@ -1,6 +1,6 @@
 # Loser snapshot cards
 
-Generated: 2026-12-13T10:39:25.353939+00:00
+Generated: 2026-12-20T10:39:48.216349+00:00
 Scope: Avoid-tier screen names + failed-buy alumni (memo present, no longer buy-tier). Hold tier and full index excluded.
 Card count: 78
 
@@ -53,12 +53,12 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes cheapness family (currently failed)
 
 ## BBY.L — Balfour Beatty plc
-- HOLD | conviction 34% | timing neutral | 27w at signal (stable)
+- HOLD | conviction 84% | timing neutral | 27w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,quality,risk | failed: dividend, garp
 - Sector Industrials: 12/51 avoid
 - Action note: Hold — neutral timing | Research: Accumulate, Medium risk — 10 Dec SSEN c.£400m RNS and ongoing buybacks reinforce the Nov outlook, but hold remains fair on ric
-- Opinion-flip triggers: conviction >= 0.35; passes dividend family (currently failed)
+- Opinion-flip triggers: passes dividend family (currently failed)
 
 ## BHMG.L — BH Macro Limited
 - AVOID | conviction 8% | timing neutral | 19w at signal (stable)
@@ -69,7 +69,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes quality family (currently failed)
 
 ## BME.L — B&M European Value Retail plc
-- HOLD | conviction 44% | timing neutral | 23w at signal (stable)
+- HOLD | conviction 94% | timing neutral | 23w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,quality,dividend,risk | failed: garp
 - Sector Consumer Defensive: 5/20 avoid
@@ -77,7 +77,7 @@ Card count: 78
 - Opinion-flip triggers: passes garp family (currently failed)
 
 ## BNZL.L — Bunzl plc
-- HOLD | conviction 10% | timing neutral | 1w at signal (deteriorating)
+- HOLD | conviction 2% | timing neutral | 1w at signal (deteriorating)
 - Cohorts: failed_buy_alumni
 - Families passed: quality,risk | failed: cheapness, dividend, garp
 - Sector Industrials: 12/51 avoid
@@ -173,7 +173,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; timing_signal != wait; passes quality family (currently failed)
 
 ## DRX.L — Drax Group plc
-- HOLD | conviction 13% | timing neutral | 4w at signal (stable)
+- HOLD | conviction 0% | timing neutral | 4w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,risk | failed: quality, dividend, garp
 - Sector Utilities: 3/9 avoid
@@ -189,7 +189,7 @@ Card count: 78
 - Opinion-flip triggers: conviction >= 0.35; passes cheapness family (currently failed); research_verdict accumulate
 
 ## ENQ.L — EnQuest PLC
-- HOLD | conviction 20% | timing neutral | 14w at signal (stable)
+- HOLD | conviction 4% | timing neutral | 14w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,quality | failed: dividend, garp, risk
 - Sector Energy: 0/8 avoid
@@ -205,7 +205,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes quality family (currently failed)
 
 ## EWG.L — Eurowag Group plc
-- HOLD | conviction 19% | timing neutral | 18w at signal (stable)
+- HOLD | conviction 4% | timing neutral | 18w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,quality,risk | failed: dividend, garp
 - Sector Technology: 2/13 avoid
@@ -213,7 +213,7 @@ Card count: 78
 - Opinion-flip triggers: conviction >= 0.35; passes dividend family (currently failed); research_verdict accumulate
 
 ## EZJ.L — easyJet plc
-- HOLD | conviction 21% | timing neutral | 6w at signal (stable)
+- HOLD | conviction 4% | timing neutral | 6w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,quality,risk | failed: dividend, garp
 - Sector Industrials: 12/51 avoid
@@ -253,7 +253,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes quality family (currently failed)
 
 ## ICG.L — ICG plc
-- HOLD | conviction 39% | timing neutral | 14w at signal (stable)
+- HOLD | conviction 89% | timing neutral | 14w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,quality,dividend,risk | failed: garp
 - Sector Financial Services: 10/51 avoid
@@ -293,7 +293,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes quality family (currently failed)
 
 ## JMAT.L — Johnson Matthey Plc
-- AVOID | conviction 14% | timing neutral | 7w at signal (stable)
+- AVOID | conviction 3% | timing neutral | 7w at signal (stable)
 - Cohorts: avoid, failed_buy_alumni
 - Families passed: cheapness,risk | failed: quality, dividend, garp
 - Sector Basic Materials: 4/18 avoid
@@ -301,7 +301,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes quality family (currently failed); research_verdict accumulate
 
 ## KGF.L — Kingfisher plc
-- HOLD | conviction 22% | timing neutral | 9w at signal (stable)
+- HOLD | conviction 4% | timing neutral | 9w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,quality,risk | failed: dividend, garp
 - Sector Consumer Cyclical: 12/45 avoid
@@ -325,7 +325,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; timing_signal != wait; passes cheapness family (currently failed)
 
 ## MGAM.L — Morgan Advanced Materials plc
-- HOLD | conviction 16% | timing neutral | 3w at signal (stable)
+- HOLD | conviction 3% | timing neutral | 3w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,risk | failed: quality, dividend, garp
 - Sector Industrials: 12/51 avoid
@@ -413,7 +413,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes quality family (currently failed)
 
 ## PETS.L — Pets at Home Group Plc
-- AVOID | conviction 4% | timing neutral | 1w at signal (deteriorating)
+- AVOID | conviction 1% | timing neutral | 1w at signal (deteriorating)
 - Cohorts: avoid, failed_buy_alumni
 - Families passed: risk | failed: cheapness, quality, dividend, garp
 - Sector Consumer Cyclical: 12/45 avoid
@@ -421,12 +421,12 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes cheapness family (currently failed); research_verdict accumulate
 
 ## POLN.L — Pollen Street Group Limited
-- HOLD | conviction 23% | timing neutral | 1w at signal (deteriorating)
+- HOLD | conviction 73% | timing neutral | 1w at signal (deteriorating)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,dividend,risk | failed: quality, garp
 - Sector Financial Services: 10/51 avoid
 - Action note: Hold — neutral timing | Research: Accumulate, Medium risk — Research supports hold: FY25 and H1 2026 still back cheapness and ~1.4× statutory FCF cover, but the
-- Opinion-flip triggers: conviction >= 0.35; passes quality family (currently failed)
+- Opinion-flip triggers: passes quality family (currently failed)
 
 ## PRN.L — Princes Group plc
 - AVOID | conviction 24% | timing neutral | 24w at signal (stable)
@@ -453,7 +453,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes quality family (currently failed)
 
 ## PTEC.L — Playtech plc
-- AVOID | conviction 6% | timing neutral | 28w at signal (stable)
+- AVOID | conviction 1% | timing neutral | 28w at signal (stable)
 - Cohorts: avoid, failed_buy_alumni
 - Families passed: cheapness,risk | failed: quality, dividend, garp
 - Sector Consumer Cyclical: 12/45 avoid
@@ -493,7 +493,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; timing_signal != wait; passes quality family (currently failed)
 
 ## SBRY.L — J Sainsbury plc
-- HOLD | conviction 10% | timing neutral | 24w at signal (stable)
+- HOLD | conviction 2% | timing neutral | 24w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: risk | failed: cheapness, quality, dividend, garp
 - Sector Consumer Defensive: 5/20 avoid
@@ -501,15 +501,15 @@ Card count: 78
 - Opinion-flip triggers: conviction >= 0.35; passes cheapness family (currently failed)
 
 ## SCT.L — Softcat plc
-- HOLD | conviction 31% | timing neutral | 1w at signal (deteriorating)
+- HOLD | conviction 81% | timing neutral | 1w at signal (deteriorating)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,quality,dividend,risk | failed: garp
 - Sector Technology: 2/13 avoid
 - Action note: Hold — neutral timing | Research: Accumulate, Medium risk — Persistent buy screen and £150.9m filing-aligned FCF support accumulate; news is only exec SIP press
-- Opinion-flip triggers: conviction >= 0.35; passes garp family (currently failed)
+- Opinion-flip triggers: passes garp family (currently failed)
 
 ## SGE.L — The Sage Group plc
-- AVOID | conviction 18% | timing neutral | 16w at signal (stable)
+- AVOID | conviction 3% | timing neutral | 16w at signal (stable)
 - Cohorts: avoid, failed_buy_alumni
 - Families passed: cheapness,quality,risk | failed: dividend, garp
 - Sector Technology: 2/13 avoid
@@ -525,7 +525,7 @@ Card count: 78
 - Opinion-flip triggers: screen signal upgrades above avoid; conviction >= 0.35; passes cheapness family (currently failed)
 
 ## SRP.L — Serco Group plc
-- HOLD | conviction 7% | timing neutral | 24w at signal (stable)
+- HOLD | conviction 1% | timing neutral | 24w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: risk | failed: cheapness, quality, dividend, garp
 - Sector Industrials: 12/51 avoid
@@ -589,7 +589,7 @@ Card count: 78
 - Opinion-flip triggers: conviction >= 0.35; passes dividend family (currently failed); research_verdict accumulate
 
 ## TSCO.L — Tesco PLC
-- HOLD | conviction 28% | timing neutral | 29w at signal (stable)
+- HOLD | conviction 5% | timing neutral | 29w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: cheapness,quality,dividend,risk | failed: garp
 - Sector Consumer Defensive: 5/20 avoid
@@ -597,12 +597,12 @@ Card count: 78
 - Opinion-flip triggers: conviction >= 0.35; passes garp family (currently failed); research_verdict accumulate
 
 ## VSVS.L — Vesuvius plc
-- HOLD | conviction 5% | timing neutral | 24w at signal (stable)
+- HOLD | conviction 1% | timing neutral | 24w at signal (stable)
 - Cohorts: failed_buy_alumni
 - Families passed: risk | failed: cheapness, quality, dividend, garp
 - Sector Basic Materials: 4/18 avoid
 - Action note: Hold — neutral timing | FCF basis mismatch: filing (primary) £26.2M | screen TTM £26.2M | company-adj £36M | FCF definition divergence: statutory 0.45× vs manag
-- Opinion-flip triggers: conviction >= 0.35; passes cheapness family (currently failed)
+- Opinion-flip triggers: conviction >= 0.35; passes cheapness family (currently failed); research_verdict accumulate
 
 ## WEIR.L — Weir PLC
 - AVOID | conviction 17% | timing neutral | 5w at signal (stable)

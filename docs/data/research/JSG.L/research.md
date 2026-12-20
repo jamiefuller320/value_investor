@@ -1,6 +1,6 @@
 # Johnson Service Group PLC (JSG.L) — Research memo
 
-_Version 9 · Updated 2026-12-13T08:08:15.386705+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-20T10:04:11.414836+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: The 2 December outlook cut and balance-sheet risks are unchanged; modest director buying does not offset cyclical churn, so research still weakens the strong buy case.
+Call63: underperform
+Rationale: December’s outlook cut and balance-sheet risks are unchanged; routine buybacks and press rehash do not improve fundamentals, so research still weakens the strong buy case.
 RiskTags: cyclical, competitive, leverage, pension, accounting, liquidity
 
 ## Weekly updates
@@ -53,3 +54,8 @@ No material change versus the 2 December trading update; the screen’s strong b
 11 December RNS: Senior Independent Director Nicola Keach bought 9,861 shares at about 121.6p; secondary coverage echoes the insider purchase.
 Indexed sources since 10 December add no trading update or revised FY26/FY27 guidance—only the PDMR notice and routine 8 December buybacks.
 No material change versus the 2 December trading update; the strong buy screen still reflects valuation and timing, not improved fundamentals.
+
+### 2026-12-20T10:04:11.414836+00:00
+Since 13 December, indexed RNS is routine only: a 14 December buyback transaction and a 15 December FIL holding notice (~14.71%); no new trading update or revised FY26/FY27 guidance.
+The news batch (15–19 December) is secondary commentary on buybacks, hospitality outlook and FIL—not new company disclosure; one piece repackages older interim-dividend themes.
+No material change versus the 2 December trading update.

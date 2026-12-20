@@ -1,6 +1,6 @@
 # Galliford Try Holdings plc (GFRD.L) — Research memo
 
-_Version 11 · Updated 2026-12-02T17:40:12.698403+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-20T08:56:33.270050+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.76
-Rationale: AGM trading ahead and recent framework or contract wins support backlog and the screen; rectification, fire-safety and FCF-definition overlays are unchanged, so conviction stays medium not high.
-RiskTags: cyclical, regulatory, litigation, accounting, competitive
+Confidence: 0.77
+Call63: outperform
+Rationale: Buyback progress and recent contract wins support backlog and capital returns; the buy screen is intact with FCF aligned, but rectification and fire-safety overlays still limit conviction.
+RiskTags: cyclical, regulatory, litigation, accounting, competitive, liquidity
 
 ## Weekly updates
 
@@ -63,3 +64,8 @@ Quantitative **buy** unchanged (8/22 models, stable); screen flags FCF definitio
 12 Nov AGM: FY27 trading slightly ahead of Board expectations; £15m buyback ~£4m executed by 10 Nov.  
 RNS since 8 Nov: £2.3bn LHCPG public buildings (all lots), £210m M5 J10, Thames Water £4bn major projects, EGL4 >£95m.  
 Quantitative **buy** unchanged (9/22, stable); timing **neutral** (RSI ~47); FCF filing vs screen TTM divergence still flagged.
+
+### 2026-12-20T08:56:33.270050+00:00
+18 Dec RNS: first £7.5m buyback tranche complete (1,089,851 shares cancelled); second tranche from 4 Jan 2027; board flags limited share liquidity on repurchases.  
+16 Dec RNS: £95m Brent Cross Town build-to-rent contract adds to the Building order book; 8 Dec Companies House group accounts filed.  
+Quantitative **buy** unchanged (10/22, stable); timing **neutral** (RSI ~65); prior FCF filing vs screen divergence no longer flagged.
