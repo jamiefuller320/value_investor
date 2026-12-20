@@ -42,6 +42,17 @@ from value_investor.research.gap_fill_sources import (
     suggest_alternate_sources,
 )
 from value_investor.research.ingest import ingest_research_sources
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_DEFAULT_OUTPUT_DIR = (_REPO_ROOT / "output").resolve()
+
+
+def _uses_committed_docs_paths(output_dir: Path) -> bool:
+    """True when ingest-improvement should touch committed ``docs/data`` artifacts."""
+    try:
+        return Path(output_dir).resolve() == _DEFAULT_OUTPUT_DIR
+    except OSError:
+        return False
 from value_investor.research.ingest_bootstrap import (
     BOOTSTRAP_SEED_CAP,
     bootstrap_buy_tier_research,
@@ -1672,29 +1683,30 @@ def _execute_ingest_improvement_pass(
         runtime_cutoff=summary.runtime_cutoff,
         path=backlog_path,
     )
-    try:
-        from value_investor.research.ingest import (
-            reconcile_committed_research_publish,
-            research_publish_triangle_metrics,
-        )
+    if _uses_committed_docs_paths(output_dir):
+        try:
+            from value_investor.research.ingest import (
+                reconcile_committed_research_publish,
+                research_publish_triangle_metrics,
+            )
 
-        # Index gaps from Sunday research (e.g. HBR.L / MKS.L) are often outside the
-        # ingest-improvement batch — reconcile every missing committed verdict.
-        summary.research_publish_reconcile = reconcile_committed_research_publish(
-            data_dir=Path("docs/data"),
-            dest_dir=Path("docs"),
-            output_dir=output_dir,
-        )
-        summary.research_index_reconcile = (
-            summary.research_publish_reconcile.get("index")
-            if isinstance(summary.research_publish_reconcile, dict)
-            else None
-        )
-        summary.research_publish_triangle = research_publish_triangle_metrics(
-            data_dir=Path("docs/data"),
-        )
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Research publish reconcile skipped: %s", exc)
+            # Index gaps from Sunday research (e.g. HBR.L / MKS.L) are often outside the
+            # ingest-improvement batch — reconcile every missing committed verdict.
+            summary.research_publish_reconcile = reconcile_committed_research_publish(
+                data_dir=Path("docs/data"),
+                dest_dir=Path("docs"),
+                output_dir=output_dir,
+            )
+            summary.research_index_reconcile = (
+                summary.research_publish_reconcile.get("index")
+                if isinstance(summary.research_publish_reconcile, dict)
+                else None
+            )
+            summary.research_publish_triangle = research_publish_triangle_metrics(
+                data_dir=Path("docs/data"),
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Research publish reconcile skipped: %s", exc)
     write_json(
         output_dir / "ingest_improvement_summary.json",
         {
