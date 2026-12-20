@@ -12,7 +12,7 @@ from value_investor.research.verdict import compute_adjusted_signal
 from value_investor.scoring.dividend_sustainability_overlay import (
     _dividend_fcf_bundle_overlay_kwargs,
     apply_dividend_sustainability_export_enforcement,
-    enforce_filing_aligned_dividend_coverage_in_snapshot,
+    enforce_dividend_filing_headline_reconciliation_in_snapshot,
     enforce_neutral_watchlist_dividend_caution_in_snapshot,
     enrich_screening_snapshot_dividend_dual_fcf_research_prompts,
 )
@@ -97,6 +97,10 @@ _RUN_SNAPSHOT_OPTIONAL_SIGNAL_COLUMNS = (
     "fcf_definition_divergence",
     "fcf_divergence_flagged",
     "fcf_dividend_coverage",
+    "headline_dividend_yield_fcf_mismatch_flagged",
+    "dividend_ordinary_special_flagged",
+    "dividend_ordinary_pence",
+    "dividend_special_pence",
     "research_prompts",
     "fcf_three_way_conviction_overlay",
     "fcf_three_way_conviction_overlay_detail",
@@ -285,7 +289,7 @@ def enforce_fcf_basis_in_snapshot(
     if model_results is not None and not model_results.empty and ticker:
         ticker_models = model_results[model_results["ticker"] == ticker]
 
-    updated = enforce_filing_aligned_dividend_coverage_in_snapshot(
+    updated = enforce_dividend_filing_headline_reconciliation_in_snapshot(
         updated,
         output_dir=output_dir,
     )
