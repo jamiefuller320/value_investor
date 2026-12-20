@@ -13,7 +13,7 @@ from value_investor.research.document import ResearchDocument
 from value_investor.research.market_store import resolve_research_documents
 from value_investor.research.overlay import apply_research_overlay, enrich_signals_with_research
 from value_investor.research.store import ResearchStore
-from value_investor.storage import read_json, write_json
+from value_investor.storage import read_json, resolve_json_path, write_json
 from value_investor.summary import CompanyReport, build_company_reports
 
 logger = logging.getLogger(__name__)
@@ -130,6 +130,7 @@ def refresh_dashboard_bundle(
     Uses ``CompanyReport.from_dict`` so Sunday filing-derived EPS / FCF / overlay
     flags survive the weekday rebuild instead of being zeroed.
     """
+    install_gap_fill_sec_companyfacts_refresh_hook()
     bundle_path = Path(bundle_path)
     bundle = read_json(bundle_path)
     if not isinstance(bundle, dict):
@@ -229,4 +230,94 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
         )
 
     ppt.attach_peer_model_pass_table = attach_peer_model_pass_table_scoped
+    original_ensure = ppt.ensure_gap_fill_peer_table_hooks
+    if not getattr(original_ensure, "_sec_after_peer_installed", False):
+
+        def ensure_gap_fill_peer_table_hooks_with_sec() -> None:
+            original_ensure()
+            install_gap_fill_sec_companyfacts_refresh_hook()
+
+        ensure_gap_fill_peer_table_hooks_with_sec._sec_after_peer_installed = True  # type: ignore[attr-defined]
+        ppt.ensure_gap_fill_peer_table_hooks = ensure_gap_fill_peer_table_hooks_with_sec
+
     ppt.ensure_gap_fill_peer_table_hooks()
+    install_gap_fill_sec_companyfacts_refresh_hook()
+
+
+def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
+    """Refresh SEC companyfacts and Yahoo cash-flow rows during US gap-fill batches.
+
+    ``ingest_filings`` already writes ``sec_companyfacts.json`` on full US ingest;
+    ingest-improvement and thin-body deepen paths often call ``prepare_gap_fill_source_pack``
+    without that pass. Hydrate both SEC filed FCF and Yahoo ``financials_annual`` cash-flow
+    here so gap-closure agents see comparable bases (L544 divergence observe lane).
+    """
+    if getattr(install_gap_fill_sec_companyfacts_refresh_hook, "_installed", False):
+        return
+    install_gap_fill_sec_companyfacts_refresh_hook._installed = True  # type: ignore[attr-defined]
+
+    from value_investor.research import gap_fill_sources
+
+    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+
+    def _prepare_with_sec_companyfacts(**kwargs: Any) -> dict[str, Any]:
+        payload = original_prepare(**kwargs)
+        ticker = str(kwargs.get("ticker") or "")
+        market = kwargs.get("market")
+        if gap_fill_sources._market_bucket(market, ticker) != "us":
+            return payload
+
+        sources_dir = Path(kwargs["sources_dir"])
+        companyfacts_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.sec_companyfacts import refresh_sec_companyfacts_source
+
+            companyfacts_refresh = refresh_sec_companyfacts_source(
+                ticker=ticker,
+                sources_dir=sources_dir,
+            )
+        except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
+            logger.warning("SEC companyfacts gap-fill refresh failed for %s: %s", ticker, exc)
+            companyfacts_refresh = {"written": False, "ticker": ticker, "note": str(exc)}
+
+        yahoo_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
+
+            yahoo_refresh = refresh_sources_yahoo_cashflow_metrics(
+                ticker=ticker,
+                sources_dir=sources_dir,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Yahoo cash-flow gap-fill refresh failed for %s: %s", ticker, exc)
+            yahoo_refresh = {"updated": False, "ticker": ticker, "note": str(exc)}
+
+        payload = dict(payload)
+        payload["sec_companyfacts_refresh"] = companyfacts_refresh
+        payload["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
+        payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
+
+        map_path = sources_dir / "gap_fill_source_map.json"
+        resolved = resolve_json_path(map_path)
+        if resolved is not None:
+            try:
+                source_map = read_json(resolved)
+            except (OSError, ValueError, TypeError):
+                source_map = dict(payload)
+            else:
+                source_map = dict(source_map)
+            source_map["sec_companyfacts_refresh"] = companyfacts_refresh
+            source_map["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
+            source_map["inventory"] = payload["inventory"]
+            instructions = str(source_map.get("instructions") or "")
+            if "sec_companyfacts_refresh" not in instructions:
+                source_map["instructions"] = (
+                    instructions.rstrip()
+                    + " Compare sec_companyfacts_refresh vs yahoo_cashflow_metrics_refresh "
+                    "when FCF basis diverges on US buy-tier names."
+                )
+            write_json(map_path, source_map, compact=False, compress=False)
+
+        return payload
+
+    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_sec_companyfacts
