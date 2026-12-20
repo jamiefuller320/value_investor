@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import hashlib
+import importlib
 import inspect
 import json
+import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
+
 from value_investor.ops_monitor import check_strategy_book_regime_wait_shadow, collect_ops_findings
-from value_investor.strategy_book_forward import _head_commit, _load_forward_specs, _read_log
+from value_investor.strategy_book_forward import _load_forward_specs, _read_log
 from value_investor.strategy_book_observe import options_for, walk_book
 from value_investor.strategy_book_regime_wait_shadow import (
     COLUMN_REGIME_WAIT_SHADOW,
@@ -24,6 +28,10 @@ from value_investor.strategy_book_regime_wait_shadow import (
 from value_investor.strategy_book_rules import GATE_LOG_NAME, forward_start_date
 from value_investor.strategy_book_signals import repo_paths
 
+# Main at the shadow branch point; pins episode data_commit fields for stable hashes.
+FORWARD_WALK_PIN_COMMIT = "1f6d983f4e57bdf0e7decbe78dac5cf196ec3b7e"
+FORWARD_WALK_MOMENT = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
+
 
 def _canonical(result: dict) -> str:
     payload = {
@@ -34,22 +42,31 @@ def _canonical(result: dict) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
 
 
+def _forward_walk(*, data_commit: str) -> dict:
+    paths = repo_paths(None)
+    start = forward_start_date(paths.registration, decision=FORWARD_WALK_MOMENT.date())
+    log_rows = _read_log(paths.data / GATE_LOG_NAME)
+    loaded = _load_forward_specs(
+        paths,
+        start=start,
+        now=FORWARD_WALK_MOMENT,
+        commit=data_commit,
+        log_rows=log_rows,
+    )
+    options = options_for("forward")
+    options.entry_not_before = start
+    options.scoring_date = FORWARD_WALK_MOMENT.date()
+    options.data_commit = data_commit
+    return walk_book(loaded["specs"], options=options)
+
+
 def test_forward_options_default_session_hooks_empty() -> None:
     assert options_for("forward").session_hooks == ()
 
 
 def test_forward_walk_has_no_regime_wait_shadow_column() -> None:
-    moment = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
-    paths = repo_paths(None)
-    start = forward_start_date(paths.registration, decision=moment.date())
-    commit = _head_commit(paths.root)
-    log_rows = _read_log(paths.data / GATE_LOG_NAME)
-    loaded = _load_forward_specs(paths, start=start, now=moment, commit=commit, log_rows=log_rows)
-    options = options_for("forward")
-    options.entry_not_before = start
-    options.scoring_date = moment.date()
-    options.data_commit = commit
-    result = walk_book(loaded["specs"], options=options)
+    result = _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT)
+    assert options_for("forward").session_hooks == ()
     cols = {e.get("column") for e in result.get("episodes") or []}
     assert COLUMN_REGIME_WAIT_SHADOW not in cols
     boards = result.get("boards") or {}
@@ -68,18 +85,50 @@ def test_forward_walk_canonical_hash_regression() -> None:
         if text and not text.startswith("#"):
             expected = text
             break
-    moment = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
-    paths = repo_paths(None)
-    start = forward_start_date(paths.registration, decision=moment.date())
-    commit = _head_commit(paths.root)
-    log_rows = _read_log(paths.data / GATE_LOG_NAME)
-    loaded = _load_forward_specs(paths, start=start, now=moment, commit=commit, log_rows=log_rows)
-    options = options_for("forward")
-    options.entry_not_before = start
-    options.scoring_date = moment.date()
-    options.data_commit = commit
-    assert options.session_hooks == ()
-    assert _canonical(walk_book(loaded["specs"], options=options)) == expected
+    assert _canonical(_forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT)) == expected
+
+
+def test_forward_walk_matches_main_observe_at_pin() -> None:
+    """Branch observe with empty hooks matches main observe at the pinned commit."""
+    repo = repo_paths(None).root
+    observe_path = repo / "src" / "value_investor" / "strategy_book_observe.py"
+    try:
+        main_src = subprocess.check_output(
+            ["git", "show", "main:src/value_investor/strategy_book_observe.py"],
+            cwd=repo,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+    except subprocess.CalledProcessError as exc:
+        pytest.skip(f"main ref unavailable in this clone: {exc.stderr.strip()}")
+    branch_hash = _canonical(_forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT))
+    branch_src = observe_path.read_text()
+    try:
+        observe_path.write_text(main_src)
+        import value_investor.strategy_book_observe as observe_mod
+
+        importlib.reload(observe_mod)
+        paths = repo_paths(None)
+        start = forward_start_date(paths.registration, decision=FORWARD_WALK_MOMENT.date())
+        log_rows = _read_log(paths.data / GATE_LOG_NAME)
+        loaded = _load_forward_specs(
+            paths,
+            start=start,
+            now=FORWARD_WALK_MOMENT,
+            commit=FORWARD_WALK_PIN_COMMIT,
+            log_rows=log_rows,
+        )
+        options = observe_mod.options_for("forward")
+        options.entry_not_before = start
+        options.scoring_date = FORWARD_WALK_MOMENT.date()
+        options.data_commit = FORWARD_WALK_PIN_COMMIT
+        main_hash = _canonical(observe_mod.walk_book(loaded["specs"], options=options))
+    finally:
+        observe_path.write_text(branch_src)
+        import value_investor.strategy_book_observe as observe_mod
+
+        importlib.reload(observe_mod)
+    assert branch_hash == main_hash
 
 
 def test_shadow_design_flags_and_expiry() -> None:
