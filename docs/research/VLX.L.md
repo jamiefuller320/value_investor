@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 51 · Updated 2026-12-12T10:04:23.237198+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-18T02:17:58.968704+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Research partly confirms the buy screen; filing and screen TTM FCF align at £35M, but the company-adj FCF gap and empty quarterly_income still limit conviction.
+Rationale: Research partly confirms strong_buy: filing and screen TTM FCF align at £35M, but company-adj gap, empty quarterly_income and valuation commentary cap conviction below the screen.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -255,3 +255,18 @@ Sources refreshed 11 Dec 22:47; `quarterly_income` is still empty in the financi
 No material change since the 11 Dec 22:47 UTC refresh: **buy** screen, **stable** trend, **neutral** timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** and FCF definition divergence unchanged.  
 The 12 Dec 10:03 UTC news batch has **no articles** since then—no new RNS or headlines.  
 Sources refreshed 12 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-14T22:49:12.579887+00:00
+Quant screen is **strong_buy** again (**improving** trend); filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** unchanged.  
+The 14 Dec news batch has **no articles** since the 12 Dec run—no new RNS or headlines.  
+Sources refreshed 14 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-16T22:57:45.275402+00:00
+No material change since the 14 Dec refresh: **strong_buy** screen (**improving** trend), neutral timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** unchanged.  
+The 16 Dec news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 16 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).
+
+### 2026-12-18T02:17:58.968704+00:00
+No material change since the 16 Dec refresh: **strong_buy** screen (**improving** trend), neutral timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** unchanged.  
+The 18 Dec news batch has one Yahoo “stretched vs cash flow” commentary headline only—no new RNS.  
+Sources refreshed 18 Dec; `quarterly_income` is still empty in the financials extract (quarterly cash flow is present).

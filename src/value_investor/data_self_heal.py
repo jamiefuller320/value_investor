@@ -317,6 +317,8 @@ _EXACT_DATA_FILES = frozenset(
 DEFAULT_CONFIG: dict[str, Any] = {
     "schema_version": SCHEMA_VERSION,
     "max_dispatches_per_day": 12,
+    "max_family_dispatches_per_sweep": 3,
+    "workflow_dispatch_reserve": 4,
     "max_merges_per_day": 6,
     "max_playbook_actions_per_signature_per_day": 2,
     "max_failed_fix_attempts": 2,
@@ -324,6 +326,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "escalation_model": ESCALATION_MODEL,
     "self_heal_recursion_cap": 1,
     "finding_persistence_days": 3,
+    "scheduled_owner_sessions": 2,
     "chart_refill_budget": 8,
     "cron_cooloff_hours": 6,
 }
@@ -489,6 +492,11 @@ def global_cap_snapshot(
     return {
         "scope": "global",
         "max_dispatches_per_day": dispatch_cap,
+        "max_family_dispatches_per_sweep": int(
+            settings.get("max_family_dispatches_per_sweep") or 3
+        ),
+        "workflow_dispatch_reserve": int(settings.get("workflow_dispatch_reserve") or 4),
+        "family_dispatches_today": family_dispatches_today(log, now=now),
         "max_merges_per_day": merge_cap,
         "max_playbook_actions_per_signature_per_day": int(
             settings.get("max_playbook_actions_per_signature_per_day") or 2
@@ -741,7 +749,23 @@ def dispatches_today(log: dict[str, Any], *, now: datetime | None = None) -> int
             continue
         # A dispatch that never persisted or whose engineering run failed
         # does not burn the daily cap.
-        if str(row.get("status") or "") == "dispatch_failed":
+        if str(row.get("status") or "") in {"dispatch_failed", "cancelled"}:
+            continue
+        count += 1
+    return count
+
+
+def family_dispatches_today(log: dict[str, Any], *, now: datetime | None = None) -> int:
+    now = now or _utcnow()
+    count = 0
+    for row in _entries(log):
+        if str(row.get("kind") or "") != "finding":
+            continue
+        if str(row.get("action") or "") != "dispatch":
+            continue
+        if not _same_day(str(row.get("at") or ""), now):
+            continue
+        if str(row.get("status") or "") in {"dispatch_failed", "cancelled"}:
             continue
         count += 1
     return count
@@ -1284,6 +1308,10 @@ def commands_for(entry: dict[str, Any]) -> list[list[str]]:
     ):
         if not re.fullmatch(r"eng-\d{8}-\d{2}", task_id):
             return []
+        # Finding families enter the clash-aware queue (max 2 in flight).
+        # A direct engineering-agent dispatch would start every family at once.
+        if str(entry.get("kind") or "") == "finding":
+            return [["gh", "workflow", "run", "engineering-queue.yml"]]
         return [
             [
                 "gh",
@@ -1777,7 +1805,14 @@ def reconcile_from_tasks(
             row["reason"] = str(task.get("parked_reason") or f"engineering task {task_id} parked")
             updated.append(row)
             continue
-        if status in {"failed", "cancelled"}:
+        if status == "cancelled":
+            row["status"] = "cancelled"
+            row["reason"] = str(
+                task.get("cancelled_reason") or f"engineering task {task_id} cancelled"
+            )
+            updated.append(row)
+            continue
+        if status == "failed":
             _mark_dispatch_failed(
                 row,
                 now=now,
@@ -1887,8 +1922,10 @@ def pending_dispatch_entries(log: dict[str, Any]) -> list[dict[str, Any]]:
         if row.get("agent_dispatched") is True:
             continue
         if "agent_dispatched" not in row:
-            # Legacy rows were dispatched in the same step that wrote them.
-            continue
+            # Finding-family rows written before this field was set were never
+            # sent. Other legacy rows were dispatched in the same step.
+            if str(row.get("kind") or "") != "finding":
+                continue
         pending.append(row)
     return pending
 
@@ -1913,8 +1950,25 @@ def prepare_dispatch(
     commands: list[list[str]] = []
     ready: list[str] = []
     failed: list[str] = []
+    family_ready: list[str] = []
     for row in pending_dispatch_entries(log):
         task_id = str(row.get("task_id") or "")
+        task = _task_index(tasks_path).get(task_id) or {}
+        task_status = str(task.get("status") or "open")
+        if (
+            str(row.get("kind") or "") == "finding"
+            and task_id in local_ids
+            and task_status != "open"
+        ):
+            # The queue already opened a PR, or the family task was cancelled.
+            # Do not send it again.
+            if task_status == "cancelled":
+                row["status"] = "cancelled"
+                row["reason"] = str(task.get("cancelled_reason") or "family task cancelled")
+            else:
+                row["agent_dispatched"] = True
+                row["reason"] = f"engineering task {task_id} is already {task_status}"
+            continue
         persisted = task_id in local_ids
         if require_on_main:
             if remote_ids is None:
@@ -1936,10 +1990,20 @@ def prepare_dispatch(
             _mark_dispatch_failed(row, now=now, reason=f"no dispatch command for {task_id}")
             failed.append(task_id)
             continue
-        commands.extend(row_commands)
+        if str(row.get("kind") or "") == "finding":
+            family_ready.append(task_id)
+            if row_commands[0] not in commands:
+                commands.extend(row_commands)
+        else:
+            commands.extend(row_commands)
         ready.append(task_id)
     save_log(log, log_path, now=now, config=config)
-    return {"commands": commands, "ready": ready, "failed": failed}
+    return {
+        "commands": commands,
+        "ready": ready,
+        "failed": failed,
+        "family_ready": family_ready,
+    }
 
 
 def confirm_dispatches(
@@ -1980,6 +2044,9 @@ def sweep_maintenance(
 ) -> dict[str, Any]:
     """Reconcile the activity log, verify later runs, and queue cool-off retries."""
     now = now or _utcnow()
+    from value_investor.finding_families import cancel_blocked_family_tasks
+
+    cancel_blocked_family_tasks(tasks_path=Path(tasks_path), log_path=Path(log_path), now=now)
     log = load_log(log_path)
     config = load_config(config_path)
     from_tasks = reconcile_from_tasks(log, tasks_path=tasks_path, now=now)

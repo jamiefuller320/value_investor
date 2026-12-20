@@ -1,6 +1,6 @@
 # Jupiter Fund Management Plc (JUP.L) — Research memo
 
-_Version 7 · Updated 2026-12-09T12:20:22.873191+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-20T09:56:43.406929+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Oct Q3 inflows and record AUM still support the buy screen; nothing filed since weakens or upgrades that, while cyclical flows, CCLA drag and FCF definition risk remain.
+Confidence: 0.71
+Call63: inline
+Rationale: Oct Q3 flows and record AUM still underpin the buy screen; since then only PDMR/chair dealings and third-party valuation commentary, with no new operating filings.
 RiskTags: cyclical, competitive, regulatory, key_person, accounting, other
 
 ## Weekly updates
@@ -43,3 +44,8 @@ Thesis unchanged: Q3 flows/AUM still the baseline; full-year results due 25 Feb 
 Since 15 Nov, indexed filings are routine TR-1 holder notices (18–19 Nov, 27 Nov, 1 and 3 Dec) with no new results or trading updates beyond the 15 Oct Q3 RNS.  
 Press is third-party commentary on CCLA integration, flow trends and valuation, not company disclosures.  
 Thesis unchanged: Q3 flows and record AUM remain the baseline; full-year results timing not updated in supplied files.
+
+### 2026-12-20T09:56:43.406929+00:00
+Since 9 Dec, RNS is PDMR only: the chair bought 55k shares (14 Dec) and the CFO exercised and sold 322,988 deferred-bonus shares (17 Dec).  
+No new results or trading updates beyond the 15 Oct Q3 RNS; press cites Silchester at ~11%, dividend sustainability and valuation after the share-price run.  
+Thesis unchanged; full-year results still due 25 Feb 2027 per prior memo.

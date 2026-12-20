@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 24 · Updated 2026-12-13T09:06:22.350222+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-19T13:22:23.289639+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: No new disclosure since 2 Dec FY26 finals; UK H1 LFL caution and unaudited accounts temper pace, but cash generation still supports accumulate on the buy screen.
+Call63: outperform
+Rationale: No new disclosure since unaudited FY26 finals; cash generation and net cash still support the buy screen, while flagged UK H1 LFL weakness keeps accumulate timing rather than chase.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -120,3 +121,28 @@ Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accou
 No material change: the 13 Dec news pull adds no articles since the 12 Dec refresh.  
 Filings re-fetched at 09:06 show no new trading, results or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
 Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-14T21:59:01.186522+00:00
+14 Dec news pull adds one Kalkine piece on softer UK sales and the post-results share move; secondary commentary, not company RNS.  
+Filings re-fetched at 21:58 show no new trading, results or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-16T22:00:57.354570+00:00
+No material change: the 16 Dec news pull adds no articles since the 14 Dec refresh.  
+Filings re-fetched at 22:00 show no new trading, results or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-17T02:38:08.218789+00:00
+No material change: the 17 Dec news pull adds no articles since the 16 Dec refresh.  
+Filings re-fetched at 02:37 show no new trading, results or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-18T01:27:03.598615+00:00
+18 Dec news pull adds one Proactive piece on RBC cutting its target but calling the share fall overdone; secondary commentary, not company RNS.  
+Filings re-fetched at 01:26 show no new trading, results or other material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.  
+Buy screen and accumulate timing unchanged; near-term UK LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-19T13:22:23.289639+00:00
+19 Dec news pull adds no articles since the 18 Dec refresh.
+Filings re-fetched at 13:21 show no new trading, results or material RNS beyond the 2 Dec unaudited FY26 finals and 7 Dec director/PDMR notice.
+Buy screen and accumulate timing unchanged; UK H1 LFL and unaudited-accounts risks remain as flagged.

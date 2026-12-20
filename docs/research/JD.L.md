@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 40 · Updated 2026-12-12T09:40:41.748726+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-19T02:35:33.717920+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: No new disclosure since 11 Dec; filing FCF and cheapness still support Buy, but missing indexed Q3 RNS, £700–750m guidance overhang and broker Holds cap conviction below the screen.
+Rationale: CEO holiday commentary is neutral; filings still lack indexed Q3 RNS. Statutory filing FCF supports the Buy screen but £700–750m PBT guidance and prior broker Holds limit conviction.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -200,3 +200,23 @@ Buy screen (2 weeks; stable trend; neutral timing); FCF definition/basis overlay
 No material change since the 11 Dec 22:20 UTC refresh.  
 12 Dec news batch (since 22:20 UTC) returned no articles; filings refresh (09:40 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
 Buy screen (2 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-14T22:20:56.730775+00:00
+No material change since the 12 Dec refresh.  
+14 Dec news batch returned no articles; filings refresh adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-16T22:25:17.735708+00:00
+No material change since the 14 Dec refresh.  
+16 Dec news: Yahoo quote pages and a 15 Dec UK press piece on recent share weakness—no new RNS; filings refresh adds nothing, still no indexed Q3 trading RNS.  
+Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-18T01:48:47.503776+00:00
+No material change since the 16 Dec refresh.  
+18 Dec news batch returned no articles; filings refresh adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-19T02:35:33.717920+00:00
+18 Dec Bloomberg/Yahoo video: CEO Schultz on holiday shopping trends and retail outlook—commentary only, no new guidance or trading figures.  
+19 Dec filings refresh adds nothing; still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.

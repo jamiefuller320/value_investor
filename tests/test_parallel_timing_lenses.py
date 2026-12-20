@@ -238,7 +238,7 @@ def test_refresh_from_mft_samples(tmp_path: Path):
     assert payload["summary"]["buy_candidates"] >= 1
     assert payload["summary"]["sell_candidates"] >= 1
     assert (tmp_path / "parallel_timing_lenses.json").is_file()
-    findings = ops_findings_from_parallel_timing_lenses(payload, data_dir=tmp_path)
+    findings = ops_findings_from_parallel_timing_lenses(payload)
     assert findings[0]["title"] == "Parallel timing lenses (observe)"
     assert findings[0]["auto_fixable"] is False
     assert "L652" in findings[0]["summary"]

@@ -2,42 +2,45 @@
   "schema_version": 1,
   "last_run": {
     "schema_version": 1,
-    "trigger": "analysis_review_follow_up",
-    "evaluated_at": "2026-12-13T10:39:42.473075+00:00",
-    "review_source": "latest.json",
-    "fingerprint": "f9702ae8791fb918aaab",
+    "trigger": "post_run_review_email",
+    "evaluated_at": "2026-12-20T11:18:46.938258+00:00",
+    "review_source": "output/post_run_review.md",
+    "fingerprint": "43e70857f9acea8388c8",
     "skipped": false,
     "skip_reason": null,
     "applied": true,
     "lanes": {
       "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
     },
-    "should_dispatch_engineering": true,
+    "should_dispatch_engineering": false,
     "lane_c_recommended": false,
     "actions": [],
     "queue_before": {
-      "open_count": 4,
-      "pr_open_count": 0
+      "open_count": 15,
+      "pr_open_count": 2
     },
     "compile_cap_audit": {
-      "candidate_count": 4,
+      "candidate_count": 5,
       "truncated_count": 0,
-      "post_run_plan_beyond_cap": []
+      "post_run_plan_beyond_cap": [
+        "Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net vs gr"
+      ]
     },
     "plan_alignment": {
       "unlinked_plan_titles": [
-        "Wire Companies House document-api PDF download + text extract with OCR fallback for group accounts when refetch returns zero bodies"
+        "Backfill RNS/CH filing bodies for buy-tier names with `indexed_without_body` > 0 (priority IAG.L: 22 gaps) via Investegate/LSE direct URLs and CH document-api PDF text extract",
+        "Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net vs gross cover)"
       ],
       "terminal_only_titles": []
     },
     "compile_cap_drain_skipped": "priority engineering queue not empty",
-    "idle_backstop_skipped": "engineering queue not idle",
+    "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
     "queue_after": {
-      "open_count": 4,
-      "pr_open_count": 0
+      "open_count": 15,
+      "pr_open_count": 2
     },
     "tasks_added_estimate": 0,
-    "dispatch_reason": "queue ready — dispatch next open task"
+    "dispatch_reason": "parallel cap reached — 2 pr_open, 0 agent run(s) (max_parallel=2)"
   },
   "runs": [
     {
@@ -1197,6 +1200,48 @@
       },
       "tasks_added_estimate": 0,
       "dispatch_reason": "queue ready — dispatch next open task"
+    },
+    {
+      "schema_version": 1,
+      "trigger": "post_run_review_email",
+      "evaluated_at": "2026-12-20T11:18:46.938258+00:00",
+      "review_source": "output/post_run_review.md",
+      "fingerprint": "43e70857f9acea8388c8",
+      "skipped": false,
+      "skip_reason": null,
+      "applied": true,
+      "lanes": {
+        "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
+      },
+      "should_dispatch_engineering": false,
+      "lane_c_recommended": false,
+      "actions": [],
+      "queue_before": {
+        "open_count": 15,
+        "pr_open_count": 2
+      },
+      "compile_cap_audit": {
+        "candidate_count": 5,
+        "truncated_count": 0,
+        "post_run_plan_beyond_cap": [
+          "Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net vs gr"
+        ]
+      },
+      "plan_alignment": {
+        "unlinked_plan_titles": [
+          "Backfill RNS/CH filing bodies for buy-tier names with `indexed_without_body` > 0 (priority IAG.L: 22 gaps) via Investegate/LSE direct URLs and CH document-api PDF text extract",
+          "Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net vs gross cover)"
+        ],
+        "terminal_only_titles": []
+      },
+      "compile_cap_drain_skipped": "priority engineering queue not empty",
+      "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
+      "queue_after": {
+        "open_count": 15,
+        "pr_open_count": 2
+      },
+      "tasks_added_estimate": 0,
+      "dispatch_reason": "parallel cap reached — 2 pr_open, 0 agent run(s) (max_parallel=2)"
     }
   ]
 }
