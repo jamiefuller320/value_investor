@@ -37,10 +37,15 @@ FORWARD_WALK_PIN_COMMIT = "1f6d983f4e57bdf0e7decbe78dac5cf196ec3b7e"
 FORWARD_WALK_MOMENT = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
 
 
-@pytest.fixture(scope="module")
-def pristine_docs_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    """docs/ at FORWARD_WALK_PIN_COMMIT — stable inputs regardless of main drift."""
-    root = tmp_path_factory.mktemp("pristine")
+def _export_docs_at_pin(root: Path) -> None:
+    """Materialize docs/ at FORWARD_WALK_PIN_COMMIT (works on shallow CI clones)."""
+    subprocess.run(
+        ["git", "fetch", "origin", FORWARD_WALK_PIN_COMMIT],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        check=True,
+        timeout=300,
+    )
     archived = subprocess.run(
         ["git", "archive", "--format=tar", FORWARD_WALK_PIN_COMMIT, "docs"],
         cwd=REPO_ROOT,
@@ -50,6 +55,13 @@ def pristine_docs_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
     )
     with tarfile.open(fileobj=io.BytesIO(archived.stdout)) as tar:
         tar.extractall(path=root, filter="data")
+
+
+@pytest.fixture(scope="module")
+def pristine_docs_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """docs/ at FORWARD_WALK_PIN_COMMIT — stable inputs regardless of main drift."""
+    root = tmp_path_factory.mktemp("pristine")
+    _export_docs_at_pin(root)
     return root
 
 
