@@ -870,6 +870,62 @@ def test_family_dispatch_goes_through_engineering_queue(tmp_path: Path):
     assert prepared["failed"] == []
 
 
+def test_dispatch_ready_skips_cancelled_and_already_open_prs(tmp_path: Path):
+    paths = _paths(tmp_path)
+    paths["config"].write_text(CONFIG_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    paths["tasks"].write_text(
+        json.dumps(
+            {
+                "tasks": [
+                    {"id": "eng-20261219-07", "status": "pr_open"},
+                    {
+                        "id": "eng-20261220-02",
+                        "status": "cancelled",
+                        "cancelled_reason": "non-data workflow or human review belongs on the ops hub",
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    paths["log"].write_text(
+        json.dumps(
+            {
+                "entries": [
+                    {
+                        "kind": "finding",
+                        "action": "dispatch",
+                        "status": "dispatched",
+                        "task_id": "eng-20261219-07",
+                        "model": "composer-2.5",
+                    },
+                    {
+                        "kind": "finding",
+                        "action": "dispatch",
+                        "status": "dispatched",
+                        "task_id": "eng-20261220-02",
+                        "model": "composer-2.5",
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    prepared = prepare_dispatch(
+        log_path=paths["log"],
+        tasks_path=paths["tasks"],
+        config_path=paths["config"],
+        now=NOW,
+        require_on_main=False,
+    )
+    assert prepared["commands"] == []
+    assert prepared["family_ready"] == []
+    log = json.loads(paths["log"].read_text(encoding="utf-8"))
+    by_id = {row["task_id"]: row for row in log["entries"]}
+    assert by_id["eng-20261219-07"]["agent_dispatched"] is True
+    assert by_id["eng-20261220-02"]["status"] == "cancelled"
+
+
 def test_sweep_reconciles_merged_and_parked_and_verifies(tmp_path: Path):
     paths = _paths(tmp_path)
     paths["config"].write_text(CONFIG_PATH.read_text(encoding="utf-8"), encoding="utf-8")

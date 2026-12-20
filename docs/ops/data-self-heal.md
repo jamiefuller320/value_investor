@@ -159,7 +159,7 @@ The Strategy dashboard Inputs tab shows those families, not one row per market.
 |-------|----------------|
 | **Data-input defect** | Stale, missing, or short input, a coverage gap, or a bind gap on names Investment uses. Stale closes and closes short of session use the one prices-only close refresh that ops-monitor dispatches. A sector price-chart coverage gap may use a bounded `ftse-strategy-book-prices --apply --budget 8` refill. A P1 gate-field gap on a named ticker uses one gap-closure pin through the existing ingest batching. A P1 gap with no scheduled closer and no ticker to pin opens a root-cause task. Otherwise the existing engineering agent drafts a task on `composer-2.5`, then `grok-4.7` after one composer failure. Auto-merge only when every allowed path is in the data lane. |
 | **Strategy process improvement** | Allowlist only: a finding that proposes changing a strategy rule, threshold, exit, or book design. Never applied here. A proposal (evidence, persistence, suggested change, affected names) is appended to the Daily-hub bundle in `gha_failure_triage.json` for owner Accept or Discuss. |
-| **Ops hub** | A non-data workflow failure, such as Email report, or a human parked-task review. Recorded on the Daily-hub bundle. Not a data task. |
+| **Ops hub** | A non-data workflow failure, such as Email report or CI main nightly, a GHA failure that already needs Daily-hub triage, or a human parked-task review. Recorded on the Daily-hub bundle. Not a data task. |
 | **Info** | Listed on the Inputs tab and otherwise ignored. An unknown warn that is not a data-category defect and not on the strategy allowlist stays here, not on the owner-proposal path. |
 
 A data-category warn (`ingest`, `artifacts`, `research`, `workflows`,

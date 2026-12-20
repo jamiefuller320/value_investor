@@ -1953,6 +1953,22 @@ def prepare_dispatch(
     family_ready: list[str] = []
     for row in pending_dispatch_entries(log):
         task_id = str(row.get("task_id") or "")
+        task = _task_index(tasks_path).get(task_id) or {}
+        task_status = str(task.get("status") or "open")
+        if (
+            str(row.get("kind") or "") == "finding"
+            and task_id in local_ids
+            and task_status != "open"
+        ):
+            # The queue already opened a PR, or the family task was cancelled.
+            # Do not send it again.
+            if task_status == "cancelled":
+                row["status"] = "cancelled"
+                row["reason"] = str(task.get("cancelled_reason") or "family task cancelled")
+            else:
+                row["agent_dispatched"] = True
+                row["reason"] = f"engineering task {task_id} is already {task_status}"
+            continue
         persisted = task_id in local_ids
         if require_on_main:
             if remote_ids is None:

@@ -279,7 +279,7 @@ def classify_family(family: dict[str, Any]) -> str:
         if lane != "data":
             return "ops_hub"
         return "data_input"
-    if "parked engineering" in title:
+    if "daily-hub triage" in title or "parked engineering" in title:
         return "ops_hub"
     if str(family.get("severity") or "") == "info" and "twin" in title:
         return "info"
@@ -751,20 +751,22 @@ def cancel_blocked_family_tasks(
             continue
         title = str(row.get("title") or "")
         family_title = title.split(": ", 1)[-1]
+        severity = str(evidence.get("severity") or "warn")
+        if "twin" in family_title.lower() and "fill-only" in family_title.lower():
+            severity = "info"
         family = {
             "title": family_title,
             "normalized_title": family_title.lower(),
             "summaries": [],
-            "classification": classify_family(
-                {
-                    "title": family_title,
-                    "normalized_title": family_title.lower(),
-                    "severity": "warn",
-                    "category": "research",
-                }
-            ),
+            "severity": severity,
+            "category": str(evidence.get("category") or "research"),
         }
-        reason = family_owned_elsewhere(family)
+        # Stored classification can be the old data-task default. Reclassify.
+        family["classification"] = classify_family(family)
+        if family["classification"] == "info":
+            reason = "info family; no data task"
+        else:
+            reason = family_owned_elsewhere(family)
         if not reason:
             continue
         row["status"] = "cancelled"

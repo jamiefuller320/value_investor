@@ -1060,7 +1060,8 @@ gap-closure pin or a root-cause task. Strategy book closes stale and closes
 short of session both use the one prices-only close refresh; the family loop
 does not dispatch a second price job. Strategy process changes become
 Daily-hub proposals and are never applied by Data. Non-data workflow
-failures stay on the ops hub. The Inputs tab shows families.
+failures, including Email report and a GHA failure that already needs
+Daily-hub triage, stay on the ops hub. The Inputs tab shows families.
 
 The warn is the escalation the loop promised. It does not dispatch another
 fix of the loop. A code fix uses `composer-2.5`, then `grok-4.7` (the strongest

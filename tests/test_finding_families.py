@@ -60,6 +60,8 @@ def test_current_titles_classify() -> None:
         "Operating-decline gate refreshed (observe)": "info",
         "Sector headwind gate refreshed (observe)": "info",
         "Recent workflow failure: Email report": "ops_hub",
+        "Recent workflow failure: CI main nightly": "ops_hub",
+        "GHA failure needs Daily-hub triage": "ops_hub",
         "Parked engineering tasks need manual review": "ops_hub",
         "Source hosts blocking cloud fetches": "data_input",
         "Scheduled run lost to push race": "data_input",
@@ -72,7 +74,11 @@ def test_current_titles_classify() -> None:
     }
     for title, expected in cases.items():
         category = "ops"
-        if title.startswith("Recent workflow") or title.startswith("Scheduled run"):
+        if (
+            title.startswith("Recent workflow")
+            or title.startswith("Scheduled run")
+            or "Daily-hub" in title
+        ):
             category = "workflows"
         elif title.startswith("Parked engineering"):
             category = "engineering"
@@ -355,6 +361,48 @@ def test_scheduled_owner_and_hub_families_do_not_open_code_tasks(tmp_path: Path)
     assert tasks["tasks"] == []
     triage = json.loads((tmp_path / "gha_failure_triage.json").read_text(encoding="utf-8"))
     assert "Ops hub, not a data task" in json.dumps(triage)
+
+
+def test_cancel_drops_regenerated_hub_and_info_tasks(tmp_path: Path) -> None:
+    from value_investor.finding_families import cancel_blocked_family_tasks
+
+    tasks_path = tmp_path / "engineering_tasks.json"
+    log_path = tmp_path / "self_heal_log.json"
+    tasks_path.write_text(
+        json.dumps(
+            {
+                "tasks": [
+                    {
+                        "id": "eng-20261220-01",
+                        "status": "open",
+                        "source": "data_self_heal",
+                        "title": "Finding family 86d6f952f350e2c5: GHA failure needs Daily-hub triage",
+                        "evidence": {"kind": "finding"},
+                    },
+                    {
+                        "id": "eng-20261220-03",
+                        "status": "open",
+                        "source": "data_self_heal",
+                        "title": (
+                            "Finding family 29f0fbc8f41c5c01: SEC fill-only twin would fill "
+                            "missing Yahoo cash-flow rows on US buy-tier"
+                        ),
+                        "evidence": {"kind": "finding"},
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    log_path.write_text(json.dumps({"entries": []}), encoding="utf-8")
+    cancelled = cancel_blocked_family_tasks(
+        tasks_path=tasks_path,
+        log_path=log_path,
+        now=datetime(2026, 12, 20, 0, 20, tzinfo=UTC),
+    )
+    assert {row["task_id"] for row in cancelled} == {"eng-20261220-01", "eng-20261220-03"}
+    tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
+    assert all(row["status"] == "cancelled" for row in tasks["tasks"])
 
 
 def test_scheduled_owner_opens_root_cause_after_due_by(tmp_path: Path) -> None:
