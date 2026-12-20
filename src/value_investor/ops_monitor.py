@@ -3522,6 +3522,48 @@ def check_strategy_book_memo_calls(
     ]
 
 
+def check_strategy_book_leading_board(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+    persist: bool = True,
+) -> list[OpsFinding]:
+    """Refresh the weekly leading board. Does not walk, spend, or edit the book.
+
+    Writes ``docs/data/strategy_book_leading_board.json`` from the observe store,
+    memo Call63 store, demo ledger, and committed charts. Observe-only
+    (``auto_fixable=False``). Every block is ``leading_only`` and must not feed
+    promotion or gates. Info finding rolls into the weekly ops digest.
+    See docs/ops/ops-monitor.md.
+    """
+    from value_investor.strategy_book_leading_board import TITLE_FAILED, findings_for_store
+
+    root = Path(repo_root) if repo_root is not None else Path()
+    moment = now or datetime.now(UTC)
+    try:
+        rows = findings_for_store(root, now=moment, persist=persist)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=TITLE_FAILED,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or TITLE_FAILED),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
+        )
+        for finding in rows
+    ]
+
+
 def check_strategy_book_memo_model_shadow(
     *,
     repo_root: Path | None = None,
@@ -6701,6 +6743,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_strategy_book_memo_free_shadow))
     findings.extend(_guarded_check(check_strategy_book_memo_ranking_shadow))
     findings.extend(_guarded_check(check_strategy_book_memo_calls))
+    findings.extend(_guarded_check(check_strategy_book_leading_board))
     findings.extend(_guarded_check(check_strategy_book_memo_model_shadow))
     findings.extend(_guarded_check(check_n200_tech_timing_observe))
     findings.extend(_guarded_check(check_n201_value_mom_observe))
