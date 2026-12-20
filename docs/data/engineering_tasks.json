@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-20T00:12:25.018143+00:00",
+  "compiled_at": "2026-12-20T11:17:32.784287+00:00",
   "run_at": null,
-  "task_count": 378,
+  "task_count": 381,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -6695,6 +6695,135 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261220-07",
+      "area": "ingest",
+      "title": "Root cause 5fb2c7a3f7da0571: FTSE decision-input utilization gap",
+      "summary": "root cause for FTSE decision-input utilization gap. P1 decision-input gap is refused by the scheduled memo job. Markets: none named. Names: AEP.L, ALFA.L, MGNS.L, BTRW.L, DOCS.L, FGP.L, IAG.L, VCT.L. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "5fb2c7a3f7da0571",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": [
+          "AEP.L",
+          "ALFA.L",
+          "MGNS.L",
+          "BTRW.L",
+          "DOCS.L",
+          "FGP.L",
+          "IAG.L",
+          "VCT.L"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py",
+        "tests/test_overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261220-06",
+      "area": "ingest",
+      "title": "Finding family 815d94815b887451: Dashboard bundle is stale",
+      "summary": "data defect for Dashboard bundle is stale. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "815d94815b887451",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261220-05",
+      "area": "ingest",
+      "title": "Root cause 8f365801b8121b3e: Sector headwind gate coverage gap",
+      "summary": "root cause for Sector headwind gate coverage gap. P1 sector coverage gap has no scheduled closer and no named ticker to pin through gap-closure batching. Markets: aex, atx, cac40, euro_stoxx50, ftse_mib, iseq20, omxs30, psi20, sti. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "8f365801b8121b3e",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [
+          "aex",
+          "atx",
+          "cac40",
+          "euro_stoxx50",
+          "ftse_mib",
+          "iseq20",
+          "omxs30",
+          "psi20",
+          "sti"
+        ],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/ingest_gap_closure.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/ingest_gap_closure.py",
+        "tests/test_ingest_gap_closure_orchestration.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261220-04",
@@ -24524,7 +24653,7 @@
   "reprioritized_after_task": "eng-20261214-01",
   "workflow_failure_compiled": true,
   "data_self_heal_compiled": true,
-  "generated_at": "2026-12-20T00:12:25.018143+00:00",
+  "generated_at": "2026-12-20T11:17:32.784287+00:00",
   "queue_block_notify": {
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
     "last_sent_at": "2026-12-20T09:32:22.104306+00:00",
