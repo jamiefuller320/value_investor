@@ -54,6 +54,7 @@ from value_investor.summary import CompanyReport
 
 logger = logging.getLogger(__name__)
 
+
 def _output_dir_under_docs(output_dir: Path) -> bool:
     """True when ``output_dir`` sits under cwd ``docs/`` (same anchor as legacy hard-coded paths)."""
     docs_root = Path("docs").resolve()
