@@ -1124,7 +1124,9 @@ def build_runner_hours_per_complete_name(
     warn_fresh_high = per_fresh is not None and per_fresh >= RUNNER_HOURS_PER_FRESH_WARN
     warn_fresh_rise = False
     if per_fresh is not None and per_fresh_7d_ago is not None and float(per_fresh_7d_ago) > 0:
-        warn_fresh_rise = per_fresh >= float(per_fresh_7d_ago) * (1 + RUNNER_HOURS_PER_FRESH_WARN_RISE)
+        warn_fresh_rise = per_fresh >= float(per_fresh_7d_ago) * (
+            1 + RUNNER_HOURS_PER_FRESH_WARN_RISE
+        )
     return {
         "available": True,
         "window_days": SCHEDULE_WINDOW_DAYS,
@@ -1165,7 +1167,9 @@ def runner_hours_per_complete_name_finding(efficiency: dict[str, Any]) -> dict[s
         fresh_n = efficiency.get("fresh_complete_7d")
         repair_n = efficiency.get("repair_complete_7d")
         min_d = int(efficiency.get("min_denominator") or MIN_RUNNER_HOURS_EFFICIENCY_DENOMINATOR)
-        fresh_ratio_text = str(per_fresh) if per_fresh is not None else f"n/a (need >={min_d} fresh in 7d)"
+        fresh_ratio_text = (
+            str(per_fresh) if per_fresh is not None else f"n/a (need >={min_d} fresh in 7d)"
+        )
         repair_ratio_text = (
             str(per_repair) if per_repair is not None else f"n/a (need >={min_d} repairs in 7d)"
         )
@@ -1427,9 +1431,7 @@ def run_complete_names(
         target_counts(snapshot), history, as_of=day, gap_min_p1_tier=gap_min_p1_tier
     )
     speed = _speed(history, tracking["completions"], as_of=day)
-    efficiency = build_runner_hours_per_complete_name(
-        schedule, speed, history, as_of=day
-    )
+    efficiency = build_runner_hours_per_complete_name(schedule, speed, history, as_of=day)
     if schedule.get("available"):
         schedule["newly_complete_7d"] = efficiency.get("newly_complete_7d")
         schedule["runner_hours_per_newly_complete_7d"] = efficiency.get(

@@ -720,8 +720,7 @@ def test_same_day_rerun_preserves_history_speed_counts(tmp_path: Path) -> None:
 
 def test_legacy_history_counts_all_newly_as_fresh() -> None:
     history = [
-        {"date": f"2026-12-{d:02d}", "newly_complete": 2, "dropped": 0}
-        for d in range(14, 21)
+        {"date": f"2026-12-{d:02d}", "newly_complete": 2, "dropped": 0} for d in range(14, 21)
     ]
     speed = cn._speed(history, [], as_of=date(2026, 12, 20))
     assert speed["newly_complete_7d"] == 14
