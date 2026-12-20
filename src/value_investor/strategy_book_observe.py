@@ -860,9 +860,12 @@ class _Name:
             else:
                 self.tie_first.append(position)
         gates = self.spec.gates
-        self.gates: GateTape | _GateList = (
-            gates if isinstance(gates, GateTape) else _GateList(list(gates or []))
-        )
+        if isinstance(gates, list):
+            self.gates = _GateList(gates)
+        elif gates is None:
+            self.gates = _GateList([])
+        else:
+            self.gates = gates
         self.screen_pos = 0
         self.gate_pos = 0
         self._gate_fact: tuple[int, GateFact] | None = None
