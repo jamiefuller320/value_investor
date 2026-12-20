@@ -6,8 +6,7 @@ import hashlib
 import inspect
 import json
 from datetime import UTC, datetime
-
-import pytest
+from pathlib import Path
 
 from value_investor.ops_monitor import check_strategy_book_regime_wait_shadow, collect_ops_findings
 from value_investor.strategy_book_forward import _head_commit, _load_forward_specs, _read_log
@@ -58,11 +57,17 @@ def test_forward_walk_has_no_regime_wait_shadow_column() -> None:
     assert "regime_wait_shadow" not in boards
 
 
-@pytest.mark.slow
-def test_forward_walk_matches_main_observe_hash() -> None:
-    """Regression: empty session_hooks must not change the forward walk."""
-    import subprocess
-
+def test_forward_walk_canonical_hash_regression() -> None:
+    """Regression: default forward walk hash matches the committed fixture."""
+    fixture = (
+        Path(__file__).resolve().parent / "fixtures" / "strategy_book_forward_walk_canonical.sha256"
+    )
+    expected = ""
+    for line in fixture.read_text().splitlines():
+        text = line.strip()
+        if text and not text.startswith("#"):
+            expected = text
+            break
     moment = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
     paths = repo_paths(None)
     start = forward_start_date(paths.registration, decision=moment.date())
@@ -73,31 +78,8 @@ def test_forward_walk_matches_main_observe_hash() -> None:
     options.entry_not_before = start
     options.scoring_date = moment.date()
     options.data_commit = commit
-    branch_hash = _canonical(walk_book(loaded["specs"], options=options))
-
-    main_src = subprocess.check_output(
-        ["git", "show", "main:src/value_investor/strategy_book_observe.py"], text=True
-    )
-    # Temporarily swap observe to main for one import cycle
-    observe_path = paths.root / "src/value_investor/strategy_book_observe.py"
-    branch_src = observe_path.read_text()
-    try:
-        observe_path.write_text(main_src)
-        import importlib
-
-        import value_investor.strategy_book_observe as ob
-
-        importlib.reload(ob)
-        options2 = ob.options_for("forward")
-        options2.entry_not_before = start
-        options2.scoring_date = moment.date()
-        options2.data_commit = commit
-        main_hash = _canonical(ob.walk_book(loaded["specs"], options=options2))
-    finally:
-        observe_path.write_text(branch_src)
-        importlib.reload(importlib.import_module("value_investor.strategy_book_observe"))
-
-    assert branch_hash == main_hash
+    assert options.session_hooks == ()
+    assert _canonical(walk_book(loaded["specs"], options=options)) == expected
 
 
 def test_shadow_design_flags_and_expiry() -> None:
