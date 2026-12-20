@@ -6,8 +6,6 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-import pytest
-
 from value_investor.ingest_discovery_scan import (
     KNOWN_FILING_SOURCES,
     collect_curiosity_for_rows,
@@ -20,14 +18,6 @@ from value_investor.research.ingest_improvement import (
     select_ingest_improvement_targets,
 )
 from value_investor.summary import CompanyReport
-
-
-@pytest.fixture(autouse=True)
-def _no_committed_research_publish_reconcile(monkeypatch):
-    from value_investor.research import ingest
-
-    monkeypatch.setattr(ingest, "reconcile_committed_research_publish", lambda **kwargs: {})
-    monkeypatch.setattr(ingest, "research_publish_triangle_metrics", lambda **kwargs: {})
 
 
 def _report(ticker: str, name: str, signal: str = "strong_buy") -> CompanyReport:
