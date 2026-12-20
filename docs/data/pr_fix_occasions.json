@@ -1,27 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T16:30:09.422307+00:00",
+  "updated_at": "2026-12-20T16:30:38.174581+00:00",
   "occasion_count": 500,
   "occasions": [
-    {
-      "id": "prf-20260916-001",
-      "recorded_at": "2026-09-16T12:02:32.843630+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "ruff_format",
-      "pr_number": 673,
-      "branch": "cursor/pr-fix-occasion-log-5bee",
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "test"
-      ],
-      "notes": "CI ruff format on changed Python",
-      "details": {}
-    },
     {
       "id": "prf-20260919-001",
       "recorded_at": "2026-09-19T13:21:43.326468+00:00",
@@ -9084,10 +9065,31 @@
     },
     {
       "id": "prf-20261220-008",
-      "recorded_at": "2026-12-20T16:30:09.422307+00:00",
+      "recorded_at": "2026-12-20T15:47:53.058353+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "Automated CI-fix commit 3f302f2 duplicated main's write-guard stub and pound-cap fix (#1640); conflicts resolved to main's side",
+      "pr_number": 1644,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (1)",
+        "test (2)",
+        "test (3)"
+      ],
+      "notes": "write guard on latest.json and pound cap 247 vs 248 are fixed on main via be4f1855/83f1f95",
+      "details": {}
+    },
+    {
+      "id": "prf-20261220-009",
+      "recorded_at": "2026-12-20T16:30:38.174581+00:00",
       "source": "human_request",
       "kind": "ci_check",
-      "failure_reason": "CI workflow run 50649545395 failed on head 579fd44",
+      "failure_reason": "deferred-ideas ID guard: idea L761 missing on base",
       "pr_number": 1637,
       "branch": null,
       "title": null,
@@ -9215,17 +9217,6 @@
         ]
       },
       {
-        "failure_reason": "ruff_format",
-        "count": 2,
-        "sources": {
-          "human_request": 2
-        },
-        "recent_prs": [
-          673,
-          1180
-        ]
-      },
-      {
         "failure_reason": "CI / validate failed",
         "count": 2,
         "sources": {
@@ -9342,16 +9333,27 @@
           1527,
           1528
         ]
+      },
+      {
+        "failure_reason": "Base main broken by #1625 freeze lookup (fix commit missed merge); merged main and cherry-picked #1631 fix",
+        "count": 2,
+        "sources": {
+          "human_request": 2
+        },
+        "recent_prs": [
+          1622,
+          1624
+        ]
       }
     ],
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 268
+        "count": 267
       },
       {
         "kind": "merge_conflict",
-        "count": 231
+        "count": 232
       },
       {
         "kind": "ci_and_merge",
