@@ -28,9 +28,35 @@ from value_investor.strategy_book_regime_wait_shadow import (
 from value_investor.strategy_book_rules import GATE_LOG_NAME, forward_start_date
 from value_investor.strategy_book_signals import repo_paths
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
 # Main at the shadow branch point; pins episode data_commit fields for stable hashes.
 FORWARD_WALK_PIN_COMMIT = "1f6d983f4e57bdf0e7decbe78dac5cf196ec3b7e"
 FORWARD_WALK_MOMENT = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
+
+
+@pytest.fixture(scope="module")
+def pristine_docs_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Committed docs/ tree so forward walks are not affected by earlier tests."""
+    root = tmp_path_factory.mktemp("pristine")
+    prefix = root.as_posix() + "/"
+    listed = subprocess.run(
+        ["git", "ls-files", "docs"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=120,
+    )
+    subprocess.run(
+        ["git", "checkout-index", "-f", f"--prefix={prefix}", "--stdin"],
+        cwd=REPO_ROOT,
+        input=listed.stdout,
+        text=True,
+        check=True,
+        timeout=600,
+    )
+    return root
 
 
 def _canonical(result: dict) -> str:
@@ -42,8 +68,8 @@ def _canonical(result: dict) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
 
 
-def _forward_walk(*, data_commit: str) -> dict:
-    paths = repo_paths(None)
+def _forward_walk(*, data_commit: str, repo_root: Path) -> dict:
+    paths = repo_paths(repo_root)
     start = forward_start_date(paths.registration, decision=FORWARD_WALK_MOMENT.date())
     log_rows = _read_log(paths.data / GATE_LOG_NAME)
     loaded = _load_forward_specs(
@@ -64,8 +90,8 @@ def test_forward_options_default_session_hooks_empty() -> None:
     assert options_for("forward").session_hooks == ()
 
 
-def test_forward_walk_has_no_regime_wait_shadow_column() -> None:
-    result = _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT)
+def test_forward_walk_has_no_regime_wait_shadow_column(pristine_docs_repo: Path) -> None:
+    result = _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=pristine_docs_repo)
     assert options_for("forward").session_hooks == ()
     cols = {e.get("column") for e in result.get("episodes") or []}
     assert COLUMN_REGIME_WAIT_SHADOW not in cols
@@ -74,7 +100,7 @@ def test_forward_walk_has_no_regime_wait_shadow_column() -> None:
     assert "regime_wait_shadow" not in boards
 
 
-def test_forward_walk_canonical_hash_regression() -> None:
+def test_forward_walk_canonical_hash_regression(pristine_docs_repo: Path) -> None:
     """Regression: default forward walk hash matches the committed fixture."""
     fixture = (
         Path(__file__).resolve().parent / "fixtures" / "strategy_book_forward_walk_canonical.sha256"
@@ -85,10 +111,13 @@ def test_forward_walk_canonical_hash_regression() -> None:
         if text and not text.startswith("#"):
             expected = text
             break
-    assert _canonical(_forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT)) == expected
+    assert _canonical(
+        _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=pristine_docs_repo)
+    ) == expected
 
 
-def test_forward_walk_matches_main_observe_at_pin() -> None:
+@pytest.mark.slow
+def test_forward_walk_matches_main_observe_at_pin(pristine_docs_repo: Path) -> None:
     """Branch observe with empty hooks matches main observe at the pinned commit."""
     repo = repo_paths(None).root
     observe_path = repo / "src" / "value_investor" / "strategy_book_observe.py"
@@ -101,14 +130,16 @@ def test_forward_walk_matches_main_observe_at_pin() -> None:
         )
     except subprocess.CalledProcessError as exc:
         pytest.skip(f"main ref unavailable in this clone: {exc.stderr.strip()}")
-    branch_hash = _canonical(_forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT))
+    branch_hash = _canonical(
+        _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=pristine_docs_repo)
+    )
     branch_src = observe_path.read_text()
     try:
         observe_path.write_text(main_src)
         import value_investor.strategy_book_observe as observe_mod
 
         importlib.reload(observe_mod)
-        paths = repo_paths(None)
+        paths = repo_paths(pristine_docs_repo)
         start = forward_start_date(paths.registration, decision=FORWARD_WALK_MOMENT.date())
         log_rows = _read_log(paths.data / GATE_LOG_NAME)
         loaded = _load_forward_specs(
