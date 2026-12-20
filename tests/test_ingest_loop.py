@@ -7,8 +7,6 @@ import re
 from pathlib import Path
 from unittest.mock import patch
 
-import pytest
-
 from value_investor.engineering_tasks import (
     EngineeringTask,
     compile_ingest_engineering_tasks_micro,
@@ -29,14 +27,6 @@ from value_investor.research.ingest_improvement import (
     run_ingest_improvement_pass,
 )
 from value_investor.summary import CompanyReport
-
-
-@pytest.fixture(autouse=True)
-def _no_committed_research_publish_reconcile(monkeypatch):
-    from value_investor.research import ingest
-
-    monkeypatch.setattr(ingest, "reconcile_committed_research_publish", lambda **kwargs: {})
-    monkeypatch.setattr(ingest, "research_publish_triangle_metrics", lambda **kwargs: {})
 
 
 def test_reports_from_latest_builds_company_reports(tmp_path: Path):
