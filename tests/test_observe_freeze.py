@@ -73,7 +73,7 @@ def test_frozen_super_book_keeps_prior_store(tmp_path: Path):
     assert "frozen" not in on_disk
     assert not (tmp_path / "reg.json").exists()
     assert not (tmp_path / "gate.json").exists()
-    findings = ops_findings_from_cue_consumer_mft(payload)
+    findings = ops_findings_from_cue_consumer_mft(payload, data_dir=tmp_path)
     assert [f["title"] for f in findings] == [MFT_FROZEN_TITLE]
     assert findings[0]["auto_fixable"] is False
 
@@ -87,7 +87,7 @@ def test_frozen_lenses_keep_prior_store(tmp_path: Path):
 
     assert payload["summary"] == {"candidate_count": 39}
     assert json.loads((tmp_path / "parallel_timing_lenses.json").read_text()) == prior
-    findings = ops_findings_from_parallel_timing_lenses(payload)
+    findings = ops_findings_from_parallel_timing_lenses(payload, data_dir=tmp_path)
     assert [f["title"] for f in findings] == [LENSES_FROZEN_TITLE]
 
 
