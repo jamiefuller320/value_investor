@@ -344,3 +344,177 @@ def test_close_refresh_budget_takes_later_market_buy_tier_before_sector_pool(
     assert plan["markets"]["sp500"]["refresh_tickers"] == ["FIS"]
     assert plan["markets"]["ftse350"]["sector_pool_take"] == 0
     assert plan["budget_take"] == 2
+
+
+def test_close_refresh_includes_library_inventory_buy_tier_not_only_history(
+    tmp_path: Path,
+) -> None:
+    """Buy-tier names in library inventory refresh when history runs omit them."""
+    repo = tmp_path / "repo"
+    data = repo / "docs" / "data"
+    screen = data / "library" / "markets" / "hang_seng" / "screen"
+    history = screen / "history"
+    history.mkdir(parents=True)
+    _write(
+        history / "run_20261214_065527.json.gz",
+        {
+            "run_at": "2026-12-14T06:55:27Z",
+            "signals": [{"ticker": "1099.HK", "signal": "strong_buy", "name": "COSMOPOL"}],
+        },
+    )
+    _write(screen / "latest_summary.json", {"run_at": "2026-12-20T06:26:38Z"})
+    (screen / "latest_signals.csv").write_text(
+        "ticker,sector,signal\n1099.HK,Healthcare,strong_buy\n0001.HK,Industrials,buy\n",
+        encoding="utf-8",
+    )
+    _write(
+        data / "market_status.json",
+        {"markets": [{"market_id": "hang_seng", "is_graduated": True}]},
+    )
+    _write(
+        data / "library_decision_input_inventory.json",
+        {
+            "rows": [
+                {
+                    "market_id": "hang_seng",
+                    "ticker": "0001.HK",
+                    "name": "CK Hutchison",
+                    "signal": "buy",
+                },
+                {
+                    "market_id": "hang_seng",
+                    "ticker": "1099.HK",
+                    "name": "COSMOPOL",
+                    "signal": "strong_buy",
+                },
+            ]
+        },
+    )
+    charts = data / "charts"
+    charts.mkdir(parents=True)
+    _write(charts / "0001.HK.json", {"dates": ["2026-12-11"], "closes": [1.0]})
+    _write(charts / "1099.HK.json", {"dates": ["2026-12-18"], "closes": [2.0]})
+
+    plan = plan_close_refresh(
+        repo_root=repo,
+        now=datetime(2026, 12, 20, 12, 0, tzinfo=UTC),
+        budget=10,
+    )
+    refreshed = plan["markets"]["hang_seng"]["refresh_tickers"]
+    assert "0001.HK" in refreshed
+    assert "1099.HK" not in refreshed
+
+
+def test_close_refresh_sector_pool_caps_per_market_across_priority_markets(
+    tmp_path: Path,
+) -> None:
+    repo = tmp_path / "repo"
+    data = repo / "docs" / "data"
+    data.mkdir(parents=True)
+    _write(data / "latest.json", {"run_at": "2026-12-04", "reports": []})
+    _write(
+        data / "market_status.json",
+        {
+            "markets": [
+                {"market_id": "asx200", "is_graduated": True},
+                {"market_id": "sp500", "is_graduated": True},
+            ]
+        },
+    )
+
+    def _library(market: str, n: int) -> None:
+        screen = data / "library" / "markets" / market / "screen"
+        screen.mkdir(parents=True)
+        _write(screen / "latest_summary.json", {"run_at": "2026-12-04"})
+        lines = "ticker,sector,signal\n" + "".join(f"M{i},Banks,hold\n" for i in range(n))
+        (screen / "latest_signals.csv").write_text(lines, encoding="utf-8")
+
+    _library("asx200", 50)
+    _library("sp500", 50)
+    charts = data / "charts"
+    charts.mkdir(parents=True)
+    for idx in range(50):
+        _write(charts / f"M{idx}.json", {"dates": ["2026-12-03"], "closes": [1.0]})
+
+    plan = plan_close_refresh(
+        repo_root=repo,
+        now=datetime(2026, 12, 5, 22, 0, tzinfo=UTC),
+        budget=96,
+    )
+    assert plan["markets"]["asx200"]["sector_pool_take"] == 48
+    assert plan["markets"]["sp500"]["sector_pool_take"] == 48
+    assert plan["budget_take"] == 96
+
+
+def test_close_refresh_sector_pool_second_pass_spends_leftover_budget(tmp_path: Path) -> None:
+    """After the per-market cap, leftover budget continues in coverage-rank order."""
+    repo = tmp_path / "repo"
+    data = repo / "docs" / "data"
+    data.mkdir(parents=True)
+    _write(data / "latest.json", {"run_at": "2026-12-04", "reports": []})
+    _write(
+        data / "market_status.json",
+        {
+            "markets": [
+                {"market_id": "asx200", "is_graduated": True},
+                {"market_id": "sp500", "is_graduated": True},
+            ]
+        },
+    )
+    _write(
+        data / "sector_headwind_gate.json",
+        {
+            "sectors": {
+                "asx200:Financial Services": {
+                    "scope": "own_market",
+                    "market": "asx200",
+                    "sector": "Financial Services",
+                    "verdict": "insufficient_data",
+                    "metrics": {"member_count": 10, "price_member_count": 2},
+                    "reasons": [
+                        {
+                            "code": "INSUFFICIENT_CORE_COVERAGE",
+                            "detail": "price breadth needs more member charts",
+                        }
+                    ],
+                },
+                "sp500:Financial Services": {
+                    "scope": "own_market",
+                    "market": "sp500",
+                    "sector": "Financial Services",
+                    "verdict": "insufficient_data",
+                    "metrics": {"member_count": 10, "price_member_count": 5},
+                    "reasons": [
+                        {
+                            "code": "INSUFFICIENT_CORE_COVERAGE",
+                            "detail": "price breadth needs more member charts",
+                        }
+                    ],
+                },
+            }
+        },
+    )
+
+    def _library(market: str, n: int) -> None:
+        screen = data / "library" / "markets" / market / "screen"
+        screen.mkdir(parents=True)
+        _write(screen / "latest_summary.json", {"run_at": "2026-12-04"})
+        lines = "ticker,sector,signal\n" + "".join(f"M{i},Banks,hold\n" for i in range(n))
+        (screen / "latest_signals.csv").write_text(lines, encoding="utf-8")
+
+    n = 50
+    _library("asx200", n)
+    _library("sp500", n)
+    charts = data / "charts"
+    charts.mkdir(parents=True)
+    for idx in range(n):
+        _write(charts / f"M{idx}.json", {"dates": ["2026-12-03"], "closes": [1.0]})
+
+    plan = plan_close_refresh(
+        repo_root=repo,
+        now=datetime(2026, 12, 5, 22, 0, tzinfo=UTC),
+        budget=100,
+    )
+    assert plan["markets"]["asx200"]["sector_pool_take"] == 50
+    assert plan["markets"]["sp500"]["sector_pool_take"] == 50
+    assert plan["budget_take"] == 100
