@@ -3440,6 +3440,45 @@ def check_strategy_book_memo_free_shadow(
     ]
 
 
+def check_strategy_book_regime_wait_shadow(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+) -> list[OpsFinding]:
+    """Read the regime-wait shadow store. Does not walk or write the book.
+
+    Observe-only (``auto_fixable=False``). See docs/ops/strategy-book-regime-wait-shadow.md.
+    """
+    from value_investor.strategy_book_regime_wait_shadow import (
+        TITLE_UNREADABLE,
+        check_findings,
+    )
+
+    moment = now or datetime.now(UTC)
+    try:
+        rows = check_findings(repo_root=repo_root, now=moment)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=TITLE_UNREADABLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or TITLE_UNREADABLE),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
+        )
+        for finding in rows
+    ]
+
+
 def check_strategy_book_memo_ranking_shadow(
     *,
     repo_root: Path | None = None,
@@ -6699,6 +6738,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_strategy_book_uk_replay))
     findings.extend(_guarded_check(check_ch_failed_name_statements))
     findings.extend(_guarded_check(check_strategy_book_memo_free_shadow))
+    findings.extend(_guarded_check(check_strategy_book_regime_wait_shadow))
     findings.extend(_guarded_check(check_strategy_book_memo_ranking_shadow))
     findings.extend(_guarded_check(check_strategy_book_memo_calls))
     findings.extend(_guarded_check(check_strategy_book_memo_model_shadow))

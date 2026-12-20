@@ -492,6 +492,7 @@ without firing the same title twice for one missed run.
 - `docs/data/strategy_book_fair_value.json` (step 4.1 fair-value range; see [strategy-book-fair-value.md](strategy-book-fair-value.md))
 - `docs/data/strategy_book_post_exit_counterfactual.json` (early-close path through session 63; see [strategy-book-post-exit-counterfactual.md](strategy-book-post-exit-counterfactual.md))
 - `docs/data/strategy_book_memo_free_shadow.json` (memo-free shadow; see [strategy-book-memo-free-shadow.md](strategy-book-memo-free-shadow.md))
+- `docs/data/strategy_book_regime_wait_shadow.json` (regime-wait shadow; see [strategy-book-regime-wait-shadow.md](strategy-book-regime-wait-shadow.md))
 - `docs/data/strategy_book_memo_ranking_shadow.json` (memo-led ranking shadow; see [Memo-led ranking shadow](#memo-led-ranking-shadow-l694))
 
 One writer each. They are not on the ops-monitor optional or owned lists.

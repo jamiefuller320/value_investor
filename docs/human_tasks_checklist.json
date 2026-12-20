@@ -724,6 +724,13 @@
           "doc_anchor": "owner-decision"
         },
         {
+          "id": "adhoc-strategy-book-version-review-1-regime-wait-bench",
+          "title": "Strategy book version review 1 — consider sealing skip_entry_regime_below",
+          "summary": "Owner decision (2026-12-20): after reading docs/ops/strategy-book-bench-regime-wait-review.md and the regime-wait shadow store (docs/data/strategy_book_regime_wait_shadow.json), decide whether to seal bench filter skip_entry_regime_below at version review 1. Needs a free bench slot (retire one incumbent or wait for the retirement bar). Shadow marks are development evidence only and do not count toward a sealed column's promotion bar; bench scoring starts from the seal date. May be declined with no seal. Does not flip forward_live or open live capital.",
+          "automated": false,
+          "doc_path": "docs/ops/strategy-book-bench-regime-wait-review.md"
+        },
+        {
           "id": "adhoc-seal-sibling-book",
           "title": "Seal a sibling book",
           "summary": "Owner signs each sibling book's own registration before any score is read. At most two sibling books run at once, besides owner-strategy-book-v0 and its promoted successors and that book's bench. Each sibling has its own registration_id, is frozen before scoring, and keeps provenance hashes the way v0 does. It is never edited mid-run: a changed rule is a new sibling, and the old one is frozen with its history. It differs from the current primary in exactly one respect, the universe or one entry rule. It is forward, observe-only and paper, at a fixed stake of 100 units, and it is never mirrored to the demo account. The catalogue-universe candidate is queued as N297. Do not seal it until catalogue names have dated screen rows, decline and sector verdicts, an FCF basis, a research overlay, and a screen history from a rolling re-screen. The shared-name wiring check, the overlap-date comparison board and the early-review info finding (queued as N298) must be in place before the first sibling starts. Nothing starts or promotes itself (F8).",

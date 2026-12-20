@@ -235,6 +235,19 @@ jobs:
             ftse-strategy-book-memo-free-shadow --repo-root . --apply
           fi
 
+      # Report-only. See docs/ops/strategy-book-regime-wait-shadow.md.
+      - name: Regime-wait forward shadow
+        continue-on-error: true
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            ftse-strategy-book-regime-wait-shadow --repo-root .
+          else
+            ftse-strategy-book-regime-wait-shadow --repo-root . --apply
+          fi
+
       # Observe-only L694 ranking. Requests missing or stale memos while this
       # ISO week is inside the $640 safety ceiling (1600 memos). On 2026-11-22
       # the practical cap was lifted because Composer credit is spare. Review
@@ -417,6 +430,7 @@ jobs:
             docs/data/strategy_book_proof_board.json
           docs/data/strategy_book_fair_value.json
           docs/data/strategy_book_memo_free_shadow.json
+          docs/data/strategy_book_regime_wait_shadow.json
           docs/data/strategy_book_memo_ranking_shadow.json
           docs/data/strategy_book_memo_ranking_shadow_memos.jsonl
           docs/data/strategy_book_memo_model_shadow.json
