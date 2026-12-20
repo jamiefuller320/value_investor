@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T21:38:21.875570+00:00",
+  "generated_at": "2026-12-20T21:38:39.107091+00:00",
   "note": "Current automation settings and a dated achievement log assembled from library policy, ladder artifacts, and paper automation files. Paper/ladder runs currently keep only the latest snapshot plus cumulative fund trades.",
   "settings": {
     "paper": {
@@ -1227,15 +1227,15 @@
   },
   "engineering_queue": {
     "compiled_at": "2026-12-20T20:24:50.853698+00:00",
-    "queue_ui_updated_at": "2026-12-20T21:38:21.531982+00:00",
+    "queue_ui_updated_at": "2026-12-20T21:38:38.744900+00:00",
     "task_count": 381,
     "status": {
-      "open_count": 1,
-      "pr_open_count": 1,
+      "open_count": 0,
+      "pr_open_count": 2,
       "parked_count": 2,
       "merged_count": 295,
       "failed_count": 0,
-      "next_task_id": "eng-20261220-09",
+      "next_task_id": null,
       "in_flight_branch": null,
       "in_flight_pr": null,
       "spend_since_checkpoint_usd": 10.4,
@@ -1261,15 +1261,11 @@
         "title": "Hunt fetchable IR source for parked hang_seng leftover 0027.HK",
         "priority": "low",
         "priority_score": 12.0,
-        "status": "open",
+        "status": "pr_open",
         "source": "parked_source_hunter",
         "pr_url": null,
         "pr_number": null,
-        "branch_name": null,
-        "dispatch_eligible": true,
-        "blocked_by": [],
-        "effective_dispatch_rank": 1,
-        "clash_scan": "full"
+        "branch_name": "cursor/eng-20261220-09-1de3"
       }
     ],
     "attention_tasks": [
@@ -1299,8 +1295,8 @@
       }
     ],
     "clash_summary": {
-      "open_task_count": 1,
-      "dispatch_eligible_count": 1,
+      "open_task_count": 0,
+      "dispatch_eligible_count": 0,
       "blocked_count": 0
     }
   },
@@ -1395,35 +1391,35 @@
   },
   "queue_health": {
     "schema_version": 1,
-    "generated_at": "2026-12-20T21:38:21.875570+00:00",
-    "overall": "active",
-    "headline": "Merge lane active; agent lane active.",
+    "generated_at": "2026-12-20T21:38:39.107091+00:00",
+    "overall": "blocked",
+    "headline": "Orphan pr_open state (2 pr_open, 0 open) — recover-queue should reconcile or mark merged.",
     "merge_lane": {
       "state": "running",
       "idle": false,
       "running": true,
       "blocked": false,
-      "pr_open_count": 1,
+      "pr_open_count": 2,
       "open_engineering_prs": [],
       "in_flight_pr": null,
       "detail": "No open engineering PRs — auto-merge waits for green CI on a branch."
     },
     "agent_lane": {
-      "state": "running",
+      "state": "blocked",
       "idle": false,
-      "running": true,
-      "blocked": false,
-      "should_dispatch": true,
+      "running": false,
+      "blocked": true,
+      "should_dispatch": false,
       "pause_active": false,
       "traffic_pause_active": false,
       "attention_parked_count": 2,
-      "open_count": 1,
-      "pr_open_count": 1,
-      "dispatch_eligible_count": 1,
+      "open_count": 0,
+      "pr_open_count": 2,
+      "dispatch_eligible_count": 0,
       "blocked_task_count": 0,
-      "next_task_id": "eng-20261220-09",
-      "reason": "queue ready — dispatch next open task",
-      "detail": "queue ready — dispatch next open task"
+      "next_task_id": null,
+      "reason": "parallel cap reached — 2 pr_open, 0 agent run(s) (max_parallel=2)",
+      "detail": "Orphan pr_open state (2 pr_open, 0 open) — recover-queue should reconcile or mark merged."
     },
     "queue_clearing": {
       "pause_active": false,
@@ -1808,7 +1804,7 @@
     "library_stall_parks": [],
     "observe_utilization": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T21:38:21.773868+00:00",
+      "generated_at": "2026-12-20T21:38:39.004239+00:00",
       "observe_only": true,
       "headline": "Observe utilization surface is stale/incomplete — do not trust absolute counts.",
       "surface_freshness": "stale",
@@ -1975,7 +1971,7 @@
             "label": "Fresh",
             "detail": "Last refresh 13.8h ago.",
             "as_of": "2026-12-20T07:49:01.723012+00:00",
-            "age_hours": 13.82,
+            "age_hours": 13.83,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -2149,7 +2145,7 @@
             "label": "Fresh",
             "detail": "Last refresh 13.8h ago.",
             "as_of": "2026-12-20T07:49:04.438033+00:00",
-            "age_hours": 13.82,
+            "age_hours": 13.83,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -2185,7 +2181,7 @@
             "label": "Fresh",
             "detail": "Last refresh 13.8h ago.",
             "as_of": "2026-12-20T07:49:05.047279+00:00",
-            "age_hours": 13.82,
+            "age_hours": 13.83,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -2221,7 +2217,7 @@
             "label": "Fresh",
             "detail": "Last refresh 13.8h ago.",
             "as_of": "2026-12-20T07:49:05.050826+00:00",
-            "age_hours": 13.82,
+            "age_hours": 13.83,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -2294,9 +2290,9 @@
           "freshness": {
             "state": "stale",
             "label": "Stale",
-            "detail": "Last refresh 517.8h ago (limit 30h).",
+            "detail": "Last refresh 517.9h ago (limit 30h).",
             "as_of": "2026-11-29T07:47:47.877311+00:00",
-            "age_hours": 517.84,
+            "age_hours": 517.85,
             "store_lag_hours": 504.01,
             "stale_after_hours": 30.0
           },
@@ -2335,9 +2331,9 @@
           "freshness": {
             "state": "stale",
             "label": "Stale",
-            "detail": "Last refresh 517.8h ago (limit 30h).",
+            "detail": "Last refresh 517.9h ago (limit 30h).",
             "as_of": "2026-11-29T07:47:48.096053+00:00",
-            "age_hours": 517.84,
+            "age_hours": 517.85,
             "store_lag_hours": 504.01,
             "stale_after_hours": 30.0
           },
@@ -2440,9 +2436,9 @@
           "freshness": {
             "state": "stale",
             "label": "Stale",
-            "detail": "Last refresh 517.8h ago (limit 30h).",
+            "detail": "Last refresh 517.9h ago (limit 30h).",
             "as_of": "2026-11-29T07:47:47.877311+00:00",
-            "age_hours": 517.84,
+            "age_hours": 517.85,
             "store_lag_hours": 504.01,
             "stale_after_hours": 30.0
           },
@@ -3619,7 +3615,7 @@
           }
         },
         {
-          "at": "2026-12-20T21:38:20.250320+00:00",
+          "at": "2026-12-20T21:38:37.298542+00:00",
           "buy_tier_flip_lag": {
             "primary_value": 0,
             "warn_active": false,
@@ -3665,7 +3661,7 @@
     },
     "lifecycle_maturity_trajectory": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T21:38:21.788758+00:00",
+      "generated_at": "2026-12-20T21:38:39.020375+00:00",
       "observe_only": true,
       "instrument_id": "lifecycle_maturity_trajectory",
       "separation": {
@@ -3779,8 +3775,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -3882,8 +3878,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -3985,8 +3981,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4088,8 +4084,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4191,8 +4187,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4294,8 +4290,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4397,8 +4393,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4500,8 +4496,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4603,8 +4599,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4706,8 +4702,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4809,8 +4805,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -4912,8 +4908,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5015,8 +5011,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5118,8 +5114,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5221,8 +5217,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5324,8 +5320,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5427,8 +5423,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5530,8 +5526,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5633,8 +5629,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5736,8 +5732,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5839,8 +5835,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -5942,8 +5938,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -6045,8 +6041,8 @@
             "label": "Fresh",
             "detail": "Board last refresh 10.6h ago.",
             "as_of": "2026-12-20T11:02:47.502194+00:00",
-            "store_as_of": "2026-12-20T21:38:21.788758+00:00",
-            "age_hours": 10.59,
+            "store_as_of": "2026-12-20T21:38:39.020375+00:00",
+            "age_hours": 10.6,
             "store_lag_hours": null,
             "stale_after_hours": 30.0
           },
@@ -11736,7 +11732,7 @@
           }
         },
         {
-          "at": "2026-12-20T21:38:20.268830+00:00",
+          "at": "2026-12-20T21:38:37.313986+00:00",
           "ftse350": {
             "primary_value": 73.13,
             "early_share": 0.7313,
@@ -11949,7 +11945,7 @@
     },
     "n200_pipeline_health": {
       "schema_version": 2,
-      "generated_at": "2026-12-20T21:38:21.806921+00:00",
+      "generated_at": "2026-12-20T21:38:39.039743+00:00",
       "observe_only": true,
       "influences_live": false,
       "not_alpha_signal": true,
@@ -12023,7 +12019,7 @@
     },
     "n201_pipeline_health": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T21:38:21.807946+00:00",
+      "generated_at": "2026-12-20T21:38:39.040844+00:00",
       "observe_only": true,
       "influences_live": false,
       "not_alpha_signal": true,
@@ -12089,7 +12085,7 @@
     },
     "n210_pipeline_health": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T21:38:21.809480+00:00",
+      "generated_at": "2026-12-20T21:38:39.042834+00:00",
       "observe_only": true,
       "influences_live": false,
       "not_alpha_signal": true,
@@ -12170,7 +12166,7 @@
     },
     "n206_pipeline_health": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T21:38:21.810047+00:00",
+      "generated_at": "2026-12-20T21:38:39.043448+00:00",
       "observe_only": true,
       "influences_live": false,
       "not_alpha_signal": true,
@@ -12224,7 +12220,7 @@
         "label": "Fresh",
         "detail": "Last refresh 12.5h ago.",
         "as_of": "2026-12-20T09:08:42.409547+00:00",
-        "age_hours": 12.49,
+        "age_hours": 12.5,
         "store_lag_hours": null,
         "stale_after_hours": 30.0
       },
@@ -12239,7 +12235,7 @@
     },
     "ingest_occupancy": {
       "schema_version": 1,
-      "generated_at": "2026-12-20T21:38:21.902144+00:00",
+      "generated_at": "2026-12-20T21:38:39.135544+00:00",
       "focus_market": "euro_depth",
       "dispatch_mode": "exhausted",
       "should_run_sprint_ingest": false,
@@ -12251,7 +12247,7 @@
       "cold_store_focus_pressure_reasons": [],
       "dispatch_evaluated_at": "2026-12-20T17:48:44.611670+00:00",
       "spare_should_run_parallel_ingest": null,
-      "eng_open_count": 1,
+      "eng_open_count": 0,
       "auto_fixable": false,
       "note": "Priority slot is occupied only while head_needs_fat_slot is true. Badge/bit mismatch is observe-only."
     }
