@@ -581,7 +581,7 @@
       "note": "Re-live-fetch allowlist URLs from recently merged hunter tasks in the scoped library markets. Known canonical replacements are applied in filings.py; otherwise queue verify-rework or a low-priority hunter_url_repair engineering task."
     }
   },
-  "updated_at": "2026-12-20T14:21:56.824774+00:00",
+  "updated_at": "2026-12-20T14:12:12.202444+00:00",
   "ingest_parity_markets": [
     "aex",
     "aim",
@@ -593,12 +593,8 @@
     "omxs30",
     "psi20"
   ],
-  "ingest_parallel_sprint": [
-    "hang_seng"
-  ],
-  "ingest_parallel_sprint_2": [
-    "euro_stoxx50"
-  ],
+  "ingest_parallel_sprint": [],
+  "ingest_parallel_sprint_2": [],
   "ladder": {
     "enabled": true,
     "layers": [
@@ -1013,26 +1009,6 @@
   },
   "parallel_sprint_graduation": {
     "history": [
-      {
-        "at": "2026-11-16T16:50:14.830543+00:00",
-        "parallel_stream": 1,
-        "from_market": "asx200",
-        "to_market": "euro_stoxx50",
-        "stream_markets_after": [
-          "euro_stoxx50"
-        ],
-        "ingest_parity_recorded": false
-      },
-      {
-        "at": "2026-11-16T17:29:19.642924+00:00",
-        "parallel_stream": 1,
-        "from_market": "euro_stoxx50",
-        "to_market": "ftse_mib",
-        "stream_markets_after": [
-          "ftse_mib"
-        ],
-        "ingest_parity_recorded": false
-      },
       {
         "at": "2026-11-16T20:45:17.215972+00:00",
         "parallel_stream": 1,
@@ -2594,7 +2570,7 @@
         }
       },
       {
-        "at": "2026-12-20T14:21:56.823800+00:00",
+        "at": "2026-12-20T13:53:14.691175+00:00",
         "parallel_stream": 1,
         "from_market": "sp500",
         "to_market": "hang_seng",
@@ -2624,6 +2600,68 @@
           "thin": 0,
           "indexed_without_body": 0,
           "filing_gaps": 0
+        }
+      },
+      {
+        "at": "2026-12-20T13:55:43.044785+00:00",
+        "parallel_stream": 2,
+        "from_market": "euro_stoxx50",
+        "to_market": null,
+        "stream_markets_after": [],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "euro_stoxx50",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 1,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 1,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        }
+      },
+      {
+        "at": "2026-12-20T14:12:12.201516+00:00",
+        "parallel_stream": 1,
+        "from_market": "hang_seng",
+        "to_market": null,
+        "stream_markets_after": [],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "hang_seng",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 2,
+          "thin": 1,
+          "indexed_without_body": 24,
+          "filing_gaps": 2
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 25,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": -2,
+          "thin": 0,
+          "indexed_without_body": 1,
+          "filing_gaps": -2
         }
       }
     ]
