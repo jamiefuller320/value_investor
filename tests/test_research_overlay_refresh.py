@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+
+from value_investor.storage import write_json
 
 
 def _stub_gap_fill_refetches() -> tuple:
@@ -126,3 +129,106 @@ def test_stamp_preserves_fcf_basis_overlay_when_overlay_omits_flag(tmp_path: Pat
     original = {"ticker": "GM", "fcf_basis_overlay": True, "fcf_definition_divergence": True}
     updated = stamp_p1_live_inputs(original, {"ticker": "GM"}, research_root=None)
     assert updated["fcf_basis_overlay"] is True
+
+
+def test_refresh_dashboard_bundle_stamps_updated_at_for_ops_freshness(tmp_path: Path) -> None:
+    """eng-20261220-08: overlay reconcile must refresh updated_at, not only reports[]."""
+    from value_investor.research.overlay_refresh import refresh_dashboard_bundle
+
+    old_run = (datetime.now(UTC) - timedelta(days=9)).isoformat()
+    bundle_path = tmp_path / "latest.json"
+    write_json(
+        bundle_path,
+        {
+            "run_at": old_run,
+            "reports": [
+                {
+                    "ticker": "AAA.L",
+                    "name": "Alpha",
+                    "signal": "buy",
+                    "models_passed": 8,
+                    "model_count": 20,
+                    "composite_score": 0.7,
+                    "sector_composite_score": 0.6,
+                    "families_passed": 3,
+                    "data_quality_score": 0.8,
+                    "metrics_present": 16,
+                    "metrics_total": 20,
+                    "weeks_at_signal": 1,
+                    "signal_trend": "new",
+                    "conviction_score": 0.6,
+                    "stability_label": "new",
+                    "timing_signal": "neutral",
+                    "timing_score": 0.0,
+                    "action_note": "",
+                    "summary": "",
+                    "passed_models": [],
+                    "key_metrics": {},
+                }
+            ],
+            "research": [
+                {
+                    "ticker": "AAA.L",
+                    "name": "Alpha",
+                    "research_verdict": "accumulate",
+                    "research_confidence": 0.7,
+                }
+            ],
+        },
+        compact=True,
+    )
+
+    assert refresh_dashboard_bundle(bundle_path, output_dir=tmp_path / "output") == 1
+    saved = json.loads(bundle_path.read_text(encoding="utf-8"))
+    assert saved["run_at"] == old_run
+    parsed = datetime.fromisoformat(str(saved["updated_at"]).replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+    assert datetime.now(UTC) - parsed < timedelta(minutes=5)
+
+
+def test_refresh_dashboard_bundle_installs_gap_fill_hooks(tmp_path: Path) -> None:
+    """eng-20261220-08: ingest-improvement overlay path must wire gap-fill hooks in-process."""
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_peer_manifest_scope_guard,
+        refresh_dashboard_bundle,
+    )
+
+    install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
+    bundle_path = tmp_path / "latest.json"
+    write_json(
+        bundle_path,
+        {
+            "reports": [
+                {
+                    "ticker": "AAA.L",
+                    "name": "Alpha",
+                    "signal": "buy",
+                    "models_passed": 8,
+                    "model_count": 20,
+                    "composite_score": 0.7,
+                    "sector_composite_score": 0.6,
+                    "families_passed": 3,
+                    "data_quality_score": 0.8,
+                    "metrics_present": 16,
+                    "metrics_total": 20,
+                    "weeks_at_signal": 1,
+                    "signal_trend": "new",
+                    "conviction_score": 0.6,
+                    "stability_label": "new",
+                    "timing_signal": "neutral",
+                    "timing_score": 0.0,
+                    "action_note": "",
+                    "summary": "",
+                    "passed_models": [],
+                    "key_metrics": {},
+                }
+            ],
+            "research": [
+                {"ticker": "AAA.L", "name": "Alpha", "research_verdict": "accumulate"},
+            ],
+        },
+        compact=True,
+    )
+    refresh_dashboard_bundle(bundle_path, output_dir=tmp_path / "output")
+    assert getattr(install_gap_fill_peer_manifest_scope_guard, "_installed", False) is True
