@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-20T11:43:11.296231+00:00",
+  "compiled_at": "2026-12-20T14:13:32.600481+00:00",
   "run_at": null,
-  "task_count": 379,
+  "task_count": 381,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -1198,7 +1198,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "open"
+      "status": "pr_open",
+      "result_path": "output/engineering_result_eng-20261220-03.md",
+      "branch_name": "cursor/eng-20261220-03-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-20T13:59:28.879211+00:00"
     },
     {
       "id": "eng-20261220-04",
@@ -1244,7 +1248,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "open"
+      "status": "pr_open",
+      "branch_name": "cursor/eng-20261220-04-1de3",
+      "pr_number": 1634,
+      "no_diff_count": 0,
+      "completed_at": "2026-12-20T13:45:22.407606+00:00"
     },
     {
       "id": "eng-20261210-01",
@@ -6959,6 +6967,42 @@
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
     },
     {
+      "id": "eng-20261220-08",
+      "area": "ingest",
+      "title": "Finding family 815d94815b887451: Dashboard bundle is stale",
+      "summary": "data defect for Dashboard bundle is stale. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "815d94815b887451",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261219-14",
       "area": "ingest",
       "title": "Finding family d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier",
@@ -6992,11 +7036,14 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "pr_open",
+      "status": "merged",
       "result_path": "output/engineering_result_eng-20261219-14.md",
       "branch_name": "cursor/eng-20261219-14-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-19T13:53:17.844666+00:00"
+      "completed_at": "2026-12-19T13:53:17.844666+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1630",
+      "pr_number": 1630,
+      "merged_at": "2026-12-20T13:45:19.040813+00:00"
     },
     {
       "id": "eng-20261219-13",
@@ -7284,11 +7331,14 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "pr_open",
+      "status": "merged",
       "result_path": "output/engineering_result_eng-20261219-07.md",
       "branch_name": "cursor/eng-20261219-07-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-19T13:52:39.391583+00:00"
+      "completed_at": "2026-12-19T13:52:39.391583+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1629",
+      "pr_number": 1629,
+      "merged_at": "2026-12-20T13:45:20.823021+00:00"
     },
     {
       "id": "eng-20261219-06",
@@ -19916,6 +19966,53 @@
       "merged_at": "2026-10-02T10:55:17.370432+00:00"
     },
     {
+      "id": "eng-20261220-09",
+      "area": "ingest",
+      "title": "Hunt fetchable IR source for parked hang_seng leftover 0027.HK",
+      "summary": "Library market hang_seng (Hang Seng) parked 0027.HK after ingest avenues were exhausted (unfetchable_iwb). Look at this one ticker only: if a fetchable IR or statutory filing URL exists, add an allowlist entry and a regression test. If nothing fetchable exists, record a PARKED_SOURCE_HUNTER_SKIP reason in tests/test_research_filings.py — do not invent URLs. auto_merge is off; this task is priority=low so it sits at the back of the engineering queue. Revisit when: New 10-K/10-Q (or equivalent sta",
+      "priority": "low",
+      "priority_score": 12.0,
+      "source": "parked_source_hunter",
+      "evidence": {
+        "market_id": "hang_seng",
+        "library_market": "hang_seng",
+        "hunter_market_id": "hang_seng",
+        "hunter_ticker": "0027.HK",
+        "parked_reason": "unfetchable_iwb",
+        "parked_revisit_when": "New 10-K/10-Q (or equivalent statutory report) is indexed, or an IR allowlist body lands for the leftover rows",
+        "universe": "library",
+        "doc": "docs/ops/library-ingest-escalation.md"
+      },
+      "acceptance_criteria": [
+        "Inspect IR / exchange sources for 0027.HK only — do not invent URLs",
+        "If a fetchable statutory/IR body exists, add allowlist + regression test",
+        "If none exists, add PARKED_SOURCE_HUNTER_SKIP with a one-line reason",
+        "No change to live FTSE 350 ingest path, blocked_paths, or paper-fund"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
+    },
+    {
       "id": "eng-20261214-01",
       "area": "ingest",
       "title": "Hunt fetchable IR source for parked aim leftover ASY.L",
@@ -24584,8 +24681,8 @@
     "resumed_at": "2026-12-10T04:12:34.861864+00:00"
   },
   "queue_clearing": {
-    "attention_parked_count": 1,
-    "evaluated_at": "2026-12-20T02:39:05.836460+00:00",
+    "attention_parked_count": 2,
+    "evaluated_at": "2026-12-20T13:45:26.890658+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -24593,5 +24690,9 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "generated_at": "2026-12-20T11:43:11.296231+00:00"
+  "generated_at": "2026-12-20T13:37:54.516377+00:00",
+  "data_self_heal_compiled": true,
+  "micro_compile_source": "parked_source_hunter",
+  "library_market_id": "hang_seng",
+  "hunter_ticker": "0027.HK"
 }
