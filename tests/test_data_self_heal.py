@@ -653,6 +653,7 @@ def test_config_defaults_match_the_committed_file():
 
 
 def test_dashboard_and_checklist_name_the_loop():
+    # Activity-log human row merged into weekday-daily-hub-glance (2026-12 checklist cleanup).
     app = Path("docs/app.js").read_text(encoding="utf-8")
     assert '["self_heal_log", "data/self_heal_log.json"]' in app
     assert "function renderDataSelfHealPanel(" in app
