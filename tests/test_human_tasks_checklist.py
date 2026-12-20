@@ -125,7 +125,9 @@ def test_weekday_parked_backlog_quiet_auto_ack_policy():
 def test_version_review_reads_post_sale_notes():
     payload = load_human_tasks_checklist()
     tasks = [task for section in payload["sections"] for task in section["tasks"]]
-    row = next(task for task in tasks if task["id"] == "adhoc-strategy-version-review")
+    row = next(
+        task for task in tasks if task["id"] == "adhoc-strategy-version-review-generated-pack"
+    )
     assert row["automated"] is False
     summary = row["summary"]
     assert "strategy_book_post_sale_notes.json" in summary

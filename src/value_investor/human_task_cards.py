@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from value_investor.cohort_selection_fitness import MIN_SCORE_GAP_FOR_PRIOR
+from value_investor.complete_names import COLD_STORE_TITLE, ESCALATION_TITLE
 from value_investor.experiment_acks import apply_ack_to_experiment
 from value_investor.experiment_acks import load_acks as load_experiment_acks
 from value_investor.human_task_acks import (
@@ -23,7 +24,11 @@ from value_investor.human_task_acks import (
     record_human_task_ack,
 )
 from value_investor.human_tasks_checklist import doc_url_for_task, load_human_tasks_checklist
+from value_investor.ingest_post_run_review import AUTHORISATION_TITLE
+from value_investor.project_traffic import STALE_OPEN_PR_FINDING_TITLE
 from value_investor.storage import read_json, write_json
+from value_investor.strategy_book_demo_mirror import TITLE_CASH_SHORT, TITLE_RESET_SUSPECTED
+from value_investor.strategy_book_review_pack import FINDING_DUE_TITLE
 
 BOARD_FILENAME = "human_tasks_board.json"
 DEFAULT_DATA_DIR = Path("docs/data")
@@ -37,6 +42,29 @@ SHADOW_ENDURANCE_TASK_ID = "sunday-shadow-endurance"
 
 # Observe-only residual triage after recover-queue — auto-ack when queue is quiet.
 PARKED_BACKLOG_CLEAR_TASK_ID = "weekday-engineering-parked-backlog-clear"
+
+# Surface on the Human tasks board only when the matching ops-monitor finding is open
+# (or store signal below). Quiet tasks stay in the checklist/runbook but are omitted
+# from board + Daily hub (`dormant_task_ids`).
+# Titles must match ops-monitor emitters — use each module's constant (see
+# tests/test_finding_gated_human_tasks.py).
+FINDING_GATED_TASK_TITLES: dict[str, tuple[str, ...]] = {
+    "adhoc-cold-store-retention": (COLD_STORE_TITLE,),
+    "adhoc-data-pillar-escalated-target": (ESCALATION_TITLE,),
+    "adhoc-t212-demo-cash-top-up": (TITLE_CASH_SHORT,),
+    "adhoc-t212-demo-new-period": (TITLE_RESET_SUSPECTED,),
+    "adhoc-stale-open-pr-rebase": (STALE_OPEN_PR_FINDING_TITLE,),
+    "weekday-ingest-post-run-authorise": (AUTHORISATION_TITLE,),
+    "adhoc-strategy-version-review-generated-pack": (FINDING_DUE_TITLE,),
+}
+STEP_5_5_DECISION_TASK_ID = "adhoc-strategy-book-step-5-5-decision"
+
+# Package M lifecycle queues — auto-ack when active_count is zero.
+LIFECYCLE_QUEUE_TASKS: dict[str, tuple[str, str]] = {
+    "sunday-post-sale-reviews": ("post_sale_review_queue.json", "active_count"),
+    "sunday-entry-blind-reviews": ("entry_blind_review_queue.json", "active_count"),
+    "sunday-entry-revisit-reviews": ("entry_revisit_review_queue.json", "active_count"),
+}
 
 # Fail closes the promote/knob path — never counts as Sunday "do now" urgency.
 _SHADOW_FAIL_KINDS = frozenset({"calibration_shadow", "exclusion_shadow"})
@@ -366,6 +394,143 @@ def _market_rows(status: dict[str, Any]) -> list[dict[str, Any]]:
     return []
 
 
+def proof_forward_all_bars_met(proof: dict[str, Any] | None) -> bool:
+    """Step 5.5 gate: ``forward.all_bars_met`` when the forward block is present.
+
+    ``strategy_book_proof.build_proof_board`` also writes top-level ``all_bars_met``
+    as ``forward.all_bars_met and seal_ok``. Checklist wording uses the forward
+    block; fall back to top-level only when ``forward`` is missing.
+    """
+    proof = _as_dict(proof)
+    forward = _as_dict(proof.get("forward"))
+    if forward:
+        return bool(forward.get("all_bars_met"))
+    return bool(proof.get("all_bars_met"))
+
+
+def _ops_finding_active(data_dir: Path, *titles: str) -> bool:
+    """True when ops_status has a non-fixed finding with an exact title match."""
+    if not titles:
+        return False
+    want = {str(t).strip().lower() for t in titles if str(t).strip()}
+    status = _read(data_dir, "ops_status.json")
+    for row in status.get("findings") or []:
+        if not isinstance(row, dict) or row.get("fixed"):
+            continue
+        title = str(row.get("title") or "").strip().lower()
+        if title in want:
+            return True
+    return False
+
+
+def task_board_surface(task_id: str, data_dir: Path) -> bool:
+    """Whether a checklist human task should appear on the dashboard board now."""
+    tid = str(task_id or "").strip()
+    if tid == STEP_5_5_DECISION_TASK_ID:
+        proof = _read(data_dir, "strategy_book_proof_board.json")
+        return proof_forward_all_bars_met(proof)
+    titles = FINDING_GATED_TASK_TITLES.get(tid)
+    if titles:
+        if tid == "weekday-ingest-post-run-authorise":
+            review = _read(data_dir, "ingest_post_run_review.json")
+            auth = review.get("authorisation") or review.get("pending_authorisation")
+            if isinstance(auth, list) and auth:
+                return True
+        return _ops_finding_active(data_dir, *titles)
+    return True
+
+
+def lifecycle_queue_ack_sufficient(
+    payload: dict[str, Any] | None, *, count_key: str = "active_count"
+) -> dict[str, Any]:
+    payload = _as_dict(payload)
+    try:
+        active = int(payload.get(count_key) or 0)
+    except (TypeError, ValueError):
+        active = 0
+    ack_sufficient = active == 0
+    return {
+        "ack_sufficient": ack_sufficient,
+        "active_count": active,
+        "reason": "empty_active_queue" if ack_sufficient else "active_cards_pending",
+    }
+
+
+def apply_lifecycle_queue_observe_auto_ack(
+    data_dir: Path, *, task_id: str, store_name: str, count_key: str = "active_count"
+) -> dict[str, Any] | None:
+    """Auto-ack observe-only when a Package M queue has zero active cards."""
+    data_dir = Path(data_dir)
+    payload = _read(data_dir, store_name)
+    if not payload:
+        return None
+    status = lifecycle_queue_ack_sufficient(payload, count_key=count_key)
+    if not status.get("ack_sufficient"):
+        return None
+    analysis = _analysis_for_task(task_id, data_dir)
+    fingerprint = str(analysis.get("fingerprint") or "").strip()
+    if not fingerprint:
+        return None
+    store = load_human_task_acks(data_dir)
+    existing = matching_ack(store, task_id=task_id)
+    if existing:
+        decision = str(existing.get("decision") or "").strip()
+        if decision == "approve":
+            return None
+        if (
+            decision == "ack_observe"
+            and str(existing.get("finding_fingerprint") or "").strip() == fingerprint
+        ):
+            return None
+    return record_human_task_ack(
+        data_dir,
+        task_id=task_id,
+        decision="ack_observe",
+        note=(f"Auto-ack observe-only: {store_name} {count_key}=0 (no active lifecycle cards)."),
+        finding_fingerprint=fingerprint,
+        source="board_auto_quiet_lifecycle_queue",
+        acked_by="system",
+    )
+
+
+def _shard_epoch0_analysis(data_dir: Path) -> dict[str, Any]:
+    status = _read(data_dir, "market_status.json")
+    admitted = _admitted_market_rows(status)
+    bullets: list[str] = []
+    snap: list[dict[str, Any]] = []
+    for row in admitted[:8]:
+        mid = str(row.get("market_id") or "?")
+        epoch0 = _as_dict(row.get("epoch0"))
+        learning = _as_dict(row.get("learning"))
+        ai = epoch0.get("ai_judgment")
+        knob = epoch0.get("knob_apply")
+        phase = learning.get("current_phase")
+        holdings = epoch0.get("holdings")
+        bullets.append(
+            _bullet(
+                f"{mid}: phase={phase if phase is not None else '—'} "
+                f"ai={ai} knob={knob} holdings={holdings if holdings is not None else '—'}"
+            )
+        )
+        snap.append(
+            {
+                "id": mid,
+                "ai": ai,
+                "knob": knob,
+                "acted": epoch0.get("acted"),
+                "phase": phase,
+                "blockers": learning.get("blockers"),
+            }
+        )
+    return {
+        "headline_suffix": f"shard epoch-0 · {len(admitted)} admitted",
+        "bullets": bullets,
+        "snap": snap,
+        "updated_at": status.get("generated_at") or status.get("updated_at"),
+        "source_keys": ["market_status"],
+    }
+
+
 def _admitted_market_rows(status: dict[str, Any]) -> list[dict[str, Any]]:
     admitted_ids = {
         str(mid).strip() for mid in (status.get("admitted_markets") or []) if str(mid or "").strip()
@@ -580,71 +745,169 @@ def _analysis_for_task(task_id: str, data_dir: Path) -> dict[str, Any]:
             "source_keys": ["phase_c_readiness"],
         }
 
-    if tid in {"sunday-shard-epoch0-watch", "sunday-buy-cross-archive"}:
-        if tid == "sunday-buy-cross-archive":
-            payload = _read(data_dir, "buy_cross_archive_review.json")
-            bullets = []
-            if payload.get("summary"):
-                bullets.append(_bullet(str(payload.get("summary"))[:280]))
-            for key in ("cross_vs_level", "week_0_cash", "never_entered"):
-                if payload.get(key) is not None:
-                    bullets.append(_bullet(f"{key}: {payload.get(key)}"))
-            fp = _fingerprint(
-                {
-                    "summary": payload.get("summary"),
-                    "cross_vs_level": payload.get("cross_vs_level"),
-                    "week_0_cash": payload.get("week_0_cash"),
-                    "never_entered": payload.get("never_entered"),
-                }
-            )
-            return {
-                "headline": "Buy-cross archive review",
-                "updated_at": payload.get("generated_at") or payload.get("updated_at"),
-                "fingerprint": fp,
-                "bullets": [b for b in bullets if b][:8],
-                "source_keys": ["buy_cross_archive_review"],
-            }
-        # shard epoch-0 watch — market_status admitted books (markets is a list)
-        status = _read(data_dir, "market_status.json")
-        admitted = _admitted_market_rows(status)
-        bullets = []
-        snap: list[dict[str, Any]] = []
-        for row in admitted[:12]:
-            mid = str(row.get("market_id") or "?")
-            epoch0 = _as_dict(row.get("epoch0"))
-            learning = _as_dict(row.get("learning"))
-            ai = epoch0.get("ai_judgment")
-            knob = epoch0.get("knob_apply")
-            phase = learning.get("current_phase")
-            holdings = epoch0.get("holdings")
-            bullets.append(
-                _bullet(
-                    f"{mid}: phase={phase if phase is not None else '—'} "
-                    f"ai={ai} knob={knob} holdings={holdings if holdings is not None else '—'}"
-                )
-            )
-            snap.append(
-                {
-                    "id": mid,
-                    "ai": ai,
-                    "knob": knob,
-                    "acted": epoch0.get("acted"),
-                    "phase": phase,
-                    "blockers": learning.get("blockers"),
-                }
-            )
+    if tid in LIFECYCLE_QUEUE_TASKS:
+        store_name, count_key = LIFECYCLE_QUEUE_TASKS[tid]
+        payload = _read(data_dir, store_name)
+        status = lifecycle_queue_ack_sufficient(payload, count_key=count_key)
+        active = int(status.get("active_count") or 0)
+        bullets = [
+            _bullet(f"Active uncommented cards: {active}"),
+            _bullet(
+                "Quiet queue — observe Acknowledge is sufficient when active_count=0."
+                if status.get("ack_sufficient")
+                else "Work Lifecycle tab cards before ack."
+            ),
+        ]
+        fp = _fingerprint({count_key: active, "store": store_name})
+        headline = (
+            "Lifecycle queue · quiet (auto-ackable)"
+            if status.get("ack_sufficient")
+            else f"Lifecycle queue · {active} active"
+        )
+        return {
+            "headline": headline,
+            "updated_at": payload.get("generated_at") or payload.get("updated_at"),
+            "fingerprint": fp,
+            "bullets": [b for b in bullets if b][:8],
+            "source_keys": [store_name.replace(".json", "")],
+            "ack_sufficient": bool(status.get("ack_sufficient")),
+            "auto_ackable": bool(status.get("ack_sufficient")),
+            "lifecycle_queue_status": status,
+        }
+
+    if tid == "adhoc-cold-store-retention":
+        ops_hit = _ops_finding_active(data_dir, *FINDING_GATED_TASK_TITLES.get(tid, ()))
+        bullets = [_bullet(f"ops finding active: {ops_hit}")]
+        fp = _fingerprint({"active": ops_hit})
+        return {
+            "headline": "Cold-store retention failure" if ops_hit else "Cold store quiet",
+            "updated_at": _read(data_dir, "ops_status.json").get("run_at"),
+            "fingerprint": fp,
+            "bullets": bullets,
+            "source_keys": ["ops_status"],
+        }
+
+    if tid == "adhoc-data-pillar-escalated-target":
+        ops_hit = _ops_finding_active(data_dir, *FINDING_GATED_TASK_TITLES.get(tid, ()))
+        bullets = [_bullet(f"escalation finding active: {ops_hit}")]
+        fp = _fingerprint({"active": ops_hit})
+        return {
+            "headline": "Data pillar escalation needs decision" if ops_hit else "No escalation",
+            "updated_at": _read(data_dir, "ops_status.json").get("run_at"),
+            "fingerprint": fp,
+            "bullets": bullets,
+            "source_keys": ["ops_status"],
+        }
+
+    if tid in {"adhoc-t212-demo-cash-top-up", "adhoc-t212-demo-new-period"}:
+        titles = FINDING_GATED_TASK_TITLES.get(tid, ())
+        ops_hit = _ops_finding_active(data_dir, *titles)
+        bullets = [_bullet(f"ops finding active: {ops_hit}")]
+        fp = _fingerprint({"active": ops_hit, "task": tid})
+        return {
+            "headline": titles[0] if ops_hit and titles else "Demo mirror quiet",
+            "updated_at": _read(data_dir, "ops_status.json").get("run_at"),
+            "fingerprint": fp,
+            "bullets": bullets,
+            "source_keys": ["ops_status", "strategy_book_demo_ledger"],
+        }
+
+    if tid == "adhoc-stale-open-pr-rebase":
+        ops_hit = _ops_finding_active(data_dir, *FINDING_GATED_TASK_TITLES.get(tid, ()))
+        traffic = _read(data_dir, "project_traffic.json")
+        bullets = [_bullet(f"ops finding active: {ops_hit}")]
+        if traffic.get("stale_open_prs"):
+            bullets.append(_bullet(f"stale_open_prs: {traffic.get('stale_open_prs')}"))
+        fp = _fingerprint({"active": ops_hit})
+        return {
+            "headline": "Open PR conflicts with main" if ops_hit else "No stale PR conflicts",
+            "updated_at": traffic.get("generated_at") or traffic.get("updated_at"),
+            "fingerprint": fp,
+            "bullets": bullets,
+            "source_keys": ["ops_status", "project_traffic"],
+        }
+
+    if tid == "weekday-ingest-post-run-authorise":
+        review = _read(data_dir, "ingest_post_run_review.json")
+        auth = review.get("authorisation") or []
+        ops_hit = _ops_finding_active(data_dir, *FINDING_GATED_TASK_TITLES.get(tid, ()))
+        bullets = [
+            _bullet(f"pending authorisation batches: {len(auth) if isinstance(auth, list) else 0}"),
+            _bullet(f"ops finding active: {ops_hit}"),
+        ]
+        fp = _fingerprint({"n_auth": len(auth) if isinstance(auth, list) else 0, "ops": ops_hit})
+        return {
+            "headline": "Ingest review needs authorisation"
+            if ops_hit or auth
+            else "Ingest auth quiet",
+            "updated_at": review.get("updated_at") or review.get("generated_at"),
+            "fingerprint": fp,
+            "bullets": bullets,
+            "source_keys": ["ingest_post_run_review"],
+        }
+
+    if tid == STEP_5_5_DECISION_TASK_ID:
+        proof = _read(data_dir, "strategy_book_proof_board.json")
+        forward = _as_dict(proof.get("forward"))
+        forward_met = proof_forward_all_bars_met(proof)
+        bullets = [
+            _bullet(f"forward.all_bars_met: {forward.get('all_bars_met')}"),
+            _bullet(f"top-level all_bars_met: {proof.get('all_bars_met')} (forward ∧ seal_ok)"),
+            _bullet(f"forward verdict: {forward.get('verdict') or proof.get('verdict') or '—'}"),
+        ]
         fp = _fingerprint(
             {
-                "admitted": sorted(str(x) for x in (status.get("admitted_markets") or [])),
-                "snap": snap,
+                "forward_all_bars_met": forward.get("all_bars_met"),
+                "top_all_bars_met": proof.get("all_bars_met"),
+                "verdict": forward.get("verdict"),
             }
         )
         return {
-            "headline": f"Admitted shard epoch-0 watch · {len(admitted)}",
-            "updated_at": status.get("generated_at") or status.get("updated_at"),
+            "headline": "Step 5.5 decision gate open" if forward_met else "Proof bars not all met",
+            "updated_at": proof.get("generated_at"),
+            "fingerprint": fp,
+            "bullets": bullets,
+            "source_keys": ["strategy_book_proof_board"],
+        }
+
+    if tid == "adhoc-strategy-version-review-generated-pack":
+        pack = _read(data_dir, "strategy_book_review_pack.json")
+        ops_hit = _ops_finding_active(data_dir, *FINDING_GATED_TASK_TITLES.get(tid, ()))
+        bullets = [
+            _bullet(f"version review due finding: {ops_hit}"),
+            _bullet(f"pack registration: {pack.get('registration_id') or '—'}"),
+        ]
+        fp = _fingerprint({"due": ops_hit, "pack_id": pack.get("review_id") or pack.get("id")})
+        return {
+            "headline": "Strategy book version review due" if ops_hit else "No version review due",
+            "updated_at": pack.get("generated_at") or pack.get("updated_at"),
+            "fingerprint": fp,
+            "bullets": bullets,
+            "source_keys": ["strategy_book_review_pack"],
+        }
+
+    if tid == "sunday-buy-cross-archive":
+        payload = _read(data_dir, "buy_cross_archive_review.json")
+        bullets = []
+        if payload.get("summary"):
+            bullets.append(_bullet(str(payload.get("summary"))[:280]))
+        for key in ("cross_vs_level", "week_0_cash", "never_entered"):
+            if payload.get(key) is not None:
+                bullets.append(_bullet(f"{key}: {payload.get(key)}"))
+        fp = _fingerprint(
+            {
+                "summary": payload.get("summary"),
+                "cross_vs_level": payload.get("cross_vs_level"),
+                "week_0_cash": payload.get("week_0_cash"),
+                "never_entered": payload.get("never_entered"),
+            }
+        )
+        return {
+            "headline": "Buy-cross archive review",
+            "updated_at": payload.get("generated_at") or payload.get("updated_at"),
             "fingerprint": fp,
             "bullets": [b for b in bullets if b][:8],
-            "source_keys": ["market_status"],
+            "source_keys": ["buy_cross_archive_review"],
         }
 
     if tid == KNOB_PRIORS_REVIEW_TASK_ID:
@@ -794,6 +1057,7 @@ def _analysis_for_task(task_id: str, data_dir: Path) -> dict[str, Any]:
 
     if tid == "sunday-assessment-scoreboard":
         board = _read(data_dir, "assessment_scoreboard.json")
+        shard = _shard_epoch0_analysis(data_dir)
         rows = [r for r in board.get("tracks") or [] if isinstance(r, dict)]
         primary = next((r for r in rows if r.get("role") == "primary"), {})
         stats = _as_dict(primary.get("statistics"))
@@ -835,6 +1099,9 @@ def _analysis_for_task(task_id: str, data_dir: Path) -> dict[str, Any]:
                     )
                 )
             )
+        bullets.append(_bullet(f"Fork watch ({shard['headline_suffix']}) — nest under this read"))
+        for shard_b in shard.get("bullets") or []:
+            bullets.append(shard_b)
         fp = _fingerprint(
             {
                 "primary": board.get("primary_track"),
@@ -846,14 +1113,16 @@ def _analysis_for_task(task_id: str, data_dir: Path) -> dict[str, Any]:
                     for t in twins
                 ],
                 "policies": [p.get("id") for p in policies],
+                "shard_snap": shard.get("snap"),
             }
         )
+        source_keys = ["assessment_scoreboard", *list(shard.get("source_keys") or [])]
         return {
             "headline": f"Assessment scoreboard · primary {stats.get('verdict') or 'not scored'}",
-            "updated_at": board.get("generated_at"),
+            "updated_at": board.get("generated_at") or shard.get("updated_at"),
             "fingerprint": fp,
-            "bullets": [b for b in bullets if b][:8],
-            "source_keys": ["assessment_scoreboard"],
+            "bullets": [b for b in bullets if b][:12],
+            "source_keys": source_keys,
         }
 
     if tid == "sunday-entry-dca-cadence":
@@ -923,10 +1192,8 @@ def _analysis_for_task(task_id: str, data_dir: Path) -> dict[str, Any]:
             "source_keys": ["paper_learning_review"],
         }
 
-    if tid in {"sunday-analysis-tasks", "sunday-triage-plr-director-tasks"}:
-        path = (
-            "analysis_tasks.json" if tid == "sunday-analysis-tasks" else "paper_learning_tasks.json"
-        )
+    if tid == "sunday-analysis-tasks":
+        path = "analysis_tasks.json"
         payload = _read(data_dir, path)
         tasks = [
             t for t in (payload.get("tasks") or payload.get("items") or []) if isinstance(t, dict)
@@ -952,12 +1219,34 @@ def _analysis_for_task(task_id: str, data_dir: Path) -> dict[str, Any]:
 
     if tid == "monthly-horizon-scan":
         scan = _read(data_dir, "horizon_scan.json")
+        pr_fix = _read(data_dir, "pr_fix_occasions.json")
+        usage = _read(data_dir, "agent_usage_weekly.json")
+        occasions = pr_fix.get("occasions") or []
+        common = _as_dict(pr_fix.get("common_issues"))
+        by_reason = common.get("by_reason") or common.get("failures") or []
+        top_reason = by_reason[0] if isinstance(by_reason, list) and by_reason else {}
         bullets = [
             _bullet(
                 f"Open fragments: {scan.get('open_fragment_count') or scan.get('open_count') or '—'}"
             ),
             _bullet(f"Suggested promotes: {scan.get('promote_count') or '—'}"),
+            _bullet(
+                "Monthly ops hygiene: triage deferred ideas via ftse-defer; "
+                "review PR fix common issues; calibrate token_usage_weekly_warning_raw_usd "
+                "when measuring mode ends."
+            ),
+            _bullet(f"PR fix occasions logged: {len(occasions)}"),
         ]
+        if top_reason:
+            bullets.append(
+                _bullet(
+                    f"Top PR fix reason: {top_reason.get('failure_reason') or top_reason} "
+                    f"(count {top_reason.get('count', '—')})"
+                )
+            )
+        week_raw = usage.get("week_raw_usd") or usage.get("raw_usd")
+        if week_raw is not None:
+            bullets.append(_bullet(f"Latest week raw USD (usage shard): {week_raw}"))
         if scan.get("summary"):
             bullets.append(_bullet(str(scan.get("summary"))[:280]))
         fp = _fingerprint(
@@ -965,14 +1254,20 @@ def _analysis_for_task(task_id: str, data_dir: Path) -> dict[str, Any]:
                 "open": scan.get("open_fragment_count") or scan.get("open_count"),
                 "promote": scan.get("promote_count"),
                 "summary": scan.get("summary"),
+                "pr_occasions": len(occasions),
+                "top_reason": top_reason.get("failure_reason")
+                if isinstance(top_reason, dict)
+                else top_reason,
             }
         )
         return {
-            "headline": "Horizon scan + deferred fragments",
-            "updated_at": scan.get("generated_at") or scan.get("updated_at"),
+            "headline": "Horizon scan + monthly ops hygiene",
+            "updated_at": scan.get("generated_at")
+            or scan.get("updated_at")
+            or pr_fix.get("updated_at"),
             "fingerprint": fp,
-            "bullets": [b for b in bullets if b][:8],
-            "source_keys": ["horizon_scan"],
+            "bullets": [b for b in bullets if b][:10],
+            "source_keys": ["horizon_scan", "pr_fix_occasions", "agent_usage_weekly"],
         }
 
     if tid == "monthly-cycle-budget-surplus":
@@ -993,40 +1288,6 @@ def _analysis_for_task(task_id: str, data_dir: Path) -> dict[str, Any]:
             "fingerprint": fp,
             "bullets": [b for b in bullets if b][:8],
             "source_keys": ["cycle_budget_surplus"],
-        }
-
-    if tid == "monthly-pr-fix-common-issues":
-        occasions = _read(data_dir, "pr_fix_occasions.json")
-        digest = _read(data_dir, "project_traffic_digest.json")
-        common = _as_dict(occasions.get("common_issues") or digest.get("pr_fix_common_issues"))
-        top = common.get("by_reason") or common.get("reasons") or common.get("top") or []
-        bullets = [_bullet(f"Occasions logged: {len(occasions.get('occasions') or [])}")]
-        top_snap: list[dict[str, Any]] = []
-        if isinstance(top, list):
-            for row in top[:5]:
-                if isinstance(row, dict):
-                    reason = row.get("failure_reason") or row.get("reason") or row.get("key") or "?"
-                    bullets.append(_bullet(f"{reason}: {row.get('count')}"))
-                    top_snap.append({"r": reason, "c": row.get("count")})
-                else:
-                    bullets.append(_bullet(str(row)))
-                    top_snap.append({"r": str(row)})
-        elif isinstance(top, dict):
-            for key, val in list(top.items())[:5]:
-                bullets.append(_bullet(f"{key}: {val}"))
-                top_snap.append({"r": key, "c": val})
-        fp = _fingerprint(
-            {
-                "n": len(occasions.get("occasions") or []),
-                "top": top_snap,
-            }
-        )
-        return {
-            "headline": "PR fix common issues",
-            "updated_at": occasions.get("updated_at") or digest.get("generated_at"),
-            "fingerprint": fp,
-            "bullets": [b for b in bullets if b][:8],
-            "source_keys": ["pr_fix_occasions", "project_traffic_digest"],
         }
 
     if tid == "adhoc-review-ingest-deviations":
@@ -1053,27 +1314,6 @@ def _analysis_for_task(task_id: str, data_dir: Path) -> dict[str, Any]:
             "fingerprint": fp,
             "bullets": [b for b in bullets if b][:8],
             "source_keys": ["ingest_deviations"],
-        }
-
-    if tid == "quarterly-deferred-review":
-        # deferred-review.md is generated; horizon_tasks may hold promotes
-        tasks = _read(data_dir, "horizon_tasks.json")
-        items = [t for t in (tasks.get("tasks") or tasks.get("items") or []) if isinstance(t, dict)]
-        bullets = [_bullet(f"Horizon/deferred triage items: {len(items)}")]
-        for row in items[:5]:
-            bullets.append(_bullet(f"{row.get('id')}: {row.get('title') or row.get('status')}"))
-        fp = _fingerprint(
-            {
-                "n": len(items),
-                "ids": [str(t.get("id")) for t in items[:10]],
-            }
-        )
-        return {
-            "headline": "Deferred ideas review",
-            "updated_at": tasks.get("updated_at") or tasks.get("generated_at"),
-            "fingerprint": fp,
-            "bullets": [b for b in bullets if b][:8],
-            "source_keys": ["horizon_tasks"],
         }
 
     # Generic fallback — checklist summary only
@@ -1108,6 +1348,7 @@ def build_human_tasks_board(
     repo_docs_base = str(checklist.get("repo_docs_base") or "")
     human_rows: list[dict[str, Any]] = []
     automated_rows: list[dict[str, Any]] = []
+    dormant_task_ids: list[str] = []
 
     for section in checklist.get("sections") or []:
         if not isinstance(section, dict):
@@ -1117,6 +1358,9 @@ def build_human_tasks_board(
                 continue
             task_id = str(task.get("id") or "").strip()
             if not task_id:
+                continue
+            if not task.get("automated") and not task_board_surface(task_id, data_dir):
+                dormant_task_ids.append(task_id)
                 continue
             analysis = _analysis_for_task(task_id, data_dir)
             fingerprint = str(analysis.get("fingerprint") or "")
@@ -1180,6 +1424,7 @@ def build_human_tasks_board(
         "acked": sum(1 for r in ordered if r.get("sort_bucket") == "acked"),
         "automated": len(automated_rows),
         "human": len(ordered),
+        "dormant": len(dormant_task_ids),
     }
     return {
         "schema_version": 1,
@@ -1190,6 +1435,7 @@ def build_human_tasks_board(
         "repo_docs_base": repo_docs_base,
         "checklist_updated_at": checklist.get("updated_at"),
         "counts": counts,
+        "dormant_task_ids": sorted(dormant_task_ids),
         "tasks": ordered,
         "automated_tasks": automated_rows,
     }
@@ -1213,6 +1459,10 @@ def write_human_tasks_board(
     # queue_clearing pause, ack the residual triage card (no list-parked work).
     # Never unparks / cancels / resumes dispatch.
     apply_parked_backlog_observe_auto_ack(data_dir)
+    for lifecycle_tid, (store_name, count_key) in LIFECYCLE_QUEUE_TASKS.items():
+        apply_lifecycle_queue_observe_auto_ack(
+            data_dir, task_id=lifecycle_tid, store_name=store_name, count_key=count_key
+        )
     board = build_human_tasks_board(data_dir=data_dir, checklist_path=checklist_path)
     dest = data_dir / BOARD_FILENAME
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -1235,4 +1485,11 @@ __all__ = [
     "PARKED_BACKLOG_CLEAR_TASK_ID",
     "apply_parked_backlog_observe_auto_ack",
     "parked_backlog_ack_sufficient",
+    "FINDING_GATED_TASK_TITLES",
+    "LIFECYCLE_QUEUE_TASKS",
+    "STEP_5_5_DECISION_TASK_ID",
+    "task_board_surface",
+    "proof_forward_all_bars_met",
+    "lifecycle_queue_ack_sufficient",
+    "apply_lifecycle_queue_observe_auto_ack",
 ]

@@ -801,11 +801,11 @@ def test_candidate_rows_reject_a_score(tmp_path: Path) -> None:
 def test_human_task_covers_forward_live_and_spend() -> None:
     payload = json.loads(Path("docs/human_tasks_checklist.json").read_text(encoding="utf-8"))
     tasks = [task for section in payload["sections"] for task in section["tasks"]]
-    row = next(task for task in tasks if task["id"] == "adhoc-strategy-book-memo-spend")
-    assert row["doc_path"] == "docs/ops/strategy-book-observe.md"
-    assert row["doc_anchor"] == "go-live"
-    assert "forward_live" in row["summary"]
-    assert "spend_enabled" in row["summary"]
+    row = next(
+        task for task in tasks if task["id"] == "monthly-strategy-book-memo-spend-review"
+    )
+    assert "strategy_book_registration.json" in row["summary"]
+    assert "spend" in row["summary"].lower()
     assert row["automated"] is False
 
 
