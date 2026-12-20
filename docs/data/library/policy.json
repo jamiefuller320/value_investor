@@ -367,8 +367,8 @@
     "plan_monthly_usd": 20.0,
     "plan_refresh_day_of_month": 8,
     "surplus_day_before_refresh": true,
-    "estimated_spend_usd_this_cycle": 1348.42,
-    "estimated_spend_usd_this_week": 223.98,
+    "estimated_spend_usd_this_cycle": 1347.22,
+    "estimated_spend_usd_this_week": 222.78,
     "week_id": "2026-W51",
     "cycle_id": "2026-12-d8",
     "weekly_ops_cap_usd": 640.0,
@@ -581,7 +581,7 @@
       "note": "Re-live-fetch allowlist URLs from recently merged hunter tasks in the scoped library markets. Known canonical replacements are applied in filings.py; otherwise queue verify-rework or a low-priority hunter_url_repair engineering task."
     }
   },
-  "updated_at": "2026-12-20T13:56:23.582311+00:00",
+  "updated_at": "2026-12-20T14:12:12.202444+00:00",
   "ingest_parity_markets": [
     "aex",
     "aim",
@@ -593,12 +593,8 @@
     "omxs30",
     "psi20"
   ],
-  "ingest_parallel_sprint": [
-    "sp500"
-  ],
-  "ingest_parallel_sprint_2": [
-    "euro_stoxx50"
-  ],
+  "ingest_parallel_sprint": [],
+  "ingest_parallel_sprint_2": [],
   "ladder": {
     "enabled": true,
     "layers": [
@@ -1013,36 +1009,6 @@
   },
   "parallel_sprint_graduation": {
     "history": [
-      {
-        "at": "2026-11-16T13:50:07.220847+00:00",
-        "parallel_stream": 1,
-        "from_market": "sti",
-        "to_market": "asx200",
-        "stream_markets_after": [
-          "asx200"
-        ],
-        "ingest_parity_recorded": false
-      },
-      {
-        "at": "2026-11-16T16:50:14.830543+00:00",
-        "parallel_stream": 1,
-        "from_market": "asx200",
-        "to_market": "euro_stoxx50",
-        "stream_markets_after": [
-          "euro_stoxx50"
-        ],
-        "ingest_parity_recorded": false
-      },
-      {
-        "at": "2026-11-16T17:29:19.642924+00:00",
-        "parallel_stream": 1,
-        "from_market": "euro_stoxx50",
-        "to_market": "ftse_mib",
-        "stream_markets_after": [
-          "ftse_mib"
-        ],
-        "ingest_parity_recorded": false
-      },
       {
         "at": "2026-11-16T20:45:17.215972+00:00",
         "parallel_stream": 1,
@@ -2601,6 +2567,101 @@
           "run_at": "2026-12-20T08:26:59.799632+00:00",
           "shortlist_count": 11,
           "ticker_count": 50
+        }
+      },
+      {
+        "at": "2026-12-20T13:53:14.691175+00:00",
+        "parallel_stream": 1,
+        "from_market": "sp500",
+        "to_market": "hang_seng",
+        "stream_markets_after": [
+          "hang_seng"
+        ],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "sp500",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 10,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 10,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        }
+      },
+      {
+        "at": "2026-12-20T13:55:43.044785+00:00",
+        "parallel_stream": 2,
+        "from_market": "euro_stoxx50",
+        "to_market": null,
+        "stream_markets_after": [],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "euro_stoxx50",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 1,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 1,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        }
+      },
+      {
+        "at": "2026-12-20T14:12:12.201516+00:00",
+        "parallel_stream": 1,
+        "from_market": "hang_seng",
+        "to_market": null,
+        "stream_markets_after": [],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "hang_seng",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 2,
+          "thin": 1,
+          "indexed_without_body": 24,
+          "filing_gaps": 2
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 25,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": -2,
+          "thin": 0,
+          "indexed_without_body": 1,
+          "filing_gaps": -2
         }
       }
     ]
