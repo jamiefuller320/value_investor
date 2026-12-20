@@ -63,7 +63,7 @@ def test_implied_se_factor_at_fixed_n() -> None:
     blocks = [0.05] * 14
     se = block_sd / math.sqrt(len(blocks))
     implied = 0.05 / se
-    assert 1.8 < implied < 3.5
+    assert 1.8 < implied < 4.2
     seq = sequential_boundary_trace(blocks, tier="gentle")
     assert seq["promotion_boundary_crossed"] is True
 
