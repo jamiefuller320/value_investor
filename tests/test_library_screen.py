@@ -80,12 +80,22 @@ def test_run_library_screen_writes_artifacts(tmp_path: Path):
     assert (result.screen_dir / "latest_signals.csv").exists()
     assert (result.screen_dir / "latest_shortlist.csv").exists()
     assert (result.screen_dir / "latest_summary.json").exists()
+    history = sorted((result.screen_dir / "history").glob("run_*.json*"))
+    assert history, "expected a run snapshot beside the stamped signals CSV"
     signals = pd.read_csv(result.screen_dir / "latest_signals.csv")
     assert "signal" in signals.columns
     assert len(signals) == 30
     assert "investor_net_yield_isa" in signals.columns
     gap = (signals["investor_net_yield_isa"] - signals["dividend_yield"] * 0.85).abs()
     assert gap.max() < 1e-6
+    run_payload = read_json(history[-1])
+    run_buys = {
+        row["ticker"]
+        for row in run_payload.get("signals") or []
+        if row.get("signal") in ("buy", "strong_buy")
+    }
+    csv_buys = set(signals.loc[signals["signal"].isin(["buy", "strong_buy"]), "ticker"])
+    assert run_buys == csv_buys
 
 
 def test_run_library_screen_iseq20_tail_market(tmp_path: Path):
