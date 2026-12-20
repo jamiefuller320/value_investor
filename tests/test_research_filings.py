@@ -114,6 +114,7 @@ from value_investor.research.ingest import (
     ingest_research_sources,
     quarterly_cashflow_has_usable_series,
     quarterly_income_has_usable_series,
+    refresh_financials_cashflow_metrics,
     summarize_yahoo_quarterly_for_snapshot,
     sync_snapshot_fcf_screen_ttm_verification,
 )
@@ -1112,6 +1113,143 @@ def test_eng_20260927_01_fetch_backfills_ocf_when_output_cache_lacks_operating_c
     assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
     assert metrics.free_cashflow == pytest.approx(25_153_000.0)
     assert metrics.data_sources.get("operating_cashflow") == "yahoo_financials_annual"
+
+
+def test_eng_20261220_03_fetch_megp_annual_ocf_when_yahoo_info_free_cashflow_is_ttm(
+    tmp_path: Path, monkeypatch
+):
+    """Regression: quote-summary TTM ``freeCashflow`` must not block annual OCF/FCF backfill."""
+    from types import SimpleNamespace
+
+    from value_investor import fetch as fetch_mod
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_762_000.0,
+                "Free Cash Flow": 25_153_000.0,
+            },
+        },
+        "quarterly_cashflow": {
+            "2026-04-30": {
+                "Operating Cash Flow": 87_660_000.0,
+                "Free Cash Flow": 16_963_000.0,
+            }
+        },
+        "quarterly_cashflow_source": "get_cashflow(trailing)",
+        "cashflow_metrics": {
+            "operating_cashflow": 90_762_000.0,
+            "free_cashflow": 25_153_000.0,
+            "operating_cashflow_ttm": 87_660_000.0,
+            "free_cashflow_ttm": 16_963_000.0,
+        },
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+
+    class DummyTicker:
+        @property
+        def info(self):
+            return {
+                "longName": "ME Group International plc",
+                "marketCap": 2_000_000_000.0,
+                "freeCashflow": 16_963_000.0,
+            }
+
+        @property
+        def fast_info(self):
+            return SimpleNamespace(market_cap=2_000_000_000.0)
+
+        @property
+        def balance_sheet(self):
+            return None
+
+        @property
+        def income_stmt(self):
+            return None
+
+        @property
+        def cashflow(self):
+            return None
+
+        financials = pd.DataFrame()
+        quarterly_financials = None
+
+    fetch_mod.fetch_company_metrics._cashflow_fallback_installed = False  # type: ignore[attr-defined]
+    install_fetch_cashflow_fallback()
+
+    with patch.object(fetch_mod.yf, "Ticker", lambda _sym: DummyTicker()):
+        metrics = fetch_mod.fetch_company_metrics("MEGP.L")
+
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
+    assert metrics.data_sources.get("operating_cashflow") == "yahoo_financials_annual"
+    assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
+
+
+def test_eng_20261220_03_refresh_financials_cashflow_metrics_after_carry_forward():
+    """Regression: carried-forward annual OCF must land in ``cashflow_metrics`` for fetch/TTL."""
+    new_fetch = {
+        "ticker": "MEGP.L",
+        "cash_flow": {"2025": {"Free Cash Flow": 25_153_000.0}},
+        "quarterly_cashflow": {
+            "2026-04-30": {
+                "Operating Cash Flow": 87_660_000.0,
+                "Free Cash Flow": 16_963_000.0,
+            }
+        },
+        "quarterly_cashflow_source": "get_cashflow(trailing)",
+        "cashflow_metrics": {
+            "free_cashflow": 25_153_000.0,
+            "free_cashflow_ttm": 16_963_000.0,
+        },
+    }
+    previous = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_762_000.0,
+                "Free Cash Flow": 25_153_000.0,
+            }
+        },
+        "cashflow_metrics": {"operating_cashflow": 90_762_000.0, "free_cashflow": 25_153_000.0},
+    }
+    from value_investor.vendor_row_carry_forward import carry_forward_vendor_rows
+
+    merged = carry_forward_vendor_rows(previous, new_fetch)
+    assert "Operating Cash Flow" in (merged["cash_flow"].get("2025") or {})
+    assert (merged.get("cashflow_metrics") or {}).get("operating_cashflow") is None
+
+    refreshed = refresh_financials_cashflow_metrics(merged)
+    metrics = refreshed["cashflow_metrics"]
+    assert metrics["operating_cashflow"] == pytest.approx(90_762_000.0)
+    assert metrics["free_cashflow"] == pytest.approx(25_153_000.0)
+    assert metrics["operating_cashflow_ttm"] == pytest.approx(87_660_000.0)
+    assert metrics["free_cashflow_ttm"] == pytest.approx(16_963_000.0)
+
+
+def test_fetch_annual_financials_normalizes_camelcase_annual_cashflow(monkeypatch):
+    cashflow_df = pd.DataFrame(
+        {"2025": [90_762_000.0, 25_153_000.0]},
+        index=["OperatingCashFlow", "FreeCashFlow"],
+    )
+
+    class DummyTicker:
+        financials = pd.DataFrame()
+        balance_sheet = pd.DataFrame()
+        cashflow = cashflow_df
+        quarterly_financials = None
+        quarterly_cashflow = pd.DataFrame()
+
+    monkeypatch.setattr("value_investor.research.ingest.yf.Ticker", lambda _t: DummyTicker())
+    payload = fetch_annual_financials("MEGP.L")
+    latest = payload["cash_flow"]["2025"]
+    assert latest["Operating Cash Flow"] == pytest.approx(90_762_000.0)
+    assert payload["cashflow_metrics"]["operating_cashflow"] == pytest.approx(90_762_000.0)
+    assert payload["cashflow_metrics"]["free_cashflow"] == pytest.approx(25_153_000.0)
 
 
 def test_eng_20261011_03_ingest_backfills_ocf_from_cashflow_metrics_json(
