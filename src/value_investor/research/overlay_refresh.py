@@ -252,10 +252,11 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
     without that pass. Hydrate both SEC filed FCF and Yahoo ``financials_annual`` cash-flow
     here so gap-closure agents see comparable bases (L544 divergence observe lane).
     """
-    from value_investor.research import gap_fill_sources
-
-    if getattr(gap_fill_sources.prepare_gap_fill_source_pack, "_sec_companyfacts_installed", False):
+    if getattr(install_gap_fill_sec_companyfacts_refresh_hook, "_installed", False):
         return
+    install_gap_fill_sec_companyfacts_refresh_hook._installed = True  # type: ignore[attr-defined]
+
+    from value_investor.research import gap_fill_sources
 
     original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
 
@@ -319,5 +320,4 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
 
         return payload
 
-    _prepare_with_sec_companyfacts._sec_companyfacts_installed = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_sec_companyfacts
