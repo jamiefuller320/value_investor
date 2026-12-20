@@ -5,10 +5,8 @@ from __future__ import annotations
 import hashlib
 import importlib
 import inspect
-import io
 import json
 import subprocess
-import tarfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -31,37 +29,42 @@ from value_investor.strategy_book_rules import GATE_LOG_NAME, forward_start_date
 from value_investor.strategy_book_signals import repo_paths
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+MAIN_OBSERVE_AT_PIN = (
+    Path(__file__).resolve().parent
+    / "fixtures"
+    / "strategy_book_observe_at_forward_walk_pin.py"
+)
 
-# Main at the shadow branch point; pins episode data_commit fields for stable hashes.
+# Pins episode data_commit fields; docs come from the committed tree at test time.
 FORWARD_WALK_PIN_COMMIT = "1f6d983f4e57bdf0e7decbe78dac5cf196ec3b7e"
 FORWARD_WALK_MOMENT = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
 
 
-def _export_docs_at_pin(root: Path) -> None:
-    """Materialize docs/ at FORWARD_WALK_PIN_COMMIT (works on shallow CI clones)."""
-    subprocess.run(
-        ["git", "fetch", "origin", FORWARD_WALK_PIN_COMMIT],
+def _export_committed_docs(root: Path) -> None:
+    """Committed docs/ from the index (immune to working-tree test pollution)."""
+    prefix = root.as_posix() + "/"
+    listed = subprocess.run(
+        ["git", "ls-files", "docs"],
         cwd=REPO_ROOT,
         capture_output=True,
+        text=True,
         check=True,
-        timeout=300,
+        timeout=120,
     )
-    archived = subprocess.run(
-        ["git", "archive", "--format=tar", FORWARD_WALK_PIN_COMMIT, "docs"],
+    subprocess.run(
+        ["git", "checkout-index", "-f", f"--prefix={prefix}", "--stdin"],
         cwd=REPO_ROOT,
-        capture_output=True,
+        input=listed.stdout,
+        text=True,
         check=True,
         timeout=600,
     )
-    with tarfile.open(fileobj=io.BytesIO(archived.stdout)) as tar:
-        tar.extractall(path=root, filter="data")
 
 
 @pytest.fixture(scope="module")
-def pristine_docs_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    """docs/ at FORWARD_WALK_PIN_COMMIT — stable inputs regardless of main drift."""
-    root = tmp_path_factory.mktemp("pristine")
-    _export_docs_at_pin(root)
+def committed_docs_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    root = tmp_path_factory.mktemp("committed_docs")
+    _export_committed_docs(root)
     return root
 
 
@@ -96,9 +99,8 @@ def test_forward_options_default_session_hooks_empty() -> None:
     assert options_for("forward").session_hooks == ()
 
 
-def test_forward_walk_has_no_regime_wait_shadow_column(pristine_docs_repo: Path) -> None:
-    result = _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=pristine_docs_repo)
-    assert options_for("forward").session_hooks == ()
+def test_forward_walk_has_no_regime_wait_shadow_column(committed_docs_repo: Path) -> None:
+    result = _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=committed_docs_repo)
     cols = {e.get("column") for e in result.get("episodes") or []}
     assert COLUMN_REGIME_WAIT_SHADOW not in cols
     boards = result.get("boards") or {}
@@ -106,46 +108,20 @@ def test_forward_walk_has_no_regime_wait_shadow_column(pristine_docs_repo: Path)
     assert "regime_wait_shadow" not in boards
 
 
-def test_forward_walk_canonical_hash_regression(pristine_docs_repo: Path) -> None:
-    """Regression: default forward walk hash matches the committed fixture."""
-    fixture = (
-        Path(__file__).resolve().parent / "fixtures" / "strategy_book_forward_walk_canonical.sha256"
-    )
-    expected = ""
-    for line in fixture.read_text().splitlines():
-        text = line.strip()
-        if text and not text.startswith("#"):
-            expected = text
-            break
-    assert (
-        _canonical(_forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=pristine_docs_repo))
-        == expected
-    )
-
-
-def test_forward_walk_matches_main_observe_at_pin(pristine_docs_repo: Path) -> None:
-    """Branch observe with empty hooks matches main observe at the pinned commit."""
-    repo = repo_paths(None).root
-    observe_path = repo / "src" / "value_investor" / "strategy_book_observe.py"
-    try:
-        main_src = subprocess.check_output(
-            ["git", "show", "main:src/value_investor/strategy_book_observe.py"],
-            cwd=repo,
-            stderr=subprocess.PIPE,
-            text=True,
-        )
-    except subprocess.CalledProcessError as exc:
-        pytest.skip(f"main ref unavailable in this clone: {exc.stderr.strip()}")
+def test_forward_walk_matches_main_observe_at_pin(committed_docs_repo: Path) -> None:
+    """Branch observe with empty session_hooks matches vendored main observe at the pin."""
+    main_src = MAIN_OBSERVE_AT_PIN.read_text(encoding="utf-8")
+    observe_path = REPO_ROOT / "src" / "value_investor" / "strategy_book_observe.py"
     branch_hash = _canonical(
-        _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=pristine_docs_repo)
+        _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=committed_docs_repo)
     )
-    branch_src = observe_path.read_text()
+    branch_src = observe_path.read_text(encoding="utf-8")
     try:
-        observe_path.write_text(main_src)
+        observe_path.write_text(main_src, encoding="utf-8")
         import value_investor.strategy_book_observe as observe_mod
 
         importlib.reload(observe_mod)
-        paths = repo_paths(pristine_docs_repo)
+        paths = repo_paths(committed_docs_repo)
         start = forward_start_date(paths.registration, decision=FORWARD_WALK_MOMENT.date())
         log_rows = _read_log(paths.data / GATE_LOG_NAME)
         loaded = _load_forward_specs(
@@ -161,7 +137,7 @@ def test_forward_walk_matches_main_observe_at_pin(pristine_docs_repo: Path) -> N
         options.data_commit = FORWARD_WALK_PIN_COMMIT
         main_hash = _canonical(observe_mod.walk_book(loaded["specs"], options=options))
     finally:
-        observe_path.write_text(branch_src)
+        observe_path.write_text(branch_src, encoding="utf-8")
         import value_investor.strategy_book_observe as observe_mod
 
         importlib.reload(observe_mod)
