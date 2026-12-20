@@ -42,16 +42,44 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
-  group: universe-filing-archive-pack
-  # Preemptible: a newer dispatch cancels an in-flight pass.
+  # Preemptible: a newer dispatch cancels an in-flight pass. The GitHub
+  # schedule backup has its own group so it cannot cancel the primary, and
+  # backup_guard skips it when the 22:00 primary already ran (single archive run).
+  group: universe-filing-archive-pack${{ github.event_name == 'schedule' && '-backup' || '' }}
   cancel-in-progress: true
 
 jobs:
-  archive-pack:
+  backup_guard:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'schedule'
+        with:
+          sparse-checkout: scripts/schedule_backup_guard.js
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+
+      - name: Skip GitHub backup when the primary covered this slot
+        id: guard
+        if: github.event_name == 'schedule'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const guard = require(`${process.env.GITHUB_WORKSPACE}/scripts/schedule_backup_guard.js`);
+            await guard({ github, context, core, workflowId: 'universe-filing-archive-pack.yml' });
+
+  archive-pack:
+    needs: backup_guard
+    if: needs.backup_guard.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    # Checkout (~2m) + 24m pack step + persist + a commit that can race main.
+    # 30 minutes cut off the commit of run 50616476455 after a full pack.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -147,6 +175,7 @@ jobs:
 
       - name: Commit pack run + bottleneck review + status panel
         if: always() && steps.pack.outcome == 'success'
+        timeout-minutes: 10
         env:
           COMMIT_MESSAGE: "chore: universe filing archive pack run [skip ci]"
           GHA_COMMIT_OWNED: >-
