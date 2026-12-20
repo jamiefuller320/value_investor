@@ -5,8 +5,10 @@ from __future__ import annotations
 import hashlib
 import importlib
 import inspect
+import io
 import json
 import subprocess
+import tarfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -37,25 +39,17 @@ FORWARD_WALK_MOMENT = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
 
 @pytest.fixture(scope="module")
 def pristine_docs_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    """Committed docs/ tree so forward walks are not affected by earlier tests."""
+    """docs/ at FORWARD_WALK_PIN_COMMIT — stable inputs regardless of main drift."""
     root = tmp_path_factory.mktemp("pristine")
-    prefix = root.as_posix() + "/"
-    listed = subprocess.run(
-        ["git", "ls-files", "docs"],
+    archived = subprocess.run(
+        ["git", "archive", "--format=tar", FORWARD_WALK_PIN_COMMIT, "docs"],
         cwd=REPO_ROOT,
         capture_output=True,
-        text=True,
-        check=True,
-        timeout=120,
-    )
-    subprocess.run(
-        ["git", "checkout-index", "-f", f"--prefix={prefix}", "--stdin"],
-        cwd=REPO_ROOT,
-        input=listed.stdout,
-        text=True,
         check=True,
         timeout=600,
     )
+    with tarfile.open(fileobj=io.BytesIO(archived.stdout)) as tar:
+        tar.extractall(path=root, filter="data")
     return root
 
 
