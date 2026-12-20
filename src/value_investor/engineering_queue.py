@@ -20,7 +20,7 @@ from value_investor.engineering_tasks import (
     select_engineering_tasks,
     task_title_key,
 )
-from value_investor.storage import read_json, skip_committed_docs_write_under_pytest, write_json
+from value_investor.storage import read_json, write_json
 
 DEFAULT_MAX_PARALLEL_AGENTS = 2
 DEFAULT_AUTOMATION_PATH = Path("docs/data/automation.json")
@@ -776,16 +776,6 @@ def refresh_engineering_queue_ui(
     data_dir = Path(tasks_path).parent
     automation_path = automation_path or data_dir / DEFAULT_AUTOMATION_PATH.name
     latest_path = latest_path or data_dir / DEFAULT_LATEST_PATH.name
-    if skip_committed_docs_write_under_pytest(tasks_path):
-        return {
-            "automation_path": str(automation_path),
-            "latest_path": str(latest_path) if Path(latest_path).exists() else None,
-            "queue_ui_updated_at": None,
-            "open_count": None,
-            "pr_open_count": None,
-            "queue_health": {"skipped_pytest_guard": True},
-            "skipped_pytest_guard": True,
-        }
     dashboard_slice = build_engineering_queue_dashboard(
         tasks_path=tasks_path,
         open_prs=open_prs,
