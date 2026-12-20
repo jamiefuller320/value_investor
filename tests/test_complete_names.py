@@ -705,3 +705,25 @@ def test_check_complete_names_returns_findings(tmp_path: Path, monkeypatch) -> N
     titles = [r.title for r in rows]
     assert cn.RUNNER_HOURS_PER_COMPLETE_NAME_TITLE in titles
     assert world.store.exists()
+
+
+def test_same_day_rerun_preserves_history_speed_counts(tmp_path: Path) -> None:
+    world = World(tmp_path, overlay_gaps=0)
+    day = DAY0 + timedelta(days=1)
+    world.run(DAY0)
+    first = world.run(day)
+    hist = {row["date"]: row for row in first["history"]}
+    second = world.run(day)
+    hist2 = {row["date"]: row for row in second["history"]}
+    assert hist2[day.isoformat()]["newly_complete"] == hist[day.isoformat()]["newly_complete"]
+
+
+def test_legacy_history_counts_all_newly_as_fresh() -> None:
+    history = [
+        {"date": f"2026-12-{d:02d}", "newly_complete": 2, "dropped": 0}
+        for d in range(14, 21)
+    ]
+    speed = cn._speed(history, [], as_of=date(2026, 12, 20))
+    assert speed["newly_complete_7d"] == 14
+    assert speed["fresh_complete_7d"] == 14
+    assert speed["repair_complete_7d"] == 0

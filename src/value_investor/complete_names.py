@@ -1376,14 +1376,36 @@ def run_complete_names(
     history = [
         entry for entry in previous.get("history") or [] if entry.get("date") != day.isoformat()
     ]
+    existing_today = next(
+        (entry for entry in previous.get("history") or [] if entry.get("date") == day.isoformat()),
+        None,
+    )
+    # Same-day rerun with unchanged complete count: keep recorded speed counts (ops-monitor
+    # can run twice daily; recomparing prior_day would double-count day-over-day deltas).
+    if (
+        existing_today
+        and int(existing_today.get("complete") or 0) == len(complete_keys)
+        and existing_today.get("newly_complete") is not None
+        and has_prior
+    ):
+        newly_count = int(existing_today.get("newly_complete") or 0)
+        fresh_count = existing_today.get("fresh_complete")
+        repair_count = existing_today.get("repair_complete")
+        dropped_count = int(existing_today.get("dropped") or 0)
+    else:
+        newly_count = len(delta["newly_complete"]) if has_prior else None
+        fresh_count = len(delta["fresh_complete"]) if has_prior else None
+        repair_count = len(delta["repair_complete"]) if has_prior else None
+        dropped_count = len(delta["dropped"]) if has_prior else None
+
     snapshot = {
         "date": day.isoformat(),
         "scope": len(rows),
         "complete": len(complete_keys),
-        "newly_complete": len(delta["newly_complete"]) if has_prior else None,
-        "fresh_complete": len(delta["fresh_complete"]) if has_prior else None,
-        "repair_complete": len(delta["repair_complete"]) if has_prior else None,
-        "dropped": len(delta["dropped"]) if has_prior else None,
+        "newly_complete": newly_count,
+        "fresh_complete": fresh_count,
+        "repair_complete": repair_count,
+        "dropped": dropped_count,
         "gap_counts": gap_counts,
         "differentiation": flag_counts,
         "memo_not_ready": memo["memo_not_ready"],

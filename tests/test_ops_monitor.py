@@ -2346,3 +2346,60 @@ def test_check_stale_open_prs_quiet_when_all_mergeable():
         )
         == []
     )
+
+
+def test_runner_hours_finding_reaches_ops_status_via_run_ops_monitor(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from value_investor import ops_monitor
+    from value_investor.complete_names import RUNNER_HOURS_PER_COMPLETE_NAME_TITLE
+
+    def fake_guarded(check, /, *args, **kwargs):
+        if getattr(check, "__name__", "") == "check_complete_names":
+            return [
+                OpsFinding(
+                    severity="info",
+                    category="research",
+                    title=RUNNER_HOURS_PER_COMPLETE_NAME_TITLE,
+                    summary="7d in-scope ingest runner hours 400.0 (410.0 total).",
+                    auto_fixable=False,
+                )
+            ]
+        return []
+
+    monkeypatch.setattr(ops_monitor, "_guarded_check", fake_guarded)
+    status_path = tmp_path / "ops_status.json"
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    latest = tmp_path / "latest.json"
+    latest.write_text(json.dumps({"updated_at": datetime.now(UTC).isoformat()}), encoding="utf-8")
+    health = tmp_path / "ingest_health_log.json"
+    health.write_text(json.dumps({"entries": []}), encoding="utf-8")
+
+    sync_report = type(
+        "R",
+        (),
+        {"repairs": [], "should_redispatch": False, "dropped_open_task_ids": []},
+    )()
+
+    with (
+        patch("value_investor.ops_monitor.recent_workflow_failures", return_value=[]),
+        patch("value_investor.ops_monitor.check_engineering_sync", return_value=([], sync_report)),
+        patch("value_investor.ops_monitor.run_engineering_sync", return_value=sync_report),
+        patch(
+            "value_investor.ops_monitor.evaluate_engineering_dispatch",
+            return_value=type("D", (), {"should_dispatch": False})(),
+        ),
+    ):
+        run_ops_monitor(
+            latest_path=latest,
+            health_log_path=health,
+            tasks_path=tasks_path,
+            status_path=status_path,
+            apply_fixes=False,
+            draft_tasks=False,
+        )
+
+    payload = json.loads(status_path.read_text(encoding="utf-8"))
+    titles = [row["title"] for row in payload.get("findings") or []]
+    assert RUNNER_HOURS_PER_COMPLETE_NAME_TITLE in titles
