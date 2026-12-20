@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import hashlib
-import importlib
+import importlib.util
 import inspect
 import json
 import subprocess
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -106,39 +107,38 @@ def test_forward_walk_has_no_regime_wait_shadow_column(committed_docs_repo: Path
     assert "regime_wait_shadow" not in boards
 
 
+def _load_pinned_main_observe():
+    name = "value_investor.strategy_book_observe_at_forward_walk_pin"
+    spec = importlib.util.spec_from_file_location(name, MAIN_OBSERVE_AT_PIN)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("cannot load pinned main observe fixture")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
 def test_forward_walk_matches_main_observe_at_pin(committed_docs_repo: Path) -> None:
     """Branch observe with empty session_hooks matches vendored main observe at the pin."""
-    main_src = MAIN_OBSERVE_AT_PIN.read_text(encoding="utf-8")
-    observe_path = REPO_ROOT / "src" / "value_investor" / "strategy_book_observe.py"
+    observe_mod = _load_pinned_main_observe()
     branch_hash = _canonical(
         _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=committed_docs_repo)
     )
-    branch_src = observe_path.read_text(encoding="utf-8")
-    try:
-        observe_path.write_text(main_src, encoding="utf-8")
-        import value_investor.strategy_book_observe as observe_mod
-
-        importlib.reload(observe_mod)
-        paths = repo_paths(committed_docs_repo)
-        start = forward_start_date(paths.registration, decision=FORWARD_WALK_MOMENT.date())
-        log_rows = _read_log(paths.data / GATE_LOG_NAME)
-        loaded = _load_forward_specs(
-            paths,
-            start=start,
-            now=FORWARD_WALK_MOMENT,
-            commit=FORWARD_WALK_PIN_COMMIT,
-            log_rows=log_rows,
-        )
-        options = observe_mod.options_for("forward")
-        options.entry_not_before = start
-        options.scoring_date = FORWARD_WALK_MOMENT.date()
-        options.data_commit = FORWARD_WALK_PIN_COMMIT
-        main_hash = _canonical(observe_mod.walk_book(loaded["specs"], options=options))
-    finally:
-        observe_path.write_text(branch_src, encoding="utf-8")
-        import value_investor.strategy_book_observe as observe_mod
-
-        importlib.reload(observe_mod)
+    paths = repo_paths(committed_docs_repo)
+    start = forward_start_date(paths.registration, decision=FORWARD_WALK_MOMENT.date())
+    log_rows = _read_log(paths.data / GATE_LOG_NAME)
+    loaded = _load_forward_specs(
+        paths,
+        start=start,
+        now=FORWARD_WALK_MOMENT,
+        commit=FORWARD_WALK_PIN_COMMIT,
+        log_rows=log_rows,
+    )
+    options = observe_mod.options_for("forward")
+    options.entry_not_before = start
+    options.scoring_date = FORWARD_WALK_MOMENT.date()
+    options.data_commit = FORWARD_WALK_PIN_COMMIT
+    main_hash = _canonical(observe_mod.walk_book(loaded["specs"], options=options))
     assert branch_hash == main_hash
 
 
