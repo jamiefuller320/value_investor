@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 17 · Updated 2026-12-18T01:43:00.505700+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-19T13:36:57.983862+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.58
-Rationale: FTC/DOJ reverse-acquihire review rules name Google atop the settled school-search issue; Gemini–search transition headlines and unchanged TTM negative-FCF leave the buy screen only partly confirmed.
+Confidence: 0.56
+Call63: outperform
+Rationale: Four-state AI-safety suits deepen litigation noise atop FTC themes; Army cloud and Gemini headlines do not resolve TTM negative FCF, leaving the buy screen only partly confirmed.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -93,3 +94,8 @@ Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC
 Since 16 Dec, FTC/DOJ joint guidance requires antitrust review of certain reverse acquihire deals, naming Google among major tech firms.  
 Headlines add a reported rebound from a 52-week low, Gemini-agent versus search commentary, and mixed negative-FCF opinion pieces—not new company filings.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).
+
+### 2026-12-19T13:36:57.983862+00:00
+Since 18 Dec, headlines report four US states suing to pause advanced AI development pending safety reviews, a reported ~$396m Army public-sector cloud award, and a Gemini Helium model launch; Reddit extended its Google data-licensing talks by 120 days.
+Commentary reiterates a near-decade-low multiple, negative TTM free cash flow, and dip-buy framing; a fund reportedly added Alphabet in Q3, while Meta’s 2027 memo cites trailing Gemini.
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov); no new Alphabet SEC disclosures in this batch.

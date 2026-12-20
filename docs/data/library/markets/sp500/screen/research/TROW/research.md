@@ -1,6 +1,6 @@
 # T. Rowe Price Group, Inc. (TROW) — Research memo
 
-_Version 4 · Updated 2026-12-11T19:24:40.683257+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-19T14:13:26.105355+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.63
-Rationale: Routine grant headlines are neutral; on-file Q3 fee revenue and cash mildly support the strong buy, while reported equity AUM drag and GAAP security gains still cap conviction.
+Call63: outperform
+Rationale: December headlines add dividend and flow noise only; on-file Q3 fees and cash mildly support the strong buy, while AUM drag and security-driven GAAP earnings still limit conviction.
 RiskTags: regulatory, cyclical, competitive, accounting
 
 ## Weekly updates
@@ -27,3 +28,8 @@ On-file equity AUM pressure, Private Opportunities close, and Q3 security-sale g
 ### 2026-12-11T19:24:40.683257+00:00
 The 11 December afternoon batch adds only routine executive stock grants (CFO, VPs, principal accounting officer), not new business disclosures.
 Equity AUM pressure (~$843bn), the Private Opportunities close, and Q3 security-sale gains in GAAP earnings are unchanged on file.
+
+### 2026-12-19T14:13:26.105355+00:00
+Since 11 December, the news batch is mostly options listings and generic market commentary, not new company filings.  
+Third-party pieces flag routine $1.30 ex-dividend and repeat Q3 net outflows (~$28.3bn); on-file equity AUM near $843bn is unchanged.  
+On-file Q3 fee revenue growth, cash, and GAAP security-sale gains are unchanged.

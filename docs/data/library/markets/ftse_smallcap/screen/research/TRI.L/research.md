@@ -1,6 +1,6 @@
 # Trifast plc (TRI.L) — Research memo
 
-_Version 1 · Updated 2026-12-18T00:18:19.025207+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-19T13:33:00.348161+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,5 +9,12 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Filings back the screen’s cash and balance-sheet angles (FY26 operating cash generation, leverage 0.75x; Yahoo FCF ~£13.3m vs screen ~£14.5m) but statutory loss, softer revenue and trimmed FY27 guidance weaken the earnings leg.
+Call63: outperform
+Rationale: Filings support the screen on cash, balance sheet and leverage, but statutory loss, weaker HY revenue/EPS and cautious FY27 tone still weaken the earnings leg of the buy case.
 RiskTags: cyclical, accounting, liquidity, other
+
+## Weekly updates
+
+### 2026-12-19T13:33:00.348161+00:00
+No material Trifast-specific news since 18 Dec; the latest batch is only unrelated third-party option-ticker noise.
+Vendor financials were refreshed on 19 Dec; the filing picture is unchanged (FY26 operating cash and ~£13m FCF, 0.75x leverage, statutory loss, softer HY revenue and underlying EPS).

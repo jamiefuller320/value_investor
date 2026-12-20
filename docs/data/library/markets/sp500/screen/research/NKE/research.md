@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 52 · Updated 2026-12-18T02:15:00.306099+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-19T14:27:01.322203+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.72
-Rationale: Q2 filing confirms an 11% revenue drop, Greater China −32%, and unchanged FY27 decline guidance—estimate misses and slow turnaround execution weaken the screen buy case.
+Confidence: 0.74
+Call63: underperform
+Rationale: Post-Q2 commentary on hiring freeze, margin squeeze and dividend above expected earnings reinforces filed misses and FY27 decline guidance, weakening the screen buy case.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -260,3 +261,8 @@ Q2 FY27 outcomes remain outside the supplied file set as of 16 Dec.
 17 Dec Q2 FY27 is in the file set: 8-K/Ex.99.1 reports $11.0bn revenue (−11%), Greater China −32% constant currency, diluted EPS $0.37, and reaffirmed FY27 decline guidance; Pace targets ~$2.5bn annualised savings.
 Commentary cites revenue/earnings shortfalls versus expectations, after-hours share weakness, Moody's A3 cut with negative outlook, and CFO remarks that Nike is not where it wants to be.
 No new interim 10-Q since the Aug-2026 quarter; Belgian duty/VAT and prior reset themes are unchanged in sources.
+
+### 2026-12-19T14:27:01.322203+00:00
+Since the 18 Dec refresh, the batch is commentary only on Q2 fallout; no new SEC filings in the supplied set.  
+Headlines cite a hiring freeze and further FY cost cuts, dividend-above-earnings debate, turnaround scepticism and NKE among S&P laggards after the 11% sales drop.  
+Filed Q2 themes and Aug-2026 10-Q pressure are unchanged; Belgian duty/VAT reporting is unchanged in sources.

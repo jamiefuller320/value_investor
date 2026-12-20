@@ -1,6 +1,6 @@
 # Partners Group Holding AG (PGHN.SW) — Research memo
 
-_Version 11 · Updated 2026-12-18T02:00:12.511493+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-19T14:37:15.721673+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.61
-Rationale: 18 Dec news is only a generic private-markets roundup; December downgrade, evergreen and short-attack themes are unchanged, filings and H1 metrics unchanged—research partly supports the buy while TTM FCF stays unverified.
+Call63: inline
+Rationale: No new articles in the latest batch; December downgrade, evergreen and Grizzly themes unchanged—filings partly support the buy while TTM FCF stays unverified.
 RiskTags: cyclical, key_person, leverage, competitive, liquidity
 
 ## Weekly updates
@@ -63,3 +64,13 @@ Filings were re-fetched 16 Dec but metrics are unchanged; quarterly cash-flow is
 The 18 Dec batch adds one Yahoo investment roundup naming Partners Group among recent private-market announcements—no new company disclosures.  
 December sell-side downgrade, evergreen outflow and Grizzly short-attack themes in the pack are unchanged since 16 Dec.  
 Filings were re-fetched 18 Dec but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-19T14:33:55.371791+00:00
+The 19 Dec batch adds one German comment piece on bargain hunters adding to the shares—no new company disclosures.  
+December sell-side downgrade, evergreen outflow and Grizzly short-attack themes in the pack are unchanged since 18 Dec.  
+Filings were re-fetched 19 Dec but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-19T14:37:15.721673+00:00
+No new articles in the 14:33 news batch since the prior 19 Dec verdict refresh.  
+December sell-side downgrade, evergreen outflow and Grizzly short-attack themes in the pack are unchanged.  
+Filings were re-fetched 19 Dec but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
