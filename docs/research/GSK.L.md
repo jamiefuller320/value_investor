@@ -1,6 +1,6 @@
 # GSK plc (GSK.L) — Research memo
 
-_Version 14 · Updated 2026-12-13T08:12:43.944037+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-20T10:06:20.630549+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Commentary on momentum and HIV cliffs adds no new filings; 28-week persistent buy with resolved FCF supports the screen, though earnings-basis gaps and BoA caution temper conviction.
+Call63: inline
+Rationale: Clement and Hutchmed pipeline deals add no new filings; a 29-week persistent buy with resolved FCF supports the screen, while earnings-basis gaps and prior BoA caution are unchanged.
 RiskTags: regulatory, competitive, litigation, leverage, pension, accounting, key_person
 
 ## Weekly updates
@@ -78,3 +79,8 @@ No material change to company guidance, leverage, litigation, or Q3 vaccine / ea
 11 December headlines mostly recap Shingrix cardiovascular phase III and Jideytro sNDA themes, Hutchmed partnership trial timing, and momentum/HIV-cliff commentary—not new company guidance or filings.  
 The buy screen is persistent at 28 weeks with the FCF bridge still resolved in the latest screening snapshot.  
 No material change to Q3 vaccine weakness, statutory/adjusted earnings divergence, leverage, litigation, or patent-cliff risks in supplied sources.
+
+### 2026-12-20T10:06:20.630549+00:00
+Since 13 December, headlines report GSK’s Clement Therapeutics acquisition (CMT-133 respiratory) and largely recap the Hutchmed oncology ADC licence and Shingrix cardiovascular phase III themes—not new company guidance or filings.
+Commentary on underperformance, valuation and 12-month forecasts is sell-side or retail opinion only.
+The buy screen stays persistent at 29 weeks with the FCF bridge resolved; Q3 vaccine weakness and statutory/adjusted earnings divergence are unchanged in supplied sources.

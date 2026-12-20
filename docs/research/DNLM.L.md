@@ -1,6 +1,6 @@
 # Dunelm Group plc (DNLM.L) — Research memo
 
-_Version 7 · Updated 2026-12-09T12:33:48.009681+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-19T13:25:49.533547+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Research is neutral on the buy case: no new trading RNS since Q1, only routine disclosures; FY27 flat adjusted PBT and expected H1 profit pressure are unchanged.
+Call63: inline
+Rationale: Research is neutral on the buy case: no trading RNS since Q1; secondary dividend and forecast pieces only; FY27 flat adjusted PBT and expected H1 profit pressure are unchanged.
 RiskTags: cyclical, competitive, key_person, leverage, governance
 
 ## Weekly updates
@@ -42,3 +43,8 @@ FY27 broadly flat adjusted PBT, H1 PBT below prior year, and restructuring/cycli
 Since 15 Nov there has been no trading or results RNS—only 1 Dec voting rights, 19 Nov own-share purchases, 25 Nov 2026 Sharesave grants (CFO and PDMR), and 4 Dec open-market purchase of 2,088 shares by PDMR Luisa Wright at £8.45.  
 Headlines are valuation and YTD price commentary (Yahoo cites ~23.8% YTD fall); Kalkine pieces note insider buying while “holding its outlook”—not new guidance in the batch.  
 FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL -0.8% are unchanged on supplied disclosures.
+
+### 2026-12-19T13:25:49.533547+00:00
+Since 9 Dec there is no trading or results RNS; filings re-fetched 19 Dec show nothing beyond 1 Dec voting rights and 4 Dec PDMR notice already captured.  
+News adds three secondary pieces (15–17 Dec Kalkine dividend/market commentary, 15 Dec Simply Wall St forecasts)—not new company guidance.  
+FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL -0.8% are unchanged.

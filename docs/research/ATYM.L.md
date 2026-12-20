@@ -1,6 +1,6 @@
 # Atalaya Mining Copper, S.A. (ATYM.L) — Research memo
 
-_Version 51 · Updated 2026-12-13T08:51:18.729213+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-18T01:08:37.389241+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.76
-Rationale: Research confirms the buy on Q3/YTD filings and the 7 Dec Touro DIA, but undisclosed Touro capex and funding keep accumulate timing versus the screen.
+Confidence: 0.74
+Rationale: Q3/YTD and Touro DIA still support the screen buy, but the 17 Dec consultation shows deeper AGM dissent on pay and board votes, so timing stays accumulate not full conviction.
 RiskTags: cyclical, regulatory, governance, leverage, other
 
 ## Weekly updates
@@ -255,3 +255,18 @@ Buy screen remains stable with accumulate timing; filing vs screen TTM FCF basis
 No material change since the 12 Dec refresh: the 7 Dec favourable Proyecto Touro DIA RNS remains the latest company disclosure in the filing set.  
 The news batch since 09:06 UTC on 12 Dec (to 13 Dec 08:48) returned no new articles.  
 Buy screen remains stable with accumulate timing; filing set unchanged.
+
+### 2026-12-14T21:44:48.203735+00:00
+No material change since the 13 Dec refresh: the 7 Dec favourable Proyecto Touro DIA RNS remains the latest company disclosure in the filing set.  
+The news batch since 08:51 UTC on 13 Dec (to 14 Dec 21:44) returned no new articles.  
+Buy screen remains stable with accumulate timing; filing set unchanged.
+
+### 2026-12-16T21:44:37.678064+00:00
+No material change since the 14 Dec refresh: the 7 Dec favourable Proyecto Touro DIA RNS remains the latest company disclosure in the filing set.  
+News batch since 21:44 UTC on 14 Dec adds one Kalkine Touro approval headline and Yahoo quote/chart pages (commentary only; no new company disclosures).  
+Buy screen remains stable with accumulate timing; filing set unchanged.
+
+### 2026-12-18T01:08:37.389241+00:00
+17 Dec RNS: shareholder consultation after the 2026 AGM—six resolutions below 80% support, including Jesús Fernández re-election at 53.73% and remuneration/LTIP items.  
+Board expects remuneration dissent to persist through the 2028 AGM (legacy options vesting to July 2027); no further board changes planned.  
+News batch adds TipRanks coverage only; 7 Dec Touro DIA and Q3/YTD filing set otherwise unchanged.
