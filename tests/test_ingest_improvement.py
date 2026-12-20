@@ -1320,6 +1320,8 @@ def test_ingest_improvement_installs_fetch_cashflow_fallback():
     assert getattr(fetch_mod.fetch_company_metrics, "_cashflow_fallback_installed", False)
 
 
+@patch("value_investor.research.ingest.research_publish_triangle_metrics", return_value={})
+@patch("value_investor.research.ingest.reconcile_committed_research_publish", return_value={})
 @patch("value_investor.research.ingest_improvement.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.ingest_improvement.fetch_filings_ir_allowlist", return_value=[])
 @patch("value_investor.research.ingest_improvement.deepen_thin_filings_if_needed")
@@ -1337,6 +1339,8 @@ def test_eng_20261129_02_ingest_improvement_refreshes_yahoo_cashflow_metrics(
     mock_deepen,
     mock_ir_allowlist,
     mock_refresh_cashflow,
+    mock_reconcile_publish,
+    mock_triangle,
     tmp_path: Path,
 ):
     """Ingest improvement must mirror OCF onto financials_annual for fetch backfill."""
