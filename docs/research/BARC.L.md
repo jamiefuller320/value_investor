@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 13 · Updated 2026-12-13T09:04:51.239492+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-18T01:21:04.863378+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: Singapore CEO succession and sell-side or macro headlines add no filing evidence; the stable buy screen and on-file payout metrics still support accumulate while regulatory, leverage and litigation risks stay unresolved.
+Rationale: Reported Investec UK broking acquisition is strategic colour only, not new accounts; the stable buy screen and on-file metrics still support accumulate while regulatory, leverage and litigation risks stay unresolved.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -73,3 +73,18 @@ Earlier regulatory, leverage and litigation concerns remain unresolved and are n
 Since the 12 Dec refresh, the batch adds a reported Singapore CEO appointment (Alexander Harrison retiring), commentary on recent share-price weakness, and Barclays sell-side or macro research on other names—not new issuer accounts.  
 The buy screen (16 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
 Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-14T21:56:52.606886+00:00
+Since the 13 Dec refresh, headlines include a reported staff pushback prompting review of the two-day return-to-office policy, Barclays sell-side notes on Hims & Hers, and a private-bank India interview—not new issuer accounts.
+Third-party commentary on recent share-price weakness and earnings-linked valuation; the buy screen (16 weeks stable) and FY2025/H126 filing metrics in sources are unchanged.
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-16T21:56:46.459555+00:00
+Since the 14 Dec refresh, the batch has Barclays sell-side notes on Caterpillar and Hims & Hers and third-party UK lending commentary—not new issuer accounts or capital-policy news.  
+The buy screen (16 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved and are not addressed in this batch.
+
+### 2026-12-18T01:21:04.863378+00:00
+Since 16 Dec, headlines report Barclays agreeing to acquire Investec’s UK corporate broking and equities franchise, plus third-party European-bank sector commentary—not new issuer accounts.  
+The buy screen (16 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
+Earlier regulatory, leverage and litigation concerns remain unresolved; deal size and capital impact are not in this batch.

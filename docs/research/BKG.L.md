@@ -1,6 +1,6 @@
 # The Berkeley Group Holdings plc (BKG.L) — Research memo
 
-_Version 8 · Updated 2026-12-13T07:49:04.747328+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-18T01:24:55.072183+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.70
-Rationale: Research weakens the buy case: H1 profit fell, FY27 guidance was cut and reservations weakened; thin post-10 Dec news does not offset cyclical and litigation overhangs.
+Rationale: Screen cheapness persists, but H1 profit decline, cut FY27 guidance and weaker reservations still weaken the buy case versus cyclical, regulatory and litigation overhangs; nothing new here.
 RiskTags: cyclical, regulatory, litigation, competitive, leverage, governance
 
 ## Weekly updates
@@ -47,4 +47,19 @@ June housebuilder litigation and the April land-buy pause remain unchanged overh
 ### 2026-12-13T07:49:04.747328+00:00
 Since 10 Dec, sources are thin: minor NED buying (241 shares) and Yahoo/LSE pages rehashing the H1 profit fall and cut FY27 PBT guidance.  
 No new trading statement, results RNS or filings in this batch.  
+June housebuilder litigation and the April land-buy pause remain unchanged overhangs.
+
+### 2026-12-14T02:35:12.646911+00:00
+No articles in the 14 Dec news batch; no trading statement or results RNS since 13 Dec.
+A 14 Dec interim filing re-extract confirms H1 revenue −12.7%, operating profit −27.2% and basic EPS −25.8%—unchanged versus last week.
+June housebuilder litigation and the April land-buy pause remain unchanged overhangs in supplied sources.
+
+### 2026-12-16T21:59:02.635023+00:00
+Since 14 Dec, Kalkine (14 Dec) flags shareholder-return rethink after the earnings warning; no new RNS or filings in this batch.
+A Simply Wall St headline is for NASE:BKG, not Berkeley; it adds no UK disclosure.
+June housebuilder litigation and the April land-buy pause remain unchanged overhangs in supplied sources.
+
+### 2026-12-18T01:24:55.072183+00:00
+Since 16 Dec, the only item in this batch is a Yahoo Finance page for Bkg Property Group Se (BKC.DE), not Berkeley Group Holdings plc; it adds no UK disclosure.  
+No new trading statement, results RNS or filings in supplied sources.  
 June housebuilder litigation and the April land-buy pause remain unchanged overhangs.

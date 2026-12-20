@@ -1,6 +1,6 @@
 # BP p.l.c. (BP.L) — Research memo
 
-_Version 4 · Updated 2026-12-06T09:21:02.401291+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-20T10:57:08.239406+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.67
-Rationale: The $6.1bn Deepwater Horizon trust supports deleveraging and fits hold; softer crude and unchanged transition, FCF-definition and governance gaps still argue against adding.
+Confidence: 0.68
+Call63: inline
+Rationale: North Sea divestment and filing-aligned FCF support the hold balance-sheet story; energy-price uncertainty and unchanged governance gaps still argue against adding.
 RiskTags: cyclical, governance, leverage, regulatory, key_person, litigation
 
 ## Weekly updates
@@ -28,3 +29,8 @@ No new governance or regulatory RNS in this batch; 3Q transition impairment guid
 Press (4 Dec) reports a **$6.1bn trust** for Deepwater Horizon obligations alongside debt reduction, extending balance-sheet repair after Castrol and Aker BP sales.  
 Screen unchanged at **hold** (5/22, RSI ~49, P/E 22.7, yield ~4.5%); filing vs screen TTM FCF mismatch and statutory ~2.23× dividend cover flags are unchanged.  
 Commentary highlights softer energy and falling crude; no new governance or regulatory RNS in this batch.
+
+### 2026-12-20T10:57:08.239406+00:00
+Press (mid-Dec) reports up to $3.6bn UK North Sea sale to Serica, extending divestment-led repair after Castrol, Aker BP and Deepwater-trust coverage.  
+Screen unchanged at **hold** (7/22, RSI ~45, P/E 21.0, yield ~4.7%); latest screen shows filing-aligned FCF with no filing vs TTM mismatch flag.  
+Commentary still cites oil and portfolio uncertainty; no new governance or regulatory RNS in this batch.

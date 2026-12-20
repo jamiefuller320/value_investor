@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-20T11:17:32.784287+00:00",
+  "compiled_at": "2026-12-20T11:02:14.338523+00:00",
   "run_at": null,
-  "task_count": 381,
+  "task_count": 379,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -52,6 +52,104 @@
       "parked_policy": "no_diff_cap",
       "cancelled_reason": "backlog clearing: no-diff cap — CH pipeline deferred to post-run queue",
       "cancelled_at": "2026-09-19T20:41:16.636033+00:00"
+    },
+    {
+      "id": "eng-20261220-01",
+      "area": "scoring",
+      "title": "fcf: Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net ",
+      "summary": "First-principle slice 1/2 of: Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net vs gr. topics=fcf paths=8",
+      "priority": "high",
+      "priority_score": 99.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "FCF",
+          "ALFA.L",
+          "MEGP.L"
+        ],
+        "plan_index": 3,
+        "narrow_scope_mode": "split",
+        "narrow_scope_reason": "topics=fcf paths=8",
+        "narrow_parent_title": "Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net vs gr",
+        "narrow_cohesion_bypass": false,
+        "narrow_split_group_id": "bf7a9502c071",
+        "narrow_split_index": 1,
+        "narrow_split_count": 2,
+        "narrow_topics": [
+          "fcf"
+        ]
+      },
+      "acceptance_criteria": [
+        "Export or overlay behaviour is covered by a unit test",
+        "Strong-buy confirmation logic remains backward compatible unless task says otherwise",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/scoring/fcf.py",
+        "src/value_investor/scoring/fcf_basis_overlay.py",
+        "src/value_investor/scoring/fcf_three_way_conviction_overlay.py",
+        "src/value_investor/scoring/screening_export_guard.py",
+        "src/value_investor/scoring/snapshot.py",
+        "src/value_investor/pipeline.py",
+        "tests/test_pipeline.py",
+        "tests/test_summary.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261220-02",
+      "area": "scoring",
+      "title": "dividend: Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L",
+      "summary": "First-principle slice 2/2 of: Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net vs gr. topics=dividend paths=4",
+      "priority": "high",
+      "priority_score": 99.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "FCF",
+          "ALFA.L",
+          "MEGP.L"
+        ],
+        "plan_index": 3,
+        "narrow_scope_mode": "split",
+        "narrow_scope_reason": "topics=dividend paths=4",
+        "narrow_parent_title": "Reconcile headline dividend yield / cover with filing-aligned FCF and flag ordinary vs special components (ALFA.L 91% yield vs 1.22× net cover; MEGP.L net vs gr",
+        "narrow_cohesion_bypass": false,
+        "narrow_split_group_id": "bf7a9502c071",
+        "narrow_split_index": 2,
+        "narrow_split_count": 2,
+        "narrow_topics": [
+          "dividend"
+        ]
+      },
+      "acceptance_criteria": [
+        "Export or overlay behaviour is covered by a unit test",
+        "Strong-buy confirmation logic remains backward compatible unless task says otherwise",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/scoring/dividend_sustainability_overlay.py",
+        "src/value_investor/scoring/dividend_yield_overlay.py",
+        "src/value_investor/scoring/snapshot.py",
+        "tests/test_pipeline.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
     },
     {
       "id": "eng-20261213-01",
@@ -1054,6 +1152,99 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/876",
       "pr_number": 876,
       "merged_at": "2026-09-27T14:10:39.695497+00:00"
+    },
+    {
+      "id": "eng-20261220-03",
+      "area": "ingest",
+      "title": "Wire Yahoo annual cash-flow `operating_cashflow` (and aligned TTM fields) into `CompanyMetrics` fetch path with regression on MEGP.L",
+      "summary": "Wire Yahoo annual cash-flow `operating_cashflow` (and aligned TTM fields) into `CompanyMetrics` fetch path with regression on MEGP.L (narrow_cohesion_bypass: no topic map — cohesion bypass keeps full area allowlist)",
+      "priority": "high",
+      "priority_score": 98.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "TTM",
+          "MEGP.L"
+        ],
+        "plan_index": 2,
+        "narrow_scope_mode": "cohesion_bypass",
+        "narrow_scope_reason": "no topic map — cohesion bypass keeps full area allowlist",
+        "narrow_parent_title": "Wire Yahoo annual cash-flow `operating_cashflow` (and aligned TTM fields) into `CompanyMetrics` fetch path with regression on MEGP.L",
+        "narrow_cohesion_bypass": true
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for TTM",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261220-04",
+      "area": "scoring",
+      "title": "Normalize statutory vs screen “adjusted” EPS growth on the value/GARP path (ALFA.L −15% vs +17.4%; AEP.L 3.1% vs 35.4%; PAF.L extreme growth) with explicit sour",
+      "summary": "Normalize statutory vs screen “adjusted” EPS growth on the value/GARP path (ALFA.L −15% vs +17.4%; AEP.L 3.1% vs 35.4%; PAF.L extreme growth) with explicit sour",
+      "priority": "high",
+      "priority_score": 98.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "EPS",
+          "GARP",
+          "ALFA.L",
+          "AEP.L",
+          "PAF.L"
+        ],
+        "plan_index": 4,
+        "narrow_scope_mode": "single",
+        "narrow_scope_reason": "topics=quality paths=4",
+        "narrow_parent_title": "Normalize statutory vs screen “adjusted” EPS growth on the value/GARP path (ALFA.L −15% vs +17.4%; AEP.L 3.1% vs 35.4%; PAF.L extreme growth) with explicit sour",
+        "narrow_cohesion_bypass": false,
+        "narrow_topics": [
+          "quality"
+        ]
+      },
+      "acceptance_criteria": [
+        "Export or overlay behaviour is covered by a unit test",
+        "Strong-buy confirmation logic remains backward compatible unless task says otherwise",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/scoring/quality_family_avoid_gate_overlay.py",
+        "src/value_investor/scoring/quality_garp_roe_gate.py",
+        "src/value_investor/scoring/snapshot.py",
+        "tests/test_pipeline.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
     },
     {
       "id": "eng-20261210-01",
@@ -5817,6 +6008,52 @@
       "cancelled_at": "2026-09-19T20:41:16.826860+00:00"
     },
     {
+      "id": "eng-20261220-05",
+      "area": "ingest",
+      "title": "Close committed↔index↔overlay verdict drift: index AMC.L, resolve 2 `wired_missing_committed_verdicts`, and align `research_index_count` with `live_committed.co",
+      "summary": "Close committed↔index↔overlay verdict drift: index AMC.L, resolve 2 `wired_missing_committed_verdicts`, and align `research_index_count` with `live_committed.committed_count` (narrow_cohesion_bypass: no topic map — cohesion bypass keeps full area allowlist)",
+      "priority": "high",
+      "priority_score": 95.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "AMC.L"
+        ],
+        "plan_index": 5,
+        "narrow_scope_mode": "cohesion_bypass",
+        "narrow_scope_reason": "no topic map — cohesion bypass keeps full area allowlist",
+        "narrow_parent_title": "Close committed↔index↔overlay verdict drift: index AMC.L, resolve 2 `wired_missing_committed_verdicts`, and align `research_index_count` with `live_committed.co",
+        "narrow_cohesion_bypass": true
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for AMC.L",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
+    },
+    {
       "id": "eng-20261213-04",
       "area": "ingest",
       "title": "Close committed ↔ index ↔ overlay triangle",
@@ -6697,297 +6934,6 @@
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
     },
     {
-      "id": "eng-20261220-07",
-      "area": "ingest",
-      "title": "Root cause 5fb2c7a3f7da0571: FTSE decision-input utilization gap",
-      "summary": "root cause for FTSE decision-input utilization gap. P1 decision-input gap is refused by the scheduled memo job. Markets: none named. Names: AEP.L, ALFA.L, MGNS.L, BTRW.L, DOCS.L, FGP.L, IAG.L, VCT.L. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "5fb2c7a3f7da0571",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": true,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [],
-        "names": [
-          "AEP.L",
-          "ALFA.L",
-          "MGNS.L",
-          "BTRW.L",
-          "DOCS.L",
-          "FGP.L",
-          "IAG.L",
-          "VCT.L"
-        ]
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py",
-        "tests/test_overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "open"
-    },
-    {
-      "id": "eng-20261220-06",
-      "area": "ingest",
-      "title": "Finding family 815d94815b887451: Dashboard bundle is stale",
-      "summary": "data defect for Dashboard bundle is stale. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "815d94815b887451",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "open"
-    },
-    {
-      "id": "eng-20261220-05",
-      "area": "ingest",
-      "title": "Root cause 8f365801b8121b3e: Sector headwind gate coverage gap",
-      "summary": "root cause for Sector headwind gate coverage gap. P1 sector coverage gap has no scheduled closer and no named ticker to pin through gap-closure batching. Markets: aex, atx, cac40, euro_stoxx50, ftse_mib, iseq20, omxs30, psi20, sti. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "8f365801b8121b3e",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": true,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [
-          "aex",
-          "atx",
-          "cac40",
-          "euro_stoxx50",
-          "ftse_mib",
-          "iseq20",
-          "omxs30",
-          "psi20",
-          "sti"
-        ],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/ingest_gap_closure.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/ingest_gap_closure.py",
-        "tests/test_ingest_gap_closure_orchestration.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "open"
-    },
-    {
-      "id": "eng-20261220-04",
-      "area": "ingest",
-      "title": "Finding family 6e2ae9802c9b96ff: Source hosts blocking cloud fetches",
-      "summary": "data defect for Source hosts blocking cloud fetches. Markets: none named. Names: KPN.AS, AZM.MI. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "6e2ae9802c9b96ff",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [],
-        "names": [
-          "KPN.AS",
-          "AZM.MI"
-        ]
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "pr_open",
-      "result_path": "output/engineering_result_eng-20261220-04.md",
-      "branch_name": "cursor/eng-20261220-04-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-20T10:20:52.340239+00:00"
-    },
-    {
-      "id": "eng-20261220-03",
-      "area": "ingest",
-      "title": "Finding family 29f0fbc8f41c5c01: SEC fill-only twin would fill missing Yahoo cash-flow rows on US buy-tier",
-      "summary": "data defect for SEC fill-only twin would fill missing Yahoo cash-flow rows on US buy-tier. Markets: v0. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "29f0fbc8f41c5c01",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [
-          "v0"
-        ],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "info family; no data task",
-      "cancelled_at": "2026-12-20T00:16:41.129416+00:00"
-    },
-    {
-      "id": "eng-20261220-02",
-      "area": "ingest",
-      "title": "Finding family 270028474ac22aae: Recent workflow failure: CI main nightly",
-      "summary": "data defect for Recent workflow failure: CI main nightly. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "270028474ac22aae",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "non-data workflow or human review belongs on the ops hub",
-      "cancelled_at": "2026-12-20T00:16:41.129416+00:00"
-    },
-    {
-      "id": "eng-20261220-01",
-      "area": "ingest",
-      "title": "Finding family 86d6f952f350e2c5: GHA failure needs Daily-hub triage",
-      "summary": "data defect for GHA failure needs Daily-hub triage. Markets: finding_family, a31bd84b595f52fa. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "86d6f952f350e2c5",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [
-          "finding_family",
-          "a31bd84b595f52fa"
-        ],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "non-data workflow or human review belongs on the ops hub",
-      "cancelled_at": "2026-12-20T00:16:41.129416+00:00"
-    },
-    {
       "id": "eng-20261219-14",
       "area": "ingest",
       "title": "Finding family d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier",
@@ -7021,14 +6967,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "merged",
+      "status": "pr_open",
       "result_path": "output/engineering_result_eng-20261219-14.md",
       "branch_name": "cursor/eng-20261219-14-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-19T13:53:17.844666+00:00",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1630",
-      "pr_number": 1630,
-      "merged_at": "2026-12-20T10:08:47.555210+00:00"
+      "completed_at": "2026-12-19T13:53:17.844666+00:00"
     },
     {
       "id": "eng-20261219-13",
@@ -7064,9 +7007,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261219-12",
@@ -7102,9 +7043,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261219-11",
@@ -7147,9 +7086,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261219-10",
@@ -7193,9 +7130,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261219-09",
@@ -7231,9 +7166,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261219-08",
@@ -7271,9 +7204,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261219-07",
@@ -7320,14 +7251,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "merged",
+      "status": "pr_open",
       "result_path": "output/engineering_result_eng-20261219-07.md",
       "branch_name": "cursor/eng-20261219-07-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-19T13:52:39.391583+00:00",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1629",
-      "pr_number": 1629,
-      "merged_at": "2026-12-20T09:31:57.989327+00:00"
+      "completed_at": "2026-12-19T13:52:39.391583+00:00"
     },
     {
       "id": "eng-20261219-06",
@@ -7363,9 +7291,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261219-05",
@@ -7401,9 +7327,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261219-04",
@@ -7439,9 +7363,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261219-03",
@@ -7477,9 +7399,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "cancelled",
-      "cancelled_reason": "existing batching, observe-only alert, or human review already owns this family",
-      "cancelled_at": "2026-12-19T13:37:59.556956+00:00"
+      "status": "open"
     },
     {
       "id": "eng-20261112-02",
@@ -24547,15 +24467,15 @@
     }
   ],
   "ingest_health": {
-    "snapshot_at": "2026-12-18T13:20:29.410992+00:00",
+    "snapshot_at": "2026-12-20T11:02:14.313609+00:00",
     "buy_tier_count": 78,
     "measured_tickers": 78,
     "unmeasured_buy_tier": 0,
     "unmeasured_tickers": [],
     "zero_body_buy_tier": 0,
     "zero_body_tickers": [],
-    "indexed_without_body": 10,
-    "filings_with_body": 7882
+    "indexed_without_body": 8,
+    "filings_with_body": 8106
   },
   "traffic_control": {
     "stuck_pr_count": 0,
@@ -24624,39 +24544,12 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-20T11:23:23.759962+00:00",
+    "evaluated_at": "2026-12-20T02:39:05.836460+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
       "resumed": true
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
-  },
-  "micro_compile_source": "parked_source_hunter",
-  "source_gap_closure_run_id": "igc-20261126-04",
-  "source_trial_id": "igc-20261126-04",
-  "source_chain_root_id": "igc-20261126-04",
-  "library_market_id": "aim",
-  "hunter_ticker": "ASY.L",
-  "ingest_health_before": {
-    "snapshot_at": "2026-12-14T23:19:08.144644+00:00",
-    "buy_tier_count": 78,
-    "measured_tickers": 78,
-    "unmeasured_buy_tier": 0,
-    "unmeasured_tickers": [],
-    "zero_body_buy_tier": 0,
-    "zero_body_tickers": [],
-    "indexed_without_body": 9,
-    "filings_with_body": 7605
-  },
-  "reprioritized_at": "2026-12-18T13:20:29.411192+00:00",
-  "reprioritized_after_task": "eng-20261214-01",
-  "workflow_failure_compiled": true,
-  "data_self_heal_compiled": true,
-  "generated_at": "2026-12-20T11:17:32.784287+00:00",
-  "queue_block_notify": {
-    "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
-    "last_sent_at": "2026-12-20T09:32:22.104306+00:00",
-    "cooldown_hours": 12.0
   }
 }
