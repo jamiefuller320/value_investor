@@ -676,3 +676,75 @@ def test_rebase_retry_of_a_532_file_commit_stays_under_five_seconds(tmp_path: Pa
         f"rebase-retry-ms={windows[0]}\nfiles=532\n",
         encoding="utf-8",
     )
+
+
+def test_overlay_fallback_restores_and_stages_in_batches(tmp_path: Path):
+    """Run 50532576876 spent 39 overlay attempts of ~5 minutes each on 488 files.
+
+    A rebase conflict falls back to the overlay. It must restore and stage the
+    job's files with a bounded number of git calls, not two per file.
+    """
+    work, other = _init_pair(tmp_path)
+    bulk = work / "docs" / "data" / "library" / "bulk"
+    bulk.mkdir()
+    for index in range(300):
+        (bulk / f"file-{index}.txt").write_text(f"seed {index}\n", encoding="utf-8")
+    shared = work / "docs" / "data" / "library" / "shared.json"
+    shared.write_text('{"v":"seed"}\n', encoding="utf-8")
+    _git(work, "add", "docs/data/library")
+    _git(work, "commit", "-m", "seed bulk")
+    _git(work, "push", "origin", "main")
+    _git(other, "pull", "-q", "origin", "main")
+
+    for index in range(300):
+        (bulk / f"file-{index}.txt").write_text(f"job {index}\n", encoding="utf-8")
+    shared.write_text('{"v":"job"}\n', encoding="utf-8")
+    (work / "docs" / "data" / "library" / "new [x].txt").write_text("new\n", encoding="utf-8")
+
+    advance = tmp_path / "advance.sh"
+    env = _race_env(tmp_path, rejects=1, hard_fails=0, advance=advance)
+    git_real = env["GIT_REAL"]
+    advance.write_text(
+        "\n".join(
+            [
+                "#!/bin/bash",
+                "set -euo pipefail",
+                f"printf '%s\\n' '{{\"v\":\"other\"}}' > {other}/docs/data/library/shared.json",
+                f"{git_real} -C {other} add docs/data/library/shared.json",
+                f'{git_real} -C {other} commit -m "chore: racing shared [skip ci]"',
+                f"{git_real} -C {other} push origin HEAD:main",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    advance.chmod(0o755)
+
+    counter = tmp_path / "count-bin"
+    counter.mkdir()
+    calls = tmp_path / "git_calls"
+    (counter / "git").write_text(
+        textwrap.dedent(
+            f"""\
+            #!/bin/bash
+            echo "${{1:-}}" >> {calls}
+            exec {tmp_path / "bin" / "git"} "$@"
+            """
+        ),
+        encoding="utf-8",
+    )
+    (counter / "git").chmod(0o755)
+    env["PATH"] = f"{counter}{os.pathsep}{env['PATH']}"
+
+    result = _run_repo_push(work, env, "chore: library ingest maintenance [skip ci]")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "overlay fallback (conflict)" in result.stderr
+    per_file = [line for line in calls.read_text().splitlines() if line in {"add", "checkout"}]
+    assert len(per_file) < 40, len(per_file)
+
+    _git(work, "fetch", "origin")
+    assert (
+        _git(work, "show", "origin/main:docs/data/library/bulk/file-299.txt").stdout == "job 299\n"
+    )
+    assert _git(work, "show", "origin/main:docs/data/library/shared.json").stdout == '{"v":"job"}\n'
+    assert _git(work, "show", "origin/main:docs/data/library/new [x].txt").stdout == "new\n"

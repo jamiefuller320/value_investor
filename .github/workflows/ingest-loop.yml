@@ -83,11 +83,36 @@ permissions:
   actions: write
 
 concurrency:
-  group: ftse-ingest-loop
+  # GitHub schedule backups sit in their own group so a late backup cannot
+  # supersede the queued cron-job.org primary; backup_guard skips covered slots.
+  group: ftse-ingest-loop${{ github.event_name == 'schedule' && '-backup' || '' }}
   cancel-in-progress: false
 
 jobs:
+  backup_guard:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'schedule'
+        with:
+          sparse-checkout: scripts/schedule_backup_guard.js
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+
+      - name: Skip GitHub backup when the primary covered this slot
+        id: guard
+        if: github.event_name == 'schedule'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const guard = require(`${process.env.GITHUB_WORKSPACE}/scripts/schedule_backup_guard.js`);
+            await guard({ github, context, core, workflowId: 'ingest-loop.yml' });
+
   check:
+    needs: backup_guard
+    if: needs.backup_guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.gate.outputs.should_run }}
@@ -164,6 +189,10 @@ jobs:
     needs: check
     if: needs.check.outputs.should_run == 'true'
     runs-on: ubuntu-latest
+    # A backup that runs because its primary missed still waits for any primary run.
+    concurrency:
+      group: ftse-ingest-loop-work
+      cancel-in-progress: false
     # Soft budget default is 3600s. Step must clear that plus discovery/JSON
     # overhead so partial commit + chain dispatch still run (see 2026-09-16
     # failures #35066797050 / #35018323617 where 65m step raced the cutoff).

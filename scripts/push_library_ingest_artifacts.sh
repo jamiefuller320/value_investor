@@ -130,18 +130,16 @@ stage_library_ingest_artifacts() {
 # Stage the files this job changed. Walking the whole library tree on every
 # retry keeps the fetch-to-push gap open while the next catalogue screen lands.
 stage_dirty_artifacts() {
-  local path
+  local path allowed
+  allowed="$(mktemp)"
   while IFS= read -r path; do
     [ -n "$path" ] || continue
-    if ! path_is_allowed "$path"; then
-      continue
-    fi
-    if [ -e "$path" ] || [ -L "$path" ]; then
-      git add -- "$path" 2>/dev/null || true
-    else
-      git add -u -- "$path" 2>/dev/null || true
+    if path_is_allowed "$path"; then
+      printf '%s\n' "$path" >>"$allowed"
     fi
   done < "$DIRTY_LIST"
+  stage_listed_paths "$allowed"
+  rm -f "$allowed"
   if [ -d "$USAGE_DIR" ]; then
     git add -- "$USAGE_DIR" 2>/dev/null || true
   fi
@@ -228,12 +226,19 @@ overlay_and_commit() {
   if [ -n "$ref" ]; then
     # Restore only files this job actually changed. Checking out the whole
     # stash tree would clobber concurrent engineering_tasks.json updates.
+    local plain
+    plain="$(mktemp)"
     while IFS= read -r path; do
       [ -z "$path" ] && continue
-      if path_is_allowed "$path"; then
+      path_is_allowed "$path" || continue
+      if [ "$path" = "$CATALOGUE_STATE" ] || [ "$path" = "$HOME_LISTINGS_STATE" ]; then
         restore_artifact "$path" "$ref"
+      else
+        printf '%s\n' "$path" >>"$plain"
       fi
     done < "$DIRTY_LIST"
+    restore_paths_from_ref "$ref" "$plain"
+    rm -f "$plain"
   fi
 
   restore_usage_shards
