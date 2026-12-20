@@ -1,6 +1,6 @@
 # Endeavour Mining plc (EDV.L) — Research memo
 
-_Version 7 · Updated 2026-12-06T09:11:38.979938+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-20T10:46:13.907833+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: Q3 and Kawsara RNS support cash flow and organic upside, but quant FCF-definition divergence and Mana stoppage to Q2-2027 keep research at accumulate versus a full buy overlay.
+Confidence: 0.67
+Call63: outperform
+Rationale: Vindaloo Deeps RNS supports the cash and exploration case, but FCF screen mismatch and Mana stoppage keep research at accumulate, not a full buy overlay.
 RiskTags: regulatory, cyclical, governance, competitive, accounting, other
 
 ## Weekly updates
@@ -43,3 +44,7 @@ Hold drivers unchanged: FCF/coverage basis and H2-weighted output; Mana adds noi
 12 Nov Q3 RNS: record YTD free cash flow $1,023m, Assafou FID, group output guided to lower half of range; Mana below mine guidance with processing paused to Q2-2027.  
 2 Dec RNS: Kawsara Main maiden ~2.01 Moz indicated; recent filings also include buybacks and BlackRock 14% TR-1 (3 Dec).  
 Dec coverage is largely discovery/Jefferies commentary; Burkina in-country refining rules cited in Q3—Mana and FCF-basis screen mismatch unchanged.
+
+### 2026-12-20T10:46:13.907833+00:00
+15 Dec RNS: maiden 1.3 Moz indicated Vindaloo Deeps at Houndé (+50% M&I resources); follows Dec buybacks and TR-1 holder notices, no new results.  
+Mid‑Dec coverage is largely Stifel/third‑party and options noise; Mana pause to Q2‑2027 and FCF‑basis screen mismatch unchanged.

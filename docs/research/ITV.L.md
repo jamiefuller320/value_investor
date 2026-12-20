@@ -1,6 +1,6 @@
 # ITV plc (ITV.L) — Research memo
 
-_Version 35 · Updated 2026-12-12T09:39:38.433429+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-18T01:47:38.374658+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Q3 narrative (softer ads, Q4 mitigations) and the Jan 2027 PIIN timetable are unchanged; FCF/dividend mismatches still prevent full confirmation of the screen buy.
+Confidence: 0.69
+Rationale: No issuer news since 16 Dec; PIIN timetable unchanged; Q3 RNS on disk but cyclical ad weakness and FCF/dividend gaps still stop research fully confirming the screen buy.
 RiskTags: regulatory, cyclical, pension, competitive, leverage, liquidity, governance
 
 ## Weekly updates
@@ -175,3 +175,18 @@ Q3 ad-softness narrative and FCF/dividend definition gaps are unchanged; the ind
 09:36 news batch since 11 Dec 22:19 is empty; no new trading or results RNS.  
 12 Dec CMA re-fetch confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
 11 Nov Q3 remains indexed but the body file is still absent on disk; ad-softness and FCF/dividend gaps are unchanged.
+
+### 2026-12-14T22:19:57.843502+00:00
+22:15 news batch since 12 Dec 09:39 is empty; no new trading or results RNS.  
+14 Dec CMA re-fetch confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
+11 Nov Q3 remains indexed with a body path but filing text is still absent on disk; ad-softness and FCF/dividend gaps are unchanged.
+
+### 2026-12-16T22:23:58.738458+00:00
+22:22 news batch since 14 Dec is empty; no new trading or results RNS in this refresh.  
+16 Dec CMA re-fetch confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged; 15 Dec press links streaming merger-rule extension to the Sky–ITV intervention (commentary only).  
+11 Nov Q3 remains indexed with a body path but filing text is still absent on disk; ad-softness and FCF/dividend gaps are unchanged.
+
+### 2026-12-18T01:47:38.374658+00:00
+News batch since 16 Dec is empty; no new trading or results RNS in this refresh.  
+18 Dec CMA re-fetch confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
+11 Nov Q3 trading-update body is on disk; ad-softness narrative and FCF/dividend definition gaps are unchanged.

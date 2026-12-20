@@ -1,16 +1,17 @@
 # Victrex plc (VCT.L) — Research memo
 
-_Version 10 · Updated 2026-11-25T11:34:28.644584+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-20T10:07:53.212951+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.68
-Rationale: Buy screen holds (14w, stable); CFO and results-calendar RNS only—no trading change—so research neutrally confirms measured accumulation on intact FY26 guidance and the Sep capital-return framework.
-RiskTags: cyclical, competitive, liquidity, leverage, accounting, customer_concentration, key_person, governance, other
+Confidence: 0.64
+Call63: inline
+Rationale: FY26 filing confirms revenue momentum and cash but the China impairment and dividend reset weaken the prior accumulate case and fit the screen’s shift to hold.
+RiskTags: cyclical, competitive, accounting, governance, key_person, leverage, customer_concentration, other
 
 ## Weekly updates
 
@@ -58,3 +59,8 @@ Quantitative buy signal unchanged (thirteenth week, stable); FY26 PBT guidance a
 16 Nov RNS: Adam Butcher appointed CFO and executive director from 15 Feb 2027; Chris Gilbert remains interim CFO pending handover.  
 19 Nov notice sets FY26 full-year results for 1 Dec 2026; 24 Nov RNS: Senior Independent Director Ros Rivaz to step down after the 5 Feb 2027 AGM — not a trading update.  
 Quantitative buy signal unchanged (fourteenth week, stable); FY26 underlying PBT guidance and the Sep capital-return framework are unchanged.
+
+### 2026-12-20T10:07:53.212951+00:00
+1 Dec RNS: FY26 revenue £314.8m (+8%) and adjusted operating profit £48.3m (flat), but a £49.3m statutory operating loss after £97.6m adjusting items (including £73.7m Panjin impairment); dividend reset to 30p and up to £20m buyback from Dec 2026.  
+Screen signal dropped to **hold** (first week, deteriorating) after fourteen weeks at buy.  
+Since 25 Nov: buyback-related RNS and director share purchases; syndicated coverage of the loss and dividend reset.
