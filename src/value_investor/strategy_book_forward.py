@@ -27,7 +27,12 @@ from typing import Any
 from value_investor.gate_store_history import GateHistory
 from value_investor.price_charts import chart_last_close_date
 from value_investor.storage import read_json, write_json
-from value_investor.strategy_book_memo_job import MEMO_NOT_READY_MAX_SHARE, TITLE_BEHIND
+from value_investor.strategy_book_memo_job import (
+    MEMO_NOT_READY_MAX_SHARE,
+    TITLE_BEHIND,
+    run_pending_fill_memo_pass,
+    spend_enabled,
+)
 from value_investor.strategy_book_observe import (
     F9Fact,
     MemoFact,
@@ -275,8 +280,10 @@ def run_forward_job(
 
     wrote_observe = False
     wrote_log = False
+    observe_payload: dict[str, Any] | None = None
     if live and apply and should_persist:
         payload = dict(result)
+        observe_payload = payload
         payload["registration_id"] = REGISTRATION_ID
         payload["influences_live"] = INFLUENCES_LIVE
         payload["forward_live"] = True
@@ -321,6 +328,17 @@ def run_forward_job(
         dest.parent.mkdir(parents=True, exist_ok=True)
         write_json(dest, stored, compact=False)
         public["wrote_status"] = True
+    if live and apply and should_persist and spend_enabled(paths.registration):
+        try:
+            public["pending_fill_memo_pass"] = run_pending_fill_memo_pass(
+                repo_root=paths.root,
+                now=moment,
+                persist=should_persist,
+                observe=observe_payload or prior_observe,
+            )
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            summary["errors"].append(f"pending_fill_memo_pass: {exc}")
+            public["pending_fill_memo_pass"] = {"error": str(exc)}
     return public
 
 

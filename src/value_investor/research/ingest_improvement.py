@@ -54,20 +54,6 @@ from value_investor.summary import CompanyReport
 
 logger = logging.getLogger(__name__)
 
-_COMMITTED_DATA_DIR = Path("docs/data")
-
-
-def _research_publish_reconcile_dirs(output_dir: Path) -> tuple[Path, Path]:
-    """Map ingest ``output_dir`` to reconcile paths without writing committed docs in tests."""
-    output_dir = Path(output_dir)
-    try:
-        committed = output_dir.resolve().is_relative_to(_COMMITTED_DATA_DIR.resolve())
-    except (OSError, ValueError):
-        committed = False
-    if committed or output_dir.resolve() == _COMMITTED_DATA_DIR.resolve():
-        return Path("docs/data"), Path("docs")
-    return output_dir, output_dir.parent
-
 
 def refetch_ir_allowlist_filing_bodies(
     filings_dir: Path,
@@ -1694,10 +1680,9 @@ def _execute_ingest_improvement_pass(
 
         # Index gaps from Sunday research (e.g. HBR.L / MKS.L) are often outside the
         # ingest-improvement batch — reconcile every missing committed verdict.
-        reconcile_data_dir, reconcile_dest_dir = _research_publish_reconcile_dirs(output_dir)
         summary.research_publish_reconcile = reconcile_committed_research_publish(
-            data_dir=reconcile_data_dir,
-            dest_dir=reconcile_dest_dir,
+            data_dir=Path("docs/data"),
+            dest_dir=Path("docs"),
             output_dir=output_dir,
         )
         summary.research_index_reconcile = (
@@ -1706,7 +1691,7 @@ def _execute_ingest_improvement_pass(
             else None
         )
         summary.research_publish_triangle = research_publish_triangle_metrics(
-            data_dir=reconcile_data_dir,
+            data_dir=Path("docs/data"),
         )
     except Exception as exc:  # noqa: BLE001
         logger.warning("Research publish reconcile skipped: %s", exc)
