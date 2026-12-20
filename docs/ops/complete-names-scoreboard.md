@@ -75,6 +75,26 @@ An input is usable when:
 | Filing bodies, FCF basis, research overlay | The inventory bind is true |
 | Bind inventory row | The name has a row in the FTSE or library decision-input inventory (open positions outside the buy tier may not) |
 
+## Runner hours per complete name
+
+Daily efficiency metric in `runner_hours_per_complete_name` (also an ops-monitor finding).
+Runbook thresholds and the improvement loop use the **fresh** series as the steadier
+trend line.
+
+| Field | Meaning |
+|---|---|
+| `runner_hours_7d` | Wall time on all six ingest/archive workflows (7d). |
+| `runner_hours_7d_in_scope_ingest` | Same total minus `universe-filing-archive-pack.yml`. |
+| `by_workflow` | Per-workflow runs, runner hours, lost/late counts, and `runner_hours_share_7d`. |
+| `fresh_complete_7d` | Names that became complete for the **first time** in the rolling 7d window. |
+| `repair_complete_7d` | Names that were complete before, **regressed** (dropped), then became complete again in the window. |
+| `runner_hours_per_fresh_complete_7d` | In-scope ingest hours ÷ `fresh_complete_7d` when the count is at least 5. |
+| `runner_hours_per_repair_complete_7d` | In-scope ingest hours ÷ `repair_complete_7d` when the count is at least 5. |
+
+`speed` also carries `fresh_complete_7d` and `repair_complete_7d`. Each `history[]`
+row stores the daily fresh/repair counts and the rolled-up ratios. Catalogue buy-tier
+names are not in the denominators.
+
 ## Findings
 
 All `auto_fixable=false`.
@@ -82,6 +102,7 @@ All `auto_fixable=false`.
 | Title | Severity | When |
 |---|---|---|
 | **Data pillar complete names** | info | Every run: complete names, day and 7-day speed, top gaps, memo delivery, differentiation, accuracy, ingest schedule, cold store, and the active improvement task |
+| **Data pillar runner hours per complete name** | info / warn | Every run: 7d runner hours (total and in-scope ingest), fresh vs repair complete counts, hours per fresh and per repair, per-workflow breakdown. **Warn** when fresh hours/name ≥15 or rises ≥25% vs 7 days ago (needs ≥5 fresh completes). `auto_fixable=false` |
 | **Data pillar complete names falling** | warn | Complete names more than 5% below 7 days ago. Check which input store went stale before queuing work |
 | **Data pillar improvement target needs owner decision** | warn | A target did not move after two engineering rounds |
 | **Data pillar cold store not retaining packs** | warn | The archive's S3 restore or upload failed on its last run, or at least half the packs compared in 28 days were rewrites of packs an earlier run wrote. Hold stage-ladder widening until it clears |
