@@ -314,26 +314,32 @@ span; not evidence for any exit choice.
 Review this pack, [`strategy-book-registration.md`](strategy-book-registration.md) §4 and §8, and
 the cited stores. Tick one primary-path option and sign.
 
-**Date:** _______________
+**Date:** **2026-12-20** (owner, Europe/London). Logged in
+`docs/data/strategy_book_version_reviews.json` (`review-1`, `completed_count` 1).
 
 **Primary exit for the next `registration_id`:**
 
-- [ ] **Keep** fail-to-launch at session 63 (remain on `owner-strategy-book-v0` until a later review)
+- [x] **Keep** fail-to-launch at session 63 (remain on `owner-strategy-book-v0` until a later review)
 - [ ] **Remove** fail-to-launch; promote **`ladder_no_deadline`-equivalent** primary (ladder + 252 cap + review path for unlaunched)
 - [ ] **Other** (describe; must still be at most one sealed change): _______________
 
 **Timing:**
 
-- [ ] Early review before ~mid-February 2027 (recorded exception to rule 4)
+- [x] Early review before ~mid-February 2027 (recorded exception to plan rule 4; thickness gate not ready)
 - [ ] Wait for thickness gate (~estimate late Q2 2027 per §7)
 - [ ] Decide after forward fail-to-launch closes are visible but before promotion
 
 **Capital evidence:**
 
-- [ ] Accept episode paired evidence only for this decision
+- [x] Accept episode paired evidence only for this decision (offline paired means; no forward promotion bar met)
 - [ ] Wait for forward **`paired_exits.ladder_no_deadline` capital-days fields** at the thickness gate (§5) before signing promotion
 
-**Notes:** _______________________________________________
+**Notes:** No promotion at this review. **Revisit mid-February 2027** once the first forward
+fail-to-launch closes land on the November 2026 cohort; compare against the
+`ladder_no_deadline` column on the same entries and the candidate counterfactual ledger
+([`strategy-book-candidate-counterfactual-ledger.md`](strategy-book-candidate-counterfactual-ledger.md),
+merged #1650) for recycled-slot earnings. Deferred idea queued with trigger **2027-02-15** on
+`owner-strategy-book-v0`.
 
 ---
 
