@@ -326,6 +326,10 @@ TARGETS: dict[str, dict[str, Any]] = {
 _KIND_ORDER = {"completeness": 0, "memo_delivery": 1, "capacity": 2, "differentiation": 3}
 _COUNT_UNAVAILABLE_TARGETS = frozenset({"ingest_schedule"})
 _OPEN_STATUSES = frozenset({"open", "pr_open", "running", "in_progress", "queued"})
+P1_TIER_HOLDING = 0
+P1_TIER_SIGNAL_DAY = 1
+P1_TIER_FEEDER_REST = 2
+GAP_CLOSURE_TASK_SOURCES = frozenset({"ingest_gap_closure", "ingest_trial"})
 
 
 def _as_date(value: Any) -> date | None:
@@ -367,6 +371,77 @@ def _open_positions(book: dict[str, Any]) -> set[tuple[str, str]]:
         if market and ticker:
             out.add((market, ticker))
     return out
+
+
+def _signal_day_keys(book: dict[str, Any], *, as_of: date) -> set[str]:
+    """Names touched by the signal-day memo job in the trailing memo-delivery window."""
+    start = as_of - timedelta(days=MEMO_WINDOW_DAYS)
+    out: set[str] = set()
+    for event in book.get("events") or []:
+        if not isinstance(event, dict) or event.get("kind") != "signal_day":
+            continue
+        moment = _as_date(
+            event.get("session") or event.get("signal_session") or event.get("fill_session")
+        )
+        if moment is None or moment < start or moment > as_of:
+            continue
+        market = str(event.get("market") or "").strip()
+        ticker = str(event.get("ticker") or "").strip().upper()
+        if market and ticker:
+            out.add(_key(market, ticker))
+    return out
+
+
+def _p1_tier_key(
+    key: str,
+    *,
+    open_positions: set[tuple[str, str]],
+    signal_day_keys: set[str],
+) -> int:
+    market, _, ticker = key.partition(":")
+    if (market, ticker) in open_positions:
+        return P1_TIER_HOLDING
+    if key in signal_day_keys:
+        return P1_TIER_SIGNAL_DAY
+    return P1_TIER_FEEDER_REST
+
+
+def _gap_min_p1_tier_from_rows(rows: list[dict[str, Any]]) -> dict[str, int]:
+    """Best (lowest) P1 tier among names carrying each input gap or quality flag."""
+    tiers = {
+        name: P1_TIER_FEEDER_REST for name in (*INPUTS, *DIFFERENTIATION_FLAGS, "ingest_schedule")
+    }
+    tiers["memo_delivery"] = P1_TIER_SIGNAL_DAY
+    for row in rows:
+        tier = int(row.get("p1_tier") or P1_TIER_FEEDER_REST)
+        for gap in row.get("gaps") or []:
+            tiers[str(gap)] = min(tiers.get(str(gap), P1_TIER_FEEDER_REST), tier)
+        for flag in row.get("differentiation_flags") or []:
+            tiers[str(flag)] = min(tiers.get(str(flag), P1_TIER_FEEDER_REST), tier)
+    return tiers
+
+
+def market_net_complete_7d(
+    history: list[dict[str, Any]],
+    market: str,
+    *,
+    as_of: date,
+) -> int | None:
+    """Net change in complete names for one market over the trailing 7 days (history)."""
+    week_start = as_of - timedelta(days=6)
+    points: list[tuple[date, int]] = []
+    for entry in history:
+        entry_day = _as_date(entry.get("date"))
+        if entry_day is None or entry_day < week_start or entry_day > as_of:
+            continue
+        block = (entry.get("by_market") or {}).get(market)
+        if not isinstance(block, dict):
+            continue
+        points.append((entry_day, int(block.get("complete") or 0)))
+    if len(points) < 2:
+        return None
+    points.sort(key=lambda item: item[0])
+    return points[-1][1] - points[0][1]
 
 
 def _chart_usable(charts_dir: Path, ticker: str, as_of: date) -> bool:
@@ -833,15 +908,20 @@ def _ranked_targets(
     history: list[dict[str, Any]],
     *,
     as_of: date,
+    gap_min_p1_tier: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     week_ago = _history_entry_on_or_before(history, as_of - timedelta(days=STALL_DAYS))
     before = target_counts(week_ago) if week_ago else None
+    tiers = gap_min_p1_tier or {}
     rows: list[dict[str, Any]] = []
     for target_id, spec in TARGETS.items():
         count = int(today.get(target_id) or 0)
         if count < MIN_TARGET_COUNT:
             continue
         prior = before.get(target_id) if before is not None else None
+        p1_tier = int(tiers.get(target_id, P1_TIER_FEEDER_REST))
+        if target_id == "memo_delivery":
+            p1_tier = P1_TIER_SIGNAL_DAY
         rows.append(
             {
                 "id": target_id,
@@ -850,9 +930,17 @@ def _ranked_targets(
                 "count": count,
                 "count_7d_ago": prior,
                 "stalled": prior is not None and count >= prior,
+                "p1_tier": p1_tier,
             }
         )
-    rows.sort(key=lambda row: (_KIND_ORDER[row["kind"]], -row["count"], row["id"]))
+    rows.sort(
+        key=lambda row: (
+            row["p1_tier"],
+            _KIND_ORDER[row["kind"]],
+            -row["count"],
+            row["id"],
+        )
+    )
     return rows
 
 
@@ -1077,16 +1165,23 @@ def run_complete_names(
     sector = _read(sector_path)
 
     entries = _scope_rows(_read(ftse_inventory_path), _read(library_inventory_path), book)
-    rows = [
-        evaluate_name(
+    open_positions = _open_positions(book)
+    signal_day_keys = _signal_day_keys(book, as_of=day)
+    rows = []
+    for entry in entries:
+        scored = evaluate_name(
             entry,
             decline_names=decline.get("names") or {},
             sector_by_market=sector.get("names_by_market") or {},
             charts_dir=charts_dir,
             as_of=day,
         )
-        for entry in entries
-    ]
+        scored["p1_tier"] = _p1_tier_key(
+            scored["key"],
+            open_positions=open_positions,
+            signal_day_keys=signal_day_keys,
+        )
+        rows.append(scored)
 
     scope_keys = {row["key"] for row in rows}
     complete_keys = {row["key"] for row in rows if row["complete"]}
@@ -1151,6 +1246,7 @@ def run_complete_names(
         "memo_not_ready": memo["memo_not_ready"],
         "ingest_schedule_issues": schedule.get("issues_7d"),
         "ingest_runner_hours_7d": schedule.get("runner_hours_7d"),
+        "by_market": dict(by_market),
     }
     history.append(snapshot)
     history = [
@@ -1161,7 +1257,10 @@ def run_complete_names(
     history.sort(key=lambda entry: str(entry.get("date")))
 
     week_ago = _history_entry_on_or_before(history, day - timedelta(days=STALL_DAYS))
-    targets = _ranked_targets(target_counts(snapshot), history, as_of=day)
+    gap_min_p1_tier = _gap_min_p1_tier_from_rows(rows)
+    targets = _ranked_targets(
+        target_counts(snapshot), history, as_of=day, gap_min_p1_tier=gap_min_p1_tier
+    )
     speed = _speed(history, tracking["completions"], as_of=day)
     if schedule.get("available"):
         newly_7d = int(speed.get("newly_complete_7d") or 0)
@@ -1556,6 +1655,61 @@ def _norm_title(text: str) -> str:
     return re.sub(r"\s+", " ", str(text or "").strip().lower())
 
 
+def record_ingest_gap_closure_merge_log(
+    task_row: dict[str, Any],
+    *,
+    store_path: Path = DEFAULT_STORE_PATH,
+    as_of: date | None = None,
+) -> dict[str, Any]:
+    """Append a scoreboard outcome row when an ingest gap-closure engineering task merges."""
+    source = str(task_row.get("source") or "")
+    if source not in GAP_CLOSURE_TASK_SOURCES:
+        return {"skipped": True, "reason": "not a gap-closure task"}
+    evidence = dict(task_row.get("evidence") or {})
+    market = str(evidence.get("market_id") or evidence.get("library_market") or "").strip()
+    ticker = str(evidence.get("ticker") or "").strip().upper()
+    if not ticker:
+        tickers = evidence.get("tickers") or []
+        ticker = str(tickers[0] or "").strip().upper() if tickers else ""
+    if not market or str(evidence.get("universe") or "") == "ftse350":
+        market = FTSE_MARKET
+    if not ticker:
+        return {"skipped": True, "reason": "no ticker on task"}
+
+    payload = _read(store_path)
+    if not payload:
+        return {"skipped": True, "reason": "scoreboard store missing"}
+    day = as_of or _as_date(payload.get("as_of")) or datetime.now(UTC).date()
+    key = _key(market, ticker)
+    row = next((item for item in payload.get("rows") or [] if item.get("key") == key), None)
+    gaps_now = list((row or {}).get("gaps") or [])
+    gaps_before = list(evidence.get("gaps_before") or gaps_now)
+    gaps_after = list(gaps_now)
+
+    improvement = dict(payload.get("improvement") or {})
+    log = list(improvement.get("log") or [])
+    entry = {
+        "date": day.isoformat(),
+        "event": "gap_closure_merge",
+        "task_id": task_row.get("id"),
+        "source": source,
+        "market": market,
+        "ticker": ticker,
+        "key": key,
+        "gaps_before": gaps_before,
+        "gaps_after": gaps_after,
+        "complete": (row or {}).get("complete"),
+        "market_net_complete_7d": market_net_complete_7d(
+            payload.get("history") or [], market, as_of=day
+        ),
+    }
+    log.append(entry)
+    improvement["log"] = log[-200:]
+    payload["improvement"] = improvement
+    write_json(Path(store_path), payload, compact=False)
+    return {"logged": True, "key": key, "entry": entry}
+
+
 def draft_complete_names_improvement_task(
     *,
     store_path: Path = DEFAULT_STORE_PATH,
@@ -1633,59 +1787,64 @@ def draft_complete_names_improvement_task(
                     "status": status,
                     "reason": "target not measured today",
                 }
-            elif (day - closed).days < MEASURE_DAYS:
-                result = {
-                    "action": "waiting",
-                    "task_id": active["task_id"],
-                    "status": status,
-                    "measure_on": (closed + timedelta(days=MEASURE_DAYS)).isoformat(),
-                }
-            elif now_count <= int(active.get("count_at_draft") or 0) * (1 - IMPROVED_SHARE):
-                log.append(
-                    {
-                        "date": day.isoformat(),
-                        "target_id": target_id,
-                        "event": "improved",
-                        "task_id": active["task_id"],
-                        "round": active.get("round"),
-                        "count_at_draft": active.get("count_at_draft"),
-                        "count_after": now_count,
-                    }
-                )
-                result = {"action": "improved", "target_id": target_id, "count": now_count}
-                active = {}
-            elif int(active.get("round") or 1) < MAX_ROUNDS:
-                log.append(
-                    {
-                        "date": day.isoformat(),
-                        "target_id": target_id,
-                        "event": "no_effect",
-                        "task_id": active["task_id"],
-                        "round": active.get("round"),
-                        "count_at_draft": active.get("count_at_draft"),
-                        "count_after": now_count,
-                    }
-                )
-                next_round = (target_id, int(active.get("round") or 1) + 1)
-                active = {}
             else:
-                escalated[target_id] = {
-                    "on": day.isoformat(),
-                    "rounds": int(active.get("round") or 1),
-                    "count": now_count,
-                    "last_task_id": active["task_id"],
-                }
-                log.append(
-                    {
-                        "date": day.isoformat(),
-                        "target_id": target_id,
-                        "event": "escalated",
+                draft_count = int(active.get("count_at_draft") or 0)
+                improved_threshold = draft_count * (1 - IMPROVED_SHARE)
+                improved = now_count <= improved_threshold
+                if improved:
+                    log.append(
+                        {
+                            "date": day.isoformat(),
+                            "target_id": target_id,
+                            "event": "improved",
+                            "task_id": active["task_id"],
+                            "round": active.get("round"),
+                            "count_at_draft": active.get("count_at_draft"),
+                            "count_after": now_count,
+                            "fast_path": (day - closed).days < MEASURE_DAYS,
+                        }
+                    )
+                    result = {"action": "improved", "target_id": target_id, "count": now_count}
+                    active = {}
+                elif (day - closed).days < MEASURE_DAYS:
+                    result = {
+                        "action": "waiting",
                         "task_id": active["task_id"],
-                        "count_after": now_count,
+                        "status": status,
+                        "measure_on": (closed + timedelta(days=MEASURE_DAYS)).isoformat(),
                     }
-                )
-                result = {"action": "escalated", "target_id": target_id, "count": now_count}
-                active = {}
+                elif int(active.get("round") or 1) < MAX_ROUNDS:
+                    log.append(
+                        {
+                            "date": day.isoformat(),
+                            "target_id": target_id,
+                            "event": "no_effect",
+                            "task_id": active["task_id"],
+                            "round": active.get("round"),
+                            "count_at_draft": active.get("count_at_draft"),
+                            "count_after": now_count,
+                        }
+                    )
+                    next_round = (target_id, int(active.get("round") or 1) + 1)
+                    active = {}
+                else:
+                    escalated[target_id] = {
+                        "on": day.isoformat(),
+                        "rounds": int(active.get("round") or 1),
+                        "count": now_count,
+                        "last_task_id": active["task_id"],
+                    }
+                    log.append(
+                        {
+                            "date": day.isoformat(),
+                            "target_id": target_id,
+                            "event": "escalated",
+                            "task_id": active["task_id"],
+                            "count_after": now_count,
+                        }
+                    )
+                    result = {"action": "escalated", "target_id": target_id, "count": now_count}
+                    active = {}
 
     concluded = result.get("action") in {"improved", "escalated"}
     if not active and not concluded:
@@ -1832,6 +1991,12 @@ __all__ = [
     "ingest_schedule_stats",
     "memo_delivery",
     "ops_findings_from_complete_names",
+    "GAP_CLOSURE_TASK_SOURCES",
+    "P1_TIER_FEEDER_REST",
+    "P1_TIER_HOLDING",
+    "P1_TIER_SIGNAL_DAY",
+    "market_net_complete_7d",
+    "record_ingest_gap_closure_merge_log",
     "run_complete_names",
     "target_counts",
 ]
