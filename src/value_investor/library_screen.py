@@ -10,6 +10,7 @@ from typing import Any
 
 import pandas as pd
 
+from value_investor.backtest import save_run_snapshot
 from value_investor.data_library import market_dir
 from value_investor.data_quality import add_data_quality_scores
 from value_investor.library_maintenance import prune_screen_dir
@@ -371,6 +372,15 @@ def run_library_screen(
     shortlist.to_csv(screen_dir / "latest_shortlist.csv", index=False)
 
     save_model_snapshot(screen_dir, run_at=run_at, model_results=model_results)
+    snapshot_signals = signals.copy()
+    if "conviction_score" not in snapshot_signals.columns:
+        if "composite_score" in snapshot_signals.columns:
+            snapshot_signals["conviction_score"] = snapshot_signals["composite_score"]
+        else:
+            snapshot_signals["conviction_score"] = 0.0
+    if "data_quality_score" not in snapshot_signals.columns:
+        snapshot_signals["data_quality_score"] = 0.0
+    save_run_snapshot(screen_dir, run_at=run_at, signals=snapshot_signals)
     append_signal_history(screen_dir, signals, run_at=run_at)
 
     counts = signals["signal"].value_counts().to_dict() if not signals.empty else {}
