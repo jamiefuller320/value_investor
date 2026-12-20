@@ -1900,6 +1900,7 @@ def run_one_handoff(
     instrument = _handoff_instrument(pending)
     screen = {"signal": pending.get("signal"), "fits": True}
     started = time.perf_counter()
+    body_improved = 0
     update: dict[str, Any]
     try:
         runner = ingest or default_full_ingest
@@ -1924,6 +1925,7 @@ def run_one_handoff(
     row, changed = _apply_handoff_update(fresh, ticker, update)
     if row is None:
         return {"action": "idle", "reason": "no_handoff", "pending": 0}
+    body_improved = 0
     if changed and update.get("status") == "done":
         ingest_summary = (
             (row.get("ingest") or {}).get("filings_summary")
@@ -1931,17 +1933,21 @@ def run_one_handoff(
             else None
         )
         summary = dict(ingest_summary) if isinstance(ingest_summary, dict) else {}
+        before_summary = filings_summary_of(row)
+        before_bodies = _summary_int(before_summary, "with_body")
+        after_bodies = _summary_int(summary, "with_body")
+        body_improved = max(0, after_bodies - before_bodies)
         update_catalogue_handoff_after_ingest(
             row,
-            before_summary={},
+            before_summary=before_summary,
             after_summary=summary,
-            improved=_summary_int(summary, "with_body"),
+            improved=body_improved,
         )
     if not changed:
         idle = {key: value for key, value in row.items() if key != "_unchanged"}
         return {"action": "idle", "reason": "already_finished", **idle}
     save_state(fresh, root)
-    return {"action": "ran", **row}
+    return {"action": "ran", "improved": body_improved, **row}
 
 
 def _summary_int(summary: dict[str, Any], key: str) -> int:
