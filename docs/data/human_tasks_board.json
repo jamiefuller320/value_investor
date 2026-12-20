@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T14:01:49.440287+00:00",
+  "generated_at": "2026-12-20T14:56:34.706833+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -25,6 +25,85 @@
     "weekday-ingest-post-run-authorise"
   ],
   "tasks": [
+    {
+      "id": "adhoc-review-ingest-deviations",
+      "title": "Review open ingest deviations and reprocess if needed",
+      "summary": "When Automation → Ingest deviations shows open rows, follow observe-only signal_triage (leftover → dismiss, buy → park/hunter via dismiss, strong_buy → approve pin). Approve writes a 7-day intensive pin; dismiss closes 7 days. Do not auto-replace IR URLs.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/ingest-deviations.md",
+      "doc_anchor": "what-needs-a-human",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ingest-deviations.md#what-needs-a-human",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "Ingest deviations · 3 open",
+        "updated_at": "2026-12-20T14:23:53.794843+00:00",
+        "fingerprint": "b5d51361b433b28b",
+        "bullets": [
+          "Open deviations: 3",
+          "UNA.AS: ir_exhausted — UNA.AS IR allowlist refetch failed with 0 bodies fetched. Failed rows are marked unfetchable; replace the URL or pin intensive.",
+          "WIE.VI: blocker_no_improve — WIE.VI hit the weekday ticker cap with no coverage gain and 1 indexed-without-body row(s). Pin intensive or fix sources.",
+          "0288.HK: blocker_no_improve — 0288.HK hit the weekday ticker cap with no coverage gain and 4 indexed-without-body row(s). Pin intensive or fix sources."
+        ],
+        "source_keys": [
+          "ingest_deviations"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-10-09T15:43:43.166131+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "f765d60144146672"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "monthly-horizon-scan",
+      "title": "Horizon scan + deferred fragments",
+      "summary": "Monthly bundle: run ftse-horizon-scan (open fragments, suggest promotes/drops) and triage deferred ideas via ftse-defer status (done/drop/promote) — replaces the quarterly-only deferred pass. Same sitting: run ftse-project-traffic common-issues (or read docs/data/pr_fix_occasions.json) and fix recurring CI/merge-conflict root causes; calibrate budget.token_usage_weekly_warning_raw_usd after 2–3 weeks of measuring (compare docs/data/agent_usage_weekly.json with the Cursor usage page; leave null until then; estimated-USD weekly_ops_cap_usd gate stays).",
+      "automated": false,
+      "cadence": "monthly",
+      "section_id": "monthly",
+      "section_title": "Monthly",
+      "doc_path": "docs/ops/horizon-scan.md",
+      "doc_anchor": "when-it-runs",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/horizon-scan.md#when-it-runs",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "Horizon scan + monthly ops hygiene",
+        "updated_at": "2026-12-20T14:18:03.960458+00:00",
+        "fingerprint": "2a71e407ae2dae06",
+        "bullets": [
+          "Open fragments: —",
+          "Suggested promotes: —",
+          "Monthly ops hygiene: triage deferred ideas via ftse-defer; review PR fix common issues; calibrate token_usage_weekly_warning_raw_usd when measuring mode ends.",
+          "PR fix occasions logged: 499",
+          "Top PR fix reason: validate failed (count 12)"
+        ],
+        "source_keys": [
+          "horizon_scan",
+          "pr_fix_occasions",
+          "agent_usage_weekly"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-09-28T22:53:23.330573+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "ca9f46e01370fc99"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
     {
       "id": "weekday-engineering-parked-backlog-clear",
       "title": "Clear engineering parked backlog when dispatch pauses",
@@ -68,47 +147,6 @@
       "ack_sufficient": false
     },
     {
-      "id": "monthly-horizon-scan",
-      "title": "Horizon scan + deferred fragments",
-      "summary": "Monthly bundle: run ftse-horizon-scan (open fragments, suggest promotes/drops) and triage deferred ideas via ftse-defer status (done/drop/promote) — replaces the quarterly-only deferred pass. Same sitting: run ftse-project-traffic common-issues (or read docs/data/pr_fix_occasions.json) and fix recurring CI/merge-conflict root causes; calibrate budget.token_usage_weekly_warning_raw_usd after 2–3 weeks of measuring (compare docs/data/agent_usage_weekly.json with the Cursor usage page; leave null until then; estimated-USD weekly_ops_cap_usd gate stays).",
-      "automated": false,
-      "cadence": "monthly",
-      "section_id": "monthly",
-      "section_title": "Monthly",
-      "doc_path": "docs/ops/horizon-scan.md",
-      "doc_anchor": "when-it-runs",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/horizon-scan.md#when-it-runs",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "Horizon scan + monthly ops hygiene",
-        "updated_at": "2026-12-20T12:37:09.302330+00:00",
-        "fingerprint": "6b18edda23d5cb5d",
-        "bullets": [
-          "Open fragments: —",
-          "Suggested promotes: —",
-          "Monthly ops hygiene: triage deferred ideas via ftse-defer; review PR fix common issues; calibrate token_usage_weekly_warning_raw_usd when measuring mode ends.",
-          "PR fix occasions logged: 498",
-          "Top PR fix reason: validate failed (count 12)"
-        ],
-        "source_keys": [
-          "horizon_scan",
-          "pr_fix_occasions",
-          "agent_usage_weekly"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-09-28T22:53:23.330573+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "ca9f46e01370fc99"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
       "id": "sunday-assessment-scoreboard",
       "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
       "summary": "Read docs/data/assessment_scoreboard.json (Analysis → Observe model switcher defaults to Strand A · live): continuity primary ai_judgment_fair (B3 evidentiary-demoted — not adoption/filter-skill truth; see policy_changes.evidentiary_demotion_ai_judgment_fair_v1) vs control buy_tier_level and FTAL.L on total return, the 90% interval, the 3% stress-cost column and whether the AI gate binds; also matched-30 shadow twins (NAV only vs each other), frozen hold5/graduated final records,  Nest sunday-shard-epoch0-watch here: admitted-market epoch-0 / buy-not-now / hold-near-buy fork gate (no shard AI-judgment or knob apply until marks). knob_calibration_priors readiness (Acknowledge-and-stop when confidence low and score_gap <0.005), buy_cross_archive_review (observe-only), policy_changes, and nest sunday-ai-path-scoreboard as a subsection. Judgment evidence primary is N210 fair-cost episode % (shadow until volume gates). While that demotion stamp is present and primary_track is still ai_judgment_fair, the ops warn Primary book trails its control is not a Push card; the outstanding gap is Later (crown only after shadow volume gates). Approve a promotion only when fair-cost evidence clears gates; do not enlarge the live 3-name book mid-flight; do not back-label its NAV. Calibrated/exclusion/Suite A frozen. N200/N201/N210 are sealed observe-only alone scoreboards — never a second live capital path and never a promote gate from trailing alone (F8).",
@@ -124,7 +162,7 @@
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
         "updated_at": "2026-12-20T09:09:11.121479+00:00",
-        "fingerprint": "89b7df1272fc737b",
+        "fingerprint": "c24f2288a1651c00",
         "bullets": [
           "ai_judgment_matched30_fair: total return -3.8% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.7% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
           "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6516, 0.3218] · excess at 3% stress -0.1753",
@@ -135,9 +173,9 @@
           "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
           "Fork watch (shard epoch-0 · 22 admitted) — nest under this read",
           "euro_depth: phase=3 ai=False knob=False holdings=34",
-          "sp500: phase=1 ai=False knob=False holdings=120",
-          "euro_stoxx50: phase=1 ai=False knob=False holdings=9",
-          "aex: phase=0 ai=False knob=False holdings=9"
+          "aex: phase=0 ai=False knob=False holdings=9",
+          "aim: phase=0 ai=False knob=False holdings=17",
+          "atx: phase=0 ai=False knob=False holdings=4"
         ],
         "source_keys": [
           "assessment_scoreboard",
@@ -150,44 +188,6 @@
         "acked_at": "2026-10-09T15:43:43.187966+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "782b2addb6782b0b"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
-      "id": "adhoc-review-ingest-deviations",
-      "title": "Review open ingest deviations and reprocess if needed",
-      "summary": "When Automation → Ingest deviations shows open rows, follow observe-only signal_triage (leftover → dismiss, buy → park/hunter via dismiss, strong_buy → approve pin). Approve writes a 7-day intensive pin; dismiss closes 7 days. Do not auto-replace IR URLs.",
-      "automated": false,
-      "cadence": "ad_hoc",
-      "section_id": "ad_hoc",
-      "section_title": "Ad hoc (when triggered)",
-      "doc_path": "docs/ops/ingest-deviations.md",
-      "doc_anchor": "what-needs-a-human",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ingest-deviations.md#what-needs-a-human",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-14T10:27:16.306619+00:00",
-        "fingerprint": "b5d51361b433b28b",
-        "bullets": [
-          "Open deviations: 3",
-          "UNA.AS: ir_exhausted — UNA.AS IR allowlist refetch failed with 0 bodies fetched. Failed rows are marked unfetchable; replace the URL or pin intensive.",
-          "WIE.VI: blocker_no_improve — WIE.VI hit the weekday ticker cap with no coverage gain and 1 indexed-without-body row(s). Pin intensive or fix sources.",
-          "0288.HK: blocker_no_improve — 0288.HK hit the weekday ticker cap with no coverage gain and 4 indexed-without-body row(s). Pin intensive or fix sources."
-        ],
-        "source_keys": [
-          "ingest_deviations"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-10-09T15:43:43.166131+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "f765d60144146672"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
