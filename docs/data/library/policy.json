@@ -367,15 +367,15 @@
     "plan_monthly_usd": 20.0,
     "plan_refresh_day_of_month": 8,
     "surplus_day_before_refresh": true,
-    "estimated_spend_usd_this_cycle": 1336.82,
-    "estimated_spend_usd_this_week": 212.38,
+    "estimated_spend_usd_this_cycle": 1347.22,
+    "estimated_spend_usd_this_week": 222.78,
     "week_id": "2026-W51",
     "cycle_id": "2026-12-d8",
     "weekly_ops_cap_usd": 640.0,
     "weekly_ops_plan_credit_share_cap": 0.15,
     "token_usage_weekly_warning_raw_usd": null,
     "enforce_weekly_ops_cap": true,
-    "estimated_spend_weekly_ops_usd_this_week": 199.18,
+    "estimated_spend_weekly_ops_usd_this_week": 209.58,
     "note": "Cursor Ultra $200 included pool is surplus-math metadata. weekly_ops_cap_usd ring-fences orchestrator Sunday runs (email + ladder) and strategy-book memos. On 2026-11-22 the owner lifted the practical memo cap because Composer credit is spare. The safety ceiling is $640 a week, four times the busier of the previous $160 L694 observe ceiling and the $124.50 weekly_ops cap. Current memo volume cannot reach it. A cycle-surplus revert stays at this ceiling. Ad-hoc depth passes use ladder.spend_since_checkpoint_usd. Rememo daily cap stays at 3.",
     "cycle_surplus_provisional": {
       "status": "provisional",
@@ -581,7 +581,7 @@
       "note": "Re-live-fetch allowlist URLs from recently merged hunter tasks in the scoped library markets. Known canonical replacements are applied in filings.py; otherwise queue verify-rework or a low-priority hunter_url_repair engineering task."
     }
   },
-  "updated_at": "2026-12-20T10:20:25.512823+00:00",
+  "updated_at": "2026-12-20T14:12:12.202444+00:00",
   "ingest_parity_markets": [
     "aex",
     "aim",
@@ -593,12 +593,8 @@
     "omxs30",
     "psi20"
   ],
-  "ingest_parallel_sprint": [
-    "sp500"
-  ],
-  "ingest_parallel_sprint_2": [
-    "euro_stoxx50"
-  ],
+  "ingest_parallel_sprint": [],
+  "ingest_parallel_sprint_2": [],
   "ladder": {
     "enabled": true,
     "layers": [
@@ -1013,36 +1009,6 @@
   },
   "parallel_sprint_graduation": {
     "history": [
-      {
-        "at": "2026-11-16T13:50:07.220847+00:00",
-        "parallel_stream": 1,
-        "from_market": "sti",
-        "to_market": "asx200",
-        "stream_markets_after": [
-          "asx200"
-        ],
-        "ingest_parity_recorded": false
-      },
-      {
-        "at": "2026-11-16T16:50:14.830543+00:00",
-        "parallel_stream": 1,
-        "from_market": "asx200",
-        "to_market": "euro_stoxx50",
-        "stream_markets_after": [
-          "euro_stoxx50"
-        ],
-        "ingest_parity_recorded": false
-      },
-      {
-        "at": "2026-11-16T17:29:19.642924+00:00",
-        "parallel_stream": 1,
-        "from_market": "euro_stoxx50",
-        "to_market": "ftse_mib",
-        "stream_markets_after": [
-          "ftse_mib"
-        ],
-        "ingest_parity_recorded": false
-      },
       {
         "at": "2026-11-16T20:45:17.215972+00:00",
         "parallel_stream": 1,
@@ -2601,6 +2567,101 @@
           "run_at": "2026-12-20T08:26:59.799632+00:00",
           "shortlist_count": 11,
           "ticker_count": 50
+        }
+      },
+      {
+        "at": "2026-12-20T13:53:14.691175+00:00",
+        "parallel_stream": 1,
+        "from_market": "sp500",
+        "to_market": "hang_seng",
+        "stream_markets_after": [
+          "hang_seng"
+        ],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "sp500",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 10,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 10,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        }
+      },
+      {
+        "at": "2026-12-20T13:55:43.044785+00:00",
+        "parallel_stream": 2,
+        "from_market": "euro_stoxx50",
+        "to_market": null,
+        "stream_markets_after": [],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "euro_stoxx50",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 1,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 1,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        }
+      },
+      {
+        "at": "2026-12-20T14:12:12.201516+00:00",
+        "parallel_stream": 1,
+        "from_market": "hang_seng",
+        "to_market": null,
+        "stream_markets_after": [],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "hang_seng",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 2,
+          "thin": 1,
+          "indexed_without_body": 24,
+          "filing_gaps": 2
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 25,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": -2,
+          "thin": 0,
+          "indexed_without_body": 1,
+          "filing_gaps": -2
         }
       }
     ]

@@ -1,6 +1,6 @@
 # Tesco PLC (TSCO.L) — Research memo
 
-_Version 6 · Updated 2026-12-02T18:01:25.313218+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-20T10:34:02.516672+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.71
-Rationale: Thin post-8 Nov flow leaves the Oct CE exit and buyback narrative intact, but leverage, litigation and absent new filings keep research neutral on the persistent hold screen.
+Call63: inline
+Rationale: Routine buyback flow and drone-trial press leave Oct guidance intact; leverage, pension and litigation keep research neutral on the persistent hold screen.
 RiskTags: competitive, regulatory, cyclical, pension, litigation, leverage
 
 ## Weekly updates
@@ -38,3 +39,8 @@ Screen remains hold; RSI ~68 with neutral timing (still extended above the 200-d
 Since the 8 Nov memo there is no new Tesco RNS; FY profit guidance is unchanged versus the 8 Oct interim.
 Third-party items report continued £950m buyback purchases (~545p); otherwise flow is share-price and analyst commentary.
 13 Nov OpenClimat supplier-emissions coverage and energy-bill commentary lack P&L quantification in the supplied pack.
+
+### 2026-12-20T10:34:02.516672+00:00
+Since the 2 Dec memo there is no new trading or results RNS; FY adjusted operating profit guidance remains £3.15–3.30bn versus the 8 Oct interim.  
+December RNS is mainly continuation of the £950m buyback, total voting rights, routine own-share purchases and a 2 Dec PDMR sale; 17 Dec press covers a Wing drone-delivery trial only.  
+Third-party items cite a move toward the yearly high and valuation commentary; the screen shows neutral timing (RSI ~43).

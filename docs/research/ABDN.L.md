@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 34 · Updated 2026-12-12T09:03:24.154284+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-18T01:04:52.107473+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: Buyback and AT1 redemption due 14 December support the screen buy, but mixed Q3 flows and absent post-October flow or dividend-cover disclosure limit full alignment.
+Rationale: Ongoing buyback and the 15 Dec NED purchase mildly support the screen buy, but £210m AT1 redemption completion and post-Q3 flows or dividend cover remain unconfirmed in supplied filings.
 RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
@@ -170,3 +170,18 @@ The £200m buyback continues and £210m AT1 redemption remains due 14 December; 
 No material change since the 11 December structured verdict refresh.  
 News batch since then is empty; the 12 December filings pull adds no new substantive company RNS.  
 The £200m buyback continues and £210m AT1 redemption remains due 14 December; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-14T21:41:00.078885+00:00
+No trading update or accounts since the 21 October 2026 Q3 AUMA and flows RNS; the 14 December filings index adds only a routine Transaction in Own Shares RNS under the £200m buyback and a third-party Form 8.3 (Vesuvius).  
+14 December press is syndicated Kalkine on the FTSE 100 index review only—no primary disclosure on flows, leverage or dividend cover.  
+The £210m AT1 redemption was scheduled for 14 December per the 2 December RNS, but completion is not confirmed in the supplied indexed filings as of this refresh.
+
+### 2026-12-16T21:41:17.503516+00:00
+No trading update or accounts since the 21 October 2026 Q3 AUMA and flows RNS; new items are a 16 December PDMR RNS (NED share purchase on 15 December) and routine third-party Form 8.3/holdings notices.  
+Press is PDMR coverage, syndicated Kalkine and a generic Yahoo quote page—no primary disclosure on flows, leverage or dividend cover.  
+£210m AT1 redemption due 14 December per the 2 December RNS is still not confirmed in supplied indexed filings; the £200m buyback continues.
+
+### 2026-12-18T01:04:52.107473+00:00
+No material change since the 16 December structured verdict refresh.  
+News batch since 16 December 21:41 UTC is empty; the 18 December filings pull adds no new substantive company RNS beyond routine third-party Form 8.3 already noted.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied indexed filings; the £200m buyback continues and flows or dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.

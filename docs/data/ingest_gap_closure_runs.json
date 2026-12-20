@@ -28869,8 +28869,119 @@
         ]
       },
       "trigger": "stall_slowdown"
+    },
+    {
+      "id": "igc-20261220-01",
+      "status": "pending_review",
+      "title": "Single-ticker library ingest gap-closure pass",
+      "summary": "Highest-priority buy-tier name with outstanding library filing gaps.",
+      "ticker": "0027.HK",
+      "params": {
+        "max_targets": 1,
+        "max_bodies": 40,
+        "max_runtime_seconds": 2100.0,
+        "require_outstanding_gaps": true,
+        "intensive_gap_closure": true,
+        "pin_tickers": [
+          "0027.HK"
+        ],
+        "market_id": "hang_seng",
+        "universe": "library",
+        "critical_path_blocker": "indexed_without_body"
+      },
+      "review_trigger": "horizon_scan",
+      "chain_root_id": "igc-20261220-01",
+      "chain_attempt": 1,
+      "recorded_at": "2026-12-20T14:11:44.761142+00:00",
+      "completed_at": "2026-12-20T14:14:46.566436+00:00",
+      "outcome": {
+        "delta_filings_with_body": 0,
+        "delta_indexed_without_body": 0,
+        "delta_zero_body_buy_tier": 0,
+        "targets_planned": null,
+        "targets_completed": null,
+        "runtime_cutoff": false,
+        "tickers": [
+          "0027.HK"
+        ],
+        "results": [
+          {
+            "ticker": "0027.HK",
+            "reason": "indexed_without_body",
+            "before": {
+              "filings_total": 10,
+              "filings_with_body": 9,
+              "indexed_without_body": 1
+            },
+            "after": {
+              "filings_total": 10,
+              "filings_with_body": 9,
+              "indexed_without_body": 1
+            },
+            "improved": false,
+            "regime": "asia_filings",
+            "filings_summary": {
+              "total": 11,
+              "annual": 5,
+              "interim": 5,
+              "trading_update": 0,
+              "other": 1,
+              "with_body": 9,
+              "period_coverage": {
+                "annual": {
+                  "total": 5,
+                  "with_body": 5
+                },
+                "interim": {
+                  "total": 5,
+                  "with_body": 4
+                },
+                "trading_update": {
+                  "total": 0,
+                  "with_body": 0
+                },
+                "other": {
+                  "total": 1,
+                  "with_body": 0
+                }
+              }
+            },
+            "ticker_budget_hit": false,
+            "hang_stop": null,
+            "ir_exhausted": false,
+            "ir_refetch": {
+              "attempted": 0,
+              "fetched": 0,
+              "failed": 0,
+              "with_body_before": 9,
+              "with_body_after": 9,
+              "investegate_fallbacks": 0,
+              "skipped_unfetchable": 0,
+              "retry_cleared": 0,
+              "deadline_hit": false,
+              "merge": {
+                "added": 0,
+                "total_allowlist": 0,
+                "note": "no allowlist urls for ticker"
+              },
+              "shared_body_propagated": 0,
+              "ir_metadata_reconciled": 0,
+              "note": "no missing IR allowlist bodies"
+            }
+          }
+        ],
+        "per_ticker": [
+          {
+            "ticker": "0027.HK",
+            "with_body_before": 9,
+            "with_body_after": 9,
+            "improved": false
+          }
+        ]
+      },
+      "trigger": "stall_slowdown"
     }
   ],
-  "updated_at": "2026-12-14T10:27:16.288004+00:00",
+  "updated_at": "2026-12-20T14:14:46.566445+00:00",
   "migrated_from": "docs/data/ingest_trials.json"
 }

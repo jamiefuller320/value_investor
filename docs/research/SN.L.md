@@ -1,6 +1,6 @@
 # Smith & Nephew plc (SN.L) — Research memo
 
-_Version 7 · Updated 2026-12-09T12:34:19.239861+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-20T09:57:19.760384+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.57
-Rationale: Latest filing is still Nov Q3 with trimmed FY profit and FCF guidance; post-Nov items are PR or commentary only, so research mildly weakens but does not overturn the filing-backed buy screen.
+Call63: inline
+Rationale: Indexed pack still stops at Nov Q3 with cut FY profit/FCF guidance; post-9 Dec news is product PR only, so research is neutral on—not overturning—the filing-backed buy screen.
 RiskTags: regulatory, competitive, governance, key_person, leverage, cyclical
 
 ## Weekly updates
@@ -42,4 +43,9 @@ Buy screen unchanged on filing-aligned metrics; screen FCF basis mismatch persis
 ### 2026-12-09T12:34:19.239861+00:00
 Since 15 Nov there is no new indexed trading statement or accounts RNS; the pack still ends at the 4 Nov Q3 update and FY guidance cut.
 9 Dec TR-1 holdings notice is routine; Dec items on TESSA US procedures and TENDON SEAM are product PR; Kalkine pieces revisit the guidance cut without new metrics.
+Filing-backed buy screen unchanged; CFO successor not in the indexed pack; screen FCF basis mismatch persists.
+
+### 2026-12-20T09:57:19.760384+00:00
+Since 9 Dec there is no new indexed trading statement or accounts RNS; the pack still ends at the 4 Nov Q3 update and trimmed FY guidance.
+16 Dec coverage is a RENASYS ABDO SHIELD US wound-care launch (product PR only); other headlines in the batch are unrelated `.SN` tickers.
 Filing-backed buy screen unchanged; CFO successor not in the indexed pack; screen FCF basis mismatch persists.

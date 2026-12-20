@@ -1,6 +1,6 @@
 # Alfa Financial Software Holdings PLC (ALFA.L) — Research memo
 
-_Version 5 · Updated 2026-10-28T10:56:29.847415+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-20T08:48:53.985595+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
-Rationale: No new RNS since Sep H1; Oct press is mostly mis-tagged Alfa Laval—not ALFA.L; H1 still supports the strong buy screen; premium P/B, FCF basis and governance offsets unchanged.
+Confidence: 0.76
+Call63: outperform
+Rationale: Q3 RNS supports subscription, TCV and a slightly ahead FY profit outlook; COO transition adds key-person noise but premium P/B and governance still temper a full alignment with the screen.
 RiskTags: cyclical, competitive, governance, customer_concentration, key_person, regulatory, other
 
 ## Weekly updates
@@ -33,3 +34,8 @@ Disclosure set and H1 themes (ARR/TCV, FX, contracting) are unchanged; thesis in
 No new company RNS since 30 Sep total voting rights; the 3 Sep H1 2026 report remains the latest substantive disclosure.  
 11–28 Oct news is mostly mis-tagged Alfa Laval (OM:ALFA) pieces, not Alfa Financial Software; only routine LSE quote noise for ALFA.L.  
 No profit warnings or regulatory actions identified; thesis unchanged.
+
+### 2026-12-20T08:48:53.985595+00:00
+Q3 trading update (12 Nov): subscription revenue +18% YoY, TCV £250.8m, late-stage pipeline net 9→10; FY revenue near guidance and profit slightly ahead on cost control.
+COO Matthew White to leave board and role on 25 Mar 2027; planned exit after 27 years, with succession cited in the RNS.
+28 Oct–20 Dec press is mostly mis-tagged Alfa Laval plus Kalkine ALFA growth pieces; routine Nov voting rights; no profit warnings or regulatory actions in the batch.
