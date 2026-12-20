@@ -111,12 +111,12 @@ def test_forward_walk_canonical_hash_regression(pristine_docs_repo: Path) -> Non
         if text and not text.startswith("#"):
             expected = text
             break
-    assert _canonical(
-        _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=pristine_docs_repo)
-    ) == expected
+    assert (
+        _canonical(_forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=pristine_docs_repo))
+        == expected
+    )
 
 
-@pytest.mark.slow
 def test_forward_walk_matches_main_observe_at_pin(pristine_docs_repo: Path) -> None:
     """Branch observe with empty hooks matches main observe at the pinned commit."""
     repo = repo_paths(None).root
