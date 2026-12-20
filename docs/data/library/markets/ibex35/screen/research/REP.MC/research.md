@@ -1,6 +1,6 @@
 # Repsol, S.A. (REP.MC) — Research memo
 
-_Version 6 · Updated 2026-12-18T02:35:12.989814+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T13:35:03.164844+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.56
-Rationale: Venezuela JV headlines add geopolitical execution risk atop unchanged filing-backed cash; zero model passes still stop research from fully endorsing the strong-buy screen.
+Call63: outperform
+Rationale: Filing-backed cash still covers dividends, but zero passing screen models and Venezuela JV execution risk keep research from fully matching the strong-buy screen.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -37,4 +38,9 @@ Screen remains **strong_buy** (~0.85) with zero quantitative models passing.
 ### 2026-12-18T02:35:12.989814+00:00
 News since 16 Dec: four pieces on Reliance joining Repsol and ONGC in equal one-third stakes in Venezuela’s Carabobo JV; press cites ambitious output targets vs ~9,000 bpd to March 2026.  
 No new company filings; H1 FCF €1.3bn and 11.3% leverage narrative unchanged.  
+Screen remains **strong_buy** (~0.85) with zero quantitative models passing.
+
+### 2026-12-19T13:35:03.164844+00:00
+News since 18 Dec: only unrelated ticker false positives in the batch—no new Repsol filings or company-specific coverage.  
+Carabobo JV plus H1 FCF €1.3bn and 11.3% leverage narrative unchanged from the 11 Dec IR-backed refresh.  
 Screen remains **strong_buy** (~0.85) with zero quantitative models passing.

@@ -1,6 +1,6 @@
 # Marathon Petroleum Corporation (MPC) — Research memo
 
-_Version 4 · Updated 2026-12-11T19:17:54.686321+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-19T14:11:08.405353+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.69
-Rationale: Filed Q3 EBITDA and capital returns still underpin the screen buy; the latest batch adds only intraday price commentary, and ND crude disruption detail remains unknown.
+Confidence: 0.70
+Call63: inline
+Rationale: The completed Upper Midwest divestiture aligns with the filed Q3 portfolio shift and supports returns; cyclical margin and 2027 estimate commentary limits upside, but research still confirms the screen buy.
 RiskTags: cyclical, leverage, regulatory, pension, litigation
 
 ## Weekly updates
@@ -28,3 +29,8 @@ Filed Q3 2026 earnings, leverage, and pension themes are unchanged versus the pr
 No new company filings in the afternoon news batch; coverage is intraday share-price commentary only.  
 North Dakota force majeure scope and duration remain undescribed in supplied sources.  
 Filed Q3 2026 earnings, leverage, and pension themes are unchanged.
+
+### 2026-12-19T14:11:08.405353+00:00
+News reports MPC closed the $4.8bn Minnesota and North Dakota refinery and midstream sale to CVR Energy on 17 Dec; no new company filings appear in this refresh.  
+Commentary highlights strong refining margins but flags uncertainty beyond mid-2027 and softer 2027 earnings estimates.  
+Filed Q3 2026 earnings, leverage, and pension themes in the library sources are unchanged.

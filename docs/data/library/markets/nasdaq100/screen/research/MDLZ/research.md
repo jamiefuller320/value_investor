@@ -1,6 +1,6 @@
 # Mondelez International, Inc. (MDLZ) — Research memo
 
-_Version 4 · Updated 2026-12-18T02:31:33.035395+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-19T13:42:36.219771+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Snack positioning and SnackFutures focus mildly confirm the buy case; absent fresh filings, leverage and valuation still favour phased accumulation not full conviction.
+Call63: inline
+Rationale: MDLZ–HSY growth comparisons and a Yahoo growth-strategy headline mildly confirm the screen; no new filings, so leverage and full valuation still favour phased accumulation.
 RiskTags: leverage, cyclical, litigation, regulatory, competitive
 
 ## Weekly updates
@@ -27,3 +28,8 @@ No new Mondelez earnings or 10-Q narrative in this batch; prior dividend and lit
 ### 2026-12-18T02:31:33.035395+00:00
 News since the 16 Dec verdict is thin: GuruFocus reported SnackFutures narrowing to fewer strategic bets; Yahoo snack-trend and TipRanks GIS-vs-MDLZ pieces add no new company numbers.  
 No new Mondelez earnings, SEC filing narrative or dividend news in this batch; prior BMO, dividend and litigation themes are unchanged.
+
+### 2026-12-19T13:42:36.219771+00:00
+Since the 18 Dec refresh, Zacks and Yahoo rerun MDLZ versus Hershey on growth and valuation; Yahoo also flagged Mondelez’s “next big growth engine” narrative.  
+The batch is mostly options-chart noise; no new Mondelez earnings, SEC filing narrative or dividend news in supplied sources.  
+Prior BMO initiation, dividend, SnackFutures and litigation themes are unchanged.

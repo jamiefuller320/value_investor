@@ -1,6 +1,6 @@
 # Prudential Financial, Inc. (PRU) — Research memo
 
-_Version 4 · Updated 2026-12-11T19:21:02.837086+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-19T14:12:22.466929+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.59
-Rationale: Afternoon batch is one generic share-movement headline; Japan FSA suspension remains unresolved and zero model passes still weaken the strong buy despite TTM OCF ~$10.6bn.
+Confidence: 0.61
+Call63: underperform
+Rationale: The 17 Dec Japan reimbursement update shows remediation progress, but an unresolved FSA suspension and zero model passes still weaken the strong-buy case despite ~$10.6bn TTM OCF.
 RiskTags: regulatory, cyclical, leverage, accounting, governance
 
 ## Weekly updates
@@ -28,3 +29,8 @@ Screen signal remains **strong_buy** with zero model/family passes; TTM operatin
 Afternoon news batch adds one Yahoo piece on intraday share movement and macro commentary; no company filings or Japan FSA resolution.  
 30 Nov Japan subsidiary remediation filing and unreleased FSA business suspension are unchanged in supplied sources.  
 Screen signal remains **strong_buy** with zero model/family passes; TTM operating cash flow ~$10.6bn is unchanged.
+
+### 2026-12-19T14:12:22.466929+00:00
+17 Dec Exhibit 99.1 reports Japan subsidiary customer reimbursement progress (as of 11 Dec); supplied filings still cite ongoing FSA administrative actions with no lift of the business suspension.  
+News since 11 Dec is largely rate-insurer commentary, reimbursement headlines, and price or technical pieces; no new US company filings or guidance in the pack.  
+Screen remains **strong_buy** with zero model/family passes; TTM operating cash flow ~$10.6bn is unchanged in the screening snapshot.

@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 31 · Updated 2026-12-17T02:42:11.967400+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-19T13:39:39.942001+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: Thin overnight accord and datacentre-power headlines do not refresh fundamentals; with no new filings, research stays neutral-to-mildly confirmatory on the buy screen versus prior overhangs.
+Confidence: 0.67
+Call63: outperform
+Rationale: Post-dip Buy-rated analyst notes mildly support the screen, but a cited Copilot slowdown and unchanged capex-funding worries leave research neutral-to-confirmatory without new filings.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -157,3 +158,8 @@ No new SEC filings or sourced interim financials; the September filing-based pic
 Headlines add Microsoft joining peers in Trump’s cited White House Super Intelligence accord and Texas approval of a Chevron-linked 2.7 GW Permian plant tied to a Microsoft datacentre.  
 No new SEC filings or sourced interim financials in this batch.  
 The September filing-based picture is unchanged; JPMorgan focus-list, Copilot-user and prior overhang themes stand.
+
+### 2026-12-19T13:39:39.942001+00:00
+Citi cut its price target to $650 but kept Buy; Morgan Stanley names MSFT top large-cap software for 2027, alongside post-dip upgrade pieces and a week-end AI-trade rebound.
+Seeking Alpha cites slower September-quarter Copilot growth; recurring coverage flags AI capex funding and leverage pressures.
+No new SEC filings or sourced interim financials; the September filing-based picture is unchanged.

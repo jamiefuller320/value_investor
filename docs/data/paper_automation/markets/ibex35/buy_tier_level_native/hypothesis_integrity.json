@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level_native",
-  "updated_at": "2026-12-14T07:45:33.205613+00:00",
-  "as_of": "2026-12-14T07:45:33.197459+00:00",
+  "updated_at": "2026-12-20T08:22:16.678637+00:00",
+  "as_of": "2026-12-20T08:22:16.671254+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -17,7 +17,7 @@
     "skip_underwater_urgency_when_intact": true
   },
   "holding_count": 3,
-  "underwater_count": 2,
+  "underwater_count": 1,
   "thesis_status_counts": {
     "intact": 3,
     "weakening": 0,
@@ -26,18 +26,18 @@
   },
   "portfolio_feedback": {
     "holding_count": 3,
-    "loser_count": 2,
-    "loser_share": 0.6667,
-    "loser_nav_share": 0.6667,
+    "loser_count": 1,
+    "loser_share": 0.3333,
+    "loser_nav_share": 0.3427,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
-    "within_tolerance": false,
-    "intact_loser_count": 2,
+    "within_tolerance": true,
+    "intact_loser_count": 1,
     "weakening_loser_count": 0,
     "broken_loser_count": 0,
     "family_fail_rate_losers": {
       "cheapness": 0.0,
-      "quality": 0.5,
+      "quality": 1.0,
       "dividend": 0.0,
       "garp": 0.0,
       "risk": 0.0
@@ -50,53 +50,12 @@
       "risk": 0.0
     },
     "selection_feedback_flags": [
-      "quality fails more often among losers (50% vs 0%)"
+      "quality fails more often among losers (100% vs 0%)"
     ],
-    "balancing_hint": "hold_intact_review_selection",
+    "balancing_hint": "tolerate_intact_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
-    {
-      "ticker": "REP.MC",
-      "name": "Repsol, S.A.",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
-      "underwater": true,
-      "deep_underwater": false,
-      "unrealized_pct": -0.0706,
-      "mark": 26.37,
-      "avg_cost": 28.3735,
-      "signal": "strong_buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.9002,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "price drawdown alone does not invalidate value thesis",
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 90%"
-      ],
-      "intact_reasons": [
-        "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 90%"
-      ],
-      "weaken_reasons": [],
-      "broken_reasons": []
-    },
     {
       "ticker": "ACS.MC",
       "name": "ACS, Actividades de Construcci\u00f3n y Servicios, S.A.",
@@ -104,8 +63,8 @@
       "recommended_action": "hold_tolerate",
       "underwater": true,
       "deep_underwater": false,
-      "unrealized_pct": -0.0641,
-      "mark": 84.75,
+      "unrealized_pct": -0.0608,
+      "mark": 85.05,
       "avg_cost": 90.5586,
       "signal": "buy",
       "timing_signal": "neutral",
@@ -140,18 +99,58 @@
       "broken_reasons": []
     },
     {
+      "ticker": "REP.MC",
+      "name": "Repsol, S.A.",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": -0.0389,
+      "mark": 27.27,
+      "avg_cost": 28.3735,
+      "signal": "strong_buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.8947,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 89%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 89%"
+      ],
+      "weaken_reasons": [],
+      "broken_reasons": []
+    },
+    {
       "ticker": "AENA.MC",
       "name": "Aena S.M.E., S.A.",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0108,
-      "mark": 28.62,
+      "unrealized_pct": -0.0139,
+      "mark": 27.92,
       "avg_cost": 28.3139,
       "signal": "buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.6748,
+      "conviction_score": 0.6998,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -167,14 +166,14 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 67%"
+        "conviction 70%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 67%"
+        "conviction 70%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []

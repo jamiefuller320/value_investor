@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "buy_tier_level_native",
-  "generated_at": "2026-12-14T07:42:04.606988+00:00",
+  "generated_at": "2026-12-20T08:20:29.500905+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -55,40 +55,45 @@
   },
   "readiness": {
     "ready_for_probability_analysis": false,
-    "hold_closed_count": 58,
-    "swap_closed_count": 0,
-    "hold_with_data_quality_count": 81,
+    "hold_closed_count": 61,
+    "swap_closed_count": 1,
+    "hold_with_data_quality_count": 82,
     "gaps": [
-      "swap_rotation closed rotations=0 (target >=10)"
+      "swap_rotation closed rotations=1 (target >=10)"
     ],
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
   },
   "hold_recovery": {
     "open": {
-      "count": 24,
+      "count": 22,
       "recovered_to_breakeven": 20,
       "close_reasons": {
-        "open": 24
+        "open": 22
       }
     },
     "closed": {
-      "count": 58,
-      "recovered_to_breakeven": 43,
+      "count": 61,
+      "recovered_to_breakeven": 45,
       "close_reasons": {
+        "recovered_max_window": 2,
         "sold_while_recovered": 43,
-        "sold_while_underwater": 15
+        "sold_while_underwater": 15,
+        "underwater_max_window": 1
       }
     }
   },
   "swap_rotation": {
     "open": {
-      "count": 9,
+      "count": 8,
       "verdicts": {
-        "open": 9
+        "open": 8
       }
     },
     "closed": {
-      "count": 0
+      "count": 1,
+      "verdicts": {
+        "exit_outperformed": 1
+      }
     }
   },
   "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
@@ -97,7 +102,7 @@
     "swap_rotations": 0
   },
   "checkpoints_added_this_pass": {
-    "hold_episodes": 0,
-    "swap_rotations": 0
+    "hold_episodes": 11,
+    "swap_rotations": 2
   }
 }

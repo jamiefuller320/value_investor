@@ -1,6 +1,6 @@
 # Lennar Corporation (LEN) — Research memo
 
-_Version 4 · Updated 2026-12-18T02:29:54.052068+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T14:25:55.012707+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.70
-Rationale: The 16 Dec 8-K plus call follow-through on misses, ~11% Q1 margin guide, impairments and softer FY27 deliveries weakens the screen’s strong-buy case; valuation debate in press does not offset.
+Confidence: 0.72
+Call63: underperform
+Rationale: No new filings or news in the latest batch; the 16 Dec 8-K miss plus softer margin and delivery outlook still weaken the screen’s strong-buy case.
 RiskTags: cyclical, leverage, competitive, litigation
 
 ## Weekly updates
@@ -28,3 +29,16 @@ Securities class-action deadline reminders (11 Jan 2027) continue in the news fl
 Post–16 Dec coverage adds earnings-call colour: press cites orders down about 20%, Q1 gross margin guided near 11%, roughly $163m impairments, and FY27 deliveries near 70,000 homes.  
 CFO commentary flags adjustable-rate mortgage exposure; management is reviewing costs and programmes across operations.  
 No new SEC filings since the 16 Dec 8-K; securities class-action notices persist in the news batch.
+
+### 2026-12-19T14:09:38.273971+00:00
+Post–18 Dec press adds widespread analyst target cuts after the Q4 miss, including a reported BTIG cut to $53, and narratives of heavy weekly share-price weakness.  
+Press cites a Las Vegas Cashman Center land deal for about 1,000 affordable units; near-term earnings impact is not quantified in the batch.  
+No new SEC filings since the 16 Dec 8-K; the 16 Dec results and outlook remain the filing anchor.
+
+### 2026-12-19T14:23:58.743072+00:00
+Since the 14:09 refresh, `news_batch_20261219_142341.json` has no new LEN articles; the filings index is unchanged and the latest filing remains the 16 Dec 8-K.  
+No material change versus the prior caution view.
+
+### 2026-12-19T14:25:55.012707+00:00
+`news_batch_20261219_142542.json` has no new articles since the prior refresh; filings on file are unchanged (latest 16 Dec 8-K).  
+No material change.

@@ -1,12 +1,14 @@
 """Hunt one name, hand the artifacts back for a commit, then hunt again.
 
 The FTSE ingest loop already flushes a partial summary when its own runtime
-budget ends, so the workflow can commit. The library sprint and maintenance
-jobs commit once, at the end. A GitHub job timeout before that step drops the
-whole pass. These slices keep the same name ceilings (24 on a spare stream) and the
+budget ends, so the workflow can commit. The library sprint and maintenance jobs commit in time/size batches via
+``scripts/ingest_hunt_commit.sh`` (default 10 names or 600 seconds), plus at
+the slot deadline and at the end. A GitHub job timeout can drop at most one batch.
+These slices keep the same name ceilings (24 on a spare stream) and the
 predecessor wait (2400s). The clocks are 4200s on a spare stream and 7200s
-for a maintenance slot. Each slice returns after one
-name so the workflow can commit what was saved.
+for a maintenance slot. Each slice returns after one name so the workflow can
+commit what was saved. A run stops early when the backlog is empty or the last
+``INGEST_EARLY_STOP_IDLE_STREAK`` (default 3) consecutive names add no bodies.
 
 Maintenance order is holdings, then strategy-book opens that still need a
 filing body, then the rotating sample. A name that already has its bodies is
@@ -171,7 +173,7 @@ def _loop_batch(state: dict[str, Any]) -> dict[str, Any]:
 
 
 def _common(state: dict[str, Any], *, action: str, explore: bool, reason: str) -> dict[str, Any]:
-    return {
+    payload = {
         "action": action,
         "explore": explore,
         "reason": reason,
@@ -180,6 +182,47 @@ def _common(state: dict[str, Any], *, action: str, explore: bool, reason: str) -
         "attempted": list(state.get("attempted") or []),
         "loop_batch": _loop_batch(state),
     }
+    early = state.get("early_stop")
+    if isinstance(early, dict) and early.get("reason"):
+        payload["early_stop"] = early
+    return payload
+
+
+def _early_stop_idle(state: dict[str, Any], *, lane: str) -> dict[str, Any] | None:
+    from value_investor.ingest_lane_early_stop import hunt_should_stop, idle_payload_from_early_stop
+
+    stop = hunt_should_stop(state)
+    if stop is None:
+        return None
+    return idle_payload_from_early_stop(state, stop, lane=lane)
+
+
+def _hunt_lane_key(lane: str, stream: int = 1) -> str:
+    if lane == "sprint" and int(stream) == 2:
+        return "sprint_2"
+    return lane
+
+
+def _finalize_hunt_slice(
+    state: dict[str, Any], payload: dict[str, Any], *, lane: str
+) -> dict[str, Any]:
+    from value_investor.ingest_lane_early_stop import hunt_should_stop, record_hunt_slice
+
+    lane_key = str(state.get("hunt_lane") or lane)
+    record_hunt_slice(state, payload, lane=lane_key)
+    stop = hunt_should_stop(state)
+    if stop and str(payload.get("action") or "") == "ran":
+        out = dict(payload)
+        out["early_stop"] = stop
+        out["stop_after_slice"] = True
+        return out
+    early_idle = _early_stop_idle(state, lane=lane)
+    if early_idle is not None and str(payload.get("action") or "") == "idle":
+        return {**payload, **early_idle}
+    if isinstance(stop, dict):
+        payload = dict(payload)
+        payload["early_stop"] = stop
+    return payload
 
 
 def _budget_spent(deadline_epoch: float | None) -> bool:
@@ -653,11 +696,26 @@ def finish_maintenance_hunt(state: dict[str, Any], *, library_root: Path) -> dic
     capacity = load_maintenance_capacity(root)
     matrix = capacity.get("matrix_parallel") if isinstance(capacity, dict) else {}
     enabled = bool((matrix or {}).get("enabled"))
+    from value_investor.ingest_lane_early_stop import hunt_run_early_stop, write_lane_run_summary
+
+    early_stop = hunt_run_early_stop(state)
+    names_processed = int(state.get("run_names_processed") or 0)
+    try:
+        write_lane_run_summary(
+            lane="maintenance",
+            early_stop=early_stop,
+            names_processed=names_processed,
+            path=root / "ingest_lane_last_run.json",
+        )
+    except OSError as exc:
+        logger.warning("Ingest lane run summary write failed: %s", exc)
     return {
         "cursor_written": cursor_written,
         "capacity_recorded": recorded,
         "matrix_parallel_enabled": enabled,
         "last_head": sample_markets[-1] if sample_markets else None,
+        "early_stop": early_stop,
+        "names_processed": names_processed,
     }
 
 
@@ -849,6 +907,11 @@ def maintenance_slice(
     slot_runtime: float,
     deadline_epoch: float | None,
 ) -> dict[str, Any]:
+    early_idle = _early_stop_idle(state, lane="maintenance")
+    if early_idle is not None:
+        early_idle["lane"] = "maintenance"
+        early_idle["runtime_ceiling_seconds"] = float(slot_runtime)
+        return early_idle
     if not state.get("built"):
         priority = _load_priority(data_dir)
         sample = _sample_markets(
@@ -900,13 +963,15 @@ def maintenance_slice(
     _record_moves(library_root, payload)
     payload["lane"] = "maintenance"
     payload["runtime_ceiling_seconds"] = float(slot_runtime)
-    return _continue_catalogue_buy_tier(
+    payload = _continue_catalogue_buy_tier(
         state,
         payload,
         library_root=library_root,
         deadline_epoch=deadline_epoch,
         slot=_buy_tier_slot("maintenance"),
     )
+    state.setdefault("hunt_lane", "maintenance")
+    return _finalize_hunt_slice(state, payload, lane="maintenance")
 
 
 def plan_sprint_from_disk(
@@ -1147,6 +1212,11 @@ def sprint_slice(
     planner: Callable[[], dict[str, Any]] | None = None,
     fetch_one: Callable[[list[str], set[str], float], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
+    state.setdefault("hunt_lane", _hunt_lane_key("sprint", stream))
+    early_idle = _early_stop_idle(state, lane="sprint")
+    if early_idle is not None:
+        early_idle["lane"] = "sprint"
+        return early_idle
     if not state.get("planned"):
         plan = (
             planner()
@@ -1184,12 +1254,16 @@ def sprint_slice(
         payload["targets_ceiling"] = ceiling
         payload["runtime_ceiling_seconds"] = runtime_ceiling
         payload["lane"] = "sprint"
-        return _continue_catalogue_buy_tier(
+        return _finalize_hunt_slice(
             state,
-            payload,
-            library_root=library_root,
-            deadline_epoch=deadline_epoch,
-            slot=_buy_tier_slot("sprint", stream),
+            _continue_catalogue_buy_tier(
+                state,
+                payload,
+                library_root=library_root,
+                deadline_epoch=deadline_epoch,
+                slot=_buy_tier_slot("sprint", stream),
+            ),
+            lane="sprint",
         )
 
     def runner(exclude: set[str]) -> dict[str, Any]:
@@ -1220,13 +1294,14 @@ def sprint_slice(
     )
     _record_moves(library_root, payload)
     payload["lane"] = "sprint"
-    return _continue_catalogue_buy_tier(
+    payload = _continue_catalogue_buy_tier(
         state,
         payload,
         library_root=library_root,
         deadline_epoch=deadline_epoch,
         slot=_buy_tier_slot("sprint", stream),
     )
+    return _finalize_hunt_slice(state, payload, lane="sprint")
 
 
 def continue_after_head_slot(

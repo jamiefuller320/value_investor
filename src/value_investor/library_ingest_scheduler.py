@@ -27,6 +27,11 @@ from pathlib import Path
 from typing import Any
 
 from value_investor.data_library import DEFAULT_LIBRARY_ROOT
+from value_investor.ingest_move_on import (
+    MOVE_ON_LIST_DONE,
+    MOVE_ON_NOTHING_IMPROVES,
+    improved_count,
+)
 from value_investor.library_ingest_cascade import (
     KIND_FILING_BODY,
     IngestCascadeConfig,
@@ -50,8 +55,6 @@ BUY_TIER_CURSOR_FILENAME = "catalogue_buy_tier_cursor.json"
 BUY_TIER_CURSOR_SLOTS = ("sprint", "sprint_2", "maintenance", "head")
 FULL_STREAM_TARGETS = 24
 FULL_STREAM_RUNTIME = 4200.0
-MOVE_ON_LIST_DONE = "list_done"
-MOVE_ON_NOTHING_IMPROVES = "nothing_improves"
 # Same floor the per-name hunt uses before it will start another name.
 SLOT_MIN_SLICE_SECONDS = 45.0
 
@@ -521,19 +524,6 @@ def plan_slot_rotation(
         others = [name for name in ordered if name != head_id]
         return [head_id, *rotate_stable(others, last_completed)]
     return rotate_stable(ordered, last_completed)
-
-
-def improved_count(value: Any) -> int | None:
-    """Normalize a loop ``improved`` field. Missing stays unknown."""
-    if value is None:
-        return None
-    if isinstance(value, bool):
-        return int(value)
-    if isinstance(value, int):
-        return value
-    if isinstance(value, list):
-        return len(value)
-    return None
 
 
 def book_move_on(

@@ -1,6 +1,6 @@
 # Watkin Jones Plc (WJG.L) — Research memo
 
-_Version 5 · Updated 2026-11-28T04:04:09.703050+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-19T13:30:36.590048+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.66
-Rationale: No new disclosure in this batch; unchanged ~£14m cash outflow and Aug FY26 full-year profit-near-H1 guidance still weaken the buy screen despite quant buy/hold.
-RiskTags: regulatory, cyclical, liquidity
+Confidence: 0.68
+Call63: underperform
+Rationale: RCF extension eases facility risk, but missing FY26 accounts, August profit-near-H1 guidance, and ~£14m TTM cash outflow still weaken the quant buy case.
+RiskTags: regulatory, cyclical, liquidity, governance
 
 ## Weekly updates
 
@@ -33,3 +34,8 @@ News batch since the prior refresh is empty; latest indexed RNS remains the 28 A
 No material change.
 04:03 news batch is empty; latest indexed RNS remains the 28 Aug FY26 trading update and FY26 full-year results are not in this batch.
 ~£14m TTM OCF/FCF outflow and quant buy with adjusted hold are unchanged in supplied sources.
+
+### 2026-12-19T13:30:36.590048+00:00
+15 Dec RNS: revolving credit facility with HSBC extended to 2029 (terms unchanged); FY26 final results scheduled for the week commencing 18 Jan 2027, audit well progressed.  
+18 Dec director declaration only: non-executive Chair to join Grafton from Jan 2027; no trading, guidance, or figures.  
+Third-party news items; supplied cash metrics still show ~£14m TTM operating/free cash outflow; Aug FY26 trading update still guides full-year adjusted operating profit near H1.

@@ -1,6 +1,6 @@
 # Currys plc (CURY.L) — Research memo
 
-_Version 20 · Updated 2026-12-18T01:34:54.830876+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-19T13:24:35.757593+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.76
-Rationale: 17 Dec H1 filing backs stronger profits, cash and unchanged full-year outlook, largely confirming the screen; moderated post-period sales and cyclical supply risks keep the overlay at accumulate.
+Confidence: 0.77
+Call63: outperform
+Rationale: Dec H1 RNS confirms profit, cash and unchanged FY outlook for the strong-buy screen; post-period sales moderation and the results-day sell-off keep the research overlay at accumulate.
 RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, accounting, litigation, other
 
 ## Weekly updates
@@ -108,3 +109,8 @@ News is Kalkine profit-guidance commentary and a holdings headline—nothing fil
 17 Dec unaudited H1 RNS: group revenue +6%, adjusted PBT +55% to £34m, free cash flow +4% to £87m and period-end net cash £152m; full-year profit outlook unchanged and comfortable with £202m adjusted PBT consensus; 1.0p interim dividend declared.  
 Sales growth has moderated slightly since 31 October (gaming-console shortage, weaker laptop demand); management says profit impact has been limited, with margins offsetting.  
 Press on 17 Dec flags a sharp share-price fall on the update; filings index now includes the “Higher profits and stronger cash flow” RNS (still classified other, not interim).
+
+### 2026-12-19T13:24:35.757593+00:00
+Strong buy screen holds (19th week; trend stable); filings index refreshed 19 Dec with no RNS since 18 Dec Holding(s) in Company.  
+News since 18 Dec is follow-on H1, interim-dividend and peak-trading commentary (incl. ~15% share fall headline)—nothing filing-grade.  
+Fundamentals unchanged from the 17 Dec Higher profits and stronger cash flow RNS.
