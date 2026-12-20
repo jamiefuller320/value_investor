@@ -249,22 +249,39 @@ def board_not_written(monkeypatch):
     )
 
 
+_COMMITTED_WRITE_GUARD_PATHS = frozenset(
+    {
+        (REPO_ROOT / "docs" / "data" / "latest.json").resolve(),
+        (REPO_ROOT / "docs" / "data" / "human_tasks_board.json").resolve(),
+    }
+)
+
+
 @pytest.fixture(autouse=True)
-def _guard_committed_human_tasks_board_write(monkeypatch):
-    """Only block writes under committed docs/data; tmp_path board writes still persist."""
+def _guard_committed_dashboard_data_writes(monkeypatch):
+    """Stop pytest from mutating committed dashboard JSON (write guard flake)."""
     from pathlib import Path
 
-    from value_investor import human_task_cards
+    from value_investor import human_task_cards, storage
 
-    committed = (REPO_ROOT / "docs" / "data").resolve()
-    original = human_task_cards.write_human_tasks_board
+    original_write_json = storage.write_json
 
-    def guarded(*, data_dir=None, checklist_path=None):
+    def guarded_write_json(path, obj, *args, **kwargs):
+        if Path(path).resolve() in _COMMITTED_WRITE_GUARD_PATHS:
+            return None
+        return original_write_json(path, obj, *args, **kwargs)
+
+    monkeypatch.setattr(storage, "write_json", guarded_write_json)
+
+    committed_data = (REPO_ROOT / "docs" / "data").resolve()
+    original_board_write = human_task_cards.write_human_tasks_board
+
+    def guarded_board_write(*, data_dir=None, checklist_path=None):
         target = Path(data_dir or human_task_cards.DEFAULT_DATA_DIR).resolve()
-        if target == committed:
+        if target == committed_data:
             return human_task_cards.build_human_tasks_board(
                 data_dir=data_dir, checklist_path=checklist_path
             )
-        return original(data_dir=data_dir, checklist_path=checklist_path)
+        return original_board_write(data_dir=data_dir, checklist_path=checklist_path)
 
-    monkeypatch.setattr(human_task_cards, "write_human_tasks_board", guarded)
+    monkeypatch.setattr(human_task_cards, "write_human_tasks_board", guarded_board_write)
