@@ -2349,7 +2349,7 @@ def test_check_stale_open_prs_quiet_when_all_mergeable():
 
 
 def test_runner_hours_finding_reaches_ops_status_via_run_ops_monitor(
-    tmp_path: Path, monkeypatch
+    isolated_cwd, tmp_path: Path, monkeypatch
 ) -> None:
     from value_investor import ops_monitor
     from value_investor.complete_names import RUNNER_HOURS_PER_COMPLETE_NAME_TITLE
