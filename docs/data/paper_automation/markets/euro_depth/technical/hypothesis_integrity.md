@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `technical` · updated 2026-12-14T07:49:25.857371+00:00
+Track: `technical` · updated 2026-12-20T08:24:07.894507+00:00
 
 ## Portfolio loser feedback
 
@@ -10,35 +10,35 @@ Track: `technical` · updated 2026-12-14T07:49:25.857371+00:00
 
 ## Holding reviews
 
-### LOGN.SW — intact / hold_tolerate (+2.1%)
+### LOGN.SW — intact / hold_tolerate (+5.5%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 44%
+- conviction 45%
 
-### ERIC-B.ST — intact / hold_tolerate (+8.2%)
+### ERIC-B.ST — intact / hold_tolerate (+11.9%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 70%
+- conviction 71%
 
-### AD.AS — intact / hold_tolerate (+16.1%)
+### AD.AS — intact / hold_tolerate (+14.5%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 85%
 
-### PHIA.AS — intact / hold_tolerate (+20.4%)
+### PHIA.AS — intact / hold_tolerate (+23.0%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 47%
+- conviction 45%
 
-### SAN.PA — intact / hold_tolerate (+33.0%)
+### SAN.PA — intact / hold_tolerate (+31.1%)
 - still buy
 - research accumulate
 - cheapness family still passes

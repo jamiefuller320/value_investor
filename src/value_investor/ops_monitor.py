@@ -2063,6 +2063,48 @@ def check_ingest_occupancy_mismatch(
     ]
 
 
+def check_ingest_lane_early_stop(
+    path: Path | None = None,
+) -> list[OpsFinding]:
+    """Info when a library ingest lane ended early (empty backlog or idle streak).
+
+    Does not warn on stall — that stays on the health log.
+    """
+    from value_investor.ingest_lane_early_stop import DEFAULT_LANE_RUN_PATH
+
+    store = Path(path) if path is not None else DEFAULT_LANE_RUN_PATH
+    if not store.exists():
+        return []
+    try:
+        payload = json.loads(store.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    by_lane = payload.get("by_lane") if isinstance(payload, dict) else None
+    if not isinstance(by_lane, dict):
+        return []
+    findings: list[OpsFinding] = []
+    for lane, row in sorted(by_lane.items()):
+        if not isinstance(row, dict):
+            continue
+        early = row.get("early_stop")
+        if not isinstance(early, dict) or not early.get("reason"):
+            continue
+        findings.append(
+            OpsFinding(
+                severity="info",
+                category="ingest",
+                title=f"Ingest lane early stop ({lane})",
+                summary=(
+                    f"reason={early.get('reason')} names_processed={early.get('names_processed')} "
+                    f"idle_streak={early.get('idle_streak')}"
+                    + (f" detail={early.get('detail')}" if early.get("detail") else "")
+                ),
+                auto_fixable=False,
+            )
+        )
+    return findings
+
+
 def check_ingest_post_run_review(
     *,
     library_root: Path | None = None,
@@ -3893,6 +3935,49 @@ def check_strategy_book_reviews(
             auto_fixable=False,
         )
         for finding in ops_findings_from_strategy_book_reviews(payload)
+    ]
+
+
+def check_strategy_book_review_pack(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+    persist: bool = True,
+) -> list[OpsFinding]:
+    """Refresh the strategy-book version-review pack. Observe-only."""
+    from value_investor.strategy_book_review_pack import (
+        STORE_FAILED_TITLE,
+        ops_findings_from_strategy_book_review_pack,
+        refresh_strategy_book_review_pack,
+    )
+
+    root = Path(repo_root or Path("."))
+    moment = now or datetime.now(UTC)
+    try:
+        payload = refresh_strategy_book_review_pack(
+            repo_root=root,
+            now=moment,
+            persist=persist,
+        )
+    except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=STORE_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or STORE_FAILED_TITLE),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
+        )
+        for finding in ops_findings_from_strategy_book_review_pack(payload)
     ]
 
 
@@ -6573,6 +6658,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_universe_filing_archive_pack_bottleneck))
     findings.extend(_guarded_check(check_universe_filing_archive_auto_widen))
     findings.extend(_guarded_check(check_ingest_occupancy_mismatch))
+    findings.extend(_guarded_check(check_ingest_lane_early_stop))
     findings.extend(_guarded_check(check_catalogue_explorer))
     findings.extend(_guarded_check(check_ingest_post_run_review, health_log_path=health_log_path))
     findings.extend(_guarded_check(check_shard_nav_fx_warp))
@@ -6603,6 +6689,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_strategy_book_observe))
     findings.extend(_guarded_check(check_complete_names))
     findings.extend(_guarded_check(check_strategy_book_reviews))
+    findings.extend(_guarded_check(check_strategy_book_review_pack))
     findings.extend(_guarded_check(check_strategy_book_post_exit_counterfactual))
     findings.extend(_guarded_check(check_strategy_book_demo_mirror))
     findings.extend(_guarded_check(check_strategy_book_fx_rates))

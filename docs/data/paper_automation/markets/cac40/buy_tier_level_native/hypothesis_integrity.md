@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-14T07:44:30.728234+00:00
+Track: `buy_tier_level_native` · updated 2026-12-20T08:21:52.525219+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 13 (8% count, 8% NAV)
+- Losers: **1** / 13 (8% count, 7% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `maintain`
 - Selection feedback:
@@ -12,84 +12,84 @@ Track: `buy_tier_level_native` · updated 2026-12-14T07:44:30.728234+00:00
 
 ## Holding reviews
 
-### CA.PA — weakening / watch_review (-7.1%)
-- research verdict neutral
-- still strong_buy
-- cheapness family still passes
-
-### TTE.PA — intact / hold_tolerate (-4.7%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 80%
-
-### CAP.PA — weakening / watch_review (-1.8%)
-- research verdict neutral
-- still strong_buy
-- cheapness family still passes
-
-### RI.PA — weakening / watch_review (-0.2%)
+### CA.PA — weakening / watch_review (-10.3%)
 - research verdict caution
-- conviction 32% below intact floor
-- still buy
+- still strong_buy
 - cheapness family still passes
 
-### SGO.PA — intact / hold_tolerate (+0.0%)
-- still buy
+### SGO.PA — intact / hold_tolerate (-4.6%)
+- still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 58%
+- conviction 40%
 
-### VIE.PA — intact / hold_tolerate (+0.0%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 52%
-
-### MC.PA — intact / hold_tolerate (+0.6%)
+### MC.PA — intact / hold_tolerate (-4.6%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 56%
 
-### PUB.PA — intact / hold_tolerate (+2.9%)
+### TTE.PA — intact / hold_tolerate (-4.1%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 81%
+
+### RI.PA — weakening / watch_review (-4.0%)
+- research verdict caution
+- conviction 32% below intact floor
+- still buy
+- cheapness family still passes
+
+### PUB.PA — intact / hold_tolerate (-0.9%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 50%
 
-### URW.PA — intact / hold_tolerate (+5.8%)
+### VIE.PA — intact / hold_tolerate (-0.3%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 73%
+- conviction 52%
 
-### DG.PA — intact / hold_tolerate (+7.5%)
+### CAP.PA — weakening / watch_review (+0.5%)
+- research verdict neutral
+- still strong_buy
+- cheapness family still passes
+
+### DG.PA — intact / hold_tolerate (+6.3%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 77%
 
-### EN.PA — weakening / watch_review (+8.7%)
-- research verdict neutral
+### URW.PA — intact / hold_tolerate (+6.4%)
 - still buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 71%
 
-### FGR.PA — intact / hold_tolerate (+9.0%)
+### FGR.PA — intact / hold_tolerate (+10.2%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 74%
 
-### ORA.PA — weakening / watch_review (+9.7%)
+### EN.PA — weakening / watch_review (+11.5%)
+- research verdict neutral
+- still buy
+- cheapness family still passes
+
+### ORA.PA — weakening / watch_review (+17.0%)
 - research verdict caution
 - still strong_buy
 - cheapness family still passes
