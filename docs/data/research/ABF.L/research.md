@@ -1,6 +1,6 @@
 # Associated British Foods plc (ABF.L) — Research memo
 
-_Version 8 · Updated 2026-12-19T13:21:24.385480+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-20T08:33:55.653419+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -49,3 +49,8 @@ No trading or results RNS since FY2026; secondary media and the unresolved FCF b
 News since 6 December is secondary only (quote pages, dividend commentary, a “stellar interims” headline with no new interim RNS in the filing set).  
 15 December Companies House group accounts filed; no trading or results RNS after the 4 December AGM.  
 FY2026 outlook risks and the statutory vs management FCF basis gap are unchanged.
+
+### 2026-12-20T08:33:55.653419+00:00
+No articles in the news batch since the 19 December refresh.  
+No new trading, results, or RNS filings in the supplied set after 15 December Companies House accounts.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF gap are unchanged.

@@ -1,6 +1,6 @@
 # DHL AG (DHL.DE) — Research memo
 
-_Version 4 · Updated 2026-12-18T02:25:47.845073+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-20T08:50:10.719692+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
-Rationale: Research stays neutral on strong buy: vendor FY25 FCF ~€6.3bn still supports the screen, but 17 Dec EAT strike headlines and empty IR extracts leave peak-season and filing gaps unresolved.
+Confidence: 0.68
+Call63: outperform
+Rationale: Vendor FY25 FCF ~€6.3bn still fits the screen; 18 Dec postage-approval and upbeat broker pieces mildly help, but empty IR extracts and parcel EU-customs noise keep research neutral on strong buy.
 RiskTags: cyclical, leverage, pension, competitive
 
 ## Weekly updates
@@ -28,3 +29,8 @@ IR and filing metric extracts in the supplied sources remain empty.
 17 Dec news mostly repeats Vereinigung Cockpit’s EAT cargo pilot warning strike through the Christmas peak; German commentary also flags mixed sentiment and short-term share moves.
 Vendor FY25 FCF ~€6.3bn and operating CF ~€9.1bn are unchanged on the 18 Dec refetch; supplied IR and filing metric extracts remain empty.
 No new company filings in the supplied sources.
+
+### 2026-12-20T08:50:10.719692+00:00
+18 Dec press highlights Bundesnetzagentur’s record letter-post increase and intraday share recovery; broker pieces cite a strong quarter and JPM €73.50.  
+Vendor FY25 FCF ~€6.3bn and operating CF ~€9.1bn are unchanged on the 20 Dec refetch; supplied IR and filing metric extracts remain empty.  
+Prior EAT peak-season strike headlines are not updated in this news batch.

@@ -1,6 +1,6 @@
 # Harbour Energy plc (HBR.L) — Research memo
 
-_Version 29 · Updated 2026-12-11T12:23:31.043013+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-20T08:28:04.390453+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: high
 Confidence: 0.68
-Rationale: Research stays neutral on buy: empty batch and no new accounts; FY2025 statutory FCF ~£1.47bn (~3.24× cover) vs heavy net debt still temper the ten-week screen signal.
+Call63: inline
+Rationale: Research stays neutral on buy: Dec news is third-party only; FY2025 FCF ~£1.47bn (~3.24× cover) helps but ~£4.4bn net debt and oil cyclicality still temper the eleven-week screen.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -145,3 +146,13 @@ Buy screen unchanged (10w, stable); filing FCF ~£1.47bn (~3.24× dividend cover
 News batch since the 10 Dec 22:52 UTC memo is empty; the 11 Dec source refresh (12:20–12:23 UTC) adds no headlines or operating disclosures.  
 The 11 Dec filings index refresh still has no RNS bodies after the indexed 8 Dec Transaction in Own Shares (week to 4 Dec).  
 Buy screen unchanged (10w, stable); filing FCF ~£1.47bn (~3.24× dividend cover) and leverage picture unchanged; no new annual or interim accounts.
+
+### 2026-12-20T08:10:35.680733+00:00
+Since the 11 Dec memo, the news batch adds four third-party headlines (buybacks, share retirement, Brent) with no issuer accounts; filings add 15 Dec Transaction in Own Shares RNS bodies only.  
+Buy screen stable at 11w; filing FCF ~£1.47bn (~3.24× dividend cover) and net debt ~£4.4bn unchanged; screen FCF definition-divergence flag cleared.  
+No new annual or interim accounts; Nov trading update and buyback narrative unchanged.
+
+### 2026-12-20T08:28:04.390453+00:00
+News batch since the 08:10 UTC memo is empty; the 20 Dec source refresh adds no headlines, RNS bodies or accounts after indexed 15 Dec Transaction in Own Shares.  
+Buy screen unchanged (11w, stable); filing FCF ~£1.47bn (~3.24× dividend cover) and net debt ~£4.4bn unchanged.  
+No material change.

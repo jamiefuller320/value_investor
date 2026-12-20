@@ -1,6 +1,6 @@
 # Central Asia Metals plc (CAML.L) — Research memo
 
-_Version 21 · Updated 2026-12-12T10:09:43.672340+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-20T08:42:56.519170+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: Empty 12 Dec news batch and no RNS after 27 Nov TR-1; strong-buy screen still uses Yahoo FY2025 FCF $42.9m versus H1 2026 filing FCF ~$73.1m, partly weakening the case.
+Call63: outperform
+Rationale: Empty 20 Dec news and no RNS after 27 Nov TR-1; strong-buy screen still uses Yahoo FY2025 FCF $42.9m versus H1 2026 filing FCF ~$73.1m, partly weakening the case.
 RiskTags: cyclical, regulatory, other
 
 ## Weekly updates
@@ -104,4 +105,14 @@ Screen inputs unchanged (Yahoo FY2025 FCF $42.9m vs H1 2026 filing FCF ~$73.1m);
 ### 2026-12-12T10:09:43.672340+00:00
 News batch since the 11 Dec late refresh is empty; no new third-party or verified fundamentals.  
 Filings re-fetched 12 Dec; latest RNS remains 27 Nov TR-1, with no trading update or results since mid-November.  
+Screen inputs unchanged (Yahoo FY2025 FCF $42.9m vs H1 2026 filing FCF ~$73.1m); no material change to the overlay.
+
+### 2026-12-20T08:36:16.263236+00:00
+News batch since the 12 Dec refresh is empty; no new third-party or verified fundamentals in the file.  
+Filings re-fetched 20 Dec; latest RNS remains 27 Nov TR-1, with no trading update or results since mid-November.  
+Screen inputs unchanged (Yahoo FY2025 FCF $42.9m vs H1 2026 filing FCF ~$73.1m); no material change to the overlay.
+
+### 2026-12-20T08:42:56.519170+00:00
+News batch since the earlier 20 Dec refresh is empty; no new third-party or verified fundamentals.  
+Filings re-fetched 20 Dec; latest RNS remains 27 Nov TR-1, with no trading update or results since mid-November.  
 Screen inputs unchanged (Yahoo FY2025 FCF $42.9m vs H1 2026 filing FCF ~$73.1m); no material change to the overlay.
