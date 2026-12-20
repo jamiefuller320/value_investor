@@ -2136,3 +2136,44 @@ def test_eng_20261203_02_ifx_de_thin_pack_primary_refetch_reports_ir_stats(
     )
     assert int(bundle["ir_refetch"].get("attempted") or 0) >= 2
     assert int(bundle["ir_refetch"].get("fetched") or 0) >= 2
+
+
+def test_committed_publish_dirs_honours_explicit_override(tmp_path: Path):
+    from value_investor.research.ingest_improvement import _committed_publish_dirs
+
+    data, dest = _committed_publish_dirs(
+        tmp_path / "output",
+        committed_data_dir=tmp_path / "override" / "data",
+        committed_dest_dir=tmp_path / "override" / "docs",
+    )
+    assert data == tmp_path / "override" / "data"
+    assert dest == tmp_path / "override" / "docs"
+
+
+def test_committed_publish_dirs_scratch_when_output_not_under_docs(tmp_path: Path):
+    from value_investor.research.ingest_improvement import _committed_publish_dirs
+
+    data, dest = _committed_publish_dirs(
+        tmp_path / "output",
+        committed_data_dir=None,
+        committed_dest_dir=None,
+    )
+    assert data == tmp_path / "committed_docs" / "data"
+    assert dest == tmp_path / "committed_docs"
+    assert (data / "latest.json").is_file()
+
+
+def test_committed_publish_dirs_committed_when_output_under_docs(tmp_path: Path, monkeypatch):
+    from value_investor.research.ingest_improvement import _committed_publish_dirs
+
+    monkeypatch.chdir(tmp_path)
+    docs_data = tmp_path / "docs" / "data"
+    docs_data.mkdir(parents=True)
+
+    data, dest = _committed_publish_dirs(
+        Path("docs/data"),
+        committed_data_dir=None,
+        committed_dest_dir=None,
+    )
+    assert data == Path("docs/data")
+    assert dest == Path("docs")
