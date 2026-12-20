@@ -338,7 +338,7 @@ the cited stores. Tick one primary-path option and sign.
 fail-to-launch closes land on the November 2026 cohort; compare against the
 `ladder_no_deadline` column on the same entries and the candidate counterfactual ledger
 ([`strategy-book-candidate-counterfactual-ledger.md`](strategy-book-candidate-counterfactual-ledger.md),
-merged #1650) for recycled-slot earnings. Deferred idea queued with trigger **2027-02-15** on
+merged #1650) for recycled-slot earnings. Deferred idea **N308** queued with trigger **2027-02-15** on
 `owner-strategy-book-v0`.
 
 ---
