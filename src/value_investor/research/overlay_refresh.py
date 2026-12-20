@@ -131,7 +131,6 @@ def refresh_dashboard_bundle(
     flags survive the weekday rebuild instead of being zeroed.
     """
     install_gap_fill_sec_companyfacts_refresh_hook()
-    install_gap_fill_euro_esef_alternative_hook()
     bundle_path = Path(bundle_path)
     bundle = read_json(bundle_path)
     if not isinstance(bundle, dict):
@@ -237,128 +236,12 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
         def ensure_gap_fill_peer_table_hooks_with_sec() -> None:
             original_ensure()
             install_gap_fill_sec_companyfacts_refresh_hook()
-            install_gap_fill_euro_esef_alternative_hook()
 
         ensure_gap_fill_peer_table_hooks_with_sec._sec_after_peer_installed = True  # type: ignore[attr-defined]
         ppt.ensure_gap_fill_peer_table_hooks = ensure_gap_fill_peer_table_hooks_with_sec
 
     ppt.ensure_gap_fill_peer_table_hooks()
     install_gap_fill_sec_companyfacts_refresh_hook()
-    install_gap_fill_euro_esef_alternative_hook()
-
-
-def _ir_allowlist_on_blocked_host(ticker: str) -> bool:
-    """True when a ticker IR allowlist URL sits on a confirmed blocked host."""
-    from value_investor.research.filings import fetch_filings_ir_allowlist
-    from value_investor.research.source_host_health import blocked_entry
-
-    for row in fetch_filings_ir_allowlist(ticker):
-        if blocked_entry(str(row.get("url") or "")):
-            return True
-    return False
-
-
-def install_gap_fill_euro_esef_alternative_hook() -> None:
-    """Hydrate ESEF / XBRL alternative sources during euro gap-fill when IR hosts block cloud IPs.
-
-    ``ingest_improvement`` already calls ``refetch_euro_filings_primary_bodies`` on weekday
-    passes; gap-closure ``prepare_gap_fill_source_pack`` did not, so names such as KPN.AS
-    (q4cdn) and AZM.MI (eMarket) saw zero new bodies when allowlist PDFs were skipped.
-    """
-    if getattr(install_gap_fill_euro_esef_alternative_hook, "_installed", False):
-        return
-    install_gap_fill_euro_esef_alternative_hook._installed = True  # type: ignore[attr-defined]
-
-    from value_investor.research import gap_fill_sources
-
-    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
-
-    def _prepare_with_euro_esef_alternative(**kwargs: Any) -> dict[str, Any]:
-        payload = original_prepare(**kwargs)
-        ticker = str(kwargs.get("ticker") or "").strip().upper()
-        company_name = str(kwargs.get("company_name") or "")
-        market = kwargs.get("market")
-        if gap_fill_sources._market_bucket(market, ticker) != "euro":
-            return payload
-
-        sources_dir = Path(kwargs["sources_dir"])
-        filings_dir = sources_dir / "filings"
-        euro_primary: dict[str, Any] | None = None
-        try:
-            from value_investor.research.filings import refetch_euro_filings_primary_bodies
-
-            euro_primary = refetch_euro_filings_primary_bodies(
-                filings_dir,
-                ticker=ticker,
-                company_name=company_name,
-                max_bodies=20,
-            )
-        except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
-            logger.warning("Euro primary gap-fill refetch failed for %s: %s", ticker, exc)
-            euro_primary = {"fetched": 0, "ticker": ticker, "note": str(exc)}
-
-        esef_ingest: dict[str, Any] | None = None
-        if _ir_allowlist_on_blocked_host(ticker):
-            try:
-                from value_investor.research.filings import ingest_filings
-
-                esef_ingest = ingest_filings(
-                    ticker=ticker,
-                    company_name=company_name,
-                    sources_dir=sources_dir,
-                    market=market,
-                    deepen_history=True,
-                )
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("ESEF ingest gap-fill refresh failed for %s: %s", ticker, exc)
-                esef_ingest = {"filings_summary": {}, "note": str(exc)}
-
-        xbrl_refresh: dict[str, Any] | None = None
-        try:
-            from value_investor.research.xbrl_annual_eps import refresh_xbrl_annual_eps
-
-            xbrl_refresh = refresh_xbrl_annual_eps(
-                ticker=ticker,
-                sources_dir=sources_dir,
-                company_name=company_name,
-            )
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("XBRL annual EPS gap-fill refresh failed for %s: %s", ticker, exc)
-            xbrl_refresh = {"ticker": ticker, "note": str(exc)}
-
-        payload = dict(payload)
-        payload["euro_primary_refetch"] = euro_primary
-        payload["esef_ingest_refresh"] = esef_ingest
-        payload["xbrl_annual_eps_refresh"] = xbrl_refresh
-        if int((euro_primary or {}).get("fetched") or 0) > 0:
-            payload["body_refetch"] = euro_primary
-        payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
-
-        map_path = sources_dir / "gap_fill_source_map.json"
-        resolved = resolve_json_path(map_path)
-        if resolved is not None:
-            try:
-                source_map = read_json(resolved)
-            except (OSError, ValueError, TypeError):
-                source_map = dict(payload)
-            else:
-                source_map = dict(source_map)
-            source_map["euro_primary_refetch"] = euro_primary
-            source_map["esef_ingest_refresh"] = esef_ingest
-            source_map["xbrl_annual_eps_refresh"] = xbrl_refresh
-            source_map["inventory"] = payload["inventory"]
-            instructions = str(source_map.get("instructions") or "")
-            if "filings.xbrl.org" not in instructions:
-                source_map["instructions"] = (
-                    instructions.rstrip()
-                    + " When IR hosts block cloud fetches, prefer esef_direct bodies "
-                    "and xbrl_annual_eps_refresh over blocked allowlist PDFs."
-                )
-            write_json(map_path, source_map, compact=False, compress=False)
-
-        return payload
-
-    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_euro_esef_alternative
 
 
 def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
