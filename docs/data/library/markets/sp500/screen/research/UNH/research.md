@@ -1,6 +1,6 @@
 # UnitedHealth Group Incorporated (UNH) — Research memo
 
-_Version 54 · Updated 2026-12-18T02:39:33.454617+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-19T14:14:09.956599+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.61
-Rationale: Research still weakens strong buy: post-investor-day revenue vs consensus and pharmacy scrutiny persist despite DOJ dismissal and bullish targets; CMS star-rating suit unchanged in this pack.
+Call63: underperform
+Rationale: Research still weakens strong buy: pharmacy/PBM headlines lack filing relief; sub-consensus 2027 revenue and unresolved CMS star-rating and Medicare probe stress dominate.
 RiskTags: regulatory, competitive, litigation, leverage, governance, accounting
 
 ## Weekly updates
@@ -270,3 +271,8 @@ Screen strong_buy cash metrics are unchanged; no new interim SEC filing body is 
 17 Dec news adds mixed sell-side targets after investor day, pharmacy reshaping and AI return pledges, plus routine dividend-equivalent insider filings; valuation and rebound pieces sit alongside a ~17% monthly slide headline.  
 DOJ Medicare overpayment dismissal and 2027 revenue below consensus from 15–16 Dec are reiterated, not new filing-backed detail here.  
 CMS star-rating litigation is unchanged; screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged; no new interim SEC filing body in this pack.
+
+### 2026-12-19T14:14:09.956599+00:00
+18–19 Dec headlines reiterate pharmacy reshaping amid PBM scrutiny, 2027 Optum/AI recovery framing and a Bank of America Buy/$512 piece; a technical resistance note and Mangione sentencing coverage add colour only.  
+DOJ Medicare overpayment dismissal and 2027 revenue below consensus from investor day are unchanged; CMS star-rating litigation from 24 Nov is still unresolved in this pack.  
+Screen strong_buy cash metrics and Q3 diluted EPS of $4.56 are unchanged; no new interim SEC filing body is supplied.

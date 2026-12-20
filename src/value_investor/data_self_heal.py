@@ -1596,6 +1596,18 @@ def handle_findings(
             workflow_file = "ingest-loop.yml" if "ingest" in title.lower() else ""
         if not workflow_file:
             continue
+        from value_investor.finding_families import evidence_predates_area_fix
+
+        if evidence_predates_area_fix(title, summary, now=now or _utcnow()):
+            results.append(
+                {
+                    "action": "waiting",
+                    "reason": "evidence predates the latest fix on this area",
+                    "workflow_file": workflow_file,
+                    "title": title,
+                }
+            )
+            continue
         # A live open fix for this workflow already covers a vague finding.
         log = load_log(log_path)
         if any(

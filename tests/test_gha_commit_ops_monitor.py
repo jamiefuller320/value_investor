@@ -264,6 +264,7 @@ def test_ops_monitor_commit_optional_includes_observe_instrument_stores() -> Non
     assert "gha_failure_triage.json" in optional_line
     assert "daily_hub_history.json" in optional_line
     assert "daily_hub_relevance.json" in optional_line
+    assert "ops_weekly_digest.json" in optional_line
     assert "shard_nav_fx_warp.json" in optional_line
     assert "combined_tagged_learning.json" in optional_line
     assert "post_hsr_policy.json" in optional_line

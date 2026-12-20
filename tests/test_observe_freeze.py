@@ -66,13 +66,11 @@ def test_frozen_super_book_keeps_prior_store(tmp_path: Path):
         labels_path=tmp_path / "labels.json",
     )
 
-    assert payload["pipeline_status"] == "frozen"
     assert payload["open_lab_episodes"] == 50
     assert payload["closed_lab_episodes"] == 163
-    assert payload["frozen"]["frozen_at"] == "2026-11-29"
-    assert json.loads(store.read_text(encoding="utf-8"))["frozen"]["instrument_id"] == (
-        "cue_consumer_mft"
-    )
+    on_disk = json.loads(store.read_text(encoding="utf-8"))
+    assert on_disk == prior
+    assert "frozen" not in on_disk
     assert not (tmp_path / "reg.json").exists()
     assert not (tmp_path / "gate.json").exists()
     findings = ops_findings_from_cue_consumer_mft(payload)
@@ -87,8 +85,8 @@ def test_frozen_lenses_keep_prior_store(tmp_path: Path):
 
     payload = refresh_parallel_timing_lenses(data_dir=tmp_path)
 
-    assert payload["pipeline_status"] == "frozen"
     assert payload["summary"] == {"candidate_count": 39}
+    assert json.loads((tmp_path / "parallel_timing_lenses.json").read_text()) == prior
     findings = ops_findings_from_parallel_timing_lenses(payload)
     assert [f["title"] for f in findings] == [LENSES_FROZEN_TITLE]
 

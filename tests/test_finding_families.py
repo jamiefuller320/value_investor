@@ -15,12 +15,12 @@ from value_investor.finding_families import (
 )
 
 
-def _finding(title: str, summary: str, severity: str = "warn") -> dict:
+def _finding(title: str, summary: str, severity: str = "warn", category: str = "ops") -> dict:
     return {
         "title": title,
         "summary": summary,
         "severity": severity,
-        "category": "ops",
+        "category": category,
         "auto_fixable": False,
         "fixed": False,
     }
@@ -59,14 +59,33 @@ def test_current_titles_classify() -> None:
         "Sector headwind gate fallback reliance (observe)": "info",
         "Operating-decline gate refreshed (observe)": "info",
         "Sector headwind gate refreshed (observe)": "info",
+        "Recent workflow failure: Email report": "data_input",
+        "Parked engineering tasks need manual review": "data_input",
+        "Source hosts blocking cloud fetches": "data_input",
+        "Scheduled run lost to push race": "data_input",
+        "Chart highs and lows incomplete": "data_input",
+        "FTSE decision-input utilization gap": "data_input",
+        "Strategy book observe failed": "data_input",
+        "Longer holds beat live exit buffer in replay": "strategy_process",
+        "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier": "strategy_process",
     }
     for title, expected in cases.items():
+        category = "ops"
+        if title.startswith("Recent workflow") or title.startswith("Scheduled run"):
+            category = "workflows"
+        elif title.startswith("Parked engineering"):
+            category = "engineering"
+        elif "utilization" in title or "Source hosts" in title:
+            category = "ingest"
+        elif "Chart highs" in title or "filing_aligned" in title:
+            category = "research"
         family = {
             "title": title,
             "normalized_title": normalize_finding_title(title),
             "severity": "info"
             if expected == "info" or "short of" in title or "input gaps" in title
             else "warn",
+            "category": category,
             "summaries": ["Observe-only; no book or knob edits."],
         }
         assert classify_family(family) == expected, title
@@ -224,3 +243,91 @@ def test_open_family_dedupes_then_persistence_and_recurrence_need_root_cause(
     )
     assert again[0]["action"] == "dispatch"
     assert "recurred after a fix" in again[0]["reason"]
+
+
+def test_daily_cap_is_not_a_one_dispatch_sweep_limit(tmp_path: Path) -> None:
+    log_path = tmp_path / "self_heal_log.json"
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"max_dispatches_per_day": 12}), encoding="utf-8")
+    results = handle_finding_families(
+        [
+            _finding("Strategy book memo model shadow stale", "shadow marks are stale"),
+            _finding("Strategy book memo-free shadow stale", "shadow marks are stale"),
+            _finding(
+                "Annual EPS missing on latest fiscal year (holdings / buy tier)", "EPS missing"
+            ),
+        ],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=config,
+        data_dir=tmp_path,
+        now=datetime(2026, 12, 19, 8, 14, tzinfo=UTC),
+    )
+    dispatched = [row for row in results if row["action"] == "dispatch"]
+    assert len(dispatched) == 3
+    assert not any(row["action"] == "cap_reached" for row in results)
+    ids = [row["task_id"] for row in dispatched]
+    assert len(set(ids)) == 3
+
+
+def test_lookback_finding_waits_when_evidence_predates_the_fix() -> None:
+    from value_investor.finding_families import evidence_predates_area_fix
+
+    fix_at = datetime(2026, 12, 19, 1, 12, tzinfo=UTC)
+    summary = (
+        "8 scheduled run(s) in the last 7 days failed on a commit/push step. "
+        "Examples: FTSE Ingest Loop #50307476081"
+    )
+    assert evidence_predates_area_fix(
+        "Scheduled run lost to push race",
+        summary,
+        now=datetime(2026, 12, 19, 8, 14, tzinfo=UTC),
+        fix_at=fix_at,
+        run_created_at=lambda _run_id: datetime(2026, 12, 18, 22, 0, tzinfo=UTC),
+    )
+    assert not evidence_predates_area_fix(
+        "Scheduled run lost to push race",
+        summary,
+        now=datetime(2026, 12, 19, 8, 14, tzinfo=UTC),
+        fix_at=fix_at,
+        run_created_at=lambda _run_id: datetime(2026, 12, 19, 2, 0, tzinfo=UTC),
+    )
+
+
+def test_stale_lookback_family_waits_instead_of_dispatching(tmp_path: Path, monkeypatch) -> None:
+    from value_investor import finding_families as families
+
+    monkeypatch.setattr(
+        families,
+        "_latest_area_fix_at",
+        lambda _title: datetime(2026, 12, 19, 1, 12, tzinfo=UTC),
+    )
+    monkeypatch.setattr(
+        families,
+        "_run_created_at",
+        lambda _run_id: datetime(2026, 12, 18, 22, 0, tzinfo=UTC),
+    )
+    log_path = tmp_path / "self_heal_log.json"
+    tasks_path = tmp_path / "engineering_tasks.json"
+    tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    results = handle_finding_families(
+        [
+            _finding(
+                "Scheduled run lost to push race",
+                "8 scheduled run(s) in the last 7 days failed on a commit/push step. "
+                "Examples: FTSE Ingest Loop #50307476081",
+                category="workflows",
+            )
+        ],
+        log_path=log_path,
+        tasks_path=tasks_path,
+        config_path=tmp_path / "missing-config.json",
+        data_dir=tmp_path,
+        now=datetime(2026, 12, 19, 8, 14, tzinfo=UTC),
+    )
+    assert results[0]["action"] == "waiting"
+    assert results[0]["classification"] == "data_input"
+    tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
+    assert tasks["tasks"] == []

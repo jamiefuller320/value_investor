@@ -1,6 +1,6 @@
 # J.B. Hunt Transport Services, Inc. (JBHT) — Research memo
 
-_Version 1 · Updated 2026-10-14T08:43:20.674177+00:00 · Mode: structured_verdict_
+_Version 3 · Updated 2026-12-19T14:23:39.940383+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,6 +8,17 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.68
-Rationale: FY2025 SEC FCF (~$948m) covers dividends (~$171m) and quality screens hold, but Yahoo-driven ~46% growth and high-yield passes misalign with filing EPS (~10% YoY), rich P/E, weak liquidity, and cyclical freight risks.
+Confidence: 0.66
+Call63: inline
+Rationale: TTM free cash flow and dividends remain well covered on refreshed Yahoo data, but thin cash, negative working capital, margin commentary and a sparse screen snapshot still weaken the buy case.
 RiskTags: cyclical, liquidity, competitive, customer_concentration
+
+## Weekly updates
+
+### 2026-12-19T13:57:41.689233+00:00
+Refreshed financials show TTM free cash flow ~$966m and revenue growth through Q3 2026, but FY2025 cash ~$17m and negative working capital highlight ongoing liquidity strain.
+December news adds JPMorgan focus-list inclusion and a constructive 2027 freight outlook from Morgan Stanley; third-party pieces still cite margin pressure and stretched valuation.
+No new SEC filings since the October Q3 release; the refreshed buy screen snapshot shows 0/5 model families passed.
+
+### 2026-12-19T14:23:39.940383+00:00
+No material change.

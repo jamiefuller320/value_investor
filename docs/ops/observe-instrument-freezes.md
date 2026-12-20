@@ -19,9 +19,9 @@ This page records that decision and how a freeze works.
 The record is `docs/data/observe_instrument_freezes.json`. An entry with a
 `frozen_at` date freezes that instrument (`value_investor.observe_freeze`).
 
-- The daily refresh keeps the store's prior fields, adds a `frozen` block,
-  and sets `pipeline_status` to `frozen`. It records no new marks or entries
-  and writes no registration or start-gate files.
+- The daily check **does not recompute or rewrite** the committed store (bytes
+  on disk stay as-is). It records no new marks or entries and writes no
+  registration or start-gate files.
 - Readers of the store (entry-revisit, observe utilization, the dashboard)
   still see the history.
 - Ops-monitor reports a single `info` finding per frozen instrument and

@@ -4218,7 +4218,7 @@ def check_parallel_timing_lenses(
             summary=str(finding.get("summary") or ""),
             auto_fixable=bool(finding.get("auto_fixable")),
         )
-        for finding in ops_findings_from_parallel_timing_lenses(payload)
+        for finding in ops_findings_from_parallel_timing_lenses(payload, data_dir=root)
     ]
 
 
@@ -4361,7 +4361,7 @@ def check_cue_consumer_mft(
             summary=str(finding.get("summary") or ""),
             auto_fixable=bool(finding.get("auto_fixable")),
         )
-        for finding in ops_findings_from_cue_consumer_mft(payload)
+        for finding in ops_findings_from_cue_consumer_mft(payload, data_dir=data_dir)
     ]
 
 
@@ -6350,6 +6350,50 @@ def merge_healed_findings(
 CHECK_CRASHED_TITLE = "Ops monitor check crashed"
 
 
+OBSERVE_FREEZE_CHECK_TITLES: dict[str, str] = {
+    "cue_consumer_mft": "Cue-consumer MFT lab frozen",
+    "parallel_timing_lenses": "Parallel timing lenses frozen",
+}
+
+
+def _findings_for_frozen_observe_instrument(instrument_id: str) -> list[OpsFinding]:
+    from value_investor.observe_freeze import frozen_finding_for_record, instrument_freeze
+
+    freeze = instrument_freeze(instrument_id, data_dir=Path("docs/data"))
+    if freeze is None:
+        return []
+    title = OBSERVE_FREEZE_CHECK_TITLES.get(instrument_id, f"{instrument_id} frozen")
+    row = frozen_finding_for_record(
+        freeze,
+        title=title,
+        category="research",
+        instrument_id=instrument_id,
+    )
+    return [
+        OpsFinding(
+            severity=str(row["severity"]),
+            category=str(row["category"]),
+            title=str(row["title"]),
+            summary=str(row["summary"]),
+            auto_fixable=bool(row.get("auto_fixable")),
+        )
+    ]
+
+
+def _guarded_check_observe_freeze(
+    instrument_id: str,
+    check: Any,
+    /,
+    *args: Any,
+    **kwargs: Any,
+) -> list[OpsFinding]:
+    from value_investor.observe_freeze import instrument_frozen
+
+    if instrument_frozen(instrument_id, data_dir=Path("docs/data")):
+        return _findings_for_frozen_observe_instrument(instrument_id)
+    return _guarded_check(check, *args, **kwargs)
+
+
 def _guarded_check(check: Any, /, *args: Any, **kwargs: Any) -> list[OpsFinding]:
     """Run one detection check; a crash becomes a warn finding, not a lost run.
 
@@ -6584,8 +6628,10 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_post_sale_review_queue))
     # MFT first → L652 lenses consume lab episodes → lab learning strip joins both
     # → entry_blind binds lens summary.
-    findings.extend(_guarded_check(check_cue_consumer_mft))
-    findings.extend(_guarded_check(check_parallel_timing_lenses))
+    findings.extend(_guarded_check_observe_freeze("cue_consumer_mft", check_cue_consumer_mft))
+    findings.extend(
+        _guarded_check_observe_freeze("parallel_timing_lenses", check_parallel_timing_lenses)
+    )
     findings.extend(_guarded_check(check_lab_learning_progress))
     findings.extend(_guarded_check(check_entry_blind_review_queue))
     findings.extend(_guarded_check(check_entry_news_polarity))
@@ -7071,6 +7117,13 @@ def run_ops_monitor(
     status_path.parent.mkdir(parents=True, exist_ok=True)
     write_json(status_path, report.to_dict(), compact=False)
 
+    try:
+        from value_investor.ops_weekly_digest import refresh_ops_weekly_digest
+
+        refresh_ops_weekly_digest(findings, run_at=run_at)
+    except Exception:  # noqa: BLE001 — digest must not fail the monitor
+        logger.exception("ops weekly digest refresh failed")
+
     from value_investor.backtest_health import run_backtest_health
 
     run_backtest_health(apply_repairs=False, status_path=BACKTEST_HEALTH_STATUS_PATH)
@@ -7407,6 +7460,43 @@ def format_ops_monitor_html(report: OpsMonitorReport) -> str:
   {"<h3>Workflow freshness</h3>" + workflows if workflows else ""}
   {"<p><strong>Engineering queue ready</strong> for next supervised PR.</p>" if report.should_dispatch_engineering else ""}
 </body></html>"""
+
+
+def send_ops_weekly_digest_email(
+    *,
+    config: EmailConfig | None = None,
+    now: datetime | None = None,
+) -> bool:
+    """Sunday fallback: email the weekly info digest when the bundle has not yet."""
+    from value_investor.ops_weekly_digest import (
+        format_ops_weekly_digest_html,
+        format_ops_weekly_digest_text,
+        load_ops_weekly_digest,
+        mark_ops_weekly_digest_emailed,
+        should_email_ops_weekly_digest,
+    )
+
+    digest = load_ops_weekly_digest()
+    if not digest or not should_email_ops_weekly_digest(digest, now=now):
+        return False
+    now = now or datetime.now(UTC)
+    week = digest.get("iso_week")
+    subject = f"FTSE Ops Monitor — weekly info digest ({week})"
+    text_body = format_ops_weekly_digest_text(digest)
+    html_body = (
+        "<html><body style='font-family:Arial,sans-serif'>"
+        + format_ops_weekly_digest_html(digest)
+        + "</body></html>"
+    )
+    config = config or EmailConfig.from_env()
+    send_report_email(
+        subject=subject,
+        text_body=text_body,
+        html_body=html_body,
+        config=config,
+    )
+    mark_ops_weekly_digest_emailed(digest, now=now)
+    return True
 
 
 def send_ops_monitor_email(

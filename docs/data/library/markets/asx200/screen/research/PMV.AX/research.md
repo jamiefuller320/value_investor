@@ -1,6 +1,6 @@
 # Premier Investments Limited (PMV.AX) — Research memo
 
-_Version 5 · Updated 2026-12-05T03:46:41.754601+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T14:28:56.805484+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
-Rationale: Breville (~$1.08bn) and $391m cash support sum-of-parts; indexed AGM ~7.5% sales fall and cost review still temper full strong-buy confirmation—the 03:46 news batch adds nothing new.
+Confidence: 0.66
+Call63: outperform
+Rationale: Breville (~$1.08bn) and $391m cash support sum-of-parts versus the screen, but indexed AGM ~7.5% sales fall and cost review still only partly confirm strong buy; empty news batch adds nothing.
 RiskTags: cyclical, governance, leverage, key_person, competitive
 
 ## Weekly updates
@@ -33,3 +34,13 @@ Gross margin is described as largely in line with the prior corresponding period
 No material change since the 01:07 refresh; the 03:46 news batch returned no new articles.  
 The quantitative screen remains **strong buy**; the indexed 4 December AGM chair's address is still the latest primary trading disclosure.  
 ~7.5% sales decline, comprehensive cost review, and stable gross-margin commentary continue to temper full strong-buy confirmation.
+
+### 2026-12-19T14:28:04.157981+00:00
+Since the 5 December refresh, the 19 December news batch adds mostly Kalkine and Yahoo commentary on the AGM themes—~7.5% early FY27 sales decline, cost and store-profitability review, Peter Alexander vs Smiggle—not new primary ASX disclosure.
+The quantitative screen remains **strong buy**; the latest indexed trading update is still the 3 December FY26 AGM chair’s address ($391.4m cash, ~$1.08bn Breville, gross margin largely in line).
+The filings library now indexes FY26 annual disclosures (September 2026) alongside the AGM materials; nothing post-AGM changes the near-term trading picture.
+
+### 2026-12-19T14:28:56.805484+00:00
+No material change since the 14:28 refresh; the 14:28 news batch returned no new articles.
+Screen remains **strong buy**; latest primary trading disclosure is still the 3 December AGM chair’s address (~7.5% sales decline, cost review, gross margin largely in line).
+FY26 annual filings remain indexed; nothing new alters the sum-of-parts or near-term trading debate.

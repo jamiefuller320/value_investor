@@ -308,6 +308,11 @@ jobs:
           out.write(f"agent_running={'true' if count > 0 else 'false'}\n")
           PY
 
+      - name: Refresh task queue from main
+        run: |
+          git fetch origin main
+          git checkout origin/main -- docs/data/engineering_tasks.json
+
       - name: Recover engineering queue
         env:
           GH_TOKEN: ${{ github.token }}
@@ -391,6 +396,11 @@ jobs:
 
       # Re-heal merge-sync after drain/compile may have mutated the ledger, and
       # catch PRs that merged while this job was already running.
+      - name: Refresh task queue before re-heal
+        run: |
+          git fetch origin main
+          git checkout origin/main -- docs/data/engineering_tasks.json
+
       - name: Re-heal merge-sync before dispatch
         env:
           GH_TOKEN: ${{ github.token }}

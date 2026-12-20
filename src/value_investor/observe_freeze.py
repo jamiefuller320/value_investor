@@ -50,6 +50,14 @@ def instrument_freeze(
     return load_freezes(data_dir).get(str(instrument_id))
 
 
+def instrument_frozen(
+    instrument_id: str,
+    *,
+    data_dir: Path | None = None,
+) -> bool:
+    return instrument_freeze(instrument_id, data_dir=data_dir) is not None
+
+
 def frozen_payload(
     prior: dict[str, Any] | None,
     freeze: dict[str, Any],
@@ -74,10 +82,25 @@ def frozen_finding(
     freeze = payload.get("frozen") if isinstance(payload, dict) else None
     if not isinstance(freeze, dict):
         return None
-    reason = str(freeze.get("reason") or "").strip()
-    summary = (
-        f"Frozen by the owner on {freeze.get('frozen_at')}: no new marks or entries; history kept."
+    return frozen_finding_for_record(
+        freeze,
+        title=title,
+        category=category,
     )
+
+
+def frozen_finding_for_record(
+    freeze: dict[str, Any],
+    *,
+    title: str,
+    category: str = "research",
+    instrument_id: str | None = None,
+) -> dict[str, Any]:
+    """Info finding when an instrument is frozen (store kept on disk)."""
+    frozen_at = str(freeze.get("frozen_at") or "").strip()
+    label = str(freeze.get("label") or instrument_id or title).strip()
+    reason = str(freeze.get("reason") or "").strip()
+    summary = f"{label} frozen since {frozen_at} (store kept); no refresh."
     if reason:
         summary += f" {reason}"
     summary += f" See {OPS_DOC}."
@@ -95,7 +118,9 @@ __all__ = [
     "FROZEN_STATUS",
     "OPS_DOC",
     "frozen_finding",
+    "frozen_finding_for_record",
     "frozen_payload",
     "instrument_freeze",
+    "instrument_frozen",
     "load_freezes",
 ]

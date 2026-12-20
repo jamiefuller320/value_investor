@@ -1,6 +1,6 @@
 # Harvey Norman Holdings Limited (HVN.AX) — Research memo
 
-_Version 8 · Updated 2026-12-18T01:43:53.744228+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-19T14:29:06.449071+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: FY26 OCF and dividends still partly support the strong-buy screen, but Nov’s −47% preliminary PBT and litigation/accounting overhangs persist; 18 Dec news adds no new ASX disclosure.
+Call63: inline
+Rationale: FY26 OCF and dividends partly support the strong-buy screen, but Nov’s −47% preliminary PBT plus litigation and accounting overhangs weaken it; no new ASX disclosure in this refresh.
 RiskTags: cyclical, litigation, leverage, accounting, regulatory, competitive
 
 ## Weekly updates
@@ -48,3 +49,13 @@ No material change.
 18 Dec news batch: one Kalkine piece on the November sales update—no new ASX disclosure since 24 Nov 2026.  
 18 Dec filing re-fetch unchanged: still one trading update (−47% Jul–Oct preliminary PBT) alongside FY26 OCF/dividend themes.  
 No material change.
+
+### 2026-12-19T14:28:32.361539+00:00
+19 Dec news batch: one Kalkine piece on the November trading update—no new ASX disclosure since 24 Nov 2026.  
+19 Dec filing re-fetch unchanged: still the Jul–Oct 2026 trading update (−47% preliminary PBT) with FY26 OCF/dividend themes in the pack.  
+No material change.
+
+### 2026-12-19T14:29:06.449071+00:00
+No material change.  
+19 Dec afternoon news batch since 14:28 UTC returned no articles; no new ASX disclosure beyond the 24 Nov 2026 trading update.  
+Filing re-fetch unchanged: Jul–Oct preliminary PBT −47% and FY26 OCF/dividend themes persist in the source pack.

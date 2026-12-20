@@ -128,6 +128,22 @@ session is `forward_start`, else `start_date`, else `observe_start`, else the
 `signed_at` calendar date, else the decision date. It does not reach back to
 August–October. That window is the archive replay.
 
+### `boards.paired_exits` (comparison columns)
+
+Each comparison exit (`draft_v0_exit`, `ladder_no_deadline`, …) has a board on
+the **same mature entries** as the primary. Fair-cost fields use
+`decision_return_floor` on the primary and `decision_return_close` on the
+column; `mean_difference` is **primary minus column** (negative means the
+column did better). Capital fields use each side's own `capital_return`,
+`held_calendar_days` and `stake` on that paired set (open episodes mark to
+latest close like the primary). `primary_capital_days_return` and
+`column_capital_days_return` are the registration capital-days return;
+`capital_days_difference` is **column minus primary** (`capital_days_difference_sign`
+is always `column_minus_primary`). `unlaunched_capital_share` is the column's
+stake-days that are still unlaunched, divided by the column's total stake-days
+on the paired set. US rehearsal and UK replay copy the same keys under each
+window's `paired_exits`.
+
 Screen files opened for the walk are those dated in the 14 days before the
 start, plus the single newest run strictly before the scored session. That
 14-day bound is an ops limit so this job does not read the archive.

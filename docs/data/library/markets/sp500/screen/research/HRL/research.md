@@ -1,6 +1,6 @@
 # Hormel Foods Corporation (HRL) — Research memo
 
-_Version 11 · Updated 2026-12-08T18:53:51.990084+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-19T14:22:44.707648+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.75
-Rationale: Post-earnings coverage cites a Barclays downgrade alongside earlier target cuts; filings are unchanged since the miss—research still weakens the quantitative buy case.
+Confidence: 0.76
+Call63: underperform
+Rationale: Post–8 Dec coverage stresses weak FY27 guide, new lows and dividend-safety worries atop earlier downgrades; unchanged filings still weaken the quantitative buy case.
 RiskTags: cyclical, competitive, customer_concentration, key_person, litigation, pension, leverage
 
 ## Weekly updates
@@ -54,3 +55,8 @@ No new SEC filings beyond the 3 Dec FY26 10-K.
 MarketBeat (8 Dec) reports a Barclays downgrade, adding to post–FY27-guidance analyst caution after JPMorgan’s target cut.  
 No new SEC filings since the 3 Dec FY26 10-K and earnings 8-K.  
 The other batch item is an options quote page, not substantive company news.
+
+### 2026-12-19T14:22:44.707648+00:00
+Follow-on since 8 Dec reiterates ~21% 2026 share decline, fresh 52-week lows, and dividend-safety debate despite the 61st consecutive raise.  
+Coverage adds plaintiff-firm investigation headlines and Jim Cramer questioning payout durability; one piece still cites Foodservice momentum.  
+No new SEC filings since the 3 Dec FY26 10-K and earnings 8-K.

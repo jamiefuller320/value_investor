@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 67 · Updated 2026-12-18T01:31:42.486029+00:00 · Mode: structured_verdict_update_
+_Version 69 · Updated 2026-12-19T14:19:55.000914+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Seeking Alpha Strong Buy partly offsets KeyBanc and a Morgan Stanley $185 target cut, but soft post-earnings guidance and 10-Q leverage leave research tempering the Strong Buy screen.
+Confidence: 0.67
+Call63: inline
+Rationale: Support break and Morgan Stanley budget-war pressure weaken sentiment, partly offset by Seeking Alpha Strong Buy, but soft guidance and 10-Q leverage still temper the Strong Buy screen.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -330,3 +331,13 @@ Filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in 
 17 Dec headlines add Morgan Stanley cutting its price target to $185, plus follow-on KeyBanc sell and SaaS-apocalypse exit commentary; Simply Wall St revisits pre-drop investor errors.
 Seeking Alpha Strong Buy (prior refresh) still partly offsets the bearish analyst stack; no new primary filings since the 3 Dec 10-Q.
 Filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.
+
+### 2026-12-19T13:55:36.478023+00:00
+18–19 Dec coverage has CRM breaking ~$158.75 support and Morgan Stanley framing enterprise-software budgets losing share to cyber spend.
+Seeking Alpha’s SaaS-apocalypse bull case and Josh Brown’s view that CRM is not among the “zero” names partly offset the KeyBanc/Morgan Stanley stack; agent pricing and Claudeforce headlines persist.
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen inputs are unchanged in supplied sources.
+
+### 2026-12-19T14:19:55.000914+00:00
+The 14:19 UTC news batch adds no articles since the 13:55 UTC refresh.  
+No new primary filings; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.  
+No material change.

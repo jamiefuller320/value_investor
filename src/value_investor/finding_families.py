@@ -48,6 +48,9 @@ _COUNT_RE = re.compile(r"\b\d+(?:/\d+)?\b")
 
 # Titles the Inputs tab already treats as investment-relevant, plus any
 # finding whose title names a data defect or a strategy knob.
+_DATA_CATEGORIES = frozenset(
+    {"ingest", "artifacts", "research", "data", "workflows", "engineering"}
+)
 _DATA_NEEDLES = (
     "coverage gap",
     "closes stale",
@@ -59,7 +62,17 @@ _DATA_NEEDLES = (
     "short of",
     "overlay_bound",
     "bind gap",
+    "utilization gap",
+    "incomplete",
+    "blocking cloud",
+    "push race",
+    "workflow failure",
+    "parked engineering",
+    "observe failed",
+    "fill-only",
 )
+# Owner proposals only when the finding itself asks to change a strategy rule,
+# threshold, exit, or book design. Unknown warns are not proposals.
 _STRATEGY_NEEDLES = (
     "threshold",
     "knob",
@@ -68,7 +81,21 @@ _STRATEGY_NEEDLES = (
     "memo-policy",
     "book design",
     "gate threshold",
+    "exit buffer",
+    "longer holds",
+    "would change",
+    "reconcile_fcf policy",
+    "filing_aligned twin",
 )
+_LOOKBACK_RE = re.compile(r"last\s+(\d+)\s+days", re.IGNORECASE)
+_RUN_ID_RE = re.compile(r"#(\d{8,})")
+_AREA_FIX_PATHS = {
+    "push race": (
+        "scripts/gha_commit_artifacts.sh",
+        "scripts/push_ingest_loop_artifacts.sh",
+        "scripts/push_library_ingest_artifacts.sh",
+    ),
+}
 _INFO_NEEDLES = (
     "refreshed",
     "fresh",
@@ -199,10 +226,85 @@ def classify_family(family: dict[str, Any]) -> str:
         return "info"
     if any(needle in title for needle in _INFO_NEEDLES):
         return "info"
-    # A warn that is not a data defect is a process question for the owner.
-    if str(family.get("severity") or "") in {"warn", "fail"}:
-        return "strategy_process"
+    category = str(family.get("category") or "")
+    if category in _DATA_CATEGORIES and str(family.get("severity") or "") in {"warn", "fail"}:
+        return "data_input"
+    # Unknown warns stay off the owner-proposal path.
     return "info"
+
+
+def _latest_area_fix_at(title: str) -> datetime | None:
+    paths: tuple[str, ...] = ()
+    lowered = title.lower()
+    for needle, area_paths in _AREA_FIX_PATHS.items():
+        if needle in lowered:
+            paths = area_paths
+            break
+    if not paths:
+        return None
+    try:
+        completed = subprocess.run(
+            ["git", "log", "-1", "--format=%cI", "origin/main", "--", *paths],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    stamp = (completed.stdout or "").strip()
+    if completed.returncode != 0 or not stamp:
+        return None
+    return _parse_time(stamp)
+
+
+def _run_created_at(run_id: str) -> datetime | None:
+    try:
+        completed = subprocess.run(
+            ["gh", "run", "view", run_id, "--json", "createdAt", "--jq", ".createdAt"],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if completed.returncode != 0:
+        return None
+    return _parse_time((completed.stdout or "").strip())
+
+
+def evidence_predates_area_fix(
+    title: str,
+    summary: str,
+    *,
+    now: datetime,
+    run_created_at: Any = None,
+    fix_at: datetime | None = None,
+) -> bool:
+    """True when a lookback finding only cites evidence older than the area fix."""
+    match = _LOOKBACK_RE.search(summary or "")
+    if not match:
+        return False
+    fixed = fix_at if fix_at is not None else _latest_area_fix_at(title)
+    if fixed is None:
+        return False
+    window_days = int(match.group(1))
+    if now - fixed > timedelta(days=window_days):
+        return False
+    run_ids = _RUN_ID_RE.findall(summary or "")
+    if not run_ids:
+        return True
+    lookup = run_created_at or _run_created_at
+    saw_time = False
+    for run_id in run_ids:
+        created = lookup(run_id)
+        if created is None:
+            continue
+        saw_time = True
+        if created >= fixed:
+            return False
+    return True if saw_time else True
 
 
 def serve_rank(family: dict[str, Any]) -> int:
@@ -435,7 +537,6 @@ def handle_finding_families(
     log = load_log(log_path)
     results: list[dict[str, Any]] = []
     chart_used = False
-    dispatched = False
     if findings:
         live = {
             str(family["signature"])
@@ -477,6 +578,8 @@ def handle_finding_families(
         signature = str(family["signature"])
         root_reason = family_needs_root_cause(log, signature, now=now, persistence_days=persistence)
         open_row = _open_family_row(log, signature)
+        if open_row is not None and str(open_row.get("classification") or "") != classification:
+            open_row = None
         if open_row is not None and not root_reason:
             changed = int(open_row.get("count") or 0) != int(family.get("count") or 0) or list(
                 open_row.get("markets") or []
@@ -538,8 +641,16 @@ def handle_finding_families(
             action = "delegated"
             status = "delegated"
             reason = "prices-only close refresh owns stale and short closes; no separate chart job"
+        elif evidence_predates_area_fix(
+            str(family.get("title") or ""),
+            " ".join(str(s) for s in (family.get("summaries") or [])),
+            now=now,
+        ):
+            action = "waiting"
+            status = "waiting"
+            reason = "evidence predates the latest fix on this area; waiting for a fresh finding"
         elif root_reason:
-            if dispatches_today(log, now=now) >= dispatch_cap or dispatched:
+            if dispatches_today(log, now=now) >= dispatch_cap:
                 action = "cap_reached"
                 status = "capped"
                 reason = root_reason
@@ -561,7 +672,6 @@ def handle_finding_families(
                 action = "dispatch" if task_id else "deduped"
                 status = "root_cause" if task_id else "deduped"
                 reason = root_reason
-                dispatched = bool(task_id)
         else:
             playbook = family_playbook(family)
             if playbook == "chart_refill" and not chart_used:
@@ -581,7 +691,7 @@ def handle_finding_families(
                 action = "deduped"
                 status = "deduped"
                 reason = "chart refill already queued this run"
-            elif dispatches_today(log, now=now) >= dispatch_cap or dispatched:
+            elif dispatches_today(log, now=now) >= dispatch_cap:
                 action = "cap_reached"
                 status = "capped"
                 reason = "global daily dispatch cap"
@@ -601,7 +711,6 @@ def handle_finding_families(
                 action = "dispatch" if task_id else "deduped"
                 status = "dispatched" if task_id else "deduped"
                 reason = "no safe playbook; composer-2.5 data task"
-                dispatched = bool(task_id)
         entry = {
             "id": f"ff-{signature}-{now.strftime('%H%M%S')}",
             "kind": "finding",

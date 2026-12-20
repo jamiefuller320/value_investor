@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 5 · Updated 2026-12-18T01:26:23.332390+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-19T14:19:12.546915+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.61
-Rationale: Research still weakens the strong-buy screen after the milvexian miss; since 17 Dec press is fair-value and peer patent-cliff noise only and supplied FY2025 SEC cash flow is unchanged.
+Call63: inline
+Rationale: Research still weakens the strong-buy screen after the milvexian miss; thin 19 Dec SOTYKTU approval press does not rebalance pipeline risk and SEC-tagged cash flow is unchanged.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -32,3 +33,10 @@ FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn; the m
 Since 17 Dec, headlines focus on fair-value debate after a sharp move and Q4 2026 results on 2 Feb 2027; no fresh milvexian or Halia detail in this batch.  
 Peer Pfizer coverage reiterates 2028 Eliquis patent-cliff risk for BMY; options and trending-stock items are noise only.  
 No new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-19T13:53:59.713637+00:00
+Since 18 Dec, a thin 19 Dec headline flags FDA approval for SOTYKTU; milvexian miss and fair-value items from 18 Dec still dominate, with options and technical noise only.  
+No new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-19T14:19:12.546915+00:00
+No material change.

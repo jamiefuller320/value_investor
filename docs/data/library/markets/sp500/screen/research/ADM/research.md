@@ -1,6 +1,6 @@
 # Archer-Daniels-Midland Company (ADM) — Research memo
 
-_Version 16 · Updated 2026-12-07T18:16:32.309732+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-19T14:18:03.239588+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.62
-Rationale: Empty news since last refresh; unchanged FY versus TTM FCF gap and zero quant passes leave research neutral on, not strengthening, the buy screen.
+Call63: underperform
+Rationale: News highlights thin dividend cover and recent share weakness; unchanged FY–TTM FCF gap and no new filings leave research neutral on the buy screen.
 RiskTags: cyclical, regulatory, litigation, leverage
 
 ## Weekly updates
@@ -85,3 +86,14 @@ On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF
 The screen stays **buy** with zero quant models passed; no new ADM SEC filing in this batch.
 
 ### 2026-12-07T18:16:32.309732+00:00
+
+
+### 2026-12-19T14:02:10.715892+00:00
+Since 7 Dec, indexed news is mostly options pages, third-party dividend comparisons and Trefis on eleven straight down days (~10%); Yahoo reiterates dividends well above TTM free cash flow.
+On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.
+The screen stays **buy** with zero quant models passed; no new ADM SEC filing in this batch.
+
+### 2026-12-19T14:18:03.239588+00:00
+Since the 14:02 refresh, indexed news batch `news_batch_20261219_141741.json` is empty; no new headlines.
+On-file metrics are unchanged: FY2025 filing FCF of $4.2bn versus ~$346m TTM FCF and thin near-term dividend cover.
+The screen stays **buy** with zero quant models passed; no new ADM SEC filing in this batch.

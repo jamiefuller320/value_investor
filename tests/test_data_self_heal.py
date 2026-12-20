@@ -386,6 +386,47 @@ def test_missed_slot_redispatches(tmp_path: Path):
     assert results[0]["commands"] == [["gh", "workflow", "run", "ingest-loop.yml"]]
 
 
+def test_lookback_push_race_finding_does_not_dispatch(tmp_path: Path, monkeypatch):
+    from value_investor import finding_families as families
+
+    monkeypatch.setattr(
+        families,
+        "_latest_area_fix_at",
+        lambda _title: datetime(2026, 12, 19, 1, 12, tzinfo=UTC),
+    )
+    monkeypatch.setattr(
+        families,
+        "_run_created_at",
+        lambda _run_id: datetime(2026, 12, 18, 22, 0, tzinfo=UTC),
+    )
+    paths = _paths(tmp_path)
+    paths["config"].write_text(CONFIG_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    paths["tasks"].write_text(json.dumps({"tasks": []}), encoding="utf-8")
+    results = handle_findings(
+        [
+            {
+                "severity": "warn",
+                "category": "workflows",
+                "title": "Scheduled run lost to push race",
+                "summary": (
+                    "8 scheduled run(s) in the last 7 days failed on a commit/push step. "
+                    "Examples: Library epoch-0 weekday marks #50307476081"
+                ),
+                "auto_fixable": False,
+                "fixed": False,
+            }
+        ],
+        log_path=paths["log"],
+        tasks_path=paths["tasks"],
+        config_path=paths["config"],
+        now=datetime(2026, 12, 19, 8, 14, tzinfo=UTC),
+        data_dir=paths["data"],
+    )
+    assert results[0]["action"] == "waiting"
+    tasks = json.loads(paths["tasks"].read_text(encoding="utf-8"))
+    assert tasks["tasks"] == []
+
+
 def test_auto_fixable_findings_stay_with_ops_monitor(tmp_path: Path):
     paths = _paths(tmp_path)
     paths["config"].write_text("{}", encoding="utf-8")
@@ -631,6 +672,9 @@ def test_dashboard_and_checklist_name_the_loop():
     workflow = Path(".github/workflows/data-self-heal.yml").read_text(encoding="utf-8")
     assert "--defer-dispatch" in workflow
     assert "dispatch-ready --apply --require-on-main" in workflow
+    assert 'cron: "47 * * * *"' in workflow
+    assert "data-self-heal-${{ github.event_name }}" in workflow
+    assert "set('mode', excerpt ? 'warning' : 'reconcile')" in workflow
     classify_at = workflow.index("Classify and record")
     commit_at = workflow.index("Commit activity log")
     dispatch_at = workflow.index("Dispatch persisted engineering tasks")
