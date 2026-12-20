@@ -274,13 +274,20 @@ def _guard_committed_dashboard_data_writes(monkeypatch):
     monkeypatch.setattr(storage, "write_json", guarded_write_json)
 
     original_write_text = Path.write_text
+    original_write_bytes = Path.write_bytes
 
     def guarded_write_text(self, data, *args, **kwargs):
         if self.resolve() in _COMMITTED_WRITE_GUARD_PATHS:
             return None
         return original_write_text(self, data, *args, **kwargs)
 
+    def guarded_write_bytes(self, data, *args, **kwargs):
+        if self.resolve() in _COMMITTED_WRITE_GUARD_PATHS:
+            return None
+        return original_write_bytes(self, data, *args, **kwargs)
+
     monkeypatch.setattr(Path, "write_text", guarded_write_text)
+    monkeypatch.setattr(Path, "write_bytes", guarded_write_bytes)
 
     committed_data = (REPO_ROOT / "docs" / "data").resolve()
     original_board_write = human_task_cards.write_human_tasks_board
