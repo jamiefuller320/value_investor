@@ -243,12 +243,14 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
         def ensure_gap_fill_peer_table_hooks_with_sec() -> None:
             original_ensure()
             install_gap_fill_sec_companyfacts_refresh_hook()
+            install_gap_fill_uk_filing_bodies_refresh_hook()
 
         ensure_gap_fill_peer_table_hooks_with_sec._sec_after_peer_installed = True  # type: ignore[attr-defined]
         ppt.ensure_gap_fill_peer_table_hooks = ensure_gap_fill_peer_table_hooks_with_sec
 
     ppt.ensure_gap_fill_peer_table_hooks()
     install_gap_fill_sec_companyfacts_refresh_hook()
+    install_gap_fill_uk_filing_bodies_refresh_hook()
 
 
 def _backfill_gate_fields_from_xbrl_extract(
@@ -482,6 +484,8 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
     from value_investor.research import gap_fill_sources
 
     original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_sec_companyfacts_hook", False):
+        return
 
     def _prepare_with_sec_companyfacts(**kwargs: Any) -> dict[str, Any]:
         payload = original_prepare(**kwargs)
@@ -572,4 +576,111 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
 
         return payload
 
+    _prepare_with_sec_companyfacts._gap_fill_sec_companyfacts_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_sec_companyfacts
+
+
+def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
+    """Re-run UK primary body refetch and screen cash-flow refresh on gap-fill packs.
+
+    ``ingest_research_sources`` / ingest-improvement deepen already run
+    ``refetch_uk_primary_filing_bodies`` and ``refresh_sources_yahoo_cashflow_metrics``;
+    gap-closure and thin-body ``prepare_gap_fill_source_pack`` paths often stop after the
+    first pack build. Finding family ``5fb2c7a3f7da0571`` (FTSE decision-input utilization):
+    hydrate filing bodies and ``screen_inputs_refreshed_at`` without rememo spray.
+    """
+    if getattr(install_gap_fill_uk_filing_bodies_refresh_hook, "_installed", False):
+        return
+    install_gap_fill_uk_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
+
+    from value_investor.research import gap_fill_sources
+
+    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_uk_filing_bodies_hook", False):
+        return
+
+    def _prepare_with_uk_filing_bodies(**kwargs: Any) -> dict[str, Any]:
+        payload = original_prepare(**kwargs)
+        ticker = str(kwargs.get("ticker") or "")
+        market = kwargs.get("market")
+        if gap_fill_sources._market_bucket(market, ticker) != "uk":
+            return payload
+
+        sources_dir = Path(kwargs["sources_dir"])
+        company_name = str(kwargs.get("company_name") or "")
+        filings_dir = sources_dir / "filings"
+
+        uk_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.filings import (
+                reconcile_filings_index_body_flags,
+                refetch_uk_primary_filing_bodies,
+            )
+
+            # Full ``prepare_gap_fill_source_pack`` already ran UK primary refetch.
+            if "ch_refetch" in payload:
+                uk_refresh = dict(payload.get("body_refetch") or {})
+                uk_refresh.setdefault("ticker", ticker)
+                uk_refresh.setdefault("note", "refetch_uk_primary_filing_bodies")
+            else:
+                uk_refresh = refetch_uk_primary_filing_bodies(
+                    filings_dir,
+                    ticker=ticker,
+                    company_name=company_name,
+                    max_bodies=20,
+                )
+            reconcile_filings_index_body_flags(
+                filings_dir,
+                company_name=company_name,
+                ticker=ticker,
+            )
+        except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
+            logger.warning("UK primary body gap-fill refresh failed for %s: %s", ticker, exc)
+            uk_refresh = {"fetched": 0, "ticker": ticker, "note": str(exc)}
+
+        yahoo_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
+
+            yahoo_refresh = refresh_sources_yahoo_cashflow_metrics(
+                ticker=ticker,
+                sources_dir=sources_dir,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Yahoo cash-flow gap-fill refresh failed for %s: %s", ticker, exc)
+            yahoo_refresh = {"updated": False, "ticker": ticker, "note": str(exc)}
+
+        payload = dict(payload)
+        payload["uk_primary_body_refresh"] = uk_refresh
+        payload["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
+        if int((uk_refresh or {}).get("fetched") or 0) > 0:
+            payload["body_refetch"] = uk_refresh
+        payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
+
+        map_path = sources_dir / "gap_fill_source_map.json"
+        resolved = resolve_json_path(map_path)
+        if resolved is not None:
+            try:
+                source_map = read_json(resolved)
+            except (OSError, ValueError, TypeError):
+                source_map = dict(payload)
+            else:
+                source_map = dict(source_map)
+            source_map["uk_primary_body_refresh"] = uk_refresh
+            source_map["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
+            source_map["inventory"] = payload["inventory"]
+            if int((uk_refresh or {}).get("fetched") or 0) > 0:
+                source_map["body_refetch"] = uk_refresh
+            instructions = str(source_map.get("instructions") or "")
+            if "uk_primary_body_refresh" not in instructions:
+                source_map["instructions"] = (
+                    instructions.rstrip()
+                    + " Compare uk_primary_body_refresh vs yahoo_cashflow_metrics_refresh "
+                    "when refreshing FTSE holdings/buy-tier decision inputs (observe-only)."
+                )
+            write_json(map_path, source_map, compact=False, compress=False)
+
+        return payload
+
+    _prepare_with_uk_filing_bodies._gap_fill_uk_filing_bodies_hook = True  # type: ignore[attr-defined]
+    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_uk_filing_bodies
