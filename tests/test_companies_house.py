@@ -429,6 +429,41 @@ def test_fetch_accounts_filing_rows_skips_dormant(monkeypatch):
     assert "full" in rows[0]["headline"]
 
 
+def test_fetch_accounts_filing_rows_canonicalizes_relative_document_metadata_url(
+    monkeypatch,
+):
+    """eng-20261221-01: filing-history relative /document/.../content URLs must normalize."""
+    doc_id = "relDocIdEng2026122101"
+    payload = {
+        "items": [
+            {
+                "transaction_id": "tx_rel",
+                "description": "accounts-with-accounts-type-full",
+                "date": "2024-03-15",
+                "links": {"document_metadata": f"/document/{doc_id}/content"},
+            }
+        ]
+    }
+
+    monkeypatch.setattr(
+        "value_investor.research.companies_house._ch_get",
+        lambda *a, **k: json.dumps(payload).encode("utf-8"),
+    )
+    monkeypatch.setattr(
+        "value_investor.research.companies_house.time.sleep",
+        lambda *_a, **_k: None,
+    )
+    rows = fetch_accounts_filing_rows(
+        company_number="00006400",
+        api_key="test-key",
+        max_accounts=1,
+    )
+    expected = "https://document-api.company-information.service.gov.uk/document/" + doc_id
+    assert rows[0]["document_metadata_url"] == expected
+    assert rows[0]["url"] == expected
+    assert rows[0]["ch_document_id"] == doc_id
+
+
 def test_fetch_accounts_filing_rows_limits_and_shapes(monkeypatch):
     items = []
     for i in range(8):

@@ -5972,6 +5972,107 @@ def test_refetch_companies_house_filing_bodies_retries_stale_has_body(tmp_path, 
     assert (bodies_dir / "ch_stale.txt").read_text(encoding="utf-8") == body_text
 
 
+def test_refetch_companies_house_filing_bodies_retry_log_when_fetch_recovers(tmp_path, monkeypatch):
+    """eng-20261221-01: CH refetch records retry_log when document-api fetch succeeds on retry."""
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    ch_url = "https://document-api.company-information.service.gov.uk/document/retry1"
+    row_id = "ch_retry_row"
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "filings": [
+                    {
+                        "id": row_id,
+                        "source": "companies_house",
+                        "headline": "Companies House accounts — group",
+                        "url": ch_url,
+                        "document_metadata_url": ch_url,
+                        "period": "annual",
+                        "has_body": False,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    attempts = {"count": 0}
+    body_text = "A" * 220 + " pension borrowings covenant going concern cash flow"
+
+    def fake_body(_row):
+        attempts["count"] += 1
+        return body_text if attempts["count"] >= 2 else None
+
+    monkeypatch.setattr(
+        "value_investor.research.filings._fetch_companies_house_body",
+        fake_body,
+    )
+    result = refetch_companies_house_filing_bodies(filings_dir, max_bodies=1, max_retries=1)
+    assert result["fetched"] == 1
+    assert result["retries_used"] == 1
+    assert any(entry["outcome"] == "retry" for entry in result["retry_log"])
+    assert any(entry["outcome"] == "fetched" for entry in result["retry_log"])
+    assert result["zero_success_alert"] is False
+
+
+def test_refetch_companies_house_filing_bodies_zero_success_alert_listed_retry(
+    tmp_path, monkeypatch
+):
+    """eng-20261221-01: zero bodies triggers listed-accounts pipeline with retry metrics."""
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    ch_url = "https://document-api.company-information.service.gov.uk/document/zero"
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "filings": [
+                    {
+                        "id": "ch_zero",
+                        "source": "companies_house",
+                        "headline": "Companies House accounts",
+                        "url": ch_url,
+                        "document_metadata_url": ch_url,
+                        "period": "annual",
+                        "has_body": False,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings._fetch_companies_house_body",
+        lambda _row: None,
+    )
+    body_text = "B" * 220 + " consolidated income statement pension going concern"
+    monkeypatch.setattr(
+        "value_investor.research.companies_house.fetch_uk_listed_ch_filed_accounts_pdf_body",
+        lambda **kwargs: {
+            "skipped": False,
+            "body": body_text,
+            "filing_id": "ch_00006400_txlisted",
+            "document_metadata_url": ch_url,
+            "note": "fetch_uk_listed_ch_filed_accounts_pdf_body",
+        },
+    )
+    monkeypatch.setattr(
+        "value_investor.research.companies_house.fetch_filings_companies_house",
+        lambda **kwargs: [],
+    )
+    result = refetch_companies_house_filing_bodies(
+        filings_dir,
+        ticker="AEP.L",
+        company_name="Anglo-Eastern Plantations",
+        max_bodies=1,
+        max_retries=0,
+    )
+    assert result["zero_success_alert"] is False
+    assert result["fetched"] == 1
+    assert result["with_body_after"] == 1
+    assert "zero_body_listed_retry" in result
+    assert (filings_dir / "bodies" / "ch_zero.txt").exists()
+
+
 def test_refetch_companies_house_filing_bodies_multi_indexed_rows(tmp_path, monkeypatch):
     """Regression: MER.L-style index with several CH rows and zero bodies."""
     filings_dir = tmp_path / "filings"
