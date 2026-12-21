@@ -60,6 +60,15 @@ def _gap_fill_euro_catalogue_handoff(market: str | None, ticker: str) -> bool:
     return _gap_fill_market_bucket(market, ticker) == "euro"
 
 
+def _gap_fill_euro_filing_bodies_eligible(market: str | None, ticker: str) -> bool:
+    """True when gap-closure should run euro primary refetch (catalogue handoff or library euro)."""
+    if _gap_fill_market_bucket(market, ticker) != "euro":
+        return False
+    if _gap_fill_euro_catalogue_handoff(market, ticker):
+        return True
+    return bool((market or "").strip())
+
+
 def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     """True when gap-closure should deepen UK bodies after a thin ``prepare`` pass."""
     if "ch_refetch" not in payload:
@@ -737,14 +746,14 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
 
 
 def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
-    """Euro primary body refetch on gap-fill packs when ``market`` is unset.
+    """Euro primary body refetch on gap-fill packs for catalogue and library euro.
 
     Trading 212 catalogue handoffs ingest with Yahoo tickers only
-    (``default_full_ingest``). Without a library ``market`` id,
-    ``gap_fill_sources._market_bucket`` stays ``default`` and gap-closure
-    never runs ``refetch_euro_filings_primary_bodies``. Finding family
-    ``f397032b6830cec4`` (catalogue refresh workflow overdue): keep filing
-    bodies deepening on the ingest-improvement path without rememo spray.
+    (``default_full_ingest``).     Library ``euro_depth`` ingest sets ``market`` but ``prepare_gap_fill_source_pack``
+    still skips ``refetch_euro_filings_primary_bodies``.
+    Retry when ``body_refetch.fetched`` is zero so ingest-improvement can deepen
+    bodies without overwriting a successful prepare pass (PR 1663). Finding family
+    ``b1066e93dab98831`` (euro library ingest loop overdue): same ladder batching.
     """
     if getattr(install_gap_fill_euro_filing_bodies_refresh_hook, "_installed", False):
         return
@@ -760,7 +769,7 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
         payload = original_prepare(**kwargs)
         ticker = str(kwargs.get("ticker") or "")
         market = kwargs.get("market")
-        if not _gap_fill_euro_catalogue_handoff(market, ticker):
+        if not _gap_fill_euro_filing_bodies_eligible(market, ticker):
             return payload
 
         sources_dir = Path(kwargs["sources_dir"])
@@ -774,15 +783,19 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
                 refresh_sources_yahoo_cashflow_metrics,
             )
 
-            if payload.get("euro_primary_body_refresh"):
-                euro_refresh = dict(payload["euro_primary_body_refresh"])
-            else:
+            if _gap_fill_retry_uk_primary_body_refresh(payload):
                 euro_refresh = refetch_euro_filings_primary_bodies(
                     filings_dir,
                     ticker=ticker,
                     company_name=company_name,
                     max_bodies=20,
                 )
+            else:
+                euro_refresh = dict(
+                    payload.get("euro_primary_body_refresh") or payload.get("body_refetch") or {}
+                )
+                euro_refresh.setdefault("ticker", ticker)
+                euro_refresh.setdefault("note", "refetch_euro_filings_primary_bodies")
         except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
             logger.warning("Euro primary body gap-fill refresh failed for %s: %s", ticker, exc)
             euro_refresh = {"fetched": 0, "ticker": ticker, "note": str(exc)}
