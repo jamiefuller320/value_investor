@@ -1,6 +1,6 @@
 # Yangzijiang Shipbuilding (Holdings) Ltd. (BS6.SI) — Research memo
 
-_Version 65 · Updated 2026-12-18T01:28:13.552008+00:00 · Mode: structured_verdict_update_
+_Version 66 · Updated 2026-12-21T18:24:21.207690+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.49
-Rationale: Research weakens the buy case: FY2025 earnings are strong but Yahoo FCF still trails cash dividends and TTM cash is unverified; cyclical, governance and accounting risks remain in the corpus.
+Call63: underperform
+Rationale: Research weakens the buy case: strong FY2025 earnings but Yahoo FCF still trails cash dividends and TTM cash is unverified; cyclical, governance and accounting risks remain in the corpus.
 RiskTags: cyclical, governance, accounting
 
 ## Weekly updates
@@ -324,4 +325,9 @@ The screen still shows zero filed metrics; filing corpus unchanged (five bodies)
 ### 2026-12-18T01:28:13.552008+00:00
 The 18 Dec news batch adds no articles since the 16 Dec refresh.  
 Yahoo annuals at 01:27 UTC are unchanged: FY2025 free cash flow (~CNY 2.51bn) still trails cash dividends (~CNY 2.61bn); quarterly cashflow empty (TTM suppressed).  
+The screen still shows zero filed metrics; filing corpus unchanged (five bodies)—no material change.
+
+### 2026-12-21T18:24:21.207690+00:00
+The 21 Dec news batch since 18 Dec adds three quote-page stubs (Yahoo Canada/UK, Moomoo); no new company results or filings.  
+Yahoo annuals at 18:24 UTC are unchanged: FY2025 free cash flow (~CNY 2.51bn) still trails cash dividends (~CNY 2.61bn); quarterly cashflow empty (TTM suppressed).  
 The screen still shows zero filed metrics; filing corpus unchanged (five bodies)—no material change.

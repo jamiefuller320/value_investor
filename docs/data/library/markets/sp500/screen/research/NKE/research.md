@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 53 · Updated 2026-12-19T14:27:01.322203+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-21T18:59:01.488357+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.74
+Confidence: 0.75
 Call63: underperform
-Rationale: Post-Q2 commentary on hiring freeze, margin squeeze and dividend above expected earnings reinforces filed misses and FY27 decline guidance, weakening the screen buy case.
+Rationale: Sell-side downgrades and confirmed cost hiring limits pile onto filed Q2 misses and reaffirmed FY27 decline guidance, further weakening the screen buy case.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -266,3 +266,8 @@ No new interim 10-Q since the Aug-2026 quarter; Belgian duty/VAT and prior reset
 Since the 18 Dec refresh, the batch is commentary only on Q2 fallout; no new SEC filings in the supplied set.  
 Headlines cite a hiring freeze and further FY cost cuts, dividend-above-earnings debate, turnaround scepticism and NKE among S&P laggards after the 11% sales drop.  
 Filed Q2 themes and Aug-2026 10-Q pressure are unchanged; Belgian duty/VAT reporting is unchanged in sources.
+
+### 2026-12-21T18:59:01.488357+00:00
+Since the 19 Dec refresh, the batch is commentary only; no new SEC filings in the supplied set.  
+Headlines add Williams Trading Sell on shakier North America, a confirmed H2 FY27 hiring freeze and travel cuts, and shares cited at a 13-year low alongside ongoing dividend and turnaround debate.  
+Filed Q2 (−11% revenue, reaffirmed FY27 decline guidance) and prior Belgian duty/VAT themes are unchanged in sources.

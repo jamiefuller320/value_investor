@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 55 · Updated 2026-12-19T14:15:28.284050+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-21T18:31:29.011960+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.64
+Confidence: 0.63
 Call63: outperform
-Rationale: Q3 filing profits and cash still underpin accumulate; 18–19 Dec split and JPM target headlines (news only) rehash upside without new SEC detail—research still weakens, not confirms, strong buy.
+Rationale: Q3 filing profits and cash still underpin accumulate; Omnicare FCA appeal withdrawal and UnitedHealth-favouring commentary (news only) add noise—research still weakens, not confirms, strong buy.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -273,4 +273,9 @@ No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumula
 ### 2026-12-19T14:15:28.284050+00:00
 Since 18 Dec, yfinance and TradingView rehash Q3 beats, raised 2026 operating-cash guidance and the planned H1 2028 retail–insurance split; a JPMorgan $118 target mention is news only, not filings.  
 19 Dec adds routine Form 4s; Ellipsis Health Series B is duplicated; LSE CVSG is the wrong issuer and UnitedHealth is peer-only.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; split economics remain undisclosed in filings.
+
+### 2026-12-21T18:31:29.011960+00:00
+Since 19 Dec, headlines report Omnicare and CVS dropping appeal of a $949M False Claims Act judgment after a $250M sale, plus Seeking Alpha favouring UnitedHealth over CVS for 2027 (news only, not filings).  
+Dividend commentary cites a flat payout since early 2024 and the planned 2028 split; pharmacist-care legislation PR is operational noise.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; split economics remain undisclosed in filings.

@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 52 · Updated 2026-12-18T02:13:13.138892+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-21T19:27:36.384336+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,6 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
+Call63: outperform
 Rationale: TTM FCF ~$1.96bn supports the strong-buy screen, but the ~$185m LSB judgment (appeal pending), VBA 2027 recompete, probes and leverage keep research at accumulate.
 RiskTags: customer_concentration, regulatory, litigation, leverage, competitive, accounting
 
@@ -257,5 +258,10 @@ The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes a
 
 ### 2026-12-18T02:13:13.138892+00:00
 This batch adds indexed headlines on Michael Sion as chief strategy officer, Army ALPS Mobile/Sea Dart deliveries, UK undersea testing and PrSM valuation commentary—no new filings or results.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
+The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets.
+
+### 2026-12-21T19:27:36.384336+00:00
+Since the 18 Dec refresh, indexed commentary includes GuruFocus on a ~3.2% rally and a Yahoo retirees/dividend federal-contractors piece; the rest is options and quote pages—no new filings or results.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
 The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets.

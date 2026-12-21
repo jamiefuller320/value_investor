@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 52 · Updated 2026-12-18T01:55:37.282608+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-21T19:29:25.592440+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Liquidity still supports the screen, but a full-valuation debate after that narrative and unchanged gold/cost cyclical themes partly temper the strong-buy signal; no new filings in the set.
+Call63: inline
+Rationale: Liquidity and ~$10.1bn TTM free cash flow still support the screen, but gold below $3,800 and valuation debate partly temper the strong-buy signal; no new filings in the set.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -260,3 +261,8 @@ No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow
 Since the 16 Dec refresh, Simply Wall St questions whether NEM is fully valued after the liquidity narrative; Yahoo adds a one-year outlook piece amid mostly NEM options quote pages.  
 No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.  
 Headlines add valuation sentiment only; no material operational change versus the prior refresh.
+
+### 2026-12-21T19:29:25.592440+00:00
+Since the 18 Dec refresh, Yahoo cites NEM ~23% below its August high with gold below $3,800; a Kinross unit-cost piece and retiree dividend anecdotes add peer and sentiment colour only.
+The batch is mostly NEM options quote pages plus macro IRA/gold allocation copy without company operations.
+No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow in the file set are unchanged.

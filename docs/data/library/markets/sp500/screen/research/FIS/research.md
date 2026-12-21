@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 66 · Updated 2026-12-18T01:38:14.144241+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-21T18:33:53.009229+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.70
-Rationale: Still no post-Q3 filings; Baird cut its target and valuation bounce pieces add no disclosure, so research still weakens the strong buy on leverage, governance and litigation.
+Call63: underperform
+Rationale: Peter Walker CFO news partly eases Q3 turnover but no post-Q3 filings; leverage, litigation and sell-side caution still weaken the strong buy versus filing-backed metrics.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -327,3 +328,8 @@ Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal ove
 No new SEC filings after the 4 Nov Q3 8-K/10-Q.  
 Incremental news: Baird cut its price target, Wells Fargo Hold, and Seeking Alpha/GuruFocus valuation pieces—no issuer-specific disclosure.  
 Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal overhang remain unresolved.
+
+### 2026-12-21T18:33:53.009229+00:00
+No new SEC filings after the 4 Nov Q3 8-K/10-Q.
+News reports Peter Walker as CFO and year-end C-suite changes; the rest of the batch is mostly options-chart noise.
+Q3 leverage, paused buybacks, trimmed outlook, litigation and sell-side caution are unchanged.

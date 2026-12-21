@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 46 · Updated 2026-12-18T02:14:38.135160+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-21T19:30:26.757088+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.65
-Rationale: File-set FCF still supports the buy screen; headline Kalkine on firmer gold is neutral on prior sub-US$3,800 gold and cost headwinds, with no new company disclosure in the batch.
+Confidence: 0.63
+Call63: inline
+Rationale: Steady ~US$7.3bn filing and ~US$10.1bn TTM FCF support quality, but the new hold screen and rate-linked gold headlines are neutral on adding versus the prior buy case.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -230,3 +231,8 @@ Filings index refreshed 16 Dec with 20 items; no new company-specific disclosure
 Since 16 Dec, the batch adds two headline-only Kalkine items on firmer gold and Australian mines, plus a yfinance one-year outlook with no usable body; other articles are not NEM-specific.  
 Buy screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
 Filings index refreshed 18 Dec with 20 items; no new company-specific disclosure in the batch.
+
+### 2026-12-21T19:30:26.757088+00:00
+Screen signal moves to **hold** (new); zero model passes and filing ~US$7.3bn / TTM ~US$10.1bn FCF are unchanged in the snapshot.  
+Since 18 Dec, Kalkine and yfinance cite gold softening on rates, NEM ~23% below August highs with bullion sub-US$3,800, and mixed mine-delivery headlines; retiree-dividend pieces are not operational.  
+Filings index refreshed 21 Dec with 21 items; no new company-specific disclosure in the batch.

@@ -1,6 +1,6 @@
 # CF Industries Holdings, Inc. (CF) — Research memo
 
-_Version 9 · Updated 2026-12-20T09:02:02.324371+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-21T18:26:41.134749+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: On-file Q3 anchors still support cash returns and Faustina growth, but unchanged cyclical, tax and litigation overhangs keep research neutral on endorsing the screen’s strong buy.
+Rationale: On-file Q3 anchors still support cash returns and Faustina growth, but unchanged cyclical, tax and litigation overhangs keep research neutral on endorsing the screen's strong buy.
 RiskTags: cyclical, regulatory, litigation, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -53,4 +53,9 @@ No material change.
 ### 2026-12-20T09:02:02.324371+00:00
 On-disk SEC filings are unchanged since 19 Dec; the Q3 2026 10-Q, Faustina acquisition and 7 Dec chief accounting officer 8-K remain the latest anchors.  
 The 20 Dec news batch returned no articles since the prior refresh.  
+No material change.
+
+### 2026-12-21T18:26:41.134749+00:00
+On-disk SEC filings are unchanged since 20 Dec; the Q3 2026 10-Q, Faustina acquisition and 7 Dec chief accounting officer 8-K remain the latest anchors.  
+The 21 Dec news batch is mostly options listings and technical price commentary; no new issuer disclosures.  
 No material change.

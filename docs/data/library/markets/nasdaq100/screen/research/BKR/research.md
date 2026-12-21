@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 56 · Updated 2026-12-19T13:35:34.145255+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-21T18:22:05.215716+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen; 18–19 Dec rig-count headlines only—no filings after the 14 Dec SSPS 8-K, so pro-forma earnings stay unverified.
+Rationale: Q3 ~$8.0bn revenue and ~$3.2bn TTM FCF still support the strong-buy screen; Rio Grande LNG headlines add IET colour only—no filings after the 14 Dec SSPS 8-K, so pro-forma earnings stay unverified.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -281,3 +281,8 @@ No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture e
 18–19 Dec headlines cite Baker Hughes’s weekly US rig count rising four to 612 as oil prices rise—routine OFSE macro data, not a filing update.  
 Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
 No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture earnings and close timing remain unverified.
+
+### 2026-12-21T18:22:05.215716+00:00
+21 Dec headlines report a Rio Grande LNG services agreement through 2046—incremental IET/LNG momentum, not a new SEC filing.  
+20–21 Dec pieces rehash the Expro M&A call and the ~$3.5bn SSPS divestiture already summarised in the 14 Dec 8-K.  
+Strong-buy screen unchanged with Q3 revenue ~$8.0bn and TTM FCF ~$3.2bn; no filing bodies since the 14 Dec 8-K.

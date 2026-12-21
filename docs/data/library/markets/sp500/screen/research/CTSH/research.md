@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 54 · Updated 2026-12-18T01:33:14.373534+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-21T18:29:16.400868+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Q3 revenue and FCF still support the screen; Vodafone UK AI partnership adds to the pivot narrative, but unconfirmed Citi outsourcing cuts and competitive AI risk still mildly weaken the strong-buy case.
+Call63: outperform
+Rationale: Oracle agentic-AI headlines extend the pivot story and Q3 FCF still backs the screen, but unconfirmed Citi cuts and peer AI pressure still mildly temper the strong-buy case.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage, governance
 
 ## Weekly updates
@@ -266,5 +267,10 @@ Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green
 
 ### 2026-12-18T01:33:14.373534+00:00
 The 18 Dec batch since 16 Dec adds Vodafone Business UK enterprise AI partnership headlines and several Stock Titan officer vesting items—governance flow, not new fundamentals.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged since the 15 Dec 8-K.  
+Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-21T18:29:16.400868+00:00
+The 21 Dec batch since 18 Dec adds Oracle Finance agentic-AI launch headlines (GuruFocus, StockTitan); the rest are options, charts, or Accenture peer flow—not new CTSH disclosures.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings index unchanged since the 15 Dec 8-K.  
 Citi outsourcing-cut commentary and unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.

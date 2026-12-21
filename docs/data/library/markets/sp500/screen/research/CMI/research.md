@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 62 · Updated 2026-12-18T01:31:18.505589+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-21T18:27:39.756483+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.63
-Rationale: Q3 EPS $8.25 and ~$3.5bn TTM FCF support the screen; syndicated earnings-miss sentiment and Barclays/Morgan Stanley downgrades weaken the strong-buy overlay; no new filing disclosure.
+Call63: outperform
+Rationale: Q3 EPS $8.25 and ~$3.2bn TTM FCF support the screen; syndicated $3bn buyback pieces add no filing proof; Barclays and Morgan Stanley Equal Weight cuts still weaken the buy overlay.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -310,3 +311,8 @@ Morgan Stanley Equalweight and prior filing risk tags are unchanged; Caterpillar
 The 18 Dec news batch adds six items since 16 Dec: a syndicated Hotchkis letter on an earnings miss despite raised guidance, a Barclays Equal Weight echo, a dividend listicle, and mis-tagged options pages.
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a strong buy.
 Barclays and Morgan Stanley downgrades and prior filing risk tags are unchanged; no new verified company disclosure.
+
+### 2026-12-21T18:27:39.756483+00:00
+The 21 Dec news batch since 18 Dec is mostly mis-tagged options quotes, plus syndicated buyback, undervaluation and dividend listicles; no verified company disclosure.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a buy.  
+Barclays and Morgan Stanley Equal Weight themes and prior filing risk tags are unchanged.

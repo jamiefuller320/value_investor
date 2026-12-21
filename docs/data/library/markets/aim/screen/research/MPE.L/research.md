@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 53 · Updated 2026-12-18T01:54:29.167271+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-21T18:56:47.827171+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.76
-Rationale: 27 Nov crop and 16 Dec £5m buyback extension confirm the strong_buy cash case; 17 Dec Yahoo mill-economics piece is third-party only; cyclical, regulatory, pension and liquidity keep accumulate overlay.
+Call63: outperform
+Rationale: 27 Nov crop and buyback RNS still anchor cash; 18 Dec Yahoo interims recap is third-party only; buy screen with unchanged TTM FCF—research confirms the case, with cyclical, regulatory, pension and liquidity caps.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -265,3 +266,8 @@ Screen **strong_buy** with headline OCF/FCF US$137.1m/US$112.5m (Yahoo TTM US$14
 News adds one third-party Yahoo article (17 Dec) on mill economics and higher internal fresh-fruit supply; no new company operating figures in the batch.  
 Filings re-pull (~18 Dec) shows no RNS after the 16 Dec £5m buyback extension; last substantive disclosure remains the 27 Nov crop update.  
 Screen **strong_buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m / US$124.5m unchanged).
+
+### 2026-12-21T18:56:47.827171+00:00
+News adds one third-party Yahoo piece (18 Dec) on record interims and valuation; no new company operating figures in the batch.  
+Filings add 18 Dec and 21 Dec “transaction in own shares” only (VWAP ~1,891.76p and ~1,899.07p); last substantive disclosure remains the 27 Nov crop update.  
+Screen **buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m / US$124.5m unchanged); accumulate overlay unchanged.

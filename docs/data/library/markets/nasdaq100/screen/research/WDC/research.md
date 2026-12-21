@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 53 · Updated 2026-12-18T02:18:23.002417+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-21T19:35:19.313803+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.65
-Rationale: Chip rally and Micron-earnings peer volatility add cycle colour; zero quant passes and no filing since 20 Nov leave research only partly aligned with the buy signal.
+Confidence: 0.63
+Call63: inline
+Rationale: Micron-led NAND caution and memory-sector scepticism add cyclical noise; zero quant passes and no filing since 20 Nov leave research only partly aligned with the buy signal.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -265,3 +266,8 @@ Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged
 Thursday’s batch reports a chip rally with WDC up about 6–9% ahead of Micron’s results; after-hours peer moves (Micron beat, Sandisk down ~7%) add cyclical colour.  
 Press reiterates supply agreements through 2031 and cites guidance up to about $5.2bn quarterly revenue; GuruFocus flags overvaluation after the move.  
 Q1 FY26 revenue $4.38bn and TTM FCF ~$4.29bn are unchanged; models_passed remain zero and no new WDC filing since the 20 Nov 8-K.
+
+### 2026-12-21T19:35:19.313803+00:00
+Weekend press is dominated by post-Micron memory and NAND caution (CFO pricing/cost commentary, Dan Ives “guilty until proven innocent” framing) and Sandisk weakness; WDC appears mostly in peer selloff and WDC-versus-Sandisk comparison coverage, with thin third-party undervaluation takes.
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged in the screening snapshot; models_passed remain zero.
+No new WDC filing since the 20 Nov 8-K; much of the batch is options quote pages.

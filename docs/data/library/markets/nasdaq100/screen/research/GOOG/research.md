@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 18 · Updated 2026-12-19T13:36:57.983862+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-21T18:40:54.932930+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.56
+Confidence: 0.57
 Call63: outperform
-Rationale: Four-state AI-safety suits deepen litigation noise atop FTC themes; Army cloud and Gemini headlines do not resolve TTM negative FCF, leaving the buy screen only partly confirmed.
+Rationale: Helium-led sentiment and cloud-partner headlines do not offset unresolved negative TTM FCF and state AI-safety litigation; the buy screen remains only partly confirmed.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -99,3 +99,8 @@ Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC
 Since 18 Dec, headlines report four US states suing to pause advanced AI development pending safety reviews, a reported ~$396m Army public-sector cloud award, and a Gemini Helium model launch; Reddit extended its Google data-licensing talks by 120 days.
 Commentary reiterates a near-decade-low multiple, negative TTM free cash flow, and dip-buy framing; a fund reportedly added Alphabet in Q3, while Meta’s 2027 memo cites trailing Gemini.
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov); no new Alphabet SEC disclosures in this batch.
+
+### 2026-12-21T18:40:54.932930+00:00
+Since 19 Dec, Monday headlines amplify the Gemini Helium share rally; Ingram Micro’s wider Google Cloud alliance and Seeking Alpha upgrade commentary are incremental, not company filings.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov); no new Alphabet SEC disclosures in this batch.  
+No material change to the accumulate view.

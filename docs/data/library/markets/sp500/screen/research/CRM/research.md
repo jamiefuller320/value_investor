@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 70 · Updated 2026-12-20T09:02:46.011857+00:00 · Mode: structured_verdict_update_
+_Version 71 · Updated 2026-12-21T18:28:17.374362+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Call63: inline
-Rationale: Research weakens the Strong Buy case: soft cRPO/Q4 guidance, 10-Q leverage, broken support and bearish analyst cuts outweigh filing-backed FCF and quant cheapness.
+Call63: underperform
+Rationale: Research still weakens the Strong Buy case: syndicated KeyBanc AI/M&A scepticism, ~$158 support break and soft cRPO/Q4 guidance outweigh unchanged filing-backed FCF and quant cheapness.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -346,3 +346,8 @@ No material change.
 The 20 Dec batch is mostly syndicated KeyBanc Underweight recap, options pages, and Yahoo on single-digit paid AI-upgrade adoption at CRM—not issuer disclosure.  
 No new primary filings; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged in supplied sources.  
 Post-earnings soft cRPO/Q4 guidance, ~$158 support break, and 3 Dec 10-Q leverage/Braze context are unchanged.
+
+### 2026-12-21T18:28:17.374362+00:00
+21 Dec adds a syndicated Yahoo KeyBanc Underweight recap on AI and acquisition-led revenue goals; most other headlines are options pages or sector-only AI pieces.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.  
+Post-earnings soft cRPO/Q4 guidance, leverage/Braze context and ~$158 support break are unchanged.

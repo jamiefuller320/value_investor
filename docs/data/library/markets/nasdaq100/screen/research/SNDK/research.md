@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 13 · Updated 2026-12-18T02:05:20.871600+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-21T19:14:07.728171+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.57
-Rationale: FY26 OCF/FCF still fit strong buy, but zero quality families pass and Micron-led memory volatility plus mixed cyclical views leave NAND risk unresolved—research weakens the screen; no new SNDK filing.
-RiskTags: cyclical, competitive, governance, customer_concentration, other
+Confidence: 0.58
+Call63: underperform
+Rationale: FY26 OCF/FCF still fit strong buy, but zero quality families, Micron-led sell-off, Ives memory scepticism and House China export-curb headlines weaken NAND—no new SNDK filing.
+RiskTags: cyclical, competitive, governance, customer_concentration, regulatory, other
 
 ## Weekly updates
 
@@ -73,3 +74,8 @@ Spot NAND versus contracted pricing is still debated; cyclical and competitive r
 18 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
 Since the 16 Dec verdict, news adds Micron beating views but sliding late (reported ~7% SNDK after-hours), debt clearance on NAND pricing, US–China chip-cooperation lift, Wells Fargo target cuts, and bearish customer-risk commentary—no SNDK filing or guidance.  
 Cyclical peer read-through and NAND downside debate remain unresolved in the files.
+
+### 2026-12-21T19:14:07.728171+00:00
+21 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 18 Dec verdict, news adds House/Congress China chip-export curb pressure, Dan Ives “guilty until proven innocent” memory scrutiny, and continued Micron-led NAND weakness—no SNDK filing or guidance.  
+Dip-buy commentary in the batch does not resolve cyclical or quality gaps in the files.

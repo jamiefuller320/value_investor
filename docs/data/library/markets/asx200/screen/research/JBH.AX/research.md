@@ -1,6 +1,6 @@
 # JB Hi-Fi Limited (JBH.AX) — Research memo
 
-_Version 9 · Updated 2026-12-18T01:48:21.857814+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-21T18:48:55.278907+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: FY26 filings still support ~A$613.7m filing-reconciled FCF; 18 Dec Kalkine headlines add no new figures—Q1 softness keeps cyclical caution but research confirms the screen buy case.
+Call63: inline
+Rationale: FY26 filings still support ~A$613.7m filing-reconciled FCF; 21 Dec index and warrant headlines add no new figures—Q1 softness keeps cyclical caution but research confirms the screen buy case.
 RiskTags: cyclical, competitive
 
 ## Weekly updates
@@ -52,4 +53,9 @@ No new ASX filings since the 10 Nov executive appointment; the last trading upda
 ### 2026-12-18T01:48:21.857814+00:00
 No new ASX filings since the 10 Nov Good Guys MD appointment; the last trading update remains 29 Oct Q1 FY27 (flat comps; October slowdown).  
 18 Dec news batch: two Kalkine pieces on record sales/Boxing Day and Good Guys succession—commentary only, with no new disclosed figures.  
+~A$613.7m filing-reconciled FCF screen buy case and accumulate overlay unchanged.
+
+### 2026-12-21T18:48:55.278907+00:00
+No new ASX filings since the 10 Nov Good Guys MD appointment; the last trading update remains 29 Oct Q1 FY27 (flat comps; October slowdown).  
+21 Dec news batch: S&P Global 1200 removal headline, warrant listings and duplicate Kalkine commentary—no new disclosed figures.  
 ~A$613.7m filing-reconciled FCF screen buy case and accumulate overlay unchanged.

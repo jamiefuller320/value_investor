@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 52 · Updated 2026-12-18T02:11:56.058564+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-21T19:26:02.676088+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: The filed Q1 beat-and-raise still supports the screen buy on AI-led cash generation, but post-rally analyst caution and EMS cyclicality, leverage and customer concentration keep conviction below a full buy overlay.
+Call63: inline
+Rationale: Filed Q1 beat-and-raise confirms the screen buy on AI-led cash generation, but post-rally commentary, EMS cyclicality, leverage and customer concentration keep overlay conviction below a full buy.
 RiskTags: cyclical, leverage, customer_concentration
 
 ## Weekly updates
@@ -260,3 +261,8 @@ The 16 Dec financial pull still carries TTM OCF ~$2.0bn and FCF ~$1.37bn; the Q1
 Since the 16 Dec refresh, commentary-only follow-through covers the post-Q1 share rally, FY27 AI revenue near ~$27.6bn and a broader hyperscaler mix, plus Baird’s Neutral downgrade after the move and mixed price-target notes.  
 18 Dec financial and filing pulls are unchanged from the Q1 8-K (TTM OCF ~$2.0bn, FCF ~$1.37bn; leverage and negative tangible book); no new SEC bodies in the supplied index.  
 Screen–filing earnings reconciliation remains unresolved.
+
+### 2026-12-21T19:26:02.676088+00:00
+Since the 18 Dec refresh, commentary covers a roughly 34% weekly surge, executive share sales after Q1, and Zacks Strong Buy/momentum list mentions—commentary only, no new company filing.  
+21 Dec financial pull is unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; leverage and negative tangible book per the 16 Dec Q1 8-K.  
+Screen–filing earnings reconciliation remains unresolved; no new SEC bodies in the supplied index.

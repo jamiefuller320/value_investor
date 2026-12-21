@@ -1,6 +1,6 @@
 # Genus plc (GNS.L) — Research memo
 
-_Version 37 · Updated 2026-12-18T02:11:18.101228+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-21T19:25:32.032242+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: No new RNS in the 18 December batch—Kalkine commentary only; research modestly confirms buy on unchanged November AGM FY27 guidance; regulatory, cyclical, accounting and litigation risks intact.
+Call63: outperform
+Rationale: No new RNS since 2 December; 21 December news is commentary only—research modestly confirms buy on unchanged November AGM FY27 guidance; regulatory, cyclical, accounting and litigation risks intact.
 RiskTags: regulatory, cyclical, accounting, litigation
 
 ## Weekly updates
@@ -182,4 +183,9 @@ No material change to FY27 outlook or screen inputs in the supplied sources.
 ### 2026-12-18T02:11:18.101228+00:00
 The 18 December news batch (since 16 December) adds only Kalkine Media commentary (17 December) on cash flow, PRRS approvals and the buyback—no new company trading or results disclosure.  
 Filings refetched on 18 December include no RNS after completion of the £60m share buyback programme on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-21T19:25:32.032242+00:00
+The 21 December news batch (since 18 December) adds only Kalkine commentary (18 December) on the buyback and AGM outlook, plus an Oninvest quote page—no new company trading or results disclosure.  
+Filings refetched on 21 December include no RNS after completion of the £60m share buyback programme on 2 December.  
 No material change to FY27 outlook or screen inputs in the supplied sources.

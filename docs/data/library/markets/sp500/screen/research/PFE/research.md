@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 56 · Updated 2026-12-20T09:04:25.761484+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-21T19:31:41.822205+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -277,3 +277,8 @@ No new SEC filings since the **15 Dec 2026 8-K**; Japan/Canada LNP litigation an
 No material change since the 19 Dec refresh.  
 The 20 Dec batch adds only an options quote page and a generic high-yield dividend piece that mentions patent-cliff risk.  
 No new SEC filings since the **15 Dec 2026 8-K**; Japan/Canada LNP litigation and dividend–patent-cliff themes are unchanged in the file set.
+
+### 2026-12-21T19:31:41.822205+00:00
+The 21 Dec batch adds follow-on press on the 15 Dec 8-K 2027 outlook and dividend sustainability; Eli Lilly obesity commentary is competitive colour only.  
+Corcept, Bristol Myers and GT Biopharma headlines are sector-only; no new Pfizer fundamentals in the files.  
+No new SEC filings since the 15 Dec 2026 8-K; Japan/Canada LNP litigation and patent-cliff themes are unchanged.

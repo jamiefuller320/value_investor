@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 14 · Updated 2026-12-18T01:24:21.187665+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-21T18:20:38.785882+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: Third-party Kalkine and director-disclosure noise only; unchanged statutory EPS decline, Piotroski 3/9 and leverage screen fails still cap research below full strong-buy alignment.
-RiskTags: regulatory, leverage, cyclical, other
+Confidence: 0.71
+Call63: outperform
+Rationale: Citadele RNS supports disciplined Baltic expansion, but multi-jurisdiction approval risk, capital upstreaming and unchanged statutory EPS, Piotroski and leverage screen fails still cap research below full strong-buy alignment.
+RiskTags: regulatory, leverage, cyclical, competitive, other
 
 ## Weekly updates
 
@@ -78,3 +79,8 @@ Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graha
 Since 16 Dec, supplied news is third-party Kalkine (independent director’s Raízen role, Proparco capital recap) and Yahoo quote pages only; no new RNS or filings in the batch.
 Strong buy screen is week eighteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.
 Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.
+
+### 2026-12-21T18:20:38.785882+00:00
+21 Dec RNS: signed to acquire up to 90% of AS Citadele banka for ~EUR 580m cash; Completion targeted 3Q 2027, subject to ECB/Baltic regulatory approvals and Lithuanian security screening.  
+Third-party items recap the deal, FTSE 100 dividend profile, broker support, and routine 14–18 Dec buybacks; no new accounts in the batch.  
+Strong buy screen week seventeen (8/22 models, stable); filing-aligned FCF and net dividend cover unchanged; screen fail set unchanged (statutory EPS decline, Piotroski 3/9, leverage).

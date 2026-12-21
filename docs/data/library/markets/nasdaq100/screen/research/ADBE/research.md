@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 60 · Updated 2026-12-18T01:07:35.728516+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-21T17:59:05.646724+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
-Rationale: Since 16 Dec only CX AI-agent product news and Analytics holiday-traffic coverage; no new filings, so post–Q4 ARR and FY2027 outlook concerns persist and research mildly weakens a pure hold.
+Confidence: 0.64
+Call63: inline
+Rationale: Since 18 Dec, derivative bargain versus FY2027 slowdown headlines and executive-chair sales only; filings unchanged, so post–Q4 ARR/outlook risks still mildly weaken the hold case.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -294,5 +295,10 @@ Quantitative screen signal remains **hold**.
 
 ### 2026-12-18T01:07:35.728516+00:00
 Since 16 Dec, the batch adds Adobe CX personal AI-agent tools and Meta-cited Adobe Analytics BFCM spend data only.  
+No new SEC filings; the 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q pack are unchanged.  
+Quantitative screen signal remains **hold**.
+
+### 2026-12-21T17:59:05.646724+00:00
+Since 18 Dec, the batch adds FY2027 growth-debate coverage, executive-chair share-sale headlines, and mixed bargain or sentiment pieces; options quotes dominate.  
 No new SEC filings; the 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q pack are unchanged.  
 Quantitative screen signal remains **hold**.

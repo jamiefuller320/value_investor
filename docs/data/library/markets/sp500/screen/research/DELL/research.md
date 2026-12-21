@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 58 · Updated 2026-12-18T01:37:01.429957+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-21T18:32:21.931109+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.50
-Rationale: On-file Q3 ~$174bn RPO supports scale, but Senate export-channel and indictment press weakens the strong-buy case; leverage and cyclical AI-server risks are unchanged.
+Call63: inline
+Rationale: ~$174bn RPO still anchors scale, but rally, memory-cost and export-channel press weakens the strong-buy case; no new filings to corroborate.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -288,3 +289,8 @@ Screen remains **strong_buy**; cyclical rebound is sentiment, not new Dell guida
 The 18 Dec batch adds a ~8% Thursday rebound on AI-hardware sympathy (~$132.3bn backlog copy) and after-hours weakness with memory peers; GuruFocus overvaluation and dip-buy pieces are mixed.  
 Senate hearing press (16 Dec) names Dell in Nvidia export channels and cites looming circumvention indictments—no new SEC extracts.  
 On-file Q3 FY2027 10-Q (~$174bn RPO) is unchanged; screen remains **strong_buy**.
+
+### 2026-12-21T18:32:21.931109+00:00
+The 21 Dec batch adds YTD rally and ~10× forward-earnings copy, data-centre power and memory-cost warnings, a UAE industrial-AI MoU, and Nvidia circumvention headlines (sector).  
+On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
+Screen remains **strong_buy**; leverage, cyclical and regulatory risks are unchanged.

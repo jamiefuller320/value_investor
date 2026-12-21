@@ -1,6 +1,6 @@
 # Adyen N.V. (ADYEN.AS) — Research memo
 
-_Version 54 · Updated 2026-12-18T02:20:23.203562+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-21T19:38:55.892024+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,6 +9,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.63
+Call63: inline
 Rationale: FY2025 revenue, EPS and positive FCF partly confirm buy; unverified screen TTM FCF and the planned co-CEO handover still cap conviction.
 RiskTags: competitive, regulatory, accounting, key_person
 
@@ -270,3 +271,8 @@ On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash
 No indexed news since the 16 Dec refresh (`news_batch_20261218_021919.json` is empty).  
 On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
 **Buy** screen and accumulate overlay are unchanged; the planned co-CEO handover remains the main research watch item.
+
+### 2026-12-21T19:38:55.892024+00:00
+Since the 18 Dec refresh, indexed news is one 21 Dec Traders Union piece on €834.27 resistance and bullish momentum; no new issuer filings in the batch.  
+On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
+**Buy** screen signal and accumulate overlay are unchanged; the planned co-CEO handover remains the main research watch item.

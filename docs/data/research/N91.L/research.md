@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 16 · Updated 2026-12-19T02:37:14.824694+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-21T18:58:42.970065+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Interim filings confirm earnings and margin growth plus a larger buyback, but £4.2bn H1 net outflows and weaker short-term performance partly weaken the screen buy case.
+Call63: inline
+Rationale: No new filings since the Protea holding notice; news only restates H1 profit and £4.2bn outflows, so research stays neutral on the screen buy while favouring patient accumulation.
 RiskTags: cyclical, competitive, regulatory, governance, key_person, accounting
 
 ## Weekly updates
@@ -88,3 +89,8 @@ No material change.
 Holding(s) in Company RNS (18 Dec): Protea Limited reported **3.02%** of Ninety One plc voting rights (threshold crossed 17 Dec; **1.99%** on the DLC joint-electorate basis per the filing).  
 The news batch matches that RNS only; no new AUM, results or buyback disclosures since H1 interim and the **£80m** programme cap.  
 No material change to the accumulation thesis; prior risk tags unchanged.
+
+### 2026-12-21T18:58:42.970065+00:00
+No new RNS or filings since the 18 Dec Protea Holding(s) in Company disclosure.  
+Kalkine (21 Dec) reiterates H1 adjusted operating profit +19% and £4.2bn net outflows only; no fresh AUM, buyback or results.  
+No material change; accumulation thesis and risk tags unchanged.

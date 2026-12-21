@@ -1,6 +1,6 @@
 # ASML Holding N.V. (ASML.AS) — Research memo
 
-_Version 18 · Updated 2026-12-18T02:20:56.400102+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-21T19:41:53.117308+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.67
-Rationale: TSMC/Samsung Texas fab capex and flow-fab build aid the demand case, but China curb and export-control testimony headlines keep research neutral on the buy screen; sourced FCF and earnings stay strong.
+Confidence: 0.64
+Call63: underperform
+Rationale: Senate passage and an imminent House vote on China DUV/service curbs weaken the buy case versus prior headlines, though indexed FCF and quarterly earnings in the library pack remain strong.
 RiskTags: regulatory, cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -98,3 +99,8 @@ Indexed FCF and quarterly earnings in sources remain strong; the quantitative **
 Since 16 Dec, batches add TSMC/Samsung Texas fab capex, Dutch flow-fab construction, and a chip-sector rally, alongside China sales-curb valuation pieces and US export-control testimony.  
 No new company filings in the supplied pack; library FCF and quarterly earnings remain strong.  
 Quantitative **buy** screen signal unchanged.
+
+### 2026-12-21T19:41:53.117308+00:00
+Since 18 Dec, the US Senate passed tighter China chip-equipment export rules and the House prepared a vote on MATCH Act DUV limits (coverage cites ~23% of last-quarter system sales) with possible service-licensing risk.  
+Chip-equipment peers sold off with ASML; banks reportedly cut targets but kept Buy ratings; Dutch press cites completed buybacks—no new issuer filings in the library pack.  
+Indexed FCF and quarterly earnings remain strong; the quantitative **buy** screen is unchanged.

@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 53 · Updated 2026-12-18T01:44:21.229064+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-21T18:42:30.865243+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Layoff press and repeated quantum/AWS commentary add noise but do not refresh filing-backed fundamentals, so research stays neutral on the screen buy case.
+Call63: inline
+Rationale: Post-rally press stresses valuation, quantum scepticism and software weakness without new issuer filings, so research stays neutral on the screen buy case.
 RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
@@ -263,3 +264,8 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 Since the 16 Dec run, press reports ~230 Costa Rica job cuts and broader global layoffs as part of workforce restructuring, without matching issuer filings in the library.
 Headlines mostly repeat Quantum Day targets, IBM–Cloudflare post-quantum cryptography work, and IBM–AWS transformation themes, alongside a modest reported session gain that lagged the broader market.
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-21T18:42:30.865243+00:00
+Since 18 Dec, headlines cite a reported ~21% monthly share rise, sceptical quantum-monetisation and rich-multiple commentary, plus CrowdStrike market-cap comparison; pieces also repeat Q2 software-weakness framing.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.

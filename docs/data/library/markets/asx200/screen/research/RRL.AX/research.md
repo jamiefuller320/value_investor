@@ -1,6 +1,6 @@
 # Regis Resources Limited (RRL.AX) — Research memo
 
-_Version 46 · Updated 2026-12-18T02:04:33.952812+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-21T19:13:17.224582+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.70
-Rationale: Research is neutral on strong buy: since 16 Dec only commentary and repeat non-operational headlines; no ASX filings after 7 Oct Q1 and 1 Nov Duketon; empty key_metrics and suppressed Yahoo cashflow leave TTM FCF unverified.
+Call63: inline
+Rationale: Research is neutral on strong buy: since 18 Dec only Citiwarrant listings, generic Yahoo and Kalkine commentary; no ASX after 7 Oct Q1; empty key_metrics and suppressed Yahoo cashflow leave TTM FCF unverified.
 RiskTags: cyclical, regulatory, other
 
 ## Weekly updates
@@ -229,3 +230,8 @@ Screen remains **strong_buy**; `key_metrics` are still empty and Yahoo quarterly
 Since the 16 Dec refresh, the news batch has three items: a repeat Citiwarrants instalment-mini headline, Simply Wall St valuation commentary, and a Kalkine mineralisation headline with no matching new ASX entry in the index.  
 The filing index was re-fetched on 18 Dec with no ASX disclosures after the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
 The screen remains **strong_buy**; `key_metrics` are still empty and Yahoo quarterly cashflow is suppressed, so TTM FCF is unverified.
+
+### 2026-12-21T19:13:17.224582+00:00
+Since the 18 Dec refresh, the news batch adds one Kalkine Duketon/Tropicana headline plus repeat Citiwarrant instalment-mini and generic Yahoo items—no new operational figures.  
+Filing index re-fetched on 21 Dec shows no ASX disclosures after the 7 Oct Q1 FY27 update and the 1 Nov Duketon site visit.  
+Screen remains **strong_buy**; `key_metrics` are still empty and Yahoo quarterly cashflow is suppressed, so TTM FCF is unverified.

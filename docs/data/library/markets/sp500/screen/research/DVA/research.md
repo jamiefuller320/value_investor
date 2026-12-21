@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 58 · Updated 2026-12-18T01:37:20.045813+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-21T18:32:54.851218+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: high
 Confidence: 0.64
-Rationale: Filing-backed cash yield still supports the screen; unresolved HHS, leverage and litigation, plus bullish third-party undervalued pieces, weaken full strong-buy alignment.
+Call63: outperform
+Rationale: Filing-backed cash yield still supports accumulate; expanded-HD execution headlines and technical weakness add no new disclosures—HHS, leverage and litigation still weaken full strong-buy alignment.
 RiskTags: regulatory, leverage, litigation, liquidity
 
 ## Weekly updates
@@ -287,4 +288,9 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 ### 2026-12-18T01:37:20.045813+00:00
 No material change since the 16 December refresh.  
 The 18 December batch adds one GuruFocus headline on a 4.8% rise and undervalued scoring; the rest are Yahoo option quote pages; no new filings.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.
+
+### 2026-12-21T18:32:54.851218+00:00
+Since 18 December, Yahoo revisits expanded hemodialysis rollout, slow dialysis growth and November patient transitions; a 21 December headline flags a break below ~$165 support.  
+The batch is otherwise option quotes and generic price pages; no new filings.  
 HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.

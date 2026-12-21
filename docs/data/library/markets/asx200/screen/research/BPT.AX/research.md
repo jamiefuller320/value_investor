@@ -1,6 +1,6 @@
 # Beach Energy Limited (BPT.AX) — Research memo
 
-_Version 52 · Updated 2026-12-18T02:21:57.471260+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-21T19:42:15.537735+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.67
-Rationale: Research weakens the buy: FY26 FCF trails cash dividends, TTM FCF is unverified, and the binding Taroom outlay plus approvals leave dividend cover and leverage unresolved.
+Call63: underperform
+Rationale: Research weakens the buy: FY26 free cash flow trails cash dividends, TTM FCF is unverified, and the binding Taroom outlay plus approvals leave dividend cover and leverage unresolved.
 RiskTags: cyclical, regulatory, leverage
 
 ## Weekly updates
@@ -258,5 +259,10 @@ Buy screen persists; binding Santos Taroom acquisition and 8 Dec Omega JV drilli
 
 ### 2026-12-18T02:21:57.471260+00:00
 The 18 Dec batch adds Kalkine FY26/Taroom farmout commentary and a Simply Wall St valuation piece; no new ASX disclosures in supplied sources.  
+Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
+Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures; no material change versus the prior verdict.
+
+### 2026-12-21T19:42:15.537735+00:00
+The 21 Dec batch adds three Kalkine pieces on FY26 results, first-quarter sales and Taroom; plus an 18 Dec Webull valuation note—no new ASX disclosures in supplied sources.  
 Refreshed Yahoo FY26 figures are unchanged (FCF $155.5m vs cash dividends $159.6m); quarterly cash flow is still empty and the adjusted screen signal remains hold.  
 Binding Santos southern Taroom acquisition and 8 Dec Omega JV drilling remain the latest strategic ASX disclosures; no material change versus the prior verdict.

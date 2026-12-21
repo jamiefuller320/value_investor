@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 42 · Updated 2026-12-18T01:57:05.731496+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-21T19:00:44.581395+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Routine 17 Dec repurchase 8-K and press on Realtor.com/AI add no filing-backed operating detail; research neutral on buy, with Q1 beat, negative Sep FCF and zero families passing still tempering conviction.
+Call63: inline
+Rationale: Routine 18 Dec repurchase 8-K and press on ~$609m buyback progress add no filing-backed operating detail; research stays neutral on buy, with Q1 beat, negative Sep FCF and zero families passing.
 RiskTags: competitive, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -209,4 +210,9 @@ Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and 
 ### 2026-12-18T01:57:05.731496+00:00
 Filings index adds a routine 17 Dec Item 8.01 ASX repurchase 8-K under the $1bn programme; the body matches prior buyback disclosures only.  
 Press cites Quantisnow on the 17 Dec 8-K and a Yahoo piece on Realtor.com margins and AI content monetisation—no filing-backed operating detail; a Barron’s obituary headline is unrelated to NWSA.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
+
+### 2026-12-21T19:00:44.581395+00:00
+Filings index adds a routine 18 Dec Item 8.01 ASX repurchase 8-K (filed 21 Dec); the body matches prior buyback disclosures only.  
+Press cites Quantisnow/GuruFocus on the 8-K and roughly $608.7m repurchased to date; a Yahoo piece notes S&P underperformance with bullish analyst views—no filing-backed operating detail.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.

@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 12 · Updated 2026-12-18T01:30:08.996406+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-21T18:26:10.035379+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.65
-Rationale: Empty news since 16 Dec; filing-aligned FY26 OCF/FCF unchanged and quarterly cashflow still empty, so cyclicality and screen valuation/FCF-yield fails mean research only partly supports Hold.
+Call63: inline
+Rationale: Outlook-upgrade headlines support comms earnings, but Yahoo questions A$68.52 valuation; filing OCF/FCF unchanged and quarterly cash empty—research only partly confirms Hold.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -68,3 +69,8 @@ Screen signal remains Hold; filing-aligned cash metrics and prior valuation/FCF-
 No new articles in the 18 Dec UTC news batch since the 16 Dec refresh.  
 Yahoo annuals re-fetched 18 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; filing-aligned cash and prior valuation/FCF-yield concerns are unchanged.
+
+### 2026-12-21T18:26:10.035379+00:00
+Since the 18 Dec refresh, the news batch adds four items (two Kalkine outlook/comms pieces, Simply Wall St retrospective, Yahoo on sustaining price at A$68.52); no new filing text.  
+Yahoo annuals re-fetched 21 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged.

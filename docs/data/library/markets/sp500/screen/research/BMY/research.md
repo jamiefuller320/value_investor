@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 8 · Updated 2026-12-20T09:01:39.377475+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-21T18:22:34.834301+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.61
 Call63: inline
-Rationale: Research still weakens the strong-buy screen: milvexian miss and patent-cliff overhang persist, and the 20 Dec news pull adds no offsetting issuer disclosure.
+Rationale: Research still weakens the strong-buy screen: milvexian and patent-cliff overhang persist; 21 Dec press adds Truist PT cut and follow-on commentary, with no offsetting issuer filings.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -44,3 +44,8 @@ No material change.
 ### 2026-12-20T09:01:39.377475+00:00
 Since 19 Dec, the news batch has only an options-chart item; no fresh milvexian, Halia or SOTYKTU detail.  
 20 Dec source ingest shows no new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-21T18:22:34.834301+00:00
+Since 20 Dec, 21 Dec headlines extend the milvexian narrative (including AF-readout stakes) and cite Truist maintaining coverage with a lowered $64 price target; a value piece favours BMY over MRK on income.  
+Retiree/dividend commentary still ties the stroke-trial reaction to yield debate; options items are noise only.  
+No new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.

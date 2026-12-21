@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 34 · Updated 2026-12-18T02:16:36.129050+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-21T19:33:04.940174+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.61
-Rationale: Research still weakens the buy case: zero quant passes and limited FCF return persist; 17-Dec chip rallies and AI HDD shortage press are sector colour only, with no new filings.
+Confidence: 0.60
+Call63: underperform
+Rationale: Research still weakens hold: zero quant passes and limited FCF-return themes persist; Micron-led NAND sector pressure and Toshiba HDD competition press are colour only—no filings since 14-Dec.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -168,3 +169,8 @@ Screen remains **buy** with zero quant models passed; on-file OCF/FCF metrics un
 17-Dec headlines cite ~8–11% rallies with storage and chip peers on easing China trade fears and pre-Micron sentiment; third-party AI HDD shortage and GF Score pieces add press-only colour.  
 Options pages and mis-tagged tickers are noise; no new company filings since 14-Dec.  
 Screen remains **buy** with zero quant models passed; on-file OCF/FCF metrics unchanged.
+
+### 2026-12-21T19:33:04.940174+00:00
+18–21 Dec headlines add Micron-guidance sector pressure on storage names, Seeking Alpha Toshiba HDD-capacity competition, and third-party contract-floor and cash-flow valuation debate; options pages dominate noise.  
+SanDisk NAND weakness, Dan Ives memory scepticism and peer valuation listicles are sector colour; no new company filings since 14-Dec.  
+Screening snapshot: **hold**, zero quant models passed; on-file OCF/FCF metrics unchanged.

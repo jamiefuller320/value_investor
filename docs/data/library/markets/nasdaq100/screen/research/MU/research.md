@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 53 · Updated 2026-12-18T02:13:57.030369+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-21T19:28:45.911481+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.73
-Rationale: Q1 beat and ~$36bn buyback headlines confirm momentum, but after-hours drop on outlook/near-term demand and Wells downgrade—no new filings; research only partly aligns with strong buy.
+Confidence: 0.72
+Call63: outperform
+Rationale: Post-earnings selloff and cycle-peak noise temper sentiment, but record Q1 revenue, margin and buyback headlines partly confirm the screen—no new filings; research only partly aligns with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -261,3 +262,8 @@ Screen remains strong buy with ~$59bn TTM FCF; filing-based risks unchanged.
 17 Dec Q1 headlines report a beat with record ~$63.6bn revenue, ~$36bn buyback and $25bn New York capex; shares fell ~5–8% after hours on outlook and near-term demand worries.  
 Wells Fargo cut to Equal Weight ($860) before release; coverage mixes monster-quarter bulls with cyclical-downturn scepticism.  
 No new filings in batch; screen remains strong buy; filing-based risks unchanged.
+
+### 2026-12-21T19:28:45.911481+00:00
+Post–18 Dec headlines extend the Q1 beat versus ~6% session drop and after-hours outlook worries; Yahoo cites ~34% off the June peak and sub-5× forward earnings as investors doubt margin durability.  
+Coverage splits Barclays dip-buy and Barron’s “not peaked” bulls against cycle-peak, death-cross and Dan Ives memory-scepticism pieces; Monday adds overnight rebound colour only.  
+No new filings or sourced financials in this batch; screen remains strong buy with ~$59bn TTM FCF.

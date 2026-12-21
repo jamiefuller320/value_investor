@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 10 · Updated 2026-12-18T01:50:35.451685+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-21T18:51:45.898034+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.67
-Rationale: Filed Q2 growth and separation still anchor value; press on Spectrumedics IVL and Contego completion mildly supports the buy screen; recall, leverage, litigation and competition themes still temper conviction.
+Call63: outperform
+Rationale: Filed Q2 growth and separation still anchor value; post-18 Dec news is options noise and robotic-surgery peer press only—no new disclosures—so research confirms but does not strengthen the strong buy screen.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -58,3 +59,8 @@ No new SEC disclosures since the 2 Dec FY27 Q2 10-Q; prior China, Contego, recal
 Press reports up to $80m Spectrumedics IVL investment with distribution rights and a future acquisition option; not in new filings.  
 Further Contego completion coverage and a cardiovascular president option exercise/sale; otherwise options listings and market-cap rank noise.  
 No new SEC disclosures since the 2 Dec FY27 Q2 10-Q; prior Q2 growth, separation, recall, leverage and litigation themes unchanged.
+
+### 2026-12-21T18:51:45.898034+00:00
+No material change since the 18 Dec refresh.  
+The news batch adds only options listings, an Intuitive Surgical peer piece and dividend-versus-share-price commentary; no new SEC disclosures.  
+Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.
