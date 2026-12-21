@@ -357,6 +357,14 @@ def test_gap_fill_market_bucket_infers_euro_from_yahoo_suffix() -> None:
     assert _gap_fill_market_bucket(None, "AAA.L") == "uk"
 
 
+def test_gap_fill_euro_catalogue_handoff_requires_unset_market() -> None:
+    from value_investor.research.overlay_refresh import _gap_fill_euro_catalogue_handoff
+
+    assert _gap_fill_euro_catalogue_handoff(None, "SAP.DE") is True
+    assert _gap_fill_euro_catalogue_handoff("", "ABI.BR") is True
+    assert _gap_fill_euro_catalogue_handoff("euro_depth", "SHELL.AS") is False
+
+
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.filings.refetch_euro_filings_primary_bodies")
 def test_gap_fill_euro_prepare_refreshes_primary_bodies_without_market(

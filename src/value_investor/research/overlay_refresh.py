@@ -53,6 +53,13 @@ def _gap_fill_market_bucket(market: str | None, ticker: str) -> str:
     return bucket
 
 
+def _gap_fill_euro_catalogue_handoff(market: str | None, ticker: str) -> bool:
+    """True for T212-style ingest: no library ``market`` but Yahoo suffix implies euro."""
+    if (market or "").strip():
+        return False
+    return _gap_fill_market_bucket(market, ticker) == "euro"
+
+
 def _company_report_from_dict(data: dict[str, Any]) -> CompanyReport:
     """Rebuild a report from a published bundle row without dropping overlay fields."""
     return CompanyReport.from_dict(data)
@@ -742,7 +749,7 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
         payload = original_prepare(**kwargs)
         ticker = str(kwargs.get("ticker") or "")
         market = kwargs.get("market")
-        if _gap_fill_market_bucket(market, ticker) != "euro":
+        if not _gap_fill_euro_catalogue_handoff(market, ticker):
             return payload
 
         sources_dir = Path(kwargs["sources_dir"])
