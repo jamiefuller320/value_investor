@@ -2381,8 +2381,8 @@ def check_complete_names_stalled_trace(
 ) -> list[OpsFinding]:
     """Observe-only end-to-end trace of one stalled incomplete name per day."""
     from value_investor.complete_names import DEFAULT_STORE_PATH
+    from value_investor.complete_names_stalled_trace import DEFAULT_STORE_PATH as TRACE_PATH
     from value_investor.complete_names_stalled_trace import (
-        DEFAULT_STORE_PATH as TRACE_PATH,
         FINDING_TITLE,
         ops_finding_from_stalled_trace,
         run_stalled_name_trace,

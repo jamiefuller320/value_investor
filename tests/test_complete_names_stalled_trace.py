@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import inspect
 import json
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
 
+from tests.test_complete_names import DAY0, World
 from value_investor import complete_names as cn
 from value_investor import complete_names_stalled_trace as trace
-from tests.test_complete_names import DAY0, World, _bind, _write
 
 
 def test_pick_rotates_skips_unchanged_same_name(tmp_path: Path) -> None:
