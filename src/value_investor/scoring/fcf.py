@@ -3701,6 +3701,74 @@ def harmonize_snapshot_fcf_for_sector_overlay_registry(
     return updated
 
 
+def _piotroski_f_score_int(value: Any) -> int | None:
+    """Coerce snapshot or model Piotroski payload to an integer F-score."""
+    if isinstance(value, dict):
+        value = value.get("score")
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, float) and pd.isna(value):
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def enforce_healthcare_negative_fcf_overlay_in_snapshot(
+    snapshot: dict[str, Any],
+    *,
+    model_results: pd.DataFrame | None = None,
+    fcf_bundle: dict[str, Any] | None = None,
+    harmonize_fcf: bool = False,
+) -> dict[str, Any]:
+    """Cap buy-tier signals for healthcare when trailing screen TTM FCF is negative and Piotroski is weak.
+
+    Uses Yahoo/screen trailing FCF (not reconciled filing primary) so HIK-style positive canonical
+    FCF with negative trailing still triggers. When ``harmonize_fcf`` is true, primary FCF fields
+    are aligned before evaluating the overlay (export guard tail path).
+    """
+    from value_investor.scoring.healthcare_overlay import (
+        apply_healthcare_export_enforcement,
+        piotroski_score_for_ticker,
+        trailing_free_cashflow_for_healthcare_overlay,
+    )
+
+    updated = dict(snapshot)
+    if harmonize_fcf:
+        updated = harmonize_snapshot_fcf_for_sector_overlay_registry(
+            updated,
+            fcf_bundle=fcf_bundle,
+        )
+
+    screen_signal = str(updated.get("signal") or "hold")
+    adjusted_signal = str(updated.get("adjusted_signal") or screen_signal)
+
+    piotroski_f_score = _piotroski_f_score_int(updated.get("piotroski_f_score"))
+    if piotroski_f_score is None and model_results is not None and not model_results.empty:
+        ticker = str(updated.get("ticker") or "")
+        if ticker:
+            piotroski_f_score = piotroski_score_for_ticker(
+                model_results[model_results["ticker"] == ticker]
+            )
+
+    trailing_fcf = trailing_free_cashflow_for_healthcare_overlay(pd.Series(updated))
+    hc_overlay, hc_adjusted = apply_healthcare_export_enforcement(
+        signal=screen_signal,
+        adjusted_signal=adjusted_signal,
+        healthcare_overlay=bool(updated.get("healthcare_overlay")),
+        sector=updated.get("sector"),
+        free_cashflow=trailing_fcf,
+        piotroski_f_score=piotroski_f_score,
+    )
+    if hc_overlay:
+        updated["healthcare_overlay"] = True
+        updated["adjusted_signal"] = hc_adjusted
+    elif hc_adjusted != adjusted_signal:
+        updated["adjusted_signal"] = hc_adjusted
+    return updated
+
+
 def enforce_sector_cyclical_overlay_registry_in_snapshot(
     snapshot: dict[str, Any],
     *,
@@ -3715,8 +3783,13 @@ def enforce_sector_cyclical_overlay_registry_in_snapshot(
     )
 
     updated = harmonize_snapshot_fcf_for_sector_overlay_registry(snapshot, fcf_bundle=fcf_bundle)
-    piotroski: int | None = None
-    if model_results is not None and not model_results.empty:
+    updated = enforce_healthcare_negative_fcf_overlay_in_snapshot(
+        updated,
+        model_results=model_results,
+        harmonize_fcf=False,
+    )
+    piotroski: int | None = _piotroski_f_score_int(updated.get("piotroski_f_score"))
+    if piotroski is None and model_results is not None and not model_results.empty:
         ticker = str(updated.get("ticker") or "")
         if ticker:
             piotroski = piotroski_score_for_ticker(model_results[model_results["ticker"] == ticker])

@@ -38,11 +38,7 @@ from value_investor.scoring.fcf_basis_overlay import (
 from value_investor.scoring.fcf_three_way_conviction_overlay import (
     enforce_fcf_three_way_conviction_in_snapshot,
 )
-from value_investor.scoring.healthcare_overlay import (
-    apply_healthcare_export_enforcement,
-    piotroski_score_for_ticker,
-    trailing_free_cashflow_for_healthcare_overlay,
-)
+from value_investor.scoring.healthcare_overlay import piotroski_score_for_ticker
 from value_investor.scoring.healthcare_price_erosion_overlay import (
     apply_healthcare_price_erosion_export_enforcement,
 )
@@ -368,6 +364,7 @@ def enforce_fcf_basis_in_snapshot(
     updated = enforce_neutral_watchlist_dividend_caution_in_snapshot(updated)
 
     from value_investor.scoring.fcf import (
+        enforce_healthcare_negative_fcf_overlay_in_snapshot,
         enforce_sector_cyclical_overlay_registry_in_snapshot,
         harmonize_snapshot_fcf_for_sector_overlay_registry,
     )
@@ -377,20 +374,11 @@ def enforce_fcf_basis_in_snapshot(
         updated,
         fcf_bundle=fcf_export,
     )
-    trailing_fcf = trailing_free_cashflow_for_healthcare_overlay(pd.Series(updated))
-    hc_overlay, hc_adjusted = apply_healthcare_export_enforcement(
-        signal=screen_signal,
-        adjusted_signal=str(updated.get("adjusted_signal") or merged_adjusted),
-        healthcare_overlay=bool(updated.get("healthcare_overlay")),
-        sector=updated.get("sector"),
-        free_cashflow=trailing_fcf,
-        piotroski_f_score=piotroski_f_score,
+    updated = enforce_healthcare_negative_fcf_overlay_in_snapshot(
+        updated,
+        model_results=model_results,
+        harmonize_fcf=False,
     )
-    if hc_overlay:
-        updated["healthcare_overlay"] = True
-        updated["adjusted_signal"] = hc_adjusted
-    elif hc_adjusted != str(updated.get("adjusted_signal") or merged_adjusted):
-        updated["adjusted_signal"] = hc_adjusted
 
     erosion_detected = updated.get("healthcare_price_erosion_detected")
     if erosion_detected is not None and not (
