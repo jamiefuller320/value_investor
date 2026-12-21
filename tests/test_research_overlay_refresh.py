@@ -27,6 +27,7 @@ def _reset_gap_fill_prepare_hooks() -> None:
     importlib.reload(peer_model_pass_table)
     _fresh_gap_fill_prepare()
     from value_investor.research.overlay_refresh import (
+        install_gap_fill_euro_filing_bodies_refresh_hook,
         install_gap_fill_peer_manifest_scope_guard,
         install_gap_fill_sec_companyfacts_refresh_hook,
         install_gap_fill_uk_filing_bodies_refresh_hook,
@@ -34,12 +35,14 @@ def _reset_gap_fill_prepare_hooks() -> None:
 
     install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
+    install_gap_fill_euro_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
     yield
     importlib.reload(peer_model_pass_table)
     _fresh_gap_fill_prepare()
     install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
+    install_gap_fill_euro_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
 
 
@@ -343,6 +346,60 @@ def test_gap_fill_uk_prepare_runs_gate_fields_refresh(
 
     mock_gate.assert_called_once()  # type: ignore[attr-defined]
     assert pack["gate_fields_refresh"]["gap_after"] is None
+
+
+def test_gap_fill_market_bucket_infers_euro_from_yahoo_suffix() -> None:
+    """T212 catalogue ingest often omits library market; suffix must select euro deepen."""
+    from value_investor.research.overlay_refresh import _gap_fill_market_bucket
+
+    assert _gap_fill_market_bucket(None, "SAP.DE") == "euro"
+    assert _gap_fill_market_bucket("", "ABI.BR") == "euro"
+    assert _gap_fill_market_bucket(None, "AAA.L") == "uk"
+
+
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.filings.refetch_euro_filings_primary_bodies")
+def test_gap_fill_euro_prepare_refreshes_primary_bodies_without_market(
+    mock_euro: object,
+    mock_yahoo: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261221-13: catalogue handoff gap-fill must deepen euro bodies when market is unset."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_euro_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_euro_filing_bodies_refresh_hook()
+    mock_euro.return_value = {  # type: ignore[attr-defined]
+        "fetched": 3,
+        "with_body_after": 5,
+        "note": "refetch_euro_filings_primary_bodies",
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "SAP.DE"}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="SAP.DE",
+            company_name="SAP SE",
+            sources_dir=tmp_path,
+            open_questions=["annual statutory filing bodies"],
+            market=None,
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_euro.assert_called_once()  # type: ignore[attr-defined]
+    mock_yahoo.assert_called_once_with(ticker="SAP.DE", sources_dir=tmp_path)  # type: ignore[attr-defined]
+    assert pack["euro_primary_body_refresh"]["fetched"] == 3
+
+    saved = json.loads((tmp_path / "gap_fill_source_map.json").read_text(encoding="utf-8"))
+    assert saved["euro_primary_body_refresh"]["with_body_after"] == 5
+    assert "euro_primary_body_refresh" in saved.get("instructions", "")
 
 
 def test_refresh_dashboard_bundle_installs_gap_fill_hooks(tmp_path: Path) -> None:

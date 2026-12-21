@@ -22,6 +22,36 @@ logger = logging.getLogger(__name__)
 # Keys paper-auto slim / marks still need that CompanyReport.to_dict() omits.
 _PASSTHROUGH_KEYS = ("price", "last")
 
+# Yahoo suffixes for euro issuers when ``market`` is unset (T212 catalogue handoffs).
+_EURO_TICKER_SUFFIXES = (
+    ".AS",
+    ".PA",
+    ".DE",
+    ".MC",
+    ".MI",
+    ".BR",
+    ".IR",
+    ".LS",
+    ".HE",
+    ".VI",
+    ".ST",
+    ".CO",
+    ".OL",
+)
+
+
+def _gap_fill_market_bucket(market: str | None, ticker: str) -> str:
+    """Like ``gap_fill_sources._market_bucket`` but infer euro from ticker suffix."""
+    from value_investor.research import gap_fill_sources
+
+    bucket = gap_fill_sources._market_bucket(market, ticker)
+    if bucket != "default":
+        return bucket
+    upper = str(ticker or "").strip().upper()
+    if any(upper.endswith(suffix) for suffix in _EURO_TICKER_SUFFIXES):
+        return "euro"
+    return bucket
+
 
 def _company_report_from_dict(data: dict[str, Any]) -> CompanyReport:
     """Rebuild a report from a published bundle row without dropping overlay fields."""
@@ -244,6 +274,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
             original_ensure()
             install_gap_fill_sec_companyfacts_refresh_hook()
             install_gap_fill_uk_filing_bodies_refresh_hook()
+            install_gap_fill_euro_filing_bodies_refresh_hook()
 
         ensure_gap_fill_peer_table_hooks_with_sec._sec_after_peer_installed = True  # type: ignore[attr-defined]
         ppt.ensure_gap_fill_peer_table_hooks = ensure_gap_fill_peer_table_hooks_with_sec
@@ -251,6 +282,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
     ppt.ensure_gap_fill_peer_table_hooks()
     install_gap_fill_sec_companyfacts_refresh_hook()
     install_gap_fill_uk_filing_bodies_refresh_hook()
+    install_gap_fill_euro_filing_bodies_refresh_hook()
 
 
 def _backfill_gate_fields_from_xbrl_extract(
@@ -492,7 +524,7 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
         ticker = str(kwargs.get("ticker") or "")
         market = kwargs.get("market")
         sources_dir = Path(kwargs["sources_dir"])
-        bucket = gap_fill_sources._market_bucket(market, ticker)
+        bucket = _gap_fill_market_bucket(market, ticker)
         if bucket != "us":
             if bucket in {"uk", "euro", "asx"}:
                 gate_refresh = _refresh_gate_fields_on_sources(
@@ -603,7 +635,7 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
         payload = original_prepare(**kwargs)
         ticker = str(kwargs.get("ticker") or "")
         market = kwargs.get("market")
-        if gap_fill_sources._market_bucket(market, ticker) != "uk":
+        if _gap_fill_market_bucket(market, ticker) != "uk":
             return payload
 
         sources_dir = Path(kwargs["sources_dir"])
@@ -684,3 +716,102 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
 
     _prepare_with_uk_filing_bodies._gap_fill_uk_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_uk_filing_bodies
+
+
+def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
+    """Euro primary body refetch on gap-fill packs when ``market`` is unset.
+
+    Trading 212 catalogue handoffs ingest with Yahoo tickers only
+    (``default_full_ingest``). Without a library ``market`` id,
+    ``gap_fill_sources._market_bucket`` stays ``default`` and gap-closure
+    never runs ``refetch_euro_filings_primary_bodies``. Finding family
+    ``f397032b6830cec4`` (catalogue refresh workflow overdue): keep filing
+    bodies deepening on the ingest-improvement path without rememo spray.
+    """
+    if getattr(install_gap_fill_euro_filing_bodies_refresh_hook, "_installed", False):
+        return
+    install_gap_fill_euro_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
+
+    from value_investor.research import gap_fill_sources
+
+    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_euro_filing_bodies_hook", False):
+        return
+
+    def _prepare_with_euro_filing_bodies(**kwargs: Any) -> dict[str, Any]:
+        payload = original_prepare(**kwargs)
+        ticker = str(kwargs.get("ticker") or "")
+        market = kwargs.get("market")
+        if _gap_fill_market_bucket(market, ticker) != "euro":
+            return payload
+
+        sources_dir = Path(kwargs["sources_dir"])
+        company_name = str(kwargs.get("company_name") or "")
+        filings_dir = sources_dir / "filings"
+
+        euro_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.filings import (
+                refetch_euro_filings_primary_bodies,
+                refresh_sources_yahoo_cashflow_metrics,
+            )
+
+            if payload.get("euro_primary_body_refresh"):
+                euro_refresh = dict(payload["euro_primary_body_refresh"])
+            else:
+                euro_refresh = refetch_euro_filings_primary_bodies(
+                    filings_dir,
+                    ticker=ticker,
+                    company_name=company_name,
+                    max_bodies=20,
+                )
+        except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
+            logger.warning("Euro primary body gap-fill refresh failed for %s: %s", ticker, exc)
+            euro_refresh = {"fetched": 0, "ticker": ticker, "note": str(exc)}
+
+        yahoo_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
+
+            yahoo_refresh = refresh_sources_yahoo_cashflow_metrics(
+                ticker=ticker,
+                sources_dir=sources_dir,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Yahoo cash-flow gap-fill refresh failed for %s: %s", ticker, exc)
+            yahoo_refresh = {"updated": False, "ticker": ticker, "note": str(exc)}
+
+        payload = dict(payload)
+        payload["euro_primary_body_refresh"] = euro_refresh
+        payload["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
+        if int((euro_refresh or {}).get("fetched") or 0) > 0:
+            payload["body_refetch"] = euro_refresh
+        payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
+
+        map_path = sources_dir / "gap_fill_source_map.json"
+        resolved = resolve_json_path(map_path)
+        if resolved is not None:
+            try:
+                source_map = read_json(resolved)
+            except (OSError, ValueError, TypeError):
+                source_map = dict(payload)
+            else:
+                source_map = dict(source_map)
+            source_map["euro_primary_body_refresh"] = euro_refresh
+            source_map["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
+            source_map["inventory"] = payload["inventory"]
+            if int((euro_refresh or {}).get("fetched") or 0) > 0:
+                source_map["body_refetch"] = euro_refresh
+            instructions = str(source_map.get("instructions") or "")
+            if "euro_primary_body_refresh" not in instructions:
+                source_map["instructions"] = (
+                    instructions.rstrip()
+                    + " Compare euro_primary_body_refresh vs yahoo_cashflow_metrics_refresh "
+                    "when deepening T212 catalogue buy-tier filing bodies (observe-only)."
+                )
+            write_json(map_path, source_map, compact=False, compress=False)
+
+        return payload
+
+    _prepare_with_euro_filing_bodies._gap_fill_euro_filing_bodies_hook = True  # type: ignore[attr-defined]
+    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_euro_filing_bodies
