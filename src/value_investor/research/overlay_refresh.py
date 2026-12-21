@@ -168,6 +168,70 @@ def refresh_research_overlay(output_dir: Path) -> int:
     return len(documents)
 
 
+def _repo_root_from_dashboard_bundle(bundle_path: Path) -> Path | None:
+    """Resolve repository root from a ``docs/data/*.json`` dashboard bundle path."""
+    resolved = Path(bundle_path).resolve()
+    for parent in (resolved, *resolved.parents):
+        if (parent / "docs" / "data" / "strategy_book_registration.json").is_file():
+            return parent
+    return None
+
+
+def _parse_store_timestamp(value: Any) -> datetime | None:
+    if not value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=UTC)
+    return stamp
+
+
+def maybe_refresh_strategy_book_regime_wait_shadow(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Backfill ``strategy_book_regime_wait_shadow.json`` when forward workflow skipped it.
+
+    Finding family ``acfd1b53a24c7d44`` (regime-wait shadow missing): ingest-improvement
+    already calls ``refresh_dashboard_bundle`` after gap-closure. Report-only walk;
+    does not change live signals or paper-fund behaviour.
+    """
+    from value_investor.strategy_book_forward import latest_forward_slot
+    from value_investor.strategy_book_regime_wait_shadow import load_store, run_regime_wait_shadow
+
+    root = Path(repo_root) if repo_root is not None else Path.cwd()
+    moment = now or datetime.now(UTC)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=UTC)
+
+    store, unreadable = load_store(root)
+    slot = latest_forward_slot(moment)
+    stamp = _parse_store_timestamp((store or {}).get("generated_at"))
+    if store and unreadable is None and stamp is not None and stamp >= slot:
+        return {
+            "refreshed": False,
+            "skipped": True,
+            "generated_at": store.get("generated_at"),
+            "slot": slot.isoformat(),
+        }
+
+    try:
+        summary = run_regime_wait_shadow(repo_root=root, now=moment, apply=True)
+    except Exception as exc:  # noqa: BLE001 — overlay refresh must still succeed
+        logger.warning("Regime-wait shadow backfill failed for %s: %s", root, exc)
+        return {"refreshed": False, "error": str(exc)}
+    return {
+        "refreshed": bool(summary.get("wrote")),
+        "dry_run": summary.get("dry_run"),
+        "episodes": summary.get("episodes"),
+        "errors": summary.get("errors"),
+    }
+
+
 def refresh_dashboard_bundle(
     bundle_path: Path,
     *,
@@ -227,6 +291,9 @@ def refresh_dashboard_bundle(
     # leave latest.json looking a week stale after ingest-improvement.
     bundle["updated_at"] = datetime.now(UTC).isoformat()
     write_json(bundle_path, bundle, compact=True)
+    repo_root = _repo_root_from_dashboard_bundle(bundle_path)
+    if repo_root is not None:
+        maybe_refresh_strategy_book_regime_wait_shadow(repo_root=repo_root)
     return len(documents)
 
 
