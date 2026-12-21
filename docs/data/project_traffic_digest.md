@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-21T08:10:19.115777+00:00`
+Generated: `2026-12-21T12:38:20.124785+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -25,14 +25,19 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=blocked; headline=parallel cap reached — 2 pr_open, 0 agent run(s) (max_parallel=2) _(source: docs/data/queue_health.json)_
-- [ok] Ops monitor overall=fail at 2026-12-21T04:53:10.663694+00:00 _(source: docs/data/ops_status.json)_
+- [ok] Queue health overall=active; headline=Merge lane active; agent lane active. _(source: docs/data/queue_health.json)_
+- [ok] Ops monitor overall=fail at 2026-12-21T07:48:20.745869+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
-- _(none)_
+- `remediate_queue_merge_sync` — detected merge sync lag for 1 task(s): eng-20261221-10 (not applied)
+- `remediate_queue_merge_sync` — PM remediated queue merge sync: fixed=['eng-20261221-10']; remaining=['none'] (applied)
 
 ## Merges today (monitor independent verify)
+- `human`/human PR #1665 `eng-20261221-10` — Data pillar: raise complete names - signal-day memo not ready by the fill (round 1)
+- `data_self_heal`/verified PR #1666 `eng-20261221-11` — Finding family 050eff914ba08e5a: Recent workflow failure: FTSE Library Ladder
+- `data_self_heal`/verified PR #1663 `eng-20261221-13` — Finding family f397032b6830cec4: Workflow overdue: Trading 212 catalogue refresh
+- `data_self_heal`/verified PR #1656 `eng-20261219-10` — Finding family 5fb2c7a3f7da0571: FTSE decision-input utilization gap
 - `human`/human PR #1660 `eng-20261220-05` — Close committed↔index↔overlay verdict drift: index AMC.L, resolve 2 `wired_missing_committed_verdicts`, and align `research_index_count` with `live_committed.co
 
 ## PR fix occasions — common failure reasons
@@ -45,22 +50,6 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `validate job failed` — 3×
 - `deferred-ideas.json conflict after L516 merge` — 3×
 - `merge conflict with main` — 3×
-
-## Ops-monitor email handoff
-- Email subject: `FTSE Ops Monitor — FAIL`
-- Findings: 28 (open=28, resolved=0)
-- [open] WARN FTSE decision-input utilization gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Longer holds beat live exit buffer in replay — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Vendor per-share rows on latest fiscal year (observe) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Gate fields missing on newly reported fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Annual EPS missing on latest fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Sector headwind gate price chart coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Sector headwind gate coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book observe failed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book memo-free shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book regime-wait shadow missing — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book memo-ranking shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 
 ## Merge authority
 - Status: **scoped_auto_merge**
