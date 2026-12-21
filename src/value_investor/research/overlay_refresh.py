@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -22,33 +23,32 @@ logger = logging.getLogger(__name__)
 # Keys paper-auto slim / marks still need that CompanyReport.to_dict() omits.
 _PASSTHROUGH_KEYS = ("price", "last")
 
-# Yahoo suffixes for euro issuers when ``market`` is unset (T212 catalogue handoffs).
-_EURO_TICKER_SUFFIXES = (
-    ".AS",
-    ".PA",
-    ".DE",
-    ".MC",
-    ".MI",
-    ".BR",
-    ".IR",
-    ".LS",
-    ".HE",
-    ".VI",
-    ".ST",
-    ".CO",
-    ".OL",
-)
+_US_CLASS_SHARE_DOT = re.compile(r"^[A-Z0-9]{1,5}\.[A-Z]$")
+_US_CLASS_SHARE_HYPHEN = re.compile(r"^[A-Z0-9]{1,5}-[A-Z]$")
+_NON_EURO_EXCHANGE_SUFFIXES = frozenset({".L", ".AX", ".TO", ".HK", ".SI"})
 
 
 def _gap_fill_market_bucket(market: str | None, ticker: str) -> str:
-    """Like ``gap_fill_sources._market_bucket`` but infer euro from ticker suffix."""
+    """Like ``gap_fill_sources._market_bucket`` with Yahoo-suffix inference for T212 handoffs.
+
+    Catalogue explorer ingests with ``market=None``; dotted US class shares and euro
+    suffixes otherwise stay on the ``default`` bucket and skip regional gap-fill hooks.
+    Finding family ``3914be657a107a3a`` (Trading 212 catalogue refresh workflow failure).
+    """
     from value_investor.research import gap_fill_sources
+    from value_investor.research.filings import _EXCHANGE_SUFFIXES
 
     bucket = gap_fill_sources._market_bucket(market, ticker)
     if bucket != "default":
         return bucket
     upper = str(ticker or "").strip().upper()
-    if any(upper.endswith(suffix) for suffix in _EURO_TICKER_SUFFIXES):
+    if _US_CLASS_SHARE_DOT.fullmatch(upper) or _US_CLASS_SHARE_HYPHEN.fullmatch(upper):
+        return "us"
+    if any(
+        upper.endswith(suffix)
+        for suffix in _EXCHANGE_SUFFIXES
+        if suffix not in _NON_EURO_EXCHANGE_SUFFIXES
+    ):
         return "euro"
     return bucket
 
@@ -756,6 +756,9 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
     Retry when ``body_refetch.fetched`` is zero so ingest-improvement can deepen
     bodies without overwriting a successful prepare pass (PR 1663). Finding family
     ``b1066e93dab98831`` (euro library ingest loop overdue): same ladder batching.
+    Finding family ``3914be657a107a3a`` (T212 catalogue refresh workflow failure):
+    suffix/class-share bucket inference keeps handoffs on this path when the weekly
+    catalogue workflow fails.
     """
     if getattr(install_gap_fill_euro_filing_bodies_refresh_hook, "_installed", False):
         return
