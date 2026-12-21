@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-20T08:22:25.198331+00:00
+Track: `buy_tier_level` · updated 2026-12-21T14:18:33.153982+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **2** / 4 (50% count, 55% NAV)
+- Losers: **2** / 4 (50% count, 50% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 

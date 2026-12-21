@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-20T08:23:20.312101+00:00",
+  "generated_at": "2026-12-21T14:19:05.963547+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 2,
+    "closed_total": 3,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 5,
+    "open_with_thesis": 4,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 2,
+        "closed_count": 3,
         "recovery_rate": 1.0,
         "sold_underwater_rate": 0.0,
-        "mean_peak_unrealized_pct": 0.0413,
-        "mean_trough_unrealized_pct": -0.0213,
+        "mean_peak_unrealized_pct": 0.1019,
+        "mean_trough_unrealized_pct": -0.0216,
         "outcome_labels": {
-          "recovered": 2
+          "recovered": 3
         }
       },
       "broken": {
@@ -55,11 +55,10 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 2,
+    "hold_closed_with_thesis": 3,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
-      "hold closed with thesis=2 (target >=8)",
-      "hold thesis buckets thin (weakening=2; target >=3 each)",
+      "hold closed with thesis=3 (target >=8)",
       "swap sell legs with thesis=0 (target >=5)"
     ],
     "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
@@ -142,7 +141,7 @@
       "ticker": "AMRZ.SW",
       "name": "Amrize AG",
       "started_at": "2026-10-07T17:34:54.163531+01:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -201,9 +200,9 @@
       "peak_unrealized_pct": 0.2233,
       "trough_unrealized_pct": -0.0224,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-21T14:19:05.343183+00:00",
+      "linked_sell_trade_id": "c958c956-8fa3-487b-b85e-ad779f918c71"
     },
     {
       "episode_id": "buy_tier_level:ALC.SW:2026-10-14T09:52:21.079022+01:00",
@@ -1166,6 +1165,82 @@
       },
       "buy_returns_since_rotation": {
         "ALC.SW": 0.043
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-21T14:19:05.343183+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-21T14:19:05.343183+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "AMRZ.SW",
+          "price": 37.45,
+          "shares": 5.997323,
+          "gross": 224.6,
+          "cost": 0.39,
+          "avg_cost_at_exit": 31.931,
+          "realized_pct": 0.1728,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "cheapness family no longer passes",
+            "still strong_buy",
+            "research accumulate"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.1728
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "PGHN.SW",
+          "price": 586.2,
+          "shares": 0.123629,
+          "gross": 72.47,
+          "cost": 0.13
+        },
+        {
+          "ticker": "NOVN.SW",
+          "price": 130.04,
+          "shares": 0.415942,
+          "gross": 54.09,
+          "cost": 0.09
+        },
+        {
+          "ticker": "LOGN.SW",
+          "price": 84.26,
+          "shares": 0.59788,
+          "gross": 50.38,
+          "cost": 0.09
+        },
+        {
+          "ticker": "ALC.SW",
+          "price": 65.52,
+          "shares": 0.715466,
+          "gross": 46.88,
+          "cost": 0.08
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "AMRZ.SW": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "PGHN.SW": 0.0,
+        "NOVN.SW": 0.0,
+        "LOGN.SW": 0.0,
+        "ALC.SW": 0.0
       },
       "verdict": null,
       "closed_at": null

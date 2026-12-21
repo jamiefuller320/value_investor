@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-20T08:20:53.589439+00:00
+Track: `buy_tier_level` · updated 2026-12-21T14:18:25.914252+00:00
 
 ## Portfolio loser feedback
 
@@ -26,9 +26,10 @@ Track: `buy_tier_level` · updated 2026-12-20T08:20:53.589439+00:00
 - conviction 69%
 
 ### TRI.L — weakening / watch_review (-2.6%)
-- conviction 30% below intact floor
+- research verdict neutral
+- conviction 25% below intact floor
 - still buy
-- research accumulate
+- cheapness family still passes
 
 ### SBRE.L — weakening / watch_review (+0.0%)
 - conviction 28% below intact floor

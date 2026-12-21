@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-20T08:23:01.796411+00:00",
+  "generated_at": "2026-12-21T14:19:04.285284+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 5,
+    "closed_total": 6,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 4,
+    "open_with_thesis": 3,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 3,
+        "closed_count": 4,
         "recovery_rate": 1.0,
         "sold_underwater_rate": 0.0,
-        "mean_peak_unrealized_pct": 0.0255,
-        "mean_trough_unrealized_pct": -0.0188,
+        "mean_peak_unrealized_pct": 0.0471,
+        "mean_trough_unrealized_pct": -0.0274,
         "outcome_labels": {
-          "recovered": 3
+          "recovered": 4
         }
       },
       "broken": {
@@ -62,10 +62,10 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 5,
+    "hold_closed_with_thesis": 6,
     "swap_sell_legs_with_thesis": 0,
     "gaps": [
-      "hold closed with thesis=5 (target >=8)",
+      "hold closed with thesis=6 (target >=8)",
       "hold thesis buckets thin (broken=2; target >=3 each)",
       "swap sell legs with thesis=0 (target >=5)"
     ],
@@ -141,7 +141,7 @@
       "ticker": "STR.VI",
       "name": "Strabag SE",
       "started_at": "2026-10-08T09:50:31.984855+01:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "underwater"
       ],
@@ -199,9 +199,9 @@
       "peak_unrealized_pct": 0.112,
       "trough_unrealized_pct": -0.053,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-21T14:19:04.202969+00:00",
+      "linked_sell_trade_id": "f309497e-e7cf-4a97-9242-f7c9cc8bb029"
     },
     {
       "episode_id": "buy_tier_level:WIE.VI:2026-10-26T14:19:47.989535+00:00",
@@ -824,6 +824,13 @@
           "avg_sell_return": -0.0004,
           "avg_buy_return": -0.0362,
           "replacement_delta": -0.0358
+        },
+        {
+          "scored_at": "2026-12-21T14:19:04.202969+00:00",
+          "days_after": 56,
+          "avg_sell_return": 0.0301,
+          "avg_buy_return": -0.0708,
+          "replacement_delta": -0.1009
         }
       ],
       "sell_returns_since_rotation": {
@@ -1398,6 +1405,74 @@
         "ANDR.VI": 0.058,
         "VOE.VI": -0.0326,
         "STR.VI": 0.0545
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-21T14:19:04.202969+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-21T14:19:04.202969+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "STR.VI",
+          "price": 112.2,
+          "shares": 2.189987,
+          "gross": 245.72,
+          "cost": 0.43,
+          "avg_cost_at_exit": 102.2152,
+          "realized_pct": 0.0977,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "cheapness family no longer passes",
+            "still buy",
+            "research accumulate"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "accumulate",
+          "unrealized_pct_at_thesis": 0.0977
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "OMV.VI",
+          "price": 67.0,
+          "shares": 1.153085,
+          "gross": 77.26,
+          "cost": 0.14
+        },
+        {
+          "ticker": "ANDR.VI",
+          "price": 83.9,
+          "shares": 0.986968,
+          "gross": 82.81,
+          "cost": 0.14
+        },
+        {
+          "ticker": "VOE.VI",
+          "price": 32.68,
+          "shares": 2.594699,
+          "gross": 84.79,
+          "cost": 0.15
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "STR.VI": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "OMV.VI": 0.0,
+        "ANDR.VI": 0.0,
+        "VOE.VI": 0.0
       },
       "verdict": null,
       "closed_at": null

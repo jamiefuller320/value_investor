@@ -1,34 +1,27 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-20T08:23:01.289361+00:00
+Track: `buy_tier_level` · updated 2026-12-21T14:19:03.594422+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **2** / 4 (50% count, 49% NAV)
-- Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
-- Balancing hint: `trim_weakening_losers`
-- Selection feedback:
-  - risk fails more often among losers (50% vs 0%)
+- Losers: **0** / 3 (0% count, 0% NAV)
+- Tolerance: count ≤ 40%, NAV ≤ 35% → within band
+- Balancing hint: `maintain`
 
 ## Holding reviews
 
-### J36.SI — weakening / watch_review (-5.6%)
+### J36.SI — weakening / watch_review (-4.2%)
 - research verdict caution
 - still strong_buy
 - cheapness family still passes
 
-### Y92.SI — weakening / watch_review (-5.0%)
-- left buy tier (hold)
-- research accumulate
-- cheapness family still passes
-
-### G13.SI — weakening / watch_review (-0.8%)
+### G13.SI — weakening / watch_review (-0.6%)
 - research verdict caution
 - conviction 29% below intact floor
 - still buy
 - cheapness family still passes
 
-### BS6.SI — weakening / watch_review (+1.0%)
+### BS6.SI — weakening / watch_review (+0.8%)
 - research verdict caution
 - still buy
 - cheapness family still passes

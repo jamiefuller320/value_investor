@@ -1,14 +1,17 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-20T08:22:44.393159+00:00
+Track: `buy_tier_level` · updated 2026-12-21T14:19:01.572346+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **6** / 15 (40% count, 42% NAV)
+- Losers: **6** / 14 (43% count, 45% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
 ## Holding reviews
+
+### 0027.HK — broken / exit_candidate (+0.0%)
+- cheapness lost and not in buy tier
 
 ### 1024.HK — weakening / watch_review (-21.6%)
 - research verdict caution
@@ -34,7 +37,7 @@ Track: `buy_tier_level` · updated 2026-12-20T08:22:44.393159+00:00
 - still buy
 - cheapness family still passes
 
-### 1093.HK — weakening / watch_review (-6.8%)
+### 1093.HK — weakening / watch_review (-5.7%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
@@ -45,32 +48,23 @@ Track: `buy_tier_level` · updated 2026-12-20T08:22:44.393159+00:00
 - still buy
 - cheapness family still passes
 
-### 0027.HK — weakening / watch_review (+0.0%)
-- conviction 33% below intact floor
+### 0316.HK — weakening / watch_review (+0.0%)
+- research verdict caution
+- conviction 28% below intact floor
 - still buy
-- research accumulate
-
-### 0300.HK — weakening / watch_review (+0.6%)
-- left buy tier (hold)
-- conviction 35% below intact floor
-- research accumulate
 - cheapness family still passes
 
 ### 6690.HK — weakening / watch_review (+2.5%)
 - research verdict caution
-- conviction 30% below intact floor
 - still strong_buy
 - cheapness family still passes
 
-### 2359.HK — weakening / watch_review (+2.8%)
-- research verdict caution
+### 2359.HK — intact / hold_tolerate (+2.8%)
 - still buy
+- research accumulate
 - cheapness family still passes
-
-### 1099.HK — weakening / watch_review (+3.4%)
-- research verdict neutral
-- still strong_buy
-- cheapness family still passes
+- data_quality 1.00
+- conviction 60%
 
 ### 2382.HK — intact / hold_tolerate (+4.5%)
 - still buy
@@ -84,14 +78,14 @@ Track: `buy_tier_level` · updated 2026-12-20T08:22:44.393159+00:00
 - still buy
 - cheapness family still passes
 
+### 1113.HK — weakening / watch_review (+9.5%)
+- research verdict neutral
+- still buy
+- cheapness family still passes
+
 ### 6618.HK — intact / hold_tolerate (+10.1%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 50%
-
-### 1113.HK — weakening / watch_review (+11.3%)
-- research verdict neutral
-- still buy
-- cheapness family still passes

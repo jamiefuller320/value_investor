@@ -1,14 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-20T08:21:52.421896+00:00
+Track: `buy_tier_level` · updated 2026-12-21T14:18:27.650538+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 13 (8% count, 7% NAV)
+- Losers: **1** / 12 (8% count, 8% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `maintain`
 - Selection feedback:
-  - quality fails more often among losers (100% vs 25%)
+  - quality fails more often among losers (100% vs 27%)
 
 ## Holding reviews
 
@@ -17,14 +17,14 @@ Track: `buy_tier_level` · updated 2026-12-20T08:21:52.421896+00:00
 - still strong_buy
 - cheapness family still passes
 
-### SGO.PA — intact / hold_tolerate (-4.6%)
+### SGO.PA — intact / hold_tolerate (-4.1%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 40%
 
-### MC.PA — intact / hold_tolerate (-4.6%)
+### MC.PA — intact / hold_tolerate (-4.0%)
 - still buy
 - research accumulate
 - cheapness family still passes
@@ -51,7 +51,7 @@ Track: `buy_tier_level` · updated 2026-12-20T08:21:52.421896+00:00
 - data_quality 1.00
 - conviction 50%
 
-### VIE.PA — intact / hold_tolerate (-0.3%)
+### VIE.PA — intact / hold_tolerate (-0.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
@@ -62,13 +62,6 @@ Track: `buy_tier_level` · updated 2026-12-20T08:21:52.421896+00:00
 - research verdict neutral
 - still strong_buy
 - cheapness family still passes
-
-### DG.PA — intact / hold_tolerate (+5.8%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 77%
 
 ### URW.PA — intact / hold_tolerate (+6.4%)
 - still buy
