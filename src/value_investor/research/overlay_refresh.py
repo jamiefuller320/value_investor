@@ -484,6 +484,8 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
     from value_investor.research import gap_fill_sources
 
     original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_sec_companyfacts_hook", False):
+        return
 
     def _prepare_with_sec_companyfacts(**kwargs: Any) -> dict[str, Any]:
         payload = original_prepare(**kwargs)
@@ -574,6 +576,7 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
 
         return payload
 
+    _prepare_with_sec_companyfacts._gap_fill_sec_companyfacts_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_sec_companyfacts
 
 
@@ -593,6 +596,8 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
     from value_investor.research import gap_fill_sources
 
     original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_uk_filing_bodies_hook", False):
+        return
 
     def _prepare_with_uk_filing_bodies(**kwargs: Any) -> dict[str, Any]:
         payload = original_prepare(**kwargs)
@@ -612,12 +617,18 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
                 refetch_uk_primary_filing_bodies,
             )
 
-            uk_refresh = refetch_uk_primary_filing_bodies(
-                filings_dir,
-                ticker=ticker,
-                company_name=company_name,
-                max_bodies=20,
-            )
+            # Full ``prepare_gap_fill_source_pack`` already ran UK primary refetch.
+            if "ch_refetch" in payload:
+                uk_refresh = dict(payload.get("body_refetch") or {})
+                uk_refresh.setdefault("ticker", ticker)
+                uk_refresh.setdefault("note", "refetch_uk_primary_filing_bodies")
+            else:
+                uk_refresh = refetch_uk_primary_filing_bodies(
+                    filings_dir,
+                    ticker=ticker,
+                    company_name=company_name,
+                    max_bodies=20,
+                )
             reconcile_filings_index_body_flags(
                 filings_dir,
                 company_name=company_name,
@@ -671,4 +682,5 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
 
         return payload
 
+    _prepare_with_uk_filing_bodies._gap_fill_uk_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_uk_filing_bodies
