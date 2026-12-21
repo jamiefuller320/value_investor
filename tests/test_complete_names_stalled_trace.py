@@ -2,14 +2,33 @@ from __future__ import annotations
 
 import inspect
 import json
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from tests.test_complete_names import DAY0, World
 from value_investor import complete_names as cn
 from value_investor import complete_names_stalled_trace as trace
+
+DAY0 = date(2026, 12, 1)
+
+
+def _write(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def _bind(ticker: str, *, overlay: bool = True, **extra) -> dict:
+    row = {
+        "ticker": ticker,
+        "signal": "buy",
+        "key_filing_bodies": True,
+        "fcf_basis_bound": True,
+        "overlay_bound": overlay,
+        "memo_recent": False,
+    }
+    row.update(extra)
+    return row
 
 
 def test_pick_rotates_skips_unchanged_same_name(tmp_path: Path) -> None:
@@ -46,43 +65,63 @@ def test_pick_prefers_lower_p1_tier_and_multi_gap(tmp_path: Path) -> None:
 
 
 def test_trace_records_blockers(tmp_path: Path) -> None:
-    world = World(tmp_path, overlay_gaps=2)
-    world.root.joinpath("book.json").write_text(
-        json.dumps(
-            {
-                "episodes": [],
-                "events": [],
-                "counts": {},
-            }
-        ),
-        encoding="utf-8",
-    )
+    root = tmp_path
+    charts = root / "charts"
+    store = root / "complete_names.json"
+    overlay_gaps = 2
+    ftse_rows = [_bind(f"F{i}.L", in_buy_tier=True, in_strategy_book=False) for i in range(3)]
+    lib_rows = [
+        _bind(
+            f"L{i}",
+            overlay=i >= overlay_gaps,
+            market_id="sp500",
+            signal_as_of="2026-11-30T07:00:00+00:00",
+        )
+        for i in range(6)
+    ]
+    _write(root / "ftse.json", {"screen_run_at": "2026-11-30T07:00:00+00:00", "rows": ftse_rows})
+    _write(root / "lib.json", {"rows": lib_rows})
+    tickers = [row["ticker"] for row in ftse_rows + lib_rows]
+    decline = {
+        t: {"verdict": "clear", "checks": {"interim_revenue": {"evaluable": True}}}
+        for t in tickers
+    }
+    _write(root / "decline.json", {"names": decline})
+    sector = {
+        "ftse350": {row["ticker"]: {"sector_verdict": "sound"} for row in ftse_rows},
+        "sp500": {row["ticker"]: {"sector_verdict": "headwind"} for row in lib_rows},
+    }
+    _write(root / "sector.json", {"names_by_market": sector})
+    dates = [(date(2026, 9, 1) + timedelta(days=i)).isoformat() for i in range(160)]
+    for t in tickers:
+        _write(charts / f"{t}.json", {"dates": dates})
+    _write(root / "book.json", {"episodes": [], "events": [], "counts": {}})
     cn.run_complete_names(
-        store_path=world.store,
-        ftse_inventory_path=world.root / "ftse.json",
-        library_inventory_path=world.root / "lib.json",
-        decline_path=world.root / "decline.json",
-        sector_path=world.root / "sector.json",
-        strategy_book_path=world.root / "book.json",
-        charts_dir=world.charts,
-        workflows_dir=world.root / "workflows",
-        archive_status_path=world.root / "archive_status.json",
-        archive_run_path=world.root / "archive_run.json",
-        archive_miss_rate_path=world.root / "archive_miss.json",
-        archive_persistence_path=world.root / "archive_persistence.json",
+        store_path=store,
+        ftse_inventory_path=root / "ftse.json",
+        library_inventory_path=root / "lib.json",
+        decline_path=root / "decline.json",
+        sector_path=root / "sector.json",
+        strategy_book_path=root / "book.json",
+        charts_dir=charts,
+        workflows_dir=root / "workflows",
+        archive_status_path=root / "archive_status.json",
+        archive_run_path=root / "archive_run.json",
+        archive_miss_rate_path=root / "archive_miss.json",
+        archive_persistence_path=root / "archive_persistence.json",
         as_of=DAY0,
         now=datetime(DAY0.year, DAY0.month, DAY0.day, 12, tzinfo=UTC),
     )
     trace_path = tmp_path / "trace.json"
     result = trace.run_stalled_name_trace(
-        complete_names_path=world.store,
+        complete_names_path=store,
         store_path=trace_path,
-        ftse_inventory_path=world.root / "ftse.json",
-        library_inventory_path=world.root / "lib.json",
-        decline_path=world.root / "decline.json",
-        sector_path=world.root / "sector.json",
-        strategy_book_path=world.root / "book.json",
-        charts_dir=world.charts,
+        ftse_inventory_path=root / "ftse.json",
+        library_inventory_path=root / "lib.json",
+        decline_path=root / "decline.json",
+        sector_path=root / "sector.json",
+        strategy_book_path=root / "book.json",
+        charts_dir=charts,
         as_of=DAY0,
     )
     assert result["ok"] and result["traced"]
