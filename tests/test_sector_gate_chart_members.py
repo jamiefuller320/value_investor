@@ -9,6 +9,7 @@ from pathlib import Path
 from value_investor.sector_gate_chart_members import (
     chart_usable_for_sector_gate,
     load_sector_gate_members_by_market,
+    order_sector_pool_chart_refill,
 )
 from value_investor.sector_headwind_gate import (
     FTSE_MARKET,
@@ -80,6 +81,49 @@ def test_load_sector_gate_members_matches_gate_universe(tmp_path: Path) -> None:
     assert skipped == []
 
 
+def test_order_sector_pool_chart_refill_prioritizes_near_threshold_sectors() -> None:
+    gate = {
+        "sectors": {
+            "sp500:Far": {
+                "market": "sp500",
+                "sector": "Far",
+                "verdict": "insufficient_data",
+                "members": ["Z1", "Z2", "Z3", "Z4", "Z5"],
+                "buy_tier_members": ["Z1"],
+                "metrics": {"member_count": 5, "price_member_count": 1},
+                "reasons": [
+                    {
+                        "code": "INSUFFICIENT_CORE_COVERAGE",
+                        "detail": "Missing sufficient price breadth, 126d sector trend",
+                    }
+                ],
+            },
+            "sp500:Near": {
+                "market": "sp500",
+                "sector": "Near",
+                "verdict": "insufficient_data",
+                "members": ["A1", "A2", "A3", "A4", "A5"],
+                "buy_tier_members": ["A1", "A2"],
+                "metrics": {
+                    "member_count": 5,
+                    "price_member_count": 2,
+                    "sector_return_126d_member_count": 2,
+                },
+                "reasons": [
+                    {
+                        "code": "INSUFFICIENT_CORE_COVERAGE",
+                        "detail": "Missing sufficient price breadth, 126d sector trend",
+                    }
+                ],
+            },
+        }
+    }
+    due = ["Z3", "A4", "Z4", "A3"]
+    ordered = order_sector_pool_chart_refill("sp500", sector_due=due, gate_payload=gate)
+    assert ordered[:2] == ["A3", "A4"]
+    assert set(ordered) == set(due)
+
+
 def test_chart_usable_for_sector_gate_requires_history(tmp_path: Path) -> None:
     short = tmp_path / "short.json"
     _long_chart(short, days=100)
@@ -127,6 +171,71 @@ def test_plan_close_refresh_prioritizes_buy_tier_then_sector_pool(tmp_path: Path
     row = plan["markets"]["ftse350"]
     assert row["refresh_tickers"] == ["BUY1"]
     assert row["sector_pool_due"] >= 1
+
+
+def test_plan_close_refresh_sector_pool_prioritizes_gate_blocked_sectors(
+    tmp_path: Path,
+) -> None:
+    repo = tmp_path
+    data = repo / "docs" / "data"
+    history = data / "history"
+    history.mkdir(parents=True, exist_ok=True)
+    import gzip
+
+    with gzip.open(history / "run_20261105_120000.json.gz", "wt", encoding="utf-8") as handle:
+        json.dump(
+            {
+                "run_at": "2026-11-05T12:00:00Z",
+                "signals": {"BUY1": {"ticker": "BUY1", "signal": "buy"}},
+            },
+            handle,
+        )
+    members = [
+        {"ticker": "BUY1", "signal": "buy", "sector": "Pool"},
+        {"ticker": "PEER_A", "signal": "hold", "sector": "Pool"},
+        {"ticker": "PEER_B", "signal": "hold", "sector": "Pool"},
+        {"ticker": "PEER_C", "signal": "hold", "sector": "Pool"},
+        {"ticker": "PEER_Z", "signal": "hold", "sector": "Far"},
+    ]
+    _write(
+        data / "latest.json",
+        {"run_at": "2026-11-05", "reports": members},
+    )
+    _write(data / "market_status.json", {"markets": []})
+    _write(
+        data / "sector_headwind_gate.json",
+        {
+            "sectors": {
+                "ftse350:Pool": {
+                    "market": "ftse350",
+                    "sector": "Pool",
+                    "verdict": "insufficient_data",
+                    "members": ["BUY1", "PEER_A", "PEER_B", "PEER_C"],
+                    "buy_tier_members": ["BUY1"],
+                    "metrics": {
+                        "member_count": 4,
+                        "price_member_count": 1,
+                        "sector_return_126d_member_count": 1,
+                    },
+                    "reasons": [
+                        {
+                            "code": "INSUFFICIENT_CORE_COVERAGE",
+                            "detail": "Missing sufficient price breadth, 126d sector trend",
+                        }
+                    ],
+                },
+            }
+        },
+    )
+    charts = data / "charts"
+    charts.mkdir(parents=True, exist_ok=True)
+    _long_chart(charts / "BUY1.json", last="2026-11-05")
+
+    now = datetime(2026, 11, 5, 22, 0, tzinfo=UTC)
+    plan = plan_close_refresh(repo_root=repo, now=now, budget=2)
+    sector_take = plan["markets"]["ftse350"]["refresh_tickers"]
+    assert sector_take == ["PEER_A", "PEER_B"]
+    assert plan["markets"]["ftse350"]["sector_pool_take"] == 2
 
 
 def test_sector_pool_incremental_refill_cursor(tmp_path: Path, monkeypatch) -> None:

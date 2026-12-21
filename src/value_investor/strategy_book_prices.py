@@ -29,6 +29,7 @@ from value_investor.sector_gate_chart_members import (
     SECTOR_GATE_CHART_REFILL_STATE,
     chart_usable_for_sector_gate,
     load_sector_gate_members_by_market,
+    order_sector_pool_chart_refill,
     sector_pool_reports,
 )
 from value_investor.sector_headwind_gate import market_price_chart_coverage_ranks
@@ -359,6 +360,14 @@ def plan_close_refresh(
         market_status_path=paths.market_status,
         library_root=paths.library,
     )
+    gate_payload: dict[str, Any] | None = None
+    gate_path = paths.data / SECTOR_HEADWIND_GATE_STORE
+    if gate_path.is_file():
+        try:
+            loaded_gate = read_json(gate_path)
+        except (OSError, ValueError, TypeError):
+            loaded_gate = None
+        gate_payload = loaded_gate if isinstance(loaded_gate, dict) else None
     remaining = max(int(budget), 0)
     planned: dict[str, Any] = {}
     errors: list[str] = []
@@ -419,6 +428,11 @@ def plan_close_refresh(
             ):
                 sector_due.append(ticker)
 
+        sector_due = order_sector_pool_chart_refill(
+            market,
+            sector_due=sector_due,
+            gate_payload=gate_payload,
+        )
         cursor = _sector_gate_refill_cursor(paths, market) if sector_due else 0
         rotated = sector_due[cursor:] + sector_due[:cursor] if sector_due else []
         pending.append(
