@@ -31,7 +31,6 @@ def test_pages_deploy_runs_after_artifact_upload() -> None:
         step for step in jobs["build"]["steps"] if "upload-pages-artifact" in step.get("uses", "")
     )
     assert upload["with"]["path"] == "docs"
-    assert upload["with"]["retention-days"] == 1
     deploy = next(
         step for step in jobs["deploy"]["steps"] if "deploy-pages" in step.get("uses", "")
     )

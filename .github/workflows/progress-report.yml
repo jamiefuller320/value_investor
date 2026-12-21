@@ -63,7 +63,7 @@ jobs:
             }
             core.setOutput('should_run', 'true');
 
-      - uses: ${{ github.repository }}/.github/actions/checkout-bulk-skip@${{ github.sha }}
+      - uses: actions/checkout@v5
         if: steps.gate.outputs.should_run == 'true'
 
       - uses: actions/setup-python@v6
