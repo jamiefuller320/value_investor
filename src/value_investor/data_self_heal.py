@@ -147,6 +147,7 @@ DATA_WORKFLOW_FILES = frozenset(
 META_WORKFLOW_FILES = frozenset(
     {
         "automation-orchestrator.yml",
+        "ci-data-invariants.yml",
         "ci-fix-responder.yml",
         "ci-main-nightly.yml",
         "ci-pr-autofix.yml",

@@ -346,6 +346,15 @@ def _job_specs() -> list[CronJobSpec]:
             wdays=[-1],
         ),
         CronJobSpec(
+            key="ci-data-invariants",
+            title="FTSE CI committed data invariants (daily)",
+            workflow="ci-data-invariants.yml",
+            body={"ref": REF},
+            hours=[6],
+            minutes=[15],
+            wdays=[-1],
+        ),
+        CronJobSpec(
             key="data-backup",
             title="FTSE data backup (Sunday)",
             workflow="data-backup.yml",
