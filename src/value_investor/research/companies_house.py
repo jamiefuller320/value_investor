@@ -378,7 +378,7 @@ def fetch_accounts_filing_rows(
         if "dormant" in description.lower():
             continue
         date = str(item.get("date") or item.get("action_date") or "")
-        meta_url = str(meta)
+        meta_url = ch_document_metadata_url(str(meta)) or str(meta)
         doc_id = ch_document_id_from_metadata_url(meta_url)
         row_payload: dict[str, Any] = {
             "id": _filing_id(company_number, tx),

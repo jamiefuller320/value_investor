@@ -11550,10 +11550,151 @@ def supplement_companies_house_pdf_bodies_when_rns_thin(
     return refetch
 
 
+def _ch_refetch_zero_body_listed_accounts_retry(
+    filings_dir: Path,
+    *,
+    ticker: str,
+    company_name: str,
+) -> dict[str, Any]:
+    """
+    When CH refetch leaves zero bodies, run document-api → PDF/OCR listed-accounts fetch.
+
+    Merges fresh CH filing rows into the index when missing and persists extract text.
+    """
+    from value_investor.research.companies_house import (
+        fetch_filings_companies_house,
+        fetch_uk_listed_ch_filed_accounts_pdf_body,
+    )
+
+    norm = (ticker or "").strip().upper()
+    if not norm.endswith(".L"):
+        return {"attempted": 0, "fetched": 0, "note": "not_uk_listed"}
+    index_path = filings_dir / "filings_index.json"
+    bodies_dir = filings_dir / "bodies"
+    bodies_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        payload = json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError) as exc:
+        return {"attempted": 0, "fetched": 0, "note": str(exc)}
+
+    filings = normalize_companies_house_index_rows(list(payload.get("filings") or []))
+    before = sum(1 for row in filings if row.get("has_body"))
+    pipeline = fetch_uk_listed_ch_filed_accounts_pdf_body(
+        ticker=norm,
+        company_name=company_name,
+    )
+    retry_log: list[dict[str, Any]] = [
+        {
+            "outcome": "listed_accounts_pipeline",
+            "note": str(pipeline.get("note") or ""),
+            "document_metadata_url": pipeline.get("document_metadata_url"),
+            "skipped": bool(pipeline.get("skipped")),
+        }
+    ]
+    if pipeline.get("skipped") or not pipeline.get("body"):
+        return {
+            "attempted": 1,
+            "fetched": 0,
+            "with_body_before": before,
+            "with_body_after": before,
+            "retry_log": retry_log,
+            "note": str(pipeline.get("note") or "listed_accounts_no_body"),
+        }
+
+    body = str(pipeline["body"])
+    filing_id = str(pipeline.get("filing_id") or "").strip()
+    meta_url = str(pipeline.get("document_metadata_url") or "")
+    ch_rows = fetch_filings_companies_house(ticker=norm, company_name=company_name)
+    merged = (
+        normalize_companies_house_index_rows(merge_filings(filings, ch_rows))
+        if ch_rows
+        else list(filings)
+    )
+
+    target_id = ""
+    if meta_url:
+        for row in merged:
+            row_url = str(row.get("document_metadata_url") or row.get("url") or "")
+            if row_url == meta_url:
+                target_id = str(row.get("id") or "")
+                break
+    if not target_id:
+        target_id = filing_id or f"ch_listed_{hashlib.sha256(meta_url.encode()).hexdigest()[:12]}"
+    if not any(str(row.get("id") or "") == target_id for row in merged):
+        merged = normalize_companies_house_index_rows(
+            [
+                *merged,
+                {
+                    "id": target_id,
+                    "source": "companies_house",
+                    "headline": "Companies House accounts — listed retry",
+                    "url": meta_url,
+                    "document_metadata_url": meta_url,
+                    "period": "annual",
+                    "has_body": False,
+                    "priority": 140,
+                },
+            ]
+        )
+
+    known_body_hashes = _filing_body_hashes_from_rows(merged, bodies_dir=bodies_dir)
+    content_hash, dup_reason = _reject_duplicate_filing_body_hash(
+        target_id,
+        body,
+        known_body_hashes,
+    )
+    if dup_reason:
+        return {
+            "attempted": 1,
+            "fetched": 0,
+            "with_body_before": before,
+            "with_body_after": before,
+            "retry_log": retry_log,
+            "note": dup_reason,
+        }
+
+    path = bodies_dir / f"{target_id}.txt"
+    path.write_text(body, encoding="utf-8")
+    updated: list[dict[str, Any]] = []
+    fetched = 0
+    for row in merged:
+        item = dict(row)
+        if str(item.get("id") or "") == target_id:
+            item["has_body"] = True
+            item["body_path"] = str(path)
+            item["body_content_hash"] = content_hash
+            item = _apply_headline_period(item, body_snippet=body[:4000])
+            fetched = 1
+        updated.append(item)
+
+    payload["filings"] = updated
+    payload["summary"] = summarize_filings(updated)
+    payload["ch_zero_body_listed_retry_at"] = datetime.now(UTC).isoformat()
+    index_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    after = sum(1 for row in updated if row.get("has_body"))
+    retry_log.append(
+        {
+            "filing_id": target_id,
+            "url": meta_url,
+            "outcome": "fetched",
+            "source": "document_api_pdf_ocr",
+        }
+    )
+    return {
+        "attempted": 1,
+        "fetched": fetched,
+        "with_body_before": before,
+        "with_body_after": after,
+        "retry_log": retry_log,
+        "note": "ch_zero_body_listed_accounts_retry",
+    }
+
+
 def refetch_companies_house_filing_bodies(
     filings_dir: Path,
     *,
     max_bodies: int = 20,
+    max_retries: int = 1,
     ticker: str = "",
     company_name: str = "",
 ) -> dict[str, Any]:
@@ -11591,13 +11732,31 @@ def refetch_companies_house_filing_bodies(
     ch_rows = [row for row in filings if _is_ch_filing_row(row)]
     missing = [row for row in ch_rows if _ch_row_needs_body_refetch(row, bodies_dir)]
     if not missing:
-        return {
+        empty_result: dict[str, Any] = {
             "attempted": 0,
             "fetched": 0,
+            "failed": 0,
+            "retries_used": 0,
+            "retry_log": [],
             "with_body_before": before,
             "with_body_after": before,
+            "zero_success_alert": False,
             "note": "no missing CH bodies",
         }
+        if before == 0 and ticker and company_name:
+            zero_retry = _ch_refetch_zero_body_listed_accounts_retry(
+                filings_dir,
+                ticker=ticker,
+                company_name=company_name,
+            )
+            empty_result["zero_body_listed_retry"] = zero_retry
+            empty_result["fetched"] = int(zero_retry.get("fetched") or 0)
+            empty_result["with_body_after"] = int(zero_retry.get("with_body_after") or before)
+            empty_result["retry_log"] = list(zero_retry.get("retry_log") or [])
+            empty_result["zero_success_alert"] = (
+                int(zero_retry.get("attempted") or 0) > 0 and int(empty_result["fetched"]) == 0
+            )
+        return empty_result
 
     ranked_missing = _rank_ch_refetch_candidates(missing)
     selected_ids = {
@@ -11610,6 +11769,9 @@ def refetch_companies_house_filing_bodies(
     }
 
     downloaded = 0
+    retries_used = 0
+    failed = 0
+    retry_log: list[dict[str, Any]] = []
     known_body_hashes = _filing_body_hashes_from_rows(filings, bodies_dir=bodies_dir)
     updated: list[dict[str, Any]] = []
     for row in filings:
@@ -11625,7 +11787,43 @@ def refetch_companies_house_filing_bodies(
             and row_id in selected_ids
             and _ch_row_needs_body_refetch(item, bodies_dir)
         ):
-            body = _fetch_companies_house_body(item)
+            row_url = str(item.get("document_metadata_url") or item.get("url") or "")
+            body = None
+            for attempt in range(max_retries + 1):
+                body = _fetch_companies_house_body(item)
+                if body:
+                    retry_log.append(
+                        {
+                            "filing_id": row_id,
+                            "url": row_url,
+                            "attempt": attempt + 1,
+                            "outcome": "fetched",
+                            "source": "document_api",
+                        }
+                    )
+                    break
+                if attempt < max_retries:
+                    retries_used += 1
+                    retry_log.append(
+                        {
+                            "filing_id": row_id,
+                            "url": row_url,
+                            "attempt": attempt + 1,
+                            "outcome": "retry",
+                            "source": None,
+                        }
+                    )
+                else:
+                    failed += 1
+                    retry_log.append(
+                        {
+                            "filing_id": row_id,
+                            "url": row_url,
+                            "attempt": attempt + 1,
+                            "outcome": "failed",
+                            "source": None,
+                        }
+                    )
             if body:
                 item = _apply_headline_period(item, body_snippet=body[:4000])
                 valid, _reason = _validate_filing_body_period_content(item, body)
@@ -11658,13 +11856,39 @@ def refetch_companies_house_filing_bodies(
     payload["summary"] = summarize_filings(updated)
     payload["ch_refetched_at"] = datetime.now(UTC).isoformat()
     index_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    zero_success_alert = len(missing) > 0 and downloaded == 0 and after == before
+    zero_retry: dict[str, Any] | None = None
+    if zero_success_alert and ticker and company_name:
+        zero_retry = _ch_refetch_zero_body_listed_accounts_retry(
+            filings_dir,
+            ticker=ticker,
+            company_name=company_name,
+        )
+        retry_log.extend(list(zero_retry.get("retry_log") or []))
+        if int(zero_retry.get("fetched") or 0) > 0:
+            downloaded += int(zero_retry.get("fetched") or 0)
+            after = int(zero_retry.get("with_body_after") or after)
+            zero_success_alert = False
+    elif zero_success_alert:
+        logger.warning(
+            "Companies House refetch fetched zero bodies for %s (%d indexed gap(s))",
+            ticker or "unknown",
+            len(missing),
+        )
+
     result: dict[str, Any] = {
         "attempted": len(missing),
         "fetched": downloaded,
+        "failed": failed,
+        "retries_used": retries_used,
+        "retry_log": retry_log,
         "with_body_before": before,
         "with_body_after": after,
+        "zero_success_alert": zero_success_alert,
         "note": "refetch_companies_house_filing_bodies",
     }
+    if zero_retry is not None:
+        result["zero_body_listed_retry"] = zero_retry
     if ticker and company_name:
         supplement = supplement_garbled_ch_filing_bodies(
             filings_dir,
