@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-20T08:21:26.002640+00:00
+Track: `buy_tier_level` · updated 2026-12-21T08:48:50.392199+00:00
 
 ## Portfolio loser feedback
 
@@ -9,6 +9,9 @@ Track: `buy_tier_level` · updated 2026-12-20T08:21:26.002640+00:00
 - Balancing hint: `tolerate_intact_losers`
 
 ## Holding reviews
+
+### SAP.DE — broken / exit_candidate (+0.0%)
+- cheapness lost and not in buy tier
 
 ### ENI.MI — intact / hold_tolerate (-8.7%)
 - price drawdown alone does not invalidate value thesis
@@ -54,11 +57,6 @@ Track: `buy_tier_level` · updated 2026-12-20T08:21:26.002640+00:00
 - data_quality 1.00
 - conviction 86%
 
-### SAP.DE — weakening / watch_review (+0.0%)
-- conviction 26% below intact floor
-- still buy
-- research accumulate
-
 ### DG.PA — intact / hold_tolerate (+4.0%)
 - still strong_buy
 - research accumulate
@@ -71,4 +69,4 @@ Track: `buy_tier_level` · updated 2026-12-20T08:21:26.002640+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 48%
+- conviction 57%

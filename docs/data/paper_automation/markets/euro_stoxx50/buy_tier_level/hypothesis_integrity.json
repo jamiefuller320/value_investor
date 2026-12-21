@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-20T08:21:26.002640+00:00",
-  "as_of": "2026-12-20T09:21:25.935712+01:00",
+  "updated_at": "2026-12-21T08:48:50.392199+00:00",
+  "as_of": "2026-12-21T09:48:50.310314+01:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -20,8 +20,8 @@
   "underwater_count": 2,
   "thesis_status_counts": {
     "intact": 8,
-    "weakening": 1,
-    "broken": 0,
+    "weakening": 0,
+    "broken": 1,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
@@ -43,17 +43,49 @@
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.0,
-      "quality": 0.0,
+      "cheapness": 0.1429,
+      "quality": 0.1429,
       "dividend": 0.1429,
       "garp": 0.4286,
-      "risk": 0.0
+      "risk": 0.1429
     },
     "selection_feedback_flags": [],
     "balancing_hint": "tolerate_intact_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
+    {
+      "ticker": "SAP.DE",
+      "name": "SAP.DE",
+      "thesis_status": "broken",
+      "recommended_action": "exit_candidate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0,
+      "mark": 187.2,
+      "avg_cost": 187.2,
+      "signal": null,
+      "timing_signal": null,
+      "conviction_score": null,
+      "data_quality_score": null,
+      "passed_families": [],
+      "failed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "research_verdict": null,
+      "reasons": [
+        "cheapness lost and not in buy tier"
+      ],
+      "intact_reasons": [],
+      "weaken_reasons": [],
+      "broken_reasons": [
+        "cheapness lost and not in buy tier"
+      ]
+    },
     {
       "ticker": "ENI.MI",
       "name": "Eni S.p.A.",
@@ -300,46 +332,6 @@
       "broken_reasons": []
     },
     {
-      "ticker": "SAP.DE",
-      "name": "SAP SE",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0,
-      "mark": 187.2,
-      "avg_cost": 187.2,
-      "signal": "buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.2638,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "quality",
-        "risk"
-      ],
-      "failed_families": [
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 26% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 26% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
       "ticker": "DG.PA",
       "name": "Vinci SA",
       "thesis_status": "intact",
@@ -350,7 +342,7 @@
       "mark": 117.4,
       "avg_cost": 112.8514,
       "signal": "strong_buy",
-      "timing_signal": "wait",
+      "timing_signal": "neutral",
       "conviction_score": 0.9139,
       "data_quality_score": 1.0,
       "passed_families": [
@@ -391,7 +383,7 @@
       "avg_cost": 26.8237,
       "signal": "buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.4841,
+      "conviction_score": 0.5709,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -407,14 +399,14 @@
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 48%"
+        "conviction 57%"
       ],
       "intact_reasons": [
         "still buy",
         "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 48%"
+        "conviction 57%"
       ],
       "weaken_reasons": [],
       "broken_reasons": []
