@@ -8,15 +8,22 @@ from datetime import UTC, datetime
 import pytest
 
 from value_investor.library_remote_manifest import (
+    DEMOTION_HYSTERESIS_DAYS,
+    REASON_DEMOTED_INACTIVE_30D,
+    REASON_STRATEGY_BOOK_OPEN,
+    RESIDENCY_GIT,
+    RESIDENCY_S3,
     SCHEMA_VERSION,
     LibraryRemoteManifest,
     LibraryRemoteObject,
+    LibraryTickerResidency,
     cold_prefix_from_backup_uri,
     compute_stats,
     content_addressed_s3_key,
     new_generation_id,
     normalize_library_rel_path,
     parse_manifest,
+    parse_ticker_from_library_rel,
     validate_manifest_dict,
 )
 
@@ -51,10 +58,23 @@ def _minimal_manifest(**overrides: object) -> dict[str, object]:
                 "latest_only_in_git": False,
             }
         ],
+        "residency": [],
         "stats": {"object_count": 0, "total_bytes": 0},
     }
     payload.update(overrides)
     return payload
+
+
+def _residency_row(**overrides: object) -> dict[str, object]:
+    base = {
+        "market_id": "sp500",
+        "ticker": "AAPL",
+        "residency": RESIDENCY_S3,
+        "residency_since": "2026-12-01T00:00:00Z",
+        "reason": REASON_DEMOTED_INACTIVE_30D,
+    }
+    base.update(overrides)
+    return base
 
 
 def test_normalize_library_rel_path_strips_docs_prefix():
@@ -111,15 +131,45 @@ def test_validate_rejects_mismatched_content_addressed_key():
                 content_addressed=True,
             )
         ],
+        residency=[_residency_row(residency=RESIDENCY_S3)],
+        stats={"object_count": 1, "total_bytes": 100},
     )
     errors = validate_manifest_dict(manifest)
     assert any("s3_key must be" in e for e in errors)
 
 
+def test_residency_constants_and_path_parse():
+    assert DEMOTION_HYSTERESIS_DAYS == 30
+    rel = "markets/ftse100/screen/research/ABC.L/sources/filings/bodies/x.txt"
+    assert parse_ticker_from_library_rel(rel) == ("ftse100", "ABC.L")
+
+
+def test_validate_rejects_hot_ticker_listed_in_objects():
+    manifest = _minimal_manifest(
+        objects=[_sample_object()],
+        residency=[_residency_row(residency=RESIDENCY_GIT, reason=REASON_STRATEGY_BOOK_OPEN)],
+        stats={"object_count": 1, "total_bytes": 100},
+    )
+    errors = validate_manifest_dict(manifest)
+    assert any("hot ticker" in e for e in errors)
+
+
+def test_residency_roundtrip():
+    row = LibraryTickerResidency.from_dict(_residency_row())
+    manifest = _minimal_manifest(residency=[row.to_dict()])
+    parsed = parse_manifest(manifest)
+    assert len(parsed.residency) == 1
+    assert parsed.residency[0].residency == RESIDENCY_S3
+
+
 def test_parse_manifest_roundtrip():
     obj = LibraryRemoteObject.from_dict(_sample_object())
     stats = compute_stats([obj])
-    manifest = _minimal_manifest(objects=[obj.to_dict()], stats=stats.to_dict())
+    manifest = _minimal_manifest(
+        objects=[obj.to_dict()],
+        residency=[_residency_row(residency=RESIDENCY_S3)],
+        stats=stats.to_dict(),
+    )
     parsed = parse_manifest(manifest)
     stats = compute_stats(parsed.objects)
     assert parsed.schema_version == SCHEMA_VERSION

@@ -20,10 +20,64 @@ STORE_KIND_S3 = "s3"
 DEFAULT_MANIFEST_PATH = Path("docs/data/library/remote_manifest.json")
 DEFAULT_COLD_PREFIX_SUFFIX = "ftse-library-cold/"
 
+RESIDENCY_GIT = "git"
+RESIDENCY_S3 = "s3"
+RESIDENCIES: frozenset[str] = frozenset({RESIDENCY_GIT, RESIDENCY_S3})
+"""Where bulk bytes for a name live: ``git`` (hot cohort) or ``s3`` (cold)."""
+
+DEMOTION_HYSTERESIS_DAYS = 30
+"""Days out of the active cohort before a name may move to ``s3`` (enforced by promote/demote job)."""
+
+# Documented ``reason`` values for residency rows (free-form string; job emits these).
+REASON_STRATEGY_BOOK_OPEN = "strategy_book_open_position"
+REASON_STRATEGY_BOOK_SIGNAL_DAY = "strategy_book_signal_day"
+REASON_FEEDER_CONTROL_BUY_TIER = "feeder_control_buy_tier"
+REASON_LAUNCH_QUEUE_HEAD = "launch_queue_head"
+REASON_PROMOTED_ACTIVE_COHORT = "promoted_active_cohort"
+REASON_DEMOTED_INACTIVE_30D = "demoted_inactive_cohort_30d"
+
 _SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
 _GENERATION_ID_RE = re.compile(
     r"^\d{8}T\d{6}Z-[0-9a-f]{8}$",
 )
+_TICKER_RESEARCH_PATH_RE = re.compile(
+    r"^markets/(?P<market>[^/]+)/screen/research/(?P<ticker>[^/]+)/"
+)
+_CATALOGUE_RESEARCH_PATH_RE = re.compile(
+    r"^catalogue_explorer/research/(?P<ticker>[^/]+)/"
+)
+
+
+@dataclass(frozen=True)
+class LibraryTickerResidency:
+    """Per-ticker hot/cold placement (bulk bytes in git vs S3 only)."""
+
+    market_id: str
+    ticker: str
+    residency: str
+    residency_since: str
+    reason: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "market_id": self.market_id,
+            "ticker": self.ticker,
+            "residency": self.residency,
+            "residency_since": self.residency_since,
+            "reason": self.reason,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> LibraryTickerResidency:
+        return cls(
+            market_id=str(data["market_id"]).strip(),
+            ticker=str(data["ticker"]).strip(),
+            residency=str(data["residency"]).strip().lower(),
+            residency_since=str(data["residency_since"]),
+            reason=str(data["reason"]).strip(),
+        )
+
+
 @dataclass(frozen=True)
 class LibraryRemoteObject:
     rel_path: str
@@ -114,6 +168,7 @@ class LibraryRemoteManifest:
     parent_generation_id: str | None = None
     git_ref_hint: str | None = None
     stats: LibraryRemoteManifestStats | None = None
+    residency: list[LibraryTickerResidency] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -124,6 +179,7 @@ class LibraryRemoteManifest:
             "created_at": self.created_at,
             "objects": [obj.to_dict() for obj in self.objects],
             "prefixes": [pfx.to_dict() for pfx in self.prefixes],
+            "residency": [row.to_dict() for row in self.residency],
         }
         if self.parent_generation_id:
             payload["parent_generation_id"] = self.parent_generation_id
@@ -161,6 +217,11 @@ class LibraryRemoteManifest:
             git_ref_hint=str(data["git_ref_hint"]) if data.get("git_ref_hint") else None,
             objects=objects,
             prefixes=prefixes,
+            residency=[
+                LibraryTickerResidency.from_dict(row)
+                for row in (data.get("residency") or [])
+                if isinstance(row, dict)
+            ],
             stats=LibraryRemoteManifestStats.from_dict(data.get("stats")),
         )
 
@@ -197,6 +258,28 @@ def new_generation_id(
     stamp = current.strftime("%Y%m%dT%H%M%SZ")
     suffix = str(suffix).lower().replace("-", "")[:8].ljust(8, "0")
     return f"{stamp}-{suffix}"
+
+
+def residency_row_key(market_id: str, ticker: str) -> tuple[str, str]:
+    return (str(market_id).strip().lower(), str(ticker).strip())
+
+
+def parse_ticker_from_library_rel(rel_path: str) -> tuple[str, str] | None:
+    """Return ``(market_id, ticker)`` when ``rel_path`` is under a known research tree."""
+    rel = normalize_library_rel_path(rel_path)
+    market_match = _TICKER_RESEARCH_PATH_RE.match(rel)
+    if market_match:
+        return market_match.group("market"), market_match.group("ticker")
+    cat_match = _CATALOGUE_RESEARCH_PATH_RE.match(rel)
+    if cat_match:
+        return "catalogue_explorer", cat_match.group("ticker")
+    return None
+
+
+def residency_by_ticker(
+    rows: list[LibraryTickerResidency],
+) -> dict[tuple[str, str], LibraryTickerResidency]:
+    return {residency_row_key(row.market_id, row.ticker): row for row in rows}
 
 
 def compute_stats(objects: list[LibraryRemoteObject]) -> LibraryRemoteManifestStats:
@@ -296,6 +379,60 @@ def validate_manifest_dict(data: dict[str, Any]) -> list[str]:
     prefixes = data.get("prefixes")
     if prefixes is not None and not isinstance(prefixes, list):
         errors.append("prefixes must be a list or omitted")
+
+    residency_rows = data.get("residency")
+    residency_index: dict[tuple[str, str], str] = {}
+    if residency_rows is None:
+        errors.append("residency is required (use [] before first promote/demote run)")
+    elif not isinstance(residency_rows, list):
+        errors.append("residency must be a list")
+    else:
+        for index, row in enumerate(residency_rows):
+            if not isinstance(row, dict):
+                errors.append(f"residency[{index}] must be an object")
+                continue
+            prefix_err = f"residency[{index}]"
+            market_id = str(row.get("market_id") or "").strip()
+            ticker = str(row.get("ticker") or "").strip()
+            if not market_id or not ticker:
+                errors.append(f"{prefix_err} requires market_id and ticker")
+                continue
+            key = residency_row_key(market_id, ticker)
+            if key in residency_index:
+                errors.append(f"duplicate residency row: {market_id}/{ticker}")
+            residency_val = str(row.get("residency") or "").strip().lower()
+            if residency_val not in RESIDENCIES:
+                errors.append(f"{prefix_err}.residency must be git or s3")
+            since = row.get("residency_since")
+            if not isinstance(since, str) or not since.strip():
+                errors.append(f"{prefix_err}.residency_since required")
+            reason = row.get("reason")
+            if not isinstance(reason, str) or not reason.strip():
+                errors.append(f"{prefix_err}.reason required")
+            residency_index[key] = residency_val
+
+    if (
+        isinstance(objects, list)
+        and isinstance(residency_rows, list)
+        and not errors
+    ):
+        for index, row in enumerate(objects):
+            if not isinstance(row, dict):
+                continue
+            try:
+                rel = normalize_library_rel_path(str(row.get("rel_path")))
+            except ValueError:
+                continue
+            parsed = parse_ticker_from_library_rel(rel)
+            if parsed is None:
+                continue
+            key = residency_row_key(parsed[0], parsed[1])
+            placement = residency_index.get(key)
+            if placement == RESIDENCY_GIT:
+                errors.append(
+                    f"objects[{index}] is under hot ticker {parsed[0]}/{parsed[1]} "
+                    f"and must not be listed (bulk lives in git)"
+                )
 
     stats = data.get("stats")
     if stats is not None:

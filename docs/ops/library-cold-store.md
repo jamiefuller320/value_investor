@@ -29,6 +29,29 @@ Project store plan `library-storage-move.plan.md` and `github-storage-limits.md`
 4. **`catalogue_explorer.json`** — **Stay in git** with existing union merge drivers (`.gitattributes`).
 5. **Weekly backup** — After S3 + manifest are verified, **stop** copying library cold bytes in tier-1 tarball (manifest + git-tracked library JSON only); see PR9 in the plan.
 6. **`LIBRARY_DATA_MODE`** — Local default remains **`git`** until cutover PRs land; post-cutover default is an open choice (`hybrid` vs `remote`).
+7. **Hot/cold split (James, 2026-12-21)** — Per-ticker **`residency`** in the manifest: **`git`** (hot) or **`s3`** (cold). Not all-or-nothing.
+
+## Hot/cold residency
+
+**Active cohort (hot, bulk in git):** names that P1 actually demands right now:
+
+- Strategy-book **open positions** (demo-mirrored book)
+- Strategy-book **signal-day** names (memo job)
+- **Feeder / control** buy-tier sets (strand A FTSE buy-tier, N200 `raw_buy_tier`)
+- **Launch-queue head** (next sealed strategy needing incremental Data)
+
+Everyone else is eligible for **cold** (`s3` only; indexes and head screen may remain in git per *What moves vs stays*).
+
+**Hysteresis (enforced by a later promote/demote job, not PR1):**
+
+| Transition | Rule |
+|------------|------|
+| **Promote → hot** | As soon as the name **re-enters** the active cohort; **`residency_since`** and **`reason`** updated; cold blobs are **re-added to git**. |
+| **Demote → cold** | Only after **30+ days** continuously **out** of the active cohort (`DEMOTION_HYSTERESIS_DAYS`); then bulk stops committing to git and is served from S3 via manifest `objects[]`. |
+
+**Why:** Promotions pull blobs back into git so ingest and P1 binds stay local. Demotion hysteresis limits git↔S3 churn and noisy commits. **Most CI jobs** (validate, unit tests, engineering-path-guard) never resolve hot names’ bodies from S3 — they only checkout git — which **caps egress** to library ingest lanes that touch cold names.
+
+Manifest field **`residency[]`**: `market_id`, `ticker`, `residency` (`git`|`s3`), `residency_since`, `reason`. Documented reason strings live in `library_remote_manifest.py`. **`objects[]` lists S3 blobs only**; paths under a **hot** ticker must not appear there.
 
 ## What moves vs stays
 
@@ -54,7 +77,8 @@ See the Project plan *§1 What moves vs what stays*. Summary:
 | `parent_generation_id` | Previous generation (delta sync) |
 | `git_ref_hint` | Optional short SHA on `main` when manifest was committed |
 | `created_at` | ISO-8601 UTC |
-| `objects[]` | `rel_path` (library-relative), `sha256`, `bytes`, `s3_key`, `content_addressed` |
+| `objects[]` | Cold S3 blobs only: `rel_path`, `sha256`, `bytes`, `s3_key`, `content_addressed` |
+| `residency[]` | Per-ticker `git` / `s3`, `residency_since`, `reason` (required; `[]` until first job run) |
 | `prefixes[]` | Rolling trees (e.g. `catalogue_explorer/history/`) |
 | `stats` | `object_count`, `total_bytes` (must match `objects`) |
 
@@ -96,5 +120,6 @@ Dual-write and cutover steps include per-step rollback in the Project plan *§6 
 ## Out of scope (PR1)
 
 - IAM, bucket creation, `LibraryStore` / S3 GET-PUT
+- **Active-cohort resolver** and **promote/demote job** (later PR; updates `residency` and git blobs)
 - Workflow sparse checkout or `push_library_ingest_artifacts` changes
 - Committed `remote_manifest.json` on `main` until dual-write PR
