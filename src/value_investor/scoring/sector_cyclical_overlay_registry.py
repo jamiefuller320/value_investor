@@ -14,6 +14,7 @@ from value_investor.scoring.healthcare_overlay import (
 )
 from value_investor.scoring.sector_overrides import (
     AGRICULTURE_COMMODITIES_SECTOR,
+    classification_sector_for_row,
     resolve_scoring_sector,
 )
 from value_investor.scoring.uk_contractor_overlay import is_uk_listed_contractor
@@ -78,13 +79,16 @@ def _hook_agriculture_commodities_plantation(row: pd.Series | dict[str, Any]) ->
     ticker = data.get("ticker")
     sector = data.get("sector")
     name = data.get("name")
-    scoring_sector = resolve_scoring_sector(ticker, sector, name)
+    source_sector = classification_sector_for_row(sector, data.get("source_sector"))
+    scoring_sector = resolve_scoring_sector(ticker, source_sector or sector, name)
     active = scoring_sector == AGRICULTURE_COMMODITIES_SECTOR
     return {
         "id": HOOK_AGRICULTURE_COMMODITIES_PLANTATION,
         "active": active,
         "scoring_sector": scoring_sector,
-        "peer_group_override": bool(active and sector and scoring_sector != sector),
+        "peer_group_override": bool(
+            active and source_sector and scoring_sector and scoring_sector != source_sector
+        ),
     }
 
 

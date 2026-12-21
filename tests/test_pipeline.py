@@ -1038,6 +1038,10 @@ def test_apply_sector_overrides_changes_sector_composite_score():
         overridden.loc[overridden["ticker"] == "AEP.L", "sector"].iloc[0]
         == AGRICULTURE_COMMODITIES_SECTOR
     )
+    assert (
+        overridden.loc[overridden["ticker"] == "AEP.L", "source_sector"].iloc[0]
+        == "Consumer Defensive"
+    )
 
     after = add_sector_scores(overridden)
     aep_after = float(after.loc[after["ticker"] == "AEP.L", "sector_composite_score"].iloc[0])
@@ -1059,6 +1063,7 @@ def test_build_sector_cyclical_overlay_registry_flags_plantation_peer_group():
             "ticker": "AEP.L",
             "name": "AEP Plantations Plc",
             "sector": AGRICULTURE_COMMODITIES_SECTOR,
+            "source_sector": "Consumer Defensive",
         }
     )
     registry = build_sector_cyclical_overlay_registry(row)
@@ -1068,6 +1073,25 @@ def test_build_sector_cyclical_overlay_registry_flags_plantation_peer_group():
         h for h in registry["hooks"] if h["id"] == HOOK_AGRICULTURE_COMMODITIES_PLANTATION
     )
     assert plantation["scoring_sector"] == AGRICULTURE_COMMODITIES_SECTOR
+    assert plantation["peer_group_override"] is True
+
+
+def test_eng_20261221_02_plantation_sector_override_export_overlay():
+    """eng-20261221-02: plantation/agri issuers remap off Consumer Defensive peer scoring."""
+    universe = _consumer_defensive_universe_with_plantation()
+    overridden = apply_sector_overrides(universe)
+    aep_row = overridden.loc[overridden["ticker"] == "AEP.L"].iloc[0]
+
+    registry = build_sector_cyclical_overlay_registry(aep_row)
+    plantation = next(
+        h for h in registry["hooks"] if h["id"] == HOOK_AGRICULTURE_COMMODITIES_PLANTATION
+    )
+    assert plantation["active"] is True
+    assert plantation["peer_group_override"] is True
+
+    assert resolve_scoring_sector(
+        "XYZ.L", "Consumer Defensive", "Global Agricultural Commodities Ltd"
+    ) == (AGRICULTURE_COMMODITIES_SECTOR)
 
 
 def test_enrich_signals_with_sector_cyclical_overlay_registry_uk_contractor():
