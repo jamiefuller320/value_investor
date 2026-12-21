@@ -163,10 +163,11 @@ RECOVERY_BUNDLE_WORKFLOWS: frozenset[str] = frozenset(
     }
 )
 # Safe to workflow_dispatch when overdue past email-ready and no run is active.
-# Keep this narrow: weekday live-path recoveries + daily CI nightly (read-only;
-# not Sunday quiet-bundle children).
+# Keep this narrow: weekday live-path recoveries + daily CI read-only jobs (nightly
+# pytest + committed docs/data invariants; not Sunday quiet-bundle children).
 AUTO_DISPATCH_OVERDUE_WORKFLOWS: frozenset[str] = frozenset(
     {
+        "ci-data-invariants.yml",
         "ci-main-nightly.yml",
         "ingest-loop.yml",
         "paper-auto.yml",
@@ -193,6 +194,7 @@ WORKFLOW_EMAIL_READY_UTC: dict[str, tuple[int, int]] = {
     "engineering_queue": (8, 0),
     "dashboard_bridge": (0, 30),  # every 10m all days; ready early morning
     "ci_main_nightly": (8, 30),
+    "ci_data_invariants": (8, 0),  # schedule 06:15 UTC + external cron primary
     "analysis_review": (11, 0),  # external primary ~10:35
     "library_ladder": (8, 0),
     "model_review": (8, 0),
