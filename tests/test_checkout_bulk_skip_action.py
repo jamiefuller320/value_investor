@@ -65,7 +65,7 @@ def test_workflows_use_bulk_skip_checkout() -> None:
     workflows = REPO / ".github/workflows"
     for name in sorted(BULK_SKIP_WORKFLOWS):
         text = (workflows / name).read_text(encoding="utf-8")
-        assert "checkout-bulk-skip" in text, f"{name} should use checkout-bulk-skip"
+        assert ".github/actions/checkout-bulk-skip" in text, f"{name} should use checkout-bulk-skip"
 
 
 def test_shallow_only_workflows_set_fetch_depth() -> None:

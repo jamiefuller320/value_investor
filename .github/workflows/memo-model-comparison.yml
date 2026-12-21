@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
-      - uses: ./.github/actions/checkout-bulk-skip
+      - uses: ${{ github.repository }}/.github/actions/checkout-bulk-skip@${{ github.sha }}
         with:
           ref: main
 

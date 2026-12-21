@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: ./.github/actions/checkout-bulk-skip
+        uses: ${{ github.repository }}/.github/actions/checkout-bulk-skip@${{ github.sha }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
