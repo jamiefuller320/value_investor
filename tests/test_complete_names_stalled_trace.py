@@ -24,7 +24,9 @@ def test_pick_rotates_skips_unchanged_same_name(tmp_path: Path) -> None:
             "gaps_fingerprint": trace.gaps_fingerprint(["sector_verdict"]),
         }
     }
-    picked = trace._pick_candidate(rows, tracking=tracking, as_of=date(2026, 12, 10), previous=previous)
+    picked = trace._pick_candidate(
+        rows, tracking=tracking, as_of=date(2026, 12, 10), previous=previous
+    )
     assert picked["key"] == "sp500:B"
 
 
@@ -88,7 +90,9 @@ def test_trace_records_blockers(tmp_path: Path) -> None:
     assert current["primary_blocker"] == "research_overlay"
     ids = [row["input_id"] for row in current["inputs"]]
     assert "memo_recent" in ids
-    assert any(row["input_id"] == "research_overlay" and row["blocking"] for row in current["inputs"])
+    assert any(
+        row["input_id"] == "research_overlay" and row["blocking"] for row in current["inputs"]
+    )
 
 
 def test_loop_hint_breaks_tie_within_same_band(tmp_path: Path) -> None:

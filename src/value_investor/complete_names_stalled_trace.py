@@ -28,6 +28,7 @@ def _read_dict(path: Path) -> dict[str, Any]:
         return {}
     return payload if isinstance(payload, dict) else {}
 
+
 DEFAULT_STORE_PATH = Path("docs/data/complete_names_stalled_trace.json")
 DEFAULT_COMPLETE_NAMES_PATH = cn.DEFAULT_STORE_PATH
 
@@ -183,11 +184,14 @@ def trace_inputs_for_entry(
         and (as_of - screen_at).days <= cn.SCREEN_MAX_AGE_DAYS
     )
     if not screen_ok:
-        step = "missing bind row" if bind is None else (
-            "signal empty"
-            if not signal
-            else "screen run missing or older than "
-            f"{cn.SCREEN_MAX_AGE_DAYS} days"
+        step = (
+            "missing bind row"
+            if bind is None
+            else (
+                "signal empty"
+                if not signal
+                else f"screen run missing or older than {cn.SCREEN_MAX_AGE_DAYS} days"
+            )
         )
         inputs.append(
             {
@@ -196,7 +200,10 @@ def trace_inputs_for_entry(
                 "blocking": "screen_row" in gaps,
                 "step": step,
                 "source": INPUT_SOURCES["screen_row"],
-                "detail": {"signal": signal or None, "screen_at": screen_at.isoformat() if screen_at else None},
+                "detail": {
+                    "signal": signal or None,
+                    "screen_at": screen_at.isoformat() if screen_at else None,
+                },
             }
         )
     else:
@@ -207,7 +214,10 @@ def trace_inputs_for_entry(
                 "blocking": False,
                 "step": "Fresh screen row with signal",
                 "source": INPUT_SOURCES["screen_row"],
-                "detail": {"signal": signal, "screen_at": screen_at.isoformat() if screen_at else None},
+                "detail": {
+                    "signal": signal,
+                    "screen_at": screen_at.isoformat() if screen_at else None,
+                },
             }
         )
 
@@ -405,7 +415,9 @@ def run_stalled_name_trace(
         _read_dict(library_inventory_path),
         book,
     )
-    entry = next((e for e in entries if cn._key(e["market"], e["ticker"]) == candidate_meta["key"]), None)  # noqa: SLF001
+    entry = next(
+        (e for e in entries if cn._key(e["market"], e["ticker"]) == candidate_meta["key"]), None
+    )  # noqa: SLF001
     if entry is None:
         return {"ok": False, "reason": f"scope entry missing for {candidate_meta['key']}"}
 
@@ -430,10 +442,10 @@ def run_stalled_name_trace(
         as_of=day,
         complete=False,
     )
-    trace["skipped_rotation_same_gaps"] = (
-        candidate_meta["key"] == (previous.get("current") or {}).get("key")
-        and trace["gaps_fingerprint"]
-        == (previous.get("current") or {}).get("gaps_fingerprint")
+    trace["skipped_rotation_same_gaps"] = candidate_meta["key"] == (
+        previous.get("current") or {}
+    ).get("key") and trace["gaps_fingerprint"] == (previous.get("current") or {}).get(
+        "gaps_fingerprint"
     )
 
     history = list(previous.get("history") or [])
