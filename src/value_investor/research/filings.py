@@ -1169,6 +1169,16 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://www.sec.gov/Archives/edgar/data/701818/000110465926035268/kgc-20251231xex99d2.htm",
         "https://www.sec.gov/Archives/edgar/data/701818/000110465926088237/tm2621038d1_ex99-1.htm",
     ],
+    # tsx60 IWB blocker — eng-20261221-14: MRU.TO parked unfetchable_iwb; no SEC listing;
+    # google_news_tsx newswire.ca PR rows fail live-fetch (403); corpo.metro.ca statutory PDFs.
+    "MRU.TO": [
+        "https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/en/annual_report_2025_EN.pdf",
+        "https://corpo.metro.ca/userfiles/file/PDF/Rapport-trimestriel/2026/2026-Third-Quarter-Results.pdf",
+    ],
+    "MRU": [
+        "https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2025/en/annual_report_2025_EN.pdf",
+        "https://corpo.metro.ca/userfiles/file/PDF/Rapport-trimestriel/2026/2026-Third-Quarter-Results.pdf",
+    ],
     # hang_seng buy-tier deepen — eng-20260930-03: asia_filings Google News miss / zero-body;
     # seed HKEX statutory PDFs and issuer IR mirrors for stalled buy-tier names.
     "1099.HK": [
@@ -1637,6 +1647,9 @@ _ESEF_ENTITY_SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     "K": ("Kinross", "Kinross Gold", "Kinross Gold Corporation"),
     "KGC": ("Kinross", "Kinross Gold", "Kinross Gold Corporation"),
     "K.TO": ("Kinross", "Kinross Gold", "Kinross Gold Corporation"),
+    # tsx60 MRU.TO — annual_report_* / Rapport-trimestriel slugs lack MRU issuer tokens.
+    "MRU.TO": ("Metro", "Metro Inc.", "METRO INC"),
+    "MRU": ("Metro", "Metro Inc.", "METRO INC"),
     # tsx60 CVE.TO — a2025annualinformationform / q32026managementsdiscussio SEC slugs
     # are run-together words, so the IR title gate needs the issuer name.
     "CVE": ("Cenovus", "Cenovus Energy", "Cenovus Energy Inc."),
@@ -6914,6 +6927,8 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000140907/reports/213800Q1Q9DV4L78UM09-2025-12-31-T01.xhtml": "annual",
     # eng-20261214-01: ASY.L — AR2023 slug lacks annual token (would classify other).
     "https://www.andrews-sykes.com/wp-content/uploads/2025/04/Andrews-Sykes-AR2023-indexed-linked.pdf": "annual",
+    # eng-20261221-14: MRU.TO — Third-Quarter slug has no q3/interim token (would classify other).
+    "https://corpo.metro.ca/userfiles/file/PDF/Rapport-trimestriel/2026/2026-Third-Quarter-Results.pdf": "interim",
 }
 
 
