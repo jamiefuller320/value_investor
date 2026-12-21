@@ -5,6 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
+from value_investor.committed_data_invariants import MIN_FTSE350_COMPUTABLE_POUND_CAPS
 from value_investor.ftse_pound_cap import (
     SCREEN_PRICE_RUN_PREFIX,
     _financial_shares,
@@ -24,7 +27,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # only lower coverage (250 on 2026-10-16, 247 on 2026-12-20). 225 leaves room
 # for about two index reviews of churn; a broken price, share or FX path drops
 # far below it.
-MIN_COMPUTABLE_CAPS = 225
 
 
 def test_issuer_name_keeps_group_and_folds_plc():
@@ -34,6 +36,7 @@ def test_issuer_name_keeps_group_and_folds_plc():
     )
 
 
+@pytest.mark.committed_data
 def test_ftse350_pound_caps_cover_priced_names():
     rows = compute_ftse350_pound_caps(ROOT)
     assert len(rows) == 350
@@ -45,7 +48,7 @@ def test_ftse350_pound_caps_cover_priced_names():
     shares = _financial_shares(ROOT).keys() | _sourced_shares(ROOT).keys()
     priced_with_shares = [row for row in rows if row.ticker in prices and row.ticker in shares]
     assert [row.ticker for row in priced_with_shares if row.cap_gbp is None] == []
-    assert len(computable) >= MIN_COMPUTABLE_CAPS
+    assert len(computable) >= MIN_FTSE350_COMPUTABLE_POUND_CAPS
 
     shel = by_ticker["SHEL.L"]
     assert shel.method == "price_x_financials_shares"

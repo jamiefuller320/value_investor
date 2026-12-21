@@ -524,12 +524,14 @@ def test_legacy_store_migrates_ticker_keys(tmp_path: Path):
     research.mkdir()
     memo_dir = tmp_path / "memos"
     memo_dir.mkdir()
+    now = datetime(2026, 9, 24, 12, 0, tzinfo=UTC)
     payload = update_buy_tier_flip_lag(
         latest_path=latest,
         research_root=research,
         memo_dir=memo_dir,
         store_path=store,
         include_admitted=False,
+        now=now,
         persist=True,
     )
     assert payload["schema_version"] == 2

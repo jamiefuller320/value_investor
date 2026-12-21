@@ -104,6 +104,12 @@ MONITORED_WORKFLOWS: tuple[dict[str, Any], ...] = (
         "max_age_hours": 28,
     },
     {
+        "key": "ci_data_invariants",
+        "workflow": "ci-data-invariants.yml",
+        "weekdays": set(range(7)),
+        "max_age_hours": 28,
+    },
+    {
         "key": "analysis_review",
         "workflow": "analysis-review.yml",
         "weekdays": {6},
@@ -563,6 +569,33 @@ def _running_inside_ops_monitor_workflow() -> bool:
     if "ops-monitor.yml" in ref:
         return True
     return os.environ.get("GITHUB_WORKFLOW") == "FTSE Ops Monitor"
+
+
+def check_committed_data_invariants(repo_root: Path | None = None) -> list[OpsFinding]:
+    """Research cohesion, verdict inflation, and pound-cap floor on committed data."""
+    from value_investor.committed_data_invariants import (
+        COMMITTED_DATA_INVARIANTS_OPS_TITLE,
+        assess_committed_data_invariants,
+    )
+
+    report = assess_committed_data_invariants(repo_root=Path(repo_root or Path.cwd()))
+    if report.ok:
+        return []
+    summary_parts: list[str] = []
+    for issue in report.issues[:10]:
+        summary_parts.append(f"{issue.check}: {issue.detail}")
+    if len(report.issues) > 10:
+        summary_parts.append(f"+{len(report.issues) - 10} more checks failed")
+    summary = " ".join(summary_parts)
+    return [
+        OpsFinding(
+            severity="warn",
+            category="artifacts",
+            title=COMMITTED_DATA_INVARIANTS_OPS_TITLE,
+            summary=summary,
+            auto_fixable=False,
+        )
+    ]
 
 
 def check_committed_json(paths: Iterable[Path] = COMMITTED_JSON_PATHS) -> list[OpsFinding]:
@@ -6812,6 +6845,7 @@ def collect_ops_findings(
     """Run all detection checks without applying fixes."""
     findings: list[OpsFinding] = []
     findings.extend(_guarded_check(check_committed_json))
+    findings.extend(_guarded_check(check_committed_data_invariants))
     findings.extend(_guarded_check(check_ingest_health_log, health_log_path))
     findings.extend(_guarded_check(check_latest_bundle, latest_path))
     findings.extend(_guarded_check(check_ops_budget))

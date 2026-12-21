@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T07:49:23.330021+00:00",
+  "generated_at": "2026-12-21T04:58:55.698100+00:00",
   "stage": "entry_blind",
   "observe_only": true,
   "influences_live": false,
@@ -13,9 +13,9 @@
     "no_usable_news": 7,
     "label_counts": {
       "improvement_path": 2,
-      "mixed_or_unclear": 2,
+      "mixed_or_unclear": 3,
       "no_usable_news": 7,
-      "structural_negative": 1
+      "structural_negative": 0
     },
     "ops_doc": "docs/ops/entry-news-polarity.md"
   },
@@ -27,9 +27,9 @@
     "entry_news_polarity_lookback_days": 90
   },
   "coverage": {
-    "candidate_buys": 69,
+    "candidate_buys": 59,
     "lab_candidate_buys": 0,
-    "sealed_just_bought_candidates": 69,
+    "sealed_just_bought_candidates": 59,
     "scope": "lab_and_interesting_capped",
     "forbidden_outcome_keys": [
       "basis_label",
@@ -85,1387 +85,38 @@
   "reply_count": 0,
   "new_count": 12,
   "by_book": {
-    "N201": 2,
-    "N206": 5,
-    "N200": 5
+    "N200": 4,
+    "N210": 1,
+    "N201": 3,
+    "N206": 4
   },
   "sort_default": "interesting",
   "active": [
     {
-      "review_id": "05706074ca82536c2805",
-      "review_fingerprint": "05706074ca82536c2805",
-      "family_id": "n201|STR.VI|2026-12-14",
-      "episode_key": "n201|STR.VI|2026-12-14",
-      "stage": "entry_blind",
-      "tag": "new",
-      "book_id": "n201",
-      "book_tag": "N201",
-      "model_id": "n201",
-      "registration_id": "strand-c-short-horizon-value-mom-v0",
-      "ticker": "STR.VI",
-      "name": null,
-      "entry_at": "2026-12-14T06:55:27+00:00",
-      "opened_at": "2026-12-14T06:55:27+00:00",
-      "days_since_entry": 5,
-      "charts": {
-        "pit": {
-          "start": "2026-06-17",
-          "end": "2026-12-14",
-          "days_before": 180,
-          "days_after": 0,
-          "blind_clip_at": "entry",
-          "forbidden_forward_path": true,
-          "asof": "2026-12-14"
-        }
-      },
-      "population": "sealed_just_bought",
-      "package": "M",
-      "influences_live": false,
-      "observe_only": true,
-      "outcome_fields_stripped": true,
-      "phase_clock": "entry_run_at",
-      "entry_detail": {
-        "earnings_yield": 0.07340989936897585,
-        "in_ey_top30_local": true,
-        "momentum_12_1": 0.40481660023780464,
-        "financial_health_pass": true,
-        "require_momentum": true
-      },
-      "buy_decision": {
-        "side": "buy",
-        "code": "filters_newly_clear",
-        "label": "Filters newly cleared (entry): EY top 30%, FH pass, mom>0",
-        "source": "episode.entry_detail",
-        "join_ok": true,
-        "structured": {
-          "earnings_yield": 0.07340989936897585,
-          "in_ey_top30_local": true,
-          "momentum_12_1": 0.40481660023780464,
-          "financial_health_pass": true,
-          "require_momentum": true
-        },
-        "influences_live": false
-      },
-      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, mom>0",
-      "decision_reasons_join_ok": false,
-      "framing": "[N201] STR.VI · bought 2026-12-14\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, mom>0\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for STR.VI: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
-      "learning_points": [
-        "No post-fill path or realized % on this card — keep critique entry-lens only.",
-        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-      ],
-      "buy_strengths": [
-        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, mom>0 — ground comments on that trail.",
-        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-      ],
-      "buy_weaknesses": [
-        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-      ],
-      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-      "lens_side": "entry",
-      "opinion_source": "deterministic_entry_blind_v0",
-      "chart_annotations": {
-        "schema_version": 1,
-        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-        "marks": [
-          {
-            "id": "entry_quality_band",
-            "pattern": "entry_quality",
-            "type": "entry_band",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry quality — judge vs PIT range / thesis",
-            "tone": "info",
-            "cite": "lens=entry_blind",
-            "influences_live": false,
-            "t0": "2026-12-07",
-            "t1": "2026-12-14",
-            "anchor": "entry_price"
-          },
-          {
-            "id": "entry_range_ref",
-            "pattern": "support_context",
-            "type": "range_ref",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs visible range (client %ile)",
-            "tone": "info",
-            "cite": "support_context",
-            "influences_live": false,
-            "t1": "2026-12-14",
-            "ref": "entry"
-          },
-          {
-            "id": "entry_ma_context",
-            "pattern": "ma_context",
-            "type": "ma_context",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs SMA50/200",
-            "tone": "info",
-            "cite": "ma_context",
-            "influences_live": false,
-            "t0": "2026-12-14",
-            "t1": "2026-12-14",
-            "ref": "entry"
-          }
-        ]
-      },
-      "dialogue": [
-        {
-          "role": "factory",
-          "kind": "initial_opinion",
-          "text": "Blind entry critique for STR.VI: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
-          "learning_points": [
-            "No post-fill path or realized % on this card — keep critique entry-lens only.",
-            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-          ],
-          "chart_annotations": {
-            "schema_version": 1,
-            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-            "marks": [
-              {
-                "id": "entry_quality_band",
-                "pattern": "entry_quality",
-                "type": "entry_band",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry quality — judge vs PIT range / thesis",
-                "tone": "info",
-                "cite": "lens=entry_blind",
-                "influences_live": false,
-                "t0": "2026-12-07",
-                "t1": "2026-12-14",
-                "anchor": "entry_price"
-              },
-              {
-                "id": "entry_range_ref",
-                "pattern": "support_context",
-                "type": "range_ref",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs visible range (client %ile)",
-                "tone": "info",
-                "cite": "support_context",
-                "influences_live": false,
-                "t1": "2026-12-14",
-                "ref": "entry"
-              },
-              {
-                "id": "entry_ma_context",
-                "pattern": "ma_context",
-                "type": "ma_context",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs SMA50/200",
-                "tone": "info",
-                "cite": "ma_context",
-                "influences_live": false,
-                "t0": "2026-12-14",
-                "t1": "2026-12-14",
-                "ref": "entry"
-              }
-            ]
-          },
-          "buy_strengths": [
-            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, mom>0 — ground comments on that trail.",
-            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-          ],
-          "buy_weaknesses": [
-            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-          ],
-          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-          "lens_side": "entry",
-          "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.035078+00:00",
-          "influences_live": false
-        }
-      ],
-      "entry_news_polarity": {
-        "label": "no_usable_news",
-        "asof": "2026-12-14",
-        "window_start": "2026-09-15",
-        "join_ok": false,
-        "influences_live": false,
-        "source": "lexicon_journal_v0",
-        "cites": [],
-        "counts": {
-          "articles_pit": 0,
-          "journal_hits": 0,
-          "lexicon_hits": 0,
-          "structural_hints": 0,
-          "improvement_hints": 0
-        }
-      },
-      "parallel_timing_lenses": {
-        "present": false,
-        "influences_live": false,
-        "observe_only": true,
-        "ops_doc": "docs/ops/parallel-timing-lenses.md"
-      }
-    },
-    {
-      "review_id": "ccb4fb77e1c8b4d69860",
-      "review_fingerprint": "ccb4fb77e1c8b4d69860",
-      "family_id": "n206|JBH.AX|2026-12-14",
-      "episode_key": "n206|JBH.AX|2026-12-14",
-      "stage": "entry_blind",
-      "tag": "new",
-      "book_id": "n206",
-      "book_tag": "N206",
-      "model_id": "n206",
-      "registration_id": "strand-d-plain-ey-identity-v0",
-      "ticker": "JBH.AX",
-      "name": null,
-      "entry_at": "2026-12-14T06:55:27+00:00",
-      "opened_at": "2026-12-14T06:55:27+00:00",
-      "days_since_entry": 5,
-      "charts": {
-        "pit": {
-          "start": "2026-06-17",
-          "end": "2026-12-14",
-          "days_before": 180,
-          "days_after": 0,
-          "blind_clip_at": "entry",
-          "forbidden_forward_path": true,
-          "asof": "2026-12-14"
-        }
-      },
-      "population": "sealed_just_bought",
-      "package": "M",
-      "influences_live": false,
-      "observe_only": true,
-      "outcome_fields_stripped": true,
-      "phase_clock": "entry_run_at",
-      "entry_detail": {
-        "earnings_yield": 0.06466877655017039,
-        "in_ey_top30_local": true,
-        "momentum_12_1": null,
-        "financial_health_pass": true,
-        "require_momentum": false
-      },
-      "buy_decision": {
-        "side": "buy",
-        "code": "filters_newly_clear",
-        "label": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-        "source": "episode.entry_detail",
-        "join_ok": true,
-        "structured": {
-          "earnings_yield": 0.06466877655017039,
-          "in_ey_top30_local": true,
-          "momentum_12_1": null,
-          "financial_health_pass": true,
-          "require_momentum": false
-        },
-        "influences_live": false
-      },
-      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-      "decision_reasons_join_ok": false,
-      "framing": "[N206] JBH.AX · bought 2026-12-14\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for JBH.AX: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-      "learning_points": [
-        "No post-fill path or realized % on this card — keep critique entry-lens only.",
-        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-      ],
-      "buy_strengths": [
-        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-      ],
-      "buy_weaknesses": [
-        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-      ],
-      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-      "lens_side": "entry",
-      "opinion_source": "deterministic_entry_blind_v0",
-      "chart_annotations": {
-        "schema_version": 1,
-        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-        "marks": [
-          {
-            "id": "entry_quality_band",
-            "pattern": "entry_quality",
-            "type": "entry_band",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry quality — judge vs PIT range / thesis",
-            "tone": "info",
-            "cite": "lens=entry_blind",
-            "influences_live": false,
-            "t0": "2026-12-07",
-            "t1": "2026-12-14",
-            "anchor": "entry_price"
-          },
-          {
-            "id": "entry_range_ref",
-            "pattern": "support_context",
-            "type": "range_ref",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs visible range (client %ile)",
-            "tone": "info",
-            "cite": "support_context",
-            "influences_live": false,
-            "t1": "2026-12-14",
-            "ref": "entry"
-          },
-          {
-            "id": "entry_ma_context",
-            "pattern": "ma_context",
-            "type": "ma_context",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs SMA50/200",
-            "tone": "info",
-            "cite": "ma_context",
-            "influences_live": false,
-            "t0": "2026-12-14",
-            "t1": "2026-12-14",
-            "ref": "entry"
-          }
-        ]
-      },
-      "dialogue": [
-        {
-          "role": "factory",
-          "kind": "initial_opinion",
-          "text": "Blind entry critique for JBH.AX: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-          "learning_points": [
-            "No post-fill path or realized % on this card — keep critique entry-lens only.",
-            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-          ],
-          "chart_annotations": {
-            "schema_version": 1,
-            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-            "marks": [
-              {
-                "id": "entry_quality_band",
-                "pattern": "entry_quality",
-                "type": "entry_band",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry quality — judge vs PIT range / thesis",
-                "tone": "info",
-                "cite": "lens=entry_blind",
-                "influences_live": false,
-                "t0": "2026-12-07",
-                "t1": "2026-12-14",
-                "anchor": "entry_price"
-              },
-              {
-                "id": "entry_range_ref",
-                "pattern": "support_context",
-                "type": "range_ref",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs visible range (client %ile)",
-                "tone": "info",
-                "cite": "support_context",
-                "influences_live": false,
-                "t1": "2026-12-14",
-                "ref": "entry"
-              },
-              {
-                "id": "entry_ma_context",
-                "pattern": "ma_context",
-                "type": "ma_context",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs SMA50/200",
-                "tone": "info",
-                "cite": "ma_context",
-                "influences_live": false,
-                "t0": "2026-12-14",
-                "t1": "2026-12-14",
-                "ref": "entry"
-              }
-            ]
-          },
-          "buy_strengths": [
-            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-          ],
-          "buy_weaknesses": [
-            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-          ],
-          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-          "lens_side": "entry",
-          "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.035282+00:00",
-          "influences_live": false
-        }
-      ],
-      "entry_news_polarity": {
-        "label": "no_usable_news",
-        "asof": "2026-12-14",
-        "window_start": "2026-09-15",
-        "join_ok": false,
-        "influences_live": false,
-        "source": "lexicon_journal_v0",
-        "cites": [],
-        "counts": {
-          "articles_pit": 0,
-          "journal_hits": 0,
-          "lexicon_hits": 0,
-          "structural_hints": 0,
-          "improvement_hints": 0
-        }
-      },
-      "parallel_timing_lenses": {
-        "present": false,
-        "influences_live": false,
-        "observe_only": true,
-        "ops_doc": "docs/ops/parallel-timing-lenses.md"
-      }
-    },
-    {
-      "review_id": "8e904364b7537696ba18",
-      "review_fingerprint": "8e904364b7537696ba18",
-      "family_id": "n206|STR.VI|2026-12-14",
-      "episode_key": "n206|STR.VI|2026-12-14",
-      "stage": "entry_blind",
-      "tag": "new",
-      "book_id": "n206",
-      "book_tag": "N206",
-      "model_id": "n206",
-      "registration_id": "strand-d-plain-ey-identity-v0",
-      "ticker": "STR.VI",
-      "name": null,
-      "entry_at": "2026-12-14T06:55:27+00:00",
-      "opened_at": "2026-12-14T06:55:27+00:00",
-      "days_since_entry": 5,
-      "charts": {
-        "pit": {
-          "start": "2026-06-17",
-          "end": "2026-12-14",
-          "days_before": 180,
-          "days_after": 0,
-          "blind_clip_at": "entry",
-          "forbidden_forward_path": true,
-          "asof": "2026-12-14"
-        }
-      },
-      "population": "sealed_just_bought",
-      "package": "M",
-      "influences_live": false,
-      "observe_only": true,
-      "outcome_fields_stripped": true,
-      "phase_clock": "entry_run_at",
-      "entry_detail": {
-        "earnings_yield": 0.07340989936897585,
-        "in_ey_top30_local": true,
-        "momentum_12_1": null,
-        "financial_health_pass": true,
-        "require_momentum": false
-      },
-      "buy_decision": {
-        "side": "buy",
-        "code": "filters_newly_clear",
-        "label": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-        "source": "episode.entry_detail",
-        "join_ok": true,
-        "structured": {
-          "earnings_yield": 0.07340989936897585,
-          "in_ey_top30_local": true,
-          "momentum_12_1": null,
-          "financial_health_pass": true,
-          "require_momentum": false
-        },
-        "influences_live": false
-      },
-      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-      "decision_reasons_join_ok": false,
-      "framing": "[N206] STR.VI · bought 2026-12-14\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for STR.VI: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-      "learning_points": [
-        "No post-fill path or realized % on this card — keep critique entry-lens only.",
-        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-      ],
-      "buy_strengths": [
-        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-      ],
-      "buy_weaknesses": [
-        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-      ],
-      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-      "lens_side": "entry",
-      "opinion_source": "deterministic_entry_blind_v0",
-      "chart_annotations": {
-        "schema_version": 1,
-        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-        "marks": [
-          {
-            "id": "entry_quality_band",
-            "pattern": "entry_quality",
-            "type": "entry_band",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry quality — judge vs PIT range / thesis",
-            "tone": "info",
-            "cite": "lens=entry_blind",
-            "influences_live": false,
-            "t0": "2026-12-07",
-            "t1": "2026-12-14",
-            "anchor": "entry_price"
-          },
-          {
-            "id": "entry_range_ref",
-            "pattern": "support_context",
-            "type": "range_ref",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs visible range (client %ile)",
-            "tone": "info",
-            "cite": "support_context",
-            "influences_live": false,
-            "t1": "2026-12-14",
-            "ref": "entry"
-          },
-          {
-            "id": "entry_ma_context",
-            "pattern": "ma_context",
-            "type": "ma_context",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs SMA50/200",
-            "tone": "info",
-            "cite": "ma_context",
-            "influences_live": false,
-            "t0": "2026-12-14",
-            "t1": "2026-12-14",
-            "ref": "entry"
-          }
-        ]
-      },
-      "dialogue": [
-        {
-          "role": "factory",
-          "kind": "initial_opinion",
-          "text": "Blind entry critique for STR.VI: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-          "learning_points": [
-            "No post-fill path or realized % on this card — keep critique entry-lens only.",
-            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-          ],
-          "chart_annotations": {
-            "schema_version": 1,
-            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-            "marks": [
-              {
-                "id": "entry_quality_band",
-                "pattern": "entry_quality",
-                "type": "entry_band",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry quality — judge vs PIT range / thesis",
-                "tone": "info",
-                "cite": "lens=entry_blind",
-                "influences_live": false,
-                "t0": "2026-12-07",
-                "t1": "2026-12-14",
-                "anchor": "entry_price"
-              },
-              {
-                "id": "entry_range_ref",
-                "pattern": "support_context",
-                "type": "range_ref",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs visible range (client %ile)",
-                "tone": "info",
-                "cite": "support_context",
-                "influences_live": false,
-                "t1": "2026-12-14",
-                "ref": "entry"
-              },
-              {
-                "id": "entry_ma_context",
-                "pattern": "ma_context",
-                "type": "ma_context",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs SMA50/200",
-                "tone": "info",
-                "cite": "ma_context",
-                "influences_live": false,
-                "t0": "2026-12-14",
-                "t1": "2026-12-14",
-                "ref": "entry"
-              }
-            ]
-          },
-          "buy_strengths": [
-            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-          ],
-          "buy_weaknesses": [
-            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-          ],
-          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-          "lens_side": "entry",
-          "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.035367+00:00",
-          "influences_live": false
-        }
-      ],
-      "entry_news_polarity": {
-        "label": "no_usable_news",
-        "asof": "2026-12-14",
-        "window_start": "2026-09-15",
-        "join_ok": false,
-        "influences_live": false,
-        "source": "lexicon_journal_v0",
-        "cites": [],
-        "counts": {
-          "articles_pit": 0,
-          "journal_hits": 0,
-          "lexicon_hits": 0,
-          "structural_hints": 0,
-          "improvement_hints": 0
-        }
-      },
-      "parallel_timing_lenses": {
-        "present": false,
-        "influences_live": false,
-        "observe_only": true,
-        "ops_doc": "docs/ops/parallel-timing-lenses.md"
-      }
-    },
-    {
-      "review_id": "74b265b57dff2a5f7b42",
-      "review_fingerprint": "74b265b57dff2a5f7b42",
-      "family_id": "n206|COIN|2026-12-13",
-      "episode_key": "n206|COIN|2026-12-13",
-      "stage": "entry_blind",
-      "tag": "new",
-      "book_id": "n206",
-      "book_tag": "N206",
-      "model_id": "n206",
-      "registration_id": "strand-d-plain-ey-identity-v0",
-      "ticker": "COIN",
-      "name": null,
-      "entry_at": "2026-12-13T20:19:31+00:00",
-      "opened_at": "2026-12-13T20:19:31+00:00",
-      "days_since_entry": 6,
-      "charts": {
-        "pit": {
-          "start": "2026-06-16",
-          "end": "2026-12-13",
-          "days_before": 180,
-          "days_after": 0,
-          "blind_clip_at": "entry",
-          "forbidden_forward_path": true,
-          "asof": "2026-12-13"
-        }
-      },
-      "population": "sealed_just_bought",
-      "package": "M",
-      "influences_live": false,
-      "observe_only": true,
-      "outcome_fields_stripped": true,
-      "phase_clock": "entry_run_at",
-      "entry_detail": {
-        "earnings_yield": 0.060959268262510524,
-        "in_ey_top30_local": true,
-        "momentum_12_1": null,
-        "financial_health_pass": true,
-        "require_momentum": false
-      },
-      "buy_decision": {
-        "side": "buy",
-        "code": "filters_newly_clear",
-        "label": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-        "source": "episode.entry_detail",
-        "join_ok": true,
-        "structured": {
-          "earnings_yield": 0.060959268262510524,
-          "in_ey_top30_local": true,
-          "momentum_12_1": null,
-          "financial_health_pass": true,
-          "require_momentum": false
-        },
-        "influences_live": false
-      },
-      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-      "decision_reasons_join_ok": false,
-      "framing": "[N206] COIN · bought 2026-12-13\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for COIN: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-      "learning_points": [
-        "No post-fill path or realized % on this card — keep critique entry-lens only.",
-        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-      ],
-      "buy_strengths": [
-        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-      ],
-      "buy_weaknesses": [
-        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-      ],
-      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-      "lens_side": "entry",
-      "opinion_source": "deterministic_entry_blind_v0",
-      "chart_annotations": {
-        "schema_version": 1,
-        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-        "marks": [
-          {
-            "id": "entry_quality_band",
-            "pattern": "entry_quality",
-            "type": "entry_band",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry quality — judge vs PIT range / thesis",
-            "tone": "info",
-            "cite": "lens=entry_blind",
-            "influences_live": false,
-            "t0": "2026-12-06",
-            "t1": "2026-12-13",
-            "anchor": "entry_price"
-          },
-          {
-            "id": "entry_range_ref",
-            "pattern": "support_context",
-            "type": "range_ref",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs visible range (client %ile)",
-            "tone": "info",
-            "cite": "support_context",
-            "influences_live": false,
-            "t1": "2026-12-13",
-            "ref": "entry"
-          },
-          {
-            "id": "entry_ma_context",
-            "pattern": "ma_context",
-            "type": "ma_context",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs SMA50/200",
-            "tone": "info",
-            "cite": "ma_context",
-            "influences_live": false,
-            "t0": "2026-12-13",
-            "t1": "2026-12-13",
-            "ref": "entry"
-          }
-        ]
-      },
-      "dialogue": [
-        {
-          "role": "factory",
-          "kind": "initial_opinion",
-          "text": "Blind entry critique for COIN: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-          "learning_points": [
-            "No post-fill path or realized % on this card — keep critique entry-lens only.",
-            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-          ],
-          "chart_annotations": {
-            "schema_version": 1,
-            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-            "marks": [
-              {
-                "id": "entry_quality_band",
-                "pattern": "entry_quality",
-                "type": "entry_band",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry quality — judge vs PIT range / thesis",
-                "tone": "info",
-                "cite": "lens=entry_blind",
-                "influences_live": false,
-                "t0": "2026-12-06",
-                "t1": "2026-12-13",
-                "anchor": "entry_price"
-              },
-              {
-                "id": "entry_range_ref",
-                "pattern": "support_context",
-                "type": "range_ref",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs visible range (client %ile)",
-                "tone": "info",
-                "cite": "support_context",
-                "influences_live": false,
-                "t1": "2026-12-13",
-                "ref": "entry"
-              },
-              {
-                "id": "entry_ma_context",
-                "pattern": "ma_context",
-                "type": "ma_context",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs SMA50/200",
-                "tone": "info",
-                "cite": "ma_context",
-                "influences_live": false,
-                "t0": "2026-12-13",
-                "t1": "2026-12-13",
-                "ref": "entry"
-              }
-            ]
-          },
-          "buy_strengths": [
-            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-          ],
-          "buy_weaknesses": [
-            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-          ],
-          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-          "lens_side": "entry",
-          "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.035238+00:00",
-          "influences_live": false
-        }
-      ],
-      "entry_news_polarity": {
-        "label": "no_usable_news",
-        "asof": "2026-12-13",
-        "window_start": "2026-09-14",
-        "join_ok": false,
-        "influences_live": false,
-        "source": "lexicon_journal_v0",
-        "cites": [],
-        "counts": {
-          "articles_pit": 0,
-          "journal_hits": 0,
-          "lexicon_hits": 0,
-          "structural_hints": 0,
-          "improvement_hints": 0
-        }
-      },
-      "parallel_timing_lenses": {
-        "present": false,
-        "influences_live": false,
-        "observe_only": true,
-        "ops_doc": "docs/ops/parallel-timing-lenses.md"
-      }
-    },
-    {
-      "review_id": "7e6344c8b2e2493133ba",
-      "review_fingerprint": "7e6344c8b2e2493133ba",
-      "family_id": "n206|CSC.AX|2026-12-13",
-      "episode_key": "n206|CSC.AX|2026-12-13",
-      "stage": "entry_blind",
-      "tag": "new",
-      "book_id": "n206",
-      "book_tag": "N206",
-      "model_id": "n206",
-      "registration_id": "strand-d-plain-ey-identity-v0",
-      "ticker": "CSC.AX",
-      "name": null,
-      "entry_at": "2026-12-13T20:19:31+00:00",
-      "opened_at": "2026-12-13T20:19:31+00:00",
-      "days_since_entry": 6,
-      "charts": {
-        "pit": {
-          "start": "2026-06-16",
-          "end": "2026-12-13",
-          "days_before": 180,
-          "days_after": 0,
-          "blind_clip_at": "entry",
-          "forbidden_forward_path": true,
-          "asof": "2026-12-13"
-        }
-      },
-      "population": "sealed_just_bought",
-      "package": "M",
-      "influences_live": false,
-      "observe_only": true,
-      "outcome_fields_stripped": true,
-      "phase_clock": "entry_run_at",
-      "entry_detail": {
-        "earnings_yield": 0.0653104899880325,
-        "in_ey_top30_local": true,
-        "momentum_12_1": null,
-        "financial_health_pass": true,
-        "require_momentum": false
-      },
-      "buy_decision": {
-        "side": "buy",
-        "code": "filters_newly_clear",
-        "label": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-        "source": "episode.entry_detail",
-        "join_ok": true,
-        "structured": {
-          "earnings_yield": 0.0653104899880325,
-          "in_ey_top30_local": true,
-          "momentum_12_1": null,
-          "financial_health_pass": true,
-          "require_momentum": false
-        },
-        "influences_live": false
-      },
-      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-      "decision_reasons_join_ok": false,
-      "framing": "[N206] CSC.AX · bought 2026-12-13\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for CSC.AX: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-      "learning_points": [
-        "No post-fill path or realized % on this card — keep critique entry-lens only.",
-        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-      ],
-      "buy_strengths": [
-        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-      ],
-      "buy_weaknesses": [
-        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-      ],
-      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-      "lens_side": "entry",
-      "opinion_source": "deterministic_entry_blind_v0",
-      "chart_annotations": {
-        "schema_version": 1,
-        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-        "marks": [
-          {
-            "id": "entry_quality_band",
-            "pattern": "entry_quality",
-            "type": "entry_band",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry quality — judge vs PIT range / thesis",
-            "tone": "info",
-            "cite": "lens=entry_blind",
-            "influences_live": false,
-            "t0": "2026-12-06",
-            "t1": "2026-12-13",
-            "anchor": "entry_price"
-          },
-          {
-            "id": "entry_range_ref",
-            "pattern": "support_context",
-            "type": "range_ref",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs visible range (client %ile)",
-            "tone": "info",
-            "cite": "support_context",
-            "influences_live": false,
-            "t1": "2026-12-13",
-            "ref": "entry"
-          },
-          {
-            "id": "entry_ma_context",
-            "pattern": "ma_context",
-            "type": "ma_context",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs SMA50/200",
-            "tone": "info",
-            "cite": "ma_context",
-            "influences_live": false,
-            "t0": "2026-12-13",
-            "t1": "2026-12-13",
-            "ref": "entry"
-          }
-        ]
-      },
-      "dialogue": [
-        {
-          "role": "factory",
-          "kind": "initial_opinion",
-          "text": "Blind entry critique for CSC.AX: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-          "learning_points": [
-            "No post-fill path or realized % on this card — keep critique entry-lens only.",
-            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-          ],
-          "chart_annotations": {
-            "schema_version": 1,
-            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-            "marks": [
-              {
-                "id": "entry_quality_band",
-                "pattern": "entry_quality",
-                "type": "entry_band",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry quality — judge vs PIT range / thesis",
-                "tone": "info",
-                "cite": "lens=entry_blind",
-                "influences_live": false,
-                "t0": "2026-12-06",
-                "t1": "2026-12-13",
-                "anchor": "entry_price"
-              },
-              {
-                "id": "entry_range_ref",
-                "pattern": "support_context",
-                "type": "range_ref",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs visible range (client %ile)",
-                "tone": "info",
-                "cite": "support_context",
-                "influences_live": false,
-                "t1": "2026-12-13",
-                "ref": "entry"
-              },
-              {
-                "id": "entry_ma_context",
-                "pattern": "ma_context",
-                "type": "ma_context",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs SMA50/200",
-                "tone": "info",
-                "cite": "ma_context",
-                "influences_live": false,
-                "t0": "2026-12-13",
-                "t1": "2026-12-13",
-                "ref": "entry"
-              }
-            ]
-          },
-          "buy_strengths": [
-            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-          ],
-          "buy_weaknesses": [
-            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-          ],
-          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-          "lens_side": "entry",
-          "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.035260+00:00",
-          "influences_live": false
-        }
-      ],
-      "entry_news_polarity": {
-        "label": "no_usable_news",
-        "asof": "2026-12-13",
-        "window_start": "2026-09-14",
-        "join_ok": false,
-        "influences_live": false,
-        "source": "lexicon_journal_v0",
-        "cites": [],
-        "counts": {
-          "articles_pit": 0,
-          "journal_hits": 0,
-          "lexicon_hits": 0,
-          "structural_hints": 0,
-          "improvement_hints": 0
-        }
-      },
-      "parallel_timing_lenses": {
-        "present": false,
-        "influences_live": false,
-        "observe_only": true,
-        "ops_doc": "docs/ops/parallel-timing-lenses.md"
-      }
-    },
-    {
-      "review_id": "6ed9cd34f068159206b8",
-      "review_fingerprint": "6ed9cd34f068159206b8",
-      "family_id": "n206|KETL.L|2026-12-13",
-      "episode_key": "n206|KETL.L|2026-12-13",
-      "stage": "entry_blind",
-      "tag": "new",
-      "book_id": "n206",
-      "book_tag": "N206",
-      "model_id": "n206",
-      "registration_id": "strand-d-plain-ey-identity-v0",
-      "ticker": "KETL.L",
-      "name": null,
-      "entry_at": "2026-12-13T20:19:31+00:00",
-      "opened_at": "2026-12-13T20:19:31+00:00",
-      "days_since_entry": 6,
-      "charts": {
-        "pit": {
-          "start": "2026-06-16",
-          "end": "2026-12-13",
-          "days_before": 180,
-          "days_after": 0,
-          "blind_clip_at": "entry",
-          "forbidden_forward_path": true,
-          "asof": "2026-12-13"
-        }
-      },
-      "population": "sealed_just_bought",
-      "package": "M",
-      "influences_live": false,
-      "observe_only": true,
-      "outcome_fields_stripped": true,
-      "phase_clock": "entry_run_at",
-      "entry_detail": {
-        "earnings_yield": 0.1095890410958904,
-        "in_ey_top30_local": true,
-        "momentum_12_1": null,
-        "financial_health_pass": true,
-        "require_momentum": false
-      },
-      "buy_decision": {
-        "side": "buy",
-        "code": "filters_newly_clear",
-        "label": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-        "source": "episode.entry_detail",
-        "join_ok": true,
-        "structured": {
-          "earnings_yield": 0.1095890410958904,
-          "in_ey_top30_local": true,
-          "momentum_12_1": null,
-          "financial_health_pass": true,
-          "require_momentum": false
-        },
-        "influences_live": false
-      },
-      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
-      "decision_reasons_join_ok": false,
-      "framing": "[N206] KETL.L · bought 2026-12-13\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for KETL.L: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-      "learning_points": [
-        "No post-fill path or realized % on this card — keep critique entry-lens only.",
-        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-      ],
-      "buy_strengths": [
-        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-      ],
-      "buy_weaknesses": [
-        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-      ],
-      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-      "lens_side": "entry",
-      "opinion_source": "deterministic_entry_blind_v0",
-      "chart_annotations": {
-        "schema_version": 1,
-        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-        "marks": [
-          {
-            "id": "entry_quality_band",
-            "pattern": "entry_quality",
-            "type": "entry_band",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry quality — judge vs PIT range / thesis",
-            "tone": "info",
-            "cite": "lens=entry_blind",
-            "influences_live": false,
-            "t0": "2026-12-06",
-            "t1": "2026-12-13",
-            "anchor": "entry_price"
-          },
-          {
-            "id": "entry_range_ref",
-            "pattern": "support_context",
-            "type": "range_ref",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs visible range (client %ile)",
-            "tone": "info",
-            "cite": "support_context",
-            "influences_live": false,
-            "t1": "2026-12-13",
-            "ref": "entry"
-          },
-          {
-            "id": "entry_ma_context",
-            "pattern": "ma_context",
-            "type": "ma_context",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs SMA50/200",
-            "tone": "info",
-            "cite": "ma_context",
-            "influences_live": false,
-            "t0": "2026-12-13",
-            "t1": "2026-12-13",
-            "ref": "entry"
-          }
-        ]
-      },
-      "dialogue": [
-        {
-          "role": "factory",
-          "kind": "initial_opinion",
-          "text": "Blind entry critique for KETL.L: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
-          "learning_points": [
-            "No post-fill path or realized % on this card — keep critique entry-lens only.",
-            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-          ],
-          "chart_annotations": {
-            "schema_version": 1,
-            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-            "marks": [
-              {
-                "id": "entry_quality_band",
-                "pattern": "entry_quality",
-                "type": "entry_band",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry quality — judge vs PIT range / thesis",
-                "tone": "info",
-                "cite": "lens=entry_blind",
-                "influences_live": false,
-                "t0": "2026-12-06",
-                "t1": "2026-12-13",
-                "anchor": "entry_price"
-              },
-              {
-                "id": "entry_range_ref",
-                "pattern": "support_context",
-                "type": "range_ref",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs visible range (client %ile)",
-                "tone": "info",
-                "cite": "support_context",
-                "influences_live": false,
-                "t1": "2026-12-13",
-                "ref": "entry"
-              },
-              {
-                "id": "entry_ma_context",
-                "pattern": "ma_context",
-                "type": "ma_context",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs SMA50/200",
-                "tone": "info",
-                "cite": "ma_context",
-                "influences_live": false,
-                "t0": "2026-12-13",
-                "t1": "2026-12-13",
-                "ref": "entry"
-              }
-            ]
-          },
-          "buy_strengths": [
-            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
-            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-          ],
-          "buy_weaknesses": [
-            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-          ],
-          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-          "lens_side": "entry",
-          "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.035304+00:00",
-          "influences_live": false
-        }
-      ],
-      "entry_news_polarity": {
-        "label": "no_usable_news",
-        "asof": "2026-12-13",
-        "window_start": "2026-09-14",
-        "join_ok": false,
-        "influences_live": false,
-        "source": "lexicon_journal_v0",
-        "cites": [],
-        "counts": {
-          "articles_pit": 0,
-          "journal_hits": 0,
-          "lexicon_hits": 0,
-          "structural_hints": 0,
-          "improvement_hints": 0
-        }
-      },
-      "parallel_timing_lenses": {
-        "present": false,
-        "influences_live": false,
-        "observe_only": true,
-        "ops_doc": "docs/ops/parallel-timing-lenses.md"
-      }
-    },
-    {
-      "review_id": "9aea3c43c66123b0c32e",
-      "review_fingerprint": "9aea3c43c66123b0c32e",
-      "family_id": "n200|AO.L|2026-12-13",
-      "episode_key": "n200|AO.L|2026-12-13",
+      "review_id": "40c458e5daaee4d18719",
+      "review_fingerprint": "40c458e5daaee4d18719",
+      "family_id": "n200|AMC.L|2026-12-20",
+      "episode_key": "n200|AMC.L|2026-12-20",
       "stage": "entry_blind",
       "tag": "new",
       "book_id": "n200",
       "book_tag": "N200",
       "model_id": "n200",
       "registration_id": "strand-b-plain-value-tech-timing-v0",
-      "ticker": "AO.L",
+      "ticker": "AMC.L",
       "name": null,
-      "entry_at": "2026-12-13T07:30:35.304963+00:00",
-      "opened_at": "2026-12-13T07:30:35.304963+00:00",
-      "days_since_entry": 6,
+      "entry_at": "2026-12-20T08:33:33.878531+00:00",
+      "opened_at": "2026-12-20T08:33:33.878531+00:00",
+      "days_since_entry": 0,
       "charts": {
         "pit": {
-          "start": "2026-06-16",
-          "end": "2026-12-13",
+          "start": "2026-06-23",
+          "end": "2026-12-20",
           "days_before": 180,
           "days_after": 0,
           "blind_clip_at": "entry",
           "forbidden_forward_path": true,
-          "asof": "2026-12-13"
+          "asof": "2026-12-20"
         }
       },
       "population": "sealed_just_bought",
@@ -1486,8 +137,8 @@
       },
       "buy_reason": "Entered buy-tier (new cross)",
       "decision_reasons_join_ok": true,
-      "framing": "[N200] AO.L · bought 2026-12-13\nStage: entry_blind (blind entry critique)\nBought because: Entered buy-tier (new cross)\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for AO.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
+      "framing": "[N200] AMC.L · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Entered buy-tier (new cross)\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for AMC.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
       "learning_points": [
         "No post-fill path or realized % on this card — keep critique entry-lens only.",
         "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
@@ -1518,8 +169,8 @@
             "tone": "info",
             "cite": "lens=entry_blind",
             "influences_live": false,
-            "t0": "2026-12-06",
-            "t1": "2026-12-13",
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
             "anchor": "entry_price"
           },
           {
@@ -1534,7 +185,7 @@
             "tone": "info",
             "cite": "support_context",
             "influences_live": false,
-            "t1": "2026-12-13",
+            "t1": "2026-12-20",
             "ref": "entry"
           },
           {
@@ -1549,8 +200,8 @@
             "tone": "info",
             "cite": "ma_context",
             "influences_live": false,
-            "t0": "2026-12-13",
-            "t1": "2026-12-13",
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
             "ref": "entry"
           }
         ]
@@ -1559,7 +210,7 @@
         {
           "role": "factory",
           "kind": "initial_opinion",
-          "text": "Blind entry critique for AO.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
+          "text": "Blind entry critique for AMC.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
           "learning_points": [
             "No post-fill path or realized % on this card — keep critique entry-lens only.",
             "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
@@ -1580,8 +231,8 @@
                 "tone": "info",
                 "cite": "lens=entry_blind",
                 "influences_live": false,
-                "t0": "2026-12-06",
-                "t1": "2026-12-13",
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
                 "anchor": "entry_price"
               },
               {
@@ -1596,7 +247,7 @@
                 "tone": "info",
                 "cite": "support_context",
                 "influences_live": false,
-                "t1": "2026-12-13",
+                "t1": "2026-12-20",
                 "ref": "entry"
               },
               {
@@ -1611,8 +262,8 @@
                 "tone": "info",
                 "cite": "ma_context",
                 "influences_live": false,
-                "t0": "2026-12-13",
-                "t1": "2026-12-13",
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
                 "ref": "entry"
               }
             ]
@@ -1627,93 +278,93 @@
           "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
           "lens_side": "entry",
           "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.033962+00:00",
+          "at": "2026-12-21T04:58:55.429550+00:00",
           "influences_live": false
         }
       ],
       "entry_news_polarity": {
         "label": "mixed_or_unclear",
-        "asof": "2026-12-13",
-        "window_start": "2026-09-14",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
         "join_ok": true,
         "influences_live": false,
         "source": "lexicon_journal_v0",
         "cites": [
           {
             "kind": "headline",
-            "ticker": "AO.L",
-            "published_at": "2026-10-23T19:31:08+00:00",
-            "article_id": "fda33af473a96fbe",
+            "ticker": "AMC.L",
+            "published_at": "2026-12-19T10:14:29+00:00",
+            "article_id": "aa902b53a0b73cb4",
             "event_id": null,
-            "title": "AO WORLD PLC (AO.) Equity Price and Quote - London Stock Exchange",
+            "title": "AMC Entertainment Holdings, Inc. (AMC) stock price, news, quote and history - Yahoo Finance UK",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
-            "age_days": 51,
-            "freshness": "stale"
-          },
-          {
-            "kind": "lexicon",
-            "ticker": "AO.L",
-            "published_at": "2026-10-19T07:20:00+00:00",
-            "article_id": "a103294b6a6e7f7f",
-            "event_id": "daf13869c9e404cd",
-            "title": "Stifel cuts AO Smith stock rating on steel costs, China concerns - Investing.com UK",
-            "event_type": null,
-            "phrase": "steel",
-            "lexicon_status": "watch",
-            "valence_hint": null,
-            "age_days": 55,
-            "freshness": "stale"
+            "age_days": 1,
+            "freshness": "recent"
           },
           {
             "kind": "headline",
-            "ticker": "AO.L",
-            "published_at": "2026-10-12T07:00:00+00:00",
-            "article_id": "f02662d1af991aa8",
+            "ticker": "AMC.L",
+            "published_at": "2026-12-19T04:42:49+00:00",
+            "article_id": "3a259164e3a88c88",
             "event_id": null,
-            "title": "Stifel reiterates Buy on AO Smith stock, cites water heater data - Investing.com UK",
+            "title": "AMC Dec 2026 6.000 put (AMC261231P00006000) interactive stock chart - Yahoo Finance UK",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
-            "age_days": 62,
-            "freshness": "stale"
+            "age_days": 1,
+            "freshness": "recent"
           },
           {
             "kind": "headline",
-            "ticker": "AO.L",
-            "published_at": "2026-10-06T07:00:00+00:00",
-            "article_id": "4597c843a85c68f6",
+            "ticker": "AMC.L",
+            "published_at": "2026-12-18T20:48:09+00:00",
+            "article_id": "bd1cccb241c37a9a",
             "event_id": null,
-            "title": "Why Is AO World (LSE:AO) Stock Catching Attention Today After Its Latest Trading Statement? - Kalkine Media",
+            "title": "AMC Jan 2027 6.000 call (AMC270108C00006000) interactive stock chart - Yahoo Finance UK",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
-            "age_days": 68,
-            "freshness": "stale"
+            "age_days": 2,
+            "freshness": "recent"
           },
           {
             "kind": "headline",
-            "ticker": "AO.L",
-            "published_at": "2026-10-02T16:19:05+00:00",
-            "article_id": "08d72dab0de8f132",
+            "ticker": "AMC.L",
+            "published_at": "2026-12-18T19:44:58+00:00",
+            "article_id": "b35415c64e83245d",
             "event_id": null,
-            "title": "AO World: high quality and a modest valuation - stockopedia.com",
+            "title": "AMC Jan 2027 6.000 call (AMC270129C00006000) interactive stock chart - Yahoo Finance UK",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
-            "age_days": 72,
-            "freshness": "stale"
+            "age_days": 2,
+            "freshness": "recent"
+          },
+          {
+            "kind": "headline",
+            "ticker": "AMC.L",
+            "published_at": "2026-12-18T19:12:31+00:00",
+            "article_id": "9fd71f85ae740e44",
+            "event_id": null,
+            "title": "AMC Dec 2026 2.000 put (AMC261224P00002000) interactive stock chart - Yahoo Finance UK",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 2,
+            "freshness": "recent"
           }
         ],
         "counts": {
-          "articles_pit": 16,
+          "articles_pit": 28,
           "journal_hits": 0,
-          "lexicon_hits": 1,
+          "lexicon_hits": 0,
           "structural_hints": 0,
           "improvement_hints": 0
         }
@@ -1726,30 +377,30 @@
       }
     },
     {
-      "review_id": "cbfacea4c3868cf0725a",
-      "review_fingerprint": "cbfacea4c3868cf0725a",
-      "family_id": "n200|CCC.L|2026-12-13",
-      "episode_key": "n200|CCC.L|2026-12-13",
+      "review_id": "4f917e575b8465126689",
+      "review_fingerprint": "4f917e575b8465126689",
+      "family_id": "n200|BME.L|2026-12-20",
+      "episode_key": "n200|BME.L|2026-12-20",
       "stage": "entry_blind",
       "tag": "new",
       "book_id": "n200",
       "book_tag": "N200",
       "model_id": "n200",
       "registration_id": "strand-b-plain-value-tech-timing-v0",
-      "ticker": "CCC.L",
+      "ticker": "BME.L",
       "name": null,
-      "entry_at": "2026-12-13T07:30:35.304963+00:00",
-      "opened_at": "2026-12-13T07:30:35.304963+00:00",
-      "days_since_entry": 6,
+      "entry_at": "2026-12-20T08:33:33.878531+00:00",
+      "opened_at": "2026-12-20T08:33:33.878531+00:00",
+      "days_since_entry": 0,
       "charts": {
         "pit": {
-          "start": "2026-06-16",
-          "end": "2026-12-13",
+          "start": "2026-06-23",
+          "end": "2026-12-20",
           "days_before": 180,
           "days_after": 0,
           "blind_clip_at": "entry",
           "forbidden_forward_path": true,
-          "asof": "2026-12-13"
+          "asof": "2026-12-20"
         }
       },
       "population": "sealed_just_bought",
@@ -1770,8 +421,8 @@
       },
       "buy_reason": "Entered buy-tier (new cross)",
       "decision_reasons_join_ok": true,
-      "framing": "[N200] CCC.L · bought 2026-12-13\nStage: entry_blind (blind entry critique)\nBought because: Entered buy-tier (new cross)\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for CCC.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
+      "framing": "[N200] BME.L · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Entered buy-tier (new cross)\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for BME.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
       "learning_points": [
         "No post-fill path or realized % on this card — keep critique entry-lens only.",
         "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
@@ -1802,8 +453,8 @@
             "tone": "info",
             "cite": "lens=entry_blind",
             "influences_live": false,
-            "t0": "2026-12-06",
-            "t1": "2026-12-13",
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
             "anchor": "entry_price"
           },
           {
@@ -1818,7 +469,7 @@
             "tone": "info",
             "cite": "support_context",
             "influences_live": false,
-            "t1": "2026-12-13",
+            "t1": "2026-12-20",
             "ref": "entry"
           },
           {
@@ -1833,8 +484,8 @@
             "tone": "info",
             "cite": "ma_context",
             "influences_live": false,
-            "t0": "2026-12-13",
-            "t1": "2026-12-13",
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
             "ref": "entry"
           }
         ]
@@ -1843,7 +494,7 @@
         {
           "role": "factory",
           "kind": "initial_opinion",
-          "text": "Blind entry critique for CCC.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
+          "text": "Blind entry critique for BME.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
           "learning_points": [
             "No post-fill path or realized % on this card — keep critique entry-lens only.",
             "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
@@ -1864,8 +515,8 @@
                 "tone": "info",
                 "cite": "lens=entry_blind",
                 "influences_live": false,
-                "t0": "2026-12-06",
-                "t1": "2026-12-13",
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
                 "anchor": "entry_price"
               },
               {
@@ -1880,7 +531,7 @@
                 "tone": "info",
                 "cite": "support_context",
                 "influences_live": false,
-                "t1": "2026-12-13",
+                "t1": "2026-12-20",
                 "ref": "entry"
               },
               {
@@ -1895,8 +546,8 @@
                 "tone": "info",
                 "cite": "ma_context",
                 "influences_live": false,
-                "t0": "2026-12-13",
-                "t1": "2026-12-13",
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
                 "ref": "entry"
               }
             ]
@@ -1911,91 +562,91 @@
           "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
           "lens_side": "entry",
           "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.034164+00:00",
+          "at": "2026-12-21T04:58:55.429652+00:00",
           "influences_live": false
         }
       ],
       "entry_news_polarity": {
         "label": "improvement_path",
-        "asof": "2026-12-13",
-        "window_start": "2026-09-14",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
         "join_ok": true,
         "influences_live": false,
         "source": "lexicon_journal_v0",
         "cites": [
           {
             "kind": "headline",
-            "ticker": "CCC.L",
-            "published_at": "2026-12-08T15:55:14+00:00",
-            "article_id": "3da783f5871ecd3c",
+            "ticker": "BME.L",
+            "published_at": "2026-11-26T08:00:00+00:00",
+            "article_id": "c58520b15ed525ba",
             "event_id": null,
-            "title": "CCC Intelligent Solutions Holdings Inc. (CCC) stock price, news, quote and history - Yahoo Finance UK",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 5,
-            "freshness": "recent"
-          },
-          {
-            "kind": "headline",
-            "ticker": "CCC.L",
-            "published_at": "2026-12-08T11:45:00+00:00",
-            "article_id": "865702c5286e8b72",
-            "event_id": null,
-            "title": "Profit floor lifted – Computacenter (LSE:CCC) brings its 74.6p dividend into sharper focus - kalkine.co.uk",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 5,
-            "freshness": "recent"
-          },
-          {
-            "kind": "headline",
-            "ticker": "CCC.L",
-            "published_at": "2026-12-05T21:26:07+00:00",
-            "article_id": "f48902aa9f37b8a8",
-            "event_id": null,
-            "title": "Cavotec SA (CCC.ST) stock price, news, quote and history - Yahoo Finance UK",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 8,
-            "freshness": "recent"
-          },
-          {
-            "kind": "headline",
-            "ticker": "CCC.L",
-            "published_at": "2026-11-23T15:58:00+00:00",
-            "article_id": "2c0b0ead8464e5a1",
-            "event_id": null,
-            "title": "Computacenter plc: FTSE 250 Mid Cap Value Stock in Focus as Investors Track the Next Catalyst (LSE:CCC) - kalkine.co.uk",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 20,
-            "freshness": "medium"
-          },
-          {
-            "kind": "headline",
-            "ticker": "CCC.L",
-            "published_at": "2026-11-19T15:20:00+00:00",
-            "article_id": "29a39c660953b281",
-            "event_id": null,
-            "title": "Computacenter (CCC) in Focus Today: What Is Driving the Stock and What Investors Are Watching Next? — FTSE 100, Large cap, Growth - kalkine.co.uk",
+            "title": "B&M Brings Value Retail Demand Back Into the Spotlight (FTSE 100, Large Cap Value — LSE:BME) - kalkine.co.uk",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
             "age_days": 24,
             "freshness": "medium"
+          },
+          {
+            "kind": "headline",
+            "ticker": "BME.L",
+            "published_at": "2026-11-23T12:05:00+00:00",
+            "article_id": "657103f3d4562327",
+            "event_id": null,
+            "title": "LSE:BME Large Cap Value Dividend Stock: The Key Tests for Sustainable Shareholder Returns - kalkine.co.uk",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 27,
+            "freshness": "medium"
+          },
+          {
+            "kind": "headline",
+            "ticker": "BME.L",
+            "published_at": "2026-11-19T08:00:00+00:00",
+            "article_id": "451d045efc1ed07a",
+            "event_id": null,
+            "title": "B&M European Value Retail (LSE:BME) Stock Forecast & Analyst Predictions - Simply Wall St",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 31,
+            "freshness": "medium"
+          },
+          {
+            "kind": "headline",
+            "ticker": "BME.L",
+            "published_at": "2026-11-19T08:00:00+00:00",
+            "article_id": "495885a5307cf31d",
+            "event_id": null,
+            "title": "Iberdrola (BME:IBE) Stock Forecast & Analyst Predictions - Simply Wall St",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 31,
+            "freshness": "medium"
+          },
+          {
+            "kind": "headline_phrase",
+            "ticker": "BME.L",
+            "published_at": "2026-11-18T07:35:00+00:00",
+            "article_id": "c6088bbab99ed71e",
+            "event_id": "82e10955cbedc185",
+            "title": "Why Is B&M European Value Retail (LSE:BME) Stock Surging After Its UK Sales Recovery This Week? - Kalkine Media",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": "improvement_path",
+            "age_days": 32,
+            "freshness": "medium"
           }
         ],
         "counts": {
-          "articles_pit": 36,
+          "articles_pit": 21,
           "journal_hits": 0,
           "lexicon_hits": 0,
           "structural_hints": 0,
@@ -2010,30 +661,30 @@
       }
     },
     {
-      "review_id": "953f02de5de819b97873",
-      "review_fingerprint": "953f02de5de819b97873",
-      "family_id": "n200|HIK.L|2026-12-13",
-      "episode_key": "n200|HIK.L|2026-12-13",
+      "review_id": "bcd7bf0b8d11a7b1e20f",
+      "review_fingerprint": "bcd7bf0b8d11a7b1e20f",
+      "family_id": "n200|RIO.L|2026-12-20",
+      "episode_key": "n200|RIO.L|2026-12-20",
       "stage": "entry_blind",
       "tag": "new",
       "book_id": "n200",
       "book_tag": "N200",
       "model_id": "n200",
       "registration_id": "strand-b-plain-value-tech-timing-v0",
-      "ticker": "HIK.L",
+      "ticker": "RIO.L",
       "name": null,
-      "entry_at": "2026-12-13T07:30:35.304963+00:00",
-      "opened_at": "2026-12-13T07:30:35.304963+00:00",
-      "days_since_entry": 6,
+      "entry_at": "2026-12-20T08:33:33.878531+00:00",
+      "opened_at": "2026-12-20T08:33:33.878531+00:00",
+      "days_since_entry": 0,
       "charts": {
         "pit": {
-          "start": "2026-06-16",
-          "end": "2026-12-13",
+          "start": "2026-06-23",
+          "end": "2026-12-20",
           "days_before": 180,
           "days_after": 0,
           "blind_clip_at": "entry",
           "forbidden_forward_path": true,
-          "asof": "2026-12-13"
+          "asof": "2026-12-20"
         }
       },
       "population": "sealed_just_bought",
@@ -2054,8 +705,8 @@
       },
       "buy_reason": "Entered buy-tier (new cross)",
       "decision_reasons_join_ok": true,
-      "framing": "[N200] HIK.L · bought 2026-12-13\nStage: entry_blind (blind entry critique)\nBought because: Entered buy-tier (new cross)\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for HIK.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
+      "framing": "[N200] RIO.L · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Entered buy-tier (new cross)\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for RIO.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
       "learning_points": [
         "No post-fill path or realized % on this card — keep critique entry-lens only.",
         "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
@@ -2086,8 +737,8 @@
             "tone": "info",
             "cite": "lens=entry_blind",
             "influences_live": false,
-            "t0": "2026-12-06",
-            "t1": "2026-12-13",
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
             "anchor": "entry_price"
           },
           {
@@ -2102,7 +753,7 @@
             "tone": "info",
             "cite": "support_context",
             "influences_live": false,
-            "t1": "2026-12-13",
+            "t1": "2026-12-20",
             "ref": "entry"
           },
           {
@@ -2117,8 +768,8 @@
             "tone": "info",
             "cite": "ma_context",
             "influences_live": false,
-            "t0": "2026-12-13",
-            "t1": "2026-12-13",
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
             "ref": "entry"
           }
         ]
@@ -2127,7 +778,7 @@
         {
           "role": "factory",
           "kind": "initial_opinion",
-          "text": "Blind entry critique for HIK.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
+          "text": "Blind entry critique for RIO.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
           "learning_points": [
             "No post-fill path or realized % on this card — keep critique entry-lens only.",
             "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
@@ -2148,8 +799,8 @@
                 "tone": "info",
                 "cite": "lens=entry_blind",
                 "influences_live": false,
-                "t0": "2026-12-06",
-                "t1": "2026-12-13",
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
                 "anchor": "entry_price"
               },
               {
@@ -2164,7 +815,7 @@
                 "tone": "info",
                 "cite": "support_context",
                 "influences_live": false,
-                "t1": "2026-12-13",
+                "t1": "2026-12-20",
                 "ref": "entry"
               },
               {
@@ -2179,8 +830,8 @@
                 "tone": "info",
                 "cite": "ma_context",
                 "influences_live": false,
-                "t0": "2026-12-13",
-                "t1": "2026-12-13",
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
                 "ref": "entry"
               }
             ]
@@ -2195,92 +846,376 @@
           "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
           "lens_side": "entry",
           "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.034382+00:00",
+          "at": "2026-12-21T04:58:55.430113+00:00",
           "influences_live": false
         }
       ],
       "entry_news_polarity": {
-        "label": "improvement_path",
-        "asof": "2026-12-13",
-        "window_start": "2026-09-14",
+        "label": "mixed_or_unclear",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
         "join_ok": true,
         "influences_live": false,
         "source": "lexicon_journal_v0",
         "cites": [
           {
             "kind": "headline",
-            "ticker": "HIK.L",
-            "published_at": "2026-12-11T10:34:00+00:00",
-            "article_id": "97be6b1456d4e36b",
+            "ticker": "RIO.L",
+            "published_at": "2026-12-14T07:33:00Z",
+            "article_id": "37d61d66-89c0-3829-b014-7784051bdeb8",
             "event_id": null,
-            "title": "Hikma Pharmaceuticals (LSE:HIK) Rebounds As Branded Strength Offsets An Injectables Slowdown - Kalkine Media",
+            "title": "Rio Tinto unveils $12bn capital release plan to accelerate copper growth",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
-            "age_days": 2,
+            "age_days": 6,
             "freshness": "recent"
           },
           {
             "kind": "headline",
-            "ticker": "HIK.L",
-            "published_at": "2026-12-11T09:23:00+00:00",
-            "article_id": "47cf633606cf2be4",
+            "ticker": "RIO.L",
+            "published_at": "2026-12-14T06:46:00Z",
+            "article_id": "ebd1231e-17f1-3f57-a1b3-529b4051e2e9",
             "event_id": null,
-            "title": "What Investors in Hikma Pharmaceuticals (LSE:HIK) Should Know After Its Revised Guidance - kalkine.co.uk",
+            "title": "Rio Tinto Expects Higher Output of Iron Ore, Copper in 2027",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
-            "age_days": 2,
+            "age_days": 6,
             "freshness": "recent"
           },
           {
             "kind": "headline",
-            "ticker": "HIK.L",
-            "published_at": "2026-12-10T17:20:00+00:00",
-            "article_id": "8345144b3d23e19a",
+            "ticker": "RIO.L",
+            "published_at": "2026-12-14T06:05:11Z",
+            "article_id": "9f28e245-8cab-30c3-b01e-c0ff095fbcd9",
             "event_id": null,
-            "title": "Hikma Pharmaceuticals (LSE:HIK) Leans On Branded Strength As Injectables Cool - Kalkine Media",
+            "title": "What Is Rio Tinto Group (LSE:RIO) Doing With $2.75 Billion And Kennecott?",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
-            "age_days": 3,
+            "age_days": 6,
             "freshness": "recent"
           },
           {
             "kind": "headline",
-            "ticker": "HIK.L",
-            "published_at": "2026-12-08T09:42:00+00:00",
-            "article_id": "c6c6996b79a7c5d3",
+            "ticker": "RIO.L",
+            "published_at": "2026-12-13T17:12:21Z",
+            "article_id": "14a81f6f-9c9a-32ae-8ab7-4b8b3cf3040d",
             "event_id": null,
-            "title": "Ownership disclosure Reframes the Current Narrative at Hikma Pharmaceuticals (LSE:HIK) - Kalkine Media",
+            "title": "Franco-Nevada Bets $2.75 Billion on Rio Tinto's Utah Silver Stream",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
-            "age_days": 5,
+            "age_days": 7,
             "freshness": "recent"
           },
           {
             "kind": "headline",
-            "ticker": "HIK.L",
-            "published_at": "2026-12-04T11:37:00+00:00",
-            "article_id": "20ae5a1ab8dad9f6",
+            "ticker": "RIO.L",
+            "published_at": "2026-12-10T14:30:00Z",
+            "article_id": "1f23fcb2-d983-3b32-b321-9b306b5e49f7",
             "event_id": null,
-            "title": "Can Hikma Pharmaceuticals (LSE:HIK) Hold Interest This Week As A New Director Joins The Board? - Kalkine Media",
+            "title": "Rio Tinto’s $2.75bn stream deal draws Citi on silver, Deutsche Bank on cash",
             "event_type": null,
             "phrase": null,
             "lexicon_status": null,
             "valence_hint": null,
-            "age_days": 9,
+            "age_days": 10,
             "freshness": "recent"
           }
         ],
         "counts": {
-          "articles_pit": 91,
+          "articles_pit": 89,
           "journal_hits": 1,
+          "lexicon_hits": 2,
+          "structural_hints": 1,
+          "improvement_hints": 3
+        }
+      },
+      "parallel_timing_lenses": {
+        "present": false,
+        "influences_live": false,
+        "observe_only": true,
+        "ops_doc": "docs/ops/parallel-timing-lenses.md"
+      }
+    },
+    {
+      "review_id": "9fe5c20a89486dd32518",
+      "review_fingerprint": "9fe5c20a89486dd32518",
+      "family_id": "n200|RNK.L|2026-12-20",
+      "episode_key": "n200|RNK.L|2026-12-20",
+      "stage": "entry_blind",
+      "tag": "new",
+      "book_id": "n200",
+      "book_tag": "N200",
+      "model_id": "n200",
+      "registration_id": "strand-b-plain-value-tech-timing-v0",
+      "ticker": "RNK.L",
+      "name": null,
+      "entry_at": "2026-12-20T08:33:33.878531+00:00",
+      "opened_at": "2026-12-20T08:33:33.878531+00:00",
+      "days_since_entry": 0,
+      "charts": {
+        "pit": {
+          "start": "2026-06-23",
+          "end": "2026-12-20",
+          "days_before": 180,
+          "days_after": 0,
+          "blind_clip_at": "entry",
+          "forbidden_forward_path": true,
+          "asof": "2026-12-20"
+        }
+      },
+      "population": "sealed_just_bought",
+      "package": "M",
+      "influences_live": false,
+      "observe_only": true,
+      "outcome_fields_stripped": true,
+      "phase_clock": "entry_run_at",
+      "entry_reason": "enter_buy_tier",
+      "buy_decision": {
+        "side": "buy",
+        "code": "enter_buy_tier",
+        "label": "Entered buy-tier (new cross)",
+        "source": "episode.entry_reason",
+        "join_ok": true,
+        "structured": {},
+        "influences_live": false
+      },
+      "buy_reason": "Entered buy-tier (new cross)",
+      "decision_reasons_join_ok": true,
+      "framing": "[N200] RNK.L · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Entered buy-tier (new cross)\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for RNK.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
+      "learning_points": [
+        "No post-fill path or realized % on this card — keep critique entry-lens only.",
+        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+      ],
+      "buy_strengths": [
+        "Buy decision is joinable: Entered buy-tier (new cross) — ground comments on that trail.",
+        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+      ],
+      "buy_weaknesses": [
+        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+      ],
+      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+      "lens_side": "entry",
+      "opinion_source": "deterministic_entry_blind_v0",
+      "chart_annotations": {
+        "schema_version": 1,
+        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+        "marks": [
+          {
+            "id": "entry_quality_band",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry quality — judge vs PIT range / thesis",
+            "tone": "info",
+            "cite": "lens=entry_blind",
+            "influences_live": false,
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs visible range (client %ile)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "t1": "2026-12-20",
+            "ref": "entry"
+          },
+          {
+            "id": "entry_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
+            "ref": "entry"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "Blind entry critique for RNK.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
+          "learning_points": [
+            "No post-fill path or realized % on this card — keep critique entry-lens only.",
+            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+            "marks": [
+              {
+                "id": "entry_quality_band",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry quality — judge vs PIT range / thesis",
+                "tone": "info",
+                "cite": "lens=entry_blind",
+                "influences_live": false,
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs visible range (client %ile)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "t1": "2026-12-20",
+                "ref": "entry"
+              },
+              {
+                "id": "entry_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
+                "ref": "entry"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Entered buy-tier (new cross) — ground comments on that trail.",
+            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+          ],
+          "buy_weaknesses": [
+            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+          ],
+          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+          "lens_side": "entry",
+          "source": "deterministic_entry_blind_v0",
+          "at": "2026-12-21T04:58:55.430155+00:00",
+          "influences_live": false
+        }
+      ],
+      "entry_news_polarity": {
+        "label": "improvement_path",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
+        "join_ok": true,
+        "influences_live": false,
+        "source": "lexicon_journal_v0",
+        "cites": [
+          {
+            "kind": "headline",
+            "ticker": "RNK.L",
+            "published_at": "2026-11-05T05:54:00+00:00",
+            "article_id": "dbbe13c4975516f1",
+            "event_id": null,
+            "title": "What Matters Next for Rank Group (LSE:RNK)? - Kalkine Media",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 45,
+            "freshness": "medium"
+          },
+          {
+            "kind": "headline",
+            "ticker": "RNK.L",
+            "published_at": "2026-10-29T10:56:01Z",
+            "article_id": "b19f2e8b-9d68-302c-a87a-9649e3125cae",
+            "event_id": null,
+            "title": "Rank shares slip 3% as UK machine games duty rise to cost £9 mln a year",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 52,
+            "freshness": "stale"
+          },
+          {
+            "kind": "headline",
+            "ticker": "RNK.L",
+            "published_at": "2026-10-23T18:32:52+00:00",
+            "article_id": "6d5d4fef8e7fc250",
+            "event_id": null,
+            "title": "RANK GROUP PLC (RNK) Equity Price and Quote - London Stock Exchange",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 58,
+            "freshness": "stale"
+          },
+          {
+            "kind": "headline",
+            "ticker": "RNK.L",
+            "published_at": "2026-10-20T12:26:00+00:00",
+            "article_id": "ff2672cf08ad6649",
+            "event_id": null,
+            "title": "Rank (LSE:RNK) Grows Despite Duty Fears Below the FTSE 100 - Kalkine Media",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 61,
+            "freshness": "stale"
+          },
+          {
+            "kind": "headline",
+            "ticker": "RNK.L",
+            "published_at": "2026-10-15T06:02:38+00:00",
+            "article_id": "fd47be8382bc9298",
+            "event_id": null,
+            "title": "Earnings Flash (RNK.L) Rank Group PLC Reports Fiscal Q1 Revenue GBP216.1M - www.marketscreener.com",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 66,
+            "freshness": "stale"
+          }
+        ],
+        "counts": {
+          "articles_pit": 9,
+          "journal_hits": 0,
           "lexicon_hits": 0,
           "structural_hints": 0,
           "improvement_hints": 1
@@ -2291,616 +1226,48 @@
         "influences_live": false,
         "observe_only": true,
         "ops_doc": "docs/ops/parallel-timing-lenses.md",
-        "candidate_id": "ptl_9f041f8b2d9edd5d",
-        "favourite_lens_id": "buy_news_improve_path",
-        "favourite_entry_at": "2026-08-02",
+        "candidate_id": "ptl_c46b4c2cecbd45a3",
+        "favourite_lens_id": "buy_cheap_trend_confirm",
+        "favourite_entry_at": "2026-09-12",
         "lens_statuses": {
-          "buy_support_bounce": "looking",
-          "buy_news_improve_path": "entered",
-          "buy_cheap_trend_confirm": "looking"
+          "buy_support_bounce": "abandoned",
+          "buy_news_improve_path": "abandoned",
+          "buy_cheap_trend_confirm": "entered"
         },
         "concurrence_count": 1,
         "concurrence_lens_ids": [
-          "buy_news_improve_path"
+          "buy_cheap_trend_confirm"
         ],
-        "looking_n": 2,
+        "looking_n": 0,
         "entered_n": 1,
-        "abandoned_n": 0
+        "abandoned_n": 2
       }
     },
     {
-      "review_id": "0a4e9fc701f9bde813fc",
-      "review_fingerprint": "0a4e9fc701f9bde813fc",
-      "family_id": "n200|SSPG.L|2026-12-13",
-      "episode_key": "n200|SSPG.L|2026-12-13",
+      "review_id": "275f155253bf0593b10b",
+      "review_fingerprint": "275f155253bf0593b10b",
+      "family_id": "n210|CURY.L|2026-12-20",
+      "episode_key": "n210|CURY.L|2026-12-20",
       "stage": "entry_blind",
       "tag": "new",
-      "book_id": "n200",
-      "book_tag": "N200",
-      "model_id": "n200",
-      "registration_id": "strand-b-plain-value-tech-timing-v0",
-      "ticker": "SSPG.L",
+      "book_id": "n210",
+      "book_tag": "N210",
+      "model_id": "n210",
+      "registration_id": "strand-e-ai-judgment-fixed-stake-v0",
+      "ticker": "CURY.L",
       "name": null,
-      "entry_at": "2026-12-13T07:30:35.304963+00:00",
-      "opened_at": "2026-12-13T07:30:35.304963+00:00",
-      "days_since_entry": 6,
+      "entry_at": "2026-12-20T08:33:33.878531+00:00",
+      "opened_at": "2026-12-20T08:33:33.878531+00:00",
+      "days_since_entry": 0,
       "charts": {
         "pit": {
-          "start": "2026-06-16",
-          "end": "2026-12-13",
+          "start": "2026-06-23",
+          "end": "2026-12-20",
           "days_before": 180,
           "days_after": 0,
           "blind_clip_at": "entry",
           "forbidden_forward_path": true,
-          "asof": "2026-12-13"
-        }
-      },
-      "population": "sealed_just_bought",
-      "package": "M",
-      "influences_live": false,
-      "observe_only": true,
-      "outcome_fields_stripped": true,
-      "phase_clock": "entry_run_at",
-      "entry_reason": "enter_buy_tier",
-      "buy_decision": {
-        "side": "buy",
-        "code": "enter_buy_tier",
-        "label": "Entered buy-tier (new cross)",
-        "source": "episode.entry_reason",
-        "join_ok": true,
-        "structured": {},
-        "influences_live": false
-      },
-      "buy_reason": "Entered buy-tier (new cross)",
-      "decision_reasons_join_ok": true,
-      "framing": "[N200] SSPG.L · bought 2026-12-13\nStage: entry_blind (blind entry critique)\nBought because: Entered buy-tier (new cross)\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for SSPG.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
-      "learning_points": [
-        "No post-fill path or realized % on this card — keep critique entry-lens only.",
-        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-      ],
-      "buy_strengths": [
-        "Buy decision is joinable: Entered buy-tier (new cross) — ground comments on that trail.",
-        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-      ],
-      "buy_weaknesses": [
-        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-      ],
-      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-      "lens_side": "entry",
-      "opinion_source": "deterministic_entry_blind_v0",
-      "chart_annotations": {
-        "schema_version": 1,
-        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-        "marks": [
-          {
-            "id": "entry_quality_band",
-            "pattern": "entry_quality",
-            "type": "entry_band",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry quality — judge vs PIT range / thesis",
-            "tone": "info",
-            "cite": "lens=entry_blind",
-            "influences_live": false,
-            "t0": "2026-12-06",
-            "t1": "2026-12-13",
-            "anchor": "entry_price"
-          },
-          {
-            "id": "entry_range_ref",
-            "pattern": "support_context",
-            "type": "range_ref",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs visible range (client %ile)",
-            "tone": "info",
-            "cite": "support_context",
-            "influences_live": false,
-            "t1": "2026-12-13",
-            "ref": "entry"
-          },
-          {
-            "id": "entry_ma_context",
-            "pattern": "ma_context",
-            "type": "ma_context",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs SMA50/200",
-            "tone": "info",
-            "cite": "ma_context",
-            "influences_live": false,
-            "t0": "2026-12-13",
-            "t1": "2026-12-13",
-            "ref": "entry"
-          }
-        ]
-      },
-      "dialogue": [
-        {
-          "role": "factory",
-          "kind": "initial_opinion",
-          "text": "Blind entry critique for SSPG.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
-          "learning_points": [
-            "No post-fill path or realized % on this card — keep critique entry-lens only.",
-            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-          ],
-          "chart_annotations": {
-            "schema_version": 1,
-            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-            "marks": [
-              {
-                "id": "entry_quality_band",
-                "pattern": "entry_quality",
-                "type": "entry_band",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry quality — judge vs PIT range / thesis",
-                "tone": "info",
-                "cite": "lens=entry_blind",
-                "influences_live": false,
-                "t0": "2026-12-06",
-                "t1": "2026-12-13",
-                "anchor": "entry_price"
-              },
-              {
-                "id": "entry_range_ref",
-                "pattern": "support_context",
-                "type": "range_ref",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs visible range (client %ile)",
-                "tone": "info",
-                "cite": "support_context",
-                "influences_live": false,
-                "t1": "2026-12-13",
-                "ref": "entry"
-              },
-              {
-                "id": "entry_ma_context",
-                "pattern": "ma_context",
-                "type": "ma_context",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs SMA50/200",
-                "tone": "info",
-                "cite": "ma_context",
-                "influences_live": false,
-                "t0": "2026-12-13",
-                "t1": "2026-12-13",
-                "ref": "entry"
-              }
-            ]
-          },
-          "buy_strengths": [
-            "Buy decision is joinable: Entered buy-tier (new cross) — ground comments on that trail.",
-            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-          ],
-          "buy_weaknesses": [
-            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-          ],
-          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-          "lens_side": "entry",
-          "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.034642+00:00",
-          "influences_live": false
-        }
-      ],
-      "entry_news_polarity": {
-        "label": "structural_negative",
-        "asof": "2026-12-13",
-        "window_start": "2026-09-14",
-        "join_ok": true,
-        "influences_live": false,
-        "source": "lexicon_journal_v0",
-        "cites": [
-          {
-            "kind": "headline",
-            "ticker": "SSPG.L",
-            "published_at": "2026-12-12T06:26:24+00:00",
-            "article_id": "1f184cb71f39bea9",
-            "event_id": null,
-            "title": "SSP Group plc (SSPG.L) stock price, news, quote and history - Yahoo Finance UK",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 1,
-            "freshness": "recent"
-          },
-          {
-            "kind": "headline",
-            "ticker": "SSPG.L",
-            "published_at": "2026-12-11T13:25:00+00:00",
-            "article_id": "91f79dd73caf74ca",
-            "event_id": null,
-            "title": "Why SSP Group (LSE:SSPG) Faces a Change of Leader Following a 22% Earnings Rise - kalkine.co.uk",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 2,
-            "freshness": "recent"
-          },
-          {
-            "kind": "journal",
-            "ticker": "SSPG.L",
-            "published_at": "2026-12-11T09:10:51Z",
-            "article_id": "b511ff55-f8de-32c3-89ed-b26b2cd0c331",
-            "event_id": "28fbbbc2de0dc400",
-            "title": "Results And CEO Exit Might Change The Case For Investing In SSP Group (LSE:SSPG)",
-            "event_type": "leadership",
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": "structural_negative",
-            "age_days": 2,
-            "freshness": "recent"
-          },
-          {
-            "kind": "headline",
-            "ticker": "SSPG.L",
-            "published_at": "2026-12-11T08:00:00+00:00",
-            "article_id": "48c544c9c062d173",
-            "event_id": null,
-            "title": "Top SSP Group (SSPG) Competitors 2026 - MarketBeat",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 2,
-            "freshness": "recent"
-          },
-          {
-            "kind": "headline",
-            "ticker": "SSPG.L",
-            "published_at": "2026-12-10T13:32:00+00:00",
-            "article_id": "05bdd62d43e8ac7e",
-            "event_id": null,
-            "title": "Behind the numbers at SSP Group (LSE:SSPG): 22% EPS growth and a chief executive exit - kalkine.co.uk",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 3,
-            "freshness": "recent"
-          }
-        ],
-        "counts": {
-          "articles_pit": 40,
-          "journal_hits": 1,
-          "lexicon_hits": 0,
-          "structural_hints": 1,
-          "improvement_hints": 0
-        }
-      },
-      "parallel_timing_lenses": {
-        "present": false,
-        "influences_live": false,
-        "observe_only": true,
-        "ops_doc": "docs/ops/parallel-timing-lenses.md"
-      }
-    },
-    {
-      "review_id": "4bfc1733f94637437410",
-      "review_fingerprint": "4bfc1733f94637437410",
-      "family_id": "n200|VLX.L|2026-12-13",
-      "episode_key": "n200|VLX.L|2026-12-13",
-      "stage": "entry_blind",
-      "tag": "new",
-      "book_id": "n200",
-      "book_tag": "N200",
-      "model_id": "n200",
-      "registration_id": "strand-b-plain-value-tech-timing-v0",
-      "ticker": "VLX.L",
-      "name": null,
-      "entry_at": "2026-12-13T07:30:35.304963+00:00",
-      "opened_at": "2026-12-13T07:30:35.304963+00:00",
-      "days_since_entry": 6,
-      "charts": {
-        "pit": {
-          "start": "2026-06-16",
-          "end": "2026-12-13",
-          "days_before": 180,
-          "days_after": 0,
-          "blind_clip_at": "entry",
-          "forbidden_forward_path": true,
-          "asof": "2026-12-13"
-        }
-      },
-      "population": "sealed_just_bought",
-      "package": "M",
-      "influences_live": false,
-      "observe_only": true,
-      "outcome_fields_stripped": true,
-      "phase_clock": "entry_run_at",
-      "entry_reason": "enter_buy_tier",
-      "buy_decision": {
-        "side": "buy",
-        "code": "enter_buy_tier",
-        "label": "Entered buy-tier (new cross)",
-        "source": "episode.entry_reason",
-        "join_ok": true,
-        "structured": {},
-        "influences_live": false
-      },
-      "buy_reason": "Entered buy-tier (new cross)",
-      "decision_reasons_join_ok": true,
-      "framing": "[N200] VLX.L · bought 2026-12-13\nStage: entry_blind (blind entry critique)\nBought because: Entered buy-tier (new cross)\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for VLX.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
-      "learning_points": [
-        "No post-fill path or realized % on this card — keep critique entry-lens only.",
-        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-      ],
-      "buy_strengths": [
-        "Buy decision is joinable: Entered buy-tier (new cross) — ground comments on that trail.",
-        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-      ],
-      "buy_weaknesses": [
-        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-      ],
-      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-      "lens_side": "entry",
-      "opinion_source": "deterministic_entry_blind_v0",
-      "chart_annotations": {
-        "schema_version": 1,
-        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-        "marks": [
-          {
-            "id": "entry_quality_band",
-            "pattern": "entry_quality",
-            "type": "entry_band",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry quality — judge vs PIT range / thesis",
-            "tone": "info",
-            "cite": "lens=entry_blind",
-            "influences_live": false,
-            "t0": "2026-12-06",
-            "t1": "2026-12-13",
-            "anchor": "entry_price"
-          },
-          {
-            "id": "entry_range_ref",
-            "pattern": "support_context",
-            "type": "range_ref",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs visible range (client %ile)",
-            "tone": "info",
-            "cite": "support_context",
-            "influences_live": false,
-            "t1": "2026-12-13",
-            "ref": "entry"
-          },
-          {
-            "id": "entry_ma_context",
-            "pattern": "ma_context",
-            "type": "ma_context",
-            "charts": [
-              "pit",
-              "episode"
-            ],
-            "label": "Entry vs SMA50/200",
-            "tone": "info",
-            "cite": "ma_context",
-            "influences_live": false,
-            "t0": "2026-12-13",
-            "t1": "2026-12-13",
-            "ref": "entry"
-          }
-        ]
-      },
-      "dialogue": [
-        {
-          "role": "factory",
-          "kind": "initial_opinion",
-          "text": "Blind entry critique for VLX.L: bought because Entered buy-tier (new cross). Judge whether the entry was sound given only information at / just after the buy.",
-          "learning_points": [
-            "No post-fill path or realized % on this card — keep critique entry-lens only.",
-            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
-          ],
-          "chart_annotations": {
-            "schema_version": 1,
-            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
-            "marks": [
-              {
-                "id": "entry_quality_band",
-                "pattern": "entry_quality",
-                "type": "entry_band",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry quality — judge vs PIT range / thesis",
-                "tone": "info",
-                "cite": "lens=entry_blind",
-                "influences_live": false,
-                "t0": "2026-12-06",
-                "t1": "2026-12-13",
-                "anchor": "entry_price"
-              },
-              {
-                "id": "entry_range_ref",
-                "pattern": "support_context",
-                "type": "range_ref",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs visible range (client %ile)",
-                "tone": "info",
-                "cite": "support_context",
-                "influences_live": false,
-                "t1": "2026-12-13",
-                "ref": "entry"
-              },
-              {
-                "id": "entry_ma_context",
-                "pattern": "ma_context",
-                "type": "ma_context",
-                "charts": [
-                  "pit",
-                  "episode"
-                ],
-                "label": "Entry vs SMA50/200",
-                "tone": "info",
-                "cite": "ma_context",
-                "influences_live": false,
-                "t0": "2026-12-13",
-                "t1": "2026-12-13",
-                "ref": "entry"
-              }
-            ]
-          },
-          "buy_strengths": [
-            "Buy decision is joinable: Entered buy-tier (new cross) — ground comments on that trail.",
-            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
-          ],
-          "buy_weaknesses": [
-            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
-          ],
-          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
-          "lens_side": "entry",
-          "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.034726+00:00",
-          "influences_live": false
-        }
-      ],
-      "entry_news_polarity": {
-        "label": "mixed_or_unclear",
-        "asof": "2026-12-13",
-        "window_start": "2026-09-14",
-        "join_ok": true,
-        "influences_live": false,
-        "source": "lexicon_journal_v0",
-        "cites": [
-          {
-            "kind": "headline",
-            "ticker": "VLX.L",
-            "published_at": "2026-12-01T07:46:00+00:00",
-            "article_id": "e4f68da354efcd65",
-            "event_id": null,
-            "title": "Volex Rebound Puts Power and Data-Transmission Demand Back in the Spotlight (LSE:VLX) - kalkine.co.uk",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 12,
-            "freshness": "recent"
-          },
-          {
-            "kind": "headline",
-            "ticker": "VLX.L",
-            "published_at": "2026-11-26T04:21:01+00:00",
-            "article_id": "f0a7279a742734f1",
-            "event_id": null,
-            "title": "Volex plc (VLX/GBX) Stock Price Prediction for 2027, 2030-2040 - Traders Union",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 17,
-            "freshness": "medium"
-          },
-          {
-            "kind": "headline",
-            "ticker": "VLX.L",
-            "published_at": "2026-11-06T08:00:00+00:00",
-            "article_id": "6874a29bd2edde2c",
-            "event_id": null,
-            "title": "The Week Ahead (9-13 Nov): AI sell off, Middle East war, KNOS, SMWH, VLX, TAM - Stockopedia",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 37,
-            "freshness": "medium"
-          },
-          {
-            "kind": "headline",
-            "ticker": "VLX.L",
-            "published_at": "2026-10-27T08:46:00+00:00",
-            "article_id": "ac66a924a145af0e",
-            "event_id": null,
-            "title": "Why Is Volex (LSE:VLX) Back In Focus This Week After Graduating From AIM To The Main Market? - Kalkine Media",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 47,
-            "freshness": "stale"
-          },
-          {
-            "kind": "headline",
-            "ticker": "VLX.L",
-            "published_at": "2026-10-23T00:59:36+00:00",
-            "article_id": "9186e38b16f34a04",
-            "event_id": null,
-            "title": "VOLEX PLC (VLX) Equity Price and Quote - London Stock Exchange",
-            "event_type": null,
-            "phrase": null,
-            "lexicon_status": null,
-            "valence_hint": null,
-            "age_days": 51,
-            "freshness": "stale"
-          }
-        ],
-        "counts": {
-          "articles_pit": 11,
-          "journal_hits": 0,
-          "lexicon_hits": 0,
-          "structural_hints": 0,
-          "improvement_hints": 0
-        }
-      },
-      "parallel_timing_lenses": {
-        "present": false,
-        "influences_live": false,
-        "observe_only": true,
-        "ops_doc": "docs/ops/parallel-timing-lenses.md"
-      }
-    },
-    {
-      "review_id": "7d3b1ad547640c600b3d",
-      "review_fingerprint": "7d3b1ad547640c600b3d",
-      "family_id": "n201|PLUS.L|2026-12-13",
-      "episode_key": "n201|PLUS.L|2026-12-13",
-      "stage": "entry_blind",
-      "tag": "new",
-      "book_id": "n201",
-      "book_tag": "N201",
-      "model_id": "n201",
-      "registration_id": "strand-c-short-horizon-value-mom-v0",
-      "ticker": "PLUS.L",
-      "name": null,
-      "entry_at": "2026-12-13T07:30:35.304963+00:00",
-      "opened_at": "2026-12-13T07:30:35.304963+00:00",
-      "days_since_entry": 6,
-      "charts": {
-        "pit": {
-          "start": "2026-06-16",
-          "end": "2026-12-13",
-          "days_before": 180,
-          "days_after": 0,
-          "blind_clip_at": "entry",
-          "forbidden_forward_path": true,
-          "asof": "2026-12-13"
+          "asof": "2026-12-20"
         }
       },
       "population": "sealed_just_bought",
@@ -2910,9 +1277,316 @@
       "outcome_fields_stripped": true,
       "phase_clock": "entry_run_at",
       "entry_detail": {
-        "earnings_yield": 0.0819672131147541,
+        "research_verdict": "accumulate",
+        "conviction_score": 0.6318,
+        "timing_signal": "neutral"
+      },
+      "buy_decision": {
+        "side": "buy",
+        "code": "ai_filters_newly_clear",
+        "label": "AI/filter gates newly cleared (entry): verdict=accumulate",
+        "source": "episode.entry_detail",
+        "join_ok": true,
+        "structured": {
+          "research_verdict": "accumulate",
+          "conviction_score": 0.6318,
+          "timing_signal": "neutral"
+        },
+        "influences_live": false
+      },
+      "buy_reason": "AI/filter gates newly cleared (entry): verdict=accumulate",
+      "decision_reasons_join_ok": false,
+      "framing": "[N210] CURY.L · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: AI/filter gates newly cleared (entry): verdict=accumulate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for CURY.L: bought because AI/filter gates newly cleared (entry): verdict=accumulate. Judge whether the entry was sound given only information at / just after the buy.",
+      "learning_points": [
+        "No post-fill path or realized % on this card — keep critique entry-lens only.",
+        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+      ],
+      "buy_strengths": [
+        "Buy decision is joinable: AI/filter gates newly cleared (entry): verdict=accumulate — ground comments on that trail.",
+        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+      ],
+      "buy_weaknesses": [
+        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+      ],
+      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+      "lens_side": "entry",
+      "opinion_source": "deterministic_entry_blind_v0",
+      "chart_annotations": {
+        "schema_version": 1,
+        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+        "marks": [
+          {
+            "id": "entry_quality_band",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry quality — judge vs PIT range / thesis",
+            "tone": "info",
+            "cite": "lens=entry_blind",
+            "influences_live": false,
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs visible range (client %ile)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "t1": "2026-12-20",
+            "ref": "entry"
+          },
+          {
+            "id": "entry_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
+            "ref": "entry"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "Blind entry critique for CURY.L: bought because AI/filter gates newly cleared (entry): verdict=accumulate. Judge whether the entry was sound given only information at / just after the buy.",
+          "learning_points": [
+            "No post-fill path or realized % on this card — keep critique entry-lens only.",
+            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+            "marks": [
+              {
+                "id": "entry_quality_band",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry quality — judge vs PIT range / thesis",
+                "tone": "info",
+                "cite": "lens=entry_blind",
+                "influences_live": false,
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs visible range (client %ile)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "t1": "2026-12-20",
+                "ref": "entry"
+              },
+              {
+                "id": "entry_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
+                "ref": "entry"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: AI/filter gates newly cleared (entry): verdict=accumulate — ground comments on that trail.",
+            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+          ],
+          "buy_weaknesses": [
+            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+          ],
+          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+          "lens_side": "entry",
+          "source": "deterministic_entry_blind_v0",
+          "at": "2026-12-21T04:58:55.430818+00:00",
+          "influences_live": false
+        }
+      ],
+      "entry_news_polarity": {
+        "label": "mixed_or_unclear",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
+        "join_ok": true,
+        "influences_live": false,
+        "source": "lexicon_journal_v0",
+        "cites": [
+          {
+            "kind": "headline",
+            "ticker": "CURY.L",
+            "published_at": "2026-12-19T02:10:11Z",
+            "article_id": "616e6051-9e59-36d0-97da-db02809f97c0",
+            "event_id": null,
+            "title": "Did Interim Dividend Just Shift Currys' (LSE:CURY) Investment Narrative?",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 1,
+            "freshness": "recent"
+          },
+          {
+            "kind": "headline",
+            "ticker": "CURY.L",
+            "published_at": "2026-12-18T09:01:00+00:00",
+            "article_id": "cce378f7b875b275",
+            "event_id": null,
+            "title": "Currys (LSE:CURY) in Focus: Higher profits and stronger cash flow in the first half as Investors Assess What's Next - kalkine.co.uk",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 2,
+            "freshness": "recent"
+          },
+          {
+            "kind": "headline",
+            "ticker": "CURY.L",
+            "published_at": "2026-12-17T14:36:00+00:00",
+            "article_id": "70de2ef2f3f6a600",
+            "event_id": null,
+            "title": "Currys (LSE:CURY): Retail Investors Track Sales Quality and Cash - kalkine.co.uk",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 3,
+            "freshness": "recent"
+          },
+          {
+            "kind": "headline",
+            "ticker": "CURY.L",
+            "published_at": "2026-12-17T11:13:09Z",
+            "article_id": "36833cee-0c92-3dd5-a056-d5b3874af4aa",
+            "event_id": null,
+            "title": "What Currys (CURY) Said on Its H1 Earnings Call",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 3,
+            "freshness": "recent"
+          },
+          {
+            "kind": "headline",
+            "ticker": "CURY.L",
+            "published_at": "2026-12-17T11:13:09+00:00",
+            "article_id": "ff2f42be160eec1e",
+            "event_id": null,
+            "title": "What Currys (CURY) Said on Its H1 Earnings Call - TradingView",
+            "event_type": null,
+            "phrase": null,
+            "lexicon_status": null,
+            "valence_hint": null,
+            "age_days": 3,
+            "freshness": "recent"
+          }
+        ],
+        "counts": {
+          "articles_pit": 39,
+          "journal_hits": 0,
+          "lexicon_hits": 0,
+          "structural_hints": 0,
+          "improvement_hints": 0
+        }
+      },
+      "parallel_timing_lenses": {
+        "present": true,
+        "influences_live": false,
+        "observe_only": true,
+        "ops_doc": "docs/ops/parallel-timing-lenses.md",
+        "candidate_id": "ptl_035f901cd71d153c",
+        "favourite_lens_id": "buy_news_improve_path",
+        "favourite_entry_at": "2026-08-04",
+        "lens_statuses": {
+          "buy_support_bounce": "abandoned",
+          "buy_news_improve_path": "entered",
+          "buy_cheap_trend_confirm": "abandoned"
+        },
+        "concurrence_count": 1,
+        "concurrence_lens_ids": [
+          "buy_news_improve_path"
+        ],
+        "looking_n": 0,
+        "entered_n": 1,
+        "abandoned_n": 2
+      }
+    },
+    {
+      "review_id": "ceffd6ace7b9bf7cd15e",
+      "review_fingerprint": "ceffd6ace7b9bf7cd15e",
+      "family_id": "n201|0316.HK|2026-12-20",
+      "episode_key": "n201|0316.HK|2026-12-20",
+      "stage": "entry_blind",
+      "tag": "new",
+      "book_id": "n201",
+      "book_tag": "N201",
+      "model_id": "n201",
+      "registration_id": "strand-c-short-horizon-value-mom-v0",
+      "ticker": "0316.HK",
+      "name": null,
+      "entry_at": "2026-12-20T06:26:38+00:00",
+      "opened_at": "2026-12-20T06:26:38+00:00",
+      "days_since_entry": 0,
+      "charts": {
+        "pit": {
+          "start": "2026-06-23",
+          "end": "2026-12-20",
+          "days_before": 180,
+          "days_after": 0,
+          "blind_clip_at": "entry",
+          "forbidden_forward_path": true,
+          "asof": "2026-12-20"
+        }
+      },
+      "population": "sealed_just_bought",
+      "package": "M",
+      "influences_live": false,
+      "observe_only": true,
+      "outcome_fields_stripped": true,
+      "phase_clock": "entry_run_at",
+      "entry_detail": {
+        "earnings_yield": 0.11038869072279092,
         "in_ey_top30_local": true,
-        "momentum_12_1": 8.986411180300635e-06,
+        "momentum_12_1": 0.27322972932845646,
         "financial_health_pass": true,
         "require_momentum": true
       },
@@ -2923,9 +1597,9 @@
         "source": "episode.entry_detail",
         "join_ok": true,
         "structured": {
-          "earnings_yield": 0.0819672131147541,
+          "earnings_yield": 0.11038869072279092,
           "in_ey_top30_local": true,
-          "momentum_12_1": 8.986411180300635e-06,
+          "momentum_12_1": 0.27322972932845646,
           "financial_health_pass": true,
           "require_momentum": true
         },
@@ -2933,8 +1607,8 @@
       },
       "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, mom>0",
       "decision_reasons_join_ok": false,
-      "framing": "[N201] PLUS.L · bought 2026-12-13\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, mom>0\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
-      "llm_opinion": "Blind entry critique for PLUS.L: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
+      "framing": "[N201] 0316.HK · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, mom>0\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for 0316.HK: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
       "learning_points": [
         "No post-fill path or realized % on this card — keep critique entry-lens only.",
         "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
@@ -2965,8 +1639,8 @@
             "tone": "info",
             "cite": "lens=entry_blind",
             "influences_live": false,
-            "t0": "2026-12-06",
-            "t1": "2026-12-13",
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
             "anchor": "entry_price"
           },
           {
@@ -2981,7 +1655,7 @@
             "tone": "info",
             "cite": "support_context",
             "influences_live": false,
-            "t1": "2026-12-13",
+            "t1": "2026-12-20",
             "ref": "entry"
           },
           {
@@ -2996,8 +1670,8 @@
             "tone": "info",
             "cite": "ma_context",
             "influences_live": false,
-            "t0": "2026-12-13",
-            "t1": "2026-12-13",
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
             "ref": "entry"
           }
         ]
@@ -3006,7 +1680,7 @@
         {
           "role": "factory",
           "kind": "initial_opinion",
-          "text": "Blind entry critique for PLUS.L: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
+          "text": "Blind entry critique for 0316.HK: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
           "learning_points": [
             "No post-fill path or realized % on this card — keep critique entry-lens only.",
             "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
@@ -3027,8 +1701,8 @@
                 "tone": "info",
                 "cite": "lens=entry_blind",
                 "influences_live": false,
-                "t0": "2026-12-06",
-                "t1": "2026-12-13",
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
                 "anchor": "entry_price"
               },
               {
@@ -3043,7 +1717,7 @@
                 "tone": "info",
                 "cite": "support_context",
                 "influences_live": false,
-                "t1": "2026-12-13",
+                "t1": "2026-12-20",
                 "ref": "entry"
               },
               {
@@ -3058,8 +1732,8 @@
                 "tone": "info",
                 "cite": "ma_context",
                 "influences_live": false,
-                "t0": "2026-12-13",
-                "t1": "2026-12-13",
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
                 "ref": "entry"
               }
             ]
@@ -3074,14 +1748,1364 @@
           "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
           "lens_side": "entry",
           "source": "deterministic_entry_blind_v0",
-          "at": "2026-12-20T07:49:23.035011+00:00",
+          "at": "2026-12-21T04:58:55.430286+00:00",
           "influences_live": false
         }
       ],
       "entry_news_polarity": {
         "label": "no_usable_news",
-        "asof": "2026-12-13",
-        "window_start": "2026-09-14",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
+        "join_ok": false,
+        "influences_live": false,
+        "source": "lexicon_journal_v0",
+        "cites": [],
+        "counts": {
+          "articles_pit": 0,
+          "journal_hits": 0,
+          "lexicon_hits": 0,
+          "structural_hints": 0,
+          "improvement_hints": 0
+        }
+      },
+      "parallel_timing_lenses": {
+        "present": false,
+        "influences_live": false,
+        "observe_only": true,
+        "ops_doc": "docs/ops/parallel-timing-lenses.md"
+      }
+    },
+    {
+      "review_id": "18b7f9c0f7a869060623",
+      "review_fingerprint": "18b7f9c0f7a869060623",
+      "family_id": "n201|DHI|2026-12-20",
+      "episode_key": "n201|DHI|2026-12-20",
+      "stage": "entry_blind",
+      "tag": "new",
+      "book_id": "n201",
+      "book_tag": "N201",
+      "model_id": "n201",
+      "registration_id": "strand-c-short-horizon-value-mom-v0",
+      "ticker": "DHI",
+      "name": null,
+      "entry_at": "2026-12-20T06:26:38+00:00",
+      "opened_at": "2026-12-20T06:26:38+00:00",
+      "days_since_entry": 0,
+      "charts": {
+        "pit": {
+          "start": "2026-06-23",
+          "end": "2026-12-20",
+          "days_before": 180,
+          "days_after": 0,
+          "blind_clip_at": "entry",
+          "forbidden_forward_path": true,
+          "asof": "2026-12-20"
+        }
+      },
+      "population": "sealed_just_bought",
+      "package": "M",
+      "influences_live": false,
+      "observe_only": true,
+      "outcome_fields_stripped": true,
+      "phase_clock": "entry_run_at",
+      "entry_detail": {
+        "earnings_yield": 0.07741193927435906,
+        "in_ey_top30_local": true,
+        "momentum_12_1": 0.00034864802858525223,
+        "financial_health_pass": true,
+        "require_momentum": true
+      },
+      "buy_decision": {
+        "side": "buy",
+        "code": "filters_newly_clear",
+        "label": "Filters newly cleared (entry): EY top 30%, FH pass, mom>0",
+        "source": "episode.entry_detail",
+        "join_ok": true,
+        "structured": {
+          "earnings_yield": 0.07741193927435906,
+          "in_ey_top30_local": true,
+          "momentum_12_1": 0.00034864802858525223,
+          "financial_health_pass": true,
+          "require_momentum": true
+        },
+        "influences_live": false
+      },
+      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, mom>0",
+      "decision_reasons_join_ok": false,
+      "framing": "[N201] DHI · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, mom>0\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for DHI: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
+      "learning_points": [
+        "No post-fill path or realized % on this card — keep critique entry-lens only.",
+        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+      ],
+      "buy_strengths": [
+        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, mom>0 — ground comments on that trail.",
+        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+      ],
+      "buy_weaknesses": [
+        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+      ],
+      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+      "lens_side": "entry",
+      "opinion_source": "deterministic_entry_blind_v0",
+      "chart_annotations": {
+        "schema_version": 1,
+        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+        "marks": [
+          {
+            "id": "entry_quality_band",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry quality — judge vs PIT range / thesis",
+            "tone": "info",
+            "cite": "lens=entry_blind",
+            "influences_live": false,
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs visible range (client %ile)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "t1": "2026-12-20",
+            "ref": "entry"
+          },
+          {
+            "id": "entry_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
+            "ref": "entry"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "Blind entry critique for DHI: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
+          "learning_points": [
+            "No post-fill path or realized % on this card — keep critique entry-lens only.",
+            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+            "marks": [
+              {
+                "id": "entry_quality_band",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry quality — judge vs PIT range / thesis",
+                "tone": "info",
+                "cite": "lens=entry_blind",
+                "influences_live": false,
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs visible range (client %ile)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "t1": "2026-12-20",
+                "ref": "entry"
+              },
+              {
+                "id": "entry_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
+                "ref": "entry"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, mom>0 — ground comments on that trail.",
+            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+          ],
+          "buy_weaknesses": [
+            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+          ],
+          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+          "lens_side": "entry",
+          "source": "deterministic_entry_blind_v0",
+          "at": "2026-12-21T04:58:55.430369+00:00",
+          "influences_live": false
+        }
+      ],
+      "entry_news_polarity": {
+        "label": "no_usable_news",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
+        "join_ok": false,
+        "influences_live": false,
+        "source": "lexicon_journal_v0",
+        "cites": [],
+        "counts": {
+          "articles_pit": 0,
+          "journal_hits": 0,
+          "lexicon_hits": 0,
+          "structural_hints": 0,
+          "improvement_hints": 0
+        }
+      },
+      "parallel_timing_lenses": {
+        "present": false,
+        "influences_live": false,
+        "observe_only": true,
+        "ops_doc": "docs/ops/parallel-timing-lenses.md"
+      }
+    },
+    {
+      "review_id": "bacb8f9ffab623ec7d73",
+      "review_fingerprint": "bacb8f9ffab623ec7d73",
+      "family_id": "n201|LOGN.SW|2026-12-20",
+      "episode_key": "n201|LOGN.SW|2026-12-20",
+      "stage": "entry_blind",
+      "tag": "new",
+      "book_id": "n201",
+      "book_tag": "N201",
+      "model_id": "n201",
+      "registration_id": "strand-c-short-horizon-value-mom-v0",
+      "ticker": "LOGN.SW",
+      "name": null,
+      "entry_at": "2026-12-20T06:26:38+00:00",
+      "opened_at": "2026-12-20T06:26:38+00:00",
+      "days_since_entry": 0,
+      "charts": {
+        "pit": {
+          "start": "2026-06-23",
+          "end": "2026-12-20",
+          "days_before": 180,
+          "days_after": 0,
+          "blind_clip_at": "entry",
+          "forbidden_forward_path": true,
+          "asof": "2026-12-20"
+        }
+      },
+      "population": "sealed_just_bought",
+      "package": "M",
+      "influences_live": false,
+      "observe_only": true,
+      "outcome_fields_stripped": true,
+      "phase_clock": "entry_run_at",
+      "entry_detail": {
+        "earnings_yield": 0.05245668009330365,
+        "in_ey_top30_local": true,
+        "momentum_12_1": 0.010276943498024105,
+        "financial_health_pass": true,
+        "require_momentum": true
+      },
+      "buy_decision": {
+        "side": "buy",
+        "code": "filters_newly_clear",
+        "label": "Filters newly cleared (entry): EY top 30%, FH pass, mom>0",
+        "source": "episode.entry_detail",
+        "join_ok": true,
+        "structured": {
+          "earnings_yield": 0.05245668009330365,
+          "in_ey_top30_local": true,
+          "momentum_12_1": 0.010276943498024105,
+          "financial_health_pass": true,
+          "require_momentum": true
+        },
+        "influences_live": false
+      },
+      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, mom>0",
+      "decision_reasons_join_ok": false,
+      "framing": "[N201] LOGN.SW · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, mom>0\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for LOGN.SW: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
+      "learning_points": [
+        "No post-fill path or realized % on this card — keep critique entry-lens only.",
+        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+      ],
+      "buy_strengths": [
+        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, mom>0 — ground comments on that trail.",
+        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+      ],
+      "buy_weaknesses": [
+        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+      ],
+      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+      "lens_side": "entry",
+      "opinion_source": "deterministic_entry_blind_v0",
+      "chart_annotations": {
+        "schema_version": 1,
+        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+        "marks": [
+          {
+            "id": "entry_quality_band",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry quality — judge vs PIT range / thesis",
+            "tone": "info",
+            "cite": "lens=entry_blind",
+            "influences_live": false,
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs visible range (client %ile)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "t1": "2026-12-20",
+            "ref": "entry"
+          },
+          {
+            "id": "entry_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
+            "ref": "entry"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "Blind entry critique for LOGN.SW: bought because Filters newly cleared (entry): EY top 30%, FH pass, mom>0. Judge whether the entry was sound given only information at / just after the buy.",
+          "learning_points": [
+            "No post-fill path or realized % on this card — keep critique entry-lens only.",
+            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+            "marks": [
+              {
+                "id": "entry_quality_band",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry quality — judge vs PIT range / thesis",
+                "tone": "info",
+                "cite": "lens=entry_blind",
+                "influences_live": false,
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs visible range (client %ile)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "t1": "2026-12-20",
+                "ref": "entry"
+              },
+              {
+                "id": "entry_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
+                "ref": "entry"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, mom>0 — ground comments on that trail.",
+            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+          ],
+          "buy_weaknesses": [
+            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+          ],
+          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+          "lens_side": "entry",
+          "source": "deterministic_entry_blind_v0",
+          "at": "2026-12-21T04:58:55.430458+00:00",
+          "influences_live": false
+        }
+      ],
+      "entry_news_polarity": {
+        "label": "no_usable_news",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
+        "join_ok": false,
+        "influences_live": false,
+        "source": "lexicon_journal_v0",
+        "cites": [],
+        "counts": {
+          "articles_pit": 0,
+          "journal_hits": 0,
+          "lexicon_hits": 0,
+          "structural_hints": 0,
+          "improvement_hints": 0
+        }
+      },
+      "parallel_timing_lenses": {
+        "present": false,
+        "influences_live": false,
+        "observe_only": true,
+        "ops_doc": "docs/ops/parallel-timing-lenses.md"
+      }
+    },
+    {
+      "review_id": "d180bb0cddf2d00f32f7",
+      "review_fingerprint": "d180bb0cddf2d00f32f7",
+      "family_id": "n206|0316.HK|2026-12-20",
+      "episode_key": "n206|0316.HK|2026-12-20",
+      "stage": "entry_blind",
+      "tag": "new",
+      "book_id": "n206",
+      "book_tag": "N206",
+      "model_id": "n206",
+      "registration_id": "strand-d-plain-ey-identity-v0",
+      "ticker": "0316.HK",
+      "name": null,
+      "entry_at": "2026-12-20T06:26:38+00:00",
+      "opened_at": "2026-12-20T06:26:38+00:00",
+      "days_since_entry": 0,
+      "charts": {
+        "pit": {
+          "start": "2026-06-23",
+          "end": "2026-12-20",
+          "days_before": 180,
+          "days_after": 0,
+          "blind_clip_at": "entry",
+          "forbidden_forward_path": true,
+          "asof": "2026-12-20"
+        }
+      },
+      "population": "sealed_just_bought",
+      "package": "M",
+      "influences_live": false,
+      "observe_only": true,
+      "outcome_fields_stripped": true,
+      "phase_clock": "entry_run_at",
+      "entry_detail": {
+        "earnings_yield": 0.11038869072279092,
+        "in_ey_top30_local": true,
+        "momentum_12_1": null,
+        "financial_health_pass": true,
+        "require_momentum": false
+      },
+      "buy_decision": {
+        "side": "buy",
+        "code": "filters_newly_clear",
+        "label": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
+        "source": "episode.entry_detail",
+        "join_ok": true,
+        "structured": {
+          "earnings_yield": 0.11038869072279092,
+          "in_ey_top30_local": true,
+          "momentum_12_1": null,
+          "financial_health_pass": true,
+          "require_momentum": false
+        },
+        "influences_live": false
+      },
+      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
+      "decision_reasons_join_ok": false,
+      "framing": "[N206] 0316.HK · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for 0316.HK: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
+      "learning_points": [
+        "No post-fill path or realized % on this card — keep critique entry-lens only.",
+        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+      ],
+      "buy_strengths": [
+        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
+        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+      ],
+      "buy_weaknesses": [
+        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+      ],
+      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+      "lens_side": "entry",
+      "opinion_source": "deterministic_entry_blind_v0",
+      "chart_annotations": {
+        "schema_version": 1,
+        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+        "marks": [
+          {
+            "id": "entry_quality_band",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry quality — judge vs PIT range / thesis",
+            "tone": "info",
+            "cite": "lens=entry_blind",
+            "influences_live": false,
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs visible range (client %ile)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "t1": "2026-12-20",
+            "ref": "entry"
+          },
+          {
+            "id": "entry_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
+            "ref": "entry"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "Blind entry critique for 0316.HK: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
+          "learning_points": [
+            "No post-fill path or realized % on this card — keep critique entry-lens only.",
+            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+            "marks": [
+              {
+                "id": "entry_quality_band",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry quality — judge vs PIT range / thesis",
+                "tone": "info",
+                "cite": "lens=entry_blind",
+                "influences_live": false,
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs visible range (client %ile)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "t1": "2026-12-20",
+                "ref": "entry"
+              },
+              {
+                "id": "entry_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
+                "ref": "entry"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
+            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+          ],
+          "buy_weaknesses": [
+            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+          ],
+          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+          "lens_side": "entry",
+          "source": "deterministic_entry_blind_v0",
+          "at": "2026-12-21T04:58:55.430599+00:00",
+          "influences_live": false
+        }
+      ],
+      "entry_news_polarity": {
+        "label": "no_usable_news",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
+        "join_ok": false,
+        "influences_live": false,
+        "source": "lexicon_journal_v0",
+        "cites": [],
+        "counts": {
+          "articles_pit": 0,
+          "journal_hits": 0,
+          "lexicon_hits": 0,
+          "structural_hints": 0,
+          "improvement_hints": 0
+        }
+      },
+      "parallel_timing_lenses": {
+        "present": false,
+        "influences_live": false,
+        "observe_only": true,
+        "ops_doc": "docs/ops/parallel-timing-lenses.md"
+      }
+    },
+    {
+      "review_id": "d7ac9150b7965e05a90e",
+      "review_fingerprint": "d7ac9150b7965e05a90e",
+      "family_id": "n206|ACN|2026-12-20",
+      "episode_key": "n206|ACN|2026-12-20",
+      "stage": "entry_blind",
+      "tag": "new",
+      "book_id": "n206",
+      "book_tag": "N206",
+      "model_id": "n206",
+      "registration_id": "strand-d-plain-ey-identity-v0",
+      "ticker": "ACN",
+      "name": null,
+      "entry_at": "2026-12-20T06:26:38+00:00",
+      "opened_at": "2026-12-20T06:26:38+00:00",
+      "days_since_entry": 0,
+      "charts": {
+        "pit": {
+          "start": "2026-06-23",
+          "end": "2026-12-20",
+          "days_before": 180,
+          "days_after": 0,
+          "blind_clip_at": "entry",
+          "forbidden_forward_path": true,
+          "asof": "2026-12-20"
+        }
+      },
+      "population": "sealed_just_bought",
+      "package": "M",
+      "influences_live": false,
+      "observe_only": true,
+      "outcome_fields_stripped": true,
+      "phase_clock": "entry_run_at",
+      "entry_detail": {
+        "earnings_yield": 0.06338060015533951,
+        "in_ey_top30_local": true,
+        "momentum_12_1": null,
+        "financial_health_pass": true,
+        "require_momentum": false
+      },
+      "buy_decision": {
+        "side": "buy",
+        "code": "filters_newly_clear",
+        "label": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
+        "source": "episode.entry_detail",
+        "join_ok": true,
+        "structured": {
+          "earnings_yield": 0.06338060015533951,
+          "in_ey_top30_local": true,
+          "momentum_12_1": null,
+          "financial_health_pass": true,
+          "require_momentum": false
+        },
+        "influences_live": false
+      },
+      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
+      "decision_reasons_join_ok": false,
+      "framing": "[N206] ACN · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for ACN: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
+      "learning_points": [
+        "No post-fill path or realized % on this card — keep critique entry-lens only.",
+        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+      ],
+      "buy_strengths": [
+        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
+        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+      ],
+      "buy_weaknesses": [
+        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+      ],
+      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+      "lens_side": "entry",
+      "opinion_source": "deterministic_entry_blind_v0",
+      "chart_annotations": {
+        "schema_version": 1,
+        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+        "marks": [
+          {
+            "id": "entry_quality_band",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry quality — judge vs PIT range / thesis",
+            "tone": "info",
+            "cite": "lens=entry_blind",
+            "influences_live": false,
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs visible range (client %ile)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "t1": "2026-12-20",
+            "ref": "entry"
+          },
+          {
+            "id": "entry_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
+            "ref": "entry"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "Blind entry critique for ACN: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
+          "learning_points": [
+            "No post-fill path or realized % on this card — keep critique entry-lens only.",
+            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+            "marks": [
+              {
+                "id": "entry_quality_band",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry quality — judge vs PIT range / thesis",
+                "tone": "info",
+                "cite": "lens=entry_blind",
+                "influences_live": false,
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs visible range (client %ile)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "t1": "2026-12-20",
+                "ref": "entry"
+              },
+              {
+                "id": "entry_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
+                "ref": "entry"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
+            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+          ],
+          "buy_weaknesses": [
+            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+          ],
+          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+          "lens_side": "entry",
+          "source": "deterministic_entry_blind_v0",
+          "at": "2026-12-21T04:58:55.430621+00:00",
+          "influences_live": false
+        }
+      ],
+      "entry_news_polarity": {
+        "label": "no_usable_news",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
+        "join_ok": false,
+        "influences_live": false,
+        "source": "lexicon_journal_v0",
+        "cites": [],
+        "counts": {
+          "articles_pit": 0,
+          "journal_hits": 0,
+          "lexicon_hits": 0,
+          "structural_hints": 0,
+          "improvement_hints": 0
+        }
+      },
+      "parallel_timing_lenses": {
+        "present": false,
+        "influences_live": false,
+        "observe_only": true,
+        "ops_doc": "docs/ops/parallel-timing-lenses.md"
+      }
+    },
+    {
+      "review_id": "b99d7c78b06304537858",
+      "review_fingerprint": "b99d7c78b06304537858",
+      "family_id": "n206|HEI.DE|2026-12-20",
+      "episode_key": "n206|HEI.DE|2026-12-20",
+      "stage": "entry_blind",
+      "tag": "new",
+      "book_id": "n206",
+      "book_tag": "N206",
+      "model_id": "n206",
+      "registration_id": "strand-d-plain-ey-identity-v0",
+      "ticker": "HEI.DE",
+      "name": null,
+      "entry_at": "2026-12-20T06:26:38+00:00",
+      "opened_at": "2026-12-20T06:26:38+00:00",
+      "days_since_entry": 0,
+      "charts": {
+        "pit": {
+          "start": "2026-06-23",
+          "end": "2026-12-20",
+          "days_before": 180,
+          "days_after": 0,
+          "blind_clip_at": "entry",
+          "forbidden_forward_path": true,
+          "asof": "2026-12-20"
+        }
+      },
+      "population": "sealed_just_bought",
+      "package": "M",
+      "influences_live": false,
+      "observe_only": true,
+      "outcome_fields_stripped": true,
+      "phase_clock": "entry_run_at",
+      "entry_detail": {
+        "earnings_yield": 0.07007344117075343,
+        "in_ey_top30_local": true,
+        "momentum_12_1": null,
+        "financial_health_pass": true,
+        "require_momentum": false
+      },
+      "buy_decision": {
+        "side": "buy",
+        "code": "filters_newly_clear",
+        "label": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
+        "source": "episode.entry_detail",
+        "join_ok": true,
+        "structured": {
+          "earnings_yield": 0.07007344117075343,
+          "in_ey_top30_local": true,
+          "momentum_12_1": null,
+          "financial_health_pass": true,
+          "require_momentum": false
+        },
+        "influences_live": false
+      },
+      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
+      "decision_reasons_join_ok": false,
+      "framing": "[N206] HEI.DE · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for HEI.DE: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
+      "learning_points": [
+        "No post-fill path or realized % on this card — keep critique entry-lens only.",
+        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+      ],
+      "buy_strengths": [
+        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
+        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+      ],
+      "buy_weaknesses": [
+        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+      ],
+      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+      "lens_side": "entry",
+      "opinion_source": "deterministic_entry_blind_v0",
+      "chart_annotations": {
+        "schema_version": 1,
+        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+        "marks": [
+          {
+            "id": "entry_quality_band",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry quality — judge vs PIT range / thesis",
+            "tone": "info",
+            "cite": "lens=entry_blind",
+            "influences_live": false,
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs visible range (client %ile)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "t1": "2026-12-20",
+            "ref": "entry"
+          },
+          {
+            "id": "entry_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
+            "ref": "entry"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "Blind entry critique for HEI.DE: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
+          "learning_points": [
+            "No post-fill path or realized % on this card — keep critique entry-lens only.",
+            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+            "marks": [
+              {
+                "id": "entry_quality_band",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry quality — judge vs PIT range / thesis",
+                "tone": "info",
+                "cite": "lens=entry_blind",
+                "influences_live": false,
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs visible range (client %ile)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "t1": "2026-12-20",
+                "ref": "entry"
+              },
+              {
+                "id": "entry_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
+                "ref": "entry"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
+            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+          ],
+          "buy_weaknesses": [
+            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+          ],
+          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+          "lens_side": "entry",
+          "source": "deterministic_entry_blind_v0",
+          "at": "2026-12-21T04:58:55.430665+00:00",
+          "influences_live": false
+        }
+      ],
+      "entry_news_polarity": {
+        "label": "no_usable_news",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
+        "join_ok": false,
+        "influences_live": false,
+        "source": "lexicon_journal_v0",
+        "cites": [],
+        "counts": {
+          "articles_pit": 0,
+          "journal_hits": 0,
+          "lexicon_hits": 0,
+          "structural_hints": 0,
+          "improvement_hints": 0
+        }
+      },
+      "parallel_timing_lenses": {
+        "present": false,
+        "influences_live": false,
+        "observe_only": true,
+        "ops_doc": "docs/ops/parallel-timing-lenses.md"
+      }
+    },
+    {
+      "review_id": "b9415a34e099429efdbe",
+      "review_fingerprint": "b9415a34e099429efdbe",
+      "family_id": "n206|PCAR|2026-12-20",
+      "episode_key": "n206|PCAR|2026-12-20",
+      "stage": "entry_blind",
+      "tag": "new",
+      "book_id": "n206",
+      "book_tag": "N206",
+      "model_id": "n206",
+      "registration_id": "strand-d-plain-ey-identity-v0",
+      "ticker": "PCAR",
+      "name": null,
+      "entry_at": "2026-12-20T06:26:38+00:00",
+      "opened_at": "2026-12-20T06:26:38+00:00",
+      "days_since_entry": 0,
+      "charts": {
+        "pit": {
+          "start": "2026-06-23",
+          "end": "2026-12-20",
+          "days_before": 180,
+          "days_after": 0,
+          "blind_clip_at": "entry",
+          "forbidden_forward_path": true,
+          "asof": "2026-12-20"
+        }
+      },
+      "population": "sealed_just_bought",
+      "package": "M",
+      "influences_live": false,
+      "observe_only": true,
+      "outcome_fields_stripped": true,
+      "phase_clock": "entry_run_at",
+      "entry_detail": {
+        "earnings_yield": 0.05076730208037297,
+        "in_ey_top30_local": true,
+        "momentum_12_1": null,
+        "financial_health_pass": true,
+        "require_momentum": false
+      },
+      "buy_decision": {
+        "side": "buy",
+        "code": "filters_newly_clear",
+        "label": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
+        "source": "episode.entry_detail",
+        "join_ok": true,
+        "structured": {
+          "earnings_yield": 0.05076730208037297,
+          "in_ey_top30_local": true,
+          "momentum_12_1": null,
+          "financial_health_pass": true,
+          "require_momentum": false
+        },
+        "influences_live": false
+      },
+      "buy_reason": "Filters newly cleared (entry): EY top 30%, FH pass, no mom gate",
+      "decision_reasons_join_ok": false,
+      "framing": "[N206] PCAR · bought 2026-12-20\nStage: entry_blind (blind entry critique)\nBought because: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate\nChart: PIT clip through buy day only — no post-fill path\nOutcome fields stripped — influences_live=false",
+      "llm_opinion": "Blind entry critique for PCAR: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
+      "learning_points": [
+        "No post-fill path or realized % on this card — keep critique entry-lens only.",
+        "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+      ],
+      "buy_strengths": [
+        "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
+        "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+      ],
+      "buy_weaknesses": [
+        "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+      ],
+      "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+      "lens_side": "entry",
+      "opinion_source": "deterministic_entry_blind_v0",
+      "chart_annotations": {
+        "schema_version": 1,
+        "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+        "marks": [
+          {
+            "id": "entry_quality_band",
+            "pattern": "entry_quality",
+            "type": "entry_band",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry quality — judge vs PIT range / thesis",
+            "tone": "info",
+            "cite": "lens=entry_blind",
+            "influences_live": false,
+            "t0": "2026-12-13",
+            "t1": "2026-12-20",
+            "anchor": "entry_price"
+          },
+          {
+            "id": "entry_range_ref",
+            "pattern": "support_context",
+            "type": "range_ref",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs visible range (client %ile)",
+            "tone": "info",
+            "cite": "support_context",
+            "influences_live": false,
+            "t1": "2026-12-20",
+            "ref": "entry"
+          },
+          {
+            "id": "entry_ma_context",
+            "pattern": "ma_context",
+            "type": "ma_context",
+            "charts": [
+              "pit",
+              "episode"
+            ],
+            "label": "Entry vs SMA50/200",
+            "tone": "info",
+            "cite": "ma_context",
+            "influences_live": false,
+            "t0": "2026-12-20",
+            "t1": "2026-12-20",
+            "ref": "entry"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "role": "factory",
+          "kind": "initial_opinion",
+          "text": "Blind entry critique for PCAR: bought because Filters newly cleared (entry): EY top 30%, FH pass, no mom gate. Judge whether the entry was sound given only information at / just after the buy.",
+          "learning_points": [
+            "No post-fill path or realized % on this card — keep critique entry-lens only.",
+            "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M)."
+          ],
+          "chart_annotations": {
+            "schema_version": 1,
+            "pit": "PIT through buy day — forward bars forbidden on entry_blind. Pattern marks: entry quality / range location / MA context.",
+            "marks": [
+              {
+                "id": "entry_quality_band",
+                "pattern": "entry_quality",
+                "type": "entry_band",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry quality — judge vs PIT range / thesis",
+                "tone": "info",
+                "cite": "lens=entry_blind",
+                "influences_live": false,
+                "t0": "2026-12-13",
+                "t1": "2026-12-20",
+                "anchor": "entry_price"
+              },
+              {
+                "id": "entry_range_ref",
+                "pattern": "support_context",
+                "type": "range_ref",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs visible range (client %ile)",
+                "tone": "info",
+                "cite": "support_context",
+                "influences_live": false,
+                "t1": "2026-12-20",
+                "ref": "entry"
+              },
+              {
+                "id": "entry_ma_context",
+                "pattern": "ma_context",
+                "type": "ma_context",
+                "charts": [
+                  "pit",
+                  "episode"
+                ],
+                "label": "Entry vs SMA50/200",
+                "tone": "info",
+                "cite": "ma_context",
+                "influences_live": false,
+                "t0": "2026-12-20",
+                "t1": "2026-12-20",
+                "ref": "entry"
+              }
+            ]
+          },
+          "buy_strengths": [
+            "Buy decision is joinable: Filters newly cleared (entry): EY top 30%, FH pass, no mom gate — ground comments on that trail.",
+            "Blind stage: critique entry quality from PIT chart + reasons only (no hindsight from the post-fill path)."
+          ],
+          "buy_weaknesses": [
+            "Owner Comment can add entry-lens patterns (range location, thesis quality) without waiting for exit autopsy."
+          ],
+          "learning_point_forward": "Carry one concrete entry-lens pattern forward for super-book stock choice / buy timing / buy strategy — never auto-apply knobs (Package M).",
+          "lens_side": "entry",
+          "source": "deterministic_entry_blind_v0",
+          "at": "2026-12-21T04:58:55.430708+00:00",
+          "influences_live": false
+        }
+      ],
+      "entry_news_polarity": {
+        "label": "no_usable_news",
+        "asof": "2026-12-20",
+        "window_start": "2026-09-21",
         "join_ok": false,
         "influences_live": false,
         "source": "lexicon_journal_v0",

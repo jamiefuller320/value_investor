@@ -100,6 +100,9 @@ jobs:
       # files, 3.2GB) made each retry ~45 min, so every push lost to
       # catalogue-explorer and the 6h job cancelled attempt 3/5
       # (run 45048271823, 2026-11-22).
+      - name: Publish cohesion gate (before [skip ci] commit)
+        run: ftse-committed-data-invariants gate
+
       - name: Commit dashboard data
         id: dashboard_commit
         env:

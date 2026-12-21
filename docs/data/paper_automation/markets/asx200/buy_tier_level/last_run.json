@@ -1,29 +1,48 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-20T19:20:23.143020+11:00",
+    "local_time": "2026-12-21T11:48:17.014893+11:00",
     "trading_day": true,
     "after_settle": true,
-    "market_open_at": "2026-12-20T10:00:00+11:00",
-    "settle_at": "2026-12-20T10:30:00+11:00",
+    "market_open_at": "2026-12-21T10:00:00+11:00",
+    "settle_at": "2026-12-21T10:30:00+11:00",
     "can_act": true,
     "reason": "ok"
   },
   "trades": [
     {
-      "id": "bbf62984-2fd5-4c88-a208-478046390ffb",
+      "id": "269d95ee-bdf2-4df2-8824-d74d01a36057",
       "fund_id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
-      "acted_at": "2026-12-20T19:20:23.143020+11:00",
-      "ticker": "AMC.AX",
-      "side": "buy",
-      "sizing_mode": "cash",
-      "shares": 0.602147,
-      "price": 62.75,
-      "gross": 37.78,
-      "cost": 0.07,
-      "net_cash": -37.85,
-      "note": "Automated buy",
-      "name": "Amcor plc"
+      "acted_at": "2026-12-21T11:48:17.014893+11:00",
+      "ticker": "NEM.AX",
+      "side": "sell",
+      "sizing_mode": "shares",
+      "shares": 0.196504,
+      "price": 160.5,
+      "gross": 31.54,
+      "cost": 0.06,
+      "net_cash": 31.48,
+      "note": "Automated exit \u2014 left target set",
+      "name": "Newmont Corporation",
+      "avg_cost_at_exit": 159.93,
+      "position_closed": true
+    },
+    {
+      "id": "fdc48b0a-3fa0-4247-b6f9-5d1e405bcf09",
+      "fund_id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
+      "acted_at": "2026-12-21T11:48:17.014893+11:00",
+      "ticker": "RDX.AX",
+      "side": "sell",
+      "sizing_mode": "shares",
+      "shares": 11.347024,
+      "price": 3.78,
+      "gross": 42.89,
+      "cost": 0.08,
+      "net_cash": 42.82,
+      "note": "Automated exit \u2014 left target set",
+      "name": "Redox Limited",
+      "avg_cost_at_exit": 3.45,
+      "position_closed": true
     }
   ],
   "plan": {
@@ -39,8 +58,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1021.91,
-    "cash": 10.47,
+    "nav": 1021.78,
+    "cash": 84.77,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -244,26 +263,7 @@
         "price": 6.27
       }
     ],
-    "anticipated_exits": [
-      {
-        "action": "sell",
-        "ticker": "NEM.AX",
-        "name": "Newmont Corporation",
-        "reason": "No longer in the top conviction target set",
-        "shares": 0.196504,
-        "price": 160.5,
-        "value": 31.54
-      },
-      {
-        "action": "sell",
-        "ticker": "RDX.AX",
-        "name": "Redox Limited",
-        "reason": "No longer in the top conviction target set",
-        "shares": 11.347024,
-        "price": 3.78,
-        "value": 42.89
-      }
-    ],
+    "anticipated_exits": [],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
     "anticipated_buys": [],
@@ -511,7 +511,7 @@
     ],
     "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 27 equal-weight sleeve(s); sell 2 name(s) that left the set; leave 24 near-target holding(s)."
+    "summary": "Next rebalance would target 27 equal-weight sleeve(s); leave 24 near-target holding(s)."
   },
   "alerts": [
     {
@@ -735,17 +735,6 @@
       "timing_signal": "neutral"
     },
     {
-      "ticker": "NEM.AX",
-      "name": "Newmont Corporation",
-      "source": "paper",
-      "severity": "watch",
-      "message": "Screen signal is now hold",
-      "mark": 160.5,
-      "stop_loss": null,
-      "take_profit": null,
-      "timing_signal": "neutral"
-    },
-    {
       "ticker": "CLW.AX",
       "name": "Charter Hall Long WALE REIT",
       "source": "paper",
@@ -785,17 +774,6 @@
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
       "mark": 4.17,
-      "stop_loss": null,
-      "take_profit": null,
-      "timing_signal": "neutral"
-    },
-    {
-      "ticker": "RDX.AX",
-      "name": "Redox Limited",
-      "source": "paper",
-      "severity": "watch",
-      "message": "Screen signal is now hold",
-      "mark": 3.78,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -849,7 +827,7 @@
       "id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
       "created_at": "2026-09-07T10:31:58.323814+00:00"
     },
-    "cash": 10.47,
+    "cash": 84.77,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
@@ -1073,17 +1051,6 @@
         "take_profit": null,
         "opened_at": "2026-11-27T10:54:28.700223+11:00"
       },
-      "NEM.AX": {
-        "ticker": "NEM.AX",
-        "shares": 0.196504,
-        "avg_cost": 159.93,
-        "name": "Newmont Corporation",
-        "sector": "Basic Materials",
-        "currency": "AUD",
-        "stop_loss": null,
-        "take_profit": null,
-        "opened_at": "2026-11-27T18:34:33.115964+11:00"
-      },
       "CLW.AX": {
         "ticker": "CLW.AX",
         "shares": 9.095997,
@@ -1127,17 +1094,6 @@
         "stop_loss": null,
         "take_profit": null,
         "opened_at": "2026-12-04T18:32:34.578283+11:00"
-      },
-      "RDX.AX": {
-        "ticker": "RDX.AX",
-        "shares": 11.347024,
-        "avg_cost": 3.45,
-        "name": "Redox Limited",
-        "sector": "Industrials",
-        "currency": "AUD",
-        "stop_loss": null,
-        "take_profit": null,
-        "opened_at": "2026-12-11T11:48:09.098710+11:00"
       },
       "WAF.AX": {
         "ticker": "WAF.AX",
@@ -4498,6 +4454,40 @@
         "net_cash": -37.85,
         "note": "Automated buy",
         "name": "Amcor plc"
+      },
+      {
+        "id": "269d95ee-bdf2-4df2-8824-d74d01a36057",
+        "fund_id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
+        "acted_at": "2026-12-21T11:48:17.014893+11:00",
+        "ticker": "NEM.AX",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 0.196504,
+        "price": 160.5,
+        "gross": 31.54,
+        "cost": 0.06,
+        "net_cash": 31.48,
+        "note": "Automated exit \u2014 left target set",
+        "name": "Newmont Corporation",
+        "avg_cost_at_exit": 159.93,
+        "position_closed": true
+      },
+      {
+        "id": "fdc48b0a-3fa0-4247-b6f9-5d1e405bcf09",
+        "fund_id": "996f4767-f6a7-479b-b4ea-3f2c56cc7d5a",
+        "acted_at": "2026-12-21T11:48:17.014893+11:00",
+        "ticker": "RDX.AX",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 11.347024,
+        "price": 3.78,
+        "gross": 42.89,
+        "cost": 0.08,
+        "net_cash": 42.82,
+        "note": "Automated exit \u2014 left target set",
+        "name": "Redox Limited",
+        "avg_cost_at_exit": 3.45,
+        "position_closed": true
       }
     ],
     "equity_curve": [
@@ -6751,43 +6741,60 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-21T11:48:17.014893+11:00",
+        "portfolio_value": 558.52,
+        "cash": 84.77,
+        "contributed_capital": 1000.0,
+        "positions": 27,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "AUD": 0.5056
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-20T19:20:23.143020+11:00",
+    "last_mark_at": "2026-12-21T11:48:17.014893+11:00",
     "rebalance_state": {
-      "exit_streak": {
+      "exit_streak": {},
+      "reentry_cooldown": {
         "NEM.AX": 1,
         "RDX.AX": 1
-      },
-      "reentry_cooldown": {}
+      }
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (1 trade(s)).",
+  "note": "Rebalanced after open settle (2 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "asx200",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-20T08:20:23.271418+00:00",
+    "generated_at": "2026-12-21T00:48:17.863658+00:00",
     "observe_only": true,
-    "open_count": 65,
-    "closed_count": 12,
+    "open_count": 66,
+    "closed_count": 13,
     "by_exit_kind": {
       "grace": {
         "count": 0,
         "verdicts": {}
       },
       "screen_rotation": {
-        "count": 12,
+        "count": 13,
         "verdicts": {
           "early_exit": 2,
           "good_exit": 8,
-          "neutral": 2
+          "neutral": 3
         },
-        "avg_peak_since_exit_pct": 0.1043,
-        "avg_trough_since_exit_pct": -0.1203,
-        "avg_final_return_since_exit_pct": 0.0256
+        "avg_peak_since_exit_pct": 0.1003,
+        "avg_trough_since_exit_pct": -0.1131,
+        "avg_final_return_since_exit_pct": 0.0259
       },
       "stop": {
         "count": 0,
@@ -6808,35 +6815,35 @@
         "verdicts": {}
       },
       "screen_rotation_closed": {
-        "count": 12,
+        "count": 13,
         "verdicts": {
           "early_exit": 2,
           "good_exit": 8,
-          "neutral": 2
+          "neutral": 3
         },
-        "avg_peak_since_exit_pct": 0.1043,
-        "avg_trough_since_exit_pct": -0.1203,
-        "avg_final_return_since_exit_pct": 0.0256
+        "avg_peak_since_exit_pct": 0.1003,
+        "avg_trough_since_exit_pct": -0.1131,
+        "avg_final_return_since_exit_pct": 0.0259
       }
     },
     "first_episode": {
-      "open_count": 29,
-      "closed_count": 10,
+      "open_count": 28,
+      "closed_count": 11,
       "by_exit_kind": {
         "grace": {
           "count": 0,
           "verdicts": {}
         },
         "screen_rotation": {
-          "count": 10,
+          "count": 11,
           "verdicts": {
             "early_exit": 2,
             "good_exit": 7,
-            "neutral": 1
+            "neutral": 2
           },
-          "avg_peak_since_exit_pct": 0.0998,
-          "avg_trough_since_exit_pct": -0.141,
-          "avg_final_return_since_exit_pct": 0.0054
+          "avg_peak_since_exit_pct": 0.0955,
+          "avg_trough_since_exit_pct": -0.1306,
+          "avg_final_return_since_exit_pct": 0.0076
         },
         "stop": {
           "count": 0,
@@ -6857,26 +6864,26 @@
           "verdicts": {}
         },
         "screen_rotation_closed": {
-          "count": 10,
+          "count": 11,
           "verdicts": {
             "early_exit": 2,
             "good_exit": 7,
-            "neutral": 1
+            "neutral": 2
           },
-          "avg_peak_since_exit_pct": 0.0998,
-          "avg_trough_since_exit_pct": -0.141,
-          "avg_final_return_since_exit_pct": 0.0054
+          "avg_peak_since_exit_pct": 0.0955,
+          "avg_trough_since_exit_pct": -0.1306,
+          "avg_final_return_since_exit_pct": 0.0076
         }
       }
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats.",
-    "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 3
+    "ingested_this_pass": 2,
+    "checkpoints_added_this_pass": 7
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-20T08:20:23.275495+00:00",
+    "generated_at": "2026-12-21T00:48:17.901184+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -6930,7 +6937,7 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 86,
+      "hold_closed_count": 88,
       "swap_closed_count": 2,
       "hold_with_data_quality_count": 107,
       "gaps": [
@@ -6940,17 +6947,17 @@
     },
     "hold_recovery": {
       "open": {
-        "count": 24,
-        "recovered_to_breakeven": 18,
+        "count": 22,
+        "recovered_to_breakeven": 16,
         "close_reasons": {
-          "open": 24
+          "open": 22
         }
       },
       "closed": {
-        "count": 86,
-        "recovered_to_breakeven": 67,
+        "count": 88,
+        "recovered_to_breakeven": 69,
         "close_reasons": {
-          "sold_while_recovered": 59,
+          "sold_while_recovered": 61,
           "recovered_max_window": 8,
           "sold_while_underwater": 17,
           "underwater_max_window": 2
@@ -6974,11 +6981,11 @@
     },
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
-      "hold_episodes": 1,
+      "hold_episodes": 0,
       "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 1,
+      "hold_episodes": 0,
       "swap_rotations": 2
     }
   },
@@ -6987,8 +6994,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-20T08:20:23.281056+00:00",
-    "as_of": "2026-12-20T19:20:23.143020+11:00",
+    "updated_at": "2026-12-21T00:48:17.909350+00:00",
+    "as_of": "2026-12-21T11:48:17.014893+11:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -7000,19 +7007,19 @@
       "broken_urgency_boost": 0.28,
       "skip_underwater_urgency_when_intact": true
     },
-    "holding_count": 29,
+    "holding_count": 27,
     "underwater_count": 7,
     "thesis_status_counts": {
       "intact": 14,
-      "weakening": 15,
+      "weakening": 13,
       "broken": 0,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
-      "holding_count": 29,
+      "holding_count": 27,
       "loser_count": 7,
-      "loser_share": 0.2414,
-      "loser_nav_share": 0.2273,
+      "loser_share": 0.2593,
+      "loser_nav_share": 0.2453,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
@@ -7028,9 +7035,9 @@
       },
       "family_fail_rate_non_losers": {
         "cheapness": 0.0,
-        "quality": 0.3636,
-        "dividend": 0.4545,
-        "garp": 0.4091,
+        "quality": 0.4,
+        "dividend": 0.45,
+        "garp": 0.45,
         "risk": 0.0
       },
       "selection_feedback_flags": [],
@@ -7531,47 +7538,6 @@
         "broken_reasons": []
       },
       {
-        "ticker": "NEM.AX",
-        "name": "Newmont Corporation",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0036,
-        "mark": 160.5,
-        "avg_cost": 159.93,
-        "signal": "hold",
-        "timing_signal": "neutral",
-        "conviction_score": 0.2943,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [
-          "dividend"
-        ],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "left buy tier (hold)",
-          "conviction 29% below intact floor",
-          "research accumulate",
-          "cheapness family still passes"
-        ],
-        "intact_reasons": [
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00"
-        ],
-        "weaken_reasons": [
-          "left buy tier (hold)",
-          "conviction 29% below intact floor"
-        ],
-        "broken_reasons": []
-      },
-      {
         "ticker": "WGX.AX",
         "name": "Westgold Resources Limited",
         "thesis_status": "intact",
@@ -7976,45 +7942,6 @@
         "broken_reasons": []
       },
       {
-        "ticker": "RDX.AX",
-        "name": "Redox Limited",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0957,
-        "mark": 3.78,
-        "avg_cost": 3.45,
-        "signal": "hold",
-        "timing_signal": "neutral",
-        "conviction_score": 0.3693,
-        "data_quality_score": 0.95,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "left buy tier (hold)",
-          "research accumulate",
-          "cheapness family still passes"
-        ],
-        "intact_reasons": [
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 0.95",
-          "conviction 37%"
-        ],
-        "weaken_reasons": [
-          "left buy tier (hold)"
-        ],
-        "broken_reasons": []
-      },
-      {
         "ticker": "YAL.AX",
         "name": "Yancoal Australia Ltd",
         "thesis_status": "weakening",
@@ -8225,39 +8152,39 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-20T08:20:23.287974+00:00",
+    "generated_at": "2026-12-21T00:48:17.918866+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 86,
+      "closed_total": 88,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 24,
+      "open_with_thesis": 22,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 72,
-          "recovery_rate": 0.7917,
-          "sold_underwater_rate": 0.1806,
-          "mean_peak_unrealized_pct": 0.027,
-          "mean_trough_unrealized_pct": -0.061,
+          "closed_count": 73,
+          "recovery_rate": 0.7945,
+          "sold_underwater_rate": 0.1781,
+          "mean_peak_unrealized_pct": 0.028,
+          "mean_trough_unrealized_pct": -0.0602,
           "outcome_labels": {
-            "recovered": 57,
+            "recovered": 58,
             "sold_underwater": 13,
             "stayed_underwater": 2
           }
         },
         "broken": {
-          "closed_count": 14,
-          "recovery_rate": 0.7143,
-          "sold_underwater_rate": 0.2857,
-          "mean_peak_unrealized_pct": 0.0099,
-          "mean_trough_unrealized_pct": 0.0099,
+          "closed_count": 15,
+          "recovery_rate": 0.7333,
+          "sold_underwater_rate": 0.2667,
+          "mean_peak_unrealized_pct": 0.0095,
+          "mean_trough_unrealized_pct": 0.0095,
           "outcome_labels": {
-            "recovered": 10,
+            "recovered": 11,
             "sold_underwater": 4
           }
         },
@@ -8292,7 +8219,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
-      "hold_closed_with_thesis": 86,
+      "hold_closed_with_thesis": 88,
       "swap_sell_legs_with_thesis": 2,
       "gaps": [
         "swap sell legs with thesis=2 (target >=5)"
@@ -8306,15 +8233,15 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-20T08:20:23.306594+00:00",
-    "open_count": 6,
-    "closed_count": 71,
+    "generated_at": "2026-12-21T00:48:17.944903+00:00",
+    "open_count": 4,
+    "closed_count": 73,
     "scored_count": 16,
-    "scored_count_all": 71,
-    "recommit_scored_count": 55,
+    "scored_count_all": 73,
+    "recommit_scored_count": 57,
     "entry_kind_counts": {
       "first_entry": 16,
-      "recommit": 55
+      "recommit": 57
     },
     "any_de_risk_count": 9,
     "winning_cadence_counts": {
@@ -8365,17 +8292,17 @@
       "tracks_target": 2,
       "note": "Cadence ranking is collect-only until both gates clear. Do not promote starter-size or DCA knobs from this overlay alone.",
       "first_entry_scored": 16,
-      "recommit_scored": 55
+      "recommit_scored": 57
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
-    "ingested_this_pass": 1,
-    "marked_this_pass": 7,
+    "ingested_this_pass": 0,
+    "marked_this_pass": 6,
     "closed_this_pass": 2
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-20T19:20:23.143020+11:00",
+    "generated_at": "2026-12-21T11:48:17.014893+11:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -8402,8 +8329,8 @@
     "open_count": 36,
     "closed_count": 10,
     "open_by_capital_status": {
-      "on_book": 29,
-      "off_book": 7,
+      "on_book": 27,
+      "off_book": 9,
       "never_funded": 0
     },
     "closed_by_capital_status": {
@@ -8425,31 +8352,31 @@
     "ingested_this_pass": {
       "opened": 0,
       "closed": 0,
-      "tagged_on_book": 1,
-      "tagged_off_book": 0
+      "tagged_on_book": 0,
+      "tagged_off_book": 2
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-20T19:20:23.143020+11:00",
+    "generated_at": "2026-12-21T11:48:17.014893+11:00",
     "observe_only": true,
     "influences_live": false,
-    "judge_backend": "llm",
-    "judge_spec_id": "llm.v1",
-    "parent_spec_id": "heuristic.v1",
+    "judge_backend": "evidence_heuristic",
+    "judge_spec_id": "heuristic.v1",
+    "parent_spec_id": null,
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 1,
-    "card_count": 1,
+    "proposal_count": 2,
+    "card_count": 2,
     "verdict_counts": {
-      "agree": 1,
+      "agree": 2,
       "veto": 0,
       "abstain": 0
     },
     "by_algo_action": {
-      "buy": {
-        "agree": 1,
+      "sell": {
+        "agree": 2,
         "veto": 0,
         "abstain": 0
       }
@@ -8457,46 +8384,25 @@
     "disagree_vs_heuristic_count": 0,
     "cards": [
       {
-        "ticker": "AMC.AX",
-        "name": "Amcor plc",
-        "algo_action": "buy",
-        "algo_reason": "Automated buy",
+        "ticker": "NEM.AX",
+        "name": "Newmont Corporation",
+        "algo_action": "sell",
+        "algo_reason": "Automated exit \u2014 left target set",
         "shadow_verdict": "agree",
         "reasons": [
-          "Screen signal is buy and still_buyish is true at decision time \u2014 aligns with automated buy into the buyish cohort.",
-          "rank_drop is 0 versus entry_rank 22 matching conviction_rank 22 \u2014 no rank deterioration versus sleeve entry.",
-          "research_verdict accumulate with overlay_bound true supports entry under the research overlay.",
-          "fcf_basis_overlay false \u2014 no FCF overlay flag on the live report cited here."
+          "Left buy cohort (signal not buy/strong_buy) \u2014 sell looks decisive."
         ],
         "evidence": [
           {
             "kind": "algo_reason",
             "source": "plan_or_trade",
-            "detail": "Automated buy"
+            "detail": "Automated exit \u2014 left target set"
           },
           {
             "kind": "screen_signal",
             "source": "candidates",
             "detail": "Effective signal at decision time",
-            "value": "buy"
-          },
-          {
-            "kind": "conviction_rank",
-            "source": "candidates",
-            "detail": "1-based conviction rank among buyish names",
-            "value": 22
-          },
-          {
-            "kind": "entry_rank",
-            "source": "rebalance_state",
-            "detail": "Conviction rank recorded at sleeve entry",
-            "value": 22
-          },
-          {
-            "kind": "rank_drop",
-            "source": "derived",
-            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
-            "value": 0
+            "value": "hold"
           },
           {
             "kind": "research_verdict",
@@ -8505,10 +8411,16 @@
             "value": "accumulate"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.2943
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": true
+            "value": false
           },
           {
             "kind": "fcf_basis_overlay",
@@ -8523,16 +8435,16 @@
             "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-20T19:20:23.143020+11:00",
-        "proposal_id": "buy_tier_level:AMC.AX:buy:2026-12-20T19:20:23.143020+11:00",
+        "logged_at": "2026-12-21T11:48:17.014893+11:00",
+        "proposal_id": "buy_tier_level:NEM.AX:sell:2026-12-21T11:48:17.014893+11:00",
         "meta": {
-          "still_buyish": true,
-          "rank_drop": 0,
+          "still_buyish": false,
+          "rank_drop": null,
           "rank_drop_exit_min": 3,
           "research_verdict": "accumulate",
           "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
@@ -8544,46 +8456,108 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Buy into buyish target set \u2014 agree with algo selection."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
+      },
+      {
+        "ticker": "RDX.AX",
+        "name": "Redox Limited",
+        "algo_action": "sell",
+        "algo_reason": "Automated exit \u2014 left target set",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Left buy cohort (signal not buy/strong_buy) \u2014 sell looks decisive."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated exit \u2014 left target set"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "hold"
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.36929999999999996
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": false
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-21T11:48:17.014893+11:00",
+        "proposal_id": "buy_tier_level:RDX.AX:sell:2026-12-21T11:48:17.014893+11:00",
+        "meta": {
+          "still_buyish": false,
+          "rank_drop": null,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
       }
     ],
-    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
-    "llm_judge": {
-      "attempted": true,
-      "ok": true,
-      "fallback": null,
-      "llm_card_count": 1
-    },
+    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B.",
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-20T19:20:23.143020+11:00",
+      "generated_at": "2026-12-21T11:48:17.014893+11:00",
       "observe_only": true,
       "influences_live": false,
-      "judge_backend": "llm",
-      "judge_spec_id": "llm.v1",
-      "parent_spec_id": "heuristic.v1",
+      "judge_backend": "evidence_heuristic",
+      "judge_spec_id": "heuristic.v1",
+      "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 1,
+      "card_count": 2,
       "verdict_counts": {
-        "agree": 1,
+        "agree": 2,
         "veto": 0,
         "abstain": 0
       },
       "by_algo_action": {
-        "buy": {
-          "agree": 1,
+        "sell": {
+          "agree": 2,
           "veto": 0,
           "abstain": 0
         }
@@ -8600,10 +8574,10 @@
         ],
         "note": "Hard veto stays parked (N173) until disagreement marks justify it. Shadow cards never change fills."
       },
-      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
+      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
     }
   },
-  "generated_at": "2026-12-20T08:20:29.295551+00:00",
+  "generated_at": "2026-12-21T00:48:17.986849+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,
