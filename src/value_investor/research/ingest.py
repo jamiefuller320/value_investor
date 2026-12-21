@@ -2141,13 +2141,9 @@ def _resolve_committed_research_markdown(
     if meta:
         raw = str(meta.get("research_path") or "").strip()
         if raw:
-            candidates = [Path(raw)]
-            if output_dir is not None and raw.replace("\\", "/").startswith("output/"):
-                rel = raw.replace("\\", "/")[len("output/") :]
-                candidates.append(Path(output_dir) / rel)
-            for hinted in candidates:
-                if hinted.is_file():
-                    return hinted
+            hinted = Path(raw)
+            if hinted.is_file():
+                return hinted
     if output_dir is not None:
         staged = Path(output_dir) / "research" / _research_ticker_key(ticker) / "research.md"
         if staged.is_file():
