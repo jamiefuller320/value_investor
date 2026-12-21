@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-21T21:21:50.226209+00:00`
+Generated: `2026-12-21T23:52:46.674678+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -25,7 +25,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=active; headline=Merge lane active; agent lane active. _(source: docs/data/queue_health.json)_
+- [ok] Queue health overall=active; headline=Agent lane active. _(source: docs/data/queue_health.json)_
 - [ok] Ops monitor overall=fail at 2026-12-21T07:48:20.745869+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
@@ -33,6 +33,8 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
+- `scoring_narrow`/verified PR #1679 `eng-20261221-02` — Sector override map for plantation/agriculture and commodity issuers so peer-relative consumer/defensive screens are not applied (AEP.L pattern)
+- `ingest_narrow`/verified PR #1680 `eng-20261221-01` — Companies House accounts pipeline: document-api URL → PDF download → OCR/text extract → `filings/bodies/` with retry metrics when body count stays zero
 - `data_self_heal`/verified PR #1677 `eng-20261221-06` — Finding family acfd1b53a24c7d44: Strategy book regime-wait shadow missing
 - `data_self_heal`/verified PR #1672 `eng-20261221-12` — Finding family 3914be657a107a3a: Recent workflow failure: Trading 212 catalogue refresh
 - `human`/human PR #1671 `eng-20261221-14` — Hunt fetchable IR source for parked tsx60 leftover MRU.TO
