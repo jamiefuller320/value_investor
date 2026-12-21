@@ -789,9 +789,11 @@ def memo_requests_for_pending_fills(
     return unique
 
 
-def _run_imminent_budget_skip_retries(
+def _budget_skip_retry_batch(
+    pending: list[dict[str, str]],
     *,
     rows: list[dict[str, Any]],
+    plan: dict[str, Any],
     paths: RepoPaths,
     repo_root: Path,
     moment: datetime,
@@ -805,41 +807,24 @@ def _run_imminent_budget_skip_retries(
     written: list[str],
     summary: dict[str, Any],
 ) -> tuple[float, list[dict[str, Any]]]:
-    """Re-request budget skips whose fill close is still in the future."""
-    if not spend:
+    """Replay deferred budget skips with pinned screen snapshots when needed."""
+    if not pending:
         return reserved, []
     from value_investor.strategy_book_memo_catchup import (
         drop_pinned_screens,
-        plan_budget_skip_catchup,
         restore_pinned_screens,
     )
 
-    plan = plan_budget_skip_catchup(rows)
-    pending = list(plan.get("pending") or [])
-    if not pending:
-        return reserved, []
-    imminent: list[dict[str, str]] = []
-    for item in pending:
-        deadline = fill_close_for_signal_session(
-            item["market"],
-            item["session"],
-            paths=paths,
-            ticker=item["ticker"],
-        )
-        if deadline is not None and deadline > moment:
-            imminent.append(item)
-    if not imminent:
-        return reserved, []
-    wanted = {(item["market"], item["ticker"], item["kind"], item["session"]) for item in imminent}
+    wanted = {(item["market"], item["ticker"], item["kind"], item["session"]) for item in pending}
     sessions_by_market: dict[str, list[str]] = {}
-    for item in imminent:
+    for item in pending:
         bucket = sessions_by_market.setdefault(item["market"], [])
         if item["session"] not in bucket:
             bucket.append(item["session"])
     for market in sessions_by_market:
         sessions_by_market[market].sort()
     needed_paths: set[str] = set()
-    for item in imminent:
+    for item in pending:
         for row in rows:
             if (
                 row.get("action") == "skipped"
@@ -923,6 +908,114 @@ def _run_imminent_budget_skip_retries(
         if restored:
             drop_pinned_screens(repo_root, restored)
     return reserved, new_rows
+
+
+def _run_imminent_budget_skip_retries(
+    *,
+    rows: list[dict[str, Any]],
+    paths: RepoPaths,
+    repo_root: Path,
+    moment: datetime,
+    spend: bool,
+    commit: str,
+    cache: dict[str, str],
+    runner: Any,
+    budget_status: Any,
+    record_spend: Any,
+    reserved: float,
+    written: list[str],
+    summary: dict[str, Any],
+) -> tuple[float, list[dict[str, Any]]]:
+    """Re-request budget skips whose fill close is still in the future."""
+    if not spend:
+        return reserved, []
+    from value_investor.strategy_book_memo_catchup import plan_budget_skip_catchup
+
+    plan = plan_budget_skip_catchup(rows)
+    pending = list(plan.get("pending") or [])
+    if not pending:
+        return reserved, []
+    imminent: list[dict[str, str]] = []
+    for item in pending:
+        deadline = fill_close_for_signal_session(
+            item["market"],
+            item["session"],
+            paths=paths,
+            ticker=item["ticker"],
+        )
+        if deadline is not None and deadline > moment:
+            imminent.append(item)
+    return _budget_skip_retry_batch(
+        imminent,
+        rows=rows,
+        plan=plan,
+        paths=paths,
+        repo_root=repo_root,
+        moment=moment,
+        spend=spend,
+        commit=commit,
+        cache=cache,
+        runner=runner,
+        budget_status=budget_status,
+        record_spend=record_spend,
+        reserved=reserved,
+        written=written,
+        summary=summary,
+    )
+
+
+def _run_past_fill_budget_skip_retries(
+    *,
+    rows: list[dict[str, Any]],
+    paths: RepoPaths,
+    repo_root: Path,
+    moment: datetime,
+    spend: bool,
+    commit: str,
+    cache: dict[str, str],
+    runner: Any,
+    budget_status: Any,
+    record_spend: Any,
+    reserved: float,
+    written: list[str],
+    summary: dict[str, Any],
+) -> tuple[float, list[dict[str, Any]]]:
+    """Re-request budget skips whose fill close has passed (pinned screen replay)."""
+    if not spend:
+        return reserved, []
+    from value_investor.strategy_book_memo_catchup import plan_budget_skip_catchup
+
+    plan = plan_budget_skip_catchup(rows)
+    pending = list(plan.get("pending") or [])
+    if not pending:
+        return reserved, []
+    past_fill: list[dict[str, str]] = []
+    for item in pending:
+        deadline = fill_close_for_signal_session(
+            item["market"],
+            item["session"],
+            paths=paths,
+            ticker=item["ticker"],
+        )
+        if deadline is None or deadline <= moment:
+            past_fill.append(item)
+    return _budget_skip_retry_batch(
+        past_fill,
+        rows=rows,
+        plan=plan,
+        paths=paths,
+        repo_root=repo_root,
+        moment=moment,
+        spend=spend,
+        commit=commit,
+        cache=cache,
+        runner=runner,
+        budget_status=budget_status,
+        record_spend=record_spend,
+        reserved=reserved,
+        written=written,
+        summary=summary,
+    )
 
 
 def run_pending_fill_memo_pass(
@@ -1168,6 +1261,22 @@ def run_strategy_book_memo_job(
         summary=summary,
     )
     new_rows.extend(retry_rows)
+    reserved, catchup_rows = _run_past_fill_budget_skip_retries(
+        rows=rows,
+        paths=paths,
+        repo_root=root,
+        moment=moment,
+        spend=spend,
+        commit=commit,
+        cache=cache,
+        runner=call_runner,
+        budget_status=call_budget,
+        record_spend=call_record,
+        reserved=reserved,
+        written=written,
+        summary=summary,
+    )
+    new_rows.extend(catchup_rows)
 
     for market in chosen:
         try:
@@ -1283,8 +1392,11 @@ def run_strategy_book_memo_job(
             scored = list(plan.get("sessions") or [])
             new_session = scored[-1] if scored else None
             prior_session = (last_by_market.get(market) or {}).get("session")
-            if isinstance(prior_session, str) and new_session and prior_session > new_session:
-                new_session = prior_session
+            if isinstance(prior_session, str):
+                if new_session is None:
+                    new_session = prior_session
+                elif prior_session > new_session:
+                    new_session = prior_session
             last_by_market[market] = {
                 "session": new_session,
                 "run_at": moment.isoformat(),
