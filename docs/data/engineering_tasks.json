@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-21T02:21:08.640087+00:00",
+  "compiled_at": "2026-12-21T06:29:57.725113+00:00",
   "run_at": null,
-  "task_count": 381,
+  "task_count": 384,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -6121,7 +6121,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "pr_open",
+      "status": "merged",
       "preflight_failures": [
         {
           "at": "2026-12-20T11:39:56.684906+00:00",
@@ -6141,7 +6141,10 @@
       "result_path": "output/engineering_result_eng-20261220-05.md",
       "branch_name": "cursor/eng-20261220-05-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-21T04:55:23.684667+00:00"
+      "completed_at": "2026-12-21T04:55:23.684667+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1660",
+      "pr_number": 1660,
+      "merged_at": "2026-12-21T06:37:38.439211+00:00"
     },
     {
       "id": "eng-20261213-04",
@@ -7022,6 +7025,114 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261221-08",
+      "area": "ingest",
+      "title": "Finding family b1066e93dab98831: Workflow overdue: Euro library ingest loop",
+      "summary": "data defect for Workflow overdue: Euro library ingest loop. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "b1066e93dab98831",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261221-07",
+      "area": "ingest",
+      "title": "Finding family 7ab91c91d4840e7a: Orphaned pr_open engineering tasks",
+      "summary": "data defect for Orphaned pr_open engineering tasks. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "7ab91c91d4840e7a",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261221-06",
+      "area": "ingest",
+      "title": "Finding family acfd1b53a24c7d44: Strategy book regime-wait shadow missing",
+      "summary": "data defect for Strategy book regime-wait shadow missing. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "acfd1b53a24c7d44",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261220-08",
@@ -24791,7 +24902,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-21T05:23:31.186194+00:00",
+    "evaluated_at": "2026-12-21T07:25:00.681452+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -24799,14 +24910,14 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "generated_at": "2026-12-21T02:21:08.640087+00:00",
+  "generated_at": "2026-12-21T06:29:57.725113+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "parked_source_hunter",
   "library_market_id": "hang_seng",
   "hunter_ticker": "0027.HK",
   "queue_block_notify": {
-    "last_fingerprint": "parallel_cap|parallel cap reached — 1 pr_open, 1 agent run(s) (max_parallel=2)",
-    "last_sent_at": "2026-12-21T04:48:44.464515+00:00",
+    "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
+    "last_sent_at": "2026-12-21T06:37:54.912573+00:00",
     "cooldown_hours": 12.0
   }
 }

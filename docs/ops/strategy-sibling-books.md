@@ -165,6 +165,26 @@ v0.
 This runbook's merge signs the rule. It does not seal a sibling. The catalogue
 candidate below stays unsigned until its prerequisites are met.
 
+## Sealed pair: cash-limited FTL (2026-12-20)
+
+Both sibling slots are the **cash-limited fail-to-launch pair**
+(`cash-limited-ftl-pair-v0`). Owner approved departing from
+[fixed-stake v0](fair-cost-primacy.md#fixed-stake-v0-default-new-observe--models)
+for this experiment.
+
+| Slot | Registration | One difference from twin |
+| --- | --- | --- |
+| 1 | `sibling-cash-limited-ftl-primary-v0` | Session-63 fail-to-launch **on** |
+| 2 | `sibling-cash-limited-ftl-no-deadline-v0` | Session-63 fail-to-launch **off** (`ladder_no_deadline`) |
+
+Shared rules: every `owner-strategy-book-v0` primary buy signal (same fill
+sessions), cash-limited sizing, pseudo-deposit ramp, cold start 2026-12-20.
+Never mirrored to demo; `influences_live=false`. Daily refresh:
+[strategy-book-cash-limited-ftl-siblings.md](strategy-book-cash-limited-ftl-siblings.md).
+
+The catalogue-universe sibling (N297) remains queued until bind rows exist; it
+cannot use these slots until this pair is frozen.
+
 ## First candidate: the catalogue universe
 
 Pending. Not sealed, and not started.

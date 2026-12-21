@@ -263,6 +263,13 @@ def search_company_number(
     return ranked[0][1] if ranked[0][0] > 0 else None
 
 
+# Foreign LSE listings that must not bind to unrelated UK micro-entity homonyms
+# (eng-20261220-05: AMC.L Airtel Mobile Commerce N.V. vs cached 06820460).
+_CH_HARD_OVERRIDES: dict[str, str] = {
+    "AMC.L": NO_UK_COMPANY,
+}
+
+
 def resolve_company_number(
     *,
     ticker: str,
@@ -272,9 +279,16 @@ def resolve_company_number(
     persist: bool = True,
 ) -> str | None:
     """Lookup cached company number, else search and optionally cache."""
+    ticker_u = ticker.upper()
+    hard = _CH_HARD_OVERRIDES.get(ticker_u)
+    if not hard:
+        base = _base_epic(ticker)
+        hard = _CH_HARD_OVERRIDES.get(f"{base}.L") if base else None
+    if hard:
+        return None if hard.lower() == NO_UK_COMPANY else hard
     key = companies_house_api_key(api_key)
     mapping = load_company_number_map(map_path)
-    cached = mapping.get(ticker.upper()) or mapping.get(_base_epic(ticker))
+    cached = mapping.get(ticker_u) or mapping.get(_base_epic(ticker))
     if cached:
         # NO_UK_COMPANY marks issuers registered abroad whose CH namesakes are
         # subsidiaries or strangers; searching again would re-bind one.

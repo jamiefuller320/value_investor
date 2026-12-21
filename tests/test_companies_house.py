@@ -255,6 +255,28 @@ def test_search_company_number_returns_none_without_a_real_match(monkeypatch, tm
     assert not path.exists()
 
 
+def test_resolve_company_number_amc_l_hard_override_skips_wrong_cached_homonym(
+    monkeypatch, tmp_path
+):
+    """eng-20261220-05: Dutch-listed AMC.L must not bind UK micro-entity CH accounts."""
+    path = tmp_path / "ch.json"
+    save_company_number_map({"AMC.L": "06820460"}, path)
+
+    def boom(*args, **kwargs):
+        raise AssertionError("should not search when AMC.L is hard-overridden to none")
+
+    monkeypatch.setattr("value_investor.research.companies_house.search_company_number", boom)
+    assert (
+        resolve_company_number(
+            ticker="AMC.L",
+            company_name="Airtel Mobile Commerce N.V.",
+            api_key="k",
+            map_path=path,
+        )
+        is None
+    )
+
+
 def test_resolve_company_number_none_marker_skips_search(monkeypatch, tmp_path):
     path = tmp_path / "ch.json"
     save_company_number_map({"RHIM.L": "none"}, path)
