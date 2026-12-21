@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-21T17:41:53.132091+00:00`
+Generated: `2026-12-21T21:21:50.226209+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,6 +33,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
+- `data_self_heal`/verified PR #1677 `eng-20261221-06` — Finding family acfd1b53a24c7d44: Strategy book regime-wait shadow missing
 - `data_self_heal`/verified PR #1672 `eng-20261221-12` — Finding family 3914be657a107a3a: Recent workflow failure: Trading 212 catalogue refresh
 - `human`/human PR #1671 `eng-20261221-14` — Hunt fetchable IR source for parked tsx60 leftover MRU.TO
 - `human`/human PR #1668 `eng-20261221-09` — Workflow overdue: CI committed data invariants
