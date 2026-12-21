@@ -437,6 +437,7 @@ def test_every_target_has_paths_and_lever() -> None:
     ("fn_name", "needle"),
     [
         ("collect_ops_findings", "check_complete_names"),
+        ("collect_ops_findings", "check_complete_names_stalled_trace"),
         ("run_ops_monitor", "draft_complete_names_improvement_task"),
     ],
 )

@@ -2043,11 +2043,19 @@ def draft_complete_names_improvement_task(
         if next_round is not None and next_round[0] in targets:
             chosen = (targets[next_round[0]], next_round[1])
         elif next_round is None:
-            for row in payload.get("targets") or []:
-                if row["id"] in escalated or not row.get("stalled"):
-                    continue
-                chosen = (row, 1)
-                break
+            from value_investor.complete_names_stalled_trace import (
+                load_loop_trace_target_hint,
+                select_stalled_improvement_target,
+            )
+
+            hint = load_loop_trace_target_hint(as_of=day)
+            picked = select_stalled_improvement_target(
+                list(payload.get("targets") or []),
+                escalated,
+                trace_hint_id=hint,
+            )
+            if picked is not None:
+                chosen = (picked, 1)
         if chosen is not None:
             target, round_no = chosen
             title_key = _norm_title(_task_title(target["id"], round_no))
