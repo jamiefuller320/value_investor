@@ -708,3 +708,74 @@ def test_refresh_dashboard_bundle_installs_gap_fill_hooks(tmp_path: Path) -> Non
     )
     refresh_dashboard_bundle(bundle_path, output_dir=tmp_path / "output")
     assert getattr(install_gap_fill_peer_manifest_scope_guard, "_installed", False) is True
+
+
+def test_repo_root_from_dashboard_bundle_finds_registration(tmp_path: Path) -> None:
+    from value_investor.research.overlay_refresh import _repo_root_from_dashboard_bundle
+
+    (tmp_path / "docs" / "data").mkdir(parents=True)
+    (tmp_path / "docs" / "data" / "strategy_book_registration.json").write_text(
+        "{}", encoding="utf-8"
+    )
+    bundle = tmp_path / "docs" / "data" / "latest.json"
+    bundle.write_text("{}", encoding="utf-8")
+    assert _repo_root_from_dashboard_bundle(bundle) == tmp_path
+
+
+def test_repo_root_from_dashboard_bundle_returns_none_for_isolated_dir(tmp_path: Path) -> None:
+    from value_investor.research.overlay_refresh import _repo_root_from_dashboard_bundle
+
+    bundle = tmp_path / "latest.json"
+    bundle.write_text("{}", encoding="utf-8")
+    assert _repo_root_from_dashboard_bundle(bundle) is None
+
+
+@patch("value_investor.strategy_book_regime_wait_shadow.run_regime_wait_shadow")
+def test_maybe_refresh_strategy_book_regime_wait_shadow_when_missing(
+    mock_run: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261221-06 / acfd1b53a24c7d44: backfill missing regime-wait shadow store."""
+    from value_investor.research.overlay_refresh import (
+        maybe_refresh_strategy_book_regime_wait_shadow,
+    )
+
+    (tmp_path / "docs" / "data").mkdir(parents=True)
+    (tmp_path / "docs" / "data" / "strategy_book_registration.json").write_text(
+        "{}", encoding="utf-8"
+    )
+    mock_run.return_value = {  # type: ignore[attr-defined]
+        "wrote": True,
+        "dry_run": False,
+        "episodes": 3,
+        "errors": 0,
+    }
+    slot = datetime(2026, 12, 21, 21, 30, tzinfo=UTC)
+    out = maybe_refresh_strategy_book_regime_wait_shadow(repo_root=tmp_path, now=slot)
+    assert out["refreshed"] is True
+    mock_run.assert_called_once()  # type: ignore[attr-defined]
+    assert mock_run.call_args.kwargs["apply"] is True  # type: ignore[attr-defined]
+
+
+@patch("value_investor.strategy_book_regime_wait_shadow.run_regime_wait_shadow")
+def test_maybe_refresh_strategy_book_regime_wait_shadow_skips_when_fresh(
+    mock_run: object,
+    tmp_path: Path,
+) -> None:
+    from value_investor.research.overlay_refresh import (
+        maybe_refresh_strategy_book_regime_wait_shadow,
+    )
+    from value_investor.strategy_book_signals import repo_paths
+
+    paths = repo_paths(tmp_path)
+    paths.data.mkdir(parents=True, exist_ok=True)
+    paths.registration.write_text("{}", encoding="utf-8")
+    slot = datetime(2026, 12, 21, 21, 30, tzinfo=UTC)
+    write_json(
+        paths.data / "strategy_book_regime_wait_shadow.json",
+        {"generated_at": slot.isoformat(), "episodes": [], "boards": {}},
+        compact=True,
+    )
+    out = maybe_refresh_strategy_book_regime_wait_shadow(repo_root=tmp_path, now=slot)
+    assert out.get("skipped") is True
+    mock_run.assert_not_called()  # type: ignore[attr-defined]
