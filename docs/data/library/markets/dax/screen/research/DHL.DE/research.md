@@ -1,6 +1,6 @@
 # DHL AG (DHL.DE) — Research memo
 
-_Version 5 · Updated 2026-12-20T08:50:10.719692+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-21T07:57:27.572874+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: outperform
-Rationale: Vendor FY25 FCF ~€6.3bn still fits the screen; 18 Dec postage-approval and upbeat broker pieces mildly help, but empty IR extracts and parcel EU-customs noise keep research neutral on strong buy.
+Rationale: Vendor FY25 FCF ~€6.3bn still supports the screen; empty 21 Dec news and blank IR extracts leave research neutral on the strong-buy signal.
 RiskTags: cyclical, leverage, pension, competitive
 
 ## Weekly updates
@@ -34,3 +34,8 @@ No new company filings in the supplied sources.
 18 Dec press highlights Bundesnetzagentur’s record letter-post increase and intraday share recovery; broker pieces cite a strong quarter and JPM €73.50.  
 Vendor FY25 FCF ~€6.3bn and operating CF ~€9.1bn are unchanged on the 20 Dec refetch; supplied IR and filing metric extracts remain empty.  
 Prior EAT peak-season strike headlines are not updated in this news batch.
+
+### 2026-12-21T07:57:27.572874+00:00
+No material change: the news batch since 20 Dec returned no new articles.  
+Vendor FY25 FCF ~€6.3bn and operating CF ~€9.1bn are unchanged on the 21 Dec refetch.  
+Supplied IR presentation, Companies House annual, and filing metric extracts remain empty.

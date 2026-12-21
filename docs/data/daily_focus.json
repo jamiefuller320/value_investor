@@ -2,7 +2,7 @@
   "schema_version": 1,
   "local_date": "2026-12-21",
   "timezone": "Europe/London",
-  "generated_at": "2026-12-21T05:02:59.377617Z",
+  "generated_at": "2026-12-21T08:10:18.928152Z",
   "refresh_deadline_local": "04:00",
   "stale_for_local_date": false,
   "focus_lines": [
@@ -30,7 +30,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Absolute availability on the serve order — no rememo/ingest spray on a green set; do not steal P1 for N201 or seal D.",
@@ -99,7 +99,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Fat sprint empty — maintenance + spare auto-advance only; no fourth equal sprint; no parallel eng spray from hub ambers.",
@@ -149,12 +149,6 @@
     "local_date": "2026-12-21",
     "ops_overall": "fail",
     "ops_findings": [
-      {
-        "severity": "fail",
-        "title": "Workflow overdue: Dashboard bridge worker",
-        "auto_fixable": false,
-        "category": "workflows"
-      },
       {
         "severity": "fail",
         "title": "Workflow overdue: CI committed data invariants",
@@ -220,6 +214,12 @@
         "title": "Strategy book memo-free shadow stale",
         "auto_fixable": false,
         "category": "research"
+      },
+      {
+        "severity": "warn",
+        "title": "Strategy book regime-wait shadow missing",
+        "auto_fixable": false,
+        "category": "research"
       }
     ],
     "scoreboard_headline": "ai_judgment_matched30_fair: total return -3.8% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.7% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -236,27 +236,37 @@
     },
     "engineering_open": [
       {
-        "id": "eng-20261220-05",
-        "status": "pr_open",
-        "title": "Close committed↔index↔overlay verdict drift: index AMC.L, resolve 2 `wired_missing_committed_verdicts`, and align `research_index_count` with `live_committed.co"
-      },
-      {
         "id": "eng-20261218-01",
         "status": "parked",
         "title": "Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
       },
       {
-        "id": "eng-20261221-05",
+        "id": "eng-20261221-13",
+        "status": "open",
+        "title": "Finding family f397032b6830cec4: Workflow overdue: Trading 212 catalogue refresh"
+      },
+      {
+        "id": "eng-20261221-12",
+        "status": "open",
+        "title": "Finding family 3914be657a107a3a: Recent workflow failure: Trading 212 catalogue refresh"
+      },
+      {
+        "id": "eng-20261221-11",
+        "status": "open",
+        "title": "Finding family 050eff914ba08e5a: Recent workflow failure: FTSE Library Ladder"
+      },
+      {
+        "id": "eng-20261221-08",
         "status": "open",
         "title": "Finding family b1066e93dab98831: Workflow overdue: Euro library ingest loop"
       },
       {
-        "id": "eng-20261221-04",
+        "id": "eng-20261221-07",
         "status": "open",
         "title": "Finding family 7ab91c91d4840e7a: Orphaned pr_open engineering tasks"
       },
       {
-        "id": "eng-20261221-03",
+        "id": "eng-20261221-06",
         "status": "open",
         "title": "Finding family acfd1b53a24c7d44: Strategy book regime-wait shadow missing"
       },
@@ -264,19 +274,9 @@
         "id": "eng-20261219-10",
         "status": "pr_open",
         "title": "Finding family 5fb2c7a3f7da0571: FTSE decision-input utilization gap"
-      },
-      {
-        "id": "eng-20261221-01",
-        "status": "open",
-        "title": "Workflow overdue: Dashboard bridge worker"
-      },
-      {
-        "id": "eng-20261221-02",
-        "status": "open",
-        "title": "Workflow overdue: CI committed data invariants"
       }
     ],
-    "queue_health_headline": "parallel cap reached — 2 pr_open, 0 agent run(s) (max_parallel=2)",
+    "queue_health_headline": "queue ready — dispatch next open task",
     "post_run_clearance": {
       "evaluated_at": "2026-12-20T11:18:46.938258+00:00",
       "trigger": "post_run_review_email",
@@ -285,7 +285,7 @@
     },
     "deferred_triggers": {
       "met_count": 1,
-      "unmet_count": 53,
+      "unmet_count": 54,
       "met": [
         {
           "id": "L733",
@@ -306,12 +306,12 @@
           ]
         }
       ],
-      "generated_at": "2026-12-21T05:02:55.383401+00:00"
+      "generated_at": "2026-12-21T08:09:17.218099+00:00"
     },
     "focus_relevant": true,
     "post_sell_cue_digest": {
       "present": true,
-      "generated_at": "2026-12-21T04:58:55.148382+00:00",
+      "generated_at": "2026-12-21T07:49:27.404109+00:00",
       "item_count": 6,
       "timing_cue_count": 4,
       "selection_cue_count": 2,
@@ -324,7 +324,7 @@
       {
         "id": "ops",
         "label": "Ops",
-        "value": "overall=fail; fail:Workflow overdue: Dashboard bridge worker; fail:Workflow overdue: CI committed data invariants; warn:FTSE decision-input utilization gap; warn:Longer holds beat live exit buffer in replay; warn:Vendor per-share rows on latest fiscal year (observe)"
+        "value": "overall=fail; fail:Workflow overdue: CI committed data invariants; warn:FTSE decision-input utilization gap; warn:Longer holds beat live exit buffer in replay; warn:Vendor per-share rows on latest fiscal year (observe); warn:Gate fields missing on newly reported fiscal year (holdings / buy tier)"
       },
       {
         "id": "scoreboard",
@@ -334,7 +334,7 @@
       {
         "id": "eng",
         "label": "Eng queue",
-        "value": "pr_open:eng-20261220-05, parked:eng-20261218-01, open:eng-20261221-05"
+        "value": "parked:eng-20261218-01, open:eng-20261221-13, open:eng-20261221-12"
       },
       {
         "id": "post_run",
@@ -489,7 +489,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -612,7 +612,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -735,7 +735,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "hang_seng · ingest_deviation (ingest_deviation) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -858,7 +858,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": "unmatched GHA/CI failure — not on the ci-fix allowlist",
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (12 type(s): finding_family:270028474ac22aae, finding_family:a29c8307cb04eb28, finding_family:cdd40dc37d0eed4d, finding_family:86d6f952f350e2c5 (+8)). Not on the ci-fix allowlist.",
@@ -1076,7 +1076,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 1 attention-parked eng tasks",
@@ -1104,11 +1104,11 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "1 attention-parked eng tasks",
-          "updated_at": "2026-12-21T05:02:58.152336+00:00",
+          "updated_at": "2026-12-21T08:10:12.127839+00:00",
           "fingerprint": "2283b63e12ce3b32",
           "bullets": [
             "Parked tasks: 1 (attention ~1)",
-            "Queue-clearing pause active: False — evaluated 2026-12-21T04:58:13.590720+00:00",
+            "Queue-clearing pause active: False — evaluated 2026-12-21T08:10:07.832845+00:00",
             "Traffic pause active: False",
             "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
           ],
@@ -1133,11 +1133,11 @@
       "closed": false,
       "review_detail": {
         "headline": "1 attention-parked eng tasks",
-        "updated_at": "2026-12-21T05:02:58.152336+00:00",
+        "updated_at": "2026-12-21T08:10:12.127839+00:00",
         "fingerprint": "2283b63e12ce3b32",
         "bullets": [
           "Parked tasks: 1 (attention ~1)",
-          "Queue-clearing pause active: False — evaluated 2026-12-21T04:58:13.590720+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-21T08:10:07.832845+00:00",
           "Traffic pause active: False",
           "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
         ],
@@ -1172,7 +1172,7 @@
         "id": "rec-ebcc1ff71e41",
         "task_id": "human:weekday-engineering-parked-backlog-clear",
         "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-21T04:58:13.590720+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-21T08:10:07.832845+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
@@ -1181,7 +1181,7 @@
             "finding_fingerprint": "2283b63e12ce3b32"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-ebcc1ff71e41` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-21T04:58:13.590720+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nReview detail:\n- Parked tasks: 1 (attention ~1)\n- Queue-clearing pause active: False — evaluated 2026-12-21T04:58:13.590720+00:00\n- Traffic pause active: False\n- eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-ebcc1ff71e41` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-ebcc1ff71e41` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-21T08:10:07.832845+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nReview detail:\n- Parked tasks: 1 (attention ~1)\n- Queue-clearing pause active: False — evaluated 2026-12-21T08:10:07.832845+00:00\n- Traffic pause active: False\n- eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-ebcc1ff71e41` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 13,
         "options": [
           {
@@ -1263,7 +1263,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary indistinguishable_from_noise",
@@ -1291,7 +1291,7 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-          "updated_at": "2026-12-21T05:02:55.357299+00:00",
+          "updated_at": "2026-12-21T08:09:17.166557+00:00",
           "fingerprint": "c24f2288a1651c00",
           "bullets": [
             "ai_judgment_matched30_fair: total return -3.8% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.7% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1326,7 +1326,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-21T05:02:55.357299+00:00",
+        "updated_at": "2026-12-21T08:09:17.166557+00:00",
         "fingerprint": "c24f2288a1651c00",
         "bullets": [
           "ai_judgment_matched30_fair: total return -3.8% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.7% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1473,7 +1473,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Horizon scan + monthly ops hygiene",
@@ -1501,7 +1501,7 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Horizon scan + monthly ops hygiene",
-          "updated_at": "2026-12-20T20:17:12.918282+00:00",
+          "updated_at": "2026-12-21T05:53:50.353762+00:00",
           "fingerprint": "9aae04b4473d8bf5",
           "bullets": [
             "Open fragments: —",
@@ -1530,7 +1530,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Horizon scan + monthly ops hygiene",
-        "updated_at": "2026-12-20T20:17:12.918282+00:00",
+        "updated_at": "2026-12-21T05:53:50.353762+00:00",
         "fingerprint": "9aae04b4473d8bf5",
         "bullets": [
           "Open fragments: —",
@@ -1663,7 +1663,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Ingest deviations · 3 open",
@@ -1847,7 +1847,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 31 open",
@@ -2035,7 +2035,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -2063,7 +2063,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-21T04:58:55.702266+00:00",
+          "updated_at": "2026-12-21T07:49:28.206361+00:00",
           "fingerprint": "96a0d726993620a8",
           "bullets": [
             "Active uncommented cards: 12",
@@ -2094,7 +2094,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-21T04:58:55.702266+00:00",
+        "updated_at": "2026-12-21T07:49:28.206361+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2222,7 +2222,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -2250,7 +2250,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-21T04:58:55.698100+00:00",
+          "updated_at": "2026-12-21T07:49:28.193259+00:00",
           "fingerprint": "4aa384087c113c59",
           "bullets": [
             "Active uncommented cards: 12",
@@ -2281,7 +2281,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-21T04:58:55.698100+00:00",
+        "updated_at": "2026-12-21T07:49:28.193259+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2409,7 +2409,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 44 active",
@@ -2437,7 +2437,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 44 active",
-          "updated_at": "2026-12-21T04:58:55.264854+00:00",
+          "updated_at": "2026-12-21T07:49:27.647064+00:00",
           "fingerprint": "9561e4f0cc1891c5",
           "bullets": [
             "Active uncommented cards: 44",
@@ -2468,7 +2468,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 44 active",
-        "updated_at": "2026-12-21T04:58:55.264854+00:00",
+        "updated_at": "2026-12-21T07:49:27.647064+00:00",
         "fingerprint": "9561e4f0cc1891c5",
         "bullets": [
           "Active uncommented cards: 44",
@@ -2596,7 +2596,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2766,7 +2766,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2936,7 +2936,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3106,7 +3106,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3276,7 +3276,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3446,7 +3446,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3616,7 +3616,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3786,7 +3786,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3956,7 +3956,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4126,7 +4126,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4263,143 +4263,11 @@
       }
     },
     {
-      "task_ref": "reconcile:daily_hub_local_date_matches_today",
-      "source": "ui_reconcile",
-      "work_class": "surface",
-      "task_family": "daily_hub_local_date_matches_today",
-      "priority": 31,
-      "title": "Daily hub local_date matches today",
-      "summary": "hub local_date=2026-12-20 ≠ today 2026-12-21 after 04:00 Europe/London; artifact age 19.9h",
-      "sort_bucket": "reconcile",
-      "closeable": true,
-      "close_action": "daily-focus-ack",
-      "close_payload": {
-        "focus_id": "reconcile:daily_hub_local_date_matches_today",
-        "decision": "dismiss"
-      },
-      "href": "#automation/ops",
-      "recommendation_id": "rec-f4e9bcd86f74",
-      "dismissable": true,
-      "status": {
-        "state": "blocked",
-        "label": "Reconcile amber",
-        "next_steps": [
-          "Open Automation → Ops"
-        ],
-        "waiting_on": [
-          {
-            "kind": "artifact",
-            "ref": "daily_hub_local_date_matches_today",
-            "detail": "hub local_date=2026-12-20 ≠ today 2026-12-21 after 04:00 Europe/London; artifact age 19.9h"
-          }
-        ],
-        "ready": false,
-        "ready_reason": null,
-        "blocked_reason": "hub local_date=2026-12-20 ≠ today 2026-12-21 after 04:00 Europe/London; artifact age 19.9h",
-        "updated_at": "2026-12-21T05:02:59.377617Z",
-        "updated_by": "morning_builder",
-        "assessment": {
-          "where_we_are": "UI reconcile amber: Daily hub local_date matches today",
-          "stage_label": "reconcile:warn",
-          "stage_state": "blocked",
-          "stage_since": null,
-          "days_in_stage": null,
-          "stage_duration": "duration unknown",
-          "waiting_for": "hub local_date=2026-12-20 ≠ today 2026-12-21 after 04:00 Europe/London; artifact age 19.9h",
-          "how_achieved": "Open Automation → Ops",
-          "provenance": [
-            "status:waiting_on",
-            "status:next_steps",
-            "observe:where",
-            "observe:stage_label"
-          ],
-          "incomplete_fields": [
-            "stage_duration"
-          ],
-          "observe_only": true
-        }
-      },
-      "closed": false,
-      "assessment": {
-        "where_we_are": "UI reconcile amber: Daily hub local_date matches today",
-        "stage_label": "reconcile:warn",
-        "stage_state": "blocked",
-        "stage_since": null,
-        "days_in_stage": null,
-        "stage_duration": "duration unknown",
-        "waiting_for": "hub local_date=2026-12-20 ≠ today 2026-12-21 after 04:00 Europe/London; artifact age 19.9h",
-        "how_achieved": "Open Automation → Ops",
-        "provenance": [
-          "status:waiting_on",
-          "status:next_steps",
-          "observe:where",
-          "observe:stage_label"
-        ],
-        "incomplete_fields": [
-          "stage_duration"
-        ],
-        "observe_only": true
-      },
-      "recommendation": {
-        "id": "rec-f4e9bcd86f74",
-        "task_id": "reconcile:daily_hub_local_date_matches_today",
-        "summary": "UI reconcile warn: Daily hub local_date matches today.",
-        "rationale": "hub local_date=2026-12-20 ≠ today 2026-12-21 after 04:00 Europe/London; artifact age 19.9h",
-        "accept_action": {
-          "kind": "focus-ack",
-          "payload": {
-            "focus_id": "reconcile:daily_hub_local_date_matches_today",
-            "decision": "dismiss",
-            "href": "#automation/ops",
-            "runbook": "docs/ops/ops-monitor.md#daily-hub"
-          }
-        },
-        "discuss_prompt": "Discuss daily recommendation `rec-f4e9bcd86f74` (reconcile `daily_hub_local_date_matches_today`):\nSummary: UI reconcile warn: Daily hub local_date matches today.\nRationale: hub local_date=2026-12-20 ≠ today 2026-12-21 after 04:00 Europe/London; artifact age 19.9h\nRunbook: docs/ops/ops-monitor.md#daily-hub\nSuggested options:\n1) Accept — observe-dismiss for today\n2) Wait ops-monitor / open Ops\n3) Discuss\n",
-        "priority": 31,
-        "options": [
-          {
-            "id": "accept",
-            "label": "Accept — observe-dismiss for today",
-            "action": {
-              "kind": "focus-ack",
-              "payload": {
-                "focus_id": "reconcile:daily_hub_local_date_matches_today",
-                "decision": "dismiss",
-                "href": "#automation/ops",
-                "runbook": "docs/ops/ops-monitor.md#daily-hub"
-              }
-            }
-          },
-          {
-            "id": "ops",
-            "label": "Wait ops-monitor / open Ops",
-            "action": {
-              "kind": "link_only",
-              "payload": {
-                "href": "#automation/ops"
-              }
-            }
-          },
-          {
-            "id": "discuss",
-            "label": "Discuss",
-            "action": {
-              "kind": "discuss",
-              "payload": {}
-            }
-          }
-        ],
-        "dismissable": true,
-        "work_class": "surface",
-        "task_family": "daily_hub_local_date_matches_today"
-      }
-    },
-    {
       "task_ref": "push:7d0d60c2d699",
       "source": "daily_push",
       "work_class": "ops_gate",
       "task_family": "daily-push",
-      "priority": 32,
+      "priority": 31,
       "title": "Act on met deferred triggers",
       "summary": "ops finding (warn): Deferred idea triggers met",
       "sort_bucket": "push",
@@ -4428,7 +4296,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Deferred idea triggers met",
@@ -4501,7 +4369,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-42a241cb3eb3` (push `push:7d0d60c2d699`):\nAct on met deferred triggers\nWhy now: ops finding (warn): Deferred idea triggers met\nCite: ops_finding Deferred idea triggers met\nPush is execution — do not invent a new strand from chat alone.",
-        "priority": 32,
+        "priority": 31,
         "options": [
           {
             "id": "accept",
@@ -4535,7 +4403,7 @@
       "source": "daily_push",
       "work_class": "ops_gate",
       "task_family": "daily-push",
-      "priority": 33,
+      "priority": 32,
       "title": "Clear engineering parked backlog when pause still fires",
       "summary": "ops finding (warn): Parked engineering tasks need manual review",
       "sort_bucket": "push",
@@ -4564,7 +4432,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Parked engineering tasks need manual review",
@@ -4637,7 +4505,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-bad3b31b1bcc` (push `push:e99c1bad3ee9`):\nClear engineering parked backlog when pause still fires\nWhy now: ops finding (warn): Parked engineering tasks need manual review\nCite: ops_finding Parked engineering tasks need manual review\nPush is execution — do not invent a new strand from chat alone.",
-        "priority": 33,
+        "priority": 32,
         "options": [
           {
             "id": "accept",
@@ -4671,7 +4539,7 @@
       "source": "daily_explore",
       "work_class": "surface",
       "task_family": "daily-explore",
-      "priority": 34,
+      "priority": 33,
       "title": "Explore · N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)",
       "summary": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
       "sort_bucket": "explore",
@@ -4701,7 +4569,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
@@ -4770,7 +4638,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-a3d3266888ef` (explore `explore:post_sell:n200_entry_exit_levers`):\nClaim: N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)\nWhy: Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite\nFalsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-        "priority": 34,
+        "priority": 33,
         "options": [
           {
             "id": "accept",
@@ -4805,7 +4673,7 @@
       "source": "daily_explore",
       "work_class": "surface",
       "task_family": "daily-explore",
-      "priority": 35,
+      "priority": 34,
       "title": "Explore · FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)",
       "summary": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
       "sort_bucket": "explore",
@@ -4835,7 +4703,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-21T05:02:59.377617Z",
+        "updated_at": "2026-12-21T08:10:18.928152Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
@@ -4904,7 +4772,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-7dd5a2adbdb1` (explore `explore:post_sell:exit_timing_ready_ftse`):\nClaim: FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)\nWhy: Live hold/swap probability stays parked until closed cohorts mature\nFalsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-        "priority": 35,
+        "priority": 34,
         "options": [
           {
             "id": "accept",
@@ -4935,7 +4803,7 @@
       }
     }
   ],
-  "open_task_count": 27,
+  "open_task_count": 26,
   "recommendations": [
     {
       "id": "rec-1cd870847023",
@@ -5053,7 +4921,7 @@
       "id": "rec-ebcc1ff71e41",
       "task_id": "human:weekday-engineering-parked-backlog-clear",
       "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-21T04:58:13.590720+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-21T08:10:07.832845+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
@@ -5062,7 +4930,7 @@
           "finding_fingerprint": "2283b63e12ce3b32"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-ebcc1ff71e41` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-21T04:58:13.590720+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nReview detail:\n- Parked tasks: 1 (attention ~1)\n- Queue-clearing pause active: False — evaluated 2026-12-21T04:58:13.590720+00:00\n- Traffic pause active: False\n- eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-ebcc1ff71e41` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-ebcc1ff71e41` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 1 attention-parked eng tasks detail: Parked tasks: 1 (attention ~1); Queue-clearing pause active: False — evaluated 2026-12-21T08:10:07.832845+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nReview detail:\n- Parked tasks: 1 (attention ~1)\n- Queue-clearing pause active: False — evaluated 2026-12-21T08:10:07.832845+00:00\n- Traffic pause active: False\n- eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-ebcc1ff71e41` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 13,
       "options": [
         {
@@ -6142,59 +6010,6 @@
       ]
     },
     {
-      "id": "rec-f4e9bcd86f74",
-      "task_id": "reconcile:daily_hub_local_date_matches_today",
-      "summary": "UI reconcile warn: Daily hub local_date matches today.",
-      "rationale": "hub local_date=2026-12-20 ≠ today 2026-12-21 after 04:00 Europe/London; artifact age 19.9h",
-      "accept_action": {
-        "kind": "focus-ack",
-        "payload": {
-          "focus_id": "reconcile:daily_hub_local_date_matches_today",
-          "decision": "dismiss",
-          "href": "#automation/ops",
-          "runbook": "docs/ops/ops-monitor.md#daily-hub"
-        }
-      },
-      "discuss_prompt": "Discuss daily recommendation `rec-f4e9bcd86f74` (reconcile `daily_hub_local_date_matches_today`):\nSummary: UI reconcile warn: Daily hub local_date matches today.\nRationale: hub local_date=2026-12-20 ≠ today 2026-12-21 after 04:00 Europe/London; artifact age 19.9h\nRunbook: docs/ops/ops-monitor.md#daily-hub\nSuggested options:\n1) Accept — observe-dismiss for today\n2) Wait ops-monitor / open Ops\n3) Discuss\n",
-      "priority": 31,
-      "options": [
-        {
-          "id": "accept",
-          "label": "Accept — observe-dismiss for today",
-          "action": {
-            "kind": "focus-ack",
-            "payload": {
-              "focus_id": "reconcile:daily_hub_local_date_matches_today",
-              "decision": "dismiss",
-              "href": "#automation/ops",
-              "runbook": "docs/ops/ops-monitor.md#daily-hub"
-            }
-          }
-        },
-        {
-          "id": "ops",
-          "label": "Wait ops-monitor / open Ops",
-          "action": {
-            "kind": "link_only",
-            "payload": {
-              "href": "#automation/ops"
-            }
-          }
-        },
-        {
-          "id": "discuss",
-          "label": "Discuss",
-          "action": {
-            "kind": "discuss",
-            "payload": {}
-          }
-        }
-      ],
-      "dismissable": true,
-      "work_class": "surface",
-      "task_family": "daily_hub_local_date_matches_today"
-    },
-    {
       "id": "rec-42a241cb3eb3",
       "task_id": "push:7d0d60c2d699",
       "summary": "Act on met deferred triggers",
@@ -6208,7 +6023,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-42a241cb3eb3` (push `push:7d0d60c2d699`):\nAct on met deferred triggers\nWhy now: ops finding (warn): Deferred idea triggers met\nCite: ops_finding Deferred idea triggers met\nPush is execution — do not invent a new strand from chat alone.",
-      "priority": 32,
+      "priority": 31,
       "options": [
         {
           "id": "accept",
@@ -6250,7 +6065,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-bad3b31b1bcc` (push `push:e99c1bad3ee9`):\nClear engineering parked backlog when pause still fires\nWhy now: ops finding (warn): Parked engineering tasks need manual review\nCite: ops_finding Parked engineering tasks need manual review\nPush is execution — do not invent a new strand from chat alone.",
-      "priority": 33,
+      "priority": 32,
       "options": [
         {
           "id": "accept",
@@ -6292,7 +6107,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-a3d3266888ef` (explore `explore:post_sell:n200_entry_exit_levers`):\nClaim: N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)\nWhy: Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite\nFalsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-      "priority": 34,
+      "priority": 33,
       "options": [
         {
           "id": "accept",
@@ -6335,7 +6150,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-7dd5a2adbdb1` (explore `explore:post_sell:exit_timing_ready_ftse`):\nClaim: FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)\nWhy: Live hold/swap probability stays parked until closed cohorts mature\nFalsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-      "priority": 35,
+      "priority": 34,
       "options": [
         {
           "id": "accept",
@@ -6373,14 +6188,14 @@
     "human_new_info": 5,
     "human_unacked": 13,
     "progress": 0,
-    "reconcile": 1,
+    "reconcile": 0,
     "push": 2,
     "explore": 2,
     "later": 0
   },
   "project_sync": {
     "notes_fingerprint": null,
-    "synced_at": "2026-12-21T05:02:59.377617Z",
+    "synced_at": "2026-12-21T08:10:18.928152Z",
     "method": "morning_builder_reads_committed_export_or_manual"
   },
   "illumination_hints": {
@@ -6388,7 +6203,7 @@
       "attention": true,
       "new_info": true,
       "reasons": [
-        "open_tasks=27"
+        "open_tasks=26"
       ]
     },
     "automation.human": {

@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-21T06:29:57.725113+00:00",
+  "compiled_at": "2026-12-21T08:10:12.127839+00:00",
   "run_at": null,
-  "task_count": 384,
+  "task_count": 389,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7025,6 +7025,114 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261221-13",
+      "area": "ingest",
+      "title": "Finding family f397032b6830cec4: Workflow overdue: Trading 212 catalogue refresh",
+      "summary": "data defect for Workflow overdue: Trading 212 catalogue refresh. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "f397032b6830cec4",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261221-12",
+      "area": "ingest",
+      "title": "Finding family 3914be657a107a3a: Recent workflow failure: Trading 212 catalogue refresh",
+      "summary": "data defect for Recent workflow failure: Trading 212 catalogue refresh. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "3914be657a107a3a",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261221-11",
+      "area": "ingest",
+      "title": "Finding family 050eff914ba08e5a: Recent workflow failure: FTSE Library Ladder",
+      "summary": "data defect for Recent workflow failure: FTSE Library Ladder. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "050eff914ba08e5a",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261221-08",
@@ -15710,6 +15818,111 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1602",
       "pr_number": 1602,
       "merged_at": "2026-12-18T14:55:26.352379+00:00"
+    },
+    {
+      "id": "eng-20261221-10",
+      "area": "coverage",
+      "title": "Data pillar: raise complete names - signal-day memo not ready by the fill (round 1)",
+      "summary": "Data pillar improvement (memo_delivery): signal-day memo not ready by the fill on 7 names (7 days ago: 7). Existing automation has not reduced it. Primary signals that reached the fill with no memo under 21 days. Find why the memo job missed them (timing, budget skip, other bind). Examples: ftse_mib:MONC.MI, nasdaq100:INTU, nasdaq100:PYPL, asx200:GGP.AX, asx200:GMD.AX, asx200:RRL.AX, nasdaq100:CPRT. The fix adds or corrects inputs only: no change to gate thresholds, verdict rules, screen signal thresholds, memo age limits or any strategy-book registration parameter. Those belong to the Strategy pillar's version review.",
+      "priority": "high",
+      "priority_score": 60.0,
+      "source": "complete_names",
+      "evidence": {
+        "target_id": "memo_delivery",
+        "kind": "memo_delivery",
+        "count": 7,
+        "count_7d_ago": 7,
+        "round": 1,
+        "examples": [
+          "ftse_mib:MONC.MI",
+          "nasdaq100:INTU",
+          "nasdaq100:PYPL",
+          "asx200:GGP.AX",
+          "asx200:GMD.AX",
+          "asx200:RRL.AX",
+          "nasdaq100:CPRT"
+        ],
+        "by_market": {},
+        "ingest_schedule": {
+          "runs_7d": 313,
+          "runner_hours_7d": 420.3,
+          "lost_7d": 82,
+          "late_scheduled_starts_7d": 103,
+          "runner_hours_per_newly_complete_7d": 7.4
+        },
+        "store": "docs/data/complete_names.json",
+        "doc": "docs/PROJECT_OBJECTIVE.md#data-pillar",
+        "runbook": "docs/ops/complete-names-scoreboard.md",
+        "as_of": "2026-12-21"
+      },
+      "acceptance_criteria": [
+        "Identify the root cause for the example names and fix it within allowed_paths",
+        "Add a regression test on a constructed fixture that fails before the fix",
+        "The fix adds or corrects inputs only: no change to gate thresholds, verdict rules, screen signal thresholds, memo age limits or any strategy-book registration parameter. Those belong to the Strategy pillar's version review.",
+        "The report states the expected change in the target count; the scoreboard measures it 7 days after the task closes",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/strategy_book_memo_job.py",
+        "src/value_investor/strategy_book_memo_catchup.py",
+        "tests/test_strategy_book_memo_job.py",
+        "docs/ops/strategy-book-memo-job.md"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261221-09",
+      "area": "ops",
+      "title": "Workflow overdue: CI committed data invariants",
+      "summary": "No successful run within 28h (last: never). (category: workflows)",
+      "priority": "medium",
+      "priority_score": 45.0,
+      "source": "ops_monitor",
+      "evidence": {
+        "category": "workflows",
+        "severity": "fail"
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/automation_status.py",
+        "src/value_investor/email_agent.py",
+        "src/value_investor/ops_monitor.py",
+        "src/value_investor/backtest_health.py",
+        "src/value_investor/engineering_recovery.py",
+        "src/value_investor/engineering_sync.py",
+        "src/value_investor/engineering_pr_notify.py",
+        "src/value_investor/engineering_preflight.py",
+        "src/value_investor/engineering_queue.py",
+        ".github/workflows/ops-monitor.yml",
+        ".github/workflows/engineering-agent.yml",
+        ".github/workflows/engineering-queue.yml",
+        "tests/test_automation_status.py",
+        "tests/test_ops_monitor.py",
+        "tests/test_backtest_health.py",
+        "tests/test_engineering_sync.py",
+        "tests/test_engineering_pr_notify.py",
+        "tests/test_engineering_preflight.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
     },
     {
       "id": "eng-20261104-04",
@@ -24838,7 +25051,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-20T02:39:05.893360+00:00",
+    "evaluated_at": "2026-12-21T08:10:08.659824+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -24902,7 +25115,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-21T07:25:00.681452+00:00",
+    "evaluated_at": "2026-12-21T08:10:07.832845+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -24910,7 +25123,7 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "generated_at": "2026-12-21T06:29:57.725113+00:00",
+  "generated_at": "2026-12-21T08:10:12.127839+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "parked_source_hunter",
   "library_market_id": "hang_seng",
@@ -24919,5 +25132,6 @@
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
     "last_sent_at": "2026-12-21T06:37:54.912573+00:00",
     "cooldown_hours": 12.0
-  }
+  },
+  "ops_monitor_compiled": true
 }

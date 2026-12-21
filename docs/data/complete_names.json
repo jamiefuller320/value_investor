@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T05:00:00.253882+00:00",
+  "generated_at": "2026-12-21T08:04:12.754082+00:00",
   "as_of": "2026-12-21",
   "observe_only": true,
   "influences_live": false,
@@ -268,22 +268,166 @@
     "completions_with_known_entry_28d": 48
   },
   "runner_hours_per_complete_name": {
-    "available": false,
-    "reason": "GitHub Actions run history not fetched (no token, or a local run)",
-    "window_days": 7
+    "available": true,
+    "window_days": 7,
+    "min_denominator": 5,
+    "runner_hours_7d": 420.3,
+    "runner_hours_7d_in_scope_ingest": 408.6,
+    "by_workflow": {
+      "ingest-loop.yml": {
+        "runs": 75,
+        "runner_hours": 64.6,
+        "lost": 20,
+        "late_scheduled_starts": 11,
+        "scheduled_runs": 12,
+        "median_schedule_delay_minutes": 373,
+        "fetch_error": null,
+        "runner_hours_share_7d": 0.1537
+      },
+      "euro-ingest-loop.yml": {
+        "runs": 31,
+        "runner_hours": 2.6,
+        "lost": 0,
+        "late_scheduled_starts": 21,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 161,
+        "fetch_error": null,
+        "runner_hours_share_7d": 0.0062
+      },
+      "library-ingest-sprint.yml": {
+        "runs": 53,
+        "runner_hours": 124.9,
+        "lost": 13,
+        "late_scheduled_starts": 20,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 151,
+        "fetch_error": null,
+        "runner_hours_share_7d": 0.2972
+      },
+      "library-ingest-sprint-2.yml": {
+        "runs": 53,
+        "runner_hours": 96.7,
+        "lost": 16,
+        "late_scheduled_starts": 22,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 173,
+        "fetch_error": null,
+        "runner_hours_share_7d": 0.2301
+      },
+      "library-ingest-maintenance.yml": {
+        "runs": 53,
+        "runner_hours": 119.8,
+        "lost": 12,
+        "late_scheduled_starts": 21,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 161,
+        "fetch_error": null,
+        "runner_hours_share_7d": 0.285
+      },
+      "universe-filing-archive-pack.yml": {
+        "runs": 48,
+        "runner_hours": 11.7,
+        "lost": 21,
+        "late_scheduled_starts": 8,
+        "scheduled_runs": 8,
+        "median_schedule_delay_minutes": 224,
+        "fetch_error": null,
+        "runner_hours_share_7d": 0.0278
+      }
+    },
+    "fresh_complete_7d": 54,
+    "repair_complete_7d": 3,
+    "newly_complete_7d": 57,
+    "runner_hours_per_fresh_complete_7d": 7.6,
+    "runner_hours_per_repair_complete_7d": null,
+    "runner_hours_per_newly_complete_7d": 7.4,
+    "runner_hours_per_fresh_complete_7d_ago": null,
+    "warn": false,
+    "warn_reasons": []
   },
   "ingest_schedule": {
-    "available": false,
-    "reason": "GitHub Actions run history not fetched (no token, or a local run)",
-    "window_days": 7
+    "available": true,
+    "window_days": 7,
+    "late_start_minutes": 60,
+    "runs_7d": 313,
+    "runner_hours_7d": 420.3,
+    "lost_7d": 82,
+    "late_scheduled_starts_7d": 103,
+    "issues_7d": 185,
+    "by_workflow": {
+      "ingest-loop.yml": {
+        "runs": 75,
+        "runner_hours": 64.6,
+        "lost": 20,
+        "late_scheduled_starts": 11,
+        "scheduled_runs": 12,
+        "median_schedule_delay_minutes": 373,
+        "fetch_error": null
+      },
+      "euro-ingest-loop.yml": {
+        "runs": 31,
+        "runner_hours": 2.6,
+        "lost": 0,
+        "late_scheduled_starts": 21,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 161,
+        "fetch_error": null
+      },
+      "library-ingest-sprint.yml": {
+        "runs": 53,
+        "runner_hours": 124.9,
+        "lost": 13,
+        "late_scheduled_starts": 20,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 151,
+        "fetch_error": null
+      },
+      "library-ingest-sprint-2.yml": {
+        "runs": 53,
+        "runner_hours": 96.7,
+        "lost": 16,
+        "late_scheduled_starts": 22,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 173,
+        "fetch_error": null
+      },
+      "library-ingest-maintenance.yml": {
+        "runs": 53,
+        "runner_hours": 119.8,
+        "lost": 12,
+        "late_scheduled_starts": 21,
+        "scheduled_runs": 26,
+        "median_schedule_delay_minutes": 161,
+        "fetch_error": null
+      },
+      "universe-filing-archive-pack.yml": {
+        "runs": 48,
+        "runner_hours": 11.7,
+        "lost": 21,
+        "late_scheduled_starts": 8,
+        "scheduled_runs": 8,
+        "median_schedule_delay_minutes": 224,
+        "fetch_error": null
+      }
+    },
+    "examples": [
+      "ingest-loop.yml: 20 lost, 11 late of 75 runs",
+      "euro-ingest-loop.yml: 0 lost, 21 late of 31 runs",
+      "library-ingest-sprint.yml: 13 lost, 20 late of 53 runs",
+      "library-ingest-sprint-2.yml: 16 lost, 22 late of 53 runs",
+      "library-ingest-maintenance.yml: 12 lost, 21 late of 53 runs",
+      "universe-filing-archive-pack.yml: 21 lost, 8 late of 48 runs"
+    ],
+    "newly_complete_7d": 57,
+    "runner_hours_per_newly_complete_7d": 7.4
   },
   "cold_store": {
     "available": true,
     "runbook": "docs/ops/universe-filing-archive-pack.md",
     "last_run": {
-      "at": "2026-12-20T22:04:25.382320+00:00",
-      "outcome": "budget_reached",
-      "objects_written": 2,
+      "at": "2026-12-21T06:32:51.249924+00:00",
+      "outcome": "quiet_only",
+      "objects_written": 0,
       "stage": 4,
       "max_units": 32
     },
@@ -300,10 +444,10 @@
     "persistence": {
       "recorded": true,
       "backend": "s3",
-      "updated_at": "2026-12-20T22:26:12.753325+00:00",
+      "updated_at": "2026-12-21T06:32:53.163382+00:00",
       "configured": true,
-      "restored_indexes": 359,
-      "uploaded_files": 6,
+      "restored_indexes": 361,
+      "uploaded_files": 0,
       "ok": true,
       "error": null
     },
@@ -404,7 +548,7 @@
       "bind_inventory_row": 0,
       "screen_row": 2024,
       "decline_verdict": 481,
-      "sector_verdict": 2506,
+      "sector_verdict": 2476,
       "price_chart": 2825,
       "filing_bodies": 1100,
       "fcf_basis": 387,
@@ -485,7 +629,7 @@
           "bind_inventory_row": 0,
           "screen_row": 2024,
           "decline_verdict": 481,
-          "sector_verdict": 2506,
+          "sector_verdict": 2476,
           "price_chart": 2825,
           "filing_bodies": 1100,
           "fcf_basis": 387,
@@ -3399,6 +3543,15 @@
       "p1_tier": 2
     },
     {
+      "id": "ingest_schedule",
+      "kind": "capacity",
+      "label": "ingest runs lost or started late",
+      "count": 185,
+      "count_7d_ago": 144,
+      "stalled": true,
+      "p1_tier": 2
+    },
+    {
       "id": "sector_earnings_fallback",
       "kind": "differentiation",
       "label": "sector verdict leans on the screen earnings fallback",
@@ -3726,8 +3879,8 @@
         "decline_annual_only": 228
       },
       "memo_not_ready": 7,
-      "ingest_schedule_issues": null,
-      "ingest_runner_hours_7d": null,
+      "ingest_schedule_issues": 185,
+      "ingest_runner_hours_7d": 420.3,
       "by_market": {
         "aex": {
           "scope": 10,
@@ -3818,12 +3971,12 @@
           "complete": 6
         }
       },
-      "ingest_runner_hours_7d_in_scope": null,
-      "runner_hours_per_fresh_complete_7d": null,
+      "ingest_runner_hours_7d_in_scope": 408.6,
+      "runner_hours_per_fresh_complete_7d": 7.6,
       "runner_hours_per_repair_complete_7d": null,
-      "runner_hours_per_newly_complete_7d": null,
-      "fresh_complete_7d": null,
-      "repair_complete_7d": null
+      "runner_hours_per_newly_complete_7d": 7.4,
+      "fresh_complete_7d": 54,
+      "repair_complete_7d": 3
     }
   ],
   "tracking": {
@@ -6038,7 +6191,14 @@
     }
   },
   "improvement": {
-    "active": null,
+    "active": {
+      "target_id": "memo_delivery",
+      "round": 1,
+      "task_id": "eng-20261221-10",
+      "task_title": "Data pillar: raise complete names - signal-day memo not ready by the fill (round 1)",
+      "drafted_on": "2026-12-21",
+      "count_at_draft": 7
+    },
     "escalated": {},
     "log": [
       {
@@ -6058,6 +6218,14 @@
         "count_at_draft": 54,
         "count_after": 5,
         "fast_path": true
+      },
+      {
+        "date": "2026-12-21",
+        "target_id": "memo_delivery",
+        "event": "drafted",
+        "task_id": "eng-20261221-10",
+        "round": 1,
+        "count_at_draft": 7
       }
     ],
     "rules": {

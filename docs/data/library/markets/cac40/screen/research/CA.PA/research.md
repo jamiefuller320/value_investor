@@ -1,6 +1,6 @@
 # Carrefour SA (CA.PA) — Research memo
 
-_Version 5 · Updated 2026-12-19T13:32:01.486082+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-21T07:56:04.143396+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.44
 Call63: underperform
-Rationale: Research weakens the strong-buy screen: October profit warning and broker neutrals persist; EU pesticide/import rules add overhang; TTM FCF still unverified despite annual vendor cash metrics.
+Rationale: Research still weakens the strong-buy screen: October profit warning and broker neutrals stand; EU import rules linger; quarterly cash flow empty so TTM FCF stays unverified despite annual vendor metrics.
 RiskTags: competitive, cyclical, pension, leverage, governance, regulatory
 
 ## Weekly updates
@@ -32,4 +32,14 @@ Quarterly cash flow still empty; TTM FCF unverified per screen prompt.
 ### 2026-12-19T13:32:01.486082+00:00
 No material change: the 19 Dec news pull since the prior verdict returned no Carrefour headlines.  
 October profit-warning and EU import-barrier pieces in corpus are unchanged; screen stays strong buy on annual vendor OCF/FCF.  
+Quarterly cash flow remains empty—TTM FCF unverified per screen prompt.
+
+### 2026-12-21T07:55:06.683819+00:00
+No material change: the 21 Dec news pull since the prior verdict returned no Carrefour headlines.  
+October profit-warning and EU import-barrier pieces in corpus are unchanged; screen stays strong buy on annual vendor OCF/FCF.  
+Quarterly cash flow remains empty—TTM FCF unverified per screen prompt.
+
+### 2026-12-21T07:56:04.143396+00:00
+No material change: the 21 Dec news pull returned no new Carrefour headlines since the prior refresh.
+October profit-warning and EU import-barrier pieces in corpus are unchanged; screen stays strong buy on annual vendor OCF/FCF.
 Quarterly cash flow remains empty—TTM FCF unverified per screen prompt.
