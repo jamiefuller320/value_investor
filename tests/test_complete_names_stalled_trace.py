@@ -83,8 +83,7 @@ def test_trace_records_blockers(tmp_path: Path) -> None:
     _write(root / "lib.json", {"rows": lib_rows})
     tickers = [row["ticker"] for row in ftse_rows + lib_rows]
     decline = {
-        t: {"verdict": "clear", "checks": {"interim_revenue": {"evaluable": True}}}
-        for t in tickers
+        t: {"verdict": "clear", "checks": {"interim_revenue": {"evaluable": True}}} for t in tickers
     }
     _write(root / "decline.json", {"names": decline})
     sector = {
