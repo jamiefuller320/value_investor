@@ -31,7 +31,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: ${{ github.repository }}/.github/actions/checkout-bulk-skip@${{ github.sha }}
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/docs/data/library/
+          sparse-checkout-cone-mode: false
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
