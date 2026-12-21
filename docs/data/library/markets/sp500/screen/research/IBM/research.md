@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 54 · Updated 2026-12-21T18:42:30.865243+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-21T22:27:01.820967+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: inline
-Rationale: Post-rally press stresses valuation, quantum scepticism and software weakness without new issuer filings, so research stays neutral on the screen buy case.
+Rationale: Thin post-run press repeats quantum-sector and dividend themes without new issuer filings, so research stays neutral on the screen buy case.
 RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
@@ -267,5 +267,10 @@ No new SEC filing bodies beyond the 19 Nov yen-note 8-K; Q3 2026 screening snaps
 
 ### 2026-12-21T18:42:30.865243+00:00
 Since 18 Dec, headlines cite a reported ~21% monthly share rise, sceptical quantum-monetisation and rich-multiple commentary, plus CrowdStrike market-cap comparison; pieces also repeat Q2 software-weakness framing.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-21T22:27:01.820967+00:00
+Since the 18:42 run, two headlines cover IonQ’s quantum-security rebound and a generic blue-chip dividend list; neither adds IBM issuer fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.

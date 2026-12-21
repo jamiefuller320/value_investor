@@ -1,6 +1,6 @@
 # Chevron Corporation (CVX) — Research memo
 
-_Version 6 · Updated 2026-12-18T02:25:13.047961+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-21T23:24:59.177000+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.70
-Rationale: Texas Kilby air permits and a cited Microsoft power contract add optionality, but unchanged SEC filings, undisclosed Iraq terms and cyclical oil keep research neutral on the screen hold.
+Confidence: 0.68
+Call63: inline
+Rationale: Iraq field-deal headlines and oil-sector pullback add cyclical noise, but unchanged SEC filings and undisclosed contract terms leave research neutral on the screen hold.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -38,3 +39,8 @@ Macro pieces note restored Gulf output and continued crude volatility without ne
 No new SEC filings since the 16 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
 Coverage elaborates Texas environmental clearance for Project Kilby (2.7 GW, Joulent partner, 20-year Microsoft supply, first power cited around 2028) with open questions on cost, timing and politics.  
 17 Dec press ties Gulf tanker strikes to Brent near $88 and a ~2% CVX rebound; CEO Wirth is scheduled for Goldman Sachs on 7 Jan.
+
+### 2026-12-21T23:24:59.177000+00:00
+No new SEC filings since the 18 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
+Press recaps Chevron’s Iraq southern-fields deal and sector notes on crude-led XLE weakness (US crude down ~28% from highs; XLE ~14% below its October peak).  
+Coverage is mostly dividend and valuation commentary without new company disclosures; CEO Wirth’s 7 Jan Goldman appearance remains on the calendar.

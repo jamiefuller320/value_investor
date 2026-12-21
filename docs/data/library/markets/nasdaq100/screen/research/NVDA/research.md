@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 38 · Updated 2026-12-21T18:59:36.572593+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-21T22:41:48.646701+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -187,3 +187,8 @@ Regulatory and governance overhang is unchanged versus the 13:40 refresh; the qu
 20–21 Dec press cites Senate passage of tighter AI chip export controls (bill to the House) alongside a sharp multi-day rebound and chip-rental/revenue-sharing coverage; Washington and 2027 headwind commentary persist.  
 Activist board-accountability proposals and customers-as-competitors themes add governance and competitive colour—not new company filings.  
 No new SEC bodies beyond the 9 Dec 10-Q; nine-month operating cash flow remains $122.7B on that filing; screen signal is strong buy.
+
+### 2026-12-21T22:41:48.646701+00:00
+Since the 18:59 refresh, the batch is mainly Huang’s year-end employee letter (apology and “all in” commitment) plus broad Santa-rally market colour, options pages and third-party opinion—not new disclosures.  
+No new SEC filing bodies; nine-month operating cash flow remains $122.7B on the 9 Dec 10-Q.  
+Senate-passed export-control and activist governance themes from the prior pull are unchanged.

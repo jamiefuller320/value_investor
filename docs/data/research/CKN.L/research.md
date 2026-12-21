@@ -1,6 +1,6 @@
 # Clarkson PLC (CKN.L) — Research memo
 
-_Version 12 · Updated 2026-12-21T19:43:00.128313+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-21T23:21:55.593344+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.73
 Call63: outperform
-Rationale: The 8 Dec earnings floor still supports the buy screen and the 18 Dec auditor change is routine governance, but cyclical shipping exposure and filing–screen FCF divergence cap conviction.
+Rationale: The 8 Dec £152.5m earnings floor still supports the buy screen and the 18 Dec auditor tender is routine, but cyclical shipping and filing versus screen FCF bases cap conviction.
 RiskTags: cyclical, competitive, accounting
 
 ## Weekly updates
@@ -69,3 +69,8 @@ Quantitative screen stays buy (six models, stable eleven weeks, neutral timing; 
 18 Dec RNS intends to appoint KPMG as external auditor from the year ending 31 Dec 2028, after a competitive tender; PwC remains auditor through FY2027, subject to shareholder reappointment.  
 No trading or guidance RNS since the 8 Dec FY26 underlying PBT floor (≥£152.5m); the news batch is secondary commentary on momentum and the December profit raise.  
 Quantitative screen stays buy (six models, stable twelve weeks, neutral timing; filing–screen FCF divergence unchanged).
+
+### 2026-12-21T23:21:55.593344+00:00
+No material change: the 21 Dec evening news batch is empty and adds no RNS or filings since the 19:43 refresh.  
+Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (≥£152.5m); the 18 Dec KPMG auditor intention is unchanged.  
+Quantitative screen stays buy (six models, stable twelve weeks, neutral timing; filing–screen cashflow basis gap unchanged).

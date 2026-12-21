@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 67 · Updated 2026-12-21T18:33:53.009229+00:00 · Mode: structured_verdict_update_
+_Version 68 · Updated 2026-12-21T22:18:46.717321+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.70
+Confidence: 0.72
 Call63: underperform
-Rationale: Peter Walker CFO news partly eases Q3 turnover but no post-Q3 filings; leverage, litigation and sell-side caution still weaken the strong buy versus filing-backed metrics.
+Rationale: Filed CFO succession modestly eases governance risk, but Q3 leverage, litigation and sell-side caution still weaken the strong buy versus filing-backed fundamentals.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -332,4 +332,9 @@ Q3 leverage, paused buybacks, trimmed outlook, leadership turnover and legal ove
 ### 2026-12-21T18:33:53.009229+00:00
 No new SEC filings after the 4 Nov Q3 8-K/10-Q.
 News reports Peter Walker as CFO and year-end C-suite changes; the rest of the batch is mostly options-chart noise.
+Q3 leverage, paused buybacks, trimmed outlook, litigation and sell-side caution are unchanged.
+
+### 2026-12-21T22:18:46.717321+00:00
+8-K filed 21 Dec (event 17 Dec) appoints Peter Walker as CFO from 18 Jan 2027, ending interim finance leadership since Kehoe’s November exit.  
+Yahoo recaps the Corpay hire; Quantisnow flags the Form filing—no new financial disclosure.  
 Q3 leverage, paused buybacks, trimmed outlook, litigation and sell-side caution are unchanged.

@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 57 · Updated 2026-12-21T19:31:41.822205+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-21T23:12:27.852659+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.75
 Call63: underperform
-Rationale: Research still weakens the buy case: the filed 15 Dec 8-K 2027 outlook is below Street on patent expiry; target cuts and dividend debate outweigh pipeline press-only positives.
+Rationale: Research still weakens the buy case: the 15 Dec 8-K 2027 outlook stays below Street on patent cliffs; new dividend–FCF press adds no offsetting issuer filings.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -281,4 +281,8 @@ No new SEC filings since the **15 Dec 2026 8-K**; Japan/Canada LNP litigation an
 ### 2026-12-21T19:31:41.822205+00:00
 The 21 Dec batch adds follow-on press on the 15 Dec 8-K 2027 outlook and dividend sustainability; Eli Lilly obesity commentary is competitive colour only.  
 Corcept, Bristol Myers and GT Biopharma headlines are sector-only; no new Pfizer fundamentals in the files.  
+No new SEC filings since the 15 Dec 2026 8-K; Japan/Canada LNP litigation and patent-cliff themes are unchanged.
+
+### 2026-12-21T23:12:27.852659+00:00
+The 23:12 batch adds one Yahoo piece on ~6.6% yield, a dividend frozen since early 2025, thin FCF cover, and Eliquis or 2028 trough risk; commentary only.  
 No new SEC filings since the 15 Dec 2026 8-K; Japan/Canada LNP litigation and patent-cliff themes are unchanged.

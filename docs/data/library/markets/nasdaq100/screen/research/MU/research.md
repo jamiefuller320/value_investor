@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 54 · Updated 2026-12-21T19:28:45.911481+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-21T23:09:29.063068+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.72
+Confidence: 0.73
 Call63: outperform
-Rationale: Post-earnings selloff and cycle-peak noise temper sentiment, but record Q1 revenue, margin and buyback headlines partly confirm the screen—no new filings; research only partly aligns with strong buy.
+Rationale: FQ2 revenue guide and custom-HBM bulls partly confirm the screen, but OpenAI-spend and cycle-peak headlines keep research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -267,3 +267,8 @@ No new filings in batch; screen remains strong buy; filing-based risks unchanged
 Post–18 Dec headlines extend the Q1 beat versus ~6% session drop and after-hours outlook worries; Yahoo cites ~34% off the June peak and sub-5× forward earnings as investors doubt margin durability.  
 Coverage splits Barclays dip-buy and Barron’s “not peaked” bulls against cycle-peak, death-cross and Dan Ives memory-scepticism pieces; Monday adds overnight rebound colour only.  
 No new filings or sourced financials in this batch; screen remains strong buy with ~$59bn TTM FCF.
+
+### 2026-12-21T23:09:29.063068+00:00
+Evening headlines extend post–Q1 debate: Yahoo cites ~$68bn FQ2 revenue guide and flat ~87% gross margin versus data-centre build constraints and profit-peak scepticism.  
+CEO colour says no supply agreements with China customers amid reported Alibaba cloud contract cuts; mixed Seeking Alpha dip-buy versus cycle-end pieces and OpenAI growth slowing AI-spend narratives.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF.

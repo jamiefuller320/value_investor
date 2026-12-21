@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 15 · Updated 2026-12-21T19:32:25.316062+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-21T22:05:39.715109+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
+Confidence: 0.71
 Call63: outperform
-Rationale: 21 Dec Citadele cash deal supports long-term growth, but unchanged statutory EPS decline, Piotroski 3/9 and leverage screen fails still cap research below full strong-buy alignment.
+Rationale: Citadele RNS supports disciplined Baltic expansion, but multi-jurisdiction approval risk, capital upstreaming and unchanged statutory EPS, Piotroski and leverage screen fails still cap research below full strong-buy alignment.
 RiskTags: regulatory, leverage, cyclical, competitive, other
 
 ## Weekly updates
@@ -80,7 +80,12 @@ Since 16 Dec, supplied news is third-party Kalkine (independent director’s Ra�
 Strong buy screen is week eighteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.
 Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.
 
-### 2026-12-21T19:32:25.316062+00:00
-21 Dec RNS: signed cash purchase of up to 90% of Citadele (~EUR 580m), targeted 3Q 2027 close, subject to ECB and Baltic regulatory approvals; third-party deal and buyback headlines also in the batch.  
-Strong buy screen remains week eighteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover unchanged.  
-Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.
+### 2026-12-21T18:20:38.785882+00:00
+21 Dec RNS: signed to acquire up to 90% of AS Citadele banka for ~EUR 580m cash; Completion targeted 3Q 2027, subject to ECB/Baltic regulatory approvals and Lithuanian security screening.  
+Third-party items recap the deal, FTSE 100 dividend profile, broker support, and routine 14–18 Dec buybacks; no new accounts in the batch.  
+Strong buy screen week seventeen (8/22 models, stable); filing-aligned FCF and net dividend cover unchanged; screen fail set unchanged (statutory EPS decline, Piotroski 3/9, leverage).
+
+### 2026-12-21T22:05:39.715109+00:00
+Empty news batch since the earlier 21 Dec refresh; no further RNS or filings in supplied sources.  
+Strong buy screen week seventeen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover unchanged.  
+Citadele signing and screen fail set (statutory EPS decline, Piotroski 3/9, leverage) unchanged from prior update.

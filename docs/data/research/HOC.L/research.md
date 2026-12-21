@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 23 · Updated 2026-12-21T19:36:14.010835+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-21T22:26:13.738982+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: inline
-Rationale: No RNS after 25 Nov TR-1; last ops is 21 Oct Q3 RNS. 20 Dec Kalkine commentary is third-party only. Buy fits the screen; weak liquidity and cyclical/regulatory risks stay neutral versus a full buy.
+Rationale: Buy still fits the screen; no new disclosure since the earlier 21 Dec refresh and last ops RNS remains 21 Oct, so filing FCF mismatch plus cyclical, regulatory, liquidity and leverage risks stay neutral vs a full buy.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -112,6 +112,12 @@ No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/lev
 18 Dec filings pull: no new RNS after the routine 25 Nov VanEck major-holding TR-1; last operational update remains the 21 Oct Q3/9M production RNS.  
 No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
 
-### 2026-12-21T19:36:14.010835+00:00
-21 Dec news batch: mostly unrelated Google hits; 20 Dec Kalkine “watching” piece plus 18 Dec Kalkine/Simply Wall St items—no company disclosure.  
-21 Dec filings pull: no new RNS after the routine 25 Nov major-holding TR-1; last operational update remains the 21 Oct Q3/9M production RNS. Monte Do Carmo FID is still not updated in supplied sources.
+### 2026-12-21T18:41:32.606512+00:00
+21 Dec news batch: mostly unrelated Google hits; 20 Dec Kalkine “watching HOC” and 18 Dec third‑party production/cost pieces—no company disclosure.
+21 Dec filings pull: no RNS after the routine 25 Nov VanEck major-holding TR-1; last operational update remains the 21 Oct Q3/9M production RNS.
+Monte Do Carmo FID status is not updated in supplied sources; buy screen and FCF/liquidity/leverage flags are unchanged.
+
+### 2026-12-21T22:26:13.738982+00:00
+22:25 news batch has no articles since the 18:41 refresh.
+22:26 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1).
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.

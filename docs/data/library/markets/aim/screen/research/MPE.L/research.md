@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 54 · Updated 2026-12-21T18:56:47.827171+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-21T22:40:09.350929+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: 27 Nov crop and buyback RNS still anchor cash; 18 Dec Yahoo interims recap is third-party only; buy screen with unchanged TTM FCF—research confirms the case, with cyclical, regulatory, pension and liquidity caps.
+Rationale: 27 Nov crop RNS and extended buyback still anchor ops; no new company figures since—buy screen and unchanged TTM FCF confirm the case, with cyclical, regulatory, pension and liquidity caps.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -270,4 +270,9 @@ Screen **strong_buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$
 ### 2026-12-21T18:56:47.827171+00:00
 News adds one third-party Yahoo piece (18 Dec) on record interims and valuation; no new company operating figures in the batch.  
 Filings add 18 Dec and 21 Dec “transaction in own shares” only (VWAP ~1,891.76p and ~1,899.07p); last substantive disclosure remains the 27 Nov crop update.  
+Screen **buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m / US$124.5m unchanged); accumulate overlay unchanged.
+
+### 2026-12-21T22:40:09.350929+00:00
+News batch since the 18:56 UTC refresh is empty; no new articles in the supplied sources.  
+Filings re-fetch (~22:38 UTC) shows no RNS after 21 Dec “transaction in own shares”; last substantive disclosure remains the 27 Nov crop update.  
 Screen **buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m / US$124.5m unchanged); accumulate overlay unchanged.

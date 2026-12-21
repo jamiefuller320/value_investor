@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 13 · Updated 2026-12-21T18:26:10.035379+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-21T22:11:57.678537+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: inline
-Rationale: Outlook-upgrade headlines support comms earnings, but Yahoo questions A$68.52 valuation; filing OCF/FCF unchanged and quarterly cash empty—research only partly confirms Hold.
+Rationale: No new sources since 18:26 UTC; prior outlook headlines and filing OCF/FCF support quality, but rich valuation and empty quarterly cash still only partly confirm Hold.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -72,5 +72,10 @@ Screen signal remains Hold; filing-aligned cash and prior valuation/FCF-yield co
 
 ### 2026-12-21T18:26:10.035379+00:00
 Since the 18 Dec refresh, the news batch adds four items (two Kalkine outlook/comms pieces, Simply Wall St retrospective, Yahoo on sustaining price at A$68.52); no new filing text.  
+Yahoo annuals re-fetched 21 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged.
+
+### 2026-12-21T22:11:57.678537+00:00
+No new articles in the 22:11 UTC news batch since the 18:26 refresh.  
 Yahoo annuals re-fetched 21 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged.

@@ -1,6 +1,6 @@
 # Leidos Holdings, Inc. (LDOS) — Research memo
 
-_Version 53 · Updated 2026-12-21T19:27:36.384336+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-21T23:08:25.883518+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -263,5 +263,10 @@ The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes a
 
 ### 2026-12-21T19:27:36.384336+00:00
 Since the 18 Dec refresh, indexed commentary includes GuruFocus on a ~3.2% rally and a Yahoo retirees/dividend federal-contractors piece; the rest is options and quote pages—no new filings or results.  
+Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
+The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets.
+
+### 2026-12-21T23:08:25.883518+00:00
+No material change: the news batch since 2026-12-21T19:27 UTC is empty.  
 Strong-buy screen and Q3 snapshot (revenue ~$4.63bn, EPS ~$3.28, TTM FCF ~$1.96bn) are unchanged.  
 The ~$185.4m LSB judgment (appeal pending), VBA 2027 recompete, DOJ/SEC probes and post-Entrust leverage remain the main offsets.

@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 53 · Updated 2026-12-21T19:19:16.484617+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-21T23:01:04.495321+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.66
 Call63: underperform
-Rationale: CVSS-10 firewall active exploitation and fresh overvaluation after a cited record close modestly weaken hold; ~$9bn AI-order colour offsets only partly; no new SEC filing bodies.
+Rationale: Thin post-close news adds ESOP shelf colour only; active CVSS-10 exploitation and overvaluation after a cited record run still modestly weaken hold versus ~$9bn AI-order narratives.
 RiskTags: regulatory, competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -264,3 +264,8 @@ No new SEC filing bodies in supplied sources; **buy** screen unchanged at Q1 FY2
 Since the 18 Dec pass, headlines add active exploitation of a CVSS-10 Secure Firewall flaw, a cited record close with ~70% YTD gain past consensus targets, and repeated GuruFocus/Seeking Alpha overvaluation pieces.
 Coverage reiterates ~US$9.3bn AI infrastructure orders and an HPE-vs-Cisco networking compare; ESOP shelf and Chief AI Advisor themes are unchanged.
 No new SEC filing bodies; the screen stays **hold** at Q1 FY27 EPS $1.14 on ~US$18.5bn revenue per the snapshot.
+
+### 2026-12-21T23:01:04.495321+00:00
+Since the 19:19 UTC pass, Yahoo cites a small ESOP shelf registration (~266k shares) and asks if CSCO is still cheap after a cited 72% YTD run; StockTitan notes Sarah Rae Murphy gift activity.  
+Generic blue-chip dividend and SpaceX valuation pieces are not company-specific; CVSS-10 firewall and record-close themes from earlier 21 Dec coverage are unchanged.  
+No new SEC filing bodies; **hold** screen unchanged at Q1 FY27 EPS $1.14 on ~$18.5bn revenue per the snapshot.

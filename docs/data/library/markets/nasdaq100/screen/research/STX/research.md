@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 35 · Updated 2026-12-21T19:33:04.940174+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-21T23:13:47.023888+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.60
 Call63: underperform
-Rationale: Research still weakens hold: zero quant passes and limited FCF-return themes persist; Micron-led NAND sector pressure and Toshiba HDD competition press are colour only—no filings since 14-Dec.
+Rationale: Research still weakens hold: zero quant passes and limited FCF-return themes persist; Toshiba/Micron press is colour only—no filings since 14-Dec; Morris Form 144 adds nothing material.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -174,3 +174,8 @@ Screen remains **buy** with zero quant models passed; on-file OCF/FCF metrics un
 18–21 Dec headlines add Micron-guidance sector pressure on storage names, Seeking Alpha Toshiba HDD-capacity competition, and third-party contract-floor and cash-flow valuation debate; options pages dominate noise.  
 SanDisk NAND weakness, Dan Ives memory scepticism and peer valuation listicles are sector colour; no new company filings since 14-Dec.  
 Screening snapshot: **hold**, zero quant models passed; on-file OCF/FCF metrics unchanged.
+
+### 2026-12-21T23:13:47.023888+00:00
+Post-19:33 headlines add only a Form 144 notice for officer Morris proposing an 11,337-share sale, echoing earlier insider-sale coverage; no new company filings.
+Micron-guidance sector pressure, Toshiba HDD-capacity competition, and contract-floor or cash-flow valuation debate from 18–21 Dec are unchanged in substance.
+Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

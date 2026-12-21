@@ -1,16 +1,16 @@
 # ASML Holding N.V. (ASML.AS) — Research memo
 
-_Version 19 · Updated 2026-12-21T19:41:53.117308+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-21T23:21:15.675516+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
-Risk: medium
-Confidence: 0.64
+Verdict: caution
+Risk: high
+Confidence: 0.66
 Call63: underperform
-Rationale: Senate passage and an imminent House vote on China DUV/service curbs weaken the buy case versus prior headlines, though indexed FCF and quarterly earnings in the library pack remain strong.
+Rationale: Bipartisan congressional passage of China chip-equipment export curbs further weakens the buy case; library FCF and quarterly earnings stay strong with no new issuer filings.
 RiskTags: regulatory, cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -104,3 +104,8 @@ Quantitative **buy** screen signal unchanged.
 Since 18 Dec, the US Senate passed tighter China chip-equipment export rules and the House prepared a vote on MATCH Act DUV limits (coverage cites ~23% of last-quarter system sales) with possible service-licensing risk.  
 Chip-equipment peers sold off with ASML; banks reportedly cut targets but kept Buy ratings; Dutch press cites completed buybacks—no new issuer filings in the library pack.  
 Indexed FCF and quarterly earnings remain strong; the quantitative **buy** screen is unchanged.
+
+### 2026-12-21T23:21:15.675516+00:00
+Since 19:41 UTC, coverage reports the US House passed sweeping China AI-chip and advanced semiconductor-tool export curbs (331–0), sending the package to the President after Sunday’s Senate passage.  
+No new issuer filings in the library pack; indexed FCF and quarterly earnings remain strong.  
+The quantitative **buy** screen is unchanged; the regulatory overlay has tightened versus the prior refresh.

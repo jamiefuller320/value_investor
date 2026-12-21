@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 14 · Updated 2026-12-21T19:14:07.728171+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-21T22:54:49.996578+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.58
 Call63: underperform
-Rationale: FY26 OCF/FCF still fit strong buy, but zero quality families, Micron-led sell-off, Ives memory scepticism and House China export-curb headlines weaken NAND—no new SNDK filing.
+Rationale: FY26 OCF/FCF still fit strong buy, but zero quality families, sliding NAND, Wells Fargo $100 target and half FY27 off contract weaken the case—no new SNDK filing.
 RiskTags: cyclical, competitive, governance, customer_concentration, regulatory, other
 
 ## Weekly updates
@@ -79,3 +79,8 @@ Cyclical peer read-through and NAND downside debate remain unresolved in the fil
 21 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
 Since the 18 Dec verdict, news adds House/Congress China chip-export curb pressure, Dan Ives “guilty until proven innocent” memory scrutiny, and continued Micron-led NAND weakness—no SNDK filing or guidance.  
 Dip-buy commentary in the batch does not resolve cyclical or quality gaps in the files.
+
+### 2026-12-21T22:54:49.996578+00:00
+22:54 refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 19:14 verdict, news adds Wells Fargo’s $100 target with sliding NAND, reported ~half FY27 output off long-term contracts, and continued share weakness—offset by bull “double by 2027” commentary—no SNDK filing or guidance.  
+Contract-coverage and cyclical risks remain unresolved in the files.

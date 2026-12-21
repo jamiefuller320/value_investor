@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 56 · Updated 2026-12-21T18:31:29.011960+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-21T22:16:57.653018+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Q3 filing profits and cash still underpin accumulate; Omnicare FCA appeal withdrawal and UnitedHealth-favouring commentary (news only) add noise—research still weakens, not confirms, strong buy.
+Rationale: Q3 filing profits and cash still underpin accumulate; Omnicare FCA appeal withdrawal and split uncertainty (news only) add noise—research weakens, not confirms, strong buy.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -279,3 +279,8 @@ No new SEC extracts beyond the 4 Nov Q3 10-Q; split economics remain undisclosed
 Since 19 Dec, headlines report Omnicare and CVS dropping appeal of a $949M False Claims Act judgment after a $250M sale, plus Seeking Alpha favouring UnitedHealth over CVS for 2027 (news only, not filings).  
 Dividend commentary cites a flat payout since early 2024 and the planned 2028 split; pharmacist-care legislation PR is operational noise.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; split economics remain undisclosed in filings.
+
+### 2026-12-21T22:16:57.653018+00:00
+Since the 21 Dec 18:31 UTC refresh, the news batch is empty; no new CVS headlines in the supplied pack.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 18:31 refresh.

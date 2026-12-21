@@ -1,6 +1,6 @@
 # China Life Insurance Company Limited (2628.HK) — Research memo
 
-_Version 67 · Updated 2026-12-21T17:54:14.377133+00:00 · Mode: structured_verdict_update_
+_Version 68 · Updated 2026-12-21T21:39:47.392173+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.46
 Call63: underperform
-Rationale: Research weakens the strong buy: HKEX 9M equity-adjusted profit +15.8% y/y holds on the 21 Dec refresh, but Yahoo Q3 net loss, negative revenue and vendor gaps leave cheapness unconfirmed.
+Rationale: Research weakens the strong buy: filing-backed 9M equity-adjusted profit +15.8% y/y is intact on 21 Dec refresh, but Yahoo Q3 loss, negative revenue and vendor gaps leave cheapness unconfirmed.
 RiskTags: regulatory, cyclical, accounting, governance
 
 ## Weekly updates
@@ -335,4 +335,9 @@ Screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unc
 ### 2026-12-21T17:54:14.377133+00:00
 News since 18 Dec adds one unrelated BSE Google News hit only; no discrete China Life developments in supplied sources.  
 Sources refreshed 21 Dec—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% y/y; Yahoo’s 30 Sep negative revenue and Q3 net loss are unchanged.  
+Screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.
+
+### 2026-12-21T21:39:47.392173+00:00
+News batch since the 21 Dec 17:54 UTC run returned no articles; no discrete China Life developments in supplied sources.  
+Sources refreshed ~21:39 UTC—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% y/y; Yahoo’s 30 Sep negative revenue and Q3 net loss are unchanged.  
 Screen–Yahoo FCF and earnings divergences versus the strong-buy signal are unchanged.

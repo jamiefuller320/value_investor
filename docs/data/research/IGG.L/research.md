@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 30 · Updated 2026-12-21T19:39:05.821262+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-21T22:28:47.104397+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Filing-backed FCF and accumulate timing still align with the buy screen; thin news since mid-Dec modestly confirms the case while regulatory, EPS-basis and Jersey governance watches remain.
+Rationale: No new RNS since 14 Dec; incremental news is empty—filing-backed FCF £486m and accumulate timing unchanged, so research modestly confirms the buy case with regulatory and governance watches.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -147,7 +147,12 @@ No new trading statements, accounts, or RNS since the 16 Dec refresh; the 18 Dec
 Post–16 Dec news batch is empty.  
 Buy screen unchanged (18 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.
 
-### 2026-12-21T19:39:05.821262+00:00
-No new trading statements, accounts, or RNS since the 18 Dec refresh; the 21 Dec filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
-18 Dec press (Kalkine) on capital generation and the income stream is commentary only—not corroborated in the supplied filing bodies.  
-Buy screen unchanged (20 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.
+### 2026-12-21T18:44:20.369943+00:00
+No new trading statements, accounts, or RNS since the 18 Dec refresh; the 21 Dec filing re-fetch adds nothing after the 14 Dec Janus TR-1 notice.  
+18 Dec press (Kalkine) on capital generation and the income stream is commentary only—not new beyond the filing set.  
+Buy screen unchanged (19 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.
+
+### 2026-12-21T22:28:47.104397+00:00
+No new trading statements, accounts, or RNS since the 18:44 refresh; the 21 Dec filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–18:44 news batch is empty.  
+Buy screen unchanged (19 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.

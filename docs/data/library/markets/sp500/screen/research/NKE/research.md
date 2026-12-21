@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 54 · Updated 2026-12-21T18:59:01.488357+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-21T23:11:16.355780+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.75
 Call63: underperform
-Rationale: Sell-side downgrades and confirmed cost hiring limits pile onto filed Q2 misses and reaffirmed FY27 decline guidance, further weakening the screen buy case.
+Rationale: Thin batch after filed Q2 (−11% revenue, reaffirmed FY27 decline) adds Durant exit and a trimmed Buy PT only; cost limits and sell-side pressure still weaken the screen buy case.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -271,3 +271,8 @@ Filed Q2 themes and Aug-2026 10-Q pressure are unchanged; Belgian duty/VAT repor
 Since the 19 Dec refresh, the batch is commentary only; no new SEC filings in the supplied set.  
 Headlines add Williams Trading Sell on shakier North America, a confirmed H2 FY27 hiring freeze and travel cuts, and shares cited at a 13-year low alongside ongoing dividend and turnaround debate.  
 Filed Q2 (−11% revenue, reaffirmed FY27 decline guidance) and prior Belgian duty/VAT themes are unchanged in sources.
+
+### 2026-12-21T23:11:16.355780+00:00
+Since the 18:59 refresh, the batch is thin commentary only; no new SEC filings in the supplied set.  
+Headlines cite Freedom Broker maintaining Buy while lowering price target to $43, and reported end of the Kevin Durant endorsement relationship.  
+Filed Q2 miss, reaffirmed FY27 decline guidance, hiring freeze and Belgian duty/VAT themes are unchanged in sources.

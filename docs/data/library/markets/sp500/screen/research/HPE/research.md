@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 51 · Updated 2026-12-18T02:28:30.626843+00:00 · Mode: structured_verdict_update_
+_Version 52 · Updated 2026-12-21T23:27:46.202785+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.62
-Rationale: FY2026 10-K remains the anchor; 17 December bounce and AI-peer sentiment are commentary-only, so research still weakens rather than confirms the strong buy screen.
+Confidence: 0.61
+Call63: inline
+Rationale: The FY2026 10-K still flags inventory, leverage and margin risk; fresh scarcity and downside commentary weaken rather than confirm the quantitative hold.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -253,3 +254,8 @@ No new SEC items since the 14 December FY2026 10-K; post-filing margin, inventor
 Since the 16 December refresh, headlines cite a ~6% session bounce and sector AI-infrastructure gains tied to reported hyperscaler chip-funding talks; GuruFocus momentum scoring is mixed commentary.
 Evening items are mostly retainer-share issuances, award vesting conversions, a reported CEO share acquisition, and a Form 144 proposed sale—none alter audited fundamentals.
 No new SEC items since the 14 December FY2026 10-K; post-filing margin, inventory and leverage worries versus the strong buy screen are unchanged.
+
+### 2026-12-21T23:27:46.202785+00:00
+Since the 18 December refresh, headlines add HPE versus Cisco AI-networking comparisons, a Trefis downside scenario citing memory scarcity into 2028, and a reported Q3 fund add; Tech Mahindra partnership coverage is largely recap.
+No new SEC items since the 14 December FY2026 Form 10-K (period ended 31 October 2026).
+Post-filing margin, inventory and leverage concerns versus the hold screen are unchanged.
