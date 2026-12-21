@@ -60,6 +60,13 @@ def _gap_fill_euro_catalogue_handoff(market: str | None, ticker: str) -> bool:
     return _gap_fill_market_bucket(market, ticker) == "euro"
 
 
+def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
+    """True when gap-closure should deepen UK bodies after a thin ``prepare`` pass."""
+    if "ch_refetch" not in payload:
+        return True
+    return int((payload.get("body_refetch") or {}).get("fetched") or 0) <= 0
+
+
 def _company_report_from_dict(data: dict[str, Any]) -> CompanyReport:
     """Rebuild a report from a published bundle row without dropping overlay fields."""
     return CompanyReport.from_dict(data)
@@ -627,6 +634,9 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
     gap-closure and thin-body ``prepare_gap_fill_source_pack`` paths often stop after the
     first pack build. Finding family ``5fb2c7a3f7da0571`` (FTSE decision-input utilization):
     hydrate filing bodies and ``screen_inputs_refreshed_at`` without rememo spray.
+    Finding family ``050eff914ba08e5a`` (FTSE library ladder workflow): retry primary
+    refetch when the first pack still reports ``fetched`` 0 so ingest-improvement dry
+    runs can thicken bodies without rememo spray.
     """
     if getattr(install_gap_fill_uk_filing_bodies_refresh_hook, "_installed", False):
         return
@@ -656,18 +666,19 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
                 refetch_uk_primary_filing_bodies,
             )
 
-            # Full ``prepare_gap_fill_source_pack`` already ran UK primary refetch.
-            if "ch_refetch" in payload:
-                uk_refresh = dict(payload.get("body_refetch") or {})
-                uk_refresh.setdefault("ticker", ticker)
-                uk_refresh.setdefault("note", "refetch_uk_primary_filing_bodies")
-            else:
+            # Full ``prepare_gap_fill_source_pack`` already ran UK primary refetch when it
+            # fetched bodies; gap-closure may still be thin and needs a second pass.
+            if _gap_fill_retry_uk_primary_body_refresh(payload):
                 uk_refresh = refetch_uk_primary_filing_bodies(
                     filings_dir,
                     ticker=ticker,
                     company_name=company_name,
                     max_bodies=20,
                 )
+            else:
+                uk_refresh = dict(payload.get("body_refetch") or {})
+                uk_refresh.setdefault("ticker", ticker)
+                uk_refresh.setdefault("note", "refetch_uk_primary_filing_bodies")
             reconcile_filings_index_body_flags(
                 filings_dir,
                 company_name=company_name,

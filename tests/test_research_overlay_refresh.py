@@ -365,6 +365,69 @@ def test_gap_fill_euro_catalogue_handoff_requires_unset_market() -> None:
     assert _gap_fill_euro_catalogue_handoff("euro_depth", "SHELL.AS") is False
 
 
+def test_gap_fill_retry_uk_primary_body_refresh_when_prepare_thin() -> None:
+    """eng-20261221-11: gap-closure must retry UK bodies when prepare fetched zero."""
+    from value_investor.research.overlay_refresh import _gap_fill_retry_uk_primary_body_refresh
+
+    assert _gap_fill_retry_uk_primary_body_refresh({"ch_refetch": {}, "body_refetch": {}}) is True
+    assert (
+        _gap_fill_retry_uk_primary_body_refresh({"ch_refetch": {}, "body_refetch": {"fetched": 0}})
+        is True
+    )
+    assert (
+        _gap_fill_retry_uk_primary_body_refresh({"ch_refetch": {}, "body_refetch": {"fetched": 2}})
+        is False
+    )
+    assert _gap_fill_retry_uk_primary_body_refresh({}) is True
+
+
+@patch("value_investor.research.gap_fill_sources.refetch_uk_primary_filing_bodies")
+@patch("value_investor.research.filings.refetch_uk_primary_filing_bodies")
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.filings.reconcile_filings_index_body_flags")
+def test_gap_fill_uk_prepare_retries_primary_bodies_when_prepare_thin(
+    mock_reconcile: object,
+    mock_yahoo: object,
+    mock_hook_uk_refetch: object,
+    mock_prepare_uk_refetch: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261221-11: library ladder gap-fill hooks deepen bodies after a 0-fetch pack."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_uk_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_uk_filing_bodies_refresh_hook()
+    mock_prepare_uk_refetch.return_value = {"fetched": 0, "companies_house": {}}  # type: ignore[attr-defined]
+    mock_hook_uk_refetch.return_value = {  # type: ignore[attr-defined]
+        "fetched": 3,
+        "with_body_after": 11,
+        "note": "refetch_uk_primary_filing_bodies",
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "BTRW.L"}  # type: ignore[attr-defined]
+    mock_reconcile.return_value = {"reconciled": 1}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches(include_uk_primary=False)
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="BTRW.L",
+            company_name="Barratt Redrow plc",
+            sources_dir=tmp_path,
+            open_questions=["annual report bodies"],
+            market="ftse350",
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_hook_uk_refetch.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["uk_primary_body_refresh"]["fetched"] == 3
+    assert pack["body_refetch"]["fetched"] == 3
+
+
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.filings.refetch_euro_filings_primary_bodies")
 def test_gap_fill_euro_prepare_refreshes_primary_bodies_without_market(
