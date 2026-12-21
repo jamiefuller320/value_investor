@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T09:08:22.642575+00:00",
+  "generated_at": "2026-12-21T05:02:22.185144+00:00",
   "registration_id": "strand-e-ai-judgment-fixed-stake-v0",
   "deferred_id": "N210",
   "status": "sealed_observe_only",
@@ -42,14 +42,14 @@
     "stress_trade_cost_pct": 0.03,
     "stress_role": "report_only"
   },
-  "snapshot_count": 42,
-  "completed_entry_episodes": 11,
+  "snapshot_count": 43,
+  "completed_entry_episodes": 12,
   "open_entry_episodes": 8,
-  "control_completed_entry_episodes_report_only": 184,
+  "control_completed_entry_episodes_report_only": 192,
   "skipped_missing_entry_fields": 863,
   "skipped_ineligible": 0,
   "skipped_filters": 0,
-  "calendar_weeks_spanned": 18,
+  "calendar_weeks_spanned": 19,
   "volume_gate": {
     "min_episodes": 48,
     "min_weeks": 8,
@@ -58,7 +58,7 @@
     "role": "sample_thickness_pipeline_badge"
   },
   "phase": {
-    "entries_per_week": 0.611,
+    "entries_per_week": 0.632,
     "floor": 8.0,
     "floor_met": false
   },
@@ -66,28 +66,28 @@
     "primary": "absolute_smoothed_return_fair_costs",
     "success_metric_id": "smooth_ret_cohort_median",
     "scoreboard_unit": "fair_cost_episode_pct",
-    "smooth_ret_cohort_median": 0.007052,
-    "smooth_ret_cohort_median_stress_report_only": -0.047448,
-    "unfiltered_buy_tier_smooth_ret_cohort_median_report_only": 0.004415,
-    "unfiltered_buy_tier_excess_report_only": 0.002637,
-    "completed_entry_episodes": 11,
+    "smooth_ret_cohort_median": 0.007,
+    "smooth_ret_cohort_median_stress_report_only": -0.0475,
+    "unfiltered_buy_tier_smooth_ret_cohort_median_report_only": 0.004218,
+    "unfiltered_buy_tier_excess_report_only": 0.002782,
+    "completed_entry_episodes": 12,
     "open_entry_episodes": 8,
-    "n": 11,
+    "n": 12,
     "independent_of_fund_nav": true,
     "companions": {
-      "volume_toward_gate": "11/48",
+      "volume_toward_gate": "12/48",
       "open_episodes": 8,
-      "calendar_weeks_spanned": 18,
-      "weeks_toward_gate": "18/8",
-      "control_episodes_report_only": 184,
+      "calendar_weeks_spanned": 19,
+      "weeks_toward_gate": "19/8",
+      "control_episodes_report_only": 192,
       "stress_cost": "report_only"
     },
     "note": "Primary is fair-cost episode % cohort median on fixed-stake AI/filter entries. Fund NAV / cash drag not used. Unfiltered buy-tier excess and stress 3%/side are report-only (F8). Matched-30 fund twins are a separate B3 instrument."
   },
   "stress_scoreboard_report_only": {
     "trade_cost_pct_per_side": 0.03,
-    "smooth_ret_cohort_median": -0.047448,
-    "n": 11,
+    "smooth_ret_cohort_median": -0.0475,
+    "n": 12,
     "role": "report_only"
   },
   "launch_queue": {
@@ -394,6 +394,32 @@
       "scoreboard_unit": "fair_cost_episode_pct",
       "independent_of_fund_nav": true,
       "influences_live": false
+    },
+    {
+      "ticker": "BOWL.L",
+      "market_id": "ftse350",
+      "cohort": "ai_filter",
+      "entry_run_at": "2026-12-13T07:30:35.304963+00:00",
+      "exit_run_at": "2026-12-20T08:33:33.878531+00:00",
+      "hold_trading_days": 5,
+      "exit_reason": "identity_break_conviction_below_floor",
+      "eligibility": "eligibility_mode=row_fields_or_pass",
+      "entry_detail": {
+        "signal": "buy",
+        "use_adjusted_signal": true,
+        "research_verdict": "accumulate",
+        "conviction_score": 0.6148,
+        "min_conviction": 0.6,
+        "require_research_accumulate": true,
+        "timing_signal": "accumulate"
+      },
+      "fixed_stake_units": 100.0,
+      "return_pct": -0.023357,
+      "pnl_local_report_only": -2.335714,
+      "return_pct_stress_report_only": -0.077857,
+      "scoreboard_unit": "fair_cost_episode_pct",
+      "independent_of_fund_nav": true,
+      "influences_live": false
     }
   ],
   "open_episodes_sample": [
@@ -415,9 +441,9 @@
       },
       "fixed_stake_units": 100.0,
       "influences_live": false,
-      "open_mark_return": 0.056495,
+      "open_mark_return": 0.005821,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00"
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00"
     },
     {
       "ticker": "PAF.L",
@@ -437,9 +463,9 @@
       },
       "fixed_stake_units": 100.0,
       "influences_live": false,
-      "open_mark_return": -0.036232,
+      "open_mark_return": -0.088915,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00"
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00"
     },
     {
       "ticker": "AEP.L",
@@ -459,9 +485,9 @@
       },
       "fixed_stake_units": 100.0,
       "influences_live": false,
-      "open_mark_return": -0.020527,
+      "open_mark_return": -0.027358,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00"
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00"
     },
     {
       "ticker": "ALFA.L",
@@ -481,9 +507,9 @@
       },
       "fixed_stake_units": 100.0,
       "influences_live": false,
-      "open_mark_return": -0.019735,
+      "open_mark_return": -0.016176,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00"
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00"
     },
     {
       "ticker": "GFRD.L",
@@ -503,9 +529,9 @@
       },
       "fixed_stake_units": 100.0,
       "influences_live": false,
-      "open_mark_return": -0.016768,
+      "open_mark_return": 0.019852,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00"
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00"
     },
     {
       "ticker": "MGNS.L",
@@ -525,9 +551,9 @@
       },
       "fixed_stake_units": 100.0,
       "influences_live": false,
-      "open_mark_return": -0.014603,
+      "open_mark_return": -0.020065,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00"
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00"
     },
     {
       "ticker": "RKT.L",
@@ -547,31 +573,31 @@
       },
       "fixed_stake_units": 100.0,
       "influences_live": false,
-      "open_mark_return": -0.009453,
+      "open_mark_return": -0.030653,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00"
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00"
     },
     {
-      "ticker": "BOWL.L",
+      "ticker": "CURY.L",
       "market_id": "ftse350",
       "cohort": "ai_filter",
-      "entry_run_at": "2026-12-13T07:30:35.304963+00:00",
+      "entry_run_at": "2026-12-20T08:33:33.878531+00:00",
       "status": "open",
       "eligibility": "eligibility_mode=row_fields_or_pass",
       "entry_detail": {
-        "signal": "buy",
+        "signal": "strong_buy",
         "use_adjusted_signal": true,
         "research_verdict": "accumulate",
-        "conviction_score": 0.6148,
+        "conviction_score": 0.6318,
         "min_conviction": 0.6,
         "require_research_accumulate": true,
-        "timing_signal": "accumulate"
+        "timing_signal": "neutral"
       },
       "fixed_stake_units": 100.0,
       "influences_live": false,
       "open_mark_return": -0.0055,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00"
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00"
     }
   ],
   "lifecycle_episodes": [
@@ -719,13 +745,26 @@
       }
     },
     {
+      "ticker": "BOWL.L",
+      "entry_run_at": "2026-12-13T07:30:35.304963+00:00",
+      "exit_run_at": "2026-12-20T08:33:33.878531+00:00",
+      "status": "closed",
+      "fair_cost_return": -0.023357,
+      "exit_reason": "identity_break_conviction_below_floor",
+      "entry_detail": {
+        "research_verdict": "accumulate",
+        "conviction_score": 0.6148,
+        "timing_signal": "accumulate"
+      }
+    },
+    {
       "ticker": "GSK.L",
       "entry_run_at": "2026-10-30T21:55:18.461452+00:00",
       "exit_run_at": null,
       "status": "open",
-      "open_mark_return": 0.056495,
+      "open_mark_return": 0.005821,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00",
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00",
       "entry_detail": {
         "research_verdict": "accumulate",
         "conviction_score": 0.6653,
@@ -737,9 +776,9 @@
       "entry_run_at": "2026-11-29T07:12:47.562245+00:00",
       "exit_run_at": null,
       "status": "open",
-      "open_mark_return": -0.036232,
+      "open_mark_return": -0.088915,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00",
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00",
       "entry_detail": {
         "research_verdict": "accumulate",
         "conviction_score": 0.6019,
@@ -751,9 +790,9 @@
       "entry_run_at": "2026-12-10T08:26:39.597941+00:00",
       "exit_run_at": null,
       "status": "open",
-      "open_mark_return": -0.020527,
+      "open_mark_return": -0.027358,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00",
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00",
       "entry_detail": {
         "research_verdict": "accumulate",
         "conviction_score": 0.79,
@@ -765,9 +804,9 @@
       "entry_run_at": "2026-12-10T08:26:39.597941+00:00",
       "exit_run_at": null,
       "status": "open",
-      "open_mark_return": -0.019735,
+      "open_mark_return": -0.016176,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00",
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00",
       "entry_detail": {
         "research_verdict": "accumulate",
         "conviction_score": 0.7418,
@@ -779,9 +818,9 @@
       "entry_run_at": "2026-12-10T08:26:39.597941+00:00",
       "exit_run_at": null,
       "status": "open",
-      "open_mark_return": -0.016768,
+      "open_mark_return": 0.019852,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00",
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00",
       "entry_detail": {
         "research_verdict": "accumulate",
         "conviction_score": 0.6396,
@@ -793,9 +832,9 @@
       "entry_run_at": "2026-12-10T08:26:39.597941+00:00",
       "exit_run_at": null,
       "status": "open",
-      "open_mark_return": -0.014603,
+      "open_mark_return": -0.020065,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00",
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00",
       "entry_detail": {
         "research_verdict": "accumulate",
         "conviction_score": 0.7774,
@@ -807,9 +846,9 @@
       "entry_run_at": "2026-12-10T08:26:39.597941+00:00",
       "exit_run_at": null,
       "status": "open",
-      "open_mark_return": -0.009453,
+      "open_mark_return": -0.030653,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00",
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00",
       "entry_detail": {
         "research_verdict": "accumulate",
         "conviction_score": 0.6054,
@@ -817,17 +856,17 @@
       }
     },
     {
-      "ticker": "BOWL.L",
-      "entry_run_at": "2026-12-13T07:30:35.304963+00:00",
+      "ticker": "CURY.L",
+      "entry_run_at": "2026-12-20T08:33:33.878531+00:00",
       "exit_run_at": null,
       "status": "open",
       "open_mark_return": -0.0055,
       "open_mark_basis": "fair_cost_as_if_closed_latest_quote",
-      "open_mark_at": "2026-12-13T07:30:35.304963+00:00",
+      "open_mark_at": "2026-12-20T08:33:33.878531+00:00",
       "entry_detail": {
         "research_verdict": "accumulate",
-        "conviction_score": 0.6148,
-        "timing_signal": "accumulate"
+        "conviction_score": 0.6318,
+        "timing_signal": "neutral"
       }
     }
   ],
@@ -841,7 +880,7 @@
     "schema_version": 1,
     "met": false,
     "thickness_met": false,
-    "fair_cost_median": 0.007052,
+    "fair_cost_median": 0.007,
     "fair_cost_median_ok": true,
     "rule": "thickness && smooth_ret_cohort_median > 0 (matched-30 separate)",
     "not_auto_promote": true,
