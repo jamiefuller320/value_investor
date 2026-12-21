@@ -1,6 +1,6 @@
 # Softcat plc (SCT.L) — Research memo
 
-_Version 9 · Updated 2026-12-10T09:11:45.971893+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-21T20:12:31.581126+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
-Rationale: Persistent buy screen and £150.9m filing-aligned FCF support accumulate; news is only exec SIP press with no fundamentals, while GDT leverage, rich multiples, 7.6% margin and Piotroski 6/9 limit a full buy endorsement.
+Confidence: 0.68
+Call63: underperform
+Rationale: Hold screen (6/22, wait, RSI ~80) weakens near-term hold vs prior buy, but unchanged £150.9m filing FCF and quality overlays still favour accumulate on pullbacks; GDT leverage and Piotroski 6/9 cap conviction.
 RiskTags: leverage, competitive, cyclical, accounting
 
 ## Weekly updates
@@ -53,3 +54,8 @@ Filing-aligned FCF **£150.9m**, yield **2.5%**, net margin **7.6%** unchanged; 
 Since 9 Dec the batch adds press on executive SIP share purchases at 1,706p and a Yahoo Finance aggregator link; no new RNS, trading update or results in scope.  
 Screen remains **buy** (7/22, stable); persistence **16 weeks** (was 15); timing **neutral**, RSI **~69**, price **~8% above** SMA200; yield **2.4%** (was 2.5%).  
 Filing-aligned FCF **£150.9m** and net margin **7.6%** unchanged; post-GDT integration/leverage and Piotroski **6/9** overlays unchanged.
+
+### 2026-12-21T20:12:31.581126+00:00
+Since 10 Dec the screen is **hold** (6/22, 3w); timing **wait**, RSI **~80**, **~19%** above SMA200; P/E **25.8**, yield **2.2%** (was buy 7/22).  
+News is press/aggregators only (GDT/Q1-profit headlines, PDMR REG, CEO LTIP)—no trading update, results or filing bodies in scope.  
+Filing-aligned FCF **£150.9m** and **7.6%** margin unchanged; GDT integration/leverage and Piotroski **6/9** overlays unchanged.

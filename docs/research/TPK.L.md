@@ -1,6 +1,6 @@
 # Travis Perkins plc (TPK.L) — Research memo
 
-_Version 7 · Updated 2026-12-19T13:27:03.762536+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-21T07:53:57.644989+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: The buy screen aligns with filing cheapness and cash, but no trading RNS since Q3 and cyclical Merchanting risks are unchanged—research neutrally confirms the quantitative case.
+Rationale: Filings unchanged since Q3; cheapness and liquidity still fit the buy screen, but subdued Merchanting leaves research neutral on near-term upside.
 RiskTags: cyclical, competitive, accounting, leverage, pension, governance
 
 ## Weekly updates
@@ -44,3 +44,13 @@ No trading RNS since 15 Oct Q3; screen still **hold** (~19 weeks, stable); filin
 Quantitative screen is now **buy** (~2 weeks stable, cheapness/risk); neutral timing unchanged.  
 4 Dec 2026 RNS: Helen Willis NED from Jan 2027; Jez Maiden confirmed permanent Remuneration Committee chair.  
 No trading RNS since 15 Oct Q3; news is Jupiter TR-1 cuts and third-party valuation pieces only; filing vs TTM FCF mismatch unchanged.
+
+### 2026-12-20T07:51:17.694469+00:00
+No new RNS or news in the 20 Dec batch since the 19 Dec refresh.
+Buy screen still **buy** (cheapness/risk, stable; neutral timing).
+No change to the post–Q3 trading picture, Benelux exit, or filing-backed cyclical and balance-sheet risks.
+
+### 2026-12-21T07:53:57.644989+00:00
+21 Dec news batch is empty; no RNS since 4 Dec directorate changes; filing re-fetch adds no new disclosures.  
+Buy screen still **buy** (cheapness/risk, ~2 weeks stable; neutral timing).  
+No change to post–Q3 volumes, Benelux divestment, or filing-backed cyclical, leverage, pension and governance risks.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T08:10:18.342965+00:00",
+  "generated_at": "2026-12-21T21:56:08.713853+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -39,14 +39,15 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "1 attention-parked eng tasks",
-        "updated_at": "2026-12-21T08:10:12.127839+00:00",
-        "fingerprint": "2283b63e12ce3b32",
+        "headline": "2 attention-parked eng tasks",
+        "updated_at": "2026-12-21T18:33:27.349933+00:00",
+        "fingerprint": "6afbea43cb6456d2",
         "bullets": [
-          "Parked tasks: 1 (attention ~1)",
-          "Queue-clearing pause active: False — evaluated 2026-12-21T08:10:07.832845+00:00",
+          "Parked tasks: 2 (attention ~2)",
+          "Queue-clearing pause active: False — evaluated 2026-12-21T18:33:27.349933+00:00",
           "Traffic pause active: False",
-          "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
+          "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
+          "eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml"
         ],
         "source_keys": [
           "engineering_tasks"
@@ -67,53 +68,6 @@
       "ack_sufficient": false
     },
     {
-      "id": "sunday-assessment-scoreboard",
-      "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
-      "summary": "Read docs/data/assessment_scoreboard.json (Analysis → Observe model switcher defaults to Strand A · live): continuity primary ai_judgment_fair (B3 evidentiary-demoted — not adoption/filter-skill truth; see policy_changes.evidentiary_demotion_ai_judgment_fair_v1) vs control buy_tier_level and FTAL.L on total return, the 90% interval, the 3% stress-cost column and whether the AI gate binds; also matched-30 shadow twins (NAV only vs each other), frozen hold5/graduated final records,  Nest sunday-shard-epoch0-watch here: admitted-market epoch-0 / buy-not-now / hold-near-buy fork gate (no shard AI-judgment or knob apply until marks). knob_calibration_priors readiness (Acknowledge-and-stop when confidence low and score_gap <0.005), buy_cross_archive_review (observe-only), policy_changes, and nest sunday-ai-path-scoreboard as a subsection. Judgment evidence primary is N210 fair-cost episode % (shadow until volume gates). While that demotion stamp is present and primary_track is still ai_judgment_fair, the ops warn Primary book trails its control is not a Push card; the outstanding gap is Later (crown only after shadow volume gates). Approve a promotion only when fair-cost evidence clears gates; do not enlarge the live 3-name book mid-flight; do not back-label its NAV. Calibrated/exclusion/Suite A frozen. N200/N201/N210 are sealed observe-only alone scoreboards — never a second live capital path and never a promote gate from trailing alone (F8).",
-      "automated": false,
-      "cadence": "sunday",
-      "section_id": "sunday",
-      "section_title": "Sunday",
-      "doc_path": "docs/ops/assessment-scoreboard.md",
-      "doc_anchor": "assessment-scoreboard",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/assessment-scoreboard.md#assessment-scoreboard",
-      "approval_gate": true,
-      "approval_label": "Approve promotion",
-      "analysis": {
-        "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-21T08:09:17.166557+00:00",
-        "fingerprint": "c24f2288a1651c00",
-        "bullets": [
-          "ai_judgment_matched30_fair: total return -3.8% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.7% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
-          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6516, 0.3218] · excess at 3% stress -0.1753",
-          "vs control buy_tier_matched30_fair: difference 0.0266 (common window, not significance)",
-          "AI gate binds: False (N189 while it never binds)",
-          "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
-          "twin buy_tier_matched30_fair: difference -0.0516 over 28 days",
-          "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
-          "Fork watch (shard epoch-0 · 22 admitted) — nest under this read",
-          "euro_depth: phase=3 ai=False knob=False holdings=34",
-          "aex: phase=0 ai=False knob=False holdings=9",
-          "aim: phase=0 ai=False knob=False holdings=17",
-          "atx: phase=0 ai=False knob=False holdings=4"
-        ],
-        "source_keys": [
-          "assessment_scoreboard",
-          "market_status"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-10-09T15:43:43.187966+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "782b2addb6782b0b"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
       "id": "monthly-horizon-scan",
       "title": "Horizon scan + deferred fragments",
       "summary": "Monthly bundle: run ftse-horizon-scan (open fragments, suggest promotes/drops) and triage deferred ideas via ftse-defer status (done/drop/promote) — replaces the quarterly-only deferred pass. Same sitting: run ftse-project-traffic common-issues (or read docs/data/pr_fix_occasions.json) and fix recurring CI/merge-conflict root causes; calibrate budget.token_usage_weekly_warning_raw_usd after 2–3 weeks of measuring (compare docs/data/agent_usage_weekly.json with the Cursor usage page; leave null until then; estimated-USD weekly_ops_cap_usd gate stays).",
@@ -128,7 +82,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Horizon scan + monthly ops hygiene",
-        "updated_at": "2026-12-21T05:53:50.353762+00:00",
+        "updated_at": "2026-12-21T09:25:07.582183+00:00",
         "fingerprint": "9aae04b4473d8bf5",
         "bullets": [
           "Open fragments: —",
@@ -169,7 +123,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-20T14:23:53.794843+00:00",
+        "updated_at": "2026-12-21T09:21:38.422610+00:00",
         "fingerprint": "b5d51361b433b28b",
         "bullets": [
           "Open deviations: 3",
@@ -187,6 +141,53 @@
         "acked_at": "2026-10-09T15:43:43.166131+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "f765d60144146672"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "sunday-assessment-scoreboard",
+      "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
+      "summary": "Read docs/data/assessment_scoreboard.json (Analysis → Observe model switcher defaults to Strand A · live): continuity primary ai_judgment_fair (B3 evidentiary-demoted — not adoption/filter-skill truth; see policy_changes.evidentiary_demotion_ai_judgment_fair_v1) vs control buy_tier_level and FTAL.L on total return, the 90% interval, the 3% stress-cost column and whether the AI gate binds; also matched-30 shadow twins (NAV only vs each other), frozen hold5/graduated final records,  Nest sunday-shard-epoch0-watch here: admitted-market epoch-0 / buy-not-now / hold-near-buy fork gate (no shard AI-judgment or knob apply until marks). knob_calibration_priors readiness (Acknowledge-and-stop when confidence low and score_gap <0.005), buy_cross_archive_review (observe-only), policy_changes, and nest sunday-ai-path-scoreboard as a subsection. Judgment evidence primary is N210 fair-cost episode % (shadow until volume gates). While that demotion stamp is present and primary_track is still ai_judgment_fair, the ops warn Primary book trails its control is not a Push card; the outstanding gap is Later (crown only after shadow volume gates). Approve a promotion only when fair-cost evidence clears gates; do not enlarge the live 3-name book mid-flight; do not back-label its NAV. Calibrated/exclusion/Suite A frozen. N200/N201/N210 are sealed observe-only alone scoreboards — never a second live capital path and never a promote gate from trailing alone (F8).",
+      "automated": false,
+      "cadence": "sunday",
+      "section_id": "sunday",
+      "section_title": "Sunday",
+      "doc_path": "docs/ops/assessment-scoreboard.md",
+      "doc_anchor": "assessment-scoreboard",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/assessment-scoreboard.md#assessment-scoreboard",
+      "approval_gate": true,
+      "approval_label": "Approve promotion",
+      "analysis": {
+        "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
+        "updated_at": "2026-12-21T08:09:17.166557+00:00",
+        "fingerprint": "c24f2288a1651c00",
+        "bullets": [
+          "ai_judgment_matched30_fair: total return -3.8% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.7% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6516, 0.3218] · excess at 3% stress -0.1753",
+          "vs control buy_tier_matched30_fair: difference 0.0266 (common window, not significance)",
+          "AI gate binds: False (N189 while it never binds)",
+          "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
+          "twin buy_tier_matched30_fair: difference -0.0516 over 28 days",
+          "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
+          "Fork watch (shard epoch-0 · 22 admitted) — nest under this read",
+          "euro_depth: phase=3 ai=False knob=False holdings=34",
+          "aex: phase=0 ai=False knob=False holdings=8",
+          "aim: phase=0 ai=False knob=False holdings=17",
+          "atx: phase=0 ai=False knob=False holdings=3"
+        ],
+        "source_keys": [
+          "assessment_scoreboard",
+          "market_status"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-10-09T15:43:43.187966+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "782b2addb6782b0b"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -686,11 +687,11 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-12-20T11:04:30.235182+00:00",
-        "fingerprint": "c34cb3d2a36f5b90",
+        "updated_at": "2026-12-21T11:32:32.439679+00:00",
+        "fingerprint": "b7a26f9bd0a7910e",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
-          "ack_sufficient=True reason=acked_and_capacity_only blocking=0 acked_recommend=1 capacity=48 fail_shadows=0 raw_recommend=49",
+          "ack_sufficient=True reason=acked_and_capacity_only blocking=0 acked_recommend=1 capacity=60 fail_shadows=0 raw_recommend=61",
           "acked: entry_dca_overlay at=2026-09-13",
           "capacity/eng|manual: ana-20260921-02 area=scoring",
           "capacity/eng|manual: ana-20260921-04 area=paper_churn",
@@ -707,7 +708,7 @@
           "ack_sufficient": true,
           "reason": "acked_and_capacity_only",
           "failed_shadows": [],
-          "recommend_raw_count": 49,
+          "recommend_raw_count": 61,
           "recommend_acked": [
             {
               "experiment_id": "entry_dca_overlay",
@@ -837,6 +838,46 @@
               "kind": "analysis_task",
               "status": "recommend",
               "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261220-01",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "scoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261220-02",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "scoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261220-03",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261220-04",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261220-05",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "paper_churn",
               "human_acked": false,
               "acked_at": null
             },
@@ -985,6 +1026,30 @@
               "acked_at": null
             },
             {
+              "experiment_id": "plr-20261220-01",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "plr-20261220-02",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "plr-20261220-03",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
               "experiment_id": "ldr-20261108-02",
               "kind": "learning_director_task",
               "status": "recommend",
@@ -1103,20 +1168,52 @@
               "area": "paper_churn",
               "human_acked": false,
               "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261220-01",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261220-03",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261220-04",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261220-05",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
             }
           ],
-          "human_ack_pending": 48,
-          "summary_recommend": 49,
+          "human_ack_pending": 60,
+          "summary_recommend": 61,
           "summary_fail": 0,
-          "total_experiments": 79
+          "total_experiments": 92
         }
       },
       "ack": {
         "acked": true,
         "stale": false,
-        "acked_at": "2026-12-15T02:39:29.924194+00:00",
+        "acked_at": "2026-12-21T21:56:08.673887+00:00",
         "decision": "ack_observe",
-        "finding_fingerprint": "c34cb3d2a36f5b90"
+        "finding_fingerprint": "b7a26f9bd0a7910e"
       },
       "sort_bucket": "acked",
       "auto_ackable": true,
@@ -1835,7 +1932,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-12-20T11:04:30.234031+00:00",
+        "updated_at": "2026-12-21T11:32:32.436672+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",
@@ -2865,5 +2962,6 @@
       "auto_ackable": false,
       "ack_sufficient": false
     }
-  ]
+  ],
+  "path": "docs/data/human_tasks_board.json"
 }

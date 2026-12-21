@@ -1,6 +1,6 @@
 # Shell plc (SHEL.L) — Research memo
 
-_Version 9 · Updated 2026-12-10T10:27:27.280999+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-20T08:31:48.719552+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Rationale: RBC Outperform upgrade, Malaysia gas FIDs, Louisiana refinery divestment talk and post-Q3 buybacks support the buy screen; 29 Oct Q3 is still the latest results, Rosebank delay and FCF basis gaps cap conviction.
+Call63: outperform
+Rationale: No new coverage since the earlier 20 Dec refresh; on-file Q3 metrics and buybacks still confirm the buy screen, with cyclical and FCF-definition risks unchanged.
 RiskTags: cyclical, regulatory, leverage, pension, other
 
 ## Weekly updates
@@ -52,3 +53,13 @@ Buy screen, neutral timing and filing–screen FCF divergence are unchanged.
 RBC upgraded Shell to Outperform (Buy), citing balance-sheet strength, upstream execution and room for a material dividend increase; coverage linked the call to ongoing post-Q3 share buybacks for cancellation.  
 Shell advanced four Malaysian offshore gas fields toward 2029 production and is seeking a majority buyer for its idled Louisiana refinery; reports suggest the UK Rosebank decision may slip to 2027.  
 No new group results since the 29 October Q3 2026 release; the buy screen persists with neutral timing and filing–company FCF definition divergence unchanged.
+
+### 2026-12-20T08:13:34.565728+00:00
+Since 10 December, headlines are mostly routine post-Q3 share purchases for cancellation (9–19 December), with programmes reported to run through late January.  
+Commentary cites a recent share-price pullback and oversold readings amid oil-price swings; no new group results since the 29 October Q3 2026 release.  
+The buy screen, neutral timing and filing–screen FCF definition divergence are unchanged.
+
+### 2026-12-20T08:31:48.719552+00:00
+No material change: the news batch adds no articles since the earlier 20 December refresh.  
+29 October Q3 2026 remains the latest group results; post-Q3 buybacks and screening inputs are unchanged in sources.  
+Buy screen, neutral timing and filing–screen FCF definition divergence are unchanged.

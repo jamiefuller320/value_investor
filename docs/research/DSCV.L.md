@@ -1,6 +1,6 @@
 # discoverIE Group plc (DSCV.L) — Research memo
 
-_Version 8 · Updated 2026-12-10T10:23:11.596599+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-21T20:13:04.659685+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.76
-Rationale: FY27 H1 RNS confirms strong orders and earnings, but the hold screen still fits rich valuation, post-deal leverage and statutory versus adjusted EPS growth divergence.
+Confidence: 0.74
+Call63: underperform
+Rationale: FY27 interim supports operations and outlook, but research stays neutral on hold: rich valuation, post-deal leverage and EPS basis divergence still outweigh the screen’s timing case.
 RiskTags: cyclical, leverage, competitive, accounting, key_person
 
 ## Weekly updates
@@ -48,3 +49,7 @@ October H1 positives (organic orders, book-to-bill, gearing ~1.6x) are unchanged
 2 December FY27 interim RNS: adjusted EPS +20%, organic orders +22%, book-to-bill 1.13, period-end gearing 1.6×; full-year adjusted earnings expected ahead of Board expectations.  
 Hold screen unchanged (3/22 models); earnings growth basis divergence (~18% statutory vs ~5% filing core) and rich P/E (~25.6×) persist.  
 Subsequent news is syndicated Kalkine/TradingView commentary only; no further RNS in the batch.
+
+### 2026-12-21T20:13:04.659685+00:00
+No new RNS since the 2 December FY27 interim; news is syndicated Kalkine/London South East and a yfinance piece questioning cash-flow versus price (~29% above fair value).  
+Hold screen remains stable (2/22 models, 4 weeks); P/E ~27.2× and statutory versus filing EPS growth divergence (~18% vs ~5%) are unchanged.

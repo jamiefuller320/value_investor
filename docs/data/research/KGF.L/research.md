@@ -1,6 +1,6 @@
 # Kingfisher plc (KGF.L) — Research memo
 
-_Version 7 · Updated 2026-12-10T10:39:19.888647+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-21T20:25:27.713451+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.68
-Rationale: No company update since Q3 guidance; a Dec Deutsche Bank Sell on 2027 consumer risk slightly weakens tone but research stays neutral on hold with unresolved FCF/earnings basis warnings.
+Call63: inline
+Rationale: Research is neutral on hold: no guidance since Nov Q3; buybacks and BlackRock size do not offset cyclical consumer risk or unresolved FCF/earnings basis warnings.
 RiskTags: cyclical, competitive, governance, pension, leverage, accounting
 
 ## Weekly updates
@@ -43,3 +44,8 @@ Quant hold persists with wait timing and unchanged FCF/earnings definition warni
 Since the 24 Nov Q3 RNS, filings are routine only: buybacks (including the week to 4 Dec), 30 Nov total voting rights and a 27 Nov PDMR notice—no new guidance or trading statement.  
 Deutsche Bank cut the stock to Sell on 4 Dec, citing 2027 consumer-driven earnings risk; other press is largely buyback rehashes or unrelated “Kingfisher” namesakes.  
 Quant hold is unchanged with the same FCF and earnings definition warnings.
+
+### 2026-12-21T20:25:27.713451+00:00
+Since 10 Dec there is no new trading update or guidance change; RNS-style flow is routine buybacks (including 14–15 Dec), 17 Dec ShareSave block admissions and 15 Dec BlackRock at 10.03%.
+Syndicated press rehashes the Nov Q3 guidance lift, buyback-tranche completion and the prior Deutsche Bank Sell call—no fresh company disclosures.
+Quant **hold** is unchanged with the same FCF and earnings-definition warnings.

@@ -1,6 +1,6 @@
 # NatWest Group plc (NWG.L) — Research memo
 
-_Version 8 · Updated 2026-12-06T07:51:59.508935+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-21T07:53:04.230573+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Buy screen still fits cheapness and yield; CFO transition headlines add governance watch but no new filings, so Q3 impairment, tax and rate risks keep research at accumulate.
+Call63: inline
+Rationale: Research confirms the stable buy screen on cheapness and yield; no disclosures since Q3 IMS, so impairments, surcharge tax and CFO transition still cap conviction.
 RiskTags: regulatory, cyclical, leverage, litigation, key_person
 
 ## Weekly updates
@@ -47,4 +48,14 @@ Quant screen remains **Buy** (4w, stable); timing **neutral**, RSI ~48 (was accu
 ### 2026-12-06T07:51:59.508935+00:00
 Since 29 Nov: Luisa Gomez-Bravo (ex-BBVA) named incoming CFO, succeeding Katie Murray (retires early 2027); routine PDMR SAYE buys and sector-weakness press only—no new RNS in the batch.  
 Quant screen remains **Buy** (6w, stable); timing **neutral**, RSI ~43 (was ~48 on 29 Nov).  
+30 Oct Q3 IMS narrative—elevated impairments, surcharge/tax and BoE rate overhang—is unchanged.
+
+### 2026-12-20T08:29:27.055235+00:00
+Since 6 Dec: routine prospectus RNS (7 Dec) and generic press only—Simply Wall St recaps and commentary on cost discipline/structural hedges; no new trading or accounts disclosure.  
+Quant screen remains **buy** (9w, stable); timing **neutral**, price ~7% below SMA200 (RSI not in snapshot).  
+30 Oct Q3 IMS narrative—elevated impairments, surcharge/tax and BoE rate overhang—is unchanged.
+
+### 2026-12-21T07:53:04.230573+00:00
+No new articles or RNS in the 21 Dec news batch since the 20 Dec refresh.  
+Quant screen remains **buy** (9w, stable); timing **neutral**, price ~7% below SMA200 (RSI not in snapshot).  
 30 Oct Q3 IMS narrative—elevated impairments, surcharge/tax and BoE rate overhang—is unchanged.

@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 25 · Updated 2026-12-18T02:03:43.003488+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-21T19:43:47.530398+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
-Rationale: Research modestly confirms buy via the filed 14 Dec year-end strategy; 17 Dec press is secondary only (UBS, Hindalco JV talks); statutory ~0.73× FCF dividend cover still weakens screen support.
+Confidence: 0.75
+Call63: outperform
+Rationale: Research modestly confirms the relabelled strong-buy screen; Québec settlement eases one litigation item only—statutory ~0.73× FCF dividend cover still weakens filing support.
 RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
@@ -125,3 +126,8 @@ Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF
 17 Dec coverage is secondary only—UBS Buy/7,000p recap, Hindalco Mahan smelting JV exploration, and repeat commentary on the $12bn capital release; no RNS since the 16 Dec verdict run.  
 Buy screen unchanged: eight weeks at buy, stable trend, 13 model passes.  
 Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.
+
+### 2026-12-21T19:43:47.530398+00:00
+Screen relabelled **strong buy** (13/22, two weeks, stable) from buy on 20 Dec.  
+20–21 Dec news is secondary only—Québec Turquoise Hill settlement (~CAD 22.7m), Hindalco JV repeat; no RNS since 18 Dec.  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.

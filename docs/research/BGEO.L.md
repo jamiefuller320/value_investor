@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 14 · Updated 2026-12-18T01:24:21.187665+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-21T19:32:25.316062+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
-Rationale: Third-party Kalkine and director-disclosure noise only; unchanged statutory EPS decline, Piotroski 3/9 and leverage screen fails still cap research below full strong-buy alignment.
-RiskTags: regulatory, leverage, cyclical, other
+Confidence: 0.72
+Call63: outperform
+Rationale: 21 Dec Citadele cash deal supports long-term growth, but unchanged statutory EPS decline, Piotroski 3/9 and leverage screen fails still cap research below full strong-buy alignment.
+RiskTags: regulatory, leverage, cyclical, competitive, other
 
 ## Weekly updates
 
@@ -77,4 +78,9 @@ Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graha
 ### 2026-12-18T01:24:21.187665+00:00
 Since 16 Dec, supplied news is third-party Kalkine (independent director’s Raízen role, Proparco capital recap) and Yahoo quote pages only; no new RNS or filings in the batch.
 Strong buy screen is week eighteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.
+Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.
+
+### 2026-12-21T19:32:25.316062+00:00
+21 Dec RNS: signed cash purchase of up to 90% of Citadele (~EUR 580m), targeted 3Q 2027 close, subject to ECB and Baltic regulatory approvals; third-party deal and buyback headlines also in the batch.  
+Strong buy screen remains week eighteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover unchanged.  
 Screen fail set unchanged: statutory basic EPS decline, Piotroski 3/9, and Graham/financial-health leverage.

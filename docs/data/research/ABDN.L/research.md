@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 38 · Updated 2026-12-21T17:56:44.355042+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-21T18:52:54.893923+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Call63: outperform
-Rationale: 14–18 Dec buyback RNS execution mildly supports the screen buy, but £210m AT1 redemption completion and post-Q3 flows or dividend cover remain unconfirmed in supplied filings.
+Call63: inline
+Rationale: 14–18 Dec buyback RNS execution mildly confirms the screen buy; AT1 redemption completion and post-Q3 flows or dividend cover remain unconfirmed in supplied filings.
 RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
@@ -187,7 +187,7 @@ No material change since the 16 December structured verdict refresh.
 News batch since 16 December 21:41 UTC is empty; the 18 December filings pull adds no new substantive company RNS beyond routine third-party Form 8.3 already noted.  
 £210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied indexed filings; the £200m buyback continues and flows or dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
 
-### 2026-12-21T17:56:44.355042+00:00
-21 December RNS: Transaction in Own Shares for 14–18 December under the £200m programme; syndicated press cites >5.8m shares in the second buyback week—routine capital return only.  
-21 December Form 8.3 (RHI Magnesita) is fund/takeover disclosure; no trading update or accounts since 21 October Q3 AUMA and flows.  
-£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied indexed filings; flows and dividend cover still undisclosed.
+### 2026-12-21T18:52:54.893923+00:00
+No trading update or accounts since the 21 October 2026 Q3 AUMA and flows RNS.  
+21 December RNS: Transaction in Own Shares for 14–18 December under the £200m buyback; routine 21 December Form 8.3 (RHI Magnesita).  
+Press is syndicated buyback commentary only; £210m AT1 redemption due 14 December (per the 2 December RNS) is still not confirmed in supplied indexed filings.

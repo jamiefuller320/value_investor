@@ -1,6 +1,6 @@
 # Atalaya Mining Copper, S.A. (ATYM.L) — Research memo
 
-_Version 55 · Updated 2026-12-21T18:00:13.864618+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-21T18:53:34.143830+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Q3/YTD strength and the 7 Dec favourable Touro DIA still support the screen buy; with no new filings since 17 Dec AGM pay dissent, timing stays accumulate rather than full conviction.
+Rationale: Q3/YTD economics and the 7 Dec Touro DIA still support the screen buy; only Tharsis commentary since 18 Dec—17 Dec AGM pay/board dissent keeps accumulate timing, not full conviction.
 RiskTags: cyclical, regulatory, governance, leverage, other
 
 ## Weekly updates
@@ -272,7 +272,7 @@ Buy screen remains stable with accumulate timing; filing set unchanged.
 Board expects remuneration dissent to persist through the 2028 AGM (legacy options vesting to July 2027); no further board changes planned.  
 News batch adds TipRanks coverage only; 7 Dec Touro DIA and Q3/YTD filing set otherwise unchanged.
 
-### 2026-12-21T18:00:13.864618+00:00
-No material change since the 18 Dec refresh: the 17 Dec shareholder consultation RNS remains the latest company disclosure in the filing set.  
-News since 18 Dec adds one Kalkine piece on the €125m Tharsis acquisition (commentary only; close already in the 11 Nov RNS).  
-Buy screen stable with accumulate timing; filing set unchanged.
+### 2026-12-21T18:53:34.143830+00:00
+No material change since the 18 Dec refresh: the 17 Dec shareholder consultation RNS is still the latest company disclosure.  
+News since 01:08 UTC on 18 Dec adds one Kalkine Tharsis acquisition piece (commentary only; no new filings).  
+Buy screen remains stable with accumulate timing; filing set unchanged.

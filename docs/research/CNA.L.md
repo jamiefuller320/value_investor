@@ -1,6 +1,6 @@
 # Centrica plc (CNA.L) — Research memo
 
-_Version 7 · Updated 2026-12-06T09:25:47.211567+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-21T19:44:42.511901+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: Valuation still supports the screen buy, but secondary Rough headlines add regulatory FCF uncertainty; no strategic RNS since November and FCF overlays are unresolved.
+Call63: inline
+Rationale: Cheapness still backs the screen buy, but absent new company disclosures and with statutory FCF cover and H1 cash-flow overlays unresolved, research neither upgrades nor materially weakens the case.
 RiskTags: regulatory, cyclical, pension, leverage, competitive, accounting
 
 ## Weekly updates
@@ -43,3 +44,8 @@ The screen remains a stable buy (P/E ~10.3, yield ~3.7%); FCF basis mismatch and
 Since 10 November, RNS has been routine only (Total Voting Rights, 1 December; director shareholdings, 11 and 25 November)—no financial or strategic disclosures.  
 Syndicated pieces highlight Rough gas-storage licence and government-support uncertainty (late November) and Hartlepool advanced-nuclear themes (early December), without new primary company data.  
 The screen stays a stable buy (P/E ~10.4, yield ~3.6%); FCF basis mismatch and H1 2026 negative quarterly FCF overlay are unchanged.
+
+### 2026-12-21T19:44:42.511901+00:00
+Since 6 December, RNS has been routine only (Director Declaration, 7 December; director/PDMR shareholding, 11 December)—no financial or strategic disclosures.  
+Syndicated pieces flag dividend rebuild, defensive-utility demand, and policy/nuclear themes without new primary company data.  
+The screen remains a stable buy (P/E ~10.8, yield ~3.6%); FCF basis mismatch and H1 2026 negative quarterly FCF overlay are unchanged.

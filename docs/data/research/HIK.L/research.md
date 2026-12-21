@@ -1,6 +1,6 @@
 # Hikma Pharmaceuticals PLC (HIK.L) — Research memo
 
-_Version 9 · Updated 2026-12-09T11:44:05.077801+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-21T19:45:36.029273+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: November trading update raises the profit floor and Branded outlook but weakens Injectables; the newer buy screen and unresolved FCF cover gaps only partly confirm the case.
+Confidence: 0.73
+Call63: outperform
+Rationale: A stabilising buy screen and aligned filing FCF support value, but flat Injectables, dual dividend-cover definitions and unverified recall chatter only partly confirm the buy case.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -53,3 +54,8 @@ Strong Buy screen stable (28 weeks); accumulate overlay unchanged.
 5 Nov RNS reaffirmed 2–4% group revenue growth, narrowed operating profit to $740–760m, upgraded Branded (~10% growth) and cut Injectables to broadly flat.  
 9 Nov Umang Vohra director appointment and 7 Dec Wellington below-5% holding disclosure; remaining news is third-party guidance/R&D commentary.  
 Buy screen is new (1w, deteriorating); unverified blood-pressure recall still has no matching company RNS in scope.
+
+### 2026-12-21T19:45:36.029273+00:00
+No new material company RNS since the 9 Dec refresh; 11 Dec board committee changes are routine governance only.  
+Buy tier is two weeks at signal (stable, building conviction); filing and screen FCF both $119M versus the prior TTM mismatch.  
+News since 9 Dec is third-party (Jefferies buy with a lower target, Kalkine/Yahoo on guidance and pipeline); unverified blood-pressure recall still has no matching RNS in scope.

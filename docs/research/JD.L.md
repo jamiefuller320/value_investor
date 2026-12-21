@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 44 · Updated 2026-12-19T02:35:33.717920+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-20T08:28:15.570674+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.69
-Rationale: CEO holiday commentary is neutral; filings still lack indexed Q3 RNS. Statutory filing FCF supports the Buy screen but £700–750m PBT guidance and prior broker Holds limit conviction.
+Call63: inline
+Rationale: Empty news since the morning refresh; filings still lack indexed Q3 RNS. Statutory FCF supports the Buy screen but £700–750m PBT guidance and broker Holds limit conviction.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -219,4 +220,14 @@ Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay
 ### 2026-12-19T02:35:33.717920+00:00
 18 Dec Bloomberg/Yahoo video: CEO Schultz on holiday shopping trends and retail outlook—commentary only, no new guidance or trading figures.  
 19 Dec filings refresh adds nothing; still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-20T08:11:03.580423+00:00
+No material change since the 19 Dec refresh.  
+20 Dec news batch returned one Yahoo quote page only; filings refresh (08:10 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-20T08:28:15.570674+00:00
+No material change since the earlier 20 Dec refresh.  
+News batch since 08:11 UTC returned no articles; filings refresh (08:28 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
 Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.

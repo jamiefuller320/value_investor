@@ -1,6 +1,6 @@
 # RS Group plc (RS1.L) — Research memo
 
-_Version 7 · Updated 2026-12-10T10:40:14.943088+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-21T20:26:19.723755+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: H1 momentum and reconciled filing FCF support the screen buy, but statutory 1.99× dividend cover and cyclical competition cap overlay conviction.
+Call63: inline
+Rationale: Filing-aligned FCF and H1 momentum still support the buy screen, but thin post-10 December news and statutory 1.99× cover keep peer-relative upside uncertain.
 RiskTags: cyclical, competitive, accounting, other
 
 ## Weekly updates
@@ -43,3 +44,8 @@ The screen’s FCF-basis mismatch and cyclical/competitive risks are unchanged d
 Since the 25 November refresh, third-party coverage cites ~245k shares bought in the week to 4 December and 467.18m total voting rights at 30 November; pieces recap H1 and capital management.
 No trading update or new results filing.
 The screen now shows filing-aligned FCF; cyclical/competitive risks and statutory vs management dividend cover are unchanged.
+
+### 2026-12-21T20:26:19.723755+00:00
+Since the 10 December refresh, coverage is mostly third-party H1/consensus recap and category-demand pieces; no new RNS trading update or results filing.  
+The buy screen is unchanged (filing-aligned FCF, neutral timing, statutory 1.99× vs management 2.81× dividend cover).  
+Cyclical, competitive and FCF-definition risks are unchanged.

@@ -1,6 +1,6 @@
 # J Sainsbury plc (SBRY.L) — Research memo
 
-_Version 7 · Updated 2026-12-10T12:26:51.598151+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-21T21:53:29.451823+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Research is neutral on hold: no results since October H1; accumulate overlay stands, but FCF-definition divergence and leverage still warrant neutral screen timing.
+Confidence: 0.66
+Call63: inline
+Rationale: Research is neutral on hold: no results since October H1; Food to Order cyber news is a minor headwind, but FY27 guidance, leverage and FCF-definition risks are unchanged.
 RiskTags: competitive, regulatory, leverage, pension, accounting, cyclical, governance
 
 ## Weekly updates
@@ -43,3 +44,8 @@ News is commentary-only (Forbes how-to-buy, 17 Nov; Yahoo quote page, 24 Nov).
 No new interim or annual filings since the 22 October half-year; FY27 guidance and the cash-flow thesis in the memo are unchanged.  
 Routine RNS since 25 November: Total Voting Rights (1 December), ongoing share buyback transactions, Director Declaration (7 December), and major-holder notices.  
 News is commentary (Yahoo, Kalkine, Simply Wall St) plus Allianz UK/Sainsbury’s Money car and home insurance distribution; competitive, leverage, pension and restatement risks are unchanged.
+
+### 2026-12-21T21:53:29.451823+00:00
+No new interim or annual filings since the 22 October half-year; FY27 guidance and the cash-flow thesis are unchanged.  
+RNS since 10 December covers chair succession, BlackRock major-holder notices, and routine PDMR dealings; news reports a Food to Order cyber incident affecting customer contact data.  
+Remaining coverage is commentary-only (festive trading, Forbes, Zacks, Simply Wall St).

@@ -1,6 +1,6 @@
 # Fresnillo plc (FRES.L) — Research memo
 
-_Version 33 · Updated 2026-12-18T01:42:07.137882+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-21T19:35:23.724851+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Screen buy quality holds, but adjusted vs normalised EPS growth diverges, cyclical exposure persists, and the Nov CFO handover still lacks confirmatory RNS—research neither upgrades nor weakens the case.
+Call63: inline
+Rationale: Persistent buy-screen cheapness and quality are intact, but EPS basis divergence and missing CFO confirmation leave research neutral versus a fresh upgrade of the signal.
 RiskTags: cyclical, regulatory, governance, key_person, other
 
 ## Weekly updates
@@ -165,3 +166,8 @@ The planned 1 Nov CFO handover still has no confirmatory disclosure in this pull
 No material change since the 16 Dec refresh; the 18 Dec news batch adds one Kalkine silver-profile commentary piece only.  
 Buy signal persists (37 weeks, conviction ~0.44); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
 No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-21T19:35:23.724851+00:00
+Buy signal persists (39 weeks, composite ~61%, conviction ~48%); timing neutral (RSI ~46, marginally below the 200-day MA); adjusted vs normalised EPS growth still diverges in screen inputs.  
+The 21 Dec news batch adds two Kalkine precious-metals/market commentary pieces only; no new indexed RNS since the 21 Oct 3Q26 production report.  
+The planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.

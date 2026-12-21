@@ -1,6 +1,6 @@
 # Computacenter plc (CCC.L) — Research memo
 
-_Version 4 · Updated 2026-12-10T10:47:23.694683+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-21T20:33:28.982750+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
-Rationale: Research stays neutral on the hold case: Oct Q3 quality and FCF are unchanged, but thin primary news and negative filing basic EPS growth leave valuation gates unresolved.
+Confidence: 0.70
+Call63: inline
+Rationale: Research stays neutral on hold: no new RNS since Nov capital markets day; Oct quality intact, but P/E 25.9 and sub-5% FCF yield re-fail cheapness gates with negative filing basic EPS growth.
 RiskTags: cyclical, competitive, customer_concentration
 
 ## Weekly updates
@@ -28,3 +29,8 @@ News is third-party commentary and US tech sentiment only; no new audited accoun
 No new RNS since the 24 November capital markets event.  
 Hold screen unchanged (3w, neutral timing); P/E 23.4 and FCF yield still pass; filing basic EPS growth remains negative.  
 News is third-party dividend/valuation commentary and mis-tagged “CCC” tickers only; no new audited accounts.
+
+### 2026-12-21T20:33:28.982750+00:00
+No new RNS since the 24 November capital markets event.  
+Hold screen unchanged (2w, neutral timing); P/E 25.9 and FCF yield 4.9% now fail cheapness gates; filing basic EPS growth remains negative.  
+News is third-party dividend, valuation and AI-demand commentary only; no new audited accounts.
