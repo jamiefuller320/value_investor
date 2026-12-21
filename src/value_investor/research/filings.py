@@ -2363,23 +2363,19 @@ def _parse_investegate_company_page_html(
     max_items: int,
 ) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
-    pattern = re.compile(
-        r"<tr>\s*<td>(\d{2} \w{3} \d{4})</td>\s*<td>([^<]*)</td>[\s\S]*?"
-        r'href="(https://www\.investegate\.co\.uk/announcement/[^"]+)"[^>]*>'
-        r"([^<]+)</a>",
-        flags=re.I,
-    )
-    for match in pattern.finditer(html):
-        date_s, _time_s, link, headline = match.groups()
+    seen_urls: set[str] = set()
+
+    def _append_row(*, date_s: str, link: str, headline: str) -> bool:
         headline_clean = unescape(headline.strip())
-        # Issuer company page is already scoped — bare titles like "Trading Update"
-        # rarely repeat the EPIC or company name.
         try:
             published = datetime.strptime(date_s, "%d %b %Y").replace(tzinfo=UTC).isoformat()
         except ValueError:
             published = None
         period = classify_filing_period(headline_clean)
         link_clean = _sanitize_investegate_announcement_url(link)
+        if not link_clean or link_clean in seen_urls:
+            return False
+        seen_urls.add(link_clean)
         rows.append(
             {
                 "id": _filing_id("investegate", link_clean),
@@ -2401,8 +2397,30 @@ def _parse_investegate_company_page_html(
                 ),
             }
         )
-        if len(rows) >= max_items:
-            break
+        return len(rows) >= max_items
+
+    legacy_pattern = re.compile(
+        r"<tr>\s*<td>(\d{2} \w{3} \d{4})</td>\s*<td>([^<]*)</td>[\s\S]*?"
+        r'href="(https://www\.investegate\.co\.uk/announcement/[^"]+)"[^>]*>'
+        r"([^<]+)</a>",
+        flags=re.I,
+    )
+    for match in legacy_pattern.finditer(html):
+        date_s, _time_s, link, headline = match.groups()
+        if _append_row(date_s=date_s, link=link, headline=headline):
+            return rows
+
+    # Investegate company tables now nest RNS links under ``announcement-link``.
+    announcement_pattern = re.compile(
+        r"<tr>\s*<td>(\d{2} \w{3} \d{4})</td>[\s\S]*?"
+        r'<a class="announcement-link" href="(https://www\.investegate\.co\.uk/announcement/[^"]+)">'
+        r"([^<]+)</a>",
+        flags=re.I,
+    )
+    for match in announcement_pattern.finditer(html):
+        date_s, link, headline = match.groups()
+        if _append_row(date_s=date_s, link=link, headline=headline):
+            return rows
     return rows
 
 
@@ -2433,6 +2451,11 @@ def fetch_filings_investegate_company(
         return []
     for epic in _uk_rns_epics(ticker):
         rows = _fetch_filings_investegate_company_for_epic(epic=epic, max_items=max_items)
+        rows = [
+            row
+            for row in rows
+            if _investegate_row_matches_issuer(row, ticker=ticker, company_name=company_name)
+        ]
         if rows:
             if epic != primary:
                 logger.info(
@@ -3534,6 +3557,11 @@ _UK_RNS_EPIC_ALIASES: dict[str, tuple[str, ...]] = {
     "C5H": ("CRN",),  # Cairn Homes: ISE C5H.IR / LSE CRN CDI Investegate epic
 }
 
+# EPIC collisions on Investegate RNS slugs (prior issuer still indexed under same EPIC).
+_UK_RNS_INVESTEGATE_URL_SLUG_MARKERS: dict[str, tuple[str, ...]] = {
+    "AMC": ("airtel-mobile-commerce",),
+}
+
 
 def _uk_rns_epics(ticker: str) -> list[str]:
     """Return primary UK EPIC plus known alternate symbols for the issuer."""
@@ -3546,6 +3574,32 @@ def _uk_rns_epics(ticker: str) -> list[str]:
         if alias_u and alias_u not in epics:
             epics.append(alias_u)
     return epics
+
+
+def _investegate_row_matches_issuer(
+    row: dict[str, Any],
+    *,
+    ticker: str,
+    company_name: str,
+) -> bool:
+    """Reject Investegate rows whose RNS slug belongs to a different issuer (AMC epic reuse)."""
+    url = str(row.get("url") or "").lower()
+    epic = _base_symbol(ticker).upper()
+    markers = _UK_RNS_INVESTEGATE_URL_SLUG_MARKERS.get(epic)
+    if markers:
+        if not any(marker in url for marker in markers):
+            return False
+        return True
+    headline = str(row.get("headline") or "")
+    source = str(row.get("source") or "")
+    if source in {"investegate_direct", "investegate_resolved"} and headline:
+        if headline_relevant_to_issuer(headline, company_name, ticker):
+            return True
+        # Bare titles on the issuer company page (e.g. "Half-year Financial Results").
+        if source == "investegate_direct":
+            return True
+        return False
+    return True
 
 
 _ISSUER_STOPWORDS = frozenset(
@@ -4572,6 +4626,9 @@ def filter_misattributed_filings(
             continue
         if regime == "uk_rns" and _is_third_party_collateral_rns_headline(headline):
             continue
+        if regime == "uk_rns" and source in {"investegate_direct", "investegate_resolved"}:
+            if not _investegate_row_matches_issuer(row, ticker=ticker, company_name=company_name):
+                continue
         if regime == "uk_rns" and (
             source == "ticker_rns_api"
             or source == "investegate_resolved"
