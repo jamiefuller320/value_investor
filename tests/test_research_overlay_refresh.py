@@ -365,6 +365,16 @@ def test_gap_fill_euro_catalogue_handoff_requires_unset_market() -> None:
     assert _gap_fill_euro_catalogue_handoff("euro_depth", "SHELL.AS") is False
 
 
+def test_gap_fill_euro_filing_bodies_eligible_covers_library_and_catalogue() -> None:
+    """eng-20261221-08: euro_depth ingest loop must deepen bodies when market is set."""
+    from value_investor.research.overlay_refresh import _gap_fill_euro_filing_bodies_eligible
+
+    assert _gap_fill_euro_filing_bodies_eligible(None, "SAP.DE") is True
+    assert _gap_fill_euro_filing_bodies_eligible("euro_depth", "IFX.DE") is True
+    assert _gap_fill_euro_filing_bodies_eligible("ftse350", "ALFA.L") is False
+    assert _gap_fill_euro_filing_bodies_eligible(None, "AAA.L") is False
+
+
 def test_gap_fill_retry_uk_primary_body_refresh_when_prepare_thin() -> None:
     """eng-20261221-11: gap-closure must retry UK bodies when prepare fetched zero."""
     from value_investor.research.overlay_refresh import _gap_fill_retry_uk_primary_body_refresh
@@ -471,6 +481,89 @@ def test_gap_fill_euro_prepare_refreshes_primary_bodies_without_market(
     saved = json.loads((tmp_path / "gap_fill_source_map.json").read_text(encoding="utf-8"))
     assert saved["euro_primary_body_refresh"]["with_body_after"] == 5
     assert "euro_primary_body_refresh" in saved.get("instructions", "")
+
+
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.filings.refetch_euro_filings_primary_bodies")
+def test_gap_fill_euro_depth_prepare_retries_primary_bodies_when_prepare_thin(
+    mock_euro: object,
+    mock_yahoo: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261221-08: euro_depth gap-fill hooks deepen bodies after a thin prepare pack."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_euro_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_euro_filing_bodies_refresh_hook()
+    mock_euro.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 6,
+        "note": "refetch_euro_filings_primary_bodies",
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "IFX.DE"}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="IFX.DE",
+            company_name="Infineon Technologies AG",
+            sources_dir=tmp_path,
+            open_questions=["ESEF annual statutory filing bodies"],
+            market="euro_depth",
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_euro.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["euro_primary_body_refresh"]["fetched"] == 2
+    assert pack["body_refetch"]["fetched"] == 2
+
+
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.filings.refetch_euro_filings_primary_bodies")
+def test_gap_fill_euro_depth_skips_refetch_when_prepare_already_fetched_bodies(
+    mock_euro: object,
+    mock_yahoo: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261221-08: do not overwrite body_refetch when prepare already hydrated bodies."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_euro_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_euro_filing_bodies_refresh_hook()
+    mock_yahoo.return_value = {"updated": False, "ticker": "BN.PA"}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches()
+    patches = stubs + (
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_missing_filing_bodies",
+            return_value={"fetched": 4, "with_body_after": 8},
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="BN.PA",
+            company_name="Danone SA",
+            sources_dir=tmp_path,
+            open_questions=["filing bodies"],
+            market="euro_depth",
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    mock_euro.assert_not_called()  # type: ignore[attr-defined]
+    assert pack["euro_primary_body_refresh"]["fetched"] == 4
+    assert pack["body_refetch"]["fetched"] == 4
 
 
 def test_refresh_dashboard_bundle_installs_gap_fill_hooks(tmp_path: Path) -> None:
