@@ -927,6 +927,36 @@ def _seed_budget_skip(tmp_path: Path, *, session: str = SESSION.isoformat()) -> 
     assert skipped["logged"][0]["skip_reason"] == "memo_not_ready_budget"
 
 
+def test_past_fill_budget_skip_retry_after_fill_close(tmp_path: Path) -> None:
+    _seed_budget_skip(tmp_path)
+    _extend_signal_chart(tmp_path, [date(2026, 10, 31)], [39.0])
+    calls: list[str] = []
+
+    def runner(**kwargs):
+        calls.append(kwargs["ticker"])
+        return {"verdict": "hold", "finished_at": "2026-11-01T12:00:00+00:00"}
+
+    run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 3, 20, tzinfo=UTC),
+        markets=[],
+        persist=True,
+        runner=runner,
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    assert calls == [TICKER]
+    rows = [
+        json.loads(line)
+        for line in (tmp_path / "docs" / "data" / "strategy_book_memo_log.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ]
+    requested = [row for row in rows if row.get("action") == "requested"]
+    assert len(requested) == 1
+    assert requested[0]["ticker"] == TICKER
+
+
 def test_imminent_budget_skip_retry_only_before_fill_close(tmp_path: Path) -> None:
     _seed_budget_skip(tmp_path)
     _extend_signal_chart(tmp_path, [date(2026, 10, 31)], [39.0])
@@ -1099,6 +1129,27 @@ def test_memo_finished_after_fill_close_fails_memo_recent_at_fill(tmp_path: Path
     memo = name.checks["memo_recent"]
     assert memo.passed is False
     assert name.memo_needed is True
+
+
+def test_last_session_cursor_survives_a_run_with_no_scored_closes(tmp_path: Path) -> None:
+    _green(tmp_path)
+    prior = SESSION.isoformat()
+    _write_json(
+        tmp_path / "docs" / "data" / "strategy_book_memo_job.json",
+        {"schema_version": 1, "last_run_by_market": {"ftse350": {"session": prior}}},
+    )
+    run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 2, 12, tzinfo=UTC),
+        markets=["ftse350"],
+        sessions_by_market={"ftse350": []},
+        persist=True,
+        runner=lambda **_kwargs: None,
+    )
+    stored = json.loads(
+        (tmp_path / "docs" / "data" / "strategy_book_memo_job.json").read_text(encoding="utf-8")
+    )
+    assert stored["last_run_by_market"]["ftse350"]["session"] == prior
 
 
 def test_sort_memo_requests_prefers_holdings_then_soonest_fill(tmp_path: Path) -> None:
