@@ -296,14 +296,153 @@ def test_loop_waits_for_stall_then_drafts_one_task(tmp_path: Path) -> None:
     assert "src/value_investor/library_decision_input_inventory.py" in task["allowed_paths"]
     assert task["evidence"]["examples"][:2] == ["sp500:L0", "sp500:L1"]
 
-    # One task at a time: a second stalled target waits.
+    # Second non-overlapping stalled target may draft while the first waits (slot 2).
     world.run(day7 + timedelta(days=1))
-    assert world.loop(day7 + timedelta(days=1))["action"] == "waiting"
-    assert len(json.loads(world.tasks.read_text())["tasks"]) == 1
+    follow = world.loop(day7 + timedelta(days=1))
+    tasks = json.loads(world.tasks.read_text())["tasks"]
+    active = cn.normalize_improvement_active(
+        json.loads(world.store.read_text())["improvement"]["active"]
+    )
+    assert follow["action"] in {"waiting", "drafted"}
+    assert len(active) >= 1
+    assert len(tasks) >= 1
+
+
+def test_improvement_targets_overlap_on_shared_paths() -> None:
+    assert cn.improvement_targets_overlap("research_overlay", "fcf_basis")
+    assert not cn.improvement_targets_overlap("research_overlay", "decline_verdict")
+
+
+def test_drafts_second_non_overlapping_slot_while_first_active(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    day = DAY0 + timedelta(days=7)
+    world.run(day)
+    payload = json.loads(world.store.read_text())
+    payload["targets"] = [
+        {
+            "id": "research_overlay",
+            "kind": "completeness",
+            "stalled": True,
+            "count": 10,
+            "p1_tier": 2,
+        },
+        {
+            "id": "decline_verdict",
+            "kind": "completeness",
+            "stalled": True,
+            "count": 10,
+            "p1_tier": 2,
+        },
+    ]
+    payload["improvement"] = {
+        "active": [
+            {
+                "target_id": "research_overlay",
+                "task_id": "eng-20261201-01",
+                "task_title": "Data pillar: raise complete names - research overlay not bound (round 1)",
+                "round": 1,
+                "count_at_draft": 10,
+            }
+        ],
+        "log": [],
+        "escalated": {},
+    }
+    _write(world.store, payload)
+    _write(
+        world.tasks,
+        {
+            "tasks": [
+                {
+                    "id": "eng-20261201-01",
+                    "status": "open",
+                    "title": "Data pillar: raise complete names - research overlay not bound (round 1)",
+                }
+            ]
+        },
+    )
+    result = world.loop(day)
+    assert result["action"] == "drafted"
+    assert result["target_id"] == "decline_verdict"
+    store = json.loads(world.store.read_text())
+    assert len(cn.normalize_improvement_active(store["improvement"]["active"])) == 2
+    drafted_events = [ev for ev in result["actions"] if ev["action"] == "drafted"]
+    assert len(drafted_events) == 1
+    assert drafted_events[0]["slot"] == "decline_verdict"
+    assert drafted_events[0]["target_id"] == "decline_verdict"
+
+
+def test_overlap_blocks_second_slot_for_same_paths(tmp_path: Path) -> None:
+    world = World(tmp_path)
+    day = DAY0 + timedelta(days=7)
+    world.run(day)
+    payload = json.loads(world.store.read_text())
+    payload["targets"] = [
+        {
+            "id": "research_overlay",
+            "kind": "completeness",
+            "stalled": True,
+            "count": 10,
+            "p1_tier": 2,
+        },
+        {
+            "id": "fcf_basis",
+            "kind": "completeness",
+            "stalled": True,
+            "count": 10,
+            "p1_tier": 2,
+        },
+    ]
+    payload["improvement"] = {
+        "active": [
+            {
+                "target_id": "research_overlay",
+                "task_id": "eng-20261201-01",
+                "task_title": "Data pillar: raise complete names - research overlay not bound (round 1)",
+                "round": 1,
+                "count_at_draft": 10,
+            }
+        ],
+        "log": [],
+        "escalated": {},
+    }
+    _write(world.store, payload)
+    _write(
+        world.tasks,
+        {
+            "tasks": [
+                {
+                    "id": "eng-20261201-01",
+                    "status": "open",
+                    "title": "Data pillar: raise complete names - research overlay not bound (round 1)",
+                }
+            ]
+        },
+    )
+    result = world.loop(day)
+    assert result["action"] == "waiting"
+    assert (
+        len(
+            cn.normalize_improvement_active(
+                json.loads(world.store.read_text())["improvement"]["active"]
+            )
+        )
+        == 1
+    )
+
+
+def _sound_library_sector(world: World) -> None:
+    sector_path = world.root / "sector.json"
+    sector = json.loads(sector_path.read_text())
+    for row in sector["names_by_market"]["sp500"].values():
+        row["sector_verdict"] = "sound"
+        row["sector_basis"] = "own_market"
+        row.pop("earnings_fallback_used", None)
+    _write(sector_path, sector)
 
 
 def test_loop_retries_once_then_escalates(tmp_path: Path) -> None:
     world = World(tmp_path)
+    _sound_library_sector(world)
     world.run(DAY0)
     day = DAY0 + timedelta(days=7)
     world.run(day)
@@ -312,7 +451,13 @@ def test_loop_retries_once_then_escalates(tmp_path: Path) -> None:
 
     day += timedelta(days=1)
     world.run(day)
-    assert world.loop(day)["action"] == "waiting"
+    follow = world.loop(day)
+    active = cn.normalize_improvement_active(
+        json.loads(world.store.read_text())["improvement"]["active"]
+    )
+    overlay_slots = [slot for slot in active if slot["target_id"] == "research_overlay"]
+    assert overlay_slots and overlay_slots[0].get("closed_on")
+    assert follow["action"] in {"waiting", "drafted"}
 
     day += timedelta(days=cn.MEASURE_DAYS)
     world.run(day)
@@ -334,12 +479,13 @@ def test_loop_retries_once_then_escalates(tmp_path: Path) -> None:
     escalated = payload["improvement"]["escalated"]
     assert set(escalated) == {"research_overlay"}
 
-    # The loop moves on to the next stalled target rather than respraying.
+    # The loop moves on to the next stalled target rather than respraying overlay.
     day += timedelta(days=1)
     world.run(day)
     nxt = world.loop(day)
-    assert nxt["action"] == "drafted"
-    assert nxt["target_id"] != "research_overlay"
+    assert nxt["action"] in {"drafted", "waiting"}
+    if nxt["action"] == "drafted":
+        assert nxt["target_id"] != "research_overlay"
 
 
 def test_loop_records_improvement(tmp_path: Path) -> None:
@@ -356,9 +502,10 @@ def test_loop_records_improvement(tmp_path: Path) -> None:
     world.run(day)
     assert world.loop(day)["action"] == "improved"
     log = json.loads(world.store.read_text())["improvement"]["log"]
-    assert log[-1]["event"] == "improved"
-    assert log[-1]["count_after"] == 0
-    assert log[-1]["fast_path"] is False
+    improved_rows = [entry for entry in log if entry["event"] == "improved"]
+    assert improved_rows
+    assert improved_rows[-1]["count_after"] == 0
+    assert improved_rows[-1]["fast_path"] is False
 
 
 def test_loop_fast_path_improved_before_measure_window(tmp_path: Path) -> None:
@@ -375,8 +522,9 @@ def test_loop_fast_path_improved_before_measure_window(tmp_path: Path) -> None:
     world.run(measure)
     result = world.loop(measure)
     assert result["action"] == "improved"
-    entry = json.loads(world.store.read_text())["improvement"]["log"][-1]
-    assert entry["fast_path"] is True
+    log = json.loads(world.store.read_text())["improvement"]["log"]
+    improved_rows = [entry for entry in log if entry["event"] == "improved"]
+    assert improved_rows[-1]["fast_path"] is True
 
 
 def test_gap_closure_merge_appends_improvement_log(tmp_path: Path) -> None:

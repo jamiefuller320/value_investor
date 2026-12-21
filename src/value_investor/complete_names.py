@@ -21,7 +21,8 @@ miss rate it exists to lower.
 The daily check joins stores that other checks already refresh. It never
 fetches, rememos, ingests or edits a gate. The improvement loop
 (``draft_complete_names_improvement_task``) runs only in the ops-monitor apply
-pass: it queues at most one engineering task at a time, for a target that
+pass: it queues up to ``IMPROVEMENT_MAX_CONCURRENT_TASKS`` non-overlapping
+engineering tasks at a time (owner, 2026-12-21), for targets that
 existing automation has not moved for ``STALL_DAYS``, measures it
 ``MEASURE_DAYS`` after the task closes, retries up to ``MAX_ROUNDS``, then
 escalates to the owner. Tasks may only add or correct inputs; gate
@@ -91,6 +92,7 @@ MIN_TARGET_COUNT = 3
 STALL_DAYS = 7
 MEASURE_DAYS = 7
 MAX_ROUNDS = 2
+IMPROVEMENT_MAX_CONCURRENT_TASKS = 2
 IMPROVED_SHARE = 0.25
 REGRESSION_SHARE = 0.05
 TASK_PRIORITY_SCORE = 60.0
@@ -1616,7 +1618,14 @@ def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, 
         else "7-day speed: not measured yet"
     )
     accuracy = (payload.get("quality") or {}).get("accuracy") or {}
-    active = (payload.get("improvement") or {}).get("active") or {}
+    active_slots = normalize_improvement_active((payload.get("improvement") or {}).get("active"))
+    active_text = ""
+    if active_slots:
+        parts = [
+            f"{slot.get('task_id')} on {slot.get('target_id')} (round {slot.get('round')})"
+            for slot in active_slots
+        ]
+        active_text = f" Improvement task(s): {'; '.join(parts)}."
     summary = (
         f"{today.get('complete')} of {today.get('scope')} in-scope names complete "
         f"({_pct(today.get('complete_share'))}); {day_text}. {speed_text}. Top gaps: "
@@ -1628,12 +1637,7 @@ def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, 
         f"{accuracy.get('fcf_source_disagreement')} of {accuracy.get('fcf_source_evaluated')}."
         + f" {_schedule_text(payload.get('ingest_schedule') or {})}"
         + f" {_cold_store_text(payload.get('cold_store') or {})}"
-        + (
-            f" Improvement task {active.get('task_id')} on {active.get('target_id')} "
-            f"(round {active.get('round')})."
-            if active.get("task_id")
-            else ""
-        )
+        + active_text
         + _catalogue_finding_text(payload.get("catalogue") or {})
         + " Observe-only; the improvement loop queues engineering in the apply pass. "
         "See docs/data/complete_names.json."
@@ -1845,6 +1849,201 @@ def _norm_title(text: str) -> str:
     return re.sub(r"\s+", " ", str(text or "").strip().lower())
 
 
+def target_allowed_paths(target_id: str) -> set[str]:
+    return set(TARGETS.get(target_id, {}).get("paths") or [])
+
+
+def improvement_targets_overlap(target_a: str, target_b: str) -> bool:
+    """True when engineering allowlists for two targets share a path."""
+    if target_a == target_b:
+        return True
+    return bool(target_allowed_paths(target_a) & target_allowed_paths(target_b))
+
+
+def normalize_improvement_active(active: Any) -> list[dict[str, Any]]:
+    """Legacy single-slot ``active`` dicts become a one-element list."""
+    if not active:
+        return []
+    if isinstance(active, list):
+        return [dict(row) for row in active if isinstance(row, dict) and row.get("task_id")]
+    if isinstance(active, dict) and active.get("task_id"):
+        return [dict(active)]
+    return []
+
+
+def _active_target_ids(active_slots: list[dict[str, Any]]) -> set[str]:
+    return {str(row["target_id"]) for row in active_slots if row.get("target_id")}
+
+
+def _can_draft_target(
+    target_id: str,
+    *,
+    active_slots: list[dict[str, Any]],
+    escalated: dict[str, Any],
+) -> bool:
+    if target_id in escalated or target_id in _active_target_ids(active_slots):
+        return False
+    return not any(
+        improvement_targets_overlap(target_id, str(row.get("target_id") or ""))
+        for row in active_slots
+        if row.get("target_id")
+    )
+
+
+def _task_row_for_slot(
+    active: dict[str, Any], task_rows: list[dict[str, Any]]
+) -> dict[str, Any] | None:
+    task_row = next((row for row in task_rows if str(row.get("id")) == active.get("task_id")), None)
+    if task_row is not None:
+        return task_row
+    return next(
+        (
+            row
+            for row in task_rows
+            if _norm_title(row.get("title")) == _norm_title(active.get("task_title"))
+        ),
+        None,
+    )
+
+
+def _advance_improvement_slot(
+    active: dict[str, Any],
+    *,
+    day: date,
+    counts: dict[str, int | None],
+    task_rows: list[dict[str, Any]],
+    log: list[dict[str, Any]],
+    escalated: dict[str, Any],
+) -> tuple[dict[str, Any] | None, tuple[str, int] | None, dict[str, Any] | None]:
+    """Update one in-flight slot. Returns (kept_slot, next_round, result_event)."""
+    task_row = _task_row_for_slot(active, task_rows)
+    status = str((task_row or {}).get("status") or ("missing" if task_row is None else "open"))
+    target_id = str(active.get("target_id") or "")
+    if status in _OPEN_STATUSES:
+        return (
+            active,
+            None,
+            {
+                "action": "waiting",
+                "task_id": active["task_id"],
+                "target_id": target_id,
+                "status": status,
+                "slot": target_id,
+            },
+        )
+
+    active = dict(active)
+    active.setdefault("closed_on", day.isoformat())
+    active["closed_status"] = status
+    closed = _as_date(active["closed_on"]) or day
+    now_count = counts.get(target_id)
+    if now_count is None and target_id not in _COUNT_UNAVAILABLE_TARGETS:
+        now_count = 0
+    if now_count is None:
+        return (
+            active,
+            None,
+            {
+                "action": "waiting",
+                "task_id": active["task_id"],
+                "target_id": target_id,
+                "status": status,
+                "reason": "target not measured today",
+                "slot": target_id,
+            },
+        )
+
+    draft_count = int(active.get("count_at_draft") or 0)
+    improved_threshold = draft_count * (1 - IMPROVED_SHARE)
+    improved = now_count <= improved_threshold
+    if improved:
+        log.append(
+            {
+                "date": day.isoformat(),
+                "target_id": target_id,
+                "event": "improved",
+                "task_id": active["task_id"],
+                "round": active.get("round"),
+                "count_at_draft": active.get("count_at_draft"),
+                "count_after": now_count,
+                "fast_path": (day - closed).days < MEASURE_DAYS,
+            }
+        )
+        return (
+            None,
+            None,
+            {
+                "action": "improved",
+                "target_id": target_id,
+                "count": now_count,
+                "task_id": active["task_id"],
+                "slot": target_id,
+            },
+        )
+    if (day - closed).days < MEASURE_DAYS:
+        return (
+            active,
+            None,
+            {
+                "action": "waiting",
+                "task_id": active["task_id"],
+                "target_id": target_id,
+                "status": status,
+                "measure_on": (closed + timedelta(days=MEASURE_DAYS)).isoformat(),
+                "slot": target_id,
+            },
+        )
+    if int(active.get("round") or 1) < MAX_ROUNDS:
+        log.append(
+            {
+                "date": day.isoformat(),
+                "target_id": target_id,
+                "event": "no_effect",
+                "task_id": active["task_id"],
+                "round": active.get("round"),
+                "count_at_draft": active.get("count_at_draft"),
+                "count_after": now_count,
+            }
+        )
+        return (
+            None,
+            (target_id, int(active.get("round") or 1) + 1),
+            {
+                "action": "no_effect",
+                "target_id": target_id,
+                "task_id": active["task_id"],
+                "slot": target_id,
+            },
+        )
+
+    escalated[target_id] = {
+        "on": day.isoformat(),
+        "rounds": int(active.get("round") or 1),
+        "count": now_count,
+        "last_task_id": active["task_id"],
+    }
+    log.append(
+        {
+            "date": day.isoformat(),
+            "target_id": target_id,
+            "event": "escalated",
+            "task_id": active["task_id"],
+            "count_after": now_count,
+        }
+    )
+    return (
+        None,
+        None,
+        {
+            "action": "escalated",
+            "target_id": target_id,
+            "count": now_count,
+            "task_id": active["task_id"],
+            "slot": target_id,
+        },
+    )
+
+
 def record_ingest_gap_closure_merge_log(
     task_row: dict[str, Any],
     *,
@@ -1908,12 +2107,13 @@ def draft_complete_names_improvement_task(
 ) -> dict[str, Any]:
     """Advance the improvement loop by one step. Writes the store and, when due, the queue.
 
-    Returns ``{"action": ..., ...}``. Actions: ``none``, ``waiting``, ``drafted``,
-    ``improved``, ``escalated``, ``cleared_escalation``.
+    Returns ``{"action": ..., "actions": [...], ...}``. Per-slot actions include
+    ``none``, ``waiting``, ``drafted``, ``improved``, ``escalated``,
+    ``cleared_escalation``.
     """
     payload = _read(store_path)
     if not payload:
-        return {"action": "none", "reason": "scoreboard store missing"}
+        return {"action": "none", "actions": [], "reason": "scoreboard store missing"}
     day = as_of or _as_date(payload.get("as_of")) or datetime.now(UTC).date()
     counts = target_counts(
         {
@@ -1929,8 +2129,8 @@ def draft_complete_names_improvement_task(
     improvement = dict(payload.get("improvement") or {})
     escalated = dict(improvement.get("escalated") or {})
     log = list(improvement.get("log") or [])
-    active = dict(improvement.get("active") or {})
-    result: dict[str, Any] = {"action": "none"}
+    active_slots = normalize_improvement_active(improvement.get("active"))
+    events: list[dict[str, Any]] = []
 
     for target_id, row in list(escalated.items()):
         at = int(row.get("count") or 0)
@@ -1942,176 +2142,165 @@ def draft_complete_names_improvement_task(
             log.append(
                 {"date": day.isoformat(), "target_id": target_id, "event": "escalation_cleared"}
             )
-            result = {"action": "cleared_escalation", "target_id": target_id}
+            events.append({"action": "cleared_escalation", "target_id": target_id})
 
     tasks_payload = _read(tasks_path)
     task_rows = list(tasks_payload.get("tasks") or [])
-    next_round: tuple[str, int] | None = None
+    pending_next_rounds: list[tuple[str, int]] = []
+    updated_slots: list[dict[str, Any]] = []
 
-    if active.get("task_id"):
-        task_row = next(
-            (row for row in task_rows if str(row.get("id")) == active["task_id"]), None
-        ) or next(
-            (
-                row
-                for row in task_rows
-                if _norm_title(row.get("title")) == _norm_title(active.get("task_title"))
-            ),
-            None,
+    for slot in active_slots:
+        kept, next_round, event = _advance_improvement_slot(
+            slot,
+            day=day,
+            counts=counts,
+            task_rows=task_rows,
+            log=log,
+            escalated=escalated,
         )
-        status = str((task_row or {}).get("status") or ("missing" if task_row is None else "open"))
-        if status in _OPEN_STATUSES:
-            result = {"action": "waiting", "task_id": active["task_id"], "status": status}
-        else:
-            active.setdefault("closed_on", day.isoformat())
-            active["closed_status"] = status
-            closed = _as_date(active["closed_on"]) or day
-            target_id = active["target_id"]
-            now_count = counts.get(target_id)
-            if now_count is None and target_id not in _COUNT_UNAVAILABLE_TARGETS:
-                now_count = 0
-            if now_count is None:
-                result = {
-                    "action": "waiting",
-                    "task_id": active["task_id"],
-                    "status": status,
-                    "reason": "target not measured today",
-                }
-            else:
-                draft_count = int(active.get("count_at_draft") or 0)
-                improved_threshold = draft_count * (1 - IMPROVED_SHARE)
-                improved = now_count <= improved_threshold
-                if improved:
-                    log.append(
-                        {
-                            "date": day.isoformat(),
-                            "target_id": target_id,
-                            "event": "improved",
-                            "task_id": active["task_id"],
-                            "round": active.get("round"),
-                            "count_at_draft": active.get("count_at_draft"),
-                            "count_after": now_count,
-                            "fast_path": (day - closed).days < MEASURE_DAYS,
-                        }
-                    )
-                    result = {"action": "improved", "target_id": target_id, "count": now_count}
-                    active = {}
-                elif (day - closed).days < MEASURE_DAYS:
-                    result = {
-                        "action": "waiting",
-                        "task_id": active["task_id"],
-                        "status": status,
-                        "measure_on": (closed + timedelta(days=MEASURE_DAYS)).isoformat(),
-                    }
-                elif int(active.get("round") or 1) < MAX_ROUNDS:
-                    log.append(
-                        {
-                            "date": day.isoformat(),
-                            "target_id": target_id,
-                            "event": "no_effect",
-                            "task_id": active["task_id"],
-                            "round": active.get("round"),
-                            "count_at_draft": active.get("count_at_draft"),
-                            "count_after": now_count,
-                        }
-                    )
-                    next_round = (target_id, int(active.get("round") or 1) + 1)
-                    active = {}
+        if kept is not None:
+            updated_slots.append(kept)
+        if next_round is not None:
+            pending_next_rounds.append(next_round)
+        if event is not None:
+            events.append(event)
+
+    active_slots = updated_slots
+    targets_map = {row["id"]: row for row in payload.get("targets") or []}
+    drafted_this_run: list[dict[str, Any]] = []
+
+    from value_investor.complete_names_stalled_trace import (
+        load_loop_trace_target_hints,
+        order_stalled_for_draft,
+    )
+
+    stalled_rows = [
+        row
+        for row in payload.get("targets") or []
+        if row.get("stalled") and row["id"] not in escalated
+    ]
+    stalled_ordered = order_stalled_for_draft(
+        stalled_rows,
+        load_loop_trace_target_hints(as_of=day),
+    )
+
+    candidate_specs: list[tuple[dict[str, Any], int]] = []
+    seen_targets: set[str] = set()
+    for target_id, round_no in pending_next_rounds:
+        target = targets_map.get(target_id)
+        if target is not None and target_id not in seen_targets:
+            candidate_specs.append((target, round_no))
+            seen_targets.add(target_id)
+    for target in stalled_ordered:
+        if target["id"] not in seen_targets:
+            candidate_specs.append((target, 1))
+            seen_targets.add(target["id"])
+
+    tasks_written = False
+    while len(active_slots) < IMPROVEMENT_MAX_CONCURRENT_TASKS and candidate_specs:
+        progressed = False
+        remaining: list[tuple[dict[str, Any], int]] = []
+        for target, round_no in candidate_specs:
+            if _can_draft_target(
+                target["id"],
+                active_slots=active_slots,
+                escalated=escalated,
+            ):
+                title_key = _norm_title(_task_title(target["id"], round_no))
+                existing = next(
+                    (row for row in task_rows if _norm_title(row.get("title")) == title_key),
+                    None,
+                )
+                if existing is not None:
+                    task_id = str(existing.get("id"))
                 else:
-                    escalated[target_id] = {
-                        "on": day.isoformat(),
-                        "rounds": int(active.get("round") or 1),
-                        "count": now_count,
-                        "last_task_id": active["task_id"],
-                    }
-                    log.append(
-                        {
-                            "date": day.isoformat(),
-                            "target_id": target_id,
-                            "event": "escalated",
-                            "task_id": active["task_id"],
-                            "count_after": now_count,
-                        }
+                    task_id = _next_task_id(task_rows, day)
+                    task_rows.append(
+                        build_improvement_task(payload, target, round_no=round_no, task_id=task_id)
                     )
-                    result = {"action": "escalated", "target_id": target_id, "count": now_count}
-                    active = {}
-
-    concluded = result.get("action") in {"improved", "escalated"}
-    if not active and not concluded:
-        targets = {row["id"]: row for row in payload.get("targets") or []}
-        chosen: tuple[dict[str, Any], int] | None = None
-        if next_round is not None and next_round[0] in targets:
-            chosen = (targets[next_round[0]], next_round[1])
-        elif next_round is None:
-            from value_investor.complete_names_stalled_trace import (
-                load_loop_trace_target_hint,
-                select_stalled_improvement_target,
-            )
-
-            hint = load_loop_trace_target_hint(as_of=day)
-            picked = select_stalled_improvement_target(
-                list(payload.get("targets") or []),
-                escalated,
-                trace_hint_id=hint,
-            )
-            if picked is not None:
-                chosen = (picked, 1)
-        if chosen is not None:
-            target, round_no = chosen
-            title_key = _norm_title(_task_title(target["id"], round_no))
-            existing = next(
-                (row for row in task_rows if _norm_title(row.get("title")) == title_key), None
-            )
-            if existing is not None:
-                task_id = str(existing.get("id"))
-            else:
-                task_id = _next_task_id(task_rows, day)
-                task_rows.append(
-                    build_improvement_task(payload, target, round_no=round_no, task_id=task_id)
-                )
-                task_rows.sort(key=lambda row: -float(row.get("priority_score") or 0.0))
-                write_json(
-                    Path(tasks_path),
-                    {
-                        **tasks_payload,
-                        "compiled_at": datetime.now(UTC).isoformat(),
-                        "task_count": len(task_rows),
-                        "tasks": task_rows,
-                    },
-                    compact=False,
-                )
-            active = {
-                "target_id": target["id"],
-                "round": round_no,
-                "task_id": task_id,
-                "task_title": _task_title(target["id"], round_no),
-                "drafted_on": day.isoformat(),
-                "count_at_draft": target["count"],
-            }
-            log.append(
-                {
-                    "date": day.isoformat(),
+                    task_rows.sort(key=lambda row: -float(row.get("priority_score") or 0.0))
+                    tasks_written = True
+                slot = {
                     "target_id": target["id"],
-                    "event": "drafted",
-                    "task_id": task_id,
                     "round": round_no,
+                    "task_id": task_id,
+                    "task_title": _task_title(target["id"], round_no),
+                    "drafted_on": day.isoformat(),
                     "count_at_draft": target["count"],
                 }
-            )
-            result = {
-                "action": "drafted",
-                "target_id": target["id"],
-                "task_id": task_id,
-                "round": round_no,
-                "reused_existing": existing is not None,
-            }
+                active_slots.append(slot)
+                log.append(
+                    {
+                        "date": day.isoformat(),
+                        "target_id": target["id"],
+                        "event": "drafted",
+                        "task_id": task_id,
+                        "round": round_no,
+                        "count_at_draft": target["count"],
+                    }
+                )
+                drafted = {
+                    "action": "drafted",
+                    "target_id": target["id"],
+                    "task_id": task_id,
+                    "round": round_no,
+                    "reused_existing": existing is not None,
+                    "slot": target["id"],
+                }
+                events.append(drafted)
+                drafted_this_run.append(drafted)
+                progressed = True
+                break
+            remaining.append((target, round_no))
+        candidate_specs = remaining
+        if not progressed:
+            break
+
+    if tasks_written:
+        write_json(
+            Path(tasks_path),
+            {
+                **tasks_payload,
+                "compiled_at": datetime.now(UTC).isoformat(),
+                "task_count": len(task_rows),
+                "tasks": task_rows,
+            },
+            compact=False,
+        )
+
+    def _priority(action: str) -> int:
+        order = {
+            "improved": 0,
+            "escalated": 1,
+            "cleared_escalation": 2,
+            "drafted": 3,
+            "no_effect": 4,
+            "waiting": 5,
+            "none": 6,
+        }
+        return order.get(action, 7)
+
+    primary = (
+        min(events, key=lambda row: _priority(str(row.get("action") or "none")))
+        if events
+        else {"action": "none"}
+    )
+    result: dict[str, Any] = {
+        **primary,
+        "actions": events,
+        "active_slots": len(active_slots),
+        "max_concurrent_tasks": IMPROVEMENT_MAX_CONCURRENT_TASKS,
+    }
+    if len(drafted_this_run) > 1:
+        result["drafted_tasks"] = drafted_this_run
 
     payload["improvement"] = {
-        "active": active or None,
+        "active": active_slots or None,
         "escalated": escalated,
         "log": log[-200:],
         "rules": {
-            "one_task_at_a_time": True,
+            "max_concurrent_tasks": IMPROVEMENT_MAX_CONCURRENT_TASKS,
+            "non_overlapping_paths": True,
             "stall_days": STALL_DAYS,
             "measure_days": MEASURE_DAYS,
             "max_rounds": MAX_ROUNDS,
@@ -2186,7 +2375,11 @@ __all__ = [
     "build_improvement_task",
     "clear_escalation",
     "cold_store_stats",
+    "IMPROVEMENT_MAX_CONCURRENT_TASKS",
     "draft_complete_names_improvement_task",
+    "improvement_targets_overlap",
+    "normalize_improvement_active",
+    "target_allowed_paths",
     "evaluate_name",
     "fetch_ingest_workflow_runs",
     "ingest_schedule_stats",
