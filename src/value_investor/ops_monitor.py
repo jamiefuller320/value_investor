@@ -2373,6 +2373,63 @@ def check_complete_names(
     ]
 
 
+def check_complete_names_stalled_trace(
+    *,
+    complete_names_path: Path | None = None,
+    store_path: Path | None = None,
+    persist: bool = True,
+) -> list[OpsFinding]:
+    """Observe-only end-to-end trace of one stalled incomplete name per day."""
+    from value_investor.complete_names import DEFAULT_STORE_PATH
+    from value_investor.complete_names_stalled_trace import DEFAULT_STORE_PATH as TRACE_PATH
+    from value_investor.complete_names_stalled_trace import (
+        FINDING_TITLE,
+        ops_finding_from_stalled_trace,
+        run_stalled_name_trace,
+    )
+
+    try:
+        result = run_stalled_name_trace(
+            complete_names_path=(
+                Path(complete_names_path) if complete_names_path is not None else DEFAULT_STORE_PATH
+            ),
+            store_path=Path(store_path) if store_path is not None else TRACE_PATH,
+            persist=persist,
+        )
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=FINDING_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    if not result.get("ok"):
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=FINDING_TITLE,
+                summary=str(result.get("reason") or "trace failed"),
+                auto_fixable=False,
+            )
+        ]
+    row = ops_finding_from_stalled_trace(result.get("payload") or {})
+    if row is None:
+        return []
+    return [
+        OpsFinding(
+            severity=str(row["severity"]),
+            category=str(row["category"]),
+            title=str(row["title"]),
+            summary=str(row["summary"]),
+            auto_fixable=False,
+        )
+    ]
+
+
 def check_library_decision_input_inventory(
     *,
     library_root: Path | None = None,
@@ -6933,6 +6990,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_memo_model_comparison))
     findings.extend(_guarded_check(check_strategy_book_observe))
     findings.extend(_guarded_check(check_complete_names))
+    findings.extend(_guarded_check(check_complete_names_stalled_trace))
     findings.extend(_guarded_check(check_strategy_book_reviews))
     findings.extend(_guarded_check(check_strategy_book_review_pack))
     findings.extend(_guarded_check(check_strategy_book_sequential_bounds))

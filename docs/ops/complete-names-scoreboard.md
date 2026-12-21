@@ -13,7 +13,8 @@ Code: `src/value_investor/complete_names.py`. Store:
 | Step | When | Writes |
 |---|---|---|
 | `check_complete_names` | Every ops-monitor run, after the decision-input, decline, sector, memo-job and strategy-book checks it reads | The store, plus findings in `docs/data/ops_status.json` |
-| `draft_complete_names_improvement_task` | The ops-monitor apply pass only (`run_ops_monitor` with fixes and task drafting on), after the ops task drafts | The store's `improvement` block and, when a task is due, one row in `docs/data/engineering_tasks.json` |
+| `check_complete_names_stalled_trace` | Every ops-monitor run, immediately after `check_complete_names` | `docs/data/complete_names_stalled_trace.json` and the **Data pillar stalled name trace** finding in `docs/data/ops_status.json` |
+| `draft_complete_names_improvement_task` | The ops-monitor apply pass only (`run_ops_monitor` with fixes and task drafting on), after the ops task drafts | The store's `improvement` block and, when a task is due, one row in `docs/data/engineering_tasks.json`. When choosing a stalled target at the same P1 tier and target kind, prefers `loop_hint_target_id` from the trace store on the same `as_of` day |
 
 Neither step fetches, rememos, ingests or edits a gate. The engineering queue
 dispatches a drafted task through its normal rules: priority, path clash with
@@ -107,6 +108,27 @@ All `auto_fixable=false`.
 | **Data pillar improvement target needs owner decision** | warn | A target did not move after two engineering rounds |
 | **Data pillar cold store not retaining packs** | warn | The archive's S3 restore or upload failed on its last run, or at least half the packs compared in 28 days were rewrites of packs an earlier run wrote. Hold stage-ladder widening until it clears |
 | **Data pillar complete names scoreboard failed** | warn | The store could not be built |
+| **Data pillar stalled name trace** | warn | One incomplete in-scope name traced end-to-end (P1 serve order, rotation skips an unchanged re-pick). Records per-input blocking steps and sources in `docs/data/complete_names_stalled_trace.json`. `auto_fixable=false`; never changes gates or drafts engineering |
+
+## Stalled name trace (observe-only)
+
+Code: `src/value_investor/complete_names_stalled_trace.py`. Store:
+`docs/data/complete_names_stalled_trace.json`.
+
+Each ops-monitor run picks **one** incomplete name:
+
+1. **Sort** by P1 serve tier (open holdings → signal-day → feeders/rest), then
+   multi-gap count descending, then days incomplete descending, then key.
+2. **Rotate** from the prior day's pick: skip the same key while its gap
+   fingerprint is unchanged.
+3. **Trace** every input the book checks (inventory bind, screen row, decline and
+   sector verdicts, price chart, filing bodies, FCF basis, research overlay,
+   memo recency on the bind row). Each input records `usable`, `blocking`, the
+   exact step, and the source store or field.
+4. **Loop hint:** `primary_blocker` is the first gap in inventory check order;
+   `draft_complete_names_improvement_task` uses `loop_hint_target_id` as a
+   tie-breaker among stalled targets that share the same P1 tier and target
+   kind. The trace never opens an engineering task on its own.
 
 ## The improvement loop
 
