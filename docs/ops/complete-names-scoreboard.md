@@ -14,7 +14,7 @@ Code: `src/value_investor/complete_names.py`. Store:
 |---|---|---|
 | `check_complete_names` | Every ops-monitor run, after the decision-input, decline, sector, memo-job and strategy-book checks it reads | The store, plus findings in `docs/data/ops_status.json` |
 | `check_complete_names_stalled_trace` | Every ops-monitor run, immediately after `check_complete_names` | `docs/data/complete_names_stalled_trace.json` and the **Data pillar stalled name trace** finding in `docs/data/ops_status.json` |
-| `draft_complete_names_improvement_task` | The ops-monitor apply pass only (`run_ops_monitor` with fixes and task drafting on), after the ops task drafts | The store's `improvement` block and, when a task is due, one row in `docs/data/engineering_tasks.json`. When choosing a stalled target at the same P1 tier and target kind, prefers `loop_hint_target_id` from the trace store on the same `as_of` day |
+| `draft_complete_names_improvement_task` | The ops-monitor apply pass only (`run_ops_monitor` with fixes and task drafting on), after the ops task drafts | The store's `improvement` block (`active` is a list of up to `IMPROVEMENT_MAX_CONCURRENT_TASKS` slots) and, when due, rows in `docs/data/engineering_tasks.json`. Non-overlapping `allowed_paths` only; trace `loop_hint_target_ids` reorder stalled picks (owner, 2026-12-21) |
 
 Neither step fetches, rememos, ingests or edits a gate. The engineering queue
 dispatches a drafted task through its normal rules: priority, path clash with
@@ -108,51 +108,57 @@ All `auto_fixable=false`.
 | **Data pillar improvement target needs owner decision** | warn | A target did not move after two engineering rounds |
 | **Data pillar cold store not retaining packs** | warn | The archive's S3 restore or upload failed on its last run, or at least half the packs compared in 28 days were rewrites of packs an earlier run wrote. Hold stage-ladder widening until it clears |
 | **Data pillar complete names scoreboard failed** | warn | The store could not be built |
-| **Data pillar stalled name trace** | warn | One incomplete in-scope name traced end-to-end (P1 serve order, rotation skips an unchanged re-pick). Records per-input blocking steps and sources in `docs/data/complete_names_stalled_trace.json`. `auto_fixable=false`; never changes gates or drafts engineering |
+| **Data pillar stalled name trace** | warn | Up to three incomplete in-scope names traced end-to-end per day (P1 serve order, rotation skips an unchanged re-pick). Records every blocking input per name in `docs/data/complete_names_stalled_trace.json`. `auto_fixable=false`; never changes gates or drafts engineering |
 
 ## Stalled name trace (observe-only)
 
 Code: `src/value_investor/complete_names_stalled_trace.py`. Store:
 `docs/data/complete_names_stalled_trace.json`.
 
-Each ops-monitor run picks **one** incomplete name:
+Each ops-monitor run traces up to **`STALLED_TRACE_NAMES_PER_DAY` (3)** incomplete
+names:
 
 1. **Sort** by P1 serve tier (open holdings → signal-day → feeders/rest), then
    multi-gap count descending, then days incomplete descending, then key.
-2. **Rotate** from the prior day's pick: skip the same key while its gap
-   fingerprint is unchanged.
+2. **Rotate** from the prior day's last trace: skip the same key while its gap
+   fingerprint is unchanged; pick the next names up to the daily limit.
 3. **Trace** every input the book checks (inventory bind, screen row, decline and
    sector verdicts, price chart, filing bodies, FCF basis, research overlay,
    memo recency on the bind row). Each input records `usable`, `blocking`, the
-   exact step, and the source store or field.
-4. **Loop hint:** `primary_blocker` is the first gap in inventory check order;
-   `draft_complete_names_improvement_task` uses `loop_hint_target_id` as a
-   tie-breaker among stalled targets that share the same P1 tier and target
-   kind. The trace never opens an engineering task on its own.
+   exact step, and the source store or field. `blockers` lists every gap on the
+   name in book check order (not only the primary).
+4. **Loop hints:** `loop_hint_target_ids` collects every distinct blocker from
+   the day's traces. `draft_complete_names_improvement_task` prefers those
+   targets when ranking stalled gaps (still in P1 serve order). The trace never
+   opens an engineering task on its own.
 
 ## The improvement loop
 
-1. **Pick.** With no active task, take the first stalled target in rank order that
-   is not escalated: sort by the target's best (lowest) **P1 serve tier** across
-   its gap rows — strategy-book open holdings, then signal-day names (`signal_day`
-   events in the memo window), then feeders and the rest — then the kind order
-   (completeness → memo delivery → ingest schedule → differentiation), then
-   global gap count descending. A target whose
+1. **Pick.** With fewer than `IMPROVEMENT_MAX_CONCURRENT_TASKS` (**2**, owner
+   2026-12-21) active slots, take stalled targets in rank order that are not
+   escalated and do not **overlap** another active task's `allowed_paths`: sort
+   by the target's best (lowest) **P1 serve tier** across its gap rows —
+   strategy-book open holdings, then signal-day names (`signal_day` events in the
+   memo window), then feeders and the rest — then the kind order (completeness →
+   memo delivery → ingest schedule → differentiation), then global gap count
+   descending, with trace `loop_hint_target_ids` ahead among equals. A target whose
    count is already below 7 days ago is left alone. Nothing is drafted until the
    store has 7 days of history.
-2. **Draft.** Queue one task, area `coverage`, source `complete_names`,
+2. **Draft.** Queue up to two non-overlapping tasks (`coverage`, `complete_names`,
    priority score 60, titled `Data pillar: raise complete names - <target>
    (round N)`. It carries the count, example names, a per-market breakdown,
    the lever for that input, and an allowlist of the files that produce it.
    Every task states that it may add or correct inputs only, with no change to
    gate thresholds, verdict rules, memo age limits or registration parameters.
-3. **Wait.** While the task is open or has a PR open, nothing else is drafted.
-4. **Measure.** Once the task is merged, cancelled, parked or failed, compare the
-   target count with its count at draft. A fall of at least a quarter logs
-   `improved` immediately (**fast path**); otherwise wait 7 days and measure again
-   (never skip the wait when the gap has not fallen enough).
-5. **Retry or escalate.** Otherwise a second round is drafted at once. After
-   two rounds without effect the target is escalated and the loop moves on.
+3. **Wait.** Each slot waits independently while its task is open or has a PR
+   open. A second non-overlapping stalled target may draft while the first waits.
+4. **Measure.** Per slot: once the task is merged, cancelled, parked or failed,
+   compare that target's count with its count at draft. A fall of at least a
+   quarter logs `improved` immediately (**fast path**); otherwise wait 7 days and
+   measure again (never skip the wait when the gap has not fallen enough).
+5. **Retry or escalate.** Per slot: otherwise a second round is drafted when the
+   slot frees. After two rounds without effect that target is escalated and the
+   loop moves on.
    An escalation clears by itself if the target later falls by a quarter.
 
 The `improvement.log` in the store records every draft, outcome, escalation,
@@ -212,7 +218,8 @@ python -m value_investor.complete_names --refresh  # rebuild it from today's sto
 - Memo freshness on names that are not signalling is not counted against Data
   (the strategy book's memo is delivered on demand); memo delivery is.
 - Engineering runs spend from the ad-hoc pool through the existing
-  engineering agent. The loop adds at most one task at a time.
+  engineering agent. The loop adds at most `IMPROVEMENT_MAX_CONCURRENT_TASKS`
+  non-overlapping tasks at a time (owner, 2026-12-21).
 - The schedule measure is losses and drift, not yield per slot. Ingest stores
   do not yet record names improved per run for every lane, so runner hours per
   newly complete name is reported across all lanes together.
