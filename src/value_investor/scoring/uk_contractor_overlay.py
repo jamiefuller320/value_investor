@@ -702,7 +702,10 @@ def persist_sector_override_and_contractor_snapshot_fields(
     output_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Persist UK contractor taxonomy and sector override registry fields on export rows."""
-    from value_investor.scoring.sector_overrides import resolve_scoring_sector
+    from value_investor.scoring.sector_overrides import (
+        classification_sector_for_row,
+        resolve_scoring_sector,
+    )
 
     updated = dict(snapshot)
     flags = resolve_uk_contractor_overlay_inputs(updated, output_dir=output_dir)
@@ -712,10 +715,14 @@ def persist_sector_override_and_contractor_snapshot_fields(
     ticker = updated.get("ticker")
     sector = updated.get("sector")
     name = updated.get("name")
-    scoring_sector = resolve_scoring_sector(ticker, sector, name)
+    source_sector = classification_sector_for_row(sector, updated.get("source_sector"))
+    classify_sector = source_sector or _as_text(sector)
+    scoring_sector = resolve_scoring_sector(ticker, classify_sector or sector, name)
     if scoring_sector is not None:
         updated["scoring_sector"] = scoring_sector
-    sector_label = _as_text(sector)
+    if source_sector:
+        updated["source_sector"] = source_sector
+    sector_label = source_sector or _as_text(sector)
     updated["peer_group_override"] = bool(
         scoring_sector and sector_label and scoring_sector != sector_label
     )

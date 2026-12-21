@@ -20,7 +20,19 @@ PLANTATION_NAME_FRAGMENTS = (
     "plantations",
     "palm oil",
     "palm-oil",
+    "agricultural",
 )
+
+
+def classification_sector_for_row(
+    sector: object | None, source_sector: object | None = None
+) -> str | None:
+    """Raw sector label before scoring remap (Yahoo/source), when available."""
+    source = _scoring_field_text(source_sector)
+    if source:
+        return source
+    normalized = _scoring_field_text(sector)
+    return normalized or None
 
 
 def _scoring_field_text(value: object | None) -> str:
@@ -64,8 +76,19 @@ def apply_sector_overrides(universe: pd.DataFrame) -> pd.DataFrame:
         return universe
 
     out = universe.copy()
-    out["sector"] = [
-        resolve_scoring_sector(row.get("ticker"), row.get("sector"), row.get("name"))
-        for row in out.to_dict(orient="records")
-    ]
+    new_sectors: list[str | None] = []
+    source_sectors: list[str | None] = []
+    for row in out.to_dict(orient="records"):
+        raw_sector = classification_sector_for_row(row.get("sector"), row.get("source_sector"))
+        resolved = resolve_scoring_sector(row.get("ticker"), row.get("sector"), row.get("name"))
+        if raw_sector and resolved and raw_sector != resolved:
+            source_sectors.append(raw_sector)
+        else:
+            prior = _scoring_field_text(row.get("source_sector")) or None
+            source_sectors.append(prior)
+        new_sectors.append(resolved)
+
+    out["sector"] = new_sectors
+    if any(s for s in source_sectors):
+        out["source_sector"] = source_sectors
     return out
