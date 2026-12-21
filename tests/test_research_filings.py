@@ -2425,6 +2425,54 @@ def test_fetch_filings_investegate_company_parses_company_page(monkeypatch):
     assert "investegate.co.uk/announcement/" in rows[0]["url"]
 
 
+def test_fetch_filings_investegate_company_amc_l_parses_announcement_link_rows(monkeypatch):
+    """eng-20261220-05: AMC.L company page uses announcement-link anchors (Airtel Mobile Commerce)."""
+    html = """
+    <table><tbody>
+      <tr>
+        <td>26 Oct 2026</td><td>07:00 AM</td>
+        <td><div class="text-center"><a class="regulatory source-RNS" href="#">RNS</a></div></td>
+        <td>
+          <a class="announcement-link" href="https://www.investegate.co.uk/announcement/rns/airtel-mobile-commerce-n-v---amc/half-year-financial-results/9839984">Half-year Financial Results</a>
+        </td>
+      </tr>
+    </tbody></table>
+    """
+    monkeypatch.setattr(
+        "value_investor.research.filings._http_get",
+        lambda url, headers=None, timeout=60: html.encode("utf-8"),
+    )
+    rows = fetch_filings_investegate_company(
+        ticker="AMC.L",
+        company_name="Airtel Mobile Commerce N.V.",
+    )
+    assert len(rows) == 1
+    assert rows[0]["period"] == "interim"
+    assert "airtel-mobile-commerce-n-v---amc" in rows[0]["url"]
+
+
+def test_fetch_filings_investegate_company_amc_l_rejects_amur_minerals_slug(monkeypatch):
+    """eng-20261220-05: EPIC AMC must not keep prior Amur Minerals RNS rows."""
+    html = """
+    <table>
+      <tr>
+        <td>18 Nov 2024</td><td>07:00 AM</td>
+        <td><a href="https://www.investegate.co.uk/announcement/rns/amur-minerals-corporation-npv--amc/interim-results-2023-/7773853">Interim Results 2023</a></td>
+      </tr>
+    </table>
+    """
+
+    monkeypatch.setattr(
+        "value_investor.research.filings._http_get",
+        lambda url, headers=None, timeout=60: html.encode("utf-8"),
+    )
+    rows = fetch_filings_investegate_company(
+        ticker="AMC.L",
+        company_name="Airtel Mobile Commerce N.V.",
+    )
+    assert rows == []
+
+
 def test_fetch_filings_investegate_company_keeps_bare_rns_headlines(monkeypatch):
     """Issuer company pages list titles without repeating the EPIC or brand name."""
     html = """
