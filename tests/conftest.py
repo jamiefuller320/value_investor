@@ -78,6 +78,10 @@ def pytest_configure(config: pytest.Config) -> None:
         "markers",
         "live_network: hits live IR/SEC/ASX endpoints (skipped in eng preflight + PR/push CI; nightly keeps them)",
     )
+    config.addinivalue_line(
+        "markers",
+        "committed_data: reads committed docs/data invariants (daily ci-data-invariants on main)",
+    )
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:

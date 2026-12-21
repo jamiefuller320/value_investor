@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-20T08:20:23.281056+00:00
+Track: `buy_tier_level` · updated 2026-12-21T00:48:17.909350+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **7** / 29 (24% count, 23% NAV)
+- Losers: **7** / 27 (26% count, 25% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -90,12 +90,6 @@ Track: `buy_tier_level` · updated 2026-12-20T08:20:23.281056+00:00
 - still buy
 - research accumulate
 
-### NEM.AX — weakening / watch_review (+0.4%)
-- left buy tier (hold)
-- conviction 29% below intact floor
-- research accumulate
-- cheapness family still passes
-
 ### WGX.AX — intact / hold_tolerate (+0.5%)
 - still buy
 - research accumulate
@@ -155,11 +149,6 @@ Track: `buy_tier_level` · updated 2026-12-20T08:20:23.281056+00:00
 - research verdict caution
 - conviction 29% below intact floor
 - still buy
-- cheapness family still passes
-
-### RDX.AX — weakening / watch_review (+9.6%)
-- left buy tier (hold)
-- research accumulate
 - cheapness family still passes
 
 ### YAL.AX — weakening / watch_review (+10.4%)

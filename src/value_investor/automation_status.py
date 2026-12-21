@@ -173,6 +173,16 @@ WORKFLOW_SCHEDULES = {
         ),
         "workflow": "ci-main-nightly.yml",
     },
+    "ci_data_invariants": {
+        "name": "CI committed data invariants",
+        "cron": "15 6 * * *",
+        "cadence": (
+            "Daily 06:15 UTC lean docs/data invariant pass on main (GitHub schedule + "
+            "external cron). Research cohesion, verdict inflation, pound-cap floor; "
+            "see docs/ops/ops-monitor.md."
+        ),
+        "workflow": "ci-data-invariants.yml",
+    },
     "data_backup": {
         "name": "FTSE Data Backup",
         "cron": "30 12 * * 0",
