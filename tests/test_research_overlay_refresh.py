@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import importlib
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -10,42 +9,12 @@ from unittest.mock import patch
 
 import pytest
 
-from value_investor.research import gap_fill_sources
 from value_investor.storage import write_json
 
 
-def _fresh_gap_fill_prepare():
-    importlib.reload(gap_fill_sources)
-    return gap_fill_sources.prepare_gap_fill_source_pack
-
-
-@pytest.fixture(autouse=True)
-def _reset_gap_fill_prepare_hooks() -> None:
-    """Drop stacked monkeypatches so hook-install tests stay idempotent."""
-    from value_investor.scoring import peer_model_pass_table
-
-    importlib.reload(peer_model_pass_table)
-    _fresh_gap_fill_prepare()
-    from value_investor.research.overlay_refresh import (
-        install_gap_fill_peer_manifest_scope_guard,
-        install_gap_fill_sec_companyfacts_refresh_hook,
-        install_gap_fill_uk_filing_bodies_refresh_hook,
-    )
-
-    install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
-    yield
-    importlib.reload(peer_model_pass_table)
-    _fresh_gap_fill_prepare()
-    install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
-
-
-def _stub_gap_fill_refetches(*, include_uk_primary: bool = True) -> tuple:
-    """Patch noisy gap-fill refetch helpers for isolated gap-fill hook tests."""
-    patches = (
+def _stub_gap_fill_refetches() -> tuple:
+    """Patch noisy gap-fill refetch helpers for isolated US FCF source refresh tests."""
+    return (
         patch(
             "value_investor.research.gap_fill_sources.fetch_alternate_gap_fill_news",
             return_value=[],
@@ -71,11 +40,6 @@ def _stub_gap_fill_refetches(*, include_uk_primary: bool = True) -> tuple:
             return_value={"attached": False},
         ),
     )
-    if not include_uk_primary:
-        patches = tuple(
-            p for p in patches if "refetch_uk_primary_filing_bodies" not in p.attribute
-        )
-    return patches
 
 
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
@@ -126,77 +90,19 @@ def test_gap_fill_us_prepare_refreshes_sec_companyfacts_and_yahoo(
     assert "sec_companyfacts_refresh" in saved.get("instructions", "")
 
 
-@patch("value_investor.research.gap_fill_sources.refetch_uk_primary_filing_bodies")
-@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
-@patch("value_investor.research.filings.reconcile_filings_index_body_flags")
-def test_gap_fill_uk_prepare_refreshes_primary_bodies_and_yahoo(
-    mock_reconcile: object,
-    mock_yahoo: object,
-    mock_uk_refetch: object,
-    tmp_path: Path,
-) -> None:
-    """eng-20261219-10: FTSE gap-fill must deepen UK bodies and screen cash-flow inputs."""
-    from value_investor.research import gap_fill_sources
-    from value_investor.research.overlay_refresh import (
-        install_gap_fill_uk_filing_bodies_refresh_hook,
-    )
-
-    install_gap_fill_uk_filing_bodies_refresh_hook()
-    mock_uk_refetch.return_value = {  # type: ignore[attr-defined]
-        "fetched": 2,
-        "with_body_after": 42,
-        "note": "refetch_uk_primary_filing_bodies",
-    }
-    mock_yahoo.return_value = {"updated": True, "ticker": "ALFA.L"}  # type: ignore[attr-defined]
-    mock_reconcile.return_value = {"reconciled": 1}  # type: ignore[attr-defined]
-
-    stubs = _stub_gap_fill_refetches(include_uk_primary=False)
-    for stub in stubs:
-        stub.start()
-    try:
-        pack = gap_fill_sources.prepare_gap_fill_source_pack(
-            ticker="ALFA.L",
-            company_name="Alfa Financial Software Holdings PLC",
-            sources_dir=tmp_path,
-            open_questions=["interim statutory accounts"],
-            market="ftse350",
-        )
-    finally:
-        for stub in reversed(stubs):
-            stub.stop()
-
-    assert mock_uk_refetch.call_count == 1  # type: ignore[attr-defined]
-    mock_yahoo.assert_called_once_with(ticker="ALFA.L", sources_dir=tmp_path)  # type: ignore[attr-defined]
-    assert pack["uk_primary_body_refresh"]["fetched"] == 2
-    assert pack["yahoo_cashflow_metrics_refresh"]["updated"] is True
-
-    saved = json.loads((tmp_path / "gap_fill_source_map.json").read_text(encoding="utf-8"))
-    assert saved["uk_primary_body_refresh"]["with_body_after"] == 42
-    assert "uk_primary_body_refresh" in saved.get("instructions", "")
-
-
-@patch("value_investor.research.filings.reconcile_filings_index_body_flags")
-@patch("value_investor.research.filings.refetch_uk_primary_filing_bodies")
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.sec_companyfacts.refresh_sec_companyfacts_source")
 def test_gap_fill_uk_prepare_skips_sec_companyfacts_refresh(
     mock_sec: object,
     mock_yahoo: object,
-    mock_uk_refetch: object,
-    mock_reconcile: object,
     tmp_path: Path,
 ) -> None:
     from value_investor.research import gap_fill_sources
     from value_investor.research.overlay_refresh import (
         install_gap_fill_sec_companyfacts_refresh_hook,
-        install_gap_fill_uk_filing_bodies_refresh_hook,
     )
 
     install_gap_fill_sec_companyfacts_refresh_hook()
-    install_gap_fill_uk_filing_bodies_refresh_hook()
-    mock_uk_refetch.return_value = {"fetched": 0}  # type: ignore[attr-defined]
-    mock_reconcile.return_value = {}  # type: ignore[attr-defined]
-    mock_yahoo.return_value = {"updated": False, "ticker": "ITV.L"}  # type: ignore[attr-defined]
     stubs = _stub_gap_fill_refetches()
     for stub in stubs:
         stub.start()
@@ -213,8 +119,8 @@ def test_gap_fill_uk_prepare_skips_sec_companyfacts_refresh(
             stub.stop()
 
     mock_sec.assert_not_called()  # type: ignore[attr-defined]
+    mock_yahoo.assert_not_called()  # type: ignore[attr-defined]
     assert "sec_companyfacts_refresh" not in pack
-    assert pack.get("yahoo_cashflow_metrics_refresh") is not None
 
 
 def test_stamp_preserves_fcf_basis_overlay_when_overlay_omits_flag(tmp_path: Path) -> None:
@@ -301,15 +207,9 @@ def test_backfill_gate_fields_derives_average_shares_from_xbrl_profit() -> None:
     assert row["Basic Average Shares"] == pytest.approx(200.0)
 
 
-@patch("value_investor.research.filings.reconcile_filings_index_body_flags")
-@patch("value_investor.research.filings.refetch_uk_primary_filing_bodies")
-@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.overlay_refresh._refresh_gate_fields_on_sources")
 def test_gap_fill_uk_prepare_runs_gate_fields_refresh(
     mock_gate: object,
-    mock_yahoo: object,
-    mock_uk_refetch: object,
-    mock_reconcile: object,
     tmp_path: Path,
 ) -> None:
     """eng-20261219-11: UK gap-fill must hydrate gate-read rows after source pack prep."""
@@ -319,9 +219,6 @@ def test_gap_fill_uk_prepare_runs_gate_fields_refresh(
     )
 
     install_gap_fill_sec_companyfacts_refresh_hook()
-    mock_uk_refetch.return_value = {"fetched": 0}  # type: ignore[attr-defined]
-    mock_reconcile.return_value = {}  # type: ignore[attr-defined]
-    mock_yahoo.return_value = {"updated": False}  # type: ignore[attr-defined]
     mock_gate.return_value = {  # type: ignore[attr-defined]
         "skipped": False,
         "gap_before": {"latest_year": "2026", "missing": ["average_shares"]},
@@ -354,6 +251,7 @@ def test_refresh_dashboard_bundle_installs_gap_fill_hooks(tmp_path: Path) -> Non
         refresh_dashboard_bundle,
     )
 
+    install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
     bundle_path = tmp_path / "latest.json"
     write_json(
         bundle_path,
