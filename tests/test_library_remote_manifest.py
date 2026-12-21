@@ -79,9 +79,7 @@ def _residency_row(**overrides: object) -> dict[str, object]:
 
 def test_normalize_library_rel_path_strips_docs_prefix():
     assert (
-        normalize_library_rel_path(
-            "docs/data/library/markets/dax/screen/latest_signals.csv"
-        )
+        normalize_library_rel_path("docs/data/library/markets/dax/screen/latest_signals.csv")
         == "markets/dax/screen/latest_signals.csv"
     )
     assert normalize_library_rel_path("./markets/x/foo") == "markets/x/foo"

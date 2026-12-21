@@ -43,9 +43,7 @@ _GENERATION_ID_RE = re.compile(
 _TICKER_RESEARCH_PATH_RE = re.compile(
     r"^markets/(?P<market>[^/]+)/screen/research/(?P<ticker>[^/]+)/"
 )
-_CATALOGUE_RESEARCH_PATH_RE = re.compile(
-    r"^catalogue_explorer/research/(?P<ticker>[^/]+)/"
-)
+_CATALOGUE_RESEARCH_PATH_RE = re.compile(r"^catalogue_explorer/research/(?P<ticker>[^/]+)/")
 
 
 @dataclass(frozen=True)
@@ -107,9 +105,7 @@ class LibraryRemoteObject:
             bytes=int(data["bytes"]),
             s3_key=str(data["s3_key"]),
             content_addressed=bool(data.get("content_addressed", True)),
-            first_seen_at=(
-                str(data["first_seen_at"]) if data.get("first_seen_at") else None
-            ),
+            first_seen_at=(str(data["first_seen_at"]) if data.get("first_seen_at") else None),
         )
 
 
@@ -193,15 +189,11 @@ class LibraryRemoteManifest:
     def from_dict(cls, data: dict[str, Any]) -> LibraryRemoteManifest:
         raw_objects = data.get("objects") or []
         objects = [
-            LibraryRemoteObject.from_dict(row)
-            for row in raw_objects
-            if isinstance(row, dict)
+            LibraryRemoteObject.from_dict(row) for row in raw_objects if isinstance(row, dict)
         ]
         raw_prefixes = data.get("prefixes") or []
         prefixes = [
-            LibraryRemotePrefix.from_dict(row)
-            for row in raw_prefixes
-            if isinstance(row, dict)
+            LibraryRemotePrefix.from_dict(row) for row in raw_prefixes if isinstance(row, dict)
         ]
         return cls(
             schema_version=int(data.get("schema_version") or SCHEMA_VERSION),
@@ -210,9 +202,7 @@ class LibraryRemoteManifest:
             generation_id=str(data["generation_id"]),
             created_at=str(data["created_at"]),
             parent_generation_id=(
-                str(data["parent_generation_id"])
-                if data.get("parent_generation_id")
-                else None
+                str(data["parent_generation_id"]) if data.get("parent_generation_id") else None
             ),
             git_ref_hint=str(data["git_ref_hint"]) if data.get("git_ref_hint") else None,
             objects=objects,
@@ -411,11 +401,7 @@ def validate_manifest_dict(data: dict[str, Any]) -> list[str]:
                 errors.append(f"{prefix_err}.reason required")
             residency_index[key] = residency_val
 
-    if (
-        isinstance(objects, list)
-        and isinstance(residency_rows, list)
-        and not errors
-    ):
+    if isinstance(objects, list) and isinstance(residency_rows, list) and not errors:
         for index, row in enumerate(objects):
             if not isinstance(row, dict):
                 continue
@@ -439,14 +425,10 @@ def validate_manifest_dict(data: dict[str, Any]) -> list[str]:
         if not isinstance(stats, dict):
             errors.append("stats must be an object")
         elif isinstance(objects, list) and all(isinstance(r, dict) for r in objects):
-            expected = compute_stats(
-                [LibraryRemoteObject.from_dict(r) for r in objects]
-            )
+            expected = compute_stats([LibraryRemoteObject.from_dict(r) for r in objects])
             for key, expected_val in expected.to_dict().items():
                 if stats.get(key) != expected_val:
-                    errors.append(
-                        f"stats.{key} is {stats.get(key)!r}, expected {expected_val!r}"
-                    )
+                    errors.append(f"stats.{key} is {stats.get(key)!r}, expected {expected_val!r}")
 
     return errors
 
