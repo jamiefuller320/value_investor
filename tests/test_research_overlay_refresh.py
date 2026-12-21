@@ -84,6 +84,46 @@ def _stub_gap_fill_refetches(*, include_uk_primary: bool = True) -> tuple:
 
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.sec_companyfacts.refresh_sec_companyfacts_source")
+def test_gap_fill_us_catalogue_handoff_prepare_refreshes_sec_companyfacts(
+    mock_sec: object,
+    mock_yahoo: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261221-12: T212 catalogue handoffs without market still hydrate SEC FCF."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_sec_companyfacts_refresh_hook,
+    )
+
+    install_gap_fill_sec_companyfacts_refresh_hook()
+    mock_sec.return_value = {  # type: ignore[attr-defined]
+        "written": True,
+        "ticker": "BRK.B",
+        "latest_free_cashflow": 1.0,
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "BRK.B"}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="BRK.B",
+            company_name="Berkshire Hathaway Inc.",
+            sources_dir=tmp_path,
+            open_questions=["FCF bridge vs Yahoo filing_aligned"],
+            market=None,
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_sec.assert_called_once_with(ticker="BRK.B", sources_dir=tmp_path)  # type: ignore[attr-defined]
+    assert pack["sec_companyfacts_refresh"]["written"] is True
+
+
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.sec_companyfacts.refresh_sec_companyfacts_source")
 def test_gap_fill_us_prepare_refreshes_sec_companyfacts_and_yahoo(
     mock_sec: object,
     mock_yahoo: object,
@@ -357,7 +397,16 @@ def test_gap_fill_market_bucket_infers_euro_from_yahoo_suffix() -> None:
 
     assert _gap_fill_market_bucket(None, "SAP.DE") == "euro"
     assert _gap_fill_market_bucket("", "ABI.BR") == "euro"
+    assert _gap_fill_market_bucket(None, "NESN.SW") == "euro"
     assert _gap_fill_market_bucket(None, "AAA.L") == "uk"
+
+
+def test_gap_fill_market_bucket_infers_us_class_share_for_t212_handoff() -> None:
+    """eng-20261221-12: dotted US class shares must hit SEC gap-fill when market is unset."""
+    from value_investor.research.overlay_refresh import _gap_fill_market_bucket
+
+    assert _gap_fill_market_bucket(None, "BRK.B") == "us"
+    assert _gap_fill_market_bucket(None, "BF-B") == "us"
 
 
 def test_gap_fill_euro_catalogue_handoff_requires_unset_market() -> None:
