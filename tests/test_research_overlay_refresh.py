@@ -72,9 +72,7 @@ def _stub_gap_fill_refetches(*, include_uk_primary: bool = True) -> tuple:
         ),
     )
     if not include_uk_primary:
-        patches = tuple(
-            p for p in patches if "refetch_uk_primary_filing_bodies" not in p.attribute
-        )
+        patches = tuple(p for p in patches if "refetch_uk_primary_filing_bodies" not in p.attribute)
     return patches
 
 
