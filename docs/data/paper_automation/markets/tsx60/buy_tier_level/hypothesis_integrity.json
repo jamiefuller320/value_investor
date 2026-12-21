@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-20T08:21:01.603402+00:00",
-  "as_of": "2026-12-20T03:21:01.486484-05:00",
+  "updated_at": "2026-12-21T15:22:35.095630+00:00",
+  "as_of": "2026-12-21T10:22:34.845552-05:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -19,21 +19,21 @@
   "holding_count": 8,
   "underwater_count": 3,
   "thesis_status_counts": {
-    "intact": 5,
+    "intact": 4,
     "weakening": 3,
-    "broken": 0,
+    "broken": 1,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
     "holding_count": 8,
     "loser_count": 3,
     "loser_share": 0.375,
-    "loser_nav_share": 0.3683,
+    "loser_nav_share": 0.3682,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": false,
-    "intact_loser_count": 3,
-    "weakening_loser_count": 0,
+    "intact_loser_count": 2,
+    "weakening_loser_count": 1,
     "broken_loser_count": 0,
     "family_fail_rate_losers": {
       "cheapness": 0.0,
@@ -43,17 +43,49 @@
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.0,
+      "cheapness": 0.2,
       "quality": 0.2,
       "dividend": 0.4,
       "garp": 0.2,
-      "risk": 0.0
+      "risk": 0.2
     },
     "selection_feedback_flags": [],
-    "balancing_hint": "hold_intact_review_selection",
+    "balancing_hint": "trim_weakening_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
+    {
+      "ticker": "MRU.TO",
+      "name": "MRU.TO",
+      "thesis_status": "broken",
+      "recommended_action": "exit_candidate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0,
+      "mark": 93.0506,
+      "avg_cost": 93.0506,
+      "signal": null,
+      "timing_signal": null,
+      "conviction_score": null,
+      "data_quality_score": null,
+      "passed_families": [],
+      "failed_families": [
+        "cheapness",
+        "quality",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "research_verdict": null,
+      "reasons": [
+        "cheapness lost and not in buy tier"
+      ],
+      "intact_reasons": [],
+      "weaken_reasons": [],
+      "broken_reasons": [
+        "cheapness lost and not in buy tier"
+      ]
+    },
     {
       "ticker": "TECK-B.TO",
       "name": "Teck Resources Limited",
@@ -98,8 +130,8 @@
     {
       "ticker": "OTEX.TO",
       "name": "Open Text Corporation",
-      "thesis_status": "intact",
-      "recommended_action": "hold_tolerate",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
       "underwater": true,
       "deep_underwater": false,
       "unrealized_pct": -0.0749,
@@ -107,7 +139,7 @@
       "avg_cost": 33.2061,
       "signal": "strong_buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.855,
+      "conviction_score": 0.6843,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -117,23 +149,21 @@
         "risk"
       ],
       "failed_families": [],
-      "research_verdict": "accumulate",
+      "research_verdict": "caution",
       "reasons": [
-        "price drawdown alone does not invalidate value thesis",
+        "research verdict caution",
         "still strong_buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00",
-        "conviction 86%"
+        "cheapness family still passes"
       ],
       "intact_reasons": [
         "still strong_buy",
-        "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 86%"
+        "conviction 68%"
       ],
-      "weaken_reasons": [],
+      "weaken_reasons": [
+        "research verdict caution"
+      ],
       "broken_reasons": []
     },
     {
@@ -254,46 +284,6 @@
       ],
       "weaken_reasons": [
         "research verdict caution"
-      ],
-      "broken_reasons": []
-    },
-    {
-      "ticker": "MRU.TO",
-      "name": "Metro Inc.",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": -0.003,
-      "mark": 92.77,
-      "avg_cost": 93.0506,
-      "signal": "buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.294,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "cheapness",
-        "risk"
-      ],
-      "failed_families": [
-        "quality",
-        "dividend",
-        "garp"
-      ],
-      "research_verdict": "accumulate",
-      "reasons": [
-        "conviction 29% below intact floor",
-        "still buy",
-        "research accumulate"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "research accumulate",
-        "cheapness family still passes",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "conviction 29% below intact floor"
       ],
       "broken_reasons": []
     },

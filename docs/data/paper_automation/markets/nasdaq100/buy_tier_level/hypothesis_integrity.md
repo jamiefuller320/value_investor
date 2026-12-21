@@ -1,20 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-20T08:21:34.911664+00:00
+Track: `buy_tier_level` · updated 2026-12-21T15:22:38.587165+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **17** / 38 (45% count, 45% NAV)
+- Losers: **17** / 37 (46% count, 45% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
 ## Holding reviews
-
-### ADI — broken / exit_candidate (+6.3%)
-- cheapness lost and not in buy tier
-
-### CSCO — broken / exit_candidate (+26.2%)
-- cheapness lost and not in buy tier
 
 ### SNDK — weakening / watch_review (-60.3%)
 - research verdict caution
@@ -170,6 +164,25 @@ Track: `buy_tier_level` · updated 2026-12-20T08:21:34.911664+00:00
 - data_quality 0.90
 - conviction 56%
 
+### GOOGL — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 49%
+
+### GILD — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 0.95
+- conviction 39%
+
+### ADSK — weakening / watch_review (+0.0%)
+- conviction 34% below intact floor
+- still buy
+- research accumulate
+
 ### WDC — intact / hold_tolerate (+0.1%)
 - still buy
 - research accumulate
@@ -247,17 +260,3 @@ Track: `buy_tier_level` · updated 2026-12-20T08:21:34.911664+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 91%
-
-### CEG — weakening / watch_review (+15.3%)
-- left buy tier (hold)
-- research verdict neutral
-- conviction 33% below intact floor
-- cheapness family still passes
-- data_quality 1.00
-
-### STX — weakening / watch_review (+20.4%)
-- left buy tier (hold)
-- research verdict caution
-- conviction 27% below intact floor
-- cheapness family still passes
-- data_quality 1.00
