@@ -17960,6 +17960,36 @@ def test_parked_source_hunter_k_to_tsx60_has_fetchable_ir():
     assert len(body) >= 50000
 
 
+def test_fetch_filings_ir_allowlist_tsx60_mru_to_builtins(tmp_path: Path):
+    """Regression: MRU.TO parked IWB — corpo.metro.ca FY2025 annual + Q3 2026 interim PDFs."""
+    allowlist_path = tmp_path / "ir.json"
+    allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
+
+    rows = fetch_filings_ir_allowlist("MRU.TO", path=allowlist_path)
+    assert len(rows) == 2
+    assert all(row["source"] == "ir_allowlist" for row in rows)
+    urls = [row["url"] for row in rows]
+    assert any("annual_report_2025_EN.pdf" in url for url in urls)
+    assert any("2026-Third-Quarter-Results.pdf" in url for url in urls)
+    assert sum(1 for row in rows if row["period"] == "annual") == 1
+    assert sum(1 for row in rows if row["period"] == "interim") == 1
+    assert len(fetch_filings_ir_allowlist("MRU", path=allowlist_path)) == 2
+
+
+def test_parked_source_hunter_mru_to_tsx60_has_fetchable_ir():
+    """eng-20261221-14: MRU.TO has live-fetchable corpo.metro.ca statutory PDFs."""
+    assert "MRU.TO" not in PARKED_SOURCE_HUNTER_SKIP
+    rows = fetch_filings_ir_allowlist("MRU.TO")
+    assert len(rows) == 2
+    urls = [row["url"] for row in rows]
+    assert all("corpo.metro.ca" in url and url.endswith(".pdf") for url in urls)
+    annual_url = next(url for url in urls if "annual_report" in url)
+    body = _live_fetch_filing_body(annual_url)
+    if not body:
+        pytest.skip("corpo.metro.ca body fetch unavailable (rate-limit / network) — retry later")
+    assert len(body) >= 50000
+
+
 def test_parked_source_hunter_skip_cp_to_tsx60():
     """eng-20261210-02: CP.TO leftover IWB is google_news_tsx PR noise, not missing 10-K/10-Q."""
     assert "CP.TO" in PARKED_SOURCE_HUNTER_SKIP
