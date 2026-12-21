@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-21T12:38:20.124785+00:00`
+Generated: `2026-12-21T17:41:53.132091+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -30,10 +30,14 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
-- `remediate_queue_merge_sync` — detected merge sync lag for 1 task(s): eng-20261221-10 (not applied)
-- `remediate_queue_merge_sync` — PM remediated queue merge sync: fixed=['eng-20261221-10']; remaining=['none'] (applied)
+- _(none)_
 
 ## Merges today (monitor independent verify)
+- `data_self_heal`/verified PR #1672 `eng-20261221-12` — Finding family 3914be657a107a3a: Recent workflow failure: Trading 212 catalogue refresh
+- `human`/human PR #1671 `eng-20261221-14` — Hunt fetchable IR source for parked tsx60 leftover MRU.TO
+- `human`/human PR #1668 `eng-20261221-09` — Workflow overdue: CI committed data invariants
+- `data_self_heal`/verified PR #1669 `eng-20261221-07` — Finding family 7ab91c91d4840e7a: Orphaned pr_open engineering tasks
+- `data_self_heal`/verified PR #1667 `eng-20261221-08` — Finding family b1066e93dab98831: Workflow overdue: Euro library ingest loop
 - `human`/human PR #1665 `eng-20261221-10` — Data pillar: raise complete names - signal-day memo not ready by the fill (round 1)
 - `data_self_heal`/verified PR #1666 `eng-20261221-11` — Finding family 050eff914ba08e5a: Recent workflow failure: FTSE Library Ladder
 - `data_self_heal`/verified PR #1663 `eng-20261221-13` — Finding family f397032b6830cec4: Workflow overdue: Trading 212 catalogue refresh
