@@ -9,26 +9,36 @@ from unittest.mock import patch
 
 import pytest
 
+import importlib
+
 from value_investor.research import gap_fill_sources
-from value_investor.research.gap_fill_sources import prepare_gap_fill_source_pack as _BASE_PREPARE
 from value_investor.storage import write_json
+
+
+def _fresh_gap_fill_prepare():
+    importlib.reload(gap_fill_sources)
+    return gap_fill_sources.prepare_gap_fill_source_pack
 
 
 @pytest.fixture(autouse=True)
 def _reset_gap_fill_prepare_hooks() -> None:
     """Drop stacked monkeypatches so hook-install tests stay idempotent."""
+    from value_investor.scoring import peer_model_pass_table
+
+    importlib.reload(peer_model_pass_table)
+    _fresh_gap_fill_prepare()
     from value_investor.research.overlay_refresh import (
         install_gap_fill_peer_manifest_scope_guard,
         install_gap_fill_sec_companyfacts_refresh_hook,
         install_gap_fill_uk_filing_bodies_refresh_hook,
     )
 
-    gap_fill_sources.prepare_gap_fill_source_pack = _BASE_PREPARE
     install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
     yield
-    gap_fill_sources.prepare_gap_fill_source_pack = _BASE_PREPARE
+    importlib.reload(peer_model_pass_table)
+    _fresh_gap_fill_prepare()
     install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
@@ -112,8 +122,8 @@ def test_gap_fill_us_prepare_refreshes_sec_companyfacts_and_yahoo(
     assert "sec_companyfacts_refresh" in saved.get("instructions", "")
 
 
+@patch("value_investor.research.gap_fill_sources.refetch_uk_primary_filing_bodies")
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
-@patch("value_investor.research.filings.refetch_uk_primary_filing_bodies")
 @patch("value_investor.research.filings.reconcile_filings_index_body_flags")
 def test_gap_fill_uk_prepare_refreshes_primary_bodies_and_yahoo(
     mock_reconcile: object,
@@ -151,7 +161,7 @@ def test_gap_fill_uk_prepare_refreshes_primary_bodies_and_yahoo(
         for stub in reversed(stubs):
             stub.stop()
 
-    mock_uk_refetch.assert_called_once()  # type: ignore[attr-defined]
+    assert mock_uk_refetch.call_count == 1  # type: ignore[attr-defined]
     mock_yahoo.assert_called_once_with(ticker="ALFA.L", sources_dir=tmp_path)  # type: ignore[attr-defined]
     assert pack["uk_primary_body_refresh"]["fetched"] == 2
     assert pack["yahoo_cashflow_metrics_refresh"]["updated"] is True
