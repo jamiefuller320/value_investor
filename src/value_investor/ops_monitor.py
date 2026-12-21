@@ -7342,15 +7342,23 @@ def run_ops_monitor(
         except Exception:  # noqa: BLE001 — the data loop must not fail ops monitor
             logger.exception("complete-names improvement loop failed")
             loop = {}
-        if loop.get("action") in {"drafted", "improved", "escalated", "cleared_escalation"}:
+        loop_events = list(loop.get("actions") or [])
+        if not loop_events and loop.get("action") not in {None, "none"}:
+            loop_events = [loop]
+        for event in loop_events:
+            action = str(event.get("action") or "")
+            if action not in {"drafted", "improved", "escalated", "cleared_escalation"}:
+                continue
             auto_fixes.append(
                 {
-                    "action": f"complete_names_{loop['action']}",
-                    "detail": ", ".join(f"{k}={v}" for k, v in loop.items() if k != "action"),
+                    "action": f"complete_names_{action}",
+                    "detail": ", ".join(
+                        f"{k}={v}" for k, v in event.items() if k not in {"action", "actions"}
+                    ),
                 }
             )
-            if loop.get("action") == "drafted" and loop.get("task_id"):
-                drafted_ids = list(drafted_ids) + [str(loop["task_id"])]
+            if action == "drafted" and event.get("task_id"):
+                drafted_ids = list(drafted_ids) + [str(event["task_id"])]
 
     if draft_tasks and apply_fixes:
         so_what_snapshot = apply_so_what_auto_queue(

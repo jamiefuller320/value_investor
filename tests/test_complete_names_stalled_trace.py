@@ -43,10 +43,10 @@ def test_pick_rotates_skips_unchanged_same_name(tmp_path: Path) -> None:
             "gaps_fingerprint": trace.gaps_fingerprint(["sector_verdict"]),
         }
     }
-    picked = trace._pick_candidate(
-        rows, tracking=tracking, as_of=date(2026, 12, 10), previous=previous
+    picked = trace._pick_candidates(
+        rows, tracking=tracking, as_of=date(2026, 12, 10), previous=previous, limit=1
     )
-    assert picked["key"] == "sp500:B"
+    assert picked[0]["key"] == "sp500:B"
 
 
 def test_pick_prefers_lower_p1_tier_and_multi_gap(tmp_path: Path) -> None:
@@ -60,8 +60,22 @@ def test_pick_prefers_lower_p1_tier_and_multi_gap(tmp_path: Path) -> None:
         },
     ]
     tracking = {"bootstrap_date": "2026-12-01"}
-    picked = trace._pick_candidate(rows, tracking=tracking, as_of=date(2026, 12, 10), previous={})
-    assert picked["key"] == "ftse350:H.L"
+    picked = trace._pick_candidates(
+        rows, tracking=tracking, as_of=date(2026, 12, 10), previous={}, limit=1
+    )
+    assert picked[0]["key"] == "ftse350:H.L"
+
+
+def test_pick_up_to_three_names(tmp_path: Path) -> None:
+    rows = [
+        {"key": f"sp500:{i}", "complete": False, "gaps": ["sector_verdict"], "p1_tier": 2}
+        for i in range(5)
+    ]
+    tracking = {"bootstrap_date": "2026-12-01"}
+    picked = trace._pick_candidates(
+        rows, tracking=tracking, as_of=date(2026, 12, 10), previous={}, limit=3
+    )
+    assert len(picked) == 3
 
 
 def test_trace_records_blockers(tmp_path: Path) -> None:
@@ -126,11 +140,30 @@ def test_trace_records_blockers(tmp_path: Path) -> None:
     assert result["ok"] and result["traced"]
     current = result["payload"]["current"]
     assert current["primary_blocker"] == "research_overlay"
+    assert "research_overlay" in current.get("blockers", [])
     ids = [row["input_id"] for row in current["inputs"]]
     assert "memo_recent" in ids
     assert any(
         row["input_id"] == "research_overlay" and row["blocking"] for row in current["inputs"]
     )
+
+
+def test_loop_hints_from_all_blockers() -> None:
+    traces = [
+        {"blockers": ["research_overlay", "fcf_basis"], "primary_blocker": "research_overlay"},
+        {"blockers": ["decline_verdict"], "primary_blocker": "decline_verdict"},
+    ]
+    hints = trace.loop_hints_from_traces(traces)
+    assert hints == ["research_overlay", "fcf_basis", "decline_verdict"]
+
+
+def test_order_stalled_for_draft_puts_hints_first() -> None:
+    stalled = [
+        {"id": "sector_verdict", "kind": "completeness", "p1_tier": 2, "stalled": True},
+        {"id": "decline_verdict", "kind": "completeness", "p1_tier": 2, "stalled": True},
+    ]
+    ordered = trace.order_stalled_for_draft(stalled, ["decline_verdict", "sector_verdict"])
+    assert [row["id"] for row in ordered] == ["decline_verdict", "sector_verdict"]
 
 
 def test_loop_hint_breaks_tie_within_same_band(tmp_path: Path) -> None:

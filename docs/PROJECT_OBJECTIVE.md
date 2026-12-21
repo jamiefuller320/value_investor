@@ -285,11 +285,13 @@ remembering.
 - **Improvement.** Each gap is a target, ranked completeness first, then memo
   delivery, then the ingest schedule, then differentiation. When a target has
   not shrunk in 7 days,
-  meaning existing automation is not closing it, the loop queues one
+  meaning existing automation is not closing it, the loop queues an
   engineering task for it with example names and the files it may touch. It
-  runs one task at a time and measures the target 7 days after the task
-  closes. A target that does not fall by a quarter gets one more round, and is
-  then escalated to the owner, and the loop moves to the next target.
+  runs up to two concurrent tasks when their allowed paths do not overlap
+  (owner, 2026-12-21), measures each target 7 days after that task closes, and
+  keeps attribution per slot. A target that does not fall by a quarter gets one
+  more round, and is then escalated to the owner, and the loop moves to the
+  next target.
 - **The boundary.** Improvement tasks add or correct inputs only. They never
   change gate thresholds, verdict rules, memo age limits or any registration
   parameter; a rule change is a Strategy decision at the version review.
