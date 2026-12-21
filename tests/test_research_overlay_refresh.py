@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-
-import importlib
 
 from value_investor.research import gap_fill_sources
 from value_investor.storage import write_json
@@ -44,9 +43,9 @@ def _reset_gap_fill_prepare_hooks() -> None:
     install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
 
 
-def _stub_gap_fill_refetches() -> tuple:
-    """Patch noisy gap-fill refetch helpers for isolated US FCF source refresh tests."""
-    return (
+def _stub_gap_fill_refetches(*, include_uk_primary: bool = True) -> tuple:
+    """Patch noisy gap-fill refetch helpers for isolated gap-fill hook tests."""
+    patches = (
         patch(
             "value_investor.research.gap_fill_sources.fetch_alternate_gap_fill_news",
             return_value=[],
@@ -72,6 +71,11 @@ def _stub_gap_fill_refetches() -> tuple:
             return_value={"attached": False},
         ),
     )
+    if not include_uk_primary:
+        patches = tuple(
+            p for p in patches if "refetch_uk_primary_filing_bodies" not in p.attribute
+        )
+    return patches
 
 
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
@@ -127,8 +131,8 @@ def test_gap_fill_us_prepare_refreshes_sec_companyfacts_and_yahoo(
 @patch("value_investor.research.filings.reconcile_filings_index_body_flags")
 def test_gap_fill_uk_prepare_refreshes_primary_bodies_and_yahoo(
     mock_reconcile: object,
-    mock_uk_refetch: object,
     mock_yahoo: object,
+    mock_uk_refetch: object,
     tmp_path: Path,
 ) -> None:
     """eng-20261219-10: FTSE gap-fill must deepen UK bodies and screen cash-flow inputs."""
@@ -146,7 +150,7 @@ def test_gap_fill_uk_prepare_refreshes_primary_bodies_and_yahoo(
     mock_yahoo.return_value = {"updated": True, "ticker": "ALFA.L"}  # type: ignore[attr-defined]
     mock_reconcile.return_value = {"reconciled": 1}  # type: ignore[attr-defined]
 
-    stubs = _stub_gap_fill_refetches()
+    stubs = _stub_gap_fill_refetches(include_uk_primary=False)
     for stub in stubs:
         stub.start()
     try:
