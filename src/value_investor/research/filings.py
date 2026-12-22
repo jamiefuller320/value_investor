@@ -12716,6 +12716,78 @@ def refetch_ticker_rns_api_filing_bodies(
     }
 
 
+def buy_tier_indexed_without_body_ch_investegate_pipeline_eligible(
+    *,
+    sources_dir: Path | None,
+    filings_dir: Path,
+    ticker: str,
+    regime: str | None = None,
+    company_name: str | None = None,
+) -> bool:
+    """
+    When UK screening signal is buy-tier and index rows lack bodies.
+
+    eng-20261222-01: pipeline rule for backlog names (e.g. AEP.L CH accounts,
+    ITV.L Investegate HTML/PDF) — auto-queue CH PDF + Investegate extract.
+    """
+    norm = str(ticker or "").strip().upper()
+    regime_key: str | None = str(regime or "").strip() or None
+    if not regime_key:
+        regime_key = resolve_filings_regime(None, norm)
+    if regime_key != "uk_rns":
+        return False
+    snapshot = _load_sources_screening_snapshot(sources_dir)
+    signal = str((snapshot or {}).get("signal") or "").strip().lower()
+    if signal not in BUY_TIER_SCREEN_SIGNALS:
+        return False
+    name = str(company_name or (snapshot or {}).get("name") or norm).strip()
+    coverage = filings_index_coverage(
+        filings_dir,
+        company_name=name,
+        ticker=norm,
+    )
+    return int(coverage.get("indexed_without_body") or 0) > 0
+
+
+def queue_buy_tier_ch_investegate_body_refetch(
+    *,
+    sources_dir: Path,
+    filings_dir: Path,
+    ticker: str,
+    company_name: str,
+    regime: str | None = None,
+    max_bodies: int = 20,
+) -> dict[str, Any]:
+    """Run UK primary CH + Investegate body pipeline for eligible buy-tier IWB gaps."""
+    filings_dir = Path(filings_dir)
+    sources_dir = Path(sources_dir)
+    skipped: dict[str, Any] = {
+        "skipped": True,
+        "queued": False,
+        "note": "buy_tier_ch_investegate_pipeline_not_queued",
+    }
+    if not buy_tier_indexed_without_body_ch_investegate_pipeline_eligible(
+        sources_dir=sources_dir,
+        filings_dir=filings_dir,
+        ticker=ticker,
+        regime=regime,
+        company_name=company_name,
+    ):
+        return skipped
+    result = refetch_uk_primary_filing_bodies(
+        filings_dir,
+        ticker=ticker,
+        company_name=company_name,
+        max_bodies=max_bodies,
+    )
+    return {
+        **result,
+        "skipped": False,
+        "queued": True,
+        "note": "buy_tier_indexed_without_body_ch_investegate_pipeline",
+    }
+
+
 def refetch_missing_filing_bodies(
     filings_dir: Path,
     *,
@@ -12752,6 +12824,29 @@ def refetch_missing_filing_bodies(
     before = sum(1 for row in filings if row.get("has_body"))
     ticker = str(payload.get("ticker") or "")
     company_name = str(payload.get("company_name") or "")
+    sources_dir = filings_dir.parent
+    regime = str(payload.get("regime") or "").strip() or resolve_filings_regime(
+        payload.get("market"),
+        ticker,
+    )
+    if buy_tier_indexed_without_body_ch_investegate_pipeline_eligible(
+        sources_dir=sources_dir,
+        filings_dir=filings_dir,
+        ticker=ticker,
+        regime=regime,
+        company_name=company_name,
+    ):
+        primary = refetch_uk_primary_filing_bodies(
+            filings_dir,
+            ticker=ticker,
+            company_name=company_name,
+            max_bodies=max_bodies,
+        )
+        return {
+            **primary,
+            "with_body_before": int(primary.get("with_body_before") or before),
+            "note": "refetch_missing_filing_bodies_buy_tier_ch_investegate_pipeline",
+        }
     if ticker and company_name:
         filings = enrich_filing_rows(
             filings,
@@ -13922,6 +14017,23 @@ def ingest_filings(
     prune_orphaned_filing_bodies(filings_dir)
     written = resolve_json_path(index_path) or index_path
 
+    buy_tier_ch_investegate = queue_buy_tier_ch_investegate_body_refetch(
+        sources_dir=sources_dir,
+        filings_dir=filings_dir,
+        ticker=ticker,
+        company_name=company_name,
+        regime=regime,
+        max_bodies=20 if deepen_history else max(12, max_bodies),
+    )
+    if not buy_tier_ch_investegate.get("skipped"):
+        try:
+            refreshed = json.loads(index_path.read_text(encoding="utf-8"))
+            if isinstance(refreshed, dict):
+                index["summary"] = dict(refreshed.get("summary") or index["summary"])
+                index["filings"] = list(refreshed.get("filings") or index["filings"])
+        except (OSError, ValueError, TypeError):
+            pass
+
     cashflow_refresh = refresh_sources_yahoo_cashflow_metrics(
         ticker=ticker,
         sources_dir=sources_dir,
@@ -13947,6 +14059,7 @@ def ingest_filings(
         "filings_sources": index["sources_used"],
         "filings_regime": regime,
         "companies_house_pdf_supplement": ch_pdf_supplement,
+        "buy_tier_ch_investegate_refetch": buy_tier_ch_investegate,
         "yahoo_cashflow_metrics_refresh": cashflow_refresh,
         "sec_companyfacts_refresh": companyfacts_refresh,
     }
