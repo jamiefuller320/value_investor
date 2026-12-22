@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-21T14:18:28.746946+00:00
+Track: `buy_tier_level` · updated 2026-12-22T14:18:28.297456+00:00
 
 ## Portfolio loser feedback
 
@@ -17,7 +17,7 @@ Track: `buy_tier_level` · updated 2026-12-21T14:18:28.746946+00:00
 - data_quality 1.00
 - conviction 71%
 
-### HEI.DE — intact / hold_tolerate (-0.0%)
+### HEI.DE — intact / hold_tolerate (+0.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes

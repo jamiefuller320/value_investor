@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-21T14:18:31.420631+00:00
+Track: `buy_tier_level` · updated 2026-12-22T14:18:30.238004+00:00
 
 ## Portfolio loser feedback
 
@@ -39,7 +39,7 @@ Track: `buy_tier_level` · updated 2026-12-21T14:18:31.420631+00:00
 - cheapness family still passes
 
 ### CAM.L — weakening / watch_review (-10.4%)
-- research verdict neutral
+- research verdict caution
 - still buy
 - cheapness family still passes
 

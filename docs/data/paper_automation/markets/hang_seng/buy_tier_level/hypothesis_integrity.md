@@ -1,17 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-21T14:19:01.572346+00:00
+Track: `buy_tier_level` · updated 2026-12-22T14:18:49.828426+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **6** / 14 (43% count, 45% NAV)
+- Losers: **6** / 13 (46% count, 46% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
 ## Holding reviews
-
-### 0027.HK — broken / exit_candidate (+0.0%)
-- cheapness lost and not in buy tier
 
 ### 1024.HK — weakening / watch_review (-21.6%)
 - research verdict caution
@@ -54,10 +51,12 @@ Track: `buy_tier_level` · updated 2026-12-21T14:19:01.572346+00:00
 - still buy
 - cheapness family still passes
 
-### 6690.HK — weakening / watch_review (+2.5%)
-- research verdict caution
+### 6690.HK — intact / hold_tolerate (+2.5%)
 - still strong_buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 47%
 
 ### 2359.HK — intact / hold_tolerate (+2.8%)
 - still buy

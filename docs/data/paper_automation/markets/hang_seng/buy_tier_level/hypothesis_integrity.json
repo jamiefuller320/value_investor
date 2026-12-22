@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-21T14:19:01.572346+00:00",
-  "as_of": "2026-12-21T14:19:01.311525+00:00",
+  "updated_at": "2026-12-22T14:18:49.828426+00:00",
+  "as_of": "2026-12-22T14:18:49.619357+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -16,19 +16,19 @@
     "broken_urgency_boost": 0.28,
     "skip_underwater_urgency_when_intact": true
   },
-  "holding_count": 14,
+  "holding_count": 13,
   "underwater_count": 6,
   "thesis_status_counts": {
-    "intact": 4,
-    "weakening": 9,
-    "broken": 1,
+    "intact": 5,
+    "weakening": 8,
+    "broken": 0,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
-    "holding_count": 14,
+    "holding_count": 13,
     "loser_count": 6,
-    "loser_share": 0.4286,
-    "loser_nav_share": 0.4487,
+    "loser_share": 0.4615,
+    "loser_nav_share": 0.4559,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": false,
@@ -43,49 +43,17 @@
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.125,
-      "quality": 0.125,
-      "dividend": 0.375,
-      "garp": 0.625,
-      "risk": 0.125
+      "cheapness": 0.0,
+      "quality": 0.0,
+      "dividend": 0.2857,
+      "garp": 0.5714,
+      "risk": 0.0
     },
     "selection_feedback_flags": [],
     "balancing_hint": "trim_weakening_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
-    {
-      "ticker": "0027.HK",
-      "name": "0027.HK",
-      "thesis_status": "broken",
-      "recommended_action": "exit_candidate",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0,
-      "mark": 30.96,
-      "avg_cost": 30.96,
-      "signal": null,
-      "timing_signal": null,
-      "conviction_score": null,
-      "data_quality_score": null,
-      "passed_families": [],
-      "failed_families": [
-        "cheapness",
-        "quality",
-        "dividend",
-        "garp",
-        "risk"
-      ],
-      "research_verdict": null,
-      "reasons": [
-        "cheapness lost and not in buy tier"
-      ],
-      "intact_reasons": [],
-      "weaken_reasons": [],
-      "broken_reasons": [
-        "cheapness lost and not in buy tier"
-      ]
-    },
     {
       "ticker": "1024.HK",
       "name": "Kuaishou Technology",
@@ -178,7 +146,7 @@
       "mark": 22.02,
       "avg_cost": 26.2407,
       "signal": "strong_buy",
-      "timing_signal": "neutral",
+      "timing_signal": "accumulate",
       "conviction_score": 0.4427,
       "data_quality_score": 0.9,
       "passed_families": [
@@ -373,8 +341,8 @@
     {
       "ticker": "6690.HK",
       "name": "Haier Smart Home Co., Ltd.",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
       "unrealized_pct": 0.0249,
@@ -382,7 +350,7 @@
       "avg_cost": 21.6221,
       "signal": "strong_buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.3577,
+      "conviction_score": 0.4708,
       "data_quality_score": 1.0,
       "passed_families": [
         "cheapness",
@@ -393,21 +361,22 @@
       "failed_families": [
         "garp"
       ],
-      "research_verdict": "caution",
+      "research_verdict": "accumulate",
       "reasons": [
-        "research verdict caution",
         "still strong_buy",
-        "cheapness family still passes"
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 47%"
       ],
       "intact_reasons": [
         "still strong_buy",
+        "research accumulate",
         "cheapness family still passes",
         "data_quality 1.00",
-        "conviction 36%"
+        "conviction 47%"
       ],
-      "weaken_reasons": [
-        "research verdict caution"
-      ],
+      "weaken_reasons": [],
       "broken_reasons": []
     },
     {
