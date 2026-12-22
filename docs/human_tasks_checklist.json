@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-22",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
@@ -690,6 +690,14 @@
           "automated": false,
           "doc_path": "docs/ops/universe-filing-archive-pack.md",
           "doc_anchor": "role-in-the-data-pillar"
+        },
+        {
+          "id": "adhoc-l760-library-cold-s3-setup",
+          "title": "L760 — library cold store S3 prefix, IAM, lifecycle",
+          "summary": "One-time AWS + verify after L760 PR2 merges (James). Use the existing BACKUP_S3_URI bucket; no new GitHub secrets — extend the backup IAM user policy with docs/ops/aws/library-cold-store-iam-policy.json (prefix ftse-library-cold/ under BACKUP_S3_URI). Add lifecycle rules mirroring tier-1 backup: 90 days on ftse-library-cold/objects/, 365 days on ftse-library-cold/monthly/ (see docs/ops/aws/library-cold-store-lifecycle.example.json and data-backup.md). Confirm GitHub secrets BACKUP_S3_URI, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION still valid. Verify: aws s3 ls on library_cold_uri from docs/ops/library-cold-store-s3.md. Runtime upload wiring ships in later PRs; this gate unblocks them.",
+          "automated": false,
+          "doc_path": "docs/ops/library-cold-store-s3.md",
+          "doc_anchor": "verify-human-after-policy-apply"
         }
       ]
     }

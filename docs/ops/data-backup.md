@@ -207,6 +207,8 @@ Lifecycle rules on the bucket:
 |--------|-----------|-------|
 | Root (`BACKUP_S3_URI`) | **90 days** | Weekly timestamped `ftse-tier1-*.tar.gz` and `ftse-code-*.tar.gz` |
 | `monthly/` | **365 days** | One pin per month: `ftse-tier1-monthly-YYYY-MM.tar.gz` and `ftse-code-monthly-YYYY-MM.tar.gz` |
+| `ftse-library-cold/objects/` (under `BACKUP_S3_URI`) | **90 days** | L760 library cold blobs (`objects/sha256/…`); see [`library-cold-store-s3.md`](library-cold-store-s3.md) |
+| `ftse-library-cold/monthly/` | **365 days** | Library cold monthly manifest / generation pins (L760) |
 
 Example lifecycle setup (AWS console → bucket → Management → Lifecycle):
 

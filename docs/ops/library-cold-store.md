@@ -4,8 +4,8 @@ Architecture decision and manifest contract for moving bulk `docs/data/library`
 payloads out of git while keeping indexes, policy, and hashed manifests in the
 repository.
 
-Related: deferred **L760**, [`data-backup.md`](data-backup.md),
-[`data-library-runbook.md`](data-library-runbook.md),
+Related: deferred **L760**, [`library-cold-store-s3.md`](library-cold-store-s3.md) (IAM + lifecycle),
+[`data-backup.md`](data-backup.md), [`data-library-runbook.md`](data-library-runbook.md),
 Project store plan `library-storage-move.plan.md` and `github-storage-limits.md` (Cursor Project store; not in this repo).
 
 ## Status
@@ -117,9 +117,14 @@ Cold objects are **immutable**; ingest writes new `sha256` / keys. The manifest 
 
 Dual-write and cutover steps include per-step rollback in the Project plan *§6 Migration sequence*. Phase 1 does **not** rely on history rewrite.
 
-## Out of scope (PR1)
+## S3 operations
 
-- IAM, bucket creation, `LibraryStore` / S3 GET-PUT
-- **Active-cohort resolver** and **promote/demote job** (later PR; updates `residency` and git blobs)
-- Workflow sparse checkout or `push_library_ingest_artifacts` changes
-- Committed `remote_manifest.json` on `main` until dual-write PR
+**PR2:** prefix, IAM template, lifecycle — [`library-cold-store-s3.md`](library-cold-store-s3.md).
+**Human setup:** `adhoc-l760-library-cold-s3-setup` on the Human tasks checklist.
+
+## Out of scope (next PRs)
+
+- `LibraryStore` / S3 GET-PUT in ingest (PR3+)
+- **Active-cohort resolver** and **promote/demote job** (PR4a/4b)
+- Workflow sparse checkout or `push_library_ingest_artifacts` changes (PR6)
+- Committed `remote_manifest.json` on `main` until dual-write (PR5)
