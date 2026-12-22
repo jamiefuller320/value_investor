@@ -1,6 +1,6 @@
 # Smith & Nephew plc (SN.L) — Research memo
 
-_Version 8 · Updated 2026-12-20T09:57:19.760384+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-22T11:22:16.205794+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.57
 Call63: inline
-Rationale: Indexed pack still stops at Nov Q3 with cut FY profit/FCF guidance; post-9 Dec news is product PR only, so research is neutral on—not overturning—the filing-backed buy screen.
+Rationale: Indexed pack still ends at Nov Q3 with cut FY guidance; since 20 Dec news is unrelated `.SN` noise only, so research stays neutral on—not overturning—the filing-backed buy screen.
 RiskTags: regulatory, competitive, governance, key_person, leverage, cyclical
 
 ## Weekly updates
@@ -49,3 +49,8 @@ Filing-backed buy screen unchanged; CFO successor not in the indexed pack; scree
 Since 9 Dec there is no new indexed trading statement or accounts RNS; the pack still ends at the 4 Nov Q3 update and trimmed FY guidance.
 16 Dec coverage is a RENASYS ABDO SHIELD US wound-care launch (product PR only); other headlines in the batch are unrelated `.SN` tickers.
 Filing-backed buy screen unchanged; CFO successor not in the indexed pack; screen FCF basis mismatch persists.
+
+### 2026-12-22T11:22:16.205794+00:00
+Since 20 Dec there is no new indexed trading statement or accounts RNS; the pack still ends at the 4 Nov Q3 update and trimmed FY guidance.  
+22 Dec news batch has no Smith & Nephew items—only unrelated `.SN` ticker pages.  
+Filing-backed buy screen unchanged; CFO successor still not in the indexed pack.

@@ -3,9 +3,9 @@
   "last_run": {
     "schema_version": 1,
     "trigger": "post_run_review_email",
-    "evaluated_at": "2026-12-21T22:12:09.319740+00:00",
+    "evaluated_at": "2026-12-22T12:57:27.270720+00:00",
     "review_source": "output/post_run_review.md",
-    "fingerprint": "f899057670fbf52a07c7",
+    "fingerprint": "63570306ee100b72bafc",
     "skipped": false,
     "skip_reason": null,
     "applied": true,
@@ -16,26 +16,24 @@
     "lane_c_recommended": false,
     "actions": [],
     "queue_before": {
-      "open_count": 5,
+      "open_count": 4,
       "pr_open_count": 0
     },
     "compile_cap_audit": {
-      "candidate_count": 5,
+      "candidate_count": 4,
       "truncated_count": 0,
-      "post_run_plan_beyond_cap": [
-        "Healthcare + negative-FCF overlay rule (cap adjusted signal at neutral/caution when trailing FCF < 0 and Piotroski ≤ 4)"
-      ]
+      "post_run_plan_beyond_cap": []
     },
     "plan_alignment": {
       "unlinked_plan_titles": [
-        "Unified RNS body fetcher (Investegate/LSE direct + PDF extract) with Google News URL denylist and headline classifier (Full Year / Half Year / annual report)"
+        "Backfill IAG.L (and generic UK airline/RNS-heavy pattern) Investegate/LSE direct body fetch for the 22 indexed-without-body filings"
       ],
       "terminal_only_titles": []
     },
     "compile_cap_drain_skipped": "priority engineering queue not empty",
     "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
     "queue_after": {
-      "open_count": 5,
+      "open_count": 4,
       "pr_open_count": 0
     },
     "tasks_added_estimate": 0,
@@ -1278,6 +1276,45 @@
       "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
       "queue_after": {
         "open_count": 5,
+        "pr_open_count": 0
+      },
+      "tasks_added_estimate": 0,
+      "dispatch_reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
+    },
+    {
+      "schema_version": 1,
+      "trigger": "post_run_review_email",
+      "evaluated_at": "2026-12-22T12:57:27.270720+00:00",
+      "review_source": "output/post_run_review.md",
+      "fingerprint": "63570306ee100b72bafc",
+      "skipped": false,
+      "skip_reason": null,
+      "applied": true,
+      "lanes": {
+        "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
+      },
+      "should_dispatch_engineering": true,
+      "lane_c_recommended": false,
+      "actions": [],
+      "queue_before": {
+        "open_count": 4,
+        "pr_open_count": 0
+      },
+      "compile_cap_audit": {
+        "candidate_count": 4,
+        "truncated_count": 0,
+        "post_run_plan_beyond_cap": []
+      },
+      "plan_alignment": {
+        "unlinked_plan_titles": [
+          "Backfill IAG.L (and generic UK airline/RNS-heavy pattern) Investegate/LSE direct body fetch for the 22 indexed-without-body filings"
+        ],
+        "terminal_only_titles": []
+      },
+      "compile_cap_drain_skipped": "priority engineering queue not empty",
+      "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
+      "queue_after": {
+        "open_count": 4,
         "pr_open_count": 0
       },
       "tasks_added_estimate": 0,

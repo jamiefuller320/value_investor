@@ -1,6 +1,6 @@
 # Costain Group PLC (COST.L) — Research memo
 
-_Version 21 · Updated 2026-12-18T02:24:52.508461+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-22T04:34:32.508918+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.72
-Rationale: Research confirms the buy on unchanged H1 evidence; routine 17 Dec holdings RNS and third-party price commentary do not alter the filing thesis; stable 29w buy (9/22).
+Call63: outperform
+Rationale: Research confirms the buy on unchanged H1 evidence; no new disclosures since 18 Dec buyback; stable 31-week buy (9/22), neutral timing.
 RiskTags: cyclical, regulatory, pension, competitive, customer_concentration, other
 
 ## Weekly updates
@@ -113,3 +114,18 @@ Since 13 December the news batch is empty; buy signal stable at twenty-nine week
 No new results or trading update since H1; the filing picture is unchanged.  
 Since 16 December, RNS is limited to a 17 December routine holdings disclosure; news is third-party Yahoo commentary on share-price volatility only.  
 Buy signal stable at twenty-nine weeks (9/22 models); neutral timing per screen snapshot.
+
+### 2026-12-21T23:24:12.445939+00:00
+No new results or trading update since H1; the filing picture is unchanged.  
+18 December RNS sets out a £25m on-market share buyback from January 2027; 17–18 December holdings disclosures are routine.  
+Buy signal stable at thirty weeks (9/22 models); neutral timing; news is third-party Kalkine commentary only.
+
+### 2026-12-22T01:32:17.287344+00:00
+No new results or trading update since H1; the filing picture is unchanged.  
+Since 21 December the news batch is empty and filings show no new Costain RNS.  
+Buy signal stable at thirty-one weeks (9/22 models); neutral timing per screen snapshot.
+
+### 2026-12-22T04:34:32.508918+00:00
+No new results or trading update since H1; the filing picture is unchanged.  
+News batch since the prior refresh is empty; no new Costain RNS in the filings index.  
+Buy signal stable at thirty-one weeks (9 models pass); neutral timing per screen snapshot.

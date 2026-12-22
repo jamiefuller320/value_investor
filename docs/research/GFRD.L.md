@@ -1,6 +1,6 @@
 # Galliford Try Holdings plc (GFRD.L) — Research memo
 
-_Version 12 · Updated 2026-12-20T08:56:33.270050+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-22T11:14:40.391548+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.77
 Call63: outperform
-Rationale: Buyback progress and recent contract wins support backlog and capital returns; the buy screen is intact with FCF aligned, but rectification and fire-safety overlays still limit conviction.
+Rationale: No new filings since the 18 Dec buyback tranche; Kalkine press recaps backlog and repurchases only—research still confirms the persistent buy screen with unchanged rectification and liquidity caveats.
 RiskTags: cyclical, regulatory, litigation, accounting, competitive, liquidity
 
 ## Weekly updates
@@ -69,3 +69,8 @@ Quantitative **buy** unchanged (9/22, stable); timing **neutral** (RSI ~47); FCF
 18 Dec RNS: first £7.5m buyback tranche complete (1,089,851 shares cancelled); second tranche from 4 Jan 2027; board flags limited share liquidity on repurchases.  
 16 Dec RNS: £95m Brent Cross Town build-to-rent contract adds to the Building order book; 8 Dec Companies House group accounts filed.  
 Quantitative **buy** unchanged (10/22, stable); timing **neutral** (RSI ~65); prior FCF filing vs screen divergence no longer flagged.
+
+### 2026-12-22T11:14:40.391548+00:00
+No new RNS or regulatory filings since the 20 Dec refresh (18 Dec buyback tranche complete; 16 Dec Brent Cross Town contract).  
+21 Dec press is Kalkine recap only (Brent Cross, repurchases and December contract momentum); no fresh operational or accounting disclosure.  
+Quantitative **buy** unchanged (10/22 models, stable); timing **neutral** (RSI ~61).

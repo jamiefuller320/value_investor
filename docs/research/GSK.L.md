@@ -1,6 +1,6 @@
 # GSK plc (GSK.L) — Research memo
 
-_Version 15 · Updated 2026-12-20T10:06:20.630549+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-22T11:42:08.965460+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: inline
-Rationale: Clement and Hutchmed pipeline deals add no new filings; a 29-week persistent buy with resolved FCF supports the screen, while earnings-basis gaps and prior BoA caution are unchanged.
+Rationale: Thin news since 20 December; a 31-week persistent buy with resolved FCF supports the screen while earnings-basis gaps and prior BoA caution are unchanged.
 RiskTags: regulatory, competitive, litigation, leverage, pension, accounting, key_person
 
 ## Weekly updates
@@ -84,3 +84,8 @@ No material change to Q3 vaccine weakness, statutory/adjusted earnings divergenc
 Since 13 December, headlines report GSK’s Clement Therapeutics acquisition (CMT-133 respiratory) and largely recap the Hutchmed oncology ADC licence and Shingrix cardiovascular phase III themes—not new company guidance or filings.
 Commentary on underperformance, valuation and 12-month forecasts is sell-side or retail opinion only.
 The buy screen stays persistent at 29 weeks with the FCF bridge resolved; Q3 vaccine weakness and statutory/adjusted earnings divergence are unchanged in supplied sources.
+
+### 2026-12-22T11:42:08.965460+00:00
+No new articles in the 22 December batch since the 20 December update; the earlier same-day pull only adds routine share-purchase disclosure and retail valuation commentary, not company guidance.
+The buy screen is persistent at 31 weeks with the FCF bridge still resolved in the 21 December screening snapshot.
+No material change to Q3 vaccine weakness, statutory/adjusted earnings divergence, leverage, litigation, or patent-cliff risks in supplied sources.

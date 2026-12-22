@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 59 · Updated 2026-12-18T02:35:56.511879+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-22T03:39:58.072013+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.70
-Rationale: Fifteen-week buy screen persists; research stays neutral—no RNS since 10 November and unresolved statutory vs management FCF/dividend cover (18 December batch adds nothing filing-grade).
+Call63: inline
+Rationale: Research stays neutral on the buy screen—no RNS since 10 November, statutory vs management FCF/dividend cover unresolved, and the 03:39 news batch adds no filing-grade evidence.
 RiskTags: cyclical, competitive, accounting, key_person, regulatory
 
 ## Weekly updates
@@ -292,3 +293,23 @@ Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash
 No new 4imprint RNS or company-specific press in the 18 December news batch since the 17 December refresh (`articles` empty).  
 Quantitative **buy** unchanged (7 models, 15 weeks, stable trend; neutral timing; FCF basis mismatch on screen).  
 Filing-led view unchanged: 10 November guidance (~$130m adjusted PBT, $152m cash) and unresolved dual FCF/dividend cover definitions.
+
+### 2026-12-21T18:39:04.297717+00:00
+Yahoo Finance (18 Dec) has a company-specific piece on valuation versus reaffirmed FY2026 guidance (~US$130m adjusted PBT, revenue slightly above 2025, cash and improving customer trends); it is commentary only, not filing-grade.  
+No new 4imprint RNS since the 10 November trading update; the Fidelity “four charts” item is a false positive.  
+Quantitative **buy** persists (7 models, 16 weeks, stable trend; neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-21T22:24:29.298252+00:00
+No company-specific articles in the 21 December (22:23) news batch since the earlier same-day refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, 16 weeks, stable trend; neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-22T00:38:58.010023+00:00
+No company-specific articles in the 22 December news batch since the 21 December refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, **17** weeks, stable trend; neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-22T03:39:58.072013+00:00
+No company-specific articles in the 22 December (03:39) news batch since the 00:38 refresh (`articles` empty).
+No new 4imprint RNS since the 10 November trading update.
+Quantitative **buy** unchanged (7 models, 17 weeks, stable trend; neutral timing; statutory vs management FCF/dividend cover still unresolved).

@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 42 · Updated 2026-12-21T19:39:54.418895+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-22T03:51:08.616243+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: inline
-Rationale: 21 Dec pull had no new articles or RNS since 18 Dec; unreconciled filing FCF £187m vs screen TTM £75.5m keeps research neutral on the buy screen.
+Rationale: Empty news; screen FCF now aligns with filing £187m, but leverage, pension and post-amortisation cash flow keep research neutral versus the buy signal.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -207,7 +207,22 @@ No material change to FY26 trading, leverage or post-amortisation cash flow in s
 Buy screen and FCF basis-mismatch overlay unchanged; manifest still shows filing FCF £187m versus screen TTM £75.5m, unreconciled.  
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
 
-### 2026-12-21T19:39:54.418895+00:00
-21 Dec 19:39 UTC news pull returned no articles since the 18 Dec structured refresh.  
-Buy screen and FCF basis-mismatch overlay unchanged; filing FCF £187m versus screen TTM £75.5m still unreconciled in the manifest.  
+### 2026-12-21T18:51:10.019908+00:00
+21 Dec news pull returned no articles since the 18 Dec structured refresh.  
+Buy screen and FCF basis-mismatch overlay unchanged; manifest still shows filing FCF £187m versus screen TTM £75.5m, unreconciled.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-21T22:35:40.873798+00:00
+21 Dec 22:34 UTC news pull returned no articles since the 18:51 structured refresh.  
+Buy screen and FCF basis-mismatch overlay unchanged; manifest still shows filing FCF £187m versus screen TTM £75.5m, unreconciled.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-22T00:50:09.636934+00:00
+22 Dec 00:49 UTC news pull returned no articles since the 21 Dec 22:35 structured refresh.  
+Refreshed screening inputs show filing FCF £187m and Yahoo trailing TTM £168m with no FCF basis overlay; the prior £75.5m screen TTM is absent from the current snapshot.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-22T03:51:08.616243+00:00
+22 Dec 03:50 UTC news pull returned no articles since the 00:50 structured refresh.  
+Buy screen unchanged; snapshot still shows filing FCF £187m and Yahoo trailing TTM £168m with no FCF basis overlay.  
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.

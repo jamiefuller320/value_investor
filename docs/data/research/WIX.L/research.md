@@ -1,6 +1,6 @@
 # Wickes Group plc (WIX.L) — Research memo
 
-_Version 11 · Updated 2026-12-21T07:51:19.393154+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-22T11:45:44.400711+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: Buy screen still passes cheapness, quality, dividend and risk; research neutrally confirms—no Wickes RNS since Oct Q3, FY26 profit guidance untested, lease leverage remains.
+Rationale: Buy screen still passes cheapness, quality, dividend and risk with FCF filing-aligned; research neutrally confirms—no Wickes RNS since Oct Q3, FY26 profit guidance untested, lease leverage remains.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -63,3 +63,8 @@ News batch since then is empty; no Wickes trading or results RNS since the 20 Oc
 Quantitative screen remains **buy** (cheapness, quality, dividend, risk; neutral timing; ~two weeks stable).  
 No Wickes trading or results RNS since the 20 Oct Q3 statement.  
 News since 20 Dec is a Kalkine mid-cap/DIY piece and mis-indexed Wix.com (NASDAQ) options; nothing thesis-changing.
+
+### 2026-12-22T11:45:44.400711+00:00
+Quantitative screen remains **buy** (cheapness, quality, dividend, risk; neutral timing; five weeks stable; RSI ~31).  
+No Wickes trading or results RNS since the 20 Oct Q3 update.  
+News since 21 Dec is a Kalkine spotlight plus mis-indexed Wix.com (NASDAQ) items only; nothing thesis-changing.

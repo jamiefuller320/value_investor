@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 38 · Updated 2026-12-18T02:12:51.223547+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-22T04:19:50.759984+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.75
-Rationale: No RNS since the 14 December board notice; one Kalkine piece only echoes November momentum—research modestly supports the buy screen while cyclical risk and an unknown FY results date cap conviction.
+Call63: outperform
+Rationale: The November record-year trading statement is still the last material disclosure; empty news and no fresh RNS modestly confirm the buy screen, while cyclical risk and an unknown results date cap conviction.
 RiskTags: cyclical, competitive, liquidity, leverage, pension, regulatory, governance, key_person, litigation, accounting
 
 ## Weekly updates
@@ -190,3 +191,23 @@ Quant screen remains **buy** (one week, deteriorating) with neutral timing; full
 No trading update or full-year results since the 12 November statement; filings show no RNS after the 14 December board-changes notice.  
 One Kalkine article (17 December) on North American growth, record order book and dividend restates prior disclosure only.  
 Buy screen remains **buy** (one week, deteriorating) with neutral timing; full-year results date is not in the files.
+
+### 2026-12-21T19:27:02.205651+00:00
+No trading update or full-year results since the 12 November statement; the 21 December filings pull shows no RNS after the 14 December board-changes notice.  
+News since 18 December is one Simply Wall St piece and a generic Yahoo quote page—nothing beyond prior disclosure.  
+Buy screen is two weeks and stable with neutral timing; full-year results date is not in the files.
+
+### 2026-12-21T23:08:08.082770+00:00
+No trading update or full-year results since the 12 November statement; the 21 December evening filings pull still shows no RNS after the 14 December board-changes notice.  
+News since the 19:27 UTC refresh is empty—no material new disclosure.  
+Buy screen remains two weeks and stable with neutral timing; full-year results date is not in the files.
+
+### 2026-12-22T01:18:26.847911+00:00
+No trading update or full-year results since the 12 November statement; the 22 December filings pull still shows no RNS after the 14 December board-changes notice.  
+News since the 21 December evening refresh is empty.  
+Buy screen is three weeks and stable with neutral timing; full-year results date is not in the files.
+
+### 2026-12-22T04:19:50.759984+00:00
+No trading update or full-year results since the 12 November statement; the 22 December afternoon filings pull still shows no RNS after the 14 December board-changes notice.  
+News since the early-morning refresh is empty.  
+Buy screen remains three weeks and stable with neutral timing; full-year results date is not in the files.

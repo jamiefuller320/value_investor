@@ -1,6 +1,6 @@
 # The Rank Group Plc (RNK.L) — Research memo
 
-_Version 7 · Updated 2026-12-02T17:39:16.559094+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-22T11:48:46.124291+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Screen buy fits valuation and filing-aligned FCF, but ~£9m pa MGD, weak liquidity and unresolved management vs statutory FCF weaken full confirmation of the signal.
+Call63: outperform
+Rationale: Governance RNS is neutral; cheapness and filing-aligned FCF support the screen buy, but ~£9m MGD, liquidity and the company-adjusted FCF gap still limit conviction.
 RiskTags: regulatory, cyclical, governance, competitive, leverage, accounting, liquidity
 
 ## Weekly updates
@@ -43,3 +44,8 @@ No trading RNS since 15 Oct Q1; interim Budget commentary due 28 Jan 2027.
 Since 8 Nov the news batch is empty; no new RNS, press or filings in scope.  
 Quant screen **buy** (7/22, new 1w, deteriorating); neutral timing; FCF filing vs company-adjusted divergence unchanged.  
 Oct MGD guidance (~£9m pa) and in-line current-year LFL operating profit view unchanged.
+
+### 2026-12-22T11:48:46.124291+00:00
+9 Dec RNS: Brian McArthur-Muscroft appointed NED (Jan 2027) and Audit Committee chair (Feb 2027); no trading statement.  
+Quant screen **buy** (6/22, new 1w, deteriorating); neutral timing; filing vs company-adjusted FCF overlay unchanged.  
+Secondary press reiterates ~£9m MGD and January interims; no trading RNS since 15 Oct Q1.

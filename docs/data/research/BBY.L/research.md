@@ -1,6 +1,6 @@
 # Balfour Beatty plc (BBY.L) — Research memo
 
-_Version 7 · Updated 2026-12-13T09:22:25.441862+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-22T12:27:42.648673+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.77
-Rationale: 10 Dec SSEN c.£400m RNS and ongoing buybacks reinforce the Nov outlook, but hold remains fair on rich screen multiples and statutory vs screen earnings-growth divergence.
+Confidence: 0.75
+Call63: inline
+Rationale: Nov outlook and Dec SSEN award still stand, but hold stays appropriate with no new filings since then and unchanged rich multiples plus screen vs statutory earnings-growth gap.
 RiskTags: cyclical, pension, competitive, regulatory, governance, accounting, other
 
 ## Weekly updates
@@ -43,3 +44,8 @@ Screen remains hold on neutral timing; filing-aligned FCF vs screen TTM and stat
 RNS 10 Dec: c.£400m SSEN Transmission substation contract at Netherton Hub; work starts immediately, completion targeted 2031.  
 Buybacks continued (RNS 30 Nov, 7 Dec); 10 Dec director/PDMR notice; no trading update or results RNS since 24 Nov.  
 Screen still hold; supplied screen data shows filing-aligned £607m FCF matching TTM, rich P/E and P/B, and earnings-growth definition gap unchanged.
+
+### 2026-12-22T12:27:42.648673+00:00
+Buybacks continued (RNS 14 and 21 Dec; 14–18 Dec VWAP ~946–960p, programme VWAP ~836p); no trading update or results RNS since 24 Nov.  
+News since 13 Dec is mostly third-party commentary and options pages, not corroborated in new company filings.  
+Screen still hold; P/E 18.3, P/B 4.1, filing-aligned £607m FCF and statutory vs screen earnings-growth divergence unchanged.

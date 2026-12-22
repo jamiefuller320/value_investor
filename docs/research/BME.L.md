@@ -1,6 +1,6 @@
 # B&M European Value Retail plc (BME.L) — Research memo
 
-_Version 7 · Updated 2026-12-10T10:28:49.800750+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-22T11:51:35.067767+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.69
-Rationale: Research is neutral on hold: H1 recovery and filing-aligned FCF support fundamentals, but wait timing (RSI ~60) and leverage or thin-margin screen gaps are unchanged.
+Confidence: 0.70
+Call63: inline
+Rationale: Research mildly confirms hold: H1 guidance and filing-aligned FCF stand, timing is neutral (RSI ~51), but leverage and thin-margin screen gaps persist with no new RNS since 10 December.
 RiskTags: cyclical, competitive, governance, leverage, accounting, key_person
 
 ## Weekly updates
@@ -43,3 +44,8 @@ Quant screen still **Hold** (2/22); FCF filing vs TTM divergence and neutral, el
 No trading statement or profit warning; Q3 FY27 trading statement remains set for 26 January 2027 (RNS, 24 November).  
 Since 25 November, feed RNS is mis-attributed Invesco NAV; news is third-party commentary only (including a mis-tagged Iberdrola item).  
 Quant screen still **Hold** (4/22); screen FCF is filing-aligned, but wait timing (RSI ~60) is unchanged.
+
+### 2026-12-22T11:51:35.067767+00:00
+No trading statement or profit warning; Q3 FY27 trading statement remains set for 26 January 2027 (RNS, 24 November).  
+Since 10 December the news batch is quote pages, mis-tagged tickers and third-party valuation commentary only.  
+Quant screen still **Hold** (4/22); FCF filing-aligned; timing neutral (RSI ~51) vs prior wait.

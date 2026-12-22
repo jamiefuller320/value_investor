@@ -1,6 +1,6 @@
 # Morgan Advanced Materials plc (MGAM.L) — Research memo
 
-_Version 7 · Updated 2026-12-13T09:21:19.795565+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-22T12:26:49.718401+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.70
-Rationale: Q3 trading RNS is still the latest operating filing and supports FY26 profit delivery; hold fits neutral timing, FCF cover definition gaps and still-undisclosed leverage refinancing.
+Call63: inline
+Rationale: Research neutrally confirms hold: Q3 trading RNS supports FY26 profit delivery, but neutral timing, dual FCF cover and undisclosed debt refinancing leave no edge vs buy-tier names.
 RiskTags: cyclical, leverage, key_person, accounting, competitive, pension, other
 
 ## Weekly updates
@@ -42,4 +43,9 @@ Indexed sources still do not disclose October 2026 debt refinancing; H2 cash flo
 ### 2026-12-13T09:21:19.795565+00:00
 No new results or trading RNS since 5 November; only 2 and 8 December Holding(s) in Company, including Janus Henderson crossing 5%.  
 Kalkine and third-party pieces on momentum, fair value and Thermal sale hopes are not corroborated in new operating filings.  
+Indexed sources still do not disclose post-October debt refinancing; H2 cash and leverage remain the checkpoints.
+
+### 2026-12-22T12:26:49.718401+00:00
+No new results or trading RNS since 5 November; 17 December PDMR is a routine Group General Counsel Sharesave exercise.  
+Since 13 December, coverage is Kalkine and Simply Wall St on Thermal Products, aerospace and margins—not corroborated beyond the indexed Q3 update.  
 Indexed sources still do not disclose post-October debt refinancing; H2 cash and leverage remain the checkpoints.

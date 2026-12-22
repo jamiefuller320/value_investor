@@ -1,6 +1,6 @@
 # Johnson Service Group PLC (JSG.L) — Research memo
 
-_Version 10 · Updated 2026-12-20T10:04:11.414836+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-22T11:40:31.492863+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.70
 Call63: underperform
-Rationale: December’s outlook cut and balance-sheet risks are unchanged; routine buybacks and press rehash do not improve fundamentals, so research still weakens the strong buy case.
+Rationale: FY26/FY27 downgrades and cyclical hospitality pressure stand; cheap screen metrics do not offset weaker earnings trajectory, so research still weakens the strong buy case.
 RiskTags: cyclical, competitive, leverage, pension, accounting, liquidity
 
 ## Weekly updates
@@ -58,4 +58,9 @@ No material change versus the 2 December trading update; the strong buy screen s
 ### 2026-12-20T10:04:11.414836+00:00
 Since 13 December, indexed RNS is routine only: a 14 December buyback transaction and a 15 December FIL holding notice (~14.71%); no new trading update or revised FY26/FY27 guidance.
 The news batch (15–19 December) is secondary commentary on buybacks, hospitality outlook and FIL—not new company disclosure; one piece repackages older interim-dividend themes.
+No material change versus the 2 December trading update.
+
+### 2026-12-22T11:40:31.492863+00:00
+Indexed RNS since 20 December is routine only: a 21 December buyback transaction; no revised FY26/FY27 guidance.
+One 21 December secondary article revisits the December hospitality profit warning—commentary only, not new disclosure.
 No material change versus the 2 December trading update.

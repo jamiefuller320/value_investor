@@ -1,15 +1,16 @@
 # Trainline plc (TRN.L) — Research memo
 
-_Version 7 · Updated 2026-12-10T12:43:20.474621+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-22T12:02:19.759552+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: caution
 Risk: medium
-Confidence: 0.62
-Rationale: Research is neutral on hold: no trading update since 25 Nov; only buybacks and holdings notices; CMA, retail-code and UK consumer risks remain unresolved.
+Confidence: 0.58
+Call63: underperform
+Rationale: Research weakens hold: fare-cap headlines hit the share with no company response in filings; CMA/ORR and UK consumer risks stay unresolved alongside buybacks.
 RiskTags: regulatory, competitive, leverage, cyclical, governance, key_person, accounting
 
 ## Weekly updates
@@ -41,3 +42,8 @@ CMA fees probe, ORR/retail-code uncertainty and H1 UK consumer pressure are unch
 No RNS trading update since 25 Nov; only routine Total Voting Rights (1 Dec), buybacks (30 Nov, 7 Dec) and JPMorgan major-holdings notices (27 Nov, 3 Dec).  
 Early-Dec news is generic third-party commentary (kalkine) with no new facts in the supplied batch.  
 CMA fees probe, ORR/retail-code uncertainty and H1 UK consumer pressure are unchanged.
+
+### 2026-12-22T12:02:19.759552+00:00
+Mid-Dec press tied a sharp share fall to UK government rail fare-cap proposals; the batch has no Trainline RNS on policy impact or guidance.  
+Since 10 Dec, RNS is routine only (buybacks 14 Dec; major-holdings notices 11 and 22 Dec); no trading update.  
+CMA fees probe, ORR/retail-code uncertainty and H1 UK consumer pressure are unchanged in supplied filings.

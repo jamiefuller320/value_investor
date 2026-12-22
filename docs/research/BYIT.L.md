@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 38 · Updated 2026-12-21T19:33:23.739951+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-22T04:12:17.046004+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Call63: inline
-Rationale: Audited HY27 and upgraded FY27 guidance still support the buy screen; no trading update or guidance change since 14 December; 18–21 December news is syndicated valuation, CFO and cloud-spending commentary only.
+Call63: outperform
+Rationale: On-file audited HY27 and upgraded FY27 guidance still support the buy screen; empty 04:11 UTC news batch and no trading RNS since 14 December; governance and succession risks unchanged.
 RiskTags: competitive, cyclical, customer_concentration, key_person, governance
 
 ## Weekly updates
@@ -186,7 +186,22 @@ No material change since the 16 December refresh.
 No new trading statement, guidance change or RNS since the 14 December AGM voting-results update.  
 The 17 December news batch is three syndicated Kalkine pieces (CFO succession, market focus, HY27/CyberOne/guidance recap)—nothing beyond prior disclosures.
 
-### 2026-12-21T19:33:23.739951+00:00
+### 2026-12-21T19:18:27.733071+00:00
 No material change since the 18 December refresh.  
-No new trading statement or FY27 guidance change; the 18 December holding(s)-in-company RNS is routine.  
-The 21 December news batch is syndicated Kalkine and Yahoo valuation/CFO/cloud-spending commentary only—nothing beyond prior disclosures.
+No new trading statement, guidance change or RNS since the 14 December AGM voting-results update (18 December holder notice only).  
+The 21 December news batch is syndicated Kalkine and Yahoo commentary (CFO succession, valuation, HY27/CyberOne recaps)—nothing beyond prior disclosures.
+
+### 2026-12-21T23:00:07.475043+00:00
+No material change since the 19:18 UTC refresh on 21 December.  
+The 22:59 UTC news batch is empty; no new trading statement, guidance change or RNS since the 14 December AGM voting-results update.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).
+
+### 2026-12-22T01:11:11.050952+00:00
+No material change since the 21 December refresh.  
+The 01:10 UTC news batch is empty; no new trading statement, guidance change or RNS since the 14 December AGM voting-results update.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).
+
+### 2026-12-22T04:12:17.046004+00:00
+No material change since the 01:11 UTC refresh on 22 December.  
+The 04:11 UTC news batch is empty; no new trading statement, guidance change or RNS since the 14 December AGM voting-results update.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus 7 December CFO appointment).

@@ -1,6 +1,6 @@
 # Pan African Resources PLC (PAF.L) — Research memo
 
-_Version 37 · Updated 2026-12-21T19:41:15.585542+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-22T04:00:41.237318+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Thin post-18 Dec flow is third-party only; persistent strong-buy screen and ~£341m filing-aligned FCF support the case, while Nov AGM governance dissent still moderates the overlay versus the screen.
+Rationale: Empty news since last refresh; nine-week stable strong-buy screen and filing-aligned FCF support the quantitative case, while Nov AGM governance dissent still moderates the overlay.
 RiskTags: regulatory, cyclical, governance, pension, competitive, leverage, accounting, key_person
 
 ## Weekly updates
@@ -182,7 +182,22 @@ No company RNS or news since the 16 Dec refresh; the incremental news batch to 1
 Strong buy screen unchanged (16/22 models, seven weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
 19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
 
-### 2026-12-21T19:41:15.585542+00:00
-18–21 Dec news is third-party only (Kalkine dividend piece, Simply Wall St valuation, Traders Union stub, Yahoo quote); no company RNS since the 19 Nov AGM.  
-Strong buy screen unchanged (16/22 models, nine weeks, stable, neutral timing); filing-aligned FCF ~£341m is unchanged.  
+### 2026-12-21T19:02:56.244231+00:00
+18–21 Dec news is third-party only (Kalkine dividend piece, Simply Wall St valuation, Traders Union stubs); no company RNS since the 19 Nov AGM.  
+Strong buy screen unchanged (16/22 models, eight weeks, stable timing); filing-aligned FCF ~£341m is unchanged versus the 18 Dec refresh.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-21T22:44:20.597750+00:00
+No company RNS or incremental news since the 21 Dec afternoon refresh; the news batch to 22:43 is empty.  
+Strong buy screen unchanged (16/22 models, eight weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-22T00:59:35.280692+00:00
+No company RNS or incremental news since the 21 Dec refresh; the news batch to 22 Dec is empty.  
+Strong buy screen unchanged (16/22 models, nine weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-22T04:00:41.237318+00:00
+No company RNS or incremental news since the 22 Dec 00:59 refresh; the news batch to 22 Dec 04:00 is empty.  
+Strong buy screen unchanged (16/22 models, nine weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
 19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.

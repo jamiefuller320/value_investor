@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 26 · Updated 2026-12-21T19:43:47.530398+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-22T04:07:10.251055+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.75
+Confidence: 0.74
 Call63: outperform
-Rationale: Research modestly confirms the relabelled strong-buy screen; Québec settlement eases one litigation item only—statutory ~0.73× FCF dividend cover still weakens filing support.
+Rationale: Strong-buy screen and 13 model passes mildly confirm cheapness, but an empty batch leaves filings’ ~0.73× statutory FCF dividend cover and FCF-yield/earnings-quality fails as the binding research cap.
 RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
@@ -127,7 +127,22 @@ Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF
 Buy screen unchanged: eight weeks at buy, stable trend, 13 model passes.  
 Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.
 
-### 2026-12-21T19:43:47.530398+00:00
-Screen relabelled **strong buy** (13/22, two weeks, stable) from buy on 20 Dec.  
-20–21 Dec news is secondary only—Québec Turquoise Hill settlement (~CAD 22.7m), Hindalco JV repeat; no RNS since 18 Dec.  
-Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+### 2026-12-21T19:12:01.479101+00:00
+Screen relabelled **strong buy** (13 model passes, 1w, improving, new) from eight weeks at buy (`screening_snapshot.json`).  
+20 Dec secondary press: Québec court approved the Turquoise Hill class-action settlement (respondents fund CAD 22.7m); repeats Hindalco JV and fair-valuation commentary—no RNS since 18 Dec.  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.
+
+### 2026-12-21T22:53:08.019179+00:00
+No articles or RNS in `news_batch_20261221_225106.json` since the 21 Dec evening verdict run.  
+Strong buy screen unchanged: 13 model passes, 1w, improving, new (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.
+
+### 2026-12-22T01:06:11.251826+00:00
+No articles or RNS in `news_batch_20261222_010416.json` since the 21 Dec evening verdict run.  
+Strong buy screen unchanged: 13 model passes, two weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF-yield/earnings-quality gaps.
+
+### 2026-12-22T04:07:10.251055+00:00
+No articles or RNS in `news_batch_20261222_040501.json` since the 22 Dec early-morning verdict run.  
+Strong buy screen unchanged: 13 model passes, two weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.

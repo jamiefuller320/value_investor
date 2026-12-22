@@ -1,6 +1,6 @@
 # PPHE Hotel Group Limited (PPH.L) — Research memo
 
-_Version 22 · Updated 2026-12-20T10:04:57.705886+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-22T11:41:11.997045+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: Persistent buy screen still supports accumulation; no new filings, only third-party noise, while AGM governance, leverage, liquidity and weak filing EPS growth keep the overlay cautious.
+Rationale: Persistent buy screen supports accumulation, while the Budapest RNS is only mildly supportive once new debt is included; AGM governance, leverage, liquidity and weak filing EPS growth still bind.
 RiskTags: governance, leverage, cyclical, regulatory, accounting, competitive, liquidity, key_person
 
 ## Weekly updates
@@ -119,3 +119,8 @@ Buy screen is now 31 weeks persistent (7/22 models, stable); timing remains neut
 No new RNS or company filings since the 13 December refresh; the 20 December batch is mostly US-ticker options noise, Pepkor (JSE:PPH) collision, and third-party Kalkine Q3/guidance commentary.  
 Buy screen is now 32 weeks persistent (7/22 models, stable); timing remains neutral; headline metrics are broadly unchanged versus last week.  
 29 October Q3 trading and 19 November AGM governance disclosures remain the filing anchor; leverage, liquidity and weak filing EPS growth concerns are unchanged.
+
+### 2026-12-22T11:41:11.997045+00:00
+21 December RNS: agreed EUR 23.8m freehold of Park Plaza Budapest (EUR 18m ten-year fixed debt; completion expected Q1 2027).
+Buy screen is 34 weeks persistent (7/22 models, stable); timing neutral; headline metrics broadly unchanged.
+Remainder of the batch is third-party Kalkine commentary and US-ticker options noise.

@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 38 · Updated 2026-12-18T02:05:49.595178+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-22T04:10:05.772229+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.66
-Rationale: 18 Dec reconcile remains annual-only with one irrelevant quote hit; on-file cheapness fits the Strong Buy screen, so research stays neutral pending filing-verified trading.
+Call63: outperform
+Rationale: Empty overnight news and annual-only filings leave H1 trading unverified; on-file cheapness and accumulate timing align with Strong Buy, so research stays neutral on the screen.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -190,3 +191,23 @@ No filing-verified change; earlier unverified Autumn-demand press themes stand.
 Since the 16 Dec refresh, the 18 Dec news batch is one irrelevant third-party quote hit; the 02:05 filings reconcile remains annual-only (no interim or trading-update RNS).  
 Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~14% below the 200-day MA.  
 No filing-verified change; earlier unverified Autumn-demand press themes stand.
+
+### 2026-12-21T19:15:20.984359+00:00
+Since the 18 Dec refresh, the 21 Dec news batch is mostly irrelevant third-party quotes and wrong-ticker hits; one unindexed “Holding(s) in Company” headline only.  
+The 21 Dec filings reconcile is still annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~14% below the 200-day MA.
+
+### 2026-12-21T22:56:05.656323+00:00
+Since the 19:15 refresh, the incremental 21 Dec evening news batch is empty and the 22:55 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~14% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-22T01:08:45.682951+00:00
+Since the 21 Dec evening refresh, the 22 Dec news batch is empty and the 01:08 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~12% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-22T04:10:05.772229+00:00
+Since the 01:08 refresh, the 04:09 news batch is empty and the 04:09 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~12% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.

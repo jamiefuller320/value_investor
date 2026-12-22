@@ -1,6 +1,6 @@
 # Clarkson PLC (CKN.L) — Research memo
 
-_Version 11 · Updated 2026-12-18T02:22:45.937385+00:00 · Mode: structured_verdict_update_
+_Version 15 · Updated 2026-12-22T04:32:01.272755+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.73
-Rationale: No new RNS since the 8 Dec FY26 underlying PBT floor (≥£152.5m); that still supports the buy screen on earnings, while cyclical shipping and filing–screen FCF divergence cap conviction.
+Call63: outperform
+Rationale: The ≥£152.5m FY26 underlying PBT floor still supports the buy screen and the KPMG tender looks routine, but cyclical shipping and filing versus screen FCF bases cap conviction.
 RiskTags: cyclical, competitive, accounting
 
 ## Weekly updates
@@ -63,3 +64,23 @@ Quantitative screen remains buy (six models, stable eleven weeks, neutral timing
 No material change: the 18 Dec news batch is empty and adds no RNS or filings since the 16 Dec refresh.  
 Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (≥£152.5m).  
 Quantitative screen stays buy (six models, stable eleven weeks, neutral timing; filing–screen FCF divergence unchanged).
+
+### 2026-12-21T19:43:00.128313+00:00
+18 Dec RNS intends to appoint KPMG as external auditor from the year ending 31 Dec 2028, after a competitive tender; PwC remains auditor through FY2027, subject to shareholder reappointment.  
+No trading or guidance RNS since the 8 Dec FY26 underlying PBT floor (≥£152.5m); the news batch is secondary commentary on momentum and the December profit raise.  
+Quantitative screen stays buy (six models, stable twelve weeks, neutral timing; filing–screen FCF divergence unchanged).
+
+### 2026-12-21T23:21:55.593344+00:00
+No material change: the 21 Dec evening news batch is empty and adds no RNS or filings since the 19:43 refresh.  
+Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (≥£152.5m); the 18 Dec KPMG auditor intention is unchanged.  
+Quantitative screen stays buy (six models, stable twelve weeks, neutral timing; filing–screen cashflow basis gap unchanged).
+
+### 2026-12-22T01:30:08.610376+00:00
+No material change: the 22 Dec news batch is empty and adds no RNS or filings since the 21 Dec refresh.  
+Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (not less than £152.5m); the 18 Dec KPMG auditor intention is unchanged.  
+Quantitative screen stays buy (six models, stable thirteen weeks, neutral timing; filing–screen cashflow basis gap unchanged).
+
+### 2026-12-22T04:32:01.272755+00:00
+No material change: the 22 Dec 04:31 news batch is empty and adds no RNS or filings since the 01:30 refresh.  
+Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (not less than £152.5m); the 18 Dec KPMG auditor intention is unchanged.  
+Quantitative screen stays buy (six models, stable thirteen weeks, neutral timing; filing–screen cashflow basis gap unchanged).

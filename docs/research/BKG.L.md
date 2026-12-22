@@ -1,6 +1,6 @@
 # The Berkeley Group Holdings plc (BKG.L) — Research memo
 
-_Version 12 · Updated 2026-12-20T08:07:08.953934+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-22T03:22:32.755817+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: Screen cheapness persists, but filed H1 declines and cut FY27 guidance weaken the buy case versus unchanged cyclical, regulatory and litigation overhangs; this batch adds no new disclosure.
+Rationale: Screen cheapness persists, but filed H1 weakness and cut FY27 guidance weaken the buy case; this batch adds no new disclosure and known overhangs are unchanged.
 RiskTags: cyclical, regulatory, litigation, competitive, leverage, governance
 
 ## Weekly updates
@@ -69,3 +69,21 @@ June housebuilder litigation and the April land-buy pause remain unchanged overh
 Since 18 Dec, one Kalkine piece speculates on re-rating above reported NAV; it is commentary only and adds no new RNS or filings.  
 H1 filing extracts (revenue −12.7%, operating profit −27.2%) and the cut FY27 PBT guidance narrative are unchanged in supplied sources.  
 June housebuilder litigation and the April land-buy pause remain unchanged overhangs.
+
+### 2026-12-21T18:21:20.491275+00:00
+Since 20 Dec, two Kalkine articles recap the H1 profit slide, London housing weakness, and property-market attention; commentary only, no new RNS or filings.  
+A Yahoo item is for Bkg Property Group Se (BKC.DE), not Berkeley Group Holdings plc; it adds no UK disclosure.  
+June housebuilder litigation and the April land-buy pause are unchanged in supplied sources.
+
+### 2026-12-21T22:06:29.784655+00:00
+No articles in the 21 Dec 22:05 news batch; no new RNS or filings since the prior update.  
+H1 declines, cut FY27 PBT guidance, June housebuilder litigation and the April land-buy pause are unchanged in supplied sources.
+
+### 2026-12-22T00:22:13.799670+00:00
+No articles in the 22 Dec news batch; no new RNS or filings since the 21 Dec update.
+H1 declines, cut FY27 PBT guidance, June housebuilder litigation and the April land-buy pause are unchanged in supplied sources.
+
+### 2026-12-22T03:22:32.755817+00:00
+No articles in the 22 Dec 03:21 news batch; no new RNS or filings since the 00:22 update.  
+Filed H1 declines, cut FY27 PBT guidance, June housebuilder litigation and the April land-buy pause are unchanged in supplied sources.  
+No material change.

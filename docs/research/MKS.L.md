@@ -1,6 +1,6 @@
 # Marks and Spencer Group plc (MKS.L) — Research memo
 
-_Version 3 · Updated 2026-12-13T09:20:18.454894+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-22T12:25:52.782598+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.55
-Rationale: Thin post-29 Nov news adds no issuer facts; quant Hold with weaker composite and persistent leverage, liquidity and cyclical flags fits neutral research—not a clearer buy or sell.
+Call63: inline
+Rationale: Thin post-13 Dec news adds no issuer filings; Ocado and analyst commentary neither confirms nor overturns quant Hold with weak composite and persistent leverage, liquidity and cyclical flags.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -23,3 +24,8 @@ No new issuer filings in this batch; leverage, liquidity and pension/competitive
 Quant screen stays Hold (~33% composite, 4/22 models); screen FCF is filing-aligned, lifting the prior snapshot mismatch flag.
 Since 29 Nov, coverage is thin third-party commentary (food momentum, clothing reinvention, GlobalData quality/value survey)—no new issuer trading update or results.
 Issuer RNS is routine PDMR and voting rights; UBS Neutral and heavy capex narrative in the file set is unchanged.
+
+### 2026-12-22T12:25:52.782598+00:00
+Quant screen remains Hold (4/22 models, ~32% composite, 6 weeks); filing-aligned FCF and leverage or liquidity gaps are unchanged in the snapshot.
+Since 13 Dec, coverage is third-party only (Ocado Retail reset/Merseyside CFC narrative, mixed analyst targets ~470–550p)—no new issuer RNS or results in this batch.
+UBS-style Neutral/heavy capex themes in the file set are unchanged; several headlines are wrong-ticker noise (e.g. MKS Instruments).

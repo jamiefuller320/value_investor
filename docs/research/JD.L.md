@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 46 · Updated 2026-12-20T08:28:15.570674+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-22T03:49:26.666852+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.69
 Call63: inline
-Rationale: Empty news since the morning refresh; filings still lack indexed Q3 RNS. Statutory FCF supports the Buy screen but £700–750m PBT guidance and broker Holds limit conviction.
+Rationale: News batch empty since prior refresh; filings still lack indexed Q3 RNS. Buy screen and statutory FCF support value, but narrowed £700–750m guidance, broker Holds and the FCF basis gap temper conviction.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -231,3 +231,23 @@ Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay
 No material change since the earlier 20 Dec refresh.  
 News batch since 08:11 UTC returned no articles; filings refresh (08:28 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
 Buy screen (3 weeks; stable trend; neutral timing); FCF definition/basis overlay unchanged.
+
+### 2026-12-21T18:49:22.583980+00:00
+No material change since the 20 Dec refresh.  
+21 Dec news batch returned no articles; filings refresh (18:49 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (4 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-21T22:34:19.709390+00:00
+No material change since the 18:49 UTC refresh.  
+Evening news batch (since 18:49 UTC) returned no articles; filings refresh (22:34 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (4 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-22T00:48:28.580083+00:00
+No material change since the 21 Dec 22:34 UTC refresh.  
+News batch since then returned no articles; filings refresh (00:47 UTC, 22 Dec) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (5 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-22T03:49:26.666852+00:00
+No material change since the 00:48 UTC refresh.  
+News batch since then returned no articles; filings refresh (03:48 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (5 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.

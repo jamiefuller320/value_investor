@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T07:56:36.854332+00:00",
+  "generated_at": "2026-12-22T12:44:14.090566+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
   "repo_docs_base": "https://github.com/jamiefuller320/value_investor/blob/main",
-  "checklist_updated_at": "2026-12-20",
+  "checklist_updated_at": "2026-12-22",
   "counts": {
     "new_info": 5,
-    "unacked": 13,
+    "unacked": 14,
     "acked": 33,
     "automated": 22,
-    "human": 51,
+    "human": 52,
     "dormant": 8
   },
   "dormant_task_ids": [
@@ -40,11 +40,11 @@
       "approval_label": null,
       "analysis": {
         "headline": "3 attention-parked eng tasks",
-        "updated_at": "2026-12-22T07:56:30.530635+00:00",
+        "updated_at": "2026-12-22T10:53:09.159931+00:00",
         "fingerprint": "1658572d5fb22c98",
         "bullets": [
           "Parked tasks: 3 (attention ~3)",
-          "Queue-clearing pause active: False — evaluated 2026-12-22T07:56:22.573304+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-22T10:53:09.159931+00:00",
           "Traffic pause active: False",
           "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
           "eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml",
@@ -395,6 +395,37 @@
       "ack_sufficient": false
     },
     {
+      "id": "adhoc-l760-library-cold-s3-setup",
+      "title": "L760 — library cold store S3 prefix, IAM, lifecycle",
+      "summary": "One-time AWS + verify after L760 PR2 merges (James). Use the existing BACKUP_S3_URI bucket; no new GitHub secrets — extend the backup IAM user policy with docs/ops/aws/library-cold-store-iam-policy.json (prefix ftse-library-cold/ under BACKUP_S3_URI). Add lifecycle per docs/ops/aws/library-cold-store-lifecycle.example.json: ftse-library-cold/objects/ must have no current-object Expiration (content-addressed blobs stay until manifest GC); noncurrent versions 90d and abort incomplete MPU 7d on objects/; 365 days Expiration on ftse-library-cold/monthly/ (see data-backup.md and library-cold-store-s3.md). Confirm GitHub secrets BACKUP_S3_URI, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION still valid. Verify: aws s3 ls on library_cold_uri from docs/ops/library-cold-store-s3.md. Runtime upload wiring ships in later PRs; this gate unblocks them.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/library-cold-store-s3.md",
+      "doc_anchor": "verify-human-after-policy-apply",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/library-cold-store-s3.md#verify-human-after-policy-apply",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "c3c48ba4027d4a00",
+        "bullets": [],
+        "source_keys": []
+      },
+      "ack": {
+        "acked": false,
+        "stale": false,
+        "acked_at": null,
+        "decision": null,
+        "finding_fingerprint": null
+      },
+      "sort_bucket": "unacked",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
       "id": "adhoc-memo-shadow-comparison-blind-review",
       "title": "Rate the shadow-pair memo comparison calibration sample",
       "summary": "Second memo model comparison (L702, owner 2026-11-29): the same blind judge on 24 L703 shadow pairs, with thresholds declared up front (at least 20 complete, grok-4.6 preferred on at least 16 and composer-2.5 on at most 6, calibration sample of at least 6). When ops shows 'Shadow-pair memo model comparison ready for owner calibration', read docs/data/memo_model_comparison_shadow/review.md. Rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie), in ratings.json copied from ratings_template.json. Do not open blind_key.json, results.json, judge_results.json, calibration.json, judgements/ or judge_status.json first. Commit ratings.json to main, then run gh workflow run memo-model-comparison.yml -f action=decide_shadow. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
@@ -688,7 +719,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-12-21T21:59:18.644823+00:00",
+        "updated_at": "2026-12-22T08:49:55.213458+00:00",
         "fingerprint": "b7a26f9bd0a7910e",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
@@ -1933,7 +1964,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-12-21T21:59:18.643754+00:00",
+        "updated_at": "2026-12-22T08:49:55.210173+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",
@@ -2963,5 +2994,6 @@
       "auto_ackable": false,
       "ack_sufficient": false
     }
-  ]
+  ],
+  "path": "docs/data/human_tasks_board.json"
 }

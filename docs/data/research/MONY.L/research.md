@@ -1,6 +1,6 @@
 # MONY Group plc (MONY.L) — Research memo
 
-_Version 4 · Updated 2026-12-20T08:55:21.396511+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-22T11:13:51.843633+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.75
+Confidence: 0.73
 Call63: outperform
-Rationale: Top-end FY EBITDA guidance and partner news strengthen the cash-yield case; filing-aligned £98.1m FCF supports the screen, though neutral timing and prior risk tags still cap conviction.
+Rationale: No new filings or news weaken the case; filing-aligned cash flow still backs the screen, while elevated RSI and wait timing marginally reduce near-term entry appeal versus peers.
 RiskTags: regulatory, competitive, leverage, cyclical
 
 ## Weekly updates
@@ -29,3 +29,8 @@ Filings add routine Total Voting Rights (30 Nov) and PDMR notices; latest substa
 Buy screen is 17 weeks at ~64% composite; filing FCF £98.1m is aligned with screen TTM and ~1.47× statutory cover is unchanged.  
 Since 2 Dec, reported trading/update commentary guides FY adjusted EBITDA to the top end of the £142m–£148m range and cites an OpenAI UK financial-services AI launch partner role.  
 Batch is largely third-party valuation pieces plus routine holdings RNS on 3 Dec; no new filed accounts in the supplied sources.
+
+### 2026-12-22T11:13:51.843633+00:00
+News batch since 20 Dec is empty—no new company RNS or trading updates in the supplied sources.  
+Buy screen is 19 weeks at ~62% composite (sector-relative ~65%); timing is **wait** (RSI ~70) versus neutral on the prior refresh; filing FCF £98.1m and ~1.47× net dividend cover are unchanged.  
+Latest substantive narrative remains top-end FY adjusted EBITDA guidance and the OpenAI UK FS partner mention from the 20 Dec refresh.
