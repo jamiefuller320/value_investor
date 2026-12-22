@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 1 · Updated 2026-12-22T08:40:12.584877+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-22T18:02:15.450155+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,5 +10,11 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.58
 Call63: outperform
-Rationale: Unqualified FY2024/FY2025 consolidated accounts and filing-aligned FY25 FCF (~€1.3bn) support dividend/GARP passes, but filing extracts omit full cash-flow lines and Yahoo TTM FCF is near zero vs ~€2.3bn FY25—partly confirms the buy screen.
+Rationale: FY25 ESEF cash-flow detail and ~€2.3bn annual FCF support cheapness/dividend passes; near-zero TTM FCF and higher FY25 net debt leave the buy case only partly confirmed.
 RiskTags: cyclical, leverage, pension, governance, accounting
+
+## Weekly updates
+
+### 2026-12-22T18:02:15.450155+00:00
+No new CNMV or ESEF disclosures since the morning refresh; news is only technical commentary on price near €87.67.
+Vendor feeds still show FY25 annual FCF ~€2.3bn versus TTM FCF ~€0 on lumpy quarterly cash flows; FY25 net debt ~€2.3bn.

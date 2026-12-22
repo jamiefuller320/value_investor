@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 1 · Updated 2026-12-22T08:29:38.384079+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-22T19:14:09.398274+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,5 +10,12 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.62
 Call63: outperform
-Rationale: FY26 filings show US$9.7bn revenue, US$1,512m group FCF and stronger ecosystem aEBIT; Yahoo FY26 OCF/FCF (~US$1,609m/~US$1,401m) broadly matches, but 1H26 FCF ex-Tencent dividend was only US$59m, so the buy case rests on NAV/buybacks as...
+Rationale: FY26 filings show US$9.7bn revenue and US$1,512m group FCF with stronger ecosystem aEBIT; ex-Tencent 1H26 FCF was only US$59m, so research confirms the buy case mainly on NAV/discount and buybacks, not stand-alone cash.
 RiskTags: governance, leverage, regulatory, competitive, liquidity, other
+
+## Weekly updates
+
+### 2026-12-22T19:14:09.398274+00:00
+No material news in the batch since the earlier 22 Dec structured pass (empty articles).  
+Refreshed filings/Yahoo still show FY26 revenue US$9.7bn, group FCF US$1,512m and 1H26 FCF ex-Tencent US$59m.  
+Yahoo quarterly cashflow remains empty; screen TTM FCF is still unverified versus filing bridges.

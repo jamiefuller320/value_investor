@@ -1,6 +1,6 @@
 # Jack Henry & Associates, Inc. (JKHY) — Research memo
 
-_Version 12 · Updated 2026-12-22T03:49:50.454364+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-22T18:57:48.243979+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Empty post-midnight 22 Dec news and unchanged filings; ~$507m FCF still support the screen buy while Barclays cyber concerns remain uncorroborated in SEC extracts.
+Rationale: Empty 22 Dec afternoon news and unchanged filings; ~$507m FCF still support the screen buy while the 15 Dec Barclays cyber cut remains uncorroborated in SEC extracts.
 RiskTags: competitive, regulatory, litigation
 
 ## Weekly updates
@@ -66,4 +66,9 @@ The 15 Dec Barclays equal-weight cut on community-bank cyber risks remains uncor
 ### 2026-12-22T03:49:50.454364+00:00
 No material change since the 22 Dec 00:48 run: the 03:49 news batch is empty, with no new SEC or operational detail.  
 Filings and screen inputs are unchanged; Q1 FY27 and the ~$507m FCF **buy** signal stand.  
+The 15 Dec Barclays equal-weight cut on community-bank cyber risks remains uncorroborated in SEC extracts.
+
+### 2026-12-22T18:57:48.243979+00:00
+No material change since the 22 Dec 03:49 run: the 18:57 UTC news batch is empty, with no new SEC or operational detail.  
+Filings and screen inputs unchanged; Q1 FY27, FY26 10-K and the ~$507m FCF **buy** signal stand.  
 The 15 Dec Barclays equal-weight cut on community-bank cyber risks remains uncorroborated in SEC extracts.

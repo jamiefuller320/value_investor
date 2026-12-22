@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 58 · Updated 2026-12-22T03:31:49.362615+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-22T18:40:42.234378+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Seeking Alpha’s AI-growth angle and Q3 cash flow still support the screen, but unconfirmed Citi spend cuts and peer AI pressure mildly temper the strong-buy case.
+Rationale: Q3 cash flow and Palo Alto AI-security tie-in support the screen, but Yacktman AI-transition scepticism and unconfirmed Citi outsourcing cuts still mildly temper the strong-buy case.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage, governance
 
 ## Weekly updates
@@ -289,3 +289,8 @@ Citi outsourcing-cut, unconfirmed Capital IQ, illumifin, and green-card themes a
 The 22 Dec 03:31 batch since the 00:29 refresh adds one Seeking Alpha headline framing the AI transition as a growth opportunity—third-party commentary, not in the filing pack.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings unchanged since the 15 Dec 8-K.  
 Citi outsourcing-cut, unconfirmed Capital IQ, illumifin, and green-card themes are otherwise unchanged.
+
+### 2026-12-22T18:40:42.234378+00:00
+The 22 Dec 18:40 batch since 03:31 adds Palo Alto Prisma AIRS integration, Oracle finance agentic-AI headlines, Evercore ISI resumption (terms not in pack), and a Yacktman Q3 letter flagging AI-transition scrutiny.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings unchanged since the 15 Dec 8-K.  
+Citi outsourcing-cut and unconfirmed Capital IQ themes are otherwise unchanged.

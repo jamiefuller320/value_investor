@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 56 · Updated 2026-12-22T04:15:34.138431+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-22T19:26:28.093740+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: medium
 Confidence: 0.60
-Call63: inline
-Rationale: 22 Dec source refresh is news-empty; filed FY25 FCF $3.71bn still far below TTM ~$17.15bn, so FCF-basis and execution overhangs persist—research still weakens the buy case.
+Call63: underperform
+Rationale: New prepayment and post-rally valuation commentary adds cash-conversion noise; filed FY25 FCF $3.71bn still far below TTM ~$17.15bn, so research still weakens the buy case.
 RiskTags: cyclical, regulatory, governance, pension, competitive, liquidity, leverage, customer_concentration, key_person, litigation, accounting
 
 ## Weekly updates
@@ -279,3 +279,8 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and the FCF-
 Incremental news since 22 Dec 01:13 UTC is empty; no new headlines in the supplied pack.  
 04:15 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and the FCF-basis gap from prior updates remain unresolved.
+
+### 2026-12-22T19:26:28.093740+00:00
+22 Dec batch adds Yahoo commentary on ~$46bn customer prepayments, weak owner cash backing and a ~20% six-day rally; Nscale/Anthropic site headlines are peer-adjacent only.
+No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged, with sourced TTM FCF ~$17.15bn still far above annual filed cash flow behind the screen.
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and the FCF-basis gap from prior runs remain unresolved.

@@ -1,6 +1,6 @@
 # United Rentals, Inc. (URI) — Research memo
 
-_Version 56 · Updated 2026-12-22T04:25:35.630907+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-22T19:36:55.636423+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: Research is neutral on the buy: sources still end at the 21 Oct Q3 10-Q; leverage and capex-heavy FCF are unchanged, and the post-refresh news batch is empty.
+Rationale: Research is neutral on the buy: the latest periodic filing remains the 21 Oct Q3 10-Q, with leverage and capex-heavy FCF unchanged and no filing-backed news since the last refresh.
 RiskTags: leverage, cyclical, liquidity, competitive
 
 ## Weekly updates
@@ -280,4 +280,9 @@ No material change to capex-heavy FCF versus the screen buy tension.
 ### 2026-12-22T04:25:35.630907+00:00
 No new SEC filings in sources since the Q3 10-Q filed 21 Oct; debt, cash and capex-heavy free cash flow are unchanged.  
 The news batch since the last refresh (01:24 UTC, 22 Dec) is empty; no operationally material headlines.  
+No material change to capex-heavy FCF versus the screen buy tension.
+
+### 2026-12-22T19:36:55.636423+00:00
+No new SEC filings in sources since the Q3 10-Q filed 21 Oct; Q3 debt, cash and capex-heavy free cash flow are unchanged.  
+Since the last refresh (04:25 UTC, 22 Dec), news is listed-options quote or chart pages plus a TradingView market-cap item—not filing-backed or operationally material.  
 No material change to capex-heavy FCF versus the screen buy tension.

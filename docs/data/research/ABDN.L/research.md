@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 41 · Updated 2026-12-22T02:58:28.872657+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-22T17:58:15.368417+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: outperform
-Rationale: Routine buyback RNS mildly supports the screen buy, but unconfirmed AT1 redemption and absent post-Q3 flows or dividend-cover disclosure leave filings only partly validating the case.
+Rationale: Buyback execution mildly supports the screen buy, but unconfirmed AT1 redemption and no post-Q3 flows or dividend-cover disclosure leave filings only partly validating the case.
 RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
@@ -206,3 +206,8 @@ News batch since 21:41 UTC is empty; the 22 December filings index pull adds no 
 No material change since the 22 December 00:00 UTC structured verdict refresh.  
 News batch since then is empty; the 02:58 UTC filings index adds no substantive company RNS beyond routine third-party notices.  
 £210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; £200m buyback continues and flows or dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-22T17:58:15.368417+00:00
+No material change since the 22 December 02:58 UTC structured verdict refresh.  
+News batch since then is empty; the filings index adds only a routine 22 December Form 8.3 (Rotork)—no trading update or accounts.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.

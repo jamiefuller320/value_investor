@@ -1,16 +1,16 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 45 · Updated 2026-12-22T03:51:08.616243+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-22T18:58:51.835927+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.67
+Confidence: 0.65
 Call63: inline
-Rationale: Empty news; screen FCF now aligns with filing £187m, but leverage, pension and post-amortisation cash flow keep research neutral versus the buy signal.
+Rationale: Research confirms the hold case: FY26 filing FCF £187m and deleveraging help, but pension, leverage and post-amortisation cash drain leave little edge versus buy-tier peers.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -225,4 +225,9 @@ No material change to FY26 trading, leverage or post-amortisation cash flow in s
 ### 2026-12-22T03:51:08.616243+00:00
 22 Dec 03:50 UTC news pull returned no articles since the 00:50 structured refresh.  
 Buy screen unchanged; snapshot still shows filing FCF £187m and Yahoo trailing TTM £168m with no FCF basis overlay.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-22T18:58:51.835927+00:00
+22 Dec 18:58 UTC news pull returned no articles since the 03:51 refresh.  
+Quantitative screen moved to **hold** (deteriorating; cheapness-only pass); filing FCF £187m and Yahoo TTM £168m unchanged, no FCF basis overlay.  
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
