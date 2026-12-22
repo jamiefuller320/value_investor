@@ -105,9 +105,7 @@ def _signal_day_positions(book: dict[str, Any], *, as_of: date) -> set[tuple[str
     return out
 
 
-def _memo_job_signal_day(
-    memo_summary: dict[str, Any] | None, *, as_of: date
-) -> set[tuple[str, str]]:
+def _memo_job_signal_day(memo_summary: dict[str, Any] | None) -> set[tuple[str, str]]:
     if memo_summary is None:
         return set()
     out: set[tuple[str, str]] = set()
@@ -118,9 +116,6 @@ def _memo_job_signal_day(
         ticker = str(row.get("ticker") or "").strip().upper()
         if market and ticker:
             out.add((market, ticker))
-    generated = _as_date(memo_summary.get("generated_at") or memo_summary.get("last_run_at"))
-    if generated == as_of:
-        return out
     return out
 
 
@@ -240,7 +235,7 @@ def resolve_active_cohort(
 
     for market, ticker in _signal_day_positions(book, as_of=day):
         _merge_hot_reason(hot, (market, ticker), REASON_STRATEGY_BOOK_SIGNAL_DAY)
-    for market, ticker in _memo_job_signal_day(memo_summary, as_of=day):
+    for market, ticker in _memo_job_signal_day(memo_summary):
         _merge_hot_reason(hot, (market, ticker), REASON_STRATEGY_BOOK_SIGNAL_DAY)
 
     for ticker in sorted(load_strategy_book_open_tickers(strategy_book_path)):
@@ -335,17 +330,18 @@ def compute_residency_rows(
             continue
 
         if snapshot.fail_safe_git:
-            since = prev.residency_since if prev else _iso_z(moment)
-            reason = prev.reason if prev else REASON_PROMOTED_ACTIVE_COHORT
-            rows.append(
-                LibraryTickerResidency(
-                    market_id=market_id,
-                    ticker=ticker,
-                    residency=RESIDENCY_GIT,
-                    residency_since=since,
-                    reason=reason,
+            if prev:
+                rows.append(prev)
+            else:
+                rows.append(
+                    LibraryTickerResidency(
+                        market_id=market_id,
+                        ticker=ticker,
+                        residency=RESIDENCY_GIT,
+                        residency_since=_iso_z(moment),
+                        reason=REASON_PENDING_DEMOTION_INACTIVE,
+                    )
                 )
-            )
             continue
 
         if prev and prev.residency == RESIDENCY_S3:
@@ -384,9 +380,9 @@ def compute_residency_rows(
             LibraryTickerResidency(
                 market_id=market_id,
                 ticker=ticker,
-                residency=RESIDENCY_S3,
+                residency=RESIDENCY_GIT,
                 residency_since=_iso_z(moment),
-                reason=REASON_DEMOTED_INACTIVE_30D,
+                reason=REASON_PENDING_DEMOTION_INACTIVE,
             )
         )
 

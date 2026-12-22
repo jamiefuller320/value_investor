@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from value_investor.data_backup import sha256_file
 from value_investor.library_remote_manifest import (
+    DEMOTION_HYSTERESIS_DAYS,
     LibraryRemoteManifest,
     LibraryRemoteObject,
     content_addressed_s3_key,
@@ -33,7 +35,24 @@ def test_is_library_cold_rel_path_globs():
     assert not is_library_cold_rel_path("policy.json")
 
 
+def _write_minimal_cohort_fixtures(data_dir: Path) -> None:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    for name in (
+        "decision_input_inventory.json",
+        "library_decision_input_inventory.json",
+        "strategy_book_memo_job.json",
+    ):
+        (data_dir / name).write_text('{"rows": []}', encoding="utf-8")
+    (data_dir / "strategy_book_observe.json").write_text(
+        '{"episodes": [], "events": []}',
+        encoding="utf-8",
+    )
+    (data_dir / "market_status.json").write_text('{"markets": []}', encoding="utf-8")
+
+
 def test_build_and_verify_manifest(tmp_path: Path):
+    repo = tmp_path
+    _write_minimal_cohort_fixtures(repo / "docs" / "data")
     root = tmp_path / "library"
     body = (
         root
@@ -51,10 +70,21 @@ def test_build_and_verify_manifest(tmp_path: Path):
     body.write_text("hello cold store", encoding="utf-8")
     assert iter_cold_library_files(root) == [body]
 
+    t0 = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
+    t1 = t0 + timedelta(days=DEMOTION_HYSTERESIS_DAYS + 1)
+    seed = build_manifest_from_disk(
+        root,
+        repo_root=repo,
+        bucket_prefix="s3://example-bucket/prefix/ftse-library-cold/",
+        now=t0,
+    )
     manifest = build_manifest_from_disk(
         root,
+        repo_root=repo,
+        parent_manifest=seed,
         bucket_prefix="s3://example-bucket/prefix/ftse-library-cold/",
         git_ref_hint="abc1234",
+        now=t1,
     )
     assert manifest.git_ref_hint == "abc1234"
     assert len(manifest.objects) == 1
@@ -124,19 +154,7 @@ def test_cli_build_verify_roundtrip(tmp_path: Path, capsys):
 
     from value_investor.library_remote_manifest_cli import cmd_remote_manifest_build
 
-    data_dir = tmp_path / "docs" / "data"
-    data_dir.mkdir(parents=True)
-    for name in (
-        "decision_input_inventory.json",
-        "library_decision_input_inventory.json",
-        "strategy_book_memo_job.json",
-    ):
-        (data_dir / name).write_text('{"rows": []}', encoding="utf-8")
-    (data_dir / "strategy_book_observe.json").write_text(
-        '{"episodes": [], "events": []}',
-        encoding="utf-8",
-    )
-    (data_dir / "market_status.json").write_text('{"markets": []}', encoding="utf-8")
+    _write_minimal_cohort_fixtures(tmp_path / "docs" / "data")
 
     root = tmp_path / "library"
     root.mkdir()
@@ -145,11 +163,29 @@ def test_cli_build_verify_roundtrip(tmp_path: Path, capsys):
     cold = root / "catalogue_explorer" / "research" / "XYZ" / "payload.json"
     cold.parent.mkdir(parents=True)
     cold.write_text('{"k": 1}', encoding="utf-8")
+    seed_out = tmp_path / "seed_manifest.json"
+    t0 = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
+    t1 = t0 + timedelta(days=DEMOTION_HYSTERESIS_DAYS + 1)
+    seed = build_manifest_from_disk(
+        root,
+        repo_root=tmp_path,
+        bucket_prefix="s3://test/ftse-library-cold/",
+        now=t0,
+    )
+    demoted = build_manifest_from_disk(
+        root,
+        repo_root=tmp_path,
+        parent_manifest=seed,
+        bucket_prefix="s3://test/ftse-library-cold/",
+        now=t1,
+    )
+    seed_out.write_text(json.dumps(demoted.to_dict(), indent=2), encoding="utf-8")
+
     out = tmp_path / "manifest.json"
     args = argparse.Namespace(
         root=root,
         output=out,
-        parent=None,
+        parent=seed_out,
         bucket_prefix="s3://test/ftse-library-cold/",
         repo_root=tmp_path,
         dry_run=False,
