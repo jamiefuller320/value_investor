@@ -14306,6 +14306,14 @@ def _coerced_annual_label_value(year_rows: dict[str, Any], labels: list[str]) ->
         coerced = _coerce_cashflow_metric_number(year_rows.get(label))
         if coerced is not None:
             return coerced
+    from value_investor.research.ingest import _YFINANCE_CASHFLOW_CAMEL_TO_LABEL
+
+    for raw_label, canonical in _YFINANCE_CASHFLOW_CAMEL_TO_LABEL.items():
+        if canonical not in labels:
+            continue
+        coerced = _coerce_cashflow_metric_number(year_rows.get(raw_label))
+        if coerced is not None:
+            return coerced
     return None
 
 
@@ -14894,6 +14902,11 @@ def supplement_company_metrics_cashflow(
 ) -> list[str]:
     """Backfill ``CompanyMetrics`` cash-flow fields from cached ``financials_annual.json``."""
     from value_investor.research.ingest import (
+        CASHFLOW_METRIC_KEYS,
+        apply_cashflow_metrics_fallback,
+        company_metrics_cashflow_field_missing,
+    )
+    from value_investor.research.ingest import (
         supplement_company_metrics_cashflow as _ingest_supplement,
     )
 
@@ -14914,6 +14927,24 @@ def supplement_company_metrics_cashflow(
         output_dir=output_dir,
         sources_dir=sources_dir,
     )
+    still_missing = [
+        key for key in CASHFLOW_METRIC_KEYS if company_metrics_cashflow_field_missing(metrics, key)
+    ]
+    if still_missing and isinstance(payload, dict):
+        metrics_dict = metrics.to_dict() if hasattr(metrics, "to_dict") else dict(metrics)
+        extra = apply_cashflow_metrics_fallback(metrics_dict, payload)
+        if extra:
+            for key in extra:
+                if hasattr(metrics, key):
+                    setattr(metrics, key, metrics_dict[key])
+            source_map = getattr(metrics, "data_sources", None)
+            if isinstance(source_map, dict):
+                for key in extra:
+                    source_map[key] = "yahoo_financials_annual"
+            for key in extra:
+                if key not in filled:
+                    filled.append(key)
+
     reconciled = _reconcile_company_metrics_cashflow_with_filings(
         metrics,
         financials=payload,

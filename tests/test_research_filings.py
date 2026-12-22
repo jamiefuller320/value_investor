@@ -1190,6 +1190,128 @@ def test_eng_20261220_03_fetch_megp_annual_ocf_when_yahoo_info_free_cashflow_is_
     assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
 
 
+def test_eng_20261222_03_fetch_syncs_megp_ocf_from_financials_annual_when_yahoo_empty(
+    tmp_path: Path, monkeypatch
+):
+    """Regression (eng-20261222-03): MEGP-style annual cash-flow JSON backfills fetch when Yahoo is empty."""
+    from types import SimpleNamespace
+
+    from value_investor import fetch as fetch_mod
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_762_000.0,
+                "Free Cash Flow": 25_153_000.0,
+            },
+        },
+        "cashflow_metrics": {
+            "operating_cashflow": 90_762_000.0,
+            "free_cashflow": 25_153_000.0,
+        },
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+
+    class DummyTicker:
+        @property
+        def info(self):
+            return {
+                "longName": "ME Group International plc",
+                "marketCap": 2_000_000,
+                "freeCashflow": 16_963_000.0,
+            }
+
+        @property
+        def fast_info(self):
+            return SimpleNamespace(market_cap=2_000_000)
+
+        @property
+        def balance_sheet(self):
+            return None
+
+        @property
+        def income_stmt(self):
+            return None
+
+        @property
+        def cashflow(self):
+            return None
+
+        financials = pd.DataFrame()
+        quarterly_financials = None
+
+    fetch_mod.fetch_company_metrics._cashflow_fallback_installed = False  # type: ignore[attr-defined]
+    install_fetch_cashflow_fallback()
+
+    with patch.object(fetch_mod.yf, "Ticker", lambda _sym: DummyTicker()):
+        metrics = fetch_mod.fetch_company_metrics("MEGP.L")
+
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
+    assert metrics.data_sources.get("operating_cashflow") == "yahoo_financials_annual"
+    assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
+
+
+def test_eng_20261222_03_camelcase_cash_flow_rows_reconcile_annual_fcf(tmp_path: Path, monkeypatch):
+    """Regression (eng-20261222-03): yfinance camelCase annual rows override quote-summary TTM FCF."""
+    from types import SimpleNamespace
+
+    from value_investor import fetch as fetch_mod
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "OperatingCashFlow": 90_762_000.0,
+                "FreeCashFlow": 25_153_000.0,
+            },
+        },
+        "cashflow_metrics": {},
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+
+    class DummyTicker:
+        @property
+        def info(self):
+            return {"marketCap": 2_000_000, "freeCashflow": 10_000_000.0}
+
+        @property
+        def fast_info(self):
+            return SimpleNamespace(market_cap=2_000_000)
+
+        @property
+        def balance_sheet(self):
+            return None
+
+        @property
+        def income_stmt(self):
+            return None
+
+        @property
+        def cashflow(self):
+            return None
+
+        financials = pd.DataFrame()
+        quarterly_financials = None
+
+    fetch_mod.fetch_company_metrics._cashflow_fallback_installed = False  # type: ignore[attr-defined]
+    install_fetch_cashflow_fallback()
+
+    with patch.object(fetch_mod.yf, "Ticker", lambda _sym: DummyTicker()):
+        metrics = fetch_mod.fetch_company_metrics("MEGP.L")
+
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
+    assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
+
+
 def test_eng_20261220_03_refresh_financials_cashflow_metrics_after_carry_forward():
     """Regression: carried-forward annual OCF must land in ``cashflow_metrics`` for fetch/TTL."""
     new_fetch = {
