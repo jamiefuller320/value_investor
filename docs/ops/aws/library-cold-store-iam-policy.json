@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListBackupBucketPrefixes",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::REPLACE_BUCKET",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "REPLACE_BACKUP_PREFIX",
+            "REPLACE_BACKUP_PREFIX*",
+            "REPLACE_LIBRARY_COLD_PREFIX",
+            "REPLACE_LIBRARY_COLD_PREFIX*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadWriteWeeklyBackupObjects",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:AbortMultipartUpload"],
+      "Resource": [
+        "arn:aws:s3:::REPLACE_BUCKET/REPLACE_BACKUP_PREFIX*"
+      ]
+    },
+    {
+      "Sid": "ReadWriteLibraryColdObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:AbortMultipartUpload"
+      ],
+      "Resource": [
+        "arn:aws:s3:::REPLACE_BUCKET/REPLACE_LIBRARY_COLD_PREFIX*"
+      ]
+    }
+  ]
+}
