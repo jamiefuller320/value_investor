@@ -439,11 +439,60 @@ def test_gap_fill_retry_uk_primary_body_refresh_when_prepare_thin() -> None:
         _gap_fill_retry_uk_primary_body_refresh({"ch_refetch": {}, "body_refetch": {"fetched": 0}})
         is True
     )
-    assert (
-        _gap_fill_retry_uk_primary_body_refresh({"ch_refetch": {}, "body_refetch": {"fetched": 2}})
-        is False
+    assert _gap_fill_retry_uk_primary_body_refresh(
+        {"ch_refetch": {}, "body_refetch": {"fetched": 2}}
+    )
+    assert not _gap_fill_retry_uk_primary_body_refresh(
+        {
+            "ch_refetch": {"fetched": 1},
+            "investegate_refetch": {},
+            "ticker_rns_refetch": {},
+            "body_refetch": {"fetched": 2},
+        }
+    )
+    assert not _gap_fill_retry_uk_primary_body_refresh(
+        {
+            "ch_refetch": {},
+            "body_refetch": {"fetched": 2, "note": "refetch_uk_primary_filing_bodies"},
+        }
     )
     assert _gap_fill_retry_uk_primary_body_refresh({}) is True
+
+
+def test_gap_fill_retry_euro_primary_after_partial_missing_with_mandatory_ir() -> None:
+    """eng-20261222-06 / ec5ef90c826457a0: ATX IR rows must not lose euro ladder on thin missing."""
+    from value_investor.research.overlay_refresh import (
+        _gap_fill_retry_euro_primary_body_refresh,
+        _gap_fill_retry_ir_allowlist_body_refresh,
+    )
+
+    assert _gap_fill_retry_ir_allowlist_body_refresh(
+        {"ir_refetch": {"mandatory": True, "allowlist_count": 2, "fetched": 0}}
+    )
+    assert not _gap_fill_retry_ir_allowlist_body_refresh(
+        {
+            "ir_refetch": {
+                "mandatory": True,
+                "fetched": 2,
+                "note": "refetch_ir_allowlist_filing_bodies",
+            }
+        }
+    )
+    assert _gap_fill_retry_euro_primary_body_refresh(
+        {
+            "body_refetch": {"fetched": 3, "with_body_after": 9},
+            "ir_refetch": {"mandatory": True, "allowlist_count": 2, "fetched": 0},
+        }
+    )
+    assert not _gap_fill_retry_euro_primary_body_refresh(
+        {
+            "body_refetch": {
+                "fetched": 2,
+                "note": "refetch_euro_filings_primary_bodies",
+            },
+            "ir_refetch": {"mandatory": True, "fetched": 0},
+        }
+    )
 
 
 def test_gap_fill_retry_us_exchange_body_refresh_after_partial_prepare() -> None:
@@ -511,6 +560,134 @@ def test_gap_fill_uk_prepare_retries_primary_bodies_when_prepare_thin(
 
     mock_hook_uk_refetch.assert_called_once()  # type: ignore[attr-defined]
     assert pack["uk_primary_body_refresh"]["fetched"] == 3
+    assert pack["body_refetch"]["fetched"] == 3
+
+
+@patch("value_investor.research.gap_fill_sources.refetch_missing_filing_bodies")
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.filings.refetch_uk_primary_filing_bodies")
+@patch("value_investor.research.filings.reconcile_filings_index_body_flags")
+def test_gap_fill_aim_prepare_retries_uk_primary_after_partial_missing_fetch(
+    mock_reconcile: object,
+    mock_hook_uk_refetch: object,
+    mock_yahoo: object,
+    mock_missing: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261222-06 / ec5ef90c826457a0: AIM stalled names need UK ladder after thin missing."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_uk_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_uk_filing_bodies_refresh_hook()
+    mock_missing.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 6,
+    }
+    mock_hook_uk_refetch.return_value = {  # type: ignore[attr-defined]
+        "fetched": 4,
+        "with_body_after": 10,
+        "note": "refetch_uk_primary_filing_bodies",
+        "companies_house": {"fetched": 1},
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "JHD.L"}  # type: ignore[attr-defined]
+    mock_reconcile.return_value = {"reconciled": 1}  # type: ignore[attr-defined]
+
+    stubs = tuple(
+        stub
+        for stub in _stub_gap_fill_refetches()
+        if stub.attribute != "refetch_missing_filing_bodies"  # type: ignore[attr-defined]
+    )
+    patches = stubs + (
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_uk_primary_filing_bodies",
+            return_value={"fetched": 0, "companies_house": {"fetched": 0}},
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="JHD.L",
+            company_name="James Halstead plc",
+            sources_dir=tmp_path,
+            open_questions=["annual report bodies for stalled trace"],
+            market="aim",
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    mock_hook_uk_refetch.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["uk_primary_body_refresh"]["fetched"] == 4
+    assert pack["body_refetch"]["fetched"] == 4
+
+
+@patch("value_investor.research.gap_fill_sources.refetch_missing_filing_bodies")
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.filings.refetch_euro_filings_primary_bodies")
+def test_gap_fill_atx_prepare_retries_euro_when_mandatory_ir_still_thin(
+    mock_euro: object,
+    mock_yahoo: object,
+    mock_missing: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261222-06 / ec5ef90c826457a0: EVN.VI mandatory IR must survive partial missing refetch."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_euro_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_euro_filing_bodies_refresh_hook()
+    mock_missing.return_value = {  # type: ignore[attr-defined]
+        "fetched": 1,
+        "with_body_after": 4,
+    }
+    mock_euro.return_value = {  # type: ignore[attr-defined]
+        "fetched": 3,
+        "with_body_after": 7,
+        "note": "refetch_euro_filings_primary_bodies",
+        "ir_allowlist": {"fetched": 2, "mandatory": True},
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "EVN.VI"}  # type: ignore[attr-defined]
+
+    stubs = tuple(
+        stub
+        for stub in _stub_gap_fill_refetches()
+        if stub.attribute
+        not in {  # type: ignore[attr-defined]
+            "refetch_missing_filing_bodies",
+            "fetch_filings_ir_allowlist",
+            "refetch_ir_allowlist_filing_bodies",
+        }
+    )
+    patches = stubs + (
+        patch(
+            "value_investor.research.gap_fill_sources.fetch_filings_ir_allowlist",
+            return_value=[{"url": "https://evn.at/example.pdf", "source": "ir_allowlist"}],
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_ir_allowlist_filing_bodies",
+            return_value={"fetched": 0, "note": "refetch_ir_allowlist_filing_bodies"},
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="EVN.VI",
+            company_name="EVN Group",
+            sources_dir=tmp_path,
+            open_questions=["statutory Jahresfinanzbericht bodies"],
+            market="euro_depth",
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    mock_euro.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["euro_primary_body_refresh"]["fetched"] == 3
     assert pack["body_refetch"]["fetched"] == 3
 
 

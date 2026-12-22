@@ -71,9 +71,72 @@ def _gap_fill_euro_filing_bodies_eligible(market: str | None, ticker: str) -> bo
 
 def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     """True when gap-closure should deepen UK bodies after a thin ``prepare`` pass."""
+    body = dict(payload.get("body_refetch") or {})
+    note = str(body.get("note") or "")
+    if "refetch_uk_primary_filing_bodies" in note:
+        return False
     if "ch_refetch" not in payload:
+        return int(body.get("fetched") or 0) <= 0
+    ch_fetched = int((payload.get("ch_refetch") or {}).get("fetched") or 0)
+    investegate_fetched = int((payload.get("investegate_refetch") or {}).get("fetched") or 0)
+    ticker_rns_fetched = int((payload.get("ticker_rns_refetch") or {}).get("fetched") or 0)
+    if ch_fetched > 0 or investegate_fetched > 0 or ticker_rns_fetched > 0:
+        return int(body.get("fetched") or 0) <= 0
+    return True
+
+
+def _gap_fill_retry_ir_allowlist_body_refresh(payload: dict[str, Any]) -> bool:
+    """True when mandatory IR allowlist rows still lack bodies after ``prepare``."""
+    ir = dict(payload.get("ir_refetch") or {})
+    if not ir.get("mandatory") and int(ir.get("allowlist_count") or 0) <= 0:
+        return False
+    ir_note = str(ir.get("note") or "")
+    if "refetch_ir_allowlist_filing_bodies" in ir_note and int(ir.get("fetched") or 0) > 0:
+        return False
+    return int(ir.get("fetched") or 0) <= 0
+
+
+def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
+    """True when gap-closure should run euro primary / IR allowlist after ``prepare``.
+
+    A partial ``refetch_missing_filing_bodies`` pass must not skip the euro ladder when
+    mandatory IR URLs (e.g. ATX ``EVN.VI``) or ESEF primary rows are still thin. Finding
+    family ``ec5ef90c826457a0`` (Data pillar stalled name trace).
+    """
+    body = dict(payload.get("body_refetch") or {})
+    note = str(body.get("note") or "")
+    if "refetch_euro_filings_primary_bodies" in note:
+        return False
+    if _gap_fill_retry_ir_allowlist_body_refresh(payload):
         return True
-    return int((payload.get("body_refetch") or {}).get("fetched") or 0) <= 0
+    return int(body.get("fetched") or 0) <= 0
+
+
+def _gap_fill_ir_allowlist_body_refresh(
+    filings_dir: Path,
+    *,
+    ticker: str,
+    company_name: str,
+    sources_dir: Path,
+    max_bodies: int = 20,
+) -> dict[str, Any]:
+    """Mandatory IR allowlist deepen for gap-closure batching (no ingest spray)."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.filings import fetch_filings_ir_allowlist
+
+    allowlist_rows = fetch_filings_ir_allowlist(ticker)
+    if not allowlist_rows:
+        return {}
+    ir_refresh = gap_fill_sources.refetch_ir_allowlist_filing_bodies(
+        filings_dir,
+        ticker,
+        company_name=company_name,
+        max_bodies=max_bodies,
+        sources_dir=sources_dir,
+    )
+    ir_refresh["mandatory"] = True
+    ir_refresh["allowlist_count"] = len(allowlist_rows)
+    return ir_refresh
 
 
 def _gap_fill_retry_us_exchange_body_refresh(payload: dict[str, Any]) -> bool:
@@ -786,6 +849,21 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
             logger.warning("UK primary body gap-fill refresh failed for %s: %s", ticker, exc)
             uk_refresh = {"fetched": 0, "ticker": ticker, "note": str(exc)}
 
+        ir_allowlist_refresh: dict[str, Any] | None = None
+        try:
+            if _gap_fill_retry_ir_allowlist_body_refresh(payload):
+                ir_allowlist_refresh = _gap_fill_ir_allowlist_body_refresh(
+                    filings_dir,
+                    ticker=ticker,
+                    company_name=company_name,
+                    sources_dir=sources_dir,
+                )
+            else:
+                ir_allowlist_refresh = dict(payload.get("ir_refetch") or {})
+        except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
+            logger.warning("UK IR allowlist gap-fill refresh failed for %s: %s", ticker, exc)
+            ir_allowlist_refresh = {"fetched": 0, "ticker": ticker, "note": str(exc)}
+
         yahoo_refresh: dict[str, Any] | None = None
         try:
             from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
@@ -800,9 +878,13 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
 
         payload = dict(payload)
         payload["uk_primary_body_refresh"] = uk_refresh
+        payload["ir_allowlist_body_refresh"] = ir_allowlist_refresh
         payload["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
         if int((uk_refresh or {}).get("fetched") or 0) > 0:
             payload["body_refetch"] = uk_refresh
+        elif int((ir_allowlist_refresh or {}).get("fetched") or 0) > 0:
+            payload["body_refetch"] = ir_allowlist_refresh
+            payload["ir_refetch"] = ir_allowlist_refresh
         payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
 
         map_path = sources_dir / "gap_fill_source_map.json"
@@ -815,10 +897,14 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
             else:
                 source_map = dict(source_map)
             source_map["uk_primary_body_refresh"] = uk_refresh
+            source_map["ir_allowlist_body_refresh"] = ir_allowlist_refresh
             source_map["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
             source_map["inventory"] = payload["inventory"]
             if int((uk_refresh or {}).get("fetched") or 0) > 0:
                 source_map["body_refetch"] = uk_refresh
+            elif int((ir_allowlist_refresh or {}).get("fetched") or 0) > 0:
+                source_map["body_refetch"] = ir_allowlist_refresh
+                source_map["ir_refetch"] = ir_allowlist_refresh
             instructions = str(source_map.get("instructions") or "")
             if "uk_primary_body_refresh" not in instructions:
                 source_map["instructions"] = (
@@ -875,7 +961,7 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
                 refresh_sources_yahoo_cashflow_metrics,
             )
 
-            if _gap_fill_retry_uk_primary_body_refresh(payload):
+            if _gap_fill_retry_euro_primary_body_refresh(payload):
                 euro_refresh = refetch_euro_filings_primary_bodies(
                     filings_dir,
                     ticker=ticker,
