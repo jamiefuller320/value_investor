@@ -13,7 +13,12 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from value_investor.library_remote import library_path_available, read_library_json
+from value_investor.library_remote import (
+    LibraryDataMissError,
+    library_path_available,
+    note_library_data_miss,
+    read_library_json,
+)
 from value_investor.research.document import ResearchDocument
 from value_investor.research.store import ResearchStore
 from value_investor.storage import read_json
@@ -165,6 +170,9 @@ def filing_body_count(research_ticker_dir: Path) -> int:
         return 0
     try:
         payload = _read_library_json_or_disk(idx)
+    except LibraryDataMissError as exc:
+        note_library_data_miss(exc)
+        return 0
     except (OSError, ValueError, TypeError):
         return 0
     if not isinstance(payload, dict):
@@ -389,6 +397,9 @@ def library_rememo_eligible_tickers(
             continue
         try:
             meta = _read_library_json_or_disk(home_dir / "research.json")
+        except LibraryDataMissError as exc:
+            note_library_data_miss(exc)
+            continue
         except (OSError, ValueError, TypeError):
             continue
         if not isinstance(meta, dict):

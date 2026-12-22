@@ -54,6 +54,9 @@ def path_is_library_data(path: Path, *, library_root: Path | None = None) -> boo
 def reset_library_store_for_tests() -> None:
     global _store_singleton
     _store_singleton = None
+    from value_investor.library_remote.miss_log import reset_library_miss_log_for_tests
+
+    reset_library_miss_log_for_tests()
 
 
 def get_library_store() -> LibraryStore:

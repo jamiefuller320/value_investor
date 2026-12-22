@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,7 @@ import pytest
 from value_investor.library_remote import (
     LIBRARY_DATA_MODE_GIT,
     LIBRARY_DATA_MODE_HYBRID,
+    LIBRARY_DATA_MODE_REMOTE,
     InMemoryColdFetcher,
     LibraryDataMissError,
     LibraryStore,
@@ -23,6 +25,7 @@ from value_investor.library_remote_manifest import (
     LibraryRemoteObject,
     new_generation_id,
 )
+from value_investor.research.market_store import filing_body_count
 
 
 @pytest.fixture(autouse=True)
@@ -143,3 +146,32 @@ def test_read_library_json_from_cold(tmp_path: Path, monkeypatch: pytest.MonkeyP
 
     doc = read_library_json(path)
     assert doc["summary"]["with_body"] == 2
+
+
+def test_filing_body_count_swallows_remote_miss_and_logs(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+):
+    caplog.set_level(logging.WARNING, logger="value_investor.library_remote.miss_log")
+
+    library_root = tmp_path / "docs/data/library"
+    ticker_dir = library_root / "markets/m1/screen/research/TICK"
+    rel = "markets/m1/screen/research/TICK/sources/filings/filings_index.json"
+    ticker_dir.mkdir(parents=True)
+    payload = json.dumps({"summary": {"with_body": 5}}).encode("utf-8")
+    manifest = _manifest_for(tmp_path, rel, payload, bucket_prefix="s3://b/cold/")
+    store = LibraryStore(
+        library_root=library_root,
+        mode=LIBRARY_DATA_MODE_REMOTE,
+        manifest=manifest,
+        fetcher=InMemoryColdFetcher(),
+    )
+    import value_investor.library_remote.store as store_mod
+
+    store_mod._store_singleton = store
+    monkeypatch.chdir(tmp_path)
+
+    assert filing_body_count(ticker_dir) == 0
+    assert "library cold read miss" in caplog.text
+    assert rel in caplog.text

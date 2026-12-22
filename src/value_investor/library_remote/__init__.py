@@ -10,6 +10,10 @@ from pathlib import Path
 
 from value_investor.library_remote.errors import LibraryDataMissError
 from value_investor.library_remote.fetcher import InMemoryColdFetcher, LibraryColdFetcher
+from value_investor.library_remote.miss_log import (
+    note_library_data_miss,
+    reset_library_miss_log_for_tests,
+)
 from value_investor.library_remote.store import (
     LIBRARY_DATA_MODE_GIT,
     LIBRARY_DATA_MODE_HYBRID,
@@ -51,6 +55,8 @@ __all__ = [
     "InMemoryColdFetcher",
     "LibraryColdFetcher",
     "LibraryDataMissError",
+    "note_library_data_miss",
+    "reset_library_miss_log_for_tests",
     "LibraryStore",
     "get_library_store",
     "library_data_mode",
