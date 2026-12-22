@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 56 · Updated 2026-12-22T01:21:34.210727+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-22T04:22:46.528922+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.75
 Call63: underperform
-Rationale: Company-confirmed Durant exit and fresh Strong Sell on yield versus finances extend post-Q2 cost discipline; filed −11% sales and reaffirmed FY27 decline still weaken the screen buy case.
+Rationale: Thin 22 Dec commentary repeats Durant exit and Oppenheimer onerous-business warnings only; filed Q2 −11% sales and reaffirmed FY27 decline still weaken the screen buy case.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -281,3 +281,8 @@ Filed Q2 miss, reaffirmed FY27 decline guidance, hiring freeze and Belgian duty/
 Since the 21 Dec evening refresh: thin commentary only; no new SEC filings in the supplied set.  
 Nike confirmed terminating Kevin Durant’s lifetime deal, framed alongside hiring and travel cost controls; headlines repeat the Durant exit.  
 A Seeking Alpha Strong Sell piece stresses dividend yield versus a troubled financial picture; filed Q2 miss and reaffirmed FY27 decline guidance are unchanged in sources.
+
+### 2026-12-22T04:22:46.528922+00:00
+Since the 01:21 refresh, the batch is thin commentary only; no new SEC filings in the supplied set.  
+Headlines repeat Kevin Durant lifetime-deal termination and add an Oppenheimer warning of an increasingly onerous business backdrop.  
+Filed Q2 miss, reaffirmed FY27 decline guidance, hiring freeze and Belgian duty/VAT themes are unchanged in sources.

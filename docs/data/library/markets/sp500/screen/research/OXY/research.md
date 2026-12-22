@@ -1,6 +1,6 @@
 # Occidental Petroleum Corporation (OXY) — Research memo
 
-_Version 11 · Updated 2026-12-22T01:40:03.810564+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-22T04:43:56.099014+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: Filing-led deleveraging still supports the buy screen, but 22 Dec news only restates cyclical low-multiple optics—no new issuer figures to confirm the quantitative signal.
+Rationale: Filing-led deleveraging still supports the buy screen; the later 22 Dec news pull adds nothing new, so cyclical-oil risks neither confirm nor clearly weaken the quantitative signal.
 RiskTags: cyclical, leverage, regulatory, litigation, governance, accounting, other
 
 ## Weekly updates
@@ -60,3 +60,8 @@ Deleveraging, cyclical-oil, and Truist target-cut themes are unchanged versus th
 22 Dec news is again mostly listed-option pages; third-party pieces cite ~6× trailing P/E (skewed by Q1 OxyChem gain) and sector oil cash-flow leverage, with no new OXY figures.  
 No SEC filings since the 4 Dec senior-note tender 8-K; Q3 2026 10-Q remains the latest interim accounts.  
 Deleveraging, cyclical-oil, and Truist target-cut themes are unchanged versus the 19 Dec pass.
+
+### 2026-12-22T04:43:56.099014+00:00
+No material change since the 22 Dec 01:40 UTC pass: `news_batch_20261222_044333` returned no new articles.  
+Q3 2026 10-Q and the 4 Dec senior-note tender 8-K remain the latest filing inputs.  
+Deleveraging, cyclical-oil, and Truist target-cut themes are unchanged.

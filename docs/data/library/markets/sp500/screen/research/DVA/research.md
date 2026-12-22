@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 61 · Updated 2026-12-22T00:33:23.310691+00:00 · Mode: structured_verdict_update_
+_Version 62 · Updated 2026-12-22T03:34:36.133305+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: outperform
-Rationale: On-file FCF still supports accumulate; one senior-care policy headline adds no filings—HHS, leverage, litigation and Berkshire liquidity still temper strong_buy alignment.
+Rationale: Filing-backed FCF still supports accumulate; empty news batch—HHS, leverage, litigation and Berkshire liquidity still temper the strong_buy screen.
 RiskTags: regulatory, leverage, litigation, liquidity
 
 ## Weekly updates
@@ -303,4 +303,9 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 ### 2026-12-22T00:33:23.310691+00:00
 No material change since the 21 December 22:17 UTC refresh.  
 The 00:32 UTC batch adds one Yahoo piece linking Social Security benefit-policy debate to senior-care healthcare names; no new filings.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.
+
+### 2026-12-22T03:34:36.133305+00:00
+No material change since the 22 December 00:33 UTC refresh.  
+The 03:34 UTC news batch adds no articles; the filing pack is unchanged.  
 HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.

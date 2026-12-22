@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 40 · Updated 2026-12-22T00:56:14.105348+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-22T03:58:17.958756+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.56
 Call63: underperform
-Rationale: Filed $122.7B nine-month OCF supports the screen, but unchanged Senate export-control, governance and control-probe overhang in this pull still weakens the strong-buy case.
+Rationale: Filed $122.7B nine-month OCF supports the screen, but Senate-passed export controls and the 10-Q’s control, probe and governance overhang still weaken the strong-buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -197,3 +197,8 @@ Senate-passed export-control and activist governance themes from the prior pull 
 Since the 21 Dec refresh, the batch is almost entirely Yahoo options-quote pages—not company or regulatory news.  
 Press cites Michael Burry reportedly switching to NVDA calls amid a cited ~20% rebound; that is third-party commentary, not a disclosure.  
 No new SEC bodies beyond the 9 Dec 10-Q; nine-month operating cash flow remains $122.7B; export-control and governance themes are unchanged.
+
+### 2026-12-22T03:58:17.958756+00:00
+No material change in this pull: the news batch since 00:56 UTC has no new articles; company or regulatory headlines are absent.
+The 03:57 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q and related 8-Ks; nine-month operating cash flow remains $122.7B on that filing.
+Senate-passed export-control, governance and 10-Q probe themes from the 21 Dec refresh are unchanged.

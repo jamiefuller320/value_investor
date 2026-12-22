@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 56 · Updated 2026-12-22T00:41:47.982346+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-22T03:43:18.770155+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: inline
-Rationale: A lone CNBC technical headline is the only fresh item and no new issuer filings appear, so research stays neutral on the screen buy case.
+Rationale: The news batch since the prior run is empty and issuer filings are unchanged, so research stays neutral on the quantitative buy signal.
 RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
@@ -279,3 +279,8 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 Since the 21 Dec run, one CNBC “Chart Master” technical piece is the only IBM-specific headline; it carries no filing-backed fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-22T03:43:18.770155+00:00
+No material change.
+The 22 Dec news batch has no IBM-specific articles since the 00:41 structured run.
+Filings and Q3 2026 screening snapshot/cash-flow inputs are unchanged (last issuer filing in library: 19 Nov yen-note 8-K).

@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 59 · Updated 2026-12-22T01:22:32.896284+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-22T04:23:40.123698+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -290,4 +290,9 @@ No new SEC filings since the 15 Dec 2026 8-K; Japan/Canada LNP litigation and pa
 ### 2026-12-22T01:22:32.896284+00:00
 No material change since the 21 Dec refresh.  
 The 22 Dec news batch is empty; no Pfizer-specific fundamental news.  
+No new SEC filings since the 15 Dec 2026 8-K; Japan/Canada LNP litigation and patent-cliff themes are unchanged.
+
+### 2026-12-22T04:23:40.123698+00:00
+No material change since the 01:22 refresh.  
+The 04:23 news batch has no articles; no Pfizer-specific fundamental news.  
 No new SEC filings since the 15 Dec 2026 8-K; Japan/Canada LNP litigation and patent-cliff themes are unchanged.

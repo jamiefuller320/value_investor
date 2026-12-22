@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 37 · Updated 2026-12-22T01:23:46.405855+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-22T04:24:57.134959+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.60
 Call63: underperform
-Rationale: Research still weakens hold: zero quant passes and limited FCF-return themes persist; no filings since 14-Dec and empty 22-Dec news add nothing new.
+Rationale: Research still weakens hold: zero quant passes, limited FCF return and Toshiba/Micron headwinds persist; empty 22-Dec news and no filings since 14-Dec add nothing new.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -184,3 +184,8 @@ Screening snapshot unchanged: **hold**, zero quant models passed; on-file FY2026
 No new headlines since the 21-Dec 23:13 UTC refresh; the 22-Dec incremental news batch is empty.  
 Micron-guidance sector pressure, Toshiba HDD-capacity competition, and contract-floor valuation debate from 18–21 Dec are unchanged; no company filings since 14-Dec.  
 Screening snapshot unchanged: hold, zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-22T04:24:57.134959+00:00
+No new headlines since the 22-Dec 01:23 UTC refresh; the incremental news batch is empty.
+Micron-guidance sector pressure, Toshiba HDD-capacity competition and contract-floor valuation debate from 18–21 Dec are unchanged; no company filings since 14-Dec.
+Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF metrics unchanged.

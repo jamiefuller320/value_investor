@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 69 · Updated 2026-12-22T00:34:07.084574+00:00 · Mode: structured_verdict_update_
+_Version 70 · Updated 2026-12-22T03:35:26.913566+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.72
 Call63: underperform
-Rationale: Filed CFO succession adds clarity but no new fundamentals; Q3 leverage, litigation and sell-side caution still weaken the strong buy versus filing-backed economics.
+Rationale: Filed Q3 leverage, trimmed outlook, litigation and sell-side cuts still outweigh screen cheapness; the 21 Dec CFO 8-K clarifies governance only, not fundamentals.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -342,4 +342,9 @@ Q3 leverage, paused buybacks, trimmed outlook, litigation and sell-side caution 
 ### 2026-12-22T00:34:07.084574+00:00
 No new SEC filings since the 21 Dec 8-K (Peter Walker CFO from 18 Jan 2027), already captured at the prior refresh.  
 Incremental news is one Stock Traders Daily technical resistance/support piece with no issuer-specific disclosure.  
+Q3 leverage, paused buybacks, trimmed outlook, litigation and sell-side caution are unchanged.
+
+### 2026-12-22T03:35:26.913566+00:00
+No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
+Incremental news is one Briefs Finance recap of that appointment with no new issuer-specific disclosure.  
 Q3 leverage, paused buybacks, trimmed outlook, litigation and sell-side caution are unchanged.

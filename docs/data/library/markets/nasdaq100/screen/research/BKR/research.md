@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 59 · Updated 2026-12-22T00:22:57.912728+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-22T03:23:23.030033+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -295,4 +295,9 @@ No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture e
 ### 2026-12-22T00:22:57.912728+00:00
 No articles in the 22 Dec 00:22 UTC news batch since the 21 Dec evening refresh.  
 Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture earnings and close timing remain unverified.
+
+### 2026-12-22T03:23:23.030033+00:00
+No BKR articles in the 22 Dec 03:23 UTC news batch since the 00:22 refresh.  
+Strong-buy screen unchanged; Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
 No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture earnings and close timing remain unverified.

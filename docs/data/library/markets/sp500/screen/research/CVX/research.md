@@ -1,6 +1,6 @@
 # Chevron Corporation (CVX) — Research memo
 
-_Version 8 · Updated 2026-12-22T01:33:16.441225+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-22T04:35:22.585767+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: No new filings or press since 21 Dec; research stays neutral on the hold case with cyclical Iraq and crude risks still unresolved in the supplied sources.
+Rationale: Empty news since the early-22 Dec refresh and an unchanged filing set leave research neutral on hold, with cyclical Iraq, leverage and crude volatility still unresolved.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -49,3 +49,8 @@ Coverage is mostly dividend and valuation commentary without new company disclos
 No new SEC filings since the 21 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
 The incremental news batch contains no articles since the prior verdict.  
 No material change versus the 21 Dec Iraq, crude-volatility and disclosure picture.
+
+### 2026-12-22T04:35:22.585767+00:00
+No material change: the 04:34 news batch adds no articles since the 01:33 verdict refresh.  
+SEC filings are unchanged (Q2 and Q3 2026 10-Q set; no newer company disclosure in the supplied pack).  
+The Iraq, crude-volatility and CEO calendar picture from 21 Dec is unchanged.

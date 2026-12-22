@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 73 · Updated 2026-12-22T00:28:36.918374+00:00 · Mode: structured_verdict_update_
+_Version 74 · Updated 2026-12-22T03:30:43.197831+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -359,5 +359,10 @@ Post-earnings soft cRPO guidance, leverage/Braze context and ~$158 support theme
 
 ### 2026-12-22T00:28:36.918374+00:00
 The 22 Dec 00:28 UTC news batch adds no articles since the 21 Dec 22:13 UTC refresh.  
+No new primary filings; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+No material change.
+
+### 2026-12-22T03:30:43.197831+00:00
+The 22 Dec 03:30 UTC news batch adds no articles since the 21 Dec 22:13 UTC refresh.  
 No new primary filings; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 No material change.

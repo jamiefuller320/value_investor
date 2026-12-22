@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 4 · Updated 2026-12-22T00:02:42.051843+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-22T03:00:12.327192+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -29,3 +29,8 @@ No change to the filing versus vendor cash and growth mismatch flagged in the pr
 No headlines in `news_batch_20261222_000058.json` since the 21:44 UTC structured verdict.  
 Financials and ESEF filings re-fetched ~22 Dec 00:00 UTC; FY2025 vendor FCF remains ~€2.3bn while rolling TTM FCF is ~€0.  
 Filing versus vendor cash and growth mismatch unchanged; minor Yahoo PPE/cash-flow row gaps carried forward.
+
+### 2026-12-22T03:00:12.327192+00:00
+No headlines in `news_batch_20261222_025902.json` since the 00:02 UTC verdict.  
+Financials and ESEF re-fetched ~22 Dec 02:59 UTC; FY2025 vendor FCF remains ~€2.3bn while rolling TTM FCF is ~€0.  
+Filing versus vendor cash and growth mismatch unchanged; minor Yahoo EBITDA carry-forward gaps persist.

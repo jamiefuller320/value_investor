@@ -1,6 +1,6 @@
 # Costain Group PLC (COST.L) — Research memo
 
-_Version 23 · Updated 2026-12-22T01:32:17.287344+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-22T04:34:32.508918+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -124,3 +124,8 @@ Buy signal stable at thirty weeks (9/22 models); neutral timing; news is third-p
 No new results or trading update since H1; the filing picture is unchanged.  
 Since 21 December the news batch is empty and filings show no new Costain RNS.  
 Buy signal stable at thirty-one weeks (9/22 models); neutral timing per screen snapshot.
+
+### 2026-12-22T04:34:32.508918+00:00
+No new results or trading update since H1; the filing picture is unchanged.  
+News batch since the prior refresh is empty; no new Costain RNS in the filings index.  
+Buy signal stable at thirty-one weeks (9 models pass); neutral timing per screen snapshot.

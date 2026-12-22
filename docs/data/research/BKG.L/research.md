@@ -1,6 +1,6 @@
 # The Berkeley Group Holdings plc (BKG.L) — Research memo
 
-_Version 15 · Updated 2026-12-22T00:22:13.799670+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-22T03:22:32.755817+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -82,3 +82,8 @@ H1 declines, cut FY27 PBT guidance, June housebuilder litigation and the April l
 ### 2026-12-22T00:22:13.799670+00:00
 No articles in the 22 Dec news batch; no new RNS or filings since the 21 Dec update.
 H1 declines, cut FY27 PBT guidance, June housebuilder litigation and the April land-buy pause are unchanged in supplied sources.
+
+### 2026-12-22T03:22:32.755817+00:00
+No articles in the 22 Dec 03:21 news batch; no new RNS or filings since the 00:22 update.  
+Filed H1 declines, cut FY27 PBT guidance, June housebuilder litigation and the April land-buy pause are unchanged in supplied sources.  
+No material change.

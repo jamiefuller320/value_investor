@@ -1,6 +1,6 @@
 # ASML Holding N.V. (ASML.AS) — Research memo
 
-_Version 21 · Updated 2026-12-22T01:28:58.946048+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-22T04:30:35.841369+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.66
 Call63: underperform
-Rationale: No new news or issuer filings since House export curbs; strong library FCF and earnings, but the regulatory overlay still weakens the quantitative buy case.
+Rationale: Follow-on MATCH Act headlines and EU pushback sustain the export curb overhang; strong library FCF and earnings still weaken the quantitative buy case.
 RiskTags: regulatory, cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -113,4 +113,9 @@ The quantitative **buy** screen is unchanged; the regulatory overlay has tighten
 ### 2026-12-22T01:28:58.946048+00:00
 The 22 Dec batch adds no articles since the 21 Dec 23:21 UTC refresh; export-control headlines in the library are unchanged.  
 No new company filings or revisions in the supplied pack; macro and screening inputs are unchanged.  
+Indexed FCF and quarterly earnings remain strong; the quantitative buy screen is unchanged.
+
+### 2026-12-22T04:30:35.841369+00:00
+Since 01:28 UTC, two headlines reiterate congressional MATCH Act passage, chip-equipment selling pressure, and EU pushback on potential ASML impact.  
+No new issuer filings or revisions in the supplied pack; macro and screening inputs are unchanged.  
 Indexed FCF and quarterly earnings remain strong; the quantitative buy screen is unchanged.

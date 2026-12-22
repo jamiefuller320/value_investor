@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 21 · Updated 2026-12-22T00:40:29.199719+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2026-12-22T03:41:50.279561+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.57
 Call63: outperform
-Rationale: The 00:40 UTC batch adds no Alphabet headlines; unchanged negative TTM FCF and regulatory overhang still leave the buy screen only partly confirmed.
+Rationale: Gemini benchmark commentary mildly supports enterprise AI, but unchanged negative TTM FCF and spend overhang still leave the buy screen only partly confirmed.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -114,3 +114,8 @@ No new Alphabet SEC disclosures in this batch.
 The post-21:25 UTC news batch has no Alphabet-specific headlines (one unrelated ticker article only).  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).  
 No material change.
+
+### 2026-12-22T03:41:50.279561+00:00
+Since 00:40 UTC, Yahoo cites Gemini matching Claude Opus on an AI benchmark at roughly one-third the cost, while still flagging spend as a concern.  
+FinanceFeeds reiterates Helium reviews and the reported ~$396m Army cloud deal already in recent memos—not new SEC disclosures.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).

@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 56 · Updated 2026-12-22T01:25:58.491732+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-22T04:26:45.526009+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.63
 Call63: inline
-Rationale: Buy screen holds, but routine comp headlines, zero quant passes and no filing since 20 Nov leave research only partly supportive of the buy versus nasdaq100 buy-tier peers.
+Rationale: Buy screen holds, but zero quant passes, no filing since 20 Nov and lingering post-Micron cyclical press leave research only partly supportive versus nasdaq100 buy-tier peers.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -280,4 +280,9 @@ No new WDC filing since the 20 Nov 8-K; post-Micron cyclical themes in prior pre
 ### 2026-12-22T01:25:58.491732+00:00
 Monday’s batch is mostly routine dividend-equivalent rights and vesting tax-withholding headlines for executives and directors; summaries add no new fundamentals.
 Q1 FY26 revenue of $4.38bn and TTM FCF ~$4.29bn are unchanged; `models_passed` remain zero.
+No new WDC filing since the 20 Nov 8-K; post-Micron cyclical themes in prior press are unchanged.
+
+### 2026-12-22T04:26:45.526009+00:00
+No material change. The batch since the last refresh contains no new articles.  
+Q1 FY26 revenue of $4.38bn and TTM FCF ~$4.29bn are unchanged; `models_passed` remain zero.  
 No new WDC filing since the 20 Nov 8-K; post-Micron cyclical themes in prior press are unchanged.

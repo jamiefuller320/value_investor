@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 15 · Updated 2026-12-22T00:27:06.548768+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-22T03:28:57.137122+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: inline
-Rationale: Retrospective YTD winner headline adds no filings; unchanged OCF/FCF supports quality, but rich valuation and empty quarterly cash still only partly confirm Hold.
+Rationale: Kalkine YTD leaderboard headline adds no filings; unchanged OCF/FCF supports quality, but rich valuation and empty quarterly cash still only partly confirm Hold.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -82,5 +82,10 @@ Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged
 
 ### 2026-12-22T00:27:06.548768+00:00
 Since the 22:11 UTC refresh, the news batch adds one Proactive headline on Codan as a 2026 ASX 200 YTD winner (145% share move); no new filing text.  
+Yahoo annuals re-fetched 22 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged.
+
+### 2026-12-22T03:28:57.137122+00:00
+Since the 00:27 UTC refresh, the news batch adds one Kalkine headline on Codan heading the year's leaderboard on defence demand; no new filing text.  
 Yahoo annuals re-fetched 22 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged.
