@@ -187,6 +187,30 @@ def test_stopped_run_conclusions_exclude_cancelled() -> None:
     assert "failure" in STOPPED_RUN_CONCLUSIONS
 
 
+def test_cancelled_slot_with_no_later_success_still_overdue(tmp_path: Path) -> None:
+    """Cancelled is not a failure count; last_success age still marks the schedule stale."""
+    last_success_before_cancel = "2026-12-09T06:33:41Z"
+    cancelled_at_slot = "2026-12-09T22:00:10Z"
+    stopped = [_run("cancelled", cancelled_at_slot, 7)]
+    findings, checks = _freshness(
+        tmp_path,
+        last_success=last_success_before_cancel,
+        stopped=stopped,
+        active=[],
+    )
+    # now is 2026-12-10T07:45 — past the 22:00 slot with no success since cancel
+    assert not any(row.title.startswith("Recent workflow failure:") for row in findings)
+    by_title = {row.title: row for row in findings}
+    assert "Workflow overdue: Nightly pack" in by_title
+    row = next(r for r in checks if r["workflow"] == "nightly-pack.yml")
+    assert row["stale"] is True
+    assert row["recent_failures_24h"] == 0
+    assert row["last_success_at"] == _at(
+        last_success_before_cancel.replace("Z", "")
+    ).isoformat()
+    assert _at(cancelled_at_slot) > _at(last_success_before_cancel.replace("Z", ""))
+
+
 def test_in_flight_run_suppresses_the_derived_overdue(tmp_path: Path) -> None:
     findings, _ = _freshness(
         tmp_path,

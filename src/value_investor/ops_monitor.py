@@ -181,8 +181,10 @@ LANE_WORKFLOW_HEALS: dict[str, str] = {
 }
 ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting")
 # Conclusions counted as workflow health failures in workflow_checks (recent / unresolved).
-# Exclude cancelled: superseded concurrency runs and workflow_run trigger drops are benign.
-# Timed-out / startup_failure still count like failure when nothing follows success.
+# Cancelled runs are excluded from these failure counts (superseded concurrency,
+# workflow_run trigger drops). A cancel with no later success does not inflate
+# recent_failures_*; overdue / stale detection still catches that via last_success age.
+# Timed-out and startup_failure count like failure.
 STOPPED_RUN_CONCLUSIONS: frozenset[str] = frozenset(
     {"failure", "timed_out", "startup_failure"}
 )
