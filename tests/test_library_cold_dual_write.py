@@ -8,11 +8,21 @@ from pathlib import Path
 from value_investor.library_cold_dual_write import (
     bucket_and_key,
     ops_finding_from_dual_write_status,
+    probe_marker_body,
+    run_cold_store_s3_probe,
     run_dual_write_sync,
     s3_upload_configured,
     upload_cold_blobs,
 )
 from value_investor.library_remote_manifest_ops import is_library_cold_rel_path
+
+
+class _Body:
+    def __init__(self, data: bytes) -> None:
+        self._data = data
+
+    def read(self) -> bytes:
+        return self._data
 
 
 class FakeS3:
@@ -31,6 +41,23 @@ class FakeS3:
         self.put_calls += 1
         self.objects[(Bucket, Key)] = bytes(Body)
         return {}
+
+    def list_objects_v2(self, *, Bucket: str, Prefix: str, MaxKeys: int = 1) -> dict:
+        keys = [
+            k
+            for (b, k), _ in self.objects.items()
+            if b == Bucket and k.startswith(Prefix)
+        ]
+        keys = sorted(keys)[:MaxKeys]
+        return {
+            "KeyCount": len(keys),
+            "Contents": [{"Key": k} for k in keys],
+        }
+
+    def get_object(self, *, Bucket: str, Key: str) -> dict:
+        if (Bucket, Key) not in self.objects:
+            raise _NotFound()
+        return {"Body": _Body(self.objects[(Bucket, Key)])}
 
 
 class _NotFound(Exception):
@@ -125,6 +152,25 @@ def test_ops_finding_on_upload_failure():
     assert finding is not None
     assert "upload failed" in finding["title"].lower()
     assert "12" in finding["summary"]
+
+
+def test_s3_probe_passes_with_fake_client(monkeypatch):
+    monkeypatch.setenv(
+        "BACKUP_S3_URI",
+        "s3://ftse-value-investor-backups/ftse-value-investor/backups/",
+    )
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    fake = FakeS3()
+    result = run_cold_store_s3_probe(run_id="run-99", client=fake)
+    assert result["ok"]
+    assert len(result["steps"]) == 3
+    assert all(step["ok"] for step in result["steps"])
+    marker_keys = [k for (_, k) in fake.objects if k.endswith("_probe/run-99.txt")]
+    assert len(marker_keys) == 1
+    assert fake.objects[("ftse-value-investor-backups", marker_keys[0])] == probe_marker_body(
+        "run-99"
+    )
 
 
 def test_dual_write_with_fake_client(tmp_path: Path, monkeypatch):

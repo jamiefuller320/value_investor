@@ -40,6 +40,14 @@ class S3HeadPutClient(Protocol):
     def put_object(self, *, Bucket: str, Key: str, Body: bytes) -> dict[str, Any]: ...
 
 
+class S3ProbeClient(Protocol):
+    def list_objects_v2(self, *, Bucket: str, Prefix: str, MaxKeys: int = 1) -> dict[str, Any]: ...
+
+    def put_object(self, *, Bucket: str, Key: str, Body: bytes) -> dict[str, Any]: ...
+
+    def get_object(self, *, Bucket: str, Key: str) -> dict[str, Any]: ...
+
+
 @dataclass(frozen=True)
 class UploadSummary:
     configured: bool
@@ -90,6 +98,124 @@ def bucket_and_key(bucket_prefix: str, manifest_s3_key: str) -> tuple[str, str]:
     rel = str(manifest_s3_key).lstrip("/")
     key = f"{base}/{rel}" if base else rel
     return bucket, key.replace("//", "/")
+
+
+def s3_bucket_and_prefix(uri: str) -> tuple[str, str]:
+    """Return ``(bucket, key_prefix)`` for an ``s3://`` URI (prefix ends with ``/``)."""
+    parsed = urlparse(uri.rstrip("/") + "/")
+    bucket = parsed.netloc
+    base = (parsed.path or "/").lstrip("/")
+    prefix = f"{base}/" if base else ""
+    return bucket, prefix
+
+
+@dataclass(frozen=True)
+class ProbeStepResult:
+    step: str
+    ok: bool
+    detail: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"step": self.step, "ok": self.ok, "detail": self.detail}
+
+
+def probe_marker_body(run_id: str) -> bytes:
+    return f"ftse-library-cold-probe\n{run_id}\n".encode()
+
+
+def run_cold_store_s3_probe(
+    *,
+    run_id: str | None = None,
+    explicit_backup: str | None = None,
+    client: S3ProbeClient | None = None,
+) -> dict[str, Any]:
+    """List cold prefix, write ``_probe/<run_id>.txt``, read it back (no bulk upload)."""
+    rid = str(
+        run_id
+        or os.environ.get("GITHUB_RUN_ID")
+        or datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    ).strip()
+    steps: list[ProbeStepResult] = []
+    configured, reason = s3_upload_configured(explicit_backup)
+    if not configured:
+        steps.append(ProbeStepResult("configure", False, reason or "not configured"))
+        return _probe_result(steps, rid, library_cold_uri(explicit_backup))
+
+    cold_uri = library_cold_uri(explicit_backup)
+    assert cold_uri is not None
+    bucket, prefix = s3_bucket_and_prefix(cold_uri)
+    marker_key = f"{prefix}_probe/{rid}.txt"
+
+    if client is None:
+        import boto3
+
+        client = boto3.client("s3")
+
+    try:
+        listing = client.list_objects_v2(Bucket=bucket, Prefix=prefix, MaxKeys=5)
+        count = int(listing.get("KeyCount") or 0)
+        steps.append(
+            ProbeStepResult(
+                "list_prefix",
+                True,
+                f"list s3://{bucket}/{prefix} ok (KeyCount>={count})",
+            )
+        )
+    except Exception as exc:
+        steps.append(ProbeStepResult("list_prefix", False, str(exc)[:400]))
+        return _probe_result(steps, rid, cold_uri)
+
+    body = probe_marker_body(rid)
+    try:
+        client.put_object(Bucket=bucket, Key=marker_key, Body=body)
+        steps.append(
+            ProbeStepResult(
+                "put_marker",
+                True,
+                f"wrote s3://{bucket}/{marker_key} ({len(body)} bytes)",
+            )
+        )
+    except Exception as exc:
+        steps.append(ProbeStepResult("put_marker", False, str(exc)[:400]))
+        return _probe_result(steps, rid, cold_uri)
+
+    try:
+        response = client.get_object(Bucket=bucket, Key=marker_key)
+        payload = response["Body"].read()
+        ok = payload == body
+        detail = (
+            f"read s3://{bucket}/{marker_key} ({len(payload)} bytes)"
+            if ok
+            else f"read mismatch: expected {len(body)} bytes, got {len(payload)}"
+        )
+        steps.append(ProbeStepResult("get_marker", ok, detail))
+    except Exception as exc:
+        steps.append(ProbeStepResult("get_marker", False, str(exc)[:400]))
+
+    return _probe_result(steps, rid, cold_uri)
+
+
+def _probe_result(
+    steps: list[ProbeStepResult],
+    run_id: str,
+    cold_uri: str | None,
+) -> dict[str, Any]:
+    overall = all(step.ok for step in steps) and bool(steps)
+    return {
+        "probe": True,
+        "run_id": run_id,
+        "cold_uri": cold_uri,
+        "ok": overall,
+        "steps": [step.to_dict() for step in steps],
+    }
+
+
+def print_probe_report(result: dict[str, Any]) -> None:
+    for row in result.get("steps") or []:
+        status = "PASS" if row.get("ok") else "FAIL"
+        print(f"PROBE {row.get('step')}: {status} — {row.get('detail')}")
+    overall = "PASS" if result.get("ok") else "FAIL"
+    print(f"PROBE overall: {overall}")
 
 
 def _object_exists(client: S3HeadPutClient, bucket: str, key: str) -> bool:
@@ -315,7 +441,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST_PATH)
     parser.add_argument("--status", type=Path, default=DEFAULT_STATUS_PATH)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--probe-only",
+        action="store_true",
+        help="S3 IAM probe: list prefix, put/get _probe/<run_id>.txt only",
+    )
     args = parser.parse_args(argv)
+    if args.probe_only:
+        probe = run_cold_store_s3_probe()
+        print_probe_report(probe)
+        return 0 if probe.get("ok") else 1
     outcome = run_dual_write_sync(
         repo_root=args.repo_root,
         library_root=args.library_root,
