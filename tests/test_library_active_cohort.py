@@ -175,16 +175,16 @@ def test_build_preserves_first_seen_and_excludes_hot_objects(tmp_path: Path):
     first = build_manifest_from_disk(lib, repo_root=repo, bucket_prefix="s3://b/p/")
     parent = first
     first_obj = next(
-        obj
-        for obj in first.objects
-        if obj.rel_path.endswith("COLD/sources/filings/bodies/b.txt")
+        obj for obj in first.objects if obj.rel_path.endswith("COLD/sources/filings/bodies/b.txt")
     )
     assert first_obj is not None
     assert not any("HOT" in obj.rel_path for obj in first.objects)
     assert any(row.ticker == "HOT" and row.residency == RESIDENCY_GIT for row in first.residency)
 
     cold_path.write_text("cold bytes v2", encoding="utf-8")
-    second = build_manifest_from_disk(lib, repo_root=repo, parent_manifest=parent, bucket_prefix="s3://b/p/")
+    second = build_manifest_from_disk(
+        lib, repo_root=repo, parent_manifest=parent, bucket_prefix="s3://b/p/"
+    )
     hot_obj_rel = "markets/demo/screen/research/HOT/sources/filings/bodies/a.txt"
     assert not any(obj.rel_path == hot_obj_rel for obj in second.objects)
     cold_obj = next(obj for obj in second.objects if "COLD" in obj.rel_path)

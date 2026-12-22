@@ -164,11 +164,7 @@ def build_manifest_from_disk(
         object_rel_paths=object_rels,
         now=moment,
     )
-    objects = [
-        obj
-        for obj in built_objects
-        if object_allowed_in_manifest(obj.rel_path, residency)
-    ]
+    objects = [obj for obj in built_objects if object_allowed_in_manifest(obj.rel_path, residency)]
     objects.sort(key=lambda row: row.rel_path)
     prefix = str(bucket_prefix or default_bucket_prefix()).strip()
     if not prefix.endswith("/"):

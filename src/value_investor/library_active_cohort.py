@@ -105,7 +105,9 @@ def _signal_day_positions(book: dict[str, Any], *, as_of: date) -> set[tuple[str
     return out
 
 
-def _memo_job_signal_day(memo_summary: dict[str, Any] | None, *, as_of: date) -> set[tuple[str, str]]:
+def _memo_job_signal_day(
+    memo_summary: dict[str, Any] | None, *, as_of: date
+) -> set[tuple[str, str]]:
     if memo_summary is None:
         return set()
     out: set[tuple[str, str]] = set()
