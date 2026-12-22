@@ -1,0 +1,142 @@
+"""Regression tests for strategy-book close refresh (sector gate chart coverage)."""
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+import pandas as pd
+
+from value_investor.price_charts import chart_filename
+from value_investor.strategy_book_prices import (
+    _sector_fetch_sessions,
+    plan_close_refresh,
+    run_close_refresh,
+)
+
+
+def _write(path: Path, payload: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def _short_current_chart(path: Path, *, last: date, days: int = 100) -> None:
+    """Session-current chart that is too short for the sector headwind gate."""
+    dates = [(last - timedelta(days=offset)).isoformat() for offset in range(days - 1, -1, -1)]
+    closes = [10.0 + index * 0.01 for index in range(days)]
+    sma = closes[:]
+    _write(
+        path,
+        {
+            "dates": dates,
+            "closes": closes,
+            "sma50_series": sma,
+            "sma200_series": sma,
+            "volumes": [1] * days,
+            "highs": closes,
+            "lows": closes,
+            "period": "2y",
+            "signal": "hold",
+        },
+    )
+
+
+def test_sector_fetch_sessions_bumps_closes_through_when_gate_history_short(
+    tmp_path: Path,
+) -> None:
+    completed = date(2026, 12, 21)
+    chart = tmp_path / "PEER.IR.json"
+    _short_current_chart(chart, last=completed)
+    closes_through, last_session = _sector_fetch_sessions(
+        chart,
+        completed=completed,
+        closed_at=datetime(2026, 12, 21, 16, 30, tzinfo=UTC),
+        gate_as_of=completed,
+    )
+    assert last_session == completed
+    assert closes_through == completed + timedelta(days=1)
+
+
+def test_run_close_refresh_sector_pool_fetches_gate_short_session_current_chart(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    """Hold peer with current close but short history refetches on apply (iseq20 gap class)."""
+    repo = tmp_path / "repo"
+    data = repo / "docs" / "data"
+    screen = data / "library" / "markets" / "iseq20" / "screen"
+    screen.mkdir(parents=True)
+    completed = date(2026, 12, 21)
+    _write(
+        screen / "latest_summary.json",
+        {"run_at": completed.isoformat()},
+    )
+    (screen / "latest_signals.csv").write_text(
+        "ticker,name,sector,signal\nMIO.IR,Mincon,Industrials,buy\nPEER.IR,Peer,Industrials,hold\n",
+        encoding="utf-8",
+    )
+    _write(data / "latest.json", {"run_at": completed.isoformat(), "reports": []})
+    _write(
+        data / "market_status.json",
+        {"markets": [{"market_id": "iseq20", "is_graduated": True}]},
+    )
+    _write(
+        data / "sector_headwind_gate.json",
+        {
+            "sectors": {
+                "iseq20:Industrials": {
+                    "market": "iseq20",
+                    "sector": "Industrials",
+                    "verdict": "insufficient_data",
+                    "members": ["MIO.IR", "PEER.IR"],
+                    "buy_tier_members": ["MIO.IR"],
+                    "metrics": {
+                        "member_count": 2,
+                        "price_member_count": 1,
+                        "sector_return_126d_member_count": 1,
+                    },
+                    "reasons": [
+                        {
+                            "code": "INSUFFICIENT_CORE_COVERAGE",
+                            "detail": "Missing sufficient price breadth, 126d sector trend",
+                        }
+                    ],
+                }
+            }
+        },
+    )
+    charts = data / "charts"
+    charts.mkdir(parents=True)
+    _short_current_chart(charts / "MIO.IR.json", last=completed)
+    _short_current_chart(charts / "PEER.IR.json", last=completed)
+
+    fetched: list[str] = []
+
+    def fake_fetch(tickers, period="2y", market=None):
+        fetched.extend(tickers)
+        index = pd.bdate_range(end=pd.Timestamp(completed), periods=220)
+        frame = pd.DataFrame(
+            {
+                "Close": [10.0 + i * 0.01 for i in range(220)],
+                "High": [11.0] * 220,
+                "Low": [9.0] * 220,
+                "Volume": [1] * 220,
+            },
+            index=index,
+        )
+        return {ticker: frame for ticker in tickers}
+
+    monkeypatch.setattr("value_investor.technical_analysis.fetch_price_history", fake_fetch)
+
+    now = datetime(2026, 12, 21, 22, 0, tzinfo=UTC)
+    plan = plan_close_refresh(repo_root=repo, now=now, budget=5)
+    iseq = plan["markets"]["iseq20"]
+    assert iseq["sector_pool_due"] >= 1
+    assert "PEER.IR" in iseq["refresh_tickers"]
+
+    run_close_refresh(repo_root=repo, now=now, apply=True, budget=5, pause_seconds=0)
+    assert "PEER.IR" in fetched
+
+    payload = json.loads((charts / chart_filename("PEER.IR")).read_text(encoding="utf-8"))
+    assert len(payload["dates"]) > 126
