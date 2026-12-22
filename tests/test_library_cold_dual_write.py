@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from value_investor.library_cold_dual_write import (
+    apply_manifest_s3_residency_guard,
     bucket_and_key,
     ops_finding_from_dual_write_status,
     probe_marker_body,
@@ -13,7 +14,16 @@ from value_investor.library_cold_dual_write import (
     run_dual_write_sync,
     s3_upload_configured,
     upload_cold_blobs,
+    UploadSummary,
 )
+from value_investor.library_cold_dual_write import manifest_objects_verified_in_s3
+from value_investor.library_remote_manifest import (
+    LibraryRemoteManifest,
+    LibraryRemoteManifestStats,
+    LibraryRemoteObject,
+    new_generation_id,
+)
+from value_investor.library_remote_manifest_ops import build_manifest_from_disk
 from value_investor.library_remote_manifest_ops import is_library_cold_rel_path
 
 
@@ -26,10 +36,11 @@ class _Body:
 
 
 class FakeS3:
-    def __init__(self) -> None:
+    def __init__(self, *, fail_put_keys: frozenset[str] | None = None) -> None:
         self.objects: dict[tuple[str, str], bytes] = {}
         self.put_calls = 0
         self.head_calls = 0
+        self.fail_put_keys = fail_put_keys or frozenset()
 
     def head_object(self, *, Bucket: str, Key: str) -> dict:
         self.head_calls += 1
@@ -39,6 +50,8 @@ class FakeS3:
 
     def put_object(self, *, Bucket: str, Key: str, Body: bytes) -> dict:
         self.put_calls += 1
+        if Key in self.fail_put_keys:
+            raise RuntimeError("put denied")
         self.objects[(Bucket, Key)] = bytes(Body)
         return {}
 
@@ -129,8 +142,120 @@ def test_run_skips_without_aws(monkeypatch, tmp_path: Path):
         status_path=status,
     )
     assert outcome["upload"]["skipped"]
-    assert manifest.is_file()
+    assert outcome.get("manifest_unchanged") is True
+    assert not manifest.is_file()
+    assert status.is_file()
     assert s3_upload_configured() == (False, "BACKUP_S3_URI not set")
+
+
+def test_run_without_aws_leaves_existing_manifest_unchanged(monkeypatch, tmp_path: Path):
+    monkeypatch.delenv("BACKUP_S3_URI", raising=False)
+    repo = tmp_path / "repo"
+    lib = repo / "docs" / "data" / "library"
+    lib.mkdir(parents=True)
+    _minimal_cohort(repo)
+    manifest = repo / "docs/data/library/remote_manifest.json"
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    before = json.dumps(
+        {
+            "schema_version": 1,
+            "store_kind": "s3",
+            "bucket_prefix": "s3://bucket/prefix/ftse-library-cold/",
+            "generation_id": "20260101T000000Z-00000000",
+            "created_at": "2026-01-01T00:00:00Z",
+            "objects": [],
+            "prefixes": [],
+            "residency": [],
+            "stats": {"object_count": 0, "total_bytes": 0},
+        }
+    )
+    manifest.write_text(before, encoding="utf-8")
+    status = repo / "docs/data/library_cold_dual_write.json"
+    outcome = run_dual_write_sync(
+        repo_root=repo,
+        library_root=lib,
+        manifest_path=manifest,
+        status_path=status,
+    )
+    assert outcome["manifest_generation_id"] == "20260101T000000Z-00000000"
+    assert manifest.read_text(encoding="utf-8") == before
+
+
+def test_manifest_excludes_objects_when_upload_fails(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv(
+        "BACKUP_S3_URI",
+        "s3://ftse-value-investor-backups/ftse-value-investor/backups/",
+    )
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    repo = tmp_path / "repo"
+    lib = repo / "docs" / "data" / "library"
+    cold = lib / "catalogue_explorer" / "research" / "Z" / "fail.json"
+    cold.parent.mkdir(parents=True)
+    cold.write_text('{"fail":true}', encoding="utf-8")
+    _minimal_cohort(repo)
+    prefix = "s3://bucket/prefix/ftse-library-cold/"
+    from value_investor.data_backup import sha256_file
+    from value_investor.library_remote_manifest import content_addressed_s3_key
+
+    digest = sha256_file(cold)
+    s3_key = content_addressed_s3_key(digest)
+    _, full_key = bucket_and_key(prefix, s3_key)
+    upload = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=FakeS3(fail_put_keys=frozenset({full_key})),
+    )
+    assert not upload.ok
+    assert s3_key not in upload.confirmed_s3_keys
+    built = build_manifest_from_disk(lib, bucket_prefix=prefix, repo_root=repo)
+    guarded = apply_manifest_s3_residency_guard(built, parent_manifest=None, upload=upload)
+    assert guarded.objects == []
+
+
+def test_manifest_carries_parent_row_when_upload_failed_for_same_bytes():
+    prefix = "s3://bucket/prefix/ftse-library-cold/"
+    rel = "catalogue_explorer/research/P/keep.json"
+    digest = "a" * 64
+    s3_key = f"objects/sha256/{digest[:2]}/{digest}"
+    obj = LibraryRemoteObject(
+        rel_path=rel,
+        sha256=digest,
+        bytes=12,
+        s3_key=s3_key,
+        content_addressed=True,
+        first_seen_at="2026-01-01T00:00:00Z",
+    )
+    parent = LibraryRemoteManifest(
+        bucket_prefix=prefix,
+        generation_id=new_generation_id(),
+        created_at="2026-01-01T00:00:00Z",
+        objects=[obj],
+    )
+    manifest = LibraryRemoteManifest(
+        bucket_prefix=prefix,
+        generation_id=new_generation_id(),
+        created_at="2026-01-02T00:00:00Z",
+        objects=[obj],
+        parent_generation_id=parent.generation_id,
+    )
+    upload = UploadSummary(
+        configured=True,
+        ok=False,
+        skipped=False,
+        reason=None,
+        files_considered=1,
+        keys_uploaded=0,
+        keys_skipped=0,
+        bytes_uploaded=0,
+        errors=("put denied",),
+        confirmed_s3_keys=frozenset(),
+    )
+    kept = manifest_objects_verified_in_s3(
+        manifest, parent_manifest=parent, confirmed_s3_keys=upload.confirmed_s3_keys
+    )
+    assert len(kept) == 1
+    assert kept[0].rel_path == rel
 
 
 def test_ops_finding_on_upload_failure():

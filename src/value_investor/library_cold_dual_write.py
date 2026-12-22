@@ -20,6 +20,9 @@ from value_investor.data_backup import sha256_file
 from value_investor.library_cold_store import backup_s3_uri, library_cold_uri
 from value_investor.library_remote_manifest import (
     DEFAULT_MANIFEST_PATH,
+    LibraryRemoteManifest,
+    LibraryRemoteObject,
+    compute_stats,
     content_addressed_s3_key,
     load_manifest,
 )
@@ -60,6 +63,7 @@ class UploadSummary:
     keys_skipped: int
     bytes_uploaded: int
     errors: tuple[str, ...]
+    confirmed_s3_keys: frozenset[str] = frozenset()
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -72,6 +76,7 @@ class UploadSummary:
             "keys_skipped": self.keys_skipped,
             "bytes_uploaded": self.bytes_uploaded,
             "errors": list(self.errors),
+            "confirmed_s3_keys_count": len(self.confirmed_s3_keys),
         }
 
 
@@ -254,6 +259,7 @@ def upload_cold_blobs(
     keys_skipped = 0
     bytes_uploaded = 0
     seen_keys: set[str] = set()
+    confirmed_manifest_keys: set[str] = set()
     files = iter_cold_library_files(root)
     for path in files:
         try:
@@ -263,17 +269,19 @@ def upload_cold_blobs(
             errors.append(f"{path}: {exc}")
             continue
         bucket, full_key = bucket_and_key(bucket_prefix, s3_key)
-        if full_key in seen_keys:
+        if s3_key in seen_keys:
             continue
-        seen_keys.add(full_key)
+        seen_keys.add(s3_key)
         try:
             if _object_exists(client, bucket, full_key):
                 keys_skipped += 1
+                confirmed_manifest_keys.add(s3_key)
                 continue
             payload = path.read_bytes()
             client.put_object(Bucket=bucket, Key=full_key, Body=payload)
             keys_uploaded += 1
             bytes_uploaded += len(payload)
+            confirmed_manifest_keys.add(s3_key)
         except Exception as exc:
             errors.append(f"{full_key}: {exc}"[:500])
     ok = not errors
@@ -287,7 +295,45 @@ def upload_cold_blobs(
         keys_skipped=keys_skipped,
         bytes_uploaded=bytes_uploaded,
         errors=tuple(errors),
+        confirmed_s3_keys=frozenset(confirmed_manifest_keys),
     )
+
+
+def manifest_objects_verified_in_s3(
+    manifest: LibraryRemoteManifest,
+    *,
+    parent_manifest: LibraryRemoteManifest | None,
+    confirmed_s3_keys: frozenset[str],
+) -> list[LibraryRemoteObject]:
+    """Drop manifest rows that are not confirmed in S3 this run and not carried from parent."""
+    parent_objects = (
+        {obj.rel_path: obj for obj in parent_manifest.objects} if parent_manifest else {}
+    )
+    kept: list[LibraryRemoteObject] = []
+    for obj in manifest.objects:
+        if obj.s3_key in confirmed_s3_keys:
+            kept.append(obj)
+            continue
+        parent_obj = parent_objects.get(obj.rel_path)
+        if parent_obj is not None and parent_obj.sha256 == obj.sha256:
+            kept.append(obj)
+    return kept
+
+
+def apply_manifest_s3_residency_guard(
+    manifest: LibraryRemoteManifest,
+    *,
+    parent_manifest: LibraryRemoteManifest | None,
+    upload: UploadSummary,
+) -> LibraryRemoteManifest:
+    objects = manifest_objects_verified_in_s3(
+        manifest,
+        parent_manifest=parent_manifest,
+        confirmed_s3_keys=upload.confirmed_s3_keys,
+    )
+    manifest.objects = objects
+    manifest.stats = compute_stats(objects)
+    return manifest
 
 
 def record_status(
@@ -344,26 +390,25 @@ def run_dual_write_sync(
             keys_skipped=0,
             bytes_uploaded=0,
             errors=(),
+            confirmed_s3_keys=frozenset(),
         )
-        manifest = build_manifest_from_disk(
-            lib,
-            bucket_prefix=prefix or None,
-            parent_manifest=parent_manifest,
-            git_ref_hint=git_ref_hint(root),
-            repo_root=root,
+        parent_id = parent_manifest.generation_id if parent_manifest else None
+        parent_count = (
+            parent_manifest.stats.object_count
+            if parent_manifest and parent_manifest.stats
+            else (len(parent_manifest.objects) if parent_manifest else 0)
         )
         if not dry_run:
-            manifest_path.parent.mkdir(parents=True, exist_ok=True)
-            write_json(manifest_path, manifest.to_dict(), compact=False)
             record_status(
                 upload=upload,
-                manifest_generation_id=manifest.generation_id,
+                manifest_generation_id=parent_id,
                 status_path=status_path,
             )
         return {
             "upload": upload.to_dict(),
-            "manifest_generation_id": manifest.generation_id,
-            "manifest_object_count": manifest.stats.object_count if manifest.stats else 0,
+            "manifest_generation_id": parent_id,
+            "manifest_object_count": parent_count,
+            "manifest_unchanged": True,
             "dry_run": dry_run,
         }
 
@@ -380,6 +425,11 @@ def run_dual_write_sync(
         git_ref_hint=git_ref_hint(root),
         repo_root=root,
     )
+    manifest = apply_manifest_s3_residency_guard(
+        manifest,
+        parent_manifest=parent_manifest,
+        upload=upload,
+    )
     if not dry_run:
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
         write_json(manifest_path, manifest.to_dict(), compact=False)
@@ -392,6 +442,7 @@ def run_dual_write_sync(
         "upload": upload.to_dict(),
         "manifest_generation_id": manifest.generation_id,
         "manifest_object_count": manifest.stats.object_count if manifest.stats else 0,
+        "manifest_unchanged": False,
         "dry_run": dry_run,
     }
 
