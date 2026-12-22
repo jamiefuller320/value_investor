@@ -139,7 +139,10 @@ def test_ops_monitor_commit_persists_stalled_trace_store(tmp_path: Path):
         "loop_hint_target_ids": ["sector_verdict"],
     }
     _write_json(work / "docs" / "data" / "complete_names_stalled_trace.json", trace_payload)
-    _write_json(work / "docs" / "data" / "ops_status.json", {"run_at": "trace-run", "overall": "warn"})
+    _write_json(
+        work / "docs" / "data" / "ops_status.json",
+        {"run_at": "trace-run", "overall": "warn"},
+    )
 
     result = _run_script(work)
     assert result.returncode == 0, result.stderr
