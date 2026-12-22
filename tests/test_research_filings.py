@@ -6886,6 +6886,158 @@ def test_refetch_missing_filing_bodies_delegates_ch_rows(tmp_path, monkeypatch):
     assert (filings_dir / "bodies" / "ch_row.txt").exists()
 
 
+def test_eng_20261222_01_buy_tier_iwb_pipeline_eligible_aep_pattern(tmp_path: Path):
+    """eng-20261222-01: buy-tier UK name with indexed-without-body gaps queues CH + Investegate."""
+    from value_investor.research.filings import (
+        buy_tier_indexed_without_body_ch_investegate_pipeline_eligible,
+    )
+    from value_investor.storage import write_json
+
+    sources = tmp_path / "sources"
+    filings_dir = sources / "filings"
+    filings_dir.mkdir(parents=True)
+    write_json(
+        sources / "screening_snapshot.json",
+        {"ticker": "AEP.L", "name": "AEP Plantations Plc", "signal": "strong_buy"},
+        compact=True,
+    )
+    write_json(
+        filings_dir / "filings_index.json",
+        {
+            "ticker": "AEP.L",
+            "company_name": "AEP Plantations Plc",
+            "regime": "uk_rns",
+            "filings": [
+                {
+                    "id": "ch1",
+                    "source": "companies_house",
+                    "has_body": True,
+                    "url": "https://document-api.company-information.service.gov.uk/document/a",
+                },
+                {
+                    "id": "gn1",
+                    "source": "google_news_investegate",
+                    "has_body": False,
+                    "url": "https://news.google.com/rss/articles/CBMiabc",
+                    "headline": "Full Year Results",
+                },
+            ],
+            "summary": {"total": 2, "with_body": 1},
+        },
+        compact=True,
+    )
+    assert buy_tier_indexed_without_body_ch_investegate_pipeline_eligible(
+        sources_dir=sources,
+        filings_dir=filings_dir,
+        ticker="AEP.L",
+        regime="uk_rns",
+        company_name="AEP Plantations Plc",
+    )
+
+
+def test_eng_20261222_01_refetch_missing_delegates_buy_tier_to_uk_primary(
+    tmp_path: Path, monkeypatch
+):
+    """eng-20261222-01: gap-fill prep routes buy-tier IWB through CH + Investegate primary pipeline."""
+    sources = tmp_path / "sources"
+    filings_dir = sources / "filings"
+    filings_dir.mkdir(parents=True)
+    from value_investor.storage import write_json
+
+    write_json(
+        sources / "screening_snapshot.json",
+        {"ticker": "ITV.L", "name": "ITV plc", "signal": "buy"},
+        compact=True,
+    )
+    write_json(
+        filings_dir / "filings_index.json",
+        {
+            "ticker": "ITV.L",
+            "company_name": "ITV plc",
+            "regime": "uk_rns",
+            "filings": [{"id": "r1", "has_body": False, "url": "https://example.com/rns"}],
+            "summary": {"total": 1, "with_body": 0},
+        },
+        compact=True,
+    )
+    calls: list[str] = []
+
+    def _uk_primary(*_args, **_kwargs):
+        calls.append("uk_primary")
+        return {
+            "fetched": 1,
+            "with_body_before": 0,
+            "with_body_after": 1,
+            "companies_house": {"fetched": 0},
+            "rns": {"investegate": {"fetched": 1}},
+            "note": "refetch_uk_primary_filing_bodies",
+        }
+
+    monkeypatch.setattr(
+        "value_investor.research.filings.refetch_uk_primary_filing_bodies",
+        _uk_primary,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.filings.refetch_companies_house_filing_bodies",
+        lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("CH-only path must not run")),
+    )
+    result = refetch_missing_filing_bodies(filings_dir, max_bodies=12)
+    assert calls == ["uk_primary"]
+    assert result["note"] == "refetch_missing_filing_bodies_buy_tier_ch_investegate_pipeline"
+    assert result["fetched"] == 1
+
+
+def test_eng_20261222_01_queue_buy_tier_refetch_invokes_ch_pipeline(tmp_path: Path, monkeypatch):
+    """eng-20261222-01: queued refetch runs Companies House leg of UK primary pipeline."""
+    from value_investor.research.filings import queue_buy_tier_ch_investegate_body_refetch
+    from value_investor.storage import write_json
+
+    sources = tmp_path / "sources"
+    filings_dir = sources / "filings"
+    filings_dir.mkdir(parents=True)
+    write_json(
+        sources / "screening_snapshot.json",
+        {"ticker": "AEP.L", "signal": "strong_buy"},
+        compact=True,
+    )
+    write_json(
+        filings_dir / "filings_index.json",
+        {
+            "filings": [
+                {"id": "gap", "source": "companies_house", "has_body": False, "url": "https://ch/x"}
+            ],
+            "summary": {"total": 1, "with_body": 0},
+        },
+        compact=True,
+    )
+    ch_ran = {"value": False}
+
+    def _uk_primary(filings_dir, *, ticker, company_name, max_bodies):
+        ch_ran["value"] = True
+        return {
+            "companies_house": {"attempted": 1, "fetched": 1},
+            "rns": {"investegate": {"attempted": 1, "fetched": 0}},
+            "fetched": 1,
+            "with_body_before": 0,
+            "with_body_after": 1,
+        }
+
+    monkeypatch.setattr(
+        "value_investor.research.filings.refetch_uk_primary_filing_bodies",
+        _uk_primary,
+    )
+    result = queue_buy_tier_ch_investegate_body_refetch(
+        sources_dir=sources,
+        filings_dir=filings_dir,
+        ticker="AEP.L",
+        company_name="AEP Plantations Plc",
+        regime="uk_rns",
+    )
+    assert ch_ran["value"] is True
+    assert result["queued"] is True
+    assert result["note"] == "buy_tier_indexed_without_body_ch_investegate_pipeline"
+
+
 def test_refetch_ticker_rns_api_filing_bodies_megp_prunes_and_downloads(tmp_path, monkeypatch):
     filings_dir = tmp_path / "filings"
     filings_dir.mkdir()
