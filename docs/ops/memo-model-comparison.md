@@ -199,7 +199,7 @@ A headroom stop is retried on a later weekday. A cap stop stays final while the 
 
 The workflow is `memo-model-comparison.yml`:
 
-- **Weekday 10:40 UTC schedule:** runs `generate --apply --if-due`, then `judge --apply --if-due`. Each does nothing once its stage is done or capped, so the pair runs once after merge.
+- **Weekday 10:40 UTC schedule:** runs `generate --apply --if-due`, then `judge --apply --if-due`. Each does nothing once its stage is done or capped, so the pair runs once after merge. **cron-job.org primary** (same minute) dispatches `action=generate` when GitHub's schedule is late or skipped; ops-monitor may also `workflow_dispatch` when the slot is overdue.
 - **Run now:** `gh workflow run memo-model-comparison.yml -f action=generate` (memos, then the judge).
 - **Judge only:** `gh workflow run memo-model-comparison.yml -f action=judge`.
 - **After the owner's calibration ratings:** `gh workflow run memo-model-comparison.yml -f action=decide` writes `decision.json`.

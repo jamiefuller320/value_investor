@@ -170,6 +170,7 @@ AUTO_DISPATCH_OVERDUE_WORKFLOWS: frozenset[str] = frozenset(
         "ci-data-invariants.yml",
         "ci-main-nightly.yml",
         "ingest-loop.yml",
+        "memo-model-comparison.yml",
         "paper-auto.yml",
     }
 )
@@ -504,6 +505,20 @@ def recovery_bundle_in_flight(
     return bool(active_labels), active_labels
 
 
+def workflow_failure_actionable(run: dict[str, Any]) -> bool:
+    """True when a failed run reflects main-path health, not PR workflow validation.
+
+    Pushes that only touch ``.github/workflows/`` on a feature branch can fail with
+    "workflow file issue" before any job starts (see docs/ops/github-actions-flakes.md).
+    Those runs must not count as unresolved production failures on ``main``.
+    """
+    event = str(run.get("event") or "")
+    branch = str(run.get("head_branch") or "")
+    if event == "push" and branch != "main":
+        return False
+    return True
+
+
 def filter_unresolved_workflow_failures(
     failures: list[dict[str, Any]],
     last_success_at: datetime | None,
@@ -551,7 +566,7 @@ def recent_workflow_failures(
             run_at = datetime.fromisoformat(created.replace("Z", "+00:00"))
         except ValueError:
             continue
-        if run_at >= cutoff:
+        if run_at >= cutoff and workflow_failure_actionable(row):
             failures.append(row)
     return failures
 

@@ -305,6 +305,27 @@ def test_import_cron_jobs_dry_run_ops_monitor():
     assert "ops-monitor.yml" in payload["url"]
 
 
+def test_import_cron_jobs_dry_run_memo_model_comparison_weekday():
+    script = Path("scripts/import_cron_jobs.py")
+    proc = subprocess.run(
+        [sys.executable, str(script), "--job", "memo-model-comparison", "--dry-run", "--json"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    rows = json.loads(proc.stdout)
+    assert len(rows) == 1
+    payload = rows[0]["payload"]["job"]
+    assert payload["title"] == "Memo model comparison (weekday)"
+    assert payload["schedule"]["hours"] == [10]
+    assert payload["schedule"]["minutes"] == [40]
+    assert payload["schedule"]["wdays"] == [1, 2, 3, 4, 5]
+    assert "memo-model-comparison.yml" in payload["url"]
+    body = json.loads(payload["extendedData"]["body"])
+    assert body["ref"] == "main"
+    assert body["inputs"]["action"] == "generate"
+
+
 def test_import_cron_jobs_dry_run_project_traffic_weekday():
     script = Path("scripts/import_cron_jobs.py")
     expected = {
