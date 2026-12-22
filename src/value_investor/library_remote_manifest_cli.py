@@ -101,6 +101,60 @@ def register_remote_manifest_commands(
     diff.add_argument("--json", action="store_true")
     diff.set_defaults(func=cmd_remote_manifest_diff)
 
+    sync = rm_sub.add_parser(
+        "dual-write",
+        parents=[common],
+        help="Upload cold blobs to S3 (skip existing) and refresh remote_manifest.json",
+    )
+    sync.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_MANIFEST_PATH,
+        help=f"Manifest path (default: {DEFAULT_MANIFEST_PATH})",
+    )
+    sync.add_argument(
+        "--status",
+        type=Path,
+        default=Path("docs/data/library_cold_dual_write.json"),
+        help="Dual-write status JSON for ops-monitor",
+    )
+    sync.add_argument("--repo-root", type=Path, default=Path.cwd())
+    sync.add_argument(
+        "--bucket-prefix",
+        type=str,
+        default=None,
+        help="s3://…/ftse-library-cold/ URI (default: from BACKUP_S3_URI)",
+    )
+    sync.add_argument("--dry-run", action="store_true")
+    sync.add_argument("--json", action="store_true")
+    sync.set_defaults(func=cmd_remote_manifest_dual_write)
+
+
+def cmd_remote_manifest_dual_write(args: argparse.Namespace) -> int:
+    from value_investor.library_cold_dual_write import run_dual_write_sync
+
+    outcome = run_dual_write_sync(
+        repo_root=args.repo_root,
+        library_root=args.root,
+        manifest_path=args.output,
+        status_path=args.status,
+        bucket_prefix=args.bucket_prefix,
+        dry_run=args.dry_run,
+    )
+    if args.json:
+        print(json.dumps(outcome, indent=2))
+    else:
+        upload = outcome["upload"]
+        print(
+            f"dual-write: ok={upload.get('ok')} skipped={upload.get('skipped')} "
+            f"keys_uploaded={upload.get('keys_uploaded')} bytes={upload.get('bytes_uploaded')} "
+            f"manifest_objects={outcome.get('manifest_object_count')}"
+        )
+        if upload.get("reason"):
+            print(f"skip: {upload['reason']}")
+    upload = outcome["upload"]
+    return 0 if upload.get("ok") else 1
+
 
 def cmd_remote_manifest_build(args: argparse.Namespace) -> int:
     parent = load_manifest(args.parent) if args.parent else None

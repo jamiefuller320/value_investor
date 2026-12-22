@@ -1,0 +1,52 @@
+name: Library cold dual-write
+
+# Upload library cold blobs to S3 (content-addressed, skip existing keys) and
+# commit docs/data/library/remote_manifest.json plus sync status for ops-monitor.
+# Skips cleanly when BACKUP_S3_URI or AWS_* secrets are unset.
+on:
+  schedule:
+    - cron: "45 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: library-cold-dual-write
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Dual-write cold blobs and refresh manifest
+        env:
+          BACKUP_S3_URI: ${{ secrets.BACKUP_S3_URI }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
+        run: python -m value_investor.library_cold_dual_write
+
+      - name: Commit manifest and sync status
+        if: always()
+        timeout-minutes: 15
+        env:
+          COMMIT_MESSAGE: "chore: library cold dual-write manifest [skip ci]"
+          GHA_COMMIT_OWNED: >-
+            docs/data/library/remote_manifest.json
+            docs/data/library_cold_dual_write.json
+          GHA_COMMIT_LABEL: library-cold-dual-write
+        run: bash scripts/gha_commit_artifacts.sh

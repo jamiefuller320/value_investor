@@ -1,0 +1,342 @@
+"""Dual-write library cold blobs to S3 and refresh the committed manifest (L760 PR5).
+
+Uploads content-addressed objects under ``{BACKUP_S3_URI}ftse-library-cold/objects/sha256/…``,
+skips keys that already exist, never deletes. Builds ``remote_manifest.json`` via the active
+cohort resolver. Missing ``BACKUP_S3_URI`` or ``AWS_*`` secrets skip cleanly (exit 0).
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, Protocol
+from urllib.parse import urlparse
+
+from value_investor.data_backup import sha256_file
+from value_investor.library_cold_store import backup_s3_uri, library_cold_uri
+from value_investor.library_remote_manifest import (
+    DEFAULT_MANIFEST_PATH,
+    content_addressed_s3_key,
+    load_manifest,
+)
+from value_investor.library_remote_manifest_ops import (
+    build_manifest_from_disk,
+    git_ref_hint,
+    iter_cold_library_files,
+)
+from value_investor.storage import read_json, write_json
+
+DEFAULT_STATUS_PATH = Path("docs/data/library_cold_dual_write.json")
+SCHEMA_VERSION = 1
+DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
+
+
+class S3HeadPutClient(Protocol):
+    def head_object(self, *, Bucket: str, Key: str) -> dict[str, Any]: ...
+
+    def put_object(self, *, Bucket: str, Key: str, Body: bytes) -> dict[str, Any]: ...
+
+
+@dataclass(frozen=True)
+class UploadSummary:
+    configured: bool
+    ok: bool
+    skipped: bool
+    reason: str | None
+    files_considered: int
+    keys_uploaded: int
+    keys_skipped: int
+    bytes_uploaded: int
+    errors: tuple[str, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "configured": self.configured,
+            "ok": self.ok,
+            "skipped": self.skipped,
+            "reason": self.reason,
+            "files_considered": self.files_considered,
+            "keys_uploaded": self.keys_uploaded,
+            "keys_skipped": self.keys_skipped,
+            "bytes_uploaded": self.bytes_uploaded,
+            "errors": list(self.errors),
+        }
+
+
+def s3_credentials_configured() -> bool:
+    return bool(
+        os.environ.get("AWS_ACCESS_KEY_ID", "").strip()
+        and os.environ.get("AWS_SECRET_ACCESS_KEY", "").strip()
+    )
+
+
+def s3_upload_configured(explicit_backup: str | None = None) -> tuple[bool, str | None]:
+    if backup_s3_uri(explicit_backup) is None:
+        return False, "BACKUP_S3_URI not set"
+    if not s3_credentials_configured():
+        return False, "AWS credentials not configured"
+    if library_cold_uri(explicit_backup) is None:
+        return False, "library cold URI invalid"
+    return True, None
+
+
+def bucket_and_key(bucket_prefix: str, manifest_s3_key: str) -> tuple[str, str]:
+    parsed = urlparse(bucket_prefix.rstrip("/") + "/")
+    bucket = parsed.netloc
+    base = (parsed.path or "/").lstrip("/")
+    rel = str(manifest_s3_key).lstrip("/")
+    key = f"{base}/{rel}" if base else rel
+    return bucket, key.replace("//", "/")
+
+
+def _object_exists(client: S3HeadPutClient, bucket: str, key: str) -> bool:
+    try:
+        client.head_object(Bucket=bucket, Key=key)
+        return True
+    except OSError:
+        raise
+    except Exception as exc:
+        response = getattr(exc, "response", None)
+        if isinstance(response, dict):
+            code = response.get("Error", {}).get("Code")
+            if code in ("404", "NoSuchKey", "NotFound"):
+                return False
+        try:
+            from botocore.exceptions import ClientError
+
+            if isinstance(exc, ClientError):
+                code = exc.response.get("Error", {}).get("Code")
+                if code in ("404", "NoSuchKey", "NotFound"):
+                    return False
+        except ImportError:
+            pass
+        raise
+
+
+def upload_cold_blobs(
+    library_root: Path,
+    *,
+    bucket_prefix: str,
+    client: S3HeadPutClient,
+) -> UploadSummary:
+    """Upload every cold candidate file (content-addressed). Skips existing keys."""
+    root = Path(library_root).resolve()
+    errors: list[str] = []
+    keys_uploaded = 0
+    keys_skipped = 0
+    bytes_uploaded = 0
+    seen_keys: set[str] = set()
+    files = iter_cold_library_files(root)
+    for path in files:
+        try:
+            digest = sha256_file(path)
+            s3_key = content_addressed_s3_key(digest)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{path}: {exc}")
+            continue
+        bucket, full_key = bucket_and_key(bucket_prefix, s3_key)
+        if full_key in seen_keys:
+            continue
+        seen_keys.add(full_key)
+        try:
+            if _object_exists(client, bucket, full_key):
+                keys_skipped += 1
+                continue
+            payload = path.read_bytes()
+            client.put_object(Bucket=bucket, Key=full_key, Body=payload)
+            keys_uploaded += 1
+            bytes_uploaded += len(payload)
+        except Exception as exc:
+            errors.append(f"{full_key}: {exc}"[:500])
+    ok = not errors
+    return UploadSummary(
+        configured=True,
+        ok=ok,
+        skipped=False,
+        reason=None,
+        files_considered=len(files),
+        keys_uploaded=keys_uploaded,
+        keys_skipped=keys_skipped,
+        bytes_uploaded=bytes_uploaded,
+        errors=tuple(errors),
+    )
+
+
+def record_status(
+    *,
+    upload: UploadSummary,
+    manifest_generation_id: str | None,
+    status_path: Path = DEFAULT_STATUS_PATH,
+    run_id: str | None = None,
+) -> dict[str, Any]:
+    path = Path(status_path)
+    previous: dict[str, Any] = {}
+    if path.exists():
+        try:
+            loaded = read_json(path)
+            previous = loaded if isinstance(loaded, dict) else {}
+        except (OSError, ValueError, TypeError):
+            previous = {}
+    now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+    payload = {
+        **previous,
+        "schema_version": SCHEMA_VERSION,
+        "updated_at": now,
+        "run_id": run_id or os.environ.get("GITHUB_RUN_ID") or previous.get("run_id"),
+        "sync": {"at": now, "manifest_generation_id": manifest_generation_id, **upload.to_dict()},
+    }
+    write_json(path, payload, compact=False)
+    return payload
+
+
+def run_dual_write_sync(
+    *,
+    repo_root: Path,
+    library_root: Path | None = None,
+    manifest_path: Path = DEFAULT_MANIFEST_PATH,
+    status_path: Path = DEFAULT_STATUS_PATH,
+    bucket_prefix: str | None = None,
+    client: S3HeadPutClient | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    root = Path(repo_root).resolve()
+    lib = Path(library_root) if library_root is not None else root / DEFAULT_LIBRARY_ROOT
+    prefix = bucket_prefix or library_cold_uri() or ""
+    configured, skip_reason = s3_upload_configured()
+    parent_manifest = load_manifest(manifest_path) if manifest_path.is_file() else None
+
+    if not configured:
+        upload = UploadSummary(
+            configured=False,
+            ok=True,
+            skipped=True,
+            reason=skip_reason,
+            files_considered=0,
+            keys_uploaded=0,
+            keys_skipped=0,
+            bytes_uploaded=0,
+            errors=(),
+        )
+        manifest = build_manifest_from_disk(
+            lib,
+            bucket_prefix=prefix or None,
+            parent_manifest=parent_manifest,
+            git_ref_hint=git_ref_hint(root),
+            repo_root=root,
+        )
+        if not dry_run:
+            manifest_path.parent.mkdir(parents=True, exist_ok=True)
+            write_json(manifest_path, manifest.to_dict(), compact=False)
+            record_status(
+                upload=upload,
+                manifest_generation_id=manifest.generation_id,
+                status_path=status_path,
+            )
+        return {
+            "upload": upload.to_dict(),
+            "manifest_generation_id": manifest.generation_id,
+            "manifest_object_count": manifest.stats.object_count if manifest.stats else 0,
+            "dry_run": dry_run,
+        }
+
+    if client is None:
+        import boto3
+
+        client = boto3.client("s3")
+
+    upload = upload_cold_blobs(lib, bucket_prefix=prefix, client=client)
+    manifest = build_manifest_from_disk(
+        lib,
+        bucket_prefix=prefix,
+        parent_manifest=parent_manifest,
+        git_ref_hint=git_ref_hint(root),
+        repo_root=root,
+    )
+    if not dry_run:
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(manifest_path, manifest.to_dict(), compact=False)
+        record_status(
+            upload=upload,
+            manifest_generation_id=manifest.generation_id,
+            status_path=status_path,
+        )
+    return {
+        "upload": upload.to_dict(),
+        "manifest_generation_id": manifest.generation_id,
+        "manifest_object_count": manifest.stats.object_count if manifest.stats else 0,
+        "dry_run": dry_run,
+    }
+
+
+def load_dual_write_status(status_path: Path = DEFAULT_STATUS_PATH) -> dict[str, Any] | None:
+    path = Path(status_path)
+    if not path.is_file():
+        return None
+    try:
+        payload = read_json(path)
+    except (OSError, ValueError, TypeError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def ops_finding_from_dual_write_status(payload: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Ops-monitor helper: warn when the last dual-write sync failed uploads."""
+    if payload is None:
+        return None
+    sync = payload.get("sync")
+    if not isinstance(sync, dict):
+        return None
+    if sync.get("skipped") and not sync.get("configured"):
+        return None
+    if sync.get("ok"):
+        return None
+    errors = sync.get("errors") or []
+    err_snip = "; ".join(str(e) for e in errors[:3])[:400]
+    uploaded = int(sync.get("bytes_uploaded") or 0)
+    return {
+        "severity": "warn",
+        "category": "data",
+        "title": "Library cold dual-write upload failed",
+        "summary": (
+            f"Last sync uploaded {uploaded} bytes before failure. "
+            f"{err_snip or 'See docs/data/library_cold_dual_write.json'}."
+        ),
+        "auto_fixable": False,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Library cold-store dual-write (S3 + manifest)")
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd())
+    parser.add_argument("--library-root", type=Path, default=None)
+    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST_PATH)
+    parser.add_argument("--status", type=Path, default=DEFAULT_STATUS_PATH)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(argv)
+    outcome = run_dual_write_sync(
+        repo_root=args.repo_root,
+        library_root=args.library_root,
+        manifest_path=args.manifest,
+        status_path=args.status,
+        dry_run=args.dry_run,
+    )
+    upload = outcome["upload"]
+    print(
+        f"sync ok={upload.get('ok')} skipped={upload.get('skipped')} "
+        f"uploaded_keys={upload.get('keys_uploaded')} "
+        f"bytes={upload.get('bytes_uploaded')} "
+        f"manifest_objects={outcome.get('manifest_object_count')}"
+    )
+    if upload.get("skipped"):
+        print(f"skip: {upload.get('reason')}")
+    if upload.get("errors"):
+        for row in upload["errors"][:10]:
+            print(f"error: {row}")
+    return 0 if upload.get("ok") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
