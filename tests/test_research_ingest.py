@@ -792,7 +792,7 @@ def test_reconcile_committed_research_index_merges_enq_l(tmp_path: Path):
 
 
 def test_research_overlay_cohesion_wired_missing_excludes_off_universe(tmp_path: Path):
-    """Off-universe committed verdicts (PINE.L-style) must not count as wired_missing."""
+    """Unindexed off-universe memos still count until merged onto research[] overlay index."""
     from value_investor.research.ingest import research_overlay_cohesion_metrics
     from value_investor.storage import write_json
 
@@ -858,8 +858,115 @@ def test_research_overlay_cohesion_wired_missing_excludes_off_universe(tmp_path:
         committed_root=committed,
     )
     assert metrics["off_universe_committed_count"] == 1
+    assert metrics["wired_missing_committed_verdicts_in_universe"] == 1
+    assert metrics["wired_missing_committed_verdicts"] == 2
+    assert metrics["wired_missing_committed_verdicts_on_reports"] == 2
+
+
+def test_wired_missing_committed_verdicts_reconciled_on_overlay_index(tmp_path: Path):
+    """eng-20261222-04: off-universe PINE/VTY-style memos on research[] must not flag apply-layer gaps."""
+    from value_investor.research.ingest import research_overlay_cohesion_metrics
+    from value_investor.storage import write_json
+
+    data_dir = tmp_path / "data"
+    committed = data_dir / "research"
+    for ticker, verdict in (("PINE.L", "neutral"), ("VTY.L", "caution")):
+        write_json(
+            committed / ticker / "research.json",
+            {"ticker": ticker, "research_verdict": verdict, "version": 1},
+            compact=True,
+        )
+    latest_path = data_dir / "latest.json"
+    write_json(
+        latest_path,
+        {
+            "research": [
+                {"ticker": "PINE.L", "research_verdict": "neutral"},
+                {"ticker": "VTY.L", "research_verdict": "caution"},
+            ],
+            "reports": [
+                {
+                    "ticker": "ENQ.L",
+                    "name": "EnQuest PLC",
+                    "signal": "buy",
+                }
+            ],
+        },
+        compact=True,
+    )
+    write_json(
+        committed / "ENQ.L" / "research.json",
+        {"ticker": "ENQ.L", "research_verdict": "caution", "version": 1},
+        compact=True,
+    )
+
+    metrics = research_overlay_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed,
+    )
+    assert metrics["committed_overlay_index_reconciled"] == ["PINE.L", "VTY.L"]
+    assert metrics["wired_missing_committed_verdicts_on_reports"] == 3
+    assert metrics["wired_missing_committed_verdicts_apply_layer"] == 1
     assert metrics["wired_missing_committed_verdicts"] == 1
     assert metrics["wired_missing_committed_verdicts_in_universe"] == 1
+
+
+@pytest.mark.committed_data
+def test_research_overlay_cohesion_apply_layer_wired_missing_reconciled_in_repo():
+    """CI: PINE.L and VTY.L are off-universe but published on research[] — apply gap must be 0."""
+    from pathlib import Path
+
+    from value_investor.research.ingest import research_overlay_cohesion_metrics
+
+    metrics = research_overlay_cohesion_metrics(data_dir=Path("docs/data"))
+    assert metrics["wired_missing_committed_verdicts_apply_layer"] == 0
+    assert set(metrics["committed_overlay_index_reconciled"]) >= {"PINE.L", "VTY.L"}
+    assert metrics["wired_missing_committed_verdicts_on_reports"] == 2
+
+
+def test_reconcile_committed_overlay_index_merges_off_universe_missing_index(tmp_path: Path):
+    """eng-20261222-04: off-universe committed memo must land on research[] via overlay reconcile."""
+    from value_investor.research.ingest import (
+        reconcile_committed_overlay_index,
+        research_overlay_cohesion_metrics,
+    )
+    from value_investor.storage import read_json, write_json
+
+    data_dir = tmp_path / "data"
+    committed = data_dir / "research" / "PINE.L"
+    committed.mkdir(parents=True)
+    write_json(
+        committed / "research.json",
+        {
+            "ticker": "PINE.L",
+            "name": "Pinewood",
+            "research_verdict": "neutral",
+            "version": 1,
+        },
+        compact=True,
+    )
+    (committed / "research.md").write_text("# Pine\n", encoding="utf-8")
+    latest_path = data_dir / "latest.json"
+    write_json(latest_path, {"research": [], "reports": []}, compact=True)
+
+    before = research_overlay_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed.parent,
+    )
+    assert before["wired_missing_committed_verdicts_apply_layer"] == 1
+
+    result = reconcile_committed_overlay_index(
+        data_dir=data_dir,
+        dest_dir=tmp_path / "docs",
+        latest_path=latest_path,
+        committed_root=committed.parent,
+    )
+    assert result["reconciled"] == ["PINE.L"]
+    assert result["wired_missing_committed_verdicts_apply_layer"] == 0
+    entry = read_json(latest_path)["research"][0]
+    assert entry["research_verdict"] == "neutral"
 
 
 def test_reconcile_committed_research_publish_indexes_all_missing_verdicts(tmp_path: Path):
