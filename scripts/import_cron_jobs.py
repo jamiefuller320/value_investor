@@ -310,6 +310,15 @@ def _job_specs() -> list[CronJobSpec]:
         ),
         *_near_close_specs(),
         CronJobSpec(
+            key="memo-model-comparison",
+            title="Memo model comparison (weekday)",
+            workflow="memo-model-comparison.yml",
+            body={"ref": REF, "inputs": {"action": "generate"}},
+            hours=[10],
+            minutes=[40],
+            wdays=[1, 2, 3, 4, 5],
+        ),
+        CronJobSpec(
             key="project-traffic-midday",
             title="FTSE project traffic (weekday midday)",
             workflow="project-traffic.yml",

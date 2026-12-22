@@ -28,6 +28,8 @@ from value_investor.ops_monitor import (
     check_workflow_freshness,
     draft_ops_engineering_tasks,
     filter_unresolved_workflow_failures,
+    recent_workflow_failures,
+    workflow_failure_actionable,
     findings_needing_investigation,
     format_ops_monitor_html,
     format_ops_monitor_text,
@@ -93,6 +95,42 @@ def test_check_workflow_freshness_dashboard_bridge_one_hour_weekday():
     ]
     unresolved = filter_unresolved_workflow_failures(failures, success_at)
     assert [row["id"] for row in unresolved] == [2]
+
+
+def test_workflow_failure_actionable_ignores_pr_push_validation() -> None:
+    assert workflow_failure_actionable({"event": "schedule", "head_branch": "main"}) is True
+    assert workflow_failure_actionable({"event": "push", "head_branch": "main"}) is True
+    assert (
+        workflow_failure_actionable(
+            {"event": "push", "head_branch": "cursor/github-storage-ci-wins-e248"}
+        )
+        is False
+    )
+
+
+def test_recent_workflow_failures_skips_non_main_push_runs() -> None:
+    now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    runs = {
+        "workflow_runs": [
+            {
+                "id": 1,
+                "conclusion": "failure",
+                "created_at": now,
+                "event": "push",
+                "head_branch": "cursor/feature",
+            },
+            {
+                "id": 2,
+                "conclusion": "failure",
+                "created_at": now,
+                "event": "push",
+                "head_branch": "main",
+            },
+        ]
+    }
+    with patch("value_investor.ops_monitor.github_api_get", return_value=runs):
+        stopped = recent_workflow_failures("x.yml", repo="o/r", token="t")
+    assert [row["id"] for row in stopped] == [2]
 
 
 def test_check_workflow_freshness_ignores_resolved_failures():
