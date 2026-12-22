@@ -107,7 +107,15 @@ def test_cancelled_and_timed_out_runs_count_only_when_asked() -> None:
             "x.yml", repo="o/r", token="t", conclusions=STOPPED_RUN_CONCLUSIONS
         )
         assert "status=completed" in api.call_args.args[0]
-    assert [row["id"] for row in stopped] == [1, 2, 4]
+    assert [row["id"] for row in stopped] == [2, 4]
+    with patch("value_investor.ops_monitor.github_api_get", return_value=runs):
+        stopped_ids = {
+            row["id"]
+            for row in recent_workflow_failures(
+                "x.yml", repo="o/r", token="t", conclusions=STOPPED_RUN_CONCLUSIONS
+            )
+        }
+    assert 1 not in stopped_ids  # cancelled excluded from workflow_checks counts
     with patch("value_investor.ops_monitor.github_api_get", return_value=runs) as api:
         default = recent_workflow_failures("x.yml", repo="o/r", token="t")
         assert "status=failure" in api.call_args.args[0]
@@ -134,7 +142,8 @@ def _freshness(tmp_path: Path, *, last_success: str, stopped: list[dict], active
 
     def failures(workflow, **kwargs):
         assert kwargs.get("conclusions") == STOPPED_RUN_CONCLUSIONS
-        return stopped if workflow == "nightly-pack.yml" else []
+        raw = stopped if workflow == "nightly-pack.yml" else []
+        return [row for row in raw if str(row.get("conclusion") or "") in STOPPED_RUN_CONCLUSIONS]
 
     with (
         patch("value_investor.ops_monitor.MONITORED_WORKFLOWS", ()),
@@ -161,12 +170,39 @@ def test_unlisted_scheduled_workflow_raises_overdue_and_cancelled(tmp_path: Path
     assert overdue.severity == "warn"
     assert "2026-12-09 22:00 UTC" in overdue.summary
     assert "cron-job.org" in overdue.summary
-    failed = by_title["Recent workflow failure: Nightly pack"]
-    assert "cancelled" in failed.summary
+    assert "Recent workflow failure: Nightly pack" not in by_title
     rows = {row["workflow"]: row for row in checks}
     assert set(rows) == {"nightly-pack.yml", "ops-monitor.yml"}
     assert rows["nightly-pack.yml"]["source"] == "schedule"
     assert rows["nightly-pack.yml"]["stale"] is True
+    assert rows["nightly-pack.yml"]["recent_failures_24h"] == 0
+
+
+def test_stopped_run_conclusions_exclude_cancelled() -> None:
+    assert "cancelled" not in STOPPED_RUN_CONCLUSIONS
+    assert "failure" in STOPPED_RUN_CONCLUSIONS
+
+
+def test_cancelled_slot_with_no_later_success_still_overdue(tmp_path: Path) -> None:
+    """Cancelled is not a failure count; last_success age still marks the schedule stale."""
+    last_success_before_cancel = "2026-12-09T06:33:41Z"
+    cancelled_at_slot = "2026-12-09T22:00:10Z"
+    stopped = [_run("cancelled", cancelled_at_slot, 7)]
+    findings, checks = _freshness(
+        tmp_path,
+        last_success=last_success_before_cancel,
+        stopped=stopped,
+        active=[],
+    )
+    # now is 2026-12-10T07:45 — past the 22:00 slot with no success since cancel
+    assert not any(row.title.startswith("Recent workflow failure:") for row in findings)
+    by_title = {row.title: row for row in findings}
+    assert "Workflow overdue: Nightly pack" in by_title
+    row = next(r for r in checks if r["workflow"] == "nightly-pack.yml")
+    assert row["stale"] is True
+    assert row["recent_failures_24h"] == 0
+    assert row["last_success_at"] == _at(last_success_before_cancel.replace("Z", "")).isoformat()
+    assert _at(cancelled_at_slot) > _at(last_success_before_cancel.replace("Z", ""))
 
 
 def test_in_flight_run_suppresses_the_derived_overdue(tmp_path: Path) -> None:

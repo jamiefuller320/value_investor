@@ -181,10 +181,12 @@ LANE_WORKFLOW_HEALS: dict[str, str] = {
     "Universe archive pack bottleneck review stale": "universe-filing-archive-pack.yml",
 }
 ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting")
-# A cancelled or timed-out run stops as silently as a failure when nothing follows it.
-STOPPED_RUN_CONCLUSIONS: frozenset[str] = frozenset(
-    {"failure", "cancelled", "timed_out", "startup_failure"}
-)
+# Conclusions counted as workflow health failures in workflow_checks (recent / unresolved).
+# Cancelled runs are excluded from these failure counts (superseded concurrency,
+# workflow_run trigger drops). A cancel with no later success does not inflate
+# recent_failures_*; overdue / stale detection still catches that via last_success age.
+# Timed-out and startup_failure count like failure.
+STOPPED_RUN_CONCLUSIONS: frozenset[str] = frozenset({"failure", "timed_out", "startup_failure"})
 
 # Earliest UTC (hour, minute) when a workflow overdue finding is actionable on a
 # scheduled day. Before this wall-clock time, morning ops email is deferred so
