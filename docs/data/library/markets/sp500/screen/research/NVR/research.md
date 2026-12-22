@@ -1,6 +1,6 @@
 # NVR, Inc. (NVR) — Research memo
 
-_Version 10 · Updated 2026-12-21T22:42:03.123040+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-22T00:56:55.475858+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -57,3 +57,8 @@ On-file Q3 orders, margin and nine-month earnings trends still dominate; screen 
 No new SEC filings since the 4 Nov Q3 10-Q; EDGAR re-fetch on 21 Dec (22:41 UTC) is unchanged.  
 News since the prior verdict is one secondary headline only—a reported director gift of 70 shares; not material for fundamentals.  
 On-file Q3 orders, margin and nine-month earnings trends still dominate; screen **buy** signal unchanged.
+
+### 2026-12-22T00:56:55.475858+00:00
+No new SEC filings since the 4 Nov Q3 10-Q; EDGAR re-fetch on 22 Dec is unchanged.  
+News batch since the prior verdict is empty; no issuer disclosures.  
+On-file Q3 orders, margin and nine-month earnings trends still dominate; screen buy signal unchanged.

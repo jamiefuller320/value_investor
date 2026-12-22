@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 15 · Updated 2026-12-21T22:54:49.996578+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-22T01:07:36.183530+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.58
 Call63: underperform
-Rationale: FY26 OCF/FCF still fit strong buy, but zero quality families, sliding NAND, Wells Fargo $100 target and half FY27 off contract weaken the case—no new SNDK filing.
+Rationale: FY26 OCF/FCF still fit strong buy, but zero quality families and thin 22 Dec news do not offset NAND-cycle and contract-coverage risks—no new SNDK filing.
 RiskTags: cyclical, competitive, governance, customer_concentration, regulatory, other
 
 ## Weekly updates
@@ -84,3 +84,8 @@ Dip-buy commentary in the batch does not resolve cyclical or quality gaps in the
 22:54 refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
 Since the 19:14 verdict, news adds Wells Fargo’s $100 target with sliding NAND, reported ~half FY27 output off long-term contracts, and continued share weakness—offset by bull “double by 2027” commentary—no SNDK filing or guidance.  
 Contract-coverage and cyclical risks remain unresolved in the files.
+
+### 2026-12-22T01:07:36.183530+00:00
+22 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 22:54 verdict, news adds reported exec share tax withholding and undervaluation press citing long-term supply contracts—no SNDK filing or guidance.  
+Cyclical, contract-coverage and quality gaps remain unresolved in the files.

@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 55 · Updated 2026-12-21T22:07:00.996028+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-22T00:22:26.494787+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Two post-18:21 headlines repeat dip/AI-disintermediation themes plus minor OpenTable marketing; no new filing bodies—research still confirms filing-backed FCF and the buy screen.
+Rationale: Empty post-verdict news and unchanged filing index; memo-backed FCF and screen cheapness still align with the buy signal, with known cyclical, competitive, regulatory and leverage risks unchanged.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -276,3 +276,8 @@ Filing-backed fundamentals and the buy screen are unchanged.
 Since the 18:21 UTC verdict, two items cover an OpenTable U.S. dining gift-card launch and a Yahoo dip piece (~28% one-year lag vs the S&P, AI/search versus Genius loyalty).  
 EDGAR re-fetch at 22:06 UTC still shows 23 filings and 22 bodies with no new extracts.  
 Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-22T00:22:26.494787+00:00
+No articles in the 00:22 UTC news batch since the 21 Dec 22:07 UTC verdict.  
+EDGAR re-fetch at 00:22 UTC still shows 23 filings and 22 bodies with no new extracts.  
+No material change.

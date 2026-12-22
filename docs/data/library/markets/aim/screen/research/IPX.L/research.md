@@ -1,6 +1,6 @@
 # Impax Asset Management Group Plc (IPX.L) — Research memo
 
-_Version 18 · Updated 2026-12-21T23:28:40.338638+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-22T01:36:18.558003+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.78
 Call63: underperform
-Rationale: Research still weakens the buy case: no new disclosures since 18 Dec; FY26 £7.8bn outflows and weak TTM cash conflict with the screen’s prior-year FCF/yield tilt.
+Rationale: Research still weakens the buy case: empty 22 Dec news and unchanged FY26 £7.8bn outflows plus weak TTM cash versus the screen’s prior-year FCF/yield tilt.
 RiskTags: cyclical, competitive, customer_concentration, key_person
 
 ## Weekly updates
@@ -98,4 +98,9 @@ The strong-buy screen still leans on prior-year FCF/yield while pack TTM operati
 ### 2026-12-21T23:28:40.338638+00:00
 No material change: the 21 Dec news batch since the 18 Dec refresh is an options listing and wrong-ticker (IperionX) noise with no Impax primary items.  
 Filings re-fetched at 23:28 are unchanged in substance: binding FY26 results remain £20.0bn AUM, £7.8bn net outflows and 6.7p total dividend.  
+The buy screen still leans on prior-year FCF/yield while pack TTM operating cash (~£17.6m) remains well below FY25 levels.
+
+### 2026-12-22T01:36:18.558003+00:00
+No material change: the 22 Dec news batch since the 21 Dec refresh is empty with no Impax primary items.  
+Filings re-fetched at 01:35 are unchanged in substance: binding FY26 results remain £20.0bn AUM, £7.8bn net outflows and 6.7p total dividend.  
 The buy screen still leans on prior-year FCF/yield while pack TTM operating cash (~£17.6m) remains well below FY25 levels.

@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 3 · Updated 2026-12-21T22:50:15.380827+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-22T01:03:33.878849+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -24,3 +24,8 @@ Screen conviction is 0.66 with zero model passes; H1 ex-Tencent FCF remains $59m
 No material change: the 21 Dec evening news batch added no articles since the prior verdict.  
 Filings refresh unchanged—FY26 filing group FCF $1,512m, Yahoo OCF $1,609m; quarterly cash flow still empty.  
 Buy screen conviction 0.66, zero model passes; H1 ex-Tencent FCF $59m per interim filing.
+
+### 2026-12-22T01:03:33.878849+00:00
+No material change: the 22 Dec news batch added no articles since the 21 Dec evening verdict.
+Sources refresh (22 Dec) leaves FY26 filing group FCF at $1,512m and Yahoo OCF $1,609m / FCF $1,401m; quarterly cash flow still empty.
+Buy screen conviction 0.66, zero model passes; H1 ex-Tencent free cash flow remains $59m per the interim filing.

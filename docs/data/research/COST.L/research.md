@@ -1,6 +1,6 @@
 # Costain Group PLC (COST.L) — Research memo
 
-_Version 22 · Updated 2026-12-21T23:24:12.445939+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-22T01:32:17.287344+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Research confirms the buy on unchanged H1 evidence; 18 Dec £25m buyback details reinforce capital returns but not earnings; stable 30-week buy (9/22), neutral timing.
+Rationale: Research confirms the buy on unchanged H1 evidence; no new disclosures since 18 Dec buyback; stable 31-week buy (9/22), neutral timing.
 RiskTags: cyclical, regulatory, pension, competitive, customer_concentration, other
 
 ## Weekly updates
@@ -119,3 +119,8 @@ Buy signal stable at twenty-nine weeks (9/22 models); neutral timing per screen 
 No new results or trading update since H1; the filing picture is unchanged.  
 18 December RNS sets out a £25m on-market share buyback from January 2027; 17–18 December holdings disclosures are routine.  
 Buy signal stable at thirty weeks (9/22 models); neutral timing; news is third-party Kalkine commentary only.
+
+### 2026-12-22T01:32:17.287344+00:00
+No new results or trading update since H1; the filing picture is unchanged.  
+Since 21 December the news batch is empty and filings show no new Costain RNS.  
+Buy signal stable at thirty-one weeks (9/22 models); neutral timing per screen snapshot.

@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 58 · Updated 2026-12-21T22:07:30.504876+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-22T00:22:57.912728+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: Screen metrics (~$8.0bn Q3 revenue, ~$3.2bn TTM FCF) still support strong buy; duplicate Rio Grande LNG headlines add no filing evidence, so post-SSPS pro-forma earnings stay unverified.
+Rationale: Empty 22 Dec news is neutral; ~$8.0bn Q3 revenue and ~$3.2bn TTM FCF still support the strong-buy screen, but post-SSPS pro-forma earnings and close timing stay unverified in filings.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -289,5 +289,10 @@ Strong-buy screen unchanged with Q3 revenue ~$8.0bn and TTM FCF ~$3.2bn; no fili
 
 ### 2026-12-21T22:07:30.504876+00:00
 No BKR articles in the 21 Dec 22:07 UTC batch beyond Rio Grande LNG headlines already covered at 18:22 UTC.  
+Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture earnings and close timing remain unverified.
+
+### 2026-12-22T00:22:57.912728+00:00
+No articles in the 22 Dec 00:22 UTC news batch since the 21 Dec evening refresh.  
 Strong-buy screen unchanged with Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
 No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture earnings and close timing remain unverified.

@@ -1,6 +1,6 @@
 # Phillips 66 (PSX) — Research memo
 
-_Version 6 · Updated 2026-12-19T14:12:45.567394+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-22T01:43:21.949814+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
+Confidence: 0.66
 Call63: outperform
-Rationale: Commentary mixes utilisation and midstream upside with WTI-linked refining pressure and conflicted sell-side views; no filings since 28 Oct Q3, so research modestly confirms the screen buy.
+Rationale: Thin post-19 Dec news adds nothing filing-grade; prior utilisation/midstream vs refining-margin and conflicted sell-side themes persist, so research still modestly confirms the screen buy.
 RiskTags: cyclical, leverage, litigation, regulatory
 
 ## Weekly updates
@@ -37,4 +37,9 @@ No new SEC filings since the 28 Oct Q3 10-Q; leverage, litigation and regulatory
 
 ### 2026-12-19T14:12:45.567394+00:00
 19 Dec batch is mostly options-quote noise; substantive pieces cite **conflicted analyst views**, **WTI above $80** refining pressure, and **utilisation/midstream** themes (including a PSX versus HF Sinclair comparison); Mizuho’s 2027 preferred list omits PSX.  
+No new SEC filings since the **28 Oct** Q3 10-Q; leverage, litigation and regulatory risks are unchanged.
+
+### 2026-12-22T01:43:21.949814+00:00
+22 Dec batch is mostly Yahoo options pages and Pakistan Stock Exchange (PSX.KA) mis-hits; no substantive Phillips 66 commentary.  
+One oil-and-gas sector sell headline is ambiguous and not tied to filing-grade detail.  
 No new SEC filings since the **28 Oct** Q3 10-Q; leverage, litigation and regulatory risks are unchanged.

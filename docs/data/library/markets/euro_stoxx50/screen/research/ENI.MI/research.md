@@ -1,6 +1,6 @@
 # Eni S.p.A. (ENI.MI) — Research memo
 
-_Version 15 · Updated 2026-12-21T23:27:09.218027+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-22T01:34:42.673382+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: outperform
-Rationale: Mozambique LNG headlines support strong_buy; ~€4.9bn TTM FCF in the pack is unchanged, but cyclicality and valuation commentary still cap the research overlay.
+Rationale: Empty news pull; on-file ~€4.9bn TTM FCF and LNG/CCS project themes still support strong_buy, but cyclicality, leverage and valuation noise cap the research overlay.
 RiskTags: cyclical, regulatory, leverage, litigation, other
 
 ## Weekly updates
@@ -84,3 +84,8 @@ Prior gas, buyback, LNG/CCS and Venezuela themes in file are unchanged.
 The `news_batch_20261221_232501` pull adds reported Mozambique LNG platform/ship headlines and media on whether the share still trades at a discount as LNG/CCS projects expand.  
 Sector-wide energy strength Monday and generic high-yield commentary; no new issuer filings in the pack.  
 **Strong_buy** screen and ~€4.9bn TTM FCF are unchanged; accumulate overlay stands.
+
+### 2026-12-22T01:34:42.673382+00:00
+No indexed news in the `news_batch_20261222_013317` pull since the 21 Dec UTC refresh (batch empty).  
+Mozambique LNG, gas offtake, buyback, LNG/CCS and Venezuela themes on file are unchanged.  
+**Strong_buy** screen and ~€4.9bn TTM FCF in the pack are unchanged; accumulate overlay stands.

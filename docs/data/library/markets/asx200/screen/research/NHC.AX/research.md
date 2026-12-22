@@ -1,6 +1,6 @@
 # New Hope Corporation Limited (NHC.AX) — Research memo
 
-_Version 19 · Updated 2026-12-18T02:32:22.485286+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-22T01:39:31.722050+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.41
-Rationale: Research still weakens hold: re-fetched FY26/H1 filings show unchanged cyclical earnings pressure and the hybrid offer; empty Yahoo quarterly cashflow leaves screen TTM FCF unverified.
+Call63: underperform
+Rationale: Research still weakens hold: re-fetched FY26/H1 filings show unchanged cyclical earnings pressure and hybrid funding; empty Yahoo quarterly cashflow leaves screen TTM FCF unverified.
 RiskTags: cyclical, accounting, leverage, other
 
 ## Weekly updates
@@ -94,4 +95,9 @@ Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen
 ### 2026-12-18T02:32:22.485286+00:00
 Incremental news batch since 16 Dec is empty; no new issuer articles in the supplied batch.  
 Filings and vendor financials re-fetched 18 Dec; FY26 annual and H1 bodies unchanged—cyclical profit pressure and the November hybrid offer remain.  
+Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.
+
+### 2026-12-22T01:39:31.722050+00:00
+Four incremental headlines since the prior refresh: one Kalkine piece on firmer thermal coal and three Citiwarrant product pages; third-party only, not issuer filings in the supplied pack.  
+Filings and vendor financials re-fetched 22 Dec; FY26 annual and H1 bodies unchanged—cyclical profit pressure and the December hybrid issuance remain.  
 Screen signal remains hold; Yahoo `quarterly_cashflow` is still empty, so screen TTM FCF stays unverified.

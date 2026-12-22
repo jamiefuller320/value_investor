@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 48 · Updated 2026-12-21T23:10:32.130239+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-22T01:21:16.977181+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: inline
-Rationale: Steady ~US$7.3bn filing and ~US$10.1bn TTM FCF support quality, but the hold screen and sector gold/miner softness headlines are neutral on adding versus standing pat.
+Rationale: Steady filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF support quality, but the hold screen and empty news are neutral on adding versus standing pat.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -241,3 +241,8 @@ Filings index refreshed 21 Dec with 21 items; no new company-specific disclosure
 Since the 19:30 refresh, one yfinance sector piece covers miners’ 2027 outlook after a sharp sell-off and gold about 20% lower since September; Kinross-led, not NEM-specific.  
 Hold screen and zero model passes are unchanged; filing ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
 No new company-specific disclosure in the batch.
+
+### 2026-12-22T01:21:16.977181+00:00
+News batch since the 21 Dec 23:10 refresh is empty; no new articles in the supplied sources.  
+Hold screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
+Filings index refreshed 22 Dec with 21 items; no new company-specific disclosure in the batch.

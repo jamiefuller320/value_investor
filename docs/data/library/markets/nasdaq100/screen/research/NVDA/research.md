@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 39 · Updated 2026-12-21T22:41:48.646701+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-22T00:56:14.105348+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.56
 Call63: underperform
-Rationale: Filed nine-month OCF of $122.7B supports the screen, but Senate-passed export curbs, activist governance pressure and persistent control-probe overhang still weaken the strong-buy case.
+Rationale: Filed $122.7B nine-month OCF supports the screen, but unchanged Senate export-control, governance and control-probe overhang in this pull still weakens the strong-buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -192,3 +192,8 @@ No new SEC bodies beyond the 9 Dec 10-Q; nine-month operating cash flow remains 
 Since the 18:59 refresh, the batch is mainly Huang’s year-end employee letter (apology and “all in” commitment) plus broad Santa-rally market colour, options pages and third-party opinion—not new disclosures.  
 No new SEC filing bodies; nine-month operating cash flow remains $122.7B on the 9 Dec 10-Q.  
 Senate-passed export-control and activist governance themes from the prior pull are unchanged.
+
+### 2026-12-22T00:56:14.105348+00:00
+Since the 21 Dec refresh, the batch is almost entirely Yahoo options-quote pages—not company or regulatory news.  
+Press cites Michael Burry reportedly switching to NVDA calls amid a cited ~20% rebound; that is third-party commentary, not a disclosure.  
+No new SEC bodies beyond the 9 Dec 10-Q; nine-month operating cash flow remains $122.7B; export-control and governance themes are unchanged.

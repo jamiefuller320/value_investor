@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 20 · Updated 2026-12-21T22:25:40.666958+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-22T00:40:29.199719+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.57
 Call63: outperform
-Rationale: Rally and Helium sentiment do not resolve negative TTM FCF, FTC limits, or state AI-safety suits; the buy screen remains only partly confirmed.
+Rationale: The 00:40 UTC batch adds no Alphabet headlines; unchanged negative TTM FCF and regulatory overhang still leave the buy screen only partly confirmed.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -109,3 +109,8 @@ No material change to the accumulate view.
 Since the 18:40 pass, evening headlines cite a fourth straight rally with Alphabet up alongside Meta; commentary revisits the FTC settlement and ranks Google’s off-book AI commitments at ~5.9 years of trailing cash.  
 Anthropic/OpenAI model launches are peer competition noise; screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).  
 No new Alphabet SEC disclosures in this batch.
+
+### 2026-12-22T00:40:29.199719+00:00
+The post-21:25 UTC news batch has no Alphabet-specific headlines (one unrelated ticker article only).  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).  
+No material change.

@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 54 · Updated 2026-12-21T23:13:28.941293+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-22T01:23:26.295861+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.62
 Call63: inline
-Rationale: Empty news since the 19:32 refresh and unchanged filings; zero screen families pass and empty Yahoo cashflow—research still weakens the buy.
+Rationale: Empty 22 Dec news and unchanged filings; zero screen families pass and empty Yahoo cashflow—research still weakens the buy.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -267,3 +267,8 @@ Screen stays **buy**; Yahoo `quarterly_cashflow` still empty (TTM FCF unverified
 Incremental news batch since the 19:32 UTC refresh is empty; filing index re-fetched at 23:12 UTC (32 items) adds no post-AGM operating filings.  
 Latest operating disclosure remains the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM materials.  
 Screen stays **buy**; Yahoo `quarterly_cashflow` still empty (TTM FCF unverified) and zero screen families pass.
+
+### 2026-12-22T01:23:26.295861+00:00
+Incremental news batch since the 21 Dec 23:13 UTC refresh is empty; filing index re-fetched 22 Dec (32 items) adds no post-AGM operating filings.  
+Latest operating disclosure remains the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM materials.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty (TTM FCF unverified) and zero screen families pass.

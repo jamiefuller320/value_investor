@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 62 · Updated 2026-12-21T21:44:42.134649+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-22T00:03:13.596827+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.64
 Call63: inline
-Rationale: Filing-backed cash generation and screen cheapness still mildly weaken hold versus post-Q4 ARR and FY2027 outlook in the 9 Dec 8-K; no new disclosures since.
+Rationale: Filing-backed cash and screen cheapness still mildly favour accumulation versus hold; the 9 Dec 8-K ARR and FY2027 outlook are unchanged, with no new disclosures since.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -306,4 +306,9 @@ Quantitative screen signal remains **hold**.
 ### 2026-12-21T21:44:42.134649+00:00
 Since the 17:59 UTC refresh, the 21:44 news batch adds one derivative peer revenue-trend piece (Adobe vs Axon); no filing-backed fundamentals.  
 No new SEC filings; the 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q pack are unchanged.  
+Quantitative screen signal remains **hold**.
+
+### 2026-12-22T00:03:13.596827+00:00
+No material change since the 21 Dec 21:44 UTC refresh.  
+The 22 Dec news batch returned zero articles; no new SEC filings beyond the 9 Dec 8-K and Q3 FY2026 10-Q pack.  
 Quantitative screen signal remains **hold**.

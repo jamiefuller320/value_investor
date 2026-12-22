@@ -1,6 +1,6 @@
 # Kuaishou Technology (1024.HK) — Research memo
 
-_Version 71 · Updated 2026-12-21T21:38:50.536970+00:00 · Mode: structured_verdict_update_
+_Version 72 · Updated 2026-12-21T23:57:39.025933+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -354,5 +354,10 @@ HKEX Q3/nine-month to 30 Sep 2026 unchanged; no new in-window filings.
 
 ### 2026-12-21T21:38:50.536970+00:00
 No material change: the 21:38 UTC news batch since the 17:53 refresh returned zero Kuaishou articles.  
+Yahoo pack refreshed—income still ends 30 Jun 2026 (filed Q3 absent); quarterly cash flow empty (TTM suppressed).  
+HKEX index refreshed; Q3/nine-month to 30 Sep 2026 unchanged; no new in-window filings.
+
+### 2026-12-21T23:57:39.025933+00:00
+No material change: the 23:57 UTC news batch since the 21:38 refresh returned zero Kuaishou articles.  
 Yahoo pack refreshed—income still ends 30 Jun 2026 (filed Q3 absent); quarterly cash flow empty (TTM suppressed).  
 HKEX index refreshed; Q3/nine-month to 30 Sep 2026 unchanged; no new in-window filings.

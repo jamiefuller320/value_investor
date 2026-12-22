@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 64 · Updated 2026-12-21T22:13:09.465687+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2026-12-22T00:28:04.820212+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -319,5 +319,10 @@ Barclays and Morgan Stanley Equal Weight themes and prior filing risk tags are u
 
 ### 2026-12-21T22:13:09.465687+00:00
 The 22:12 UTC batch adds one Yahoo SpaceX-versus-Paccar valuation piece; it is not Cummins-specific and adds no verified disclosure.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a buy.  
+Barclays and Morgan Stanley Equal Weight themes and prior filing risk tags are unchanged.
+
+### 2026-12-22T00:28:04.820212+00:00
+The 22 Dec 00:27 UTC news batch adds no articles since the 21 Dec 22:12 UTC refresh.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a buy.  
 Barclays and Morgan Stanley Equal Weight themes and prior filing risk tags are unchanged.

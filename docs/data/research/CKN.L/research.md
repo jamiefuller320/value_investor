@@ -1,6 +1,6 @@
 # Clarkson PLC (CKN.L) — Research memo
 
-_Version 13 · Updated 2026-12-21T23:21:55.593344+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-22T01:30:08.610376+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.73
 Call63: outperform
-Rationale: The 8 Dec £152.5m earnings floor still supports the buy screen and the 18 Dec auditor tender is routine, but cyclical shipping and filing versus screen FCF bases cap conviction.
+Rationale: The ≥£152.5m FY26 underlying PBT floor still supports the buy screen and the KPMG tender looks routine, but cyclical shipping and filing versus screen FCF bases cap conviction.
 RiskTags: cyclical, competitive, accounting
 
 ## Weekly updates
@@ -74,3 +74,8 @@ Quantitative screen stays buy (six models, stable twelve weeks, neutral timing; 
 No material change: the 21 Dec evening news batch is empty and adds no RNS or filings since the 19:43 refresh.  
 Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (≥£152.5m); the 18 Dec KPMG auditor intention is unchanged.  
 Quantitative screen stays buy (six models, stable twelve weeks, neutral timing; filing–screen cashflow basis gap unchanged).
+
+### 2026-12-22T01:30:08.610376+00:00
+No material change: the 22 Dec news batch is empty and adds no RNS or filings since the 21 Dec refresh.  
+Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (not less than £152.5m); the 18 Dec KPMG auditor intention is unchanged.  
+Quantitative screen stays buy (six models, stable thirteen weeks, neutral timing; filing–screen cashflow basis gap unchanged).

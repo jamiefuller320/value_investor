@@ -1,6 +1,6 @@
 # Steel Dynamics, Inc. (STLD) — Research memo
 
-_Version 37 · Updated 2026-12-18T02:37:02.506469+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-22T01:48:06.101828+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.68
-Rationale: Research mildly weakens the hold case: the 17 December 8-K guides strong steel Q4 earnings but headlines stress aluminium drag and below-consensus read-through; on-file buybacks and nine-month cash flow still support accumulation.
+Call63: inline
+Rationale: Research still mildly weakens the hold case—aluminium drag and a cautious Q4 read-through persist—but the filed guidance and buybacks keep an accumulate overlay versus hold.
 RiskTags: cyclical, leverage, competitive
 
 ## Weekly updates
@@ -187,3 +188,8 @@ No new SEC filings after the 14 December director 8-K; latest interim remains th
 A 17 December 8-K (Exhibit 99.1) guides Q4 2026 diluted EPS at $5.51–$5.55, stronger steel margins, lower aluminium earnings and $351m fourth-quarter repurchases.  
 News since 16 December highlights guidance below some estimates, aluminium headwinds and share-price weakness versus Nucor; several items are options pages.  
 Latest interim remains the 30 September 10-Q; on-file nine-month cash flow and screen FCF-yield tensions are unchanged.
+
+### 2026-12-22T01:48:06.101828+00:00
+No material change.  
+The 22 December news batch since 18 December is mostly listed-options pages plus third-party Q4 guidance, valuation and Nasdaq performance items; none adds new company disclosures.  
+No new SEC filings after the 17 December 8-K; latest interim remains the 30 September 10-Q.

@@ -1,6 +1,6 @@
 # Super Micro Computer, Inc. (SMCI) — Research memo
 
-_Version 12 · Updated 2026-12-18T02:36:31.520327+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-22T01:47:34.407906+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: caution
 Risk: high
 Confidence: 0.60
-Rationale: 17 Dec sector rally and undervaluation commentary do not offset deeply negative TTM free cash flow, live DOJ/export overhang and customer concentration; research weakens the screen buy.
+Call63: underperform
+Rationale: 19–21 Dec undervaluation and Petascale storage pieces add no filings; tighter chip rules and unchanged deeply negative TTM FCF keep research weakening the screen buy.
 RiskTags: regulatory, cyclical, governance, accounting, liquidity, leverage, customer_concentration, key_person, litigation, competitive
 
 ## Weekly updates
@@ -68,3 +69,8 @@ Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$7.0bn)
 17 Dec news mixes a sector bid (Anthropic chip financing, Lutnick/Megaspeed hearing) and undervaluation pieces with ongoing DOJ indictment, export-control and cash-burn commentary.  
 17 Dec 20PB storage-server launch and AI-demand messaging are product/marketing only; no new SMCI filing on controls, liquidity or cash conversion.  
 Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$7.0bn).
+
+### 2026-12-22T01:47:34.407906+00:00
+19–21 Dec news adds Petascale storage launches, undervaluation commentary and minor executive share settlements; chip-export and Nvidia legal headlines remain sector noise.  
+No new SMCI filing on controls, liquidity or cash conversion.  
+Screen snapshot unchanged: TTM free cash flow still deeply negative (~−$6.5bn).

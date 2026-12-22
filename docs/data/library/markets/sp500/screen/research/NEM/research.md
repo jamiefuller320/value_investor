@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 54 · Updated 2026-12-21T23:09:59.236386+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-22T01:20:37.203883+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: inline
-Rationale: TTM free cash flow in the file set still supports the screen, but cyclical gold and sector sell-off headlines partly temper the strong-buy signal; no new filings in the set.
+Rationale: TTM free cash flow in the file set still supports the screen; an empty 22 Dec batch and prior cyclical gold/cost headlines partly temper the strong-buy signal, with no new filings in the set.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -271,3 +271,8 @@ No new SEC filings; screen TTM free cash flow (~$10.1bn) and quarterly cash flow
 Since the 21 Dec evening refresh, the batch adds a 2027 mining-sector outlook (sharp sell-off, gold cited ~20% lower since September, Kinross valuation angle) and an XLB materials-ETF piece without NEM operations.  
 No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
 Headlines are macro and peer colour only; no material operational change versus the prior refresh.
+
+### 2026-12-22T01:20:37.203883+00:00
+No material change: the news batch since 2026-12-21T23:09 UTC is empty.  
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
+Accumulate overlay unchanged versus the strong-buy screen.

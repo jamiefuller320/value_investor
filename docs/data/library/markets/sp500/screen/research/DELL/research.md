@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 60 · Updated 2026-12-21T22:17:28.920982+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-22T00:32:55.932826+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.50
 Call63: inline
-Rationale: ~$174bn RPO anchors scale, but YTD rally and memory-cycle press weaken the strong-buy case; this batch adds no filing corroboration.
+Rationale: On-file Q3 10-Q (~$174bn RPO) supports scale, but YTD rally and cyclical AI press leave research cautious versus strong_buy; no new disclosures in this batch.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -297,5 +297,10 @@ Screen remains **strong_buy**; leverage, cyclical and regulatory risks are uncha
 
 ### 2026-12-21T22:17:28.920982+00:00
 The 22:16 UTC batch adds immaterial Michael Dell Trump-Account headlines, duplicate ~$132bn backlog/valuation copy, and Micron margin opinion (peer memory context only).  
+On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
+Screen remains **strong_buy**; no material change.
+
+### 2026-12-22T00:32:55.932826+00:00
+The 00:32 UTC news batch adds no articles since the 21 Dec 22:17 UTC refresh.  
 On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
 Screen remains **strong_buy**; no material change.

@@ -1,6 +1,6 @@
 # Chevron Corporation (CVX) — Research memo
 
-_Version 7 · Updated 2026-12-21T23:24:59.177000+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-22T01:33:16.441225+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: Iraq field-deal headlines and oil-sector pullback add cyclical noise, but unchanged SEC filings and undisclosed contract terms leave research neutral on the screen hold.
+Rationale: No new filings or press since 21 Dec; research stays neutral on the hold case with cyclical Iraq and crude risks still unresolved in the supplied sources.
 RiskTags: cyclical, leverage, regulatory
 
 ## Weekly updates
@@ -44,3 +44,8 @@ Coverage elaborates Texas environmental clearance for Project Kilby (2.7 GW, Jou
 No new SEC filings since the 18 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
 Press recaps Chevron’s Iraq southern-fields deal and sector notes on crude-led XLE weakness (US crude down ~28% from highs; XLE ~14% below its October peak).  
 Coverage is mostly dividend and valuation commentary without new company disclosures; CEO Wirth’s 7 Jan Goldman appearance remains on the calendar.
+
+### 2026-12-22T01:33:16.441225+00:00
+No new SEC filings since the 21 Dec refresh; the Q2 and Q3 2026 10-Q set is unchanged.  
+The incremental news batch contains no articles since the prior verdict.  
+No material change versus the 21 Dec Iraq, crude-volatility and disclosure picture.

@@ -1,6 +1,6 @@
 # Hang Lung Properties Limited (0101.HK) — Research memo
 
-_Version 8 · Updated 2026-12-21T23:16:06.920678+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-22T01:26:36.717842+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -49,3 +49,8 @@ Yahoo quarterly cash flow is still empty, so screen TTM free cash flow remains u
 No Hang Lung-specific headlines in the evening news batch since the afternoon refresh.  
 HKEX filing pack and Yahoo financials were refreshed on 21 Dec with no new disclosures beyond the H1 2026 interim already on file.  
 Yahoo quarterly cash flow is still empty, so screen TTM free cash flow remains unverified.
+
+### 2026-12-22T01:26:36.717842+00:00
+No Hang Lung-specific headlines in the news batch since the 21 Dec evening refresh.  
+HKEX filing pack and Yahoo financials refreshed 22 Dec with no new disclosures beyond the H1 2026 interim already on file.  
+Yahoo quarterly cash flow remains empty, so screen TTM free cash flow is still unverified.

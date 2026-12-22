@@ -1,6 +1,6 @@
 # ITV plc (ITV.L) — Research memo
 
-_Version 40 · Updated 2026-12-21T22:33:09.161150+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-22T00:47:07.184670+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.69
 Call63: inline
-Rationale: No new issuer RNS since 18 Dec; PIIN timetable unchanged; Q3 ad softness and dual FCF/dividend definitions still stop research from fully confirming the screen buy.
+Rationale: No issuer RNS since 18 Dec; PIIN timetable unchanged on 22 Dec CMA fetch; Q3 ad softness and dual FCF/dividend definitions still stop research fully confirming the screen buy.
 RiskTags: regulatory, cyclical, pension, competitive, leverage, liquidity, governance
 
 ## Weekly updates
@@ -200,4 +200,9 @@ Q3 ad-softness narrative and dual FCF/dividend definition gaps are unchanged.
 ### 2026-12-21T22:33:09.161150+00:00
 News batch since the 18:48 refresh is empty; no new trading or results RNS.  
 21 Dec CMA re-fetch confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom deadline are unchanged; merger-feed commentary only (streaming rules).  
+Q3 ad-softness narrative and dual FCF/dividend definition gaps are unchanged.
+
+### 2026-12-22T00:47:07.184670+00:00
+News batch since 21 Dec 22:33 is empty; no new trading or results RNS.  
+22 Dec CMA re-fetch confirms the 4 Nov PIIN and the 27 Jan 2027 CMA/Ofcom reporting deadline are unchanged.  
 Q3 ad-softness narrative and dual FCF/dividend definition gaps are unchanged.

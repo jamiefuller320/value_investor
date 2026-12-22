@@ -1,6 +1,6 @@
 # Hewlett Packard Enterprise Company (HPE) — Research memo
 
-_Version 52 · Updated 2026-12-21T23:27:46.202785+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-22T01:35:24.363922+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.61
 Call63: inline
-Rationale: The FY2026 10-K still flags inventory, leverage and margin risk; fresh scarcity and downside commentary weaken rather than confirm the quantitative hold.
+Rationale: The FY2026 10-K still flags inventory, leverage and margin risk; with no new filings or headlines since 21 December, research still weakens rather than confirms the quantitative hold.
 RiskTags: cyclical, leverage, competitive, accounting, litigation, customer_concentration, governance, liquidity, regulatory
 
 ## Weekly updates
@@ -258,4 +258,9 @@ No new SEC items since the 14 December FY2026 10-K; post-filing margin, inventor
 ### 2026-12-21T23:27:46.202785+00:00
 Since the 18 December refresh, headlines add HPE versus Cisco AI-networking comparisons, a Trefis downside scenario citing memory scarcity into 2028, and a reported Q3 fund add; Tech Mahindra partnership coverage is largely recap.
 No new SEC items since the 14 December FY2026 Form 10-K (period ended 31 October 2026).
+Post-filing margin, inventory and leverage concerns versus the hold screen are unchanged.
+
+### 2026-12-22T01:35:24.363922+00:00
+No material change.  
+The 22 December news batch returned no articles; the filing index still shows no SEC items after the 14 December FY2026 Form 10-K (period ended 31 October 2026).  
 Post-filing margin, inventory and leverage concerns versus the hold screen are unchanged.

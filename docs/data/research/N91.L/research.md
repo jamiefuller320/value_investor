@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 18 · Updated 2026-12-21T22:41:30.609535+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-22T00:55:41.778160+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -99,3 +99,8 @@ No material change; accumulation thesis and risk tags unchanged.
 Transaction in Own Shares RNS (21 Dec): ~1.26m LSE and ~614k JSE repurchases 14–18 Dec; ~16.7m LSE shares since 3 Jun for £32.7m, to be cancelled.  
 `news_batch_20261221_224037.json` is empty since the 18:58 refresh; H1 interim and the 18 Dec Protea holding notice remain the latest operating disclosures.  
 No material change to the accumulation thesis or risk tags.
+
+### 2026-12-22T00:55:41.778160+00:00
+No new RNS, filings or news in `news_batch_20261222_005457.json` since the 21 Dec refresh.  
+H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend), the 21 Dec buyback RNS and the 18 Dec Protea holding notice remain the latest disclosures.  
+No material change; accumulation thesis and risk tags unchanged.

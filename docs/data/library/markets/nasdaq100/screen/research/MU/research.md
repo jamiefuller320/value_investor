@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 55 · Updated 2026-12-21T23:09:29.063068+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-22T01:20:05.996890+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.73
+Confidence: 0.72
 Call63: outperform
-Rationale: FQ2 revenue guide and custom-HBM bulls partly confirm the screen, but OpenAI-spend and cycle-peak headlines keep research only partly aligned with strong buy.
+Rationale: Record Q1 and ~$68bn FQ2 guide partly confirm the screen, but mobile/client miss and cyclical bounce scepticism keep research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -272,3 +272,8 @@ No new filings or sourced financials in this batch; screen remains strong buy wi
 Evening headlines extend post–Q1 debate: Yahoo cites ~$68bn FQ2 revenue guide and flat ~87% gross margin versus data-centre build constraints and profit-peak scepticism.  
 CEO colour says no supply agreements with China customers amid reported Alibaba cloud contract cuts; mixed Seeking Alpha dip-buy versus cycle-end pieces and OpenAI growth slowing AI-spend narratives.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF.
+
+### 2026-12-22T01:20:05.996890+00:00
+Overnight Yahoo cites mobile and client revenue up only ~3% quarter-on-quarter, missing estimates by ~5%, as consumers push back on memory prices despite record FQ1 revenue.  
+Coverage mixes BTIG cyclical scepticism on the chip bounce, CEO AI-structural-change narrative versus a cycle view, and post-derating dip-buy editorials plus death-cross technical colour.  
+No new filings or sourced financials; the screen remains strong buy with ~$59bn TTM FCF.

@@ -1,6 +1,6 @@
 # Premier Miton Group plc (PMI.L) — Research memo
 
-_Version 17 · Updated 2026-12-18T02:33:34.038601+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-22T01:42:17.177095+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.78
-Rationale: Filed FY26 Sep results confirm £2.6bn net outflows, £2.4m statutory loss and 3.0p total dividend; better fund performance and extra cost saves still weaken the buy case versus the screen.
-RiskTags: competitive, cyclical, key_person
+Confidence: 0.77
+Call63: underperform
+Rationale: 21 Dec Longview deal adds scale but 9% dilution and target outflows; filed FY26 £2.6bn net outflows and statutory loss still weaken the buy case versus the screen.
+RiskTags: competitive, cyclical, key_person, customer_concentration
 
 ## Weekly updates
 
@@ -93,3 +94,8 @@ FY26 September year-end results are still scheduled for 3 December 2026 per that
 18 Dec news batch adds one UK flash PMI macro article only; nothing company-specific on Premier Miton.  
 No material RNS or new accounts since the 16 Dec refresh; 3 Dec FY26 Sep annual remains the latest results set.  
 No material change to the research picture versus the prior verdict.
+
+### 2026-12-22T01:42:17.177095+00:00
+22 Dec news batch since the 18 Dec refresh is empty; no company-specific coverage.  
+21 Dec RNS: proposed Longview acquisition (~US$7.3bn AuM, 16.1m new shares upfront, completion by Mar 2027); annual report posted and AGM 3 Feb 2027.  
+18 Dec TR-1 major-holding notice and routine PDMR items only otherwise; 3 Dec FY26 results remain the binding financial set.
