@@ -111,7 +111,12 @@ def test_a_failed_commit_step_is_a_warn_and_other_failures_are_not(monkeypatch):
         },
         12: {"jobs": [{"id": 1201, "steps": [{"name": "Run pytest", "conclusion": "failure"}]}]},
         13: {
-            "jobs": [{"id": 1301, "steps": [{"name": "Sync main before commit", "conclusion": "failure"}]}]
+            "jobs": [
+                {
+                    "id": 1301,
+                    "steps": [{"name": "Sync main before commit", "conclusion": "failure"}],
+                }
+            ]
         },
         14: {
             "jobs": [

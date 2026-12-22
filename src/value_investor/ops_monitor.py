@@ -6937,9 +6937,7 @@ def check_scheduled_push_race(
     if not repo or not token or "/" not in repo:
         return []
     owner, name = repo.split("/", 1)
-    lost, looked = _scheduled_commit_push_failures(
-        repo=repo, token=token, within_days=within_days
-    )
+    lost, looked = _scheduled_commit_push_failures(repo=repo, token=token, within_days=within_days)
     if not lost:
         return []
     day_counts = _commit_counts_by_day(owner, name, token=token, days=within_days)
@@ -6983,9 +6981,7 @@ def check_scheduled_push_race_exhaustion(
     token = token or _github_token()
     if not repo or not token or "/" not in repo:
         return []
-    lost, looked = _scheduled_commit_push_failures(
-        repo=repo, token=token, within_days=within_days
-    )
+    lost, looked = _scheduled_commit_push_failures(repo=repo, token=token, within_days=within_days)
     if not lost:
         return []
     exhausted: list[tuple[dict[str, Any], str]] = []
@@ -7136,9 +7132,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_gha_failure_triage))
     findings.extend(_guarded_check(check_data_self_heal))
     findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
-    findings.extend(
-        _guarded_check(check_scheduled_push_race_exhaustion, repo=repo, token=token)
-    )
+    findings.extend(_guarded_check(check_scheduled_push_race_exhaustion, repo=repo, token=token))
     findings.extend(_guarded_check(check_thin_memo_learning_gap))
     findings.extend(_guarded_check(check_missing_ir_allowlist_stall))
     findings.extend(_guarded_check(check_phase_b_producer_progress))
