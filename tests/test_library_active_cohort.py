@@ -97,6 +97,59 @@ def test_fail_safe_git_blocks_demotion(tmp_path: Path):
     assert rows[0].residency == RESIDENCY_GIT
 
 
+def test_new_cold_name_starts_pending_demotion_not_s3():
+    snap = ActiveCohortSnapshot(hot_reasons={})
+    now = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)
+    rows = compute_residency_rows(
+        snap,
+        object_rel_paths=["markets/demo/screen/research/NEWCO/sources/filings/bodies/x.txt"],
+        now=now,
+    )
+    assert len(rows) == 1
+    assert rows[0].market_id == "demo"
+    assert rows[0].ticker == "NEWCO"
+    assert rows[0].residency == RESIDENCY_GIT
+    assert rows[0].reason == REASON_PENDING_DEMOTION_INACTIVE
+    assert rows[0].residency_since == "2026-12-21T12:00:00Z"
+
+
+def test_fail_safe_git_freezes_s3_parent():
+    snap = ActiveCohortSnapshot(hot_reasons={}, fail_safe_git=True)
+    now = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)
+    parent = [
+        LibraryTickerResidency(
+            market_id="ftse350",
+            ticker="COLD.L",
+            residency=RESIDENCY_S3,
+            residency_since="2026-09-01T00:00:00Z",
+            reason=REASON_DEMOTED_INACTIVE_30D,
+        )
+    ]
+    rows = compute_residency_rows(snap, parent_rows=parent, now=now)
+    assert rows == parent
+
+
+def test_fail_safe_git_still_promotes_hot_name():
+    snap = ActiveCohortSnapshot(
+        hot_reasons={("ftse350", "HOT.L"): REASON_STRATEGY_BOOK_OPEN},
+        fail_safe_git=True,
+    )
+    now = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)
+    parent = [
+        LibraryTickerResidency(
+            market_id="ftse350",
+            ticker="HOT.L",
+            residency=RESIDENCY_S3,
+            residency_since="2026-09-01T00:00:00Z",
+            reason=REASON_DEMOTED_INACTIVE_30D,
+        )
+    ]
+    rows = compute_residency_rows(snap, parent_rows=parent, now=now)
+    assert len(rows) == 1
+    assert rows[0].residency == RESIDENCY_GIT
+    assert rows[0].reason == REASON_STRATEGY_BOOK_OPEN
+
+
 def test_demotion_after_hysteresis(tmp_path: Path):
     snap = ActiveCohortSnapshot(hot_reasons={})
     now = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)
@@ -149,6 +202,49 @@ def test_build_preserves_first_seen_and_excludes_hot_objects(tmp_path: Path):
     hot_path.write_text("hot bytes", encoding="utf-8")
     cold_path.write_text("cold bytes", encoding="utf-8")
 
+    _write_strategy_book(data / "strategy_book_observe.json", episodes=[], events=[])
+    for name in (
+        "decision_input_inventory.json",
+        "library_decision_input_inventory.json",
+        "strategy_book_memo_job.json",
+    ):
+        (data / name).write_text(json.dumps({"rows": []}), encoding="utf-8")
+    (data / "market_status.json").write_text(
+        json.dumps({"markets": [{"market_id": "demo", "is_graduated": True}]}),
+        encoding="utf-8",
+    )
+
+    t0 = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
+    t_demote = t0 + timedelta(days=DEMOTION_HYSTERESIS_DAYS + 1)
+    t_same = t_demote + timedelta(hours=1)
+    t_change = t_demote + timedelta(days=1)
+
+    seed = build_manifest_from_disk(lib, repo_root=repo, bucket_prefix="s3://b/p/", now=t0)
+    assert not seed.objects
+    first = build_manifest_from_disk(
+        lib,
+        repo_root=repo,
+        parent_manifest=seed,
+        bucket_prefix="s3://b/p/",
+        now=t_demote,
+    )
+    first_obj = next(
+        obj for obj in first.objects if obj.rel_path.endswith("COLD/sources/filings/bodies/b.txt")
+    )
+    cold_rel = first_obj.rel_path
+    assert first_obj.first_seen_at == "2027-01-01T10:00:00Z"
+
+    second = build_manifest_from_disk(
+        lib,
+        repo_root=repo,
+        parent_manifest=first,
+        bucket_prefix="s3://b/p/",
+        now=t_same,
+    )
+    cold_unchanged = next(obj for obj in second.objects if obj.rel_path == cold_rel)
+    assert cold_unchanged.sha256 == first_obj.sha256
+    assert cold_unchanged.first_seen_at == first_obj.first_seen_at
+
     _write_strategy_book(
         data / "strategy_book_observe.json",
         episodes=[
@@ -161,35 +257,27 @@ def test_build_preserves_first_seen_and_excludes_hot_objects(tmp_path: Path):
             }
         ],
     )
-    for name in (
-        "decision_input_inventory.json",
-        "library_decision_input_inventory.json",
-        "strategy_book_memo_job.json",
-    ):
-        (data / name).write_text(json.dumps({"rows": []}), encoding="utf-8")
-    (data / "market_status.json").write_text(
-        json.dumps({"markets": [{"market_id": "demo", "is_graduated": True}]}),
-        encoding="utf-8",
-    )
-
-    first = build_manifest_from_disk(lib, repo_root=repo, bucket_prefix="s3://b/p/")
-    parent = first
-    first_obj = next(
-        obj for obj in first.objects if obj.rel_path.endswith("COLD/sources/filings/bodies/b.txt")
-    )
-    assert first_obj is not None
-    assert not any("HOT" in obj.rel_path for obj in first.objects)
-    assert any(row.ticker == "HOT" and row.residency == RESIDENCY_GIT for row in first.residency)
-
-    cold_path.write_text("cold bytes v2", encoding="utf-8")
-    second = build_manifest_from_disk(
-        lib, repo_root=repo, parent_manifest=parent, bucket_prefix="s3://b/p/"
+    with_hot = build_manifest_from_disk(
+        lib,
+        repo_root=repo,
+        parent_manifest=second,
+        bucket_prefix="s3://b/p/",
+        now=t_same,
     )
     hot_obj_rel = "markets/demo/screen/research/HOT/sources/filings/bodies/a.txt"
-    assert not any(obj.rel_path == hot_obj_rel for obj in second.objects)
-    cold_obj = next(obj for obj in second.objects if "COLD" in obj.rel_path)
-    unchanged_parent = next(obj for obj in parent.objects if obj.rel_path == cold_obj.rel_path)
-    if unchanged_parent.sha256 == cold_obj.sha256:
-        assert cold_obj.first_seen_at == unchanged_parent.first_seen_at
-    else:
-        assert sha256_file(cold_path) == cold_obj.sha256
+    assert not any(obj.rel_path == hot_obj_rel for obj in with_hot.objects)
+    assert any(row.ticker == "HOT" and row.residency == RESIDENCY_GIT for row in with_hot.residency)
+
+    cold_path.write_text("cold bytes v2", encoding="utf-8")
+    third = build_manifest_from_disk(
+        lib,
+        repo_root=repo,
+        parent_manifest=first,
+        bucket_prefix="s3://b/p/",
+        now=t_change,
+    )
+    cold_changed = next(obj for obj in third.objects if obj.rel_path == cold_rel)
+    assert cold_changed.sha256 == sha256_file(cold_path)
+    assert cold_changed.sha256 != first_obj.sha256
+    assert cold_changed.first_seen_at == "2027-01-02T10:00:00Z"
+    assert cold_changed.first_seen_at != first_obj.first_seen_at
