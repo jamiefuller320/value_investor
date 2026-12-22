@@ -9,9 +9,11 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from value_investor.ops_monitor import (
+    PUSH_RACE_EXHAUSTION_TITLE,
     PUSH_RACE_TITLE,
     _is_commit_push_step,
     check_scheduled_push_race,
+    check_scheduled_push_race_exhaustion,
     collect_ops_findings,
 )
 
@@ -41,8 +43,10 @@ def test_no_token_returns_no_finding(monkeypatch):
     assert check_scheduled_push_race() == []
 
 
-def test_collect_ops_findings_calls_the_push_race_check():
-    assert "check_scheduled_push_race" in inspect.getsource(collect_ops_findings)
+def test_collect_ops_findings_calls_the_push_race_checks():
+    source = inspect.getsource(collect_ops_findings)
+    assert "check_scheduled_push_race" in source
+    assert "check_scheduled_push_race_exhaustion" in source
 
 
 def _stamp(when: datetime) -> str:
@@ -94,39 +98,44 @@ def test_a_failed_commit_step_is_a_warn_and_other_failures_are_not(monkeypatch):
         11: {
             "jobs": [
                 {
+                    "id": 1101,
                     "steps": [
                         {"name": "Run pytest", "conclusion": "success"},
                         {
                             "name": "Commit library ladder artifacts",
                             "conclusion": "failure",
                         },
-                    ]
+                    ],
                 }
             ]
         },
-        12: {"jobs": [{"steps": [{"name": "Run pytest", "conclusion": "failure"}]}]},
-        13: {"jobs": [{"steps": [{"name": "Sync main before commit", "conclusion": "failure"}]}]},
+        12: {"jobs": [{"id": 1201, "steps": [{"name": "Run pytest", "conclusion": "failure"}]}]},
+        13: {
+            "jobs": [{"id": 1301, "steps": [{"name": "Sync main before commit", "conclusion": "failure"}]}]
+        },
         14: {
             "jobs": [
                 {
+                    "id": 1401,
                     "steps": [
                         {
                             "name": "Commit library ladder artifacts",
                             "conclusion": "failure",
                         }
-                    ]
+                    ],
                 }
             ]
         },
         15: {
             "jobs": [
                 {
+                    "id": 1501,
                     "steps": [
                         {
                             "name": "Commit and push hunter-fix",
                             "conclusion": "failure",
                         }
-                    ]
+                    ],
                 }
             ]
         },
@@ -193,3 +202,118 @@ def test_a_job_list_failure_is_not_swallowed(monkeypatch):
     monkeypatch.setattr("value_investor.ops_monitor.github_api_get", fake_get)
     with pytest.raises(urllib.error.URLError):
         check_scheduled_push_race(repo="acme/value", token="token")
+
+
+def test_exhaustion_finding_when_job_log_shows_retry_cap(monkeypatch):
+    now = _stamp(datetime.now(UTC))
+    runs = [
+        {
+            "id": 21,
+            "name": "Strategy book forward",
+            "event": "schedule",
+            "conclusion": "failure",
+            "created_at": now,
+        },
+        {
+            "id": 22,
+            "name": "Library epoch-0 weekday marks",
+            "event": "schedule",
+            "conclusion": "failure",
+            "created_at": now,
+        },
+    ]
+    jobs = {
+        21: {
+            "jobs": [
+                {
+                    "id": 2101,
+                    "steps": [
+                        {
+                            "name": "Commit strategy-book forward artifacts",
+                            "conclusion": "failure",
+                        }
+                    ],
+                }
+            ]
+        },
+        22: {
+            "jobs": [
+                {
+                    "id": 2201,
+                    "steps": [
+                        {"name": "Commit epoch-0 weekday artifacts", "conclusion": "failure"}
+                    ],
+                }
+            ]
+        },
+    }
+    logs = {
+        2101: "##[error]Could not push Strategy book forward artifacts after 5 attempts\n",
+        2201: "stash overlay still running\n",
+    }
+
+    def fake_get(path: str, *, token: str | None = None):
+        if "/actions/runs?" in path:
+            return {"workflow_runs": runs}
+        if "/jobs?" in path:
+            run_id = int(path.split("/runs/")[1].split("/")[0])
+            return jobs[run_id]
+        if path.startswith("/search/commits"):
+            return {"total_count": 12}
+        raise AssertionError(path)
+
+    def fake_log(job_id: int | str, *, repo: str, token: str, max_bytes: int = 512_000):
+        return logs[int(job_id)]
+
+    monkeypatch.setattr("value_investor.ops_monitor.github_api_get", fake_get)
+    monkeypatch.setattr("value_investor.ops_monitor.github_actions_job_log_text", fake_log)
+    findings = check_scheduled_push_race_exhaustion(repo="acme/value", token="token")
+    assert len(findings) == 1
+    row = findings[0]
+    assert row.title == PUSH_RACE_EXHAUSTION_TITLE
+    assert row.severity == "warn"
+    assert row.category == "workflows"
+    assert row.auto_fixable is False
+    assert "1 scheduled run" in row.summary
+    assert "Strategy book forward #21" in row.summary
+    assert "#22" not in row.summary
+
+
+def test_exhaustion_finding_omitted_without_retry_cap_line(monkeypatch):
+    now = _stamp(datetime.now(UTC))
+
+    def fake_get(path: str, *, token: str | None = None):
+        if "/actions/runs?" in path:
+            return {
+                "workflow_runs": [
+                    {
+                        "id": 31,
+                        "name": "FTSE Ingest Loop",
+                        "event": "schedule",
+                        "conclusion": "failure",
+                        "created_at": now,
+                    }
+                ]
+            }
+        if "/jobs?" in path:
+            return {
+                "jobs": [
+                    {
+                        "id": 3101,
+                        "steps": [
+                            {
+                                "name": "Commit and push ingest loop artifacts",
+                                "conclusion": "failure",
+                            }
+                        ],
+                    }
+                ]
+            }
+        raise AssertionError(path)
+
+    def fake_log(job_id: int | str, *, repo: str, token: str, max_bytes: int = 512_000):
+        return "git apply stash\nwarning: trailing whitespace\n"
+
+    monkeypatch.setattr("value_investor.ops_monitor.github_api_get", fake_get)
+    monkeypatch.setattr("value_investor.ops_monitor.github_actions_job_log_text", fake_log)
+    assert check_scheduled_push_race_exhaustion(repo="acme/value", token="token") == []

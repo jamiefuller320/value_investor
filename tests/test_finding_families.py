@@ -65,6 +65,7 @@ def test_current_titles_classify() -> None:
         "Parked engineering tasks need manual review": "ops_hub",
         "Source hosts blocking cloud fetches": "data_input",
         "Scheduled run lost to push race": "data_input",
+        "Scheduled push race retries exhausted": "data_input",
         "Chart highs and lows incomplete": "data_input",
         "FTSE decision-input utilization gap": "data_input",
         "Strategy book observe failed": "data_input",

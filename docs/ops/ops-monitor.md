@@ -1035,6 +1035,20 @@ it, and the per-name ingest loops commit in batches
 (`scripts/ingest_hunt_commit.sh`). This finding is how a burst that still
 loses the race shows up.
 
+## Scheduled push race retries exhausted
+
+`check_scheduled_push_race_exhaustion` runs inside `collect_ops_findings` on
+the same daily pass as the broader push-race check. It is warn-only
+(`auto_fixable` false): retries are exhausted, not healed by rememo or ingest.
+
+Over the last 7 days it samples failed **scheduled** runs whose failing step
+is a commit or push, reads each job log, and counts those whose log contains
+`Could not push … after N attempts` or `Failed to push … after N attempts`
+(from `scripts/gha_commit_artifacts.sh`, `scripts/push_ingest_loop_artifacts.sh`,
+and siblings). The finding is omitted when no sampled run shows exhaustion.
+Timeouts that die mid-overlay without exhausting retries stay on
+**Scheduled run lost to push race** only.
+
 ## Workflow failure recovery
 
 When a Sunday bundle child fails on **main**, dedicated responders classify the

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import io
 import json
 import logging
 import os
 import re
 import urllib.error
 import urllib.request
+import zipfile
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
@@ -6764,8 +6766,13 @@ def _guarded_check(check: Any, /, *args: Any, **kwargs: Any) -> list[OpsFinding]
 
 
 PUSH_RACE_TITLE = "Scheduled run lost to push race"
+PUSH_RACE_EXHAUSTION_TITLE = "Scheduled push race retries exhausted"
 PUSH_RACE_WINDOW_DAYS = 7
 PUSH_RACE_RUN_CAP = 150
+_PUSH_EXHAUSTION_LOG_RE = re.compile(
+    r"(?:Could not push|Failed to push).{0,200}after \d+ attempts",
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 def _is_commit_push_step(name: str) -> bool:
@@ -6813,26 +6820,47 @@ def _commit_counts_by_day(
     return counts
 
 
-def check_scheduled_push_race(
+def github_actions_job_log_text(
+    job_id: int | str,
     *,
-    repo: str | None = None,
-    token: str | None = None,
-    within_days: int = PUSH_RACE_WINDOW_DAYS,
-) -> list[OpsFinding]:
-    """Warn when a scheduled run's failing step is a commit or push.
+    repo: str,
+    token: str,
+    max_bytes: int = 512_000,
+) -> str:
+    """Download and concatenate text from a GitHub Actions job log archive."""
+    owner, name = repo.split("/", 1)
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{owner}/{name}/actions/jobs/{job_id}/logs",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": GITHUB_API_VERSION,
+        },
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        raw = response.read(max_bytes + 1)
+    if raw.startswith(b"PK"):
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            return "\n".join(
+                archive.read(info.filename).decode("utf-8", errors="replace")
+                for info in archive.infolist()
+                if info.filename.endswith(".txt")
+            )
+    return raw.decode("utf-8", errors="replace")
 
-    Counts those runs over the last 7 days and includes main commits per UTC
-    day, so a push-race burst is visible next to the commit rate that caused it.
-    """
-    repo = repo or _github_repo()
-    token = token or _github_token()
-    if not repo or not token or "/" not in repo:
-        return []
+
+def _scheduled_commit_push_failures(
+    *,
+    repo: str,
+    token: str,
+    within_days: int = PUSH_RACE_WINDOW_DAYS,
+) -> tuple[list[tuple[dict[str, Any], str, int | None]], int]:
+    """Failed scheduled runs whose first failing step is commit or push."""
     owner, name = repo.split("/", 1)
     since = datetime.now(UTC) - timedelta(days=within_days)
     start = since.date().isoformat()
     end = datetime.now(UTC).date().isoformat()
-    lost: list[tuple[dict[str, Any], str]] = []
+    lost: list[tuple[dict[str, Any], str, int | None]] = []
     looked = 0
     page = 1
     stop = False
@@ -6868,6 +6896,7 @@ def check_scheduled_push_race(
                 token=token,
             )
             step_name = ""
+            job_id: int | None = None
             for job in list((jobs or {}).get("jobs") or []):
                 if not isinstance(job, dict):
                     continue
@@ -6879,14 +6908,38 @@ def check_scheduled_push_race(
                     candidate = str(step.get("name") or "")
                     if _is_commit_push_step(candidate):
                         step_name = candidate
+                        raw_job = job.get("id")
+                        job_id = int(raw_job) if raw_job is not None else None
                         break
                 if step_name:
                     break
             if step_name:
-                lost.append((row, step_name))
+                lost.append((row, step_name, job_id))
         if len(batch) < 100:
             break
         page += 1
+    return lost, looked
+
+
+def check_scheduled_push_race(
+    *,
+    repo: str | None = None,
+    token: str | None = None,
+    within_days: int = PUSH_RACE_WINDOW_DAYS,
+) -> list[OpsFinding]:
+    """Warn when a scheduled run's failing step is a commit or push.
+
+    Counts those runs over the last 7 days and includes main commits per UTC
+    day, so a push-race burst is visible next to the commit rate that caused it.
+    """
+    repo = repo or _github_repo()
+    token = token or _github_token()
+    if not repo or not token or "/" not in repo:
+        return []
+    owner, name = repo.split("/", 1)
+    lost, looked = _scheduled_commit_push_failures(
+        repo=repo, token=token, within_days=within_days
+    )
     if not lost:
         return []
     day_counts = _commit_counts_by_day(owner, name, token=token, days=within_days)
@@ -6894,7 +6947,7 @@ def check_scheduled_push_race(
         f"{day} {count if count is not None else '?'}" for day, count in day_counts
     )
     examples: list[str] = []
-    for row, step_name in lost[:8]:
+    for row, step_name, _job_id in lost[:8]:
         run_name = str(row.get("name") or row.get("display_title") or "run")
         run_id = row.get("id")
         examples.append(f"{run_name} #{run_id} ({step_name})")
@@ -6912,6 +6965,58 @@ def check_scheduled_push_race(
             severity="warn",
             category="workflows",
             title=PUSH_RACE_TITLE,
+            summary=summary,
+            auto_fixable=False,
+        )
+    ]
+
+
+def check_scheduled_push_race_exhaustion(
+    *,
+    repo: str | None = None,
+    token: str | None = None,
+    within_days: int = PUSH_RACE_WINDOW_DAYS,
+    log_sample_cap: int = 12,
+) -> list[OpsFinding]:
+    """Warn when scheduled commit/push steps exhausted their push-retry budget."""
+    repo = repo or _github_repo()
+    token = token or _github_token()
+    if not repo or not token or "/" not in repo:
+        return []
+    lost, looked = _scheduled_commit_push_failures(
+        repo=repo, token=token, within_days=within_days
+    )
+    if not lost:
+        return []
+    exhausted: list[tuple[dict[str, Any], str]] = []
+    for row, step_name, job_id in lost[:log_sample_cap]:
+        if job_id is None:
+            continue
+        try:
+            text = github_actions_job_log_text(job_id, repo=repo, token=token)
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as exc:
+            logger.warning("push-race exhaustion log read for job %s failed: %s", job_id, exc)
+            continue
+        if _PUSH_EXHAUSTION_LOG_RE.search(text):
+            exhausted.append((row, step_name))
+    if not exhausted:
+        return []
+    examples = []
+    for row, step_name in exhausted[:8]:
+        run_name = str(row.get("name") or row.get("display_title") or "run")
+        run_id = row.get("id")
+        examples.append(f"{run_name} #{run_id} ({step_name})")
+    summary = (
+        f"{len(exhausted)} scheduled run(s) in the last {within_days} days exhausted "
+        f"commit/push retries on a moving main ({looked} scheduled failure(s) checked, "
+        f"log tail read for up to {min(len(lost), log_sample_cap)}). "
+        f"Examples: {'; '.join(examples)}."
+    )
+    return [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title=PUSH_RACE_EXHAUSTION_TITLE,
             summary=summary,
             auto_fixable=False,
         )
@@ -7031,6 +7136,9 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_gha_failure_triage))
     findings.extend(_guarded_check(check_data_self_heal))
     findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
+    findings.extend(
+        _guarded_check(check_scheduled_push_race_exhaustion, repo=repo, token=token)
+    )
     findings.extend(_guarded_check(check_thin_memo_learning_gap))
     findings.extend(_guarded_check(check_missing_ir_allowlist_stall))
     findings.extend(_guarded_check(check_phase_b_producer_progress))
