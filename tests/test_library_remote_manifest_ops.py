@@ -124,6 +124,20 @@ def test_cli_build_verify_roundtrip(tmp_path: Path, capsys):
 
     from value_investor.library_remote_manifest_cli import cmd_remote_manifest_build
 
+    data_dir = tmp_path / "docs" / "data"
+    data_dir.mkdir(parents=True)
+    for name in (
+        "decision_input_inventory.json",
+        "library_decision_input_inventory.json",
+        "strategy_book_memo_job.json",
+    ):
+        (data_dir / name).write_text('{"rows": []}', encoding="utf-8")
+    (data_dir / "strategy_book_observe.json").write_text(
+        '{"episodes": [], "events": []}',
+        encoding="utf-8",
+    )
+    (data_dir / "market_status.json").write_text('{"markets": []}', encoding="utf-8")
+
     root = tmp_path / "library"
     root.mkdir()
     hot = root / "policy.json"

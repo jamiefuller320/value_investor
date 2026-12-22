@@ -10,13 +10,17 @@ from pathlib import Path
 from typing import Any
 
 from value_investor.data_backup import sha256_file
+from value_investor.library_active_cohort import (
+    compute_residency_rows,
+    object_allowed_in_manifest,
+    resolve_active_cohort,
+)
 from value_investor.library_cold_store import library_cold_uri
 from value_investor.library_remote_manifest import (
     DEFAULT_MANIFEST_PATH,
     LibraryRemoteManifest,
     LibraryRemoteObject,
     LibraryRemotePrefix,
-    LibraryTickerResidency,
     compute_stats,
     content_addressed_s3_key,
     load_manifest,
@@ -111,41 +115,75 @@ def build_manifest_from_disk(
     parent_manifest: LibraryRemoteManifest | None = None,
     git_ref_hint: str | None = None,
     generation_suffix: str | None = None,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
 ) -> LibraryRemoteManifest:
     """Hash cold candidates on disk into a manifest (no S3 I/O)."""
-    objects: list[LibraryRemoteObject] = []
-    now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+    moment = now or datetime.now(UTC)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=UTC)
+    stamp = moment.isoformat().replace("+00:00", "Z")
+    parent_objects = (
+        {obj.rel_path: obj for obj in parent_manifest.objects} if parent_manifest else {}
+    )
+    root = Path(repo_root) if repo_root is not None else Path.cwd()
+    snapshot = resolve_active_cohort(
+        strategy_book_path=root / "docs/data/strategy_book_observe.json",
+        decision_input_path=root / "docs/data/decision_input_inventory.json",
+        library_inventory_path=root / "docs/data/library_decision_input_inventory.json",
+        market_status_path=root / "docs/data/market_status.json",
+        memo_job_summary_path=root / "docs/data/strategy_book_memo_job.json",
+        as_of=moment.date(),
+    )
+
+    built_objects: list[LibraryRemoteObject] = []
+    object_rels: list[str] = []
     for path in iter_cold_library_files(library_root):
         rel = normalize_library_rel_path(path.relative_to(library_root.resolve()).as_posix())
         digest = sha256_file(path)
         size = path.stat().st_size
-        objects.append(
+        first_seen = stamp
+        parent_obj = parent_objects.get(rel)
+        if parent_obj is not None and parent_obj.sha256 == digest:
+            first_seen = parent_obj.first_seen_at or stamp
+        built_objects.append(
             LibraryRemoteObject(
                 rel_path=rel,
                 sha256=digest,
                 bytes=size,
                 s3_key=content_addressed_s3_key(digest),
                 content_addressed=True,
-                first_seen_at=now,
+                first_seen_at=first_seen,
             )
         )
+        object_rels.append(rel)
+
+    residency = compute_residency_rows(
+        snapshot,
+        parent_rows=(parent_manifest.residency if parent_manifest else None),
+        object_rel_paths=object_rels,
+        now=moment,
+    )
+    objects = [
+        obj
+        for obj in built_objects
+        if object_allowed_in_manifest(obj.rel_path, residency)
+    ]
     objects.sort(key=lambda row: row.rel_path)
     prefix = str(bucket_prefix or default_bucket_prefix()).strip()
     if not prefix.endswith("/"):
         prefix = f"{prefix}/"
     suffix = generation_suffix or "00000000"
     parent_id = parent_manifest.generation_id if parent_manifest else None
-    residency: list[LibraryTickerResidency] = []
     prefixes = []
     if parent_manifest is not None:
-        residency = list(parent_manifest.residency)
         prefixes = list(parent_manifest.prefixes)
     else:
         prefixes = list(DEFAULT_MANIFEST_PREFIXES)
     return LibraryRemoteManifest(
         bucket_prefix=prefix,
         generation_id=new_generation_id(suffix=suffix),
-        created_at=now,
+        created_at=stamp,
         parent_generation_id=parent_id,
         git_ref_hint=git_ref_hint,
         objects=objects,
