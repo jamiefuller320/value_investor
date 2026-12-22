@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-22T01:36:43.632381+00:00",
+  "compiled_at": "2026-12-22T04:25:54.975114+00:00",
   "run_at": null,
-  "task_count": 396,
+  "task_count": 400,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7212,6 +7212,43 @@
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
     },
     {
+      "id": "eng-20261222-05",
+      "area": "ops",
+      "title": "Data self-heal 6d4c3655337b5f79: memo-model-comparison.yml",
+      "summary": "Data workflow memo-model-comparison.yml failed step unknown. Error: recent workflow failure: memo model comparison. unresolved run(s) since last success (failure; runs: , , ).",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "memo-model-comparison.yml",
+        "signature": "6d4c3655337b5f79",
+        "step": "unknown",
+        "normalized_error": "recent workflow failure: memo model comparison. unresolved run(s) since last success (failure; runs: , , ).",
+        "run_id": null,
+        "run_url": null,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        ".github/workflows/memo-model-comparison.yml",
+        "src/value_investor/memo_model_comparison.py",
+        "tests/test_memo_model_comparison.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261221-15",
       "area": "ops",
       "title": "Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml",
@@ -7333,6 +7370,121 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261222-08",
+      "area": "ingest",
+      "title": "Finding family fbde8d7756d7d265: Workflow overdue: Memo model comparison",
+      "summary": "data defect for Workflow overdue: Memo model comparison. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "fbde8d7756d7d265",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261222-07",
+      "area": "ingest",
+      "title": "Finding family a53db6458ccfa100: Recent workflow failure: Memo model comparison",
+      "summary": "data defect for Recent workflow failure: Memo model comparison. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "a53db6458ccfa100",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261222-06",
+      "area": "ingest",
+      "title": "Finding family ec5ef90c826457a0: Data pillar stalled name trace",
+      "summary": "data defect for Data pillar stalled name trace. Markets: aim, atx. Names: KETL.L, EVN.VI, JHD.L. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "ec5ef90c826457a0",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [
+          "aim",
+          "atx"
+        ],
+        "names": [
+          "KETL.L",
+          "EVN.VI",
+          "JHD.L"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261221-12",
@@ -25553,7 +25705,7 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "generated_at": "2026-12-22T01:36:43.632381+00:00",
+  "generated_at": "2026-12-22T04:25:54.975114+00:00",
   "data_self_heal_compiled": true,
   "queue_block_notify": {
     "last_fingerprint": "parallel_cap|engineering-agent workflow(s) already running (2 active; max_parallel=2)",
