@@ -37,6 +37,7 @@ from .library_ingest_dispatch import (
     HEAD_SPRINT_RUNTIME_SECONDS,
 )
 from .library_ingest_scheduler import FULL_STREAM_RUNTIME
+from .library_remote_manifest_cli import register_remote_manifest_commands
 from .library_retention import DEFAULT_MONTHLY_UNTIL_DAYS, DEFAULT_RETENTION_DAYS
 
 
@@ -1403,6 +1404,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     market_status_p.add_argument("--json", action="store_true")
     market_status_p.set_defaults(func=cmd_market_status)
+
+    register_remote_manifest_commands(sub, common=common)
 
     return parser
 
