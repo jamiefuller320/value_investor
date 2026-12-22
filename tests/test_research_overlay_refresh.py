@@ -446,6 +446,27 @@ def test_gap_fill_retry_uk_primary_body_refresh_when_prepare_thin() -> None:
     assert _gap_fill_retry_uk_primary_body_refresh({}) is True
 
 
+def test_gap_fill_retry_us_exchange_body_refresh_after_partial_prepare() -> None:
+    """eng-20261222-07 / a53db6458ccfa100: partial missing refetch must not skip EDGAR ladder."""
+    from value_investor.research.overlay_refresh import _gap_fill_retry_us_exchange_body_refresh
+
+    assert _gap_fill_retry_us_exchange_body_refresh(
+        {"ch_refetch": {}, "body_refetch": {"fetched": 4, "with_body_after": 12}}
+    )
+    assert not _gap_fill_retry_us_exchange_body_refresh(
+        {
+            "ch_refetch": {},
+            "body_refetch": {
+                "fetched": 2,
+                "note": "refetch_us_exchange_filing_bodies",
+            },
+        }
+    )
+    assert not _gap_fill_retry_us_exchange_body_refresh(
+        {"ch_refetch": {"fetched": 2}, "body_refetch": {"fetched": 3}}
+    )
+
+
 @patch("value_investor.research.gap_fill_sources.refetch_uk_primary_filing_bodies")
 @patch("value_investor.research.filings.refetch_uk_primary_filing_bodies")
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
@@ -711,6 +732,58 @@ def test_gap_fill_us_prepare_retries_edgar_bodies_when_prepare_thin(
     saved = json.loads((tmp_path / "gap_fill_source_map.json").read_text(encoding="utf-8"))
     assert saved["us_exchange_body_refresh"]["with_body_after"] == 18
     assert "us_exchange_body_refresh" in saved.get("instructions", "")
+
+
+@patch("value_investor.research.gap_fill_sources.refetch_missing_filing_bodies")
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.overlay_refresh._refetch_us_exchange_filing_bodies")
+def test_gap_fill_us_prepare_retries_edgar_after_partial_missing_fetch(
+    mock_us: object,
+    mock_yahoo: object,
+    mock_missing: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261222-07 / a53db6458ccfa100: memo comparison manifest US names need EDGAR ladder."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_us_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_us_filing_bodies_refresh_hook()
+    mock_missing.return_value = {  # type: ignore[attr-defined]
+        "fetched": 4,
+        "with_body_after": 12,
+    }
+    mock_us.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 20,
+        "note": "refetch_us_exchange_filing_bodies",
+        "ticker": "STX",
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "STX"}  # type: ignore[attr-defined]
+
+    stubs = tuple(
+        stub
+        for stub in _stub_gap_fill_refetches()
+        if stub.attribute != "refetch_missing_filing_bodies"  # type: ignore[attr-defined]
+    )
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="STX",
+            company_name="Seagate Technology",
+            sources_dir=tmp_path,
+            open_questions=["SEC 10-K bodies for memo comparison manifest"],
+            market="nasdaq100",
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_us.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["us_exchange_body_refresh"]["fetched"] == 2
+    assert pack["body_refetch"]["fetched"] == 2
 
 
 def test_refresh_dashboard_bundle_installs_gap_fill_hooks(tmp_path: Path) -> None:
