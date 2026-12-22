@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-21T23:52:46.674678+00:00`
+Generated: `2026-12-22T02:41:55.667704+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,19 +33,9 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- `scoring_narrow`/verified PR #1679 `eng-20261221-02` — Sector override map for plantation/agriculture and commodity issuers so peer-relative consumer/defensive screens are not applied (AEP.L pattern)
-- `ingest_narrow`/verified PR #1680 `eng-20261221-01` — Companies House accounts pipeline: document-api URL → PDF download → OCR/text extract → `filings/bodies/` with retry metrics when body count stays zero
-- `data_self_heal`/verified PR #1677 `eng-20261221-06` — Finding family acfd1b53a24c7d44: Strategy book regime-wait shadow missing
-- `data_self_heal`/verified PR #1672 `eng-20261221-12` — Finding family 3914be657a107a3a: Recent workflow failure: Trading 212 catalogue refresh
-- `human`/human PR #1671 `eng-20261221-14` — Hunt fetchable IR source for parked tsx60 leftover MRU.TO
-- `human`/human PR #1668 `eng-20261221-09` — Workflow overdue: CI committed data invariants
-- `data_self_heal`/verified PR #1669 `eng-20261221-07` — Finding family 7ab91c91d4840e7a: Orphaned pr_open engineering tasks
-- `data_self_heal`/verified PR #1667 `eng-20261221-08` — Finding family b1066e93dab98831: Workflow overdue: Euro library ingest loop
-- `human`/human PR #1665 `eng-20261221-10` — Data pillar: raise complete names - signal-day memo not ready by the fill (round 1)
-- `data_self_heal`/verified PR #1666 `eng-20261221-11` — Finding family 050eff914ba08e5a: Recent workflow failure: FTSE Library Ladder
-- `data_self_heal`/verified PR #1663 `eng-20261221-13` — Finding family f397032b6830cec4: Workflow overdue: Trading 212 catalogue refresh
-- `data_self_heal`/verified PR #1656 `eng-20261219-10` — Finding family 5fb2c7a3f7da0571: FTSE decision-input utilization gap
-- `human`/human PR #1660 `eng-20261220-05` — Close committed↔index↔overlay verdict drift: index AMC.L, resolve 2 `wired_missing_committed_verdicts`, and align `research_index_count` with `live_committed.co
+- `scoring_narrow`/verified PR #1683 `eng-20261221-05` — healthcare: Healthcare + negative-FCF overlay rule (cap adjusted signal at neutral/caution when trailing FCF < 0 and Piotroski ≤ 4) [2/2]
+- `scoring_narrow`/verified PR #1681 `eng-20261221-04` — fcf: Healthcare + negative-FCF overlay rule (cap adjusted signal at neutral/caution when trailing FCF < 0 and Piotroski ≤ 4) [1/2]
+- `ingest_narrow`/verified PR #1682 `eng-20261221-03` — Populate missing cash-flow fields in `CompanyMetrics` from Yahoo (or filing-aligned annual JSON) when OCF present in `financials_annual.json` but fetch returns
 
 ## PR fix occasions — common failure reasons
 - Occasion count: 500
@@ -57,6 +47,22 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `validate job failed` — 3×
 - `deferred-ideas.json conflict after L516 merge` — 3×
 - `merge conflict with main` — 3×
+
+## Ops-monitor email handoff
+- Email subject: `FTSE Ops Monitor — WARN`
+- Findings: 22 (open=22, resolved=0)
+- [open] WARN FTSE decision-input utilization gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Longer holds beat live exit buffer in replay — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Vendor per-share rows on latest fiscal year (observe) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Gate fields missing on newly reported fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Annual EPS missing on latest fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate price chart coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Ops monitor check crashed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Data pillar stalled name trace — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Strategy book memo-ranking shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Two-lot retention beats full exit in replay — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 
 ## Merge authority
 - Status: **scoped_auto_merge**
