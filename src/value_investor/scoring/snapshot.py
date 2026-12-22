@@ -38,9 +38,13 @@ from value_investor.scoring.fcf_basis_overlay import (
 from value_investor.scoring.fcf_three_way_conviction_overlay import (
     enforce_fcf_three_way_conviction_in_snapshot,
 )
-from value_investor.scoring.healthcare_overlay import piotroski_score_for_ticker
+from value_investor.scoring.healthcare_overlay import (
+    enforce_healthcare_negative_fcf_overlay_in_snapshot,
+    piotroski_f_score_int_from_snapshot,
+    piotroski_score_for_ticker,
+)
 from value_investor.scoring.healthcare_price_erosion_overlay import (
-    apply_healthcare_price_erosion_export_enforcement,
+    enforce_healthcare_price_erosion_overlay_in_snapshot,
 )
 from value_investor.scoring.leverage_overlay import (
     cap_research_verdict_for_statutory_fcf_moat_leverage_overlay,
@@ -181,24 +185,6 @@ def backfill_snapshot_research(snapshot_path: Path, signals: pd.DataFrame) -> in
     return updated
 
 
-def _piotroski_f_score_int(value: Any) -> int | None:
-    """Coerce a Piotroski payload to an int score.
-
-    Snapshots store ``piotroski_f_score`` as a structured dict (``score`` /
-    ``components``). Overlay enforcement needs the integer F-score only.
-    """
-    if isinstance(value, dict):
-        value = value.get("score")
-    if value is None or isinstance(value, bool):
-        return None
-    if isinstance(value, float) and pd.isna(value):
-        return None
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return None
-
-
 def enforce_fcf_basis_in_snapshot(
     snapshot: dict[str, Any],
     *,
@@ -234,7 +220,7 @@ def enforce_fcf_basis_in_snapshot(
 
         updated["fcf"] = finalize_fcf_basis_bundle(fcf_out)
 
-    piotroski_f_score = _piotroski_f_score_int(updated.get("piotroski_f_score"))
+    piotroski_f_score = piotroski_f_score_int_from_snapshot(updated.get("piotroski_f_score"))
     if piotroski_f_score is None and model_results is not None and not model_results.empty:
         ticker = str(updated.get("ticker") or "")
         piotroski_f_score = piotroski_score_for_ticker(
@@ -364,7 +350,6 @@ def enforce_fcf_basis_in_snapshot(
     updated = enforce_neutral_watchlist_dividend_caution_in_snapshot(updated)
 
     from value_investor.scoring.fcf import (
-        enforce_healthcare_negative_fcf_overlay_in_snapshot,
         enforce_sector_cyclical_overlay_registry_in_snapshot,
         harmonize_snapshot_fcf_for_sector_overlay_registry,
     )
@@ -379,29 +364,12 @@ def enforce_fcf_basis_in_snapshot(
         model_results=model_results,
         harmonize_fcf=False,
     )
-
-    erosion_detected = updated.get("healthcare_price_erosion_detected")
-    if erosion_detected is not None and not (
-        isinstance(erosion_detected, float) and pd.isna(erosion_detected)
-    ):
-        price_erosion = bool(erosion_detected)
-    else:
-        price_erosion = False
-
-    pe_overlay, pe_adjusted = apply_healthcare_price_erosion_export_enforcement(
-        signal=screen_signal,
-        adjusted_signal=str(updated.get("adjusted_signal") or merged_adjusted),
-        sector=updated.get("sector"),
-        passed_families=updated.get("passed_families"),
-        ticker_models=ticker_models,
-        price_erosion_detected=price_erosion,
-        healthcare_price_erosion_overlay=bool(updated.get("healthcare_price_erosion_overlay")),
+    updated = enforce_healthcare_price_erosion_overlay_in_snapshot(
+        updated,
+        model_results=model_results,
+        screen_signal=screen_signal,
+        fallback_adjusted=merged_adjusted,
     )
-    if pe_overlay:
-        updated["healthcare_price_erosion_overlay"] = True
-        updated["adjusted_signal"] = pe_adjusted
-    elif pe_adjusted != str(updated.get("adjusted_signal") or merged_adjusted):
-        updated["adjusted_signal"] = pe_adjusted
 
     from value_investor.scoring.uk_contractor_overlay import (
         enforce_uk_contractor_overlays_in_snapshot,

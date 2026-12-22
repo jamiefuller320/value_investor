@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
@@ -148,6 +149,48 @@ def apply_healthcare_price_erosion_export_enforcement(
     if not triggered:
         return False, adjusted_signal
     return True, merged
+
+
+def enforce_healthcare_price_erosion_overlay_in_snapshot(
+    snapshot: dict[str, Any],
+    *,
+    model_results: pd.DataFrame | None = None,
+    screen_signal: str | None = None,
+    fallback_adjusted: str | None = None,
+) -> dict[str, Any]:
+    """Re-apply healthcare price-erosion caps on screening snapshot export paths."""
+    updated = dict(snapshot)
+    screen_signal = screen_signal or str(updated.get("signal") or "hold")
+    base_adjusted = str(updated.get("adjusted_signal") or fallback_adjusted or screen_signal)
+
+    ticker = str(updated.get("ticker") or "")
+    ticker_models = pd.DataFrame()
+    if model_results is not None and not model_results.empty and ticker:
+        ticker_models = model_results[model_results["ticker"] == ticker]
+
+    erosion_detected = updated.get("healthcare_price_erosion_detected")
+    if erosion_detected is not None and not (
+        isinstance(erosion_detected, float) and pd.isna(erosion_detected)
+    ):
+        price_erosion = bool(erosion_detected)
+    else:
+        price_erosion = False
+
+    pe_overlay, pe_adjusted = apply_healthcare_price_erosion_export_enforcement(
+        signal=screen_signal,
+        adjusted_signal=base_adjusted,
+        sector=updated.get("sector"),
+        passed_families=updated.get("passed_families"),
+        ticker_models=ticker_models,
+        price_erosion_detected=price_erosion,
+        healthcare_price_erosion_overlay=bool(updated.get("healthcare_price_erosion_overlay")),
+    )
+    if pe_overlay:
+        updated["healthcare_price_erosion_overlay"] = True
+        updated["adjusted_signal"] = pe_adjusted
+    elif pe_adjusted != base_adjusted:
+        updated["adjusted_signal"] = pe_adjusted
+    return updated
 
 
 def enrich_signals_with_healthcare_price_erosion_overlay(

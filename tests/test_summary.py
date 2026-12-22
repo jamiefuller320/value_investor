@@ -5998,6 +5998,42 @@ def test_guard_screening_snapshot_export_healthcare_ignores_primary_fcf():
     assert guarded["adjusted_signal"] == "buy"
 
 
+def test_enforce_healthcare_price_erosion_overlay_in_snapshot_caps_buy_tier():
+    """eng-20261221-05: price-erosion snapshot enforcement lives in healthcare overlay module."""
+    from value_investor.scoring.healthcare_price_erosion_overlay import (
+        enforce_healthcare_price_erosion_overlay_in_snapshot,
+    )
+
+    snapshot = {
+        "ticker": "HIK.L",
+        "sector": "Health Care",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "passed_families": "quality,dividend,garp,risk",
+        "healthcare_price_erosion_detected": True,
+        "healthcare_price_erosion_overlay": False,
+    }
+    model_results = pd.DataFrame(
+        [
+            {
+                "ticker": "HIK.L",
+                "model_id": model_id,
+                "passed": False,
+                "score": 0.2,
+            }
+            for model_id in ("high_dividend", "fcf_yield", "earnings_yield", "low_pe_high_yield")
+        ]
+    )
+
+    guarded = enforce_healthcare_price_erosion_overlay_in_snapshot(
+        snapshot,
+        model_results=model_results,
+    )
+
+    assert guarded["healthcare_price_erosion_overlay"] is True
+    assert guarded["adjusted_signal"] == "buy"
+
+
 def test_guard_screening_snapshot_export_applies_healthcare_price_erosion_overlay():
     from value_investor.scoring.screening_export_guard import guard_screening_snapshot_export
 
