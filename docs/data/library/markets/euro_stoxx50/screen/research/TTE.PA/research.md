@@ -1,6 +1,6 @@
 # TotalEnergies SE (TTE.PA) — Research memo
 
-_Version 1 · Updated 2026-12-21T08:03:44.205208+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-22T08:36:11.235040+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,5 +10,5 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Filings align with cheapness/quality and CFFO-based shareholder returns; FY25 IFRS FCF ~$10.4bn trails dividends plus buybacks, while 9M26 strength is cyclical—screen dividend pass holds on CFFO, not IFRS cover.
+Rationale: Filings align FY2025 value/dividend metrics (FCF above dividends) and 9M26 cash/gearing strength with the screen, while FY2025 earnings fell vs 2024 and cyclical/geopolitical sensitivity limits conviction.
 RiskTags: cyclical, regulatory, leverage

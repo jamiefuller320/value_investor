@@ -1,6 +1,6 @@
 # Andritz AG (ANDR.VI) — Research memo
 
-_Version 1 · Updated 2026-12-21T07:55:26.732198+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-22T08:27:07.686589+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,7 +8,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.71
+Confidence: 0.68
 Call63: outperform
-Rationale: FY2025 filings match screen CFO (€652.7m) and support dividend cover, but revenue and net income fell vs 2024 despite record backlog; screen filing-aligned FCF (~€701m) exceeds FY Yahoo FCF (€454.6m) on period/capex definition.
-RiskTags: cyclical, governance, pension, competitive
+Rationale: FY2025 filings support cash, net liquidity and a higher dividend, but revenue and net income fell vs 2024; screen FCF (~€701m) tops FY OCF−capex (~€455m), yet dividend cover stays above 1×—largely confirming the buy on backlog quality.
+RiskTags: cyclical, pension, competitive
