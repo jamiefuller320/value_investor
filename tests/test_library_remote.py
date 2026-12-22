@@ -32,7 +32,9 @@ def _reset_store():
     reset_library_store_for_tests()
 
 
-def _manifest_for(tmp_path: Path, rel: str, payload: bytes, *, bucket_prefix: str) -> LibraryRemoteManifest:
+def _manifest_for(
+    tmp_path: Path, rel: str, payload: bytes, *, bucket_prefix: str
+) -> LibraryRemoteManifest:
     digest = hashlib.sha256(payload).hexdigest()
     obj = LibraryRemoteObject(
         rel_path=rel,

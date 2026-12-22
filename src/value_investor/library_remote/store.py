@@ -33,9 +33,15 @@ _store_singleton: LibraryStore | None = None
 
 
 def library_data_mode(explicit: str | None = None) -> str:
-    raw = str(
-        explicit if explicit is not None else os.environ.get("LIBRARY_DATA_MODE") or LIBRARY_DATA_MODE_GIT
-    ).strip().lower()
+    raw = (
+        str(
+            explicit
+            if explicit is not None
+            else os.environ.get("LIBRARY_DATA_MODE") or LIBRARY_DATA_MODE_GIT
+        )
+        .strip()
+        .lower()
+    )
     if raw not in _LIBRARY_DATA_MODES:
         return LIBRARY_DATA_MODE_GIT
     return raw
@@ -106,7 +112,9 @@ class LibraryStore:
             )
         fetcher: LibraryColdFetcher | None = None
         if mode != LIBRARY_DATA_MODE_GIT:
-            cold_uri = prefix_override if prefix_override.startswith("s3://") else library_cold_uri()
+            cold_uri = (
+                prefix_override if prefix_override.startswith("s3://") else library_cold_uri()
+            )
             if cold_uri:
                 fetcher = Boto3ColdFetcher()
         return cls(mode=mode, manifest=manifest, fetcher=fetcher)

@@ -4364,8 +4364,11 @@ def _body_snippet_for_row(row: dict[str, Any], filings_dir: Path) -> str | None:
     row_id = str(row.get("id") or "")
     if row_id:
         candidates.append(filings_dir / "bodies" / f"{row_id}.txt")
-    from value_investor.library_remote import LibraryDataMissError, filing_body_path_exists
-    from value_investor.library_remote import read_filing_body_text
+    from value_investor.library_remote import (
+        LibraryDataMissError,
+        filing_body_path_exists,
+        read_filing_body_text,
+    )
 
     for path in candidates:
         if not filing_body_path_exists(path):
