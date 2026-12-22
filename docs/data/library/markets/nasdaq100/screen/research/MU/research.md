@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 57 · Updated 2026-12-22T04:21:12.343859+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-22T19:31:42.361109+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.72
-Call63: outperform
-Rationale: Empty 22 Dec news pull; record Q1 and ~$68bn FQ2 guide partly confirm the screen, but mobile/client miss and cyclical bounce scepticism keep research only partly aligned with strong buy.
+Confidence: 0.71
+Call63: inline
+Rationale: HBM upside and record Q1 partly confirm the screen, but 22 Dec export-control selloff, mobile/client miss and cyclical peak-margin debate keep research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -282,3 +282,8 @@ No new filings or sourced financials; the screen remains strong buy with ~$59bn 
 No new headlines since the 01:20 UTC refresh; the incremental news batch is empty.  
 Screen remains strong buy with ~$59bn TTM FCF; post–Q1 debate in the corpus is unchanged.  
 No new filings or sourced financials; filing-based risks unchanged.
+
+### 2026-12-22T19:31:42.361109+00:00
+On 22 Dec MU fell roughly 3–6% with a chip-sector selloff after Congress sent President Trump tighter China export-control legislation; coverage notes Micron cites China as a single-digit revenue share.  
+CEO earnings-call colour that every HBM customer wants upside beyond sold-out 2027 supply supports the AI-memory thesis; mixed dip-buy editorials versus Barchart/BofA 2028 slowdown and China consumer/NAND weakness pieces.  
+No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF.

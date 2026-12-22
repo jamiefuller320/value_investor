@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 56 · Updated 2026-12-22T04:12:36.775030+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-22T19:23:29.774575+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.66
+Confidence: 0.65
 Call63: underperform
-Rationale: No new headlines; CVSS-10 exploitation and post-rally overvaluation coverage still modestly weaken hold versus unchanged Q1 fundamentals and ~US$9bn AI-order narrative.
+Rationale: Management’s AI datacentre funding and timing warnings plus post-rally valuation coverage modestly weaken hold, offset only partly by CFO optimism and unchanged filing fundamentals.
 RiskTags: regulatory, competitive, cyclical, leverage, governance
 
 ## Weekly updates
@@ -279,3 +279,8 @@ Supplied filings refresh adds a 17 Dec 8-K with 15 Dec annual-meeting vote resul
 No CSCO articles in the 04:12 UTC news batch since the 01:11 pass; manifest options-quote pages are not company-specific.  
 Filings and screening sources refreshed at 04:12 with no new disclosure bodies beyond the already-noted 17 Dec annual-meeting 8-K.  
 **Hold** screen unchanged at Q1 FY27 EPS $1.14 on ~US$18.5bn revenue; CVSS-10 and overvaluation narratives are unchanged.
+
+### 2026-12-22T19:23:29.774575+00:00
+Since the 04:12 pass, headlines cite a new 52-week high after a cited ~11% weekly gain, CFO optimism, and repeated ~US$9bn FY27 AI-infrastructure narrative alongside Zacks momentum colour.  
+Yahoo reports management warning that AI datacentre projects face funding, timing and political headwinds; overvaluation and rally-priced-in themes persist; CVSS-10 firewall narrative is unchanged.  
+No new SEC filing bodies in supplied sources; **hold** screen unchanged at Q1 FY27 EPS $1.14 on ~US$18.5bn revenue.
