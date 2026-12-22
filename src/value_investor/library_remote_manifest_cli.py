@@ -184,7 +184,9 @@ def cmd_remote_manifest_diff(args: argparse.Namespace) -> int:
             f"{args.left.name} ({result.left_object_count}) → "
             f"{args.right.name} ({result.right_object_count})"
         )
-        print(f"  added: {len(result.added)}, removed: {len(result.removed)}, changed: {len(result.changed)}")
+        print(
+            f"  added: {len(result.added)}, removed: {len(result.removed)}, changed: {len(result.changed)}"
+        )
         for label, rows in (
             ("added", result.added),
             ("removed", result.removed),

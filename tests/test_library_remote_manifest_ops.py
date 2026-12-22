@@ -128,13 +128,7 @@ def test_cli_build_verify_roundtrip(tmp_path: Path, capsys):
     root.mkdir()
     hot = root / "policy.json"
     hot.write_text("{}", encoding="utf-8")
-    cold = (
-        root
-        / "catalogue_explorer"
-        / "research"
-        / "XYZ"
-        / "payload.json"
-    )
+    cold = root / "catalogue_explorer" / "research" / "XYZ" / "payload.json"
     cold.parent.mkdir(parents=True)
     cold.write_text('{"k": 1}', encoding="utf-8")
     out = tmp_path / "manifest.json"
