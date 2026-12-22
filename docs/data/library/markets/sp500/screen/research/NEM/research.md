@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 57 · Updated 2026-12-22T19:32:14.666453+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-22T23:22:12.415303+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.73
 Call63: inline
-Rationale: TTM free cash flow (~$10.1bn) still supports the screen; valuation headlines add support but peer pieces on rising costs and falling output partly temper the strong-buy case.
+Rationale: TTM free cash flow (~$10.1bn) still supports the screen; valuation copy helps, but repeated peer cost/production themes and gold cyclicality only partly align with a full strong-buy endorsement.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -286,3 +286,8 @@ No material change versus the prior refresh; accumulate overlay unchanged versus
 Since the 04:21 UTC refresh, headlines add ChartMill/GuruFocus value and cash-generation pieces, a PM Capital Q3 NEM note, and an NEM–Agnico comparison flagging falling production and rising costs; options and unrelated NEM tickers fill the rest.  
 No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
 Headlines add valuation and cyclical peer colour only; no material operational change.
+
+### 2026-12-22T23:22:12.415303+00:00
+Since the 19:32 UTC refresh, the batch adds one Globe and Mail NEM–Agnico Eagle peer piece; the supplied summary has no operational detail beyond the headline theme.
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.
+Peer comparison is cyclical/competitive colour only; no material operational change versus the prior refresh.

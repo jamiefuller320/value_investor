@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 58 · Updated 2026-12-22T19:33:37.726456+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-22T23:23:14.517049+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.75
 Call63: underperform
-Rationale: Afternoon commentary amplifies Durant exit and analyst target cuts but adds no filings; filed Q2 −11% sales and reaffirmed FY27 decline still weaken the screen buy case.
+Rationale: Commentary adds unconfirmed LeBron endorsement risk and dividend strain after Durant’s exit; filed Q2 −11% sales with reaffirmed FY27 decline still weakens the screen buy case.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -291,3 +291,8 @@ Filed Q2 miss, reaffirmed FY27 decline guidance, hiring freeze and Belgian duty/
 Since the 04:22 refresh, the batch is commentary only; no new SEC filings in the supplied set.  
 Headlines expand Nike’s confirmed Kevin Durant lifetime-deal termination (youth-league dispute), cited LeBron fallout, and Wall Street target cuts after the filed −11% Q2 revenue drop.  
 Mixed dividend-yield dip-buying debate; filed Q2 miss, reaffirmed FY27 decline and hiring-freeze themes are unchanged in sources.
+
+### 2026-12-22T23:23:14.517049+00:00
+Since the 19:33 refresh, the batch is commentary only; no new SEC filings in the supplied set.  
+Bloomberg reports Nike weighed ending LeBron James’s lifetime deal over a rival youth-league investment, following the confirmed Kevin Durant termination.  
+Dividend-pressure and post–Q2 valuation pieces continue; filed −11% Q2 revenue and reaffirmed FY27 decline guidance are unchanged in sources.

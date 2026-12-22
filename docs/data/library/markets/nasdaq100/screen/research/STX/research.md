@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 39 · Updated 2026-12-22T19:35:55.753022+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-22T23:25:32.979480+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.60
 Call63: underperform
-Rationale: Research still weakens hold: zero quant passes and valuation or capacity debate persist; 22-Dec sector pressure outweighs supply-lock and Druckenmiller press; no filings since 14-Dec.
+Rationale: Research still weakens hold: Morris sales echo key-person risk, fresh dip headlines add to sector pressure; zero quant passes and no filings since 14-Dec.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -193,4 +193,9 @@ Screening snapshot unchanged: hold, zero quant models passed; on-file OCF/FCF me
 ### 2026-12-22T19:35:55.753022+00:00
 22-Dec headlines cite ~5–7% moves on chip-sector weakness (Nvidia credit-rating pressure) and STX–WDC pre-earnings debate, partly offset by Druckenmiller stake and undervalued/2027 supply-lock press.
 Micron, Toshiba competition and limited FCF-return themes from 18–21 Dec are unchanged; options pages are noise.
+No company filings since 14-Dec; screen remains **hold** with zero quant models passed; on-file OCF/FCF unchanged.
+
+### 2026-12-22T23:25:32.979480+00:00
+Post-19:35 headlines add a cited ~3.7% fall (GuruFocus GF Score piece) and EVP/CTO Morris option exercise and share sale, echoing earlier insider-sale coverage.  
+22-Dec sector weakness, pre-earnings debate and Druckenmiller/supply-lock themes from the earlier refresh are unchanged in substance.  
 No company filings since 14-Dec; screen remains **hold** with zero quant models passed; on-file OCF/FCF unchanged.

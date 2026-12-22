@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 64 · Updated 2026-12-22T18:38:25.898185+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2026-12-22T22:22:39.089383+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Ticker-noise afternoon pull with no new filings; the 11 Dec ≥$30.60 adjusted-EPS floor and screen cheapness still confirm value, while PBM reform, client concentration and IFP exit temper the strong-buy signal.
+Rationale: False ticker noise only since the last refresh; the 11 Dec ≥$30.60 adjusted-EPS floor and screen cheapness still confirm value, while PBM reform, client concentration and IFP exit temper the strong-buy signal.
 RiskTags: regulatory, customer_concentration, competitive
 
 ## Weekly updates
@@ -320,3 +320,8 @@ Filing-backed Evernorth margin, IFP exit and PBM/CMS sector-risk themes remain u
 No material change since the 03:30 refresh on 22 Dec.  
 The 18:38 batch is BCBA false ticker matches, a Pluang price headline, CVS 2027 outlook and UNH cash-yield peer pieces; no new CI SEC disclosures.  
 Filing-backed Evernorth margin, IFP exit and PBM/CMS sector-risk themes remain unchanged.
+
+### 2026-12-22T22:22:39.089383+00:00
+No material change since the 18:38 refresh on 22 Dec.  
+The 22:22 news batch is only false ticker matches (SET:CI, OMXSTO:CI); no new The Cigna Group SEC disclosures.  
+Filing-backed Evernorth margin, IFP exit and PBM/CMS sector-risk themes are unchanged.

@@ -1,6 +1,6 @@
 # Align Technology, Inc. (ALGN) — Research memo
 
-_Version 17 · Updated 2026-12-22T18:03:42.758828+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-22T21:45:26.260881+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.70
 Call63: outperform
-Rationale: Intact filings and ~$602.5m TTM FCF support the screen buy on cash generation; litigation, competition and governance transition still cap conviction.
+Rationale: Filings unchanged and ~$602.5m TTM FCF still support the buy on cash generation; litigation, competition and governance transition continue to cap conviction.
 RiskTags: litigation, competitive, cyclical, governance
 
 ## Weekly updates
@@ -93,4 +93,9 @@ No material change.
 ### 2026-12-22T18:03:42.758828+00:00
 22 Dec afternoon refresh: 23 SEC filings unchanged; screening inputs still imply ~$602.5m TTM free cash flow on the Q3 2026 stack.  
 Since 03:01 UTC, news is TradingView market-cap and third-party chart/forecast headlines—not material to the case.  
+No material change.
+
+### 2026-12-22T21:45:26.260881+00:00
+Evening 22 Dec refresh: 23 SEC filings unchanged; screening inputs still imply ~$602.5m TTM free cash flow on the Q3 2026 stack.  
+The 21:45 UTC news batch returned no articles since the afternoon update.  
 No material change.

@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 68 · Updated 2026-12-22T18:48:40.787150+00:00 · Mode: structured_verdict_update_
+_Version 69 · Updated 2026-12-22T22:33:37.219086+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.64
 Call63: inline
-Rationale: Research still tempers strong buy: filing cashflow supports value, but Q1 miss, stalled CMRG and China surplus themes persist; 22 Dec evening batch adds only warrant listings, no disclosure.
+Rationale: Research weakens the strong buy case: FY26 cashflow supports value, but Q1 miss, stalled CMRG and China surplus themes persist; 22 Dec batch adds no disclosure.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -338,4 +338,9 @@ Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda fundi
 ### 2026-12-22T18:48:40.787150+00:00
 Two Citi FMG mini warrant listings since the 03:39 UTC refresh—no company-specific disclosure in the pack.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda funding themes are unchanged.  
+No material change.
+
+### 2026-12-22T22:33:37.219086+00:00
+No new articles in the 22 Dec 22:31 UTC incremental news batch since the 18:48 refresh.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda funding themes are unchanged in the pack.  
 No material change.

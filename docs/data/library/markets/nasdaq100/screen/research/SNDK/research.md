@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 18 · Updated 2026-12-22T19:19:05.837141+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-22T23:08:12.822823+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.59
+Confidence: 0.58
 Call63: underperform
-Rationale: FY26 OCF/FCF still fit the screen, but zero quality families and 22 Dec export-curb selloff plus Micron NAND read-through weaken strong buy—no new SNDK filing.
+Rationale: FY26 OCF/FCF still fit the screen, but zero quality families and press on backlog timing plus NAND cyclicality weaken strong buy—no new SNDK filing.
 RiskTags: cyclical, competitive, governance, customer_concentration, regulatory, other
 
 ## Weekly updates
@@ -99,3 +99,8 @@ No material change; cyclical, contract-coverage and quality gaps remain unresolv
 19:18 UTC refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
 Since the 04:08 verdict, news adds a reported ~7% drop on House passage of China chip-export curbs, memory-sector weakness, and Micron NAND demand read-through—offset by cheap-valuation and QLC commentary; no SNDK filing or guidance.  
 Cyclical, regulatory and quality gaps remain unresolved in the files.
+
+### 2026-12-22T23:08:12.822823+00:00
+23:07 UTC refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 19:19 verdict, news adds reported $88.9bn backlog timing (only ~20% within 12 months) with share weakness, offset by cheap-valuation and Barclays demand commentary—no SNDK filing or guidance.  
+Cyclical, contract-timing and quality gaps remain unresolved in the files.

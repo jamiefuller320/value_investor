@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 17 · Updated 2026-12-22T18:37:38.545999+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-22T22:22:07.930005+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Kalkine 52-week-high headline adds no filings; unchanged OCF/FCF supports quality, but rich valuation and empty quarterly cash still only partly confirm Hold.
+Rationale: No new headlines since 18:37 UTC; unchanged filing-aligned OCF/FCF supports quality, but rich valuation and empty quarterly cash still only partly confirm Hold.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -92,5 +92,10 @@ Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged
 
 ### 2026-12-22T18:37:38.545999+00:00
 Since the 03:28 UTC refresh, the news batch adds one Kalkine headline on shares reaching a 52-week high; no new filing text.  
+Yahoo annuals re-fetched 22 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged.
+
+### 2026-12-22T22:22:07.930005+00:00
+No new articles in the 22:21 UTC news batch since the 18:37 refresh.  
 Yahoo annuals re-fetched 22 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged.

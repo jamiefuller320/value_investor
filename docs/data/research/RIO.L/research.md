@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 30 · Updated 2026-12-22T19:17:13.947517+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-22T23:06:18.852922+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Strong-buy screen and 13 passes still confirm cheapness; the small secondary McEwen Copper deal fits the copper push but filings’ ~0.73× FCF dividend cover and FCF-yield fails cap conviction.
+Rationale: Strong-buy screen and 13 passes still confirm cheapness; filings’ ~0.73× FCF dividend cover and FCF-yield/earnings-quality fails remain the main brakes on full alignment.
 RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
@@ -149,5 +149,10 @@ Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnin
 
 ### 2026-12-22T19:17:13.947517+00:00
 22 Dec secondary press: Rio paid $228m to buy Stellantis’s Argentina copper stake, nearly doubling its McEwen Copper holding; no RNS in this batch.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-22T23:06:18.852922+00:00
+No articles or RNS in `news_batch_20261222_230408.json` since the 22 Dec evening verdict run.  
 Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
 Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.

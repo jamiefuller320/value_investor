@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 58 · Updated 2026-12-22T19:03:48.461609+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-22T22:53:51.694972+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: Buy screen and unchanged TTM FCF underpin the case; 22 Dec buyback RNS only since 27 Nov crop update—research confirms buy with cyclical, regulatory, pension and liquidity caps.
+Rationale: Buy screen and unchanged TTM FCF underpin the case; empty 22:51 UTC news batch and no RNS since the 22 Dec buyback—research confirms buy with cyclical, regulatory, pension and liquidity caps.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -291,3 +291,8 @@ Screen **buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m 
 News batch since the 22 Dec 03:56 UTC refresh is empty; no new articles in the supplied sources.  
 Filings add 22 Dec “transaction in own shares” only (VWAP ~1,873.43p on 21 Dec purchases); last substantive disclosure remains the 27 Nov crop and production update.  
 Screen **buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m / US$124.5m unchanged); accumulate overlay unchanged.
+
+### 2026-12-22T22:53:51.694972+00:00
+News batch since the 22 Dec 19:03 UTC refresh is empty; no new articles in the supplied sources.  
+Filings re-fetch (~22:52 UTC) shows no RNS after 22 Dec “transaction in own shares”; last substantive disclosure remains the 27 Nov crop and production update.  
+Screen **buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m / US$124.5m unchanged).

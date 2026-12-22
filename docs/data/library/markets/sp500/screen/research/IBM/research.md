@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 58 · Updated 2026-12-22T18:52:02.663973+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-22T22:37:52.204505+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: underperform
-Rationale: Third-party pieces stress a reported ~26% monthly gain and richer multiple on slower sales growth; shelf registration is cited without a new library filing body, mildly weakening the buy case.
+Rationale: Filing inputs are unchanged since November while third-party coverage still flags a rich multiple and sharp recent share momentum, mildly weakening the buy case versus the screen.
 RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
@@ -287,5 +287,10 @@ Filings and Q3 2026 screening snapshot/cash-flow inputs are unchanged (last issu
 
 ### 2026-12-22T18:52:02.663973+00:00
 Since the 03:43 run, headlines cite a reported ~26% monthly share rise, slower sales growth versus the market and software dependence for valuation (Trefis), plus press on an omnibus shelf registration—with no matching filing body in the library.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.
+
+### 2026-12-22T22:37:52.204505+00:00
+Since the 18:52 run, one headline names IBM among three post-quantum cryptography beneficiaries, repeating an established encryption-overhaul theme without new issuer fundamentals.  
 No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
 Q3 2026 screening snapshot and cash-flow inputs are unchanged.
