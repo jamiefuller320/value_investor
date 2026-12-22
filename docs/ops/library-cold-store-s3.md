@@ -67,7 +67,14 @@ Deletion (`s3:DeleteObject`) is **intentionally omitted** until manifest-driven
 GC ships (later PR). Unreferenced blobs are removed only by that GC, not by
 lifecycle **Expiration** on `objects/`.
 
-### Verify (human, after policy apply) {#verify-human-after-policy-apply}
+### Connectivity probe (workflow)
+
+`library-cold-dual-write.yml` → **Run workflow** with **`probe_only: true`**: lists
+`{library_cold_uri}`, writes `_probe/<GITHUB_RUN_ID>.txt`, reads it back, prints
+`PROBE … PASS/FAIL` per step. No bulk upload or manifest commit. Markers are left
+in S3 (IAM has no delete).
+
+## Verify (human, after policy apply) {#verify-human-after-policy-apply}
 
 ```bash
 export AWS_DEFAULT_REGION=eu-west-2   # match secrets
