@@ -76,6 +76,24 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     return int((payload.get("body_refetch") or {}).get("fetched") or 0) <= 0
 
 
+def _gap_fill_retry_us_exchange_body_refresh(payload: dict[str, Any]) -> bool:
+    """True when gap-closure should run the US EDGAR ladder after ``prepare``.
+
+    US packs always include an empty ``ch_refetch`` stub. That must not be treated like a
+    successful UK Companies House pass: a partial ``refetch_missing_filing_bodies`` fetch
+    still needs ``exchange_filings_full``. Finding family ``a53db6458ccfa100`` (memo model
+    comparison workflow failure).
+    """
+    body = dict(payload.get("body_refetch") or {})
+    note = str(body.get("note") or "")
+    if "refetch_us_exchange_filing_bodies" in note:
+        return False
+    ch_fetched = int((payload.get("ch_refetch") or {}).get("fetched") or 0)
+    if ch_fetched > 0:
+        return int(body.get("fetched") or 0) <= 0
+    return True
+
+
 def _company_report_from_dict(data: dict[str, Any]) -> CompanyReport:
     """Rebuild a report from a published bundle row without dropping overlay fields."""
     return CompanyReport.from_dict(data)
@@ -1162,7 +1180,7 @@ def install_gap_fill_us_filing_bodies_refresh_hook() -> None:
 
         us_refresh: dict[str, Any] | None = None
         try:
-            if _gap_fill_retry_uk_primary_body_refresh(payload):
+            if _gap_fill_retry_us_exchange_body_refresh(payload):
                 us_refresh = _refetch_us_exchange_filing_bodies(
                     filings_dir,
                     ticker=ticker,
