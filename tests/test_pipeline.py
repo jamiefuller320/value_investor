@@ -79,6 +79,7 @@ from value_investor.scoring.sector_cyclical_overlay_registry import (
 )
 from value_investor.scoring.sector_overrides import (
     AGRICULTURE_COMMODITIES_SECTOR,
+    TICKER_SECTOR_OVERRIDES,
     apply_sector_overrides,
     resolve_scoring_sector,
 )
@@ -1092,6 +1093,18 @@ def test_eng_20261221_02_plantation_sector_override_export_overlay():
     assert resolve_scoring_sector(
         "XYZ.L", "Consumer Defensive", "Global Agricultural Commodities Ltd"
     ) == (AGRICULTURE_COMMODITIES_SECTOR)
+
+
+def test_eng_20261222_02_aep_sector_override_map_export_overlay():
+    """eng-20261222-02: AEP.L ticker map remaps off Consumer Defensive for export overlay."""
+    assert TICKER_SECTOR_OVERRIDES["AEP.L"] == AGRICULTURE_COMMODITIES_SECTOR
+    universe = _consumer_defensive_universe_with_plantation()
+    overridden = apply_sector_overrides(universe)
+    aep = overridden.loc[overridden["ticker"] == "AEP.L"].iloc[0]
+    assert aep["sector"] == AGRICULTURE_COMMODITIES_SECTOR
+    assert aep["source_sector"] == "Consumer Defensive"
+    registry = build_sector_cyclical_overlay_registry(aep)
+    assert HOOK_AGRICULTURE_COMMODITIES_PLANTATION in registry["active_hook_ids"]
 
 
 def test_enrich_signals_with_sector_cyclical_overlay_registry_uk_contractor():
