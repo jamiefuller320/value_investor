@@ -283,6 +283,68 @@ def _chart_due_for_sector_pool(
     return not chart_usable_for_sector_gate(payload, gate_as_of)
 
 
+def _sector_fetch_sessions(
+    path: Path,
+    *,
+    completed: date,
+    closed_at: datetime | None,
+    gate_as_of: date,
+) -> tuple[date, date]:
+    """``(closes_through, last_session)`` for sector-pool ``ensure_price_charts`` calls.
+
+    Session-current charts that are still too short for the sector headwind gate
+    are due in ``plan_close_refresh`` but were skipped on apply because
+    ``ensure_price_charts(..., refresh_stale=False)`` only refetches behind
+    session closes. Nudge ``closes_through`` one day ahead so the sector batch
+    still fetches while ``last_session`` clips at the completed session.
+    """
+    payload = _chart_payload(path)
+    due_session, _partial = _chart_due_for_session(path, completed=completed, closed_at=closed_at)
+    if (
+        not due_session
+        and payload is not None
+        and not chart_usable_for_sector_gate(payload, gate_as_of)
+    ):
+        return completed + timedelta(days=1), completed
+    return completed, completed
+
+
+def _ensure_sector_pool_charts(
+    *,
+    reports: list[dict[str, Any]],
+    chart_dir: Path,
+    tickers: list[str],
+    as_of: datetime,
+    market: str,
+    completed: date,
+    closed_at: datetime | None,
+) -> None:
+    """Fetch sector-pool charts with gate-depth session bounds and schema refresh."""
+    groups: dict[tuple[date, date], list[str]] = {}
+    for ticker in tickers:
+        path = chart_dir / chart_filename(ticker)
+        closes_through, last_session = _sector_fetch_sessions(
+            path,
+            completed=completed,
+            closed_at=closed_at,
+            gate_as_of=completed,
+        )
+        groups.setdefault((closes_through, last_session), []).append(ticker)
+    for (closes_through, last_session), group in groups.items():
+        ensure_price_charts(
+            reports=reports,
+            chart_dir=chart_dir,
+            tickers=group,
+            as_of=as_of,
+            fetch=True,
+            market=market,
+            refresh_stale=True,
+            closes_through=closes_through,
+            last_session=last_session,
+            closed_at=closed_at,
+        )
+
+
 def _sector_gate_refill_cursor(paths: RepoPaths, market: str) -> int:
     state_path = paths.data / SECTOR_GATE_CHART_REFILL_STATE
     if not state_path.is_file():
@@ -552,23 +614,37 @@ def run_close_refresh(
             if not take:
                 continue
             reports = list((row.get("reports") or {}).values())
+            completed = date.fromisoformat(str(row["closes_through"]))
+            closed_at = (
+                datetime.fromisoformat(str(row["closed_at"])) if row.get("closed_at") else None
+            )
+            sector_take_count = int(row.get("sector_pool_take") or 0)
+            buy_tickers = take[:-sector_take_count] if sector_take_count else take
+            sector_tickers = take[-sector_take_count:] if sector_take_count else []
             try:
-                ensure_price_charts(
-                    reports=reports,
-                    chart_dir=paths.charts,
-                    tickers=take,
-                    as_of=moment,
-                    fetch=True,
-                    market=market,
-                    refresh_stale=False,
-                    closes_through=date.fromisoformat(str(row["closes_through"])),
-                    last_session=date.fromisoformat(str(row["closes_through"])),
-                    closed_at=(
-                        datetime.fromisoformat(str(row["closed_at"]))
-                        if row.get("closed_at")
-                        else None
-                    ),
-                )
+                if buy_tickers:
+                    ensure_price_charts(
+                        reports=reports,
+                        chart_dir=paths.charts,
+                        tickers=buy_tickers,
+                        as_of=moment,
+                        fetch=True,
+                        market=market,
+                        refresh_stale=False,
+                        closes_through=completed,
+                        last_session=completed,
+                        closed_at=closed_at,
+                    )
+                if sector_tickers:
+                    _ensure_sector_pool_charts(
+                        reports=reports,
+                        chart_dir=paths.charts,
+                        tickers=sector_tickers,
+                        as_of=moment,
+                        market=market,
+                        completed=completed,
+                        closed_at=closed_at,
+                    )
             except (OSError, ValueError, TypeError) as exc:
                 plan["errors"].append(f"{market}: {exc}")
                 continue
