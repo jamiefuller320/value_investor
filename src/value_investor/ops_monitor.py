@@ -185,9 +185,7 @@ ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting")
 # workflow_run trigger drops). A cancel with no later success does not inflate
 # recent_failures_*; overdue / stale detection still catches that via last_success age.
 # Timed-out and startup_failure count like failure.
-STOPPED_RUN_CONCLUSIONS: frozenset[str] = frozenset(
-    {"failure", "timed_out", "startup_failure"}
-)
+STOPPED_RUN_CONCLUSIONS: frozenset[str] = frozenset({"failure", "timed_out", "startup_failure"})
 
 # Earliest UTC (hour, minute) when a workflow overdue finding is actionable on a
 # scheduled day. Before this wall-clock time, morning ops email is deferred so

@@ -143,11 +143,7 @@ def _freshness(tmp_path: Path, *, last_success: str, stopped: list[dict], active
     def failures(workflow, **kwargs):
         assert kwargs.get("conclusions") == STOPPED_RUN_CONCLUSIONS
         raw = stopped if workflow == "nightly-pack.yml" else []
-        return [
-            row
-            for row in raw
-            if str(row.get("conclusion") or "") in STOPPED_RUN_CONCLUSIONS
-        ]
+        return [row for row in raw if str(row.get("conclusion") or "") in STOPPED_RUN_CONCLUSIONS]
 
     with (
         patch("value_investor.ops_monitor.MONITORED_WORKFLOWS", ()),
@@ -205,9 +201,7 @@ def test_cancelled_slot_with_no_later_success_still_overdue(tmp_path: Path) -> N
     row = next(r for r in checks if r["workflow"] == "nightly-pack.yml")
     assert row["stale"] is True
     assert row["recent_failures_24h"] == 0
-    assert row["last_success_at"] == _at(
-        last_success_before_cancel.replace("Z", "")
-    ).isoformat()
+    assert row["last_success_at"] == _at(last_success_before_cancel.replace("Z", "")).isoformat()
     assert _at(cancelled_at_slot) > _at(last_success_before_cancel.replace("Z", ""))
 
 
