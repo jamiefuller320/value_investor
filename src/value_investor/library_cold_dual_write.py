@@ -3,6 +3,7 @@
 Uploads content-addressed objects under ``{BACKUP_S3_URI}ftse-library-cold/objects/sha256/…``,
 skips keys that already exist, never deletes. Builds ``remote_manifest.json`` via the active
 cohort resolver. Missing ``BACKUP_S3_URI`` or ``AWS_*`` secrets skip cleanly (exit 0).
+Use ``--probe-only`` (or workflow ``probe_only``) for a list/put/get IAM smoke test only.
 """
 
 from __future__ import annotations
