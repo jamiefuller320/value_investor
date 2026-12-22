@@ -579,6 +579,7 @@ def test_auto_merge_accepts_a_data_lane_diff_and_refuses_strategy(tmp_path: Path
             "value_investor.engineering_auto_merge.changed_files_for_pr",
             return_value=["src/value_investor/ingest_loop.py"],
         ),
+        patch("value_investor.data_self_heal.merges_today", return_value=0),
     ):
         decision = evaluate_auto_merge(branch=branch, tasks_path=path)
     assert decision.should_merge

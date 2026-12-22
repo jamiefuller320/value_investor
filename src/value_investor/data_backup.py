@@ -116,6 +116,11 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def sha256_file(path: Path) -> str:
+    """SHA-256 hex digest of a file (same helper as tier-1 backup manifests)."""
+    return _sha256_file(path)
+
+
 def _existing_paths(repo_root: Path, relative_paths: Iterable[str]) -> list[Path]:
     found: list[Path] = []
     for rel in relative_paths:

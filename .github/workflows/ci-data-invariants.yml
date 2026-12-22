@@ -34,7 +34,9 @@ jobs:
         run: pip install -e ".[dev]"
 
       - name: Check committed data JSON integrity
-        run: python3 scripts/check_committed_data_json.py
+        run: |
+          python3 scripts/check_committed_data_json.py
+          python3 scripts/check_library_remote_manifest.py
 
       - name: Committed data invariant tests
         run: |

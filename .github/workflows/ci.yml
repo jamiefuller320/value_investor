@@ -35,6 +35,9 @@ jobs:
       - name: Check committed data JSON integrity
         run: python3 scripts/check_committed_data_json.py
 
+      - name: Check library remote manifest (when present)
+        run: python3 scripts/check_library_remote_manifest.py
+
       # PR checkouts are the merge commit, so this sees the store as it would land.
       - name: Deferred-ideas ID guard
         run: |
