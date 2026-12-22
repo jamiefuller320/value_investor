@@ -1,6 +1,6 @@
 # Kuaishou Technology (1024.HK) — Research memo
 
-_Version 74 · Updated 2026-12-22T17:55:02.151238+00:00 · Mode: structured_verdict_update_
+_Version 75 · Updated 2026-12-22T21:40:34.394627+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -371,3 +371,8 @@ HKEX index refreshed; Q3/nine-month to 30 Sep 2026 unchanged; no new in-window f
 No material change since the 02:55 UTC refresh: the news batch adds only a TradingView market-cap headline and unrelated “1024” query noise, not new fundamentals.  
 Yahoo pack refreshed 22 Dec—income still ends 30 Jun 2026 (filed Q3 absent); quarterly cash flow empty (TTM suppressed).  
 HKEX Q3/nine-month to 30 Sep 2026 unchanged; no new in-window filings; structured annual “year in numbers” extract still empty.
+
+### 2026-12-22T21:40:34.394627+00:00
+No material change since the 17:55 UTC refresh: the 21:40 news batch returned only unrelated “1,024-GPU” query noise, not Kuaishou fundamentals.  
+Yahoo pack refreshed 21:40 UTC—income still ends 30 Jun 2026 (filed Q3 absent); quarterly cash flow remains empty (TTM suppressed).  
+HKEX index refreshed 21:40 UTC; Q3/nine-month to 30 Sep 2026 unchanged; structured annual “year in numbers” extract still empty.

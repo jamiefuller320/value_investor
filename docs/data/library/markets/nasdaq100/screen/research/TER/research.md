@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 57 · Updated 2026-12-22T19:36:34.355353+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-22T23:26:03.448175+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.62
 Call63: underperform
-Rationale: Tuesday's ~9% semicap slide underscores cyclical risk; zero quant passes and only the 30 Oct 10-Q on file—listicle bulls do not fix valuation gaps, so research still weakens the buy.
+Rationale: Tuesday’s follow-on ~8% fall echoes semicap cyclicality; zero quant passes and no post–30 Oct 10-Q filing mean research still weakens the buy screen.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -286,3 +286,8 @@ Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior
 Since the 04:25 refresh, Tuesday coverage cites a ~9% slide on broader chip-equipment pressure, offset by Zacks Strong Buy and Simply Wall St undervaluation/AI-testing pieces.  
 The filings index was refreshed at 19:35 UTC; there are still no SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation and earnings-quality concerns are unchanged.
+
+### 2026-12-22T23:26:03.448175+00:00
+Since the 19:36 refresh, Yahoo and GuruFocus recap an ~8% session fall; GuruFocus flags GF Value above the last price.  
+The filings index refreshed at 23:25 UTC with no new SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation concerns are unchanged.

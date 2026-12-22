@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 35 · Updated 2026-12-22T18:33:40.053855+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-22T22:19:07.169897+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: FY26 unaudited cash generation and net cash still support the buy screen; the 22 Dec AGM notice adds no new figures, while flagged UK H1 LFL weakness keeps accumulate timing.
+Rationale: FY26 unaudited cash and net cash still support the buy screen; the 22 Dec annual report and AGM notice add no new figures, while UK H1 LFL weakness keeps accumulate timing.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -175,4 +175,9 @@ Buy screen and accumulate timing unchanged; UK H1 LFL and unaudited-accounts ris
 ### 2026-12-22T18:33:40.053855+00:00
 22 Dec RNS publishes the FY26 Annual Report and Notice of AGM (25 Jan 2027); no new trading, profit, cash or guidance figures.  
 18:32 news pull adds no articles since the 03:24 refresh.  
+Buy screen and accumulate timing unchanged; UK H1 LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-22T22:19:07.169897+00:00
+No material change: the 22 Dec 22:18 news pull adds no articles since the 18:33 refresh.  
+Filings re-fetched at 22:18 show no new trading, results or material RNS beyond the 22 Dec annual report and AGM notice and 2 Dec FY26 finals.  
 Buy screen and accumulate timing unchanged; UK H1 LFL and unaudited-accounts risks remain as flagged.

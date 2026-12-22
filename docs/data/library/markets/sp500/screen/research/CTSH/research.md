@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 59 · Updated 2026-12-22T18:40:42.234378+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-22T22:24:33.504946+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Q3 cash flow and Palo Alto AI-security tie-in support the screen, but Yacktman AI-transition scepticism and unconfirmed Citi outsourcing cuts still mildly temper the strong-buy case.
+Rationale: Filing-backed Q3 cash flow and AI partnership headlines support the screen, but unconfirmed client spend cuts and AI-transition scepticism still mildly temper the strong-buy overlay.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage, governance
 
 ## Weekly updates
@@ -294,3 +294,8 @@ Citi outsourcing-cut, unconfirmed Capital IQ, illumifin, and green-card themes a
 The 22 Dec 18:40 batch since 03:31 adds Palo Alto Prisma AIRS integration, Oracle finance agentic-AI headlines, Evercore ISI resumption (terms not in pack), and a Yacktman Q3 letter flagging AI-transition scrutiny.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings unchanged since the 15 Dec 8-K.  
 Citi outsourcing-cut and unconfirmed Capital IQ themes are otherwise unchanged.
+
+### 2026-12-22T22:24:33.504946+00:00
+The 22 Dec 22:24 UTC news batch since the 18:40 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings unchanged since the 15 Dec 8-K.  
+Palo Alto, Yacktman, Citi outsourcing-cut, and unconfirmed Capital IQ themes are otherwise unchanged.

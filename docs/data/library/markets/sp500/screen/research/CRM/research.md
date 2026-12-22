@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 75 · Updated 2026-12-22T18:39:31.782792+00:00 · Mode: structured_verdict_update_
+_Version 76 · Updated 2026-12-22T22:23:27.026271+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -371,3 +371,8 @@ No material change.
 22 Dec headlines mix dip-buy and five-year drawdown pieces with Piper Sandler SaaSpocalypse concern and a Seeking Alpha Claude-focused downgrade; Yahoo also cites a third-party letter on four-year-high net-new order growth.  
 Anthropic replacing third-party dependencies is sector commentary, not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and Strong Buy screen inputs are unchanged.
+
+### 2026-12-22T22:23:27.026271+00:00
+The 22 Dec 22:23 UTC news batch adds only a sector peer piece (Datadog vs Docusign); no CRM-specific headlines since the 18:39 UTC refresh.  
+No new primary filings; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+No material change.

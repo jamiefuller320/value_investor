@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 60 · Updated 2026-12-22T18:42:32.297351+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-22T22:26:52.072291+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Q3 filing profits and cash still underpin accumulate; 22 Dec membership-and-consumer caution plus undisclosed split economics weaken, not confirm, the strong buy screen.
+Rationale: Q3 profits and cash still underpin accumulate; with no new filings, membership caution and undisclosed split economics continue to weaken, not confirm, the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -299,3 +299,8 @@ No material change to the accumulate overlay versus the 22 Dec 00:32 refresh.
 Since 03:33 UTC, headlines flag cautious 2027 growth tied to consumer spending and declining membership, alongside routine sell-side optimism (news only, not filings); Humana and UnitedHealth items are peer-only.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 03:33 refresh.
+
+### 2026-12-22T22:26:52.072291+00:00
+Since 18:42 UTC the supplied news batch is empty; no new CVS headlines in the pack.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 18:42 refresh.

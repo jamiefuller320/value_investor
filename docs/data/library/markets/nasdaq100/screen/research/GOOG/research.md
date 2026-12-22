@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 23 · Updated 2026-12-22T18:50:35.474503+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-22T22:36:16.106015+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.57
+Confidence: 0.58
 Call63: outperform
-Rationale: Headlines mix AI-lab revenue optimism with datacentre politics, capex-cliff surveys and bearish options; unchanged negative TTM FCF still only partly confirms the buy screen.
+Rationale: OpenRouter Gemini traction and 2027 buy commentary mildly support the screen, but unchanged negative TTM FCF and heavy 2026 capex headlines still only partly confirm the buy case.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -123,4 +123,9 @@ Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K
 ### 2026-12-22T18:50:35.474503+00:00
 Since 03:41 UTC, headlines cite GOOG slipping with mildly bearish options, Barclays-style AI capex-cliff surveys, and Reuters datacentre ballot backlash; commentary also flags December AI-lab revenue acceleration including Google.  
 Seeking Alpha and trending-stock pieces are opinion only—not new SEC disclosures.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).
+
+### 2026-12-22T22:36:16.106015+00:00
+Since 18:50 UTC, headlines cite Gemini leading OpenAI and Anthropic on OpenRouter developer spend after price cuts, plus Mag-7/2027 buy lists naming Alphabet alongside renewed ~$200bn 2026 AI capex debate.  
+JPMorgan’s lower S&P target is macro; Brookfield hydropower and Anthropic control stories are tangential peer/infra noise—not new SEC disclosures.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).

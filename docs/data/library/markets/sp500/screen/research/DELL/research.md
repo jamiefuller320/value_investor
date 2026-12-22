@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 63 · Updated 2026-12-22T18:43:02.795634+00:00 · Mode: structured_verdict_update_
+_Version 64 · Updated 2026-12-22T22:27:20.915923+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.52
 Call63: underperform
-Rationale: Q3 10-Q (~$174bn RPO) still backs scale, but 22 Dec export-curb and chip-tracking headlines drove a sharp fall—research stays cautious versus strong_buy despite bullish dip-buy copy.
+Rationale: On-file Q3 scale holds, but export-curb noise and cash-flow-versus-price scepticism weaken conviction versus the strong_buy screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -314,3 +314,8 @@ Screen remains **strong_buy**; no material change.
 The 18:42 UTC batch adds a ~3.7% fall on House chip-export-curb copy (location tracking; Lutnick names Dell among packagers), Nscale data-centre risk headlines, and mixed YTD-outperformer versus bearish reset pieces.  
 On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
 Screen remains **strong_buy**; regulatory and cyclical press is louder without new Dell guidance.
+
+### 2026-12-22T22:27:20.915923+00:00
+The 22:26 UTC batch adds Yahoo copy questioning whether cash flows justify Dell’s valuation after sharp price moves; chip-export-curb themes from earlier today are unchanged in filings.  
+On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
+Screen remains **strong_buy**; regulatory and cyclical risks are unchanged.

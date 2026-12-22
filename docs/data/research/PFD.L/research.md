@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 62 · Updated 2026-12-22T19:34:13.613734+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-22T23:24:04.546795+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -312,4 +312,9 @@ Buy screen persists (fifth week, stable); no material change.
 ### 2026-12-22T19:34:13.613734+00:00
 No new RNS or indexed filings since the 22 Dec 04:23 UTC refresh; the 22 Dec afternoon news batch is empty.  
 The latest material disclosure remains the 7 Dec Openway agreement RNS; separate completion is not confirmed in indexed filings.  
+Buy screen persists (sixth week, stable); no material change to the research overlay.
+
+### 2026-12-22T23:24:04.546795+00:00
+No new RNS or indexed filings since the 22 Dec 19:34 UTC refresh; the 22 Dec 23:23 UTC news batch is empty.  
+Latest material disclosure remains the 7 Dec Openway agreement RNS; separate completion is not confirmed in indexed filings.  
 Buy screen persists (sixth week, stable); no material change to the research overlay.

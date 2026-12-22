@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 58 · Updated 2026-12-22T19:31:42.361109+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-22T23:21:51.770013+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.71
 Call63: inline
-Rationale: HBM upside and record Q1 partly confirm the screen, but 22 Dec export-control selloff, mobile/client miss and cyclical peak-margin debate keep research only partly aligned with strong buy.
+Rationale: Sold-out 2027 HBM and record Q1 partly confirm the screen, but export-control selling, contract-guarantee versus revenue debate and cyclical margin scepticism leave research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -287,3 +287,8 @@ No new filings or sourced financials; filing-based risks unchanged.
 On 22 Dec MU fell roughly 3–6% with a chip-sector selloff after Congress sent President Trump tighter China export-control legislation; coverage notes Micron cites China as a single-digit revenue share.  
 CEO earnings-call colour that every HBM customer wants upside beyond sold-out 2027 supply supports the AI-memory thesis; mixed dip-buy editorials versus Barchart/BofA 2028 slowdown and China consumer/NAND weakness pieces.  
 No new filings or sourced financials; screen remains strong buy with ~$59bn TTM FCF.
+
+### 2026-12-22T23:21:51.770013+00:00
+Evening headlines extend the 22 Dec chip selloff on tighter US export-control legislation, with Yahoo closing-bell fallout pieces and coverage citing roughly a 3–5% MU move.  
+Argus cut its price target by $300 but kept Buy, noting about $43bn of contract guarantees versus near-term revenue scale; dip-buy and sold-out-2027 HBM pieces sit against post–Q1 cyclical scepticism.  
+No new filings or sourced financials in this batch; screen remains strong buy with ~$59bn TTM FCF.

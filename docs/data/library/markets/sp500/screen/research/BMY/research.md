@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 13 · Updated 2026-12-22T18:32:36.748599+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-22T22:18:03.131288+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.61
 Call63: inline
-Rationale: Research still weakens the strong-buy screen: milvexian and patent-cliff risks dominate; thin 22 Dec press adds no issuer fundamentals beyond noise.
+Rationale: Empty 22 Dec news adds no fundamentals; milvexian miss and patent-cliff risks still weaken the strong-buy screen despite intact filing-backed cash flow.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -63,4 +63,8 @@ No material change.
 
 ### 2026-12-22T18:32:36.748599+00:00
 Since 03:23, the 18:31 batch adds only third-party GuruFocus DCF undervaluation commentary and a mismatched LSE:BMY item; milvexian overhang is unchanged.
+No new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-22T22:18:03.131288+00:00
+Since 18:32 the 22:17 news batch returned no articles; milvexian and Eliquis-cliff overhang is unchanged.  
 No new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.

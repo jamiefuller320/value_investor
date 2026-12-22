@@ -1,6 +1,6 @@
 # Moonpig Group PLC (MOON.L) — Research memo
 
-_Version 12 · Updated 2026-12-22T19:01:49.184858+00:00 · Mode: structured_verdict_update_
+_Version 13 · Updated 2026-12-22T22:51:26.284463+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Empty evening news batch; 8 Dec H1 profit and cash still support the buy screen, but softer orders, Experiences and leverage/liquidity keep the overlay at accumulate.
+Rationale: Empty 22:50 UTC news batch; 8 Dec H1 profit and cash still support the buy screen, but softer orders, Experiences and leverage/liquidity keep the overlay at accumulate.
 RiskTags: leverage, liquidity, competitive, cyclical
 
 ## Weekly updates
@@ -67,5 +67,10 @@ Screen remains **buy** (4w, stable) with accumulate timing; leverage, liquidity 
 
 ### 2026-12-22T19:01:49.184858+00:00
 No new articles in the 22 Dec (19:01 UTC) news batch since the 03:53 refresh.  
+No new RNS since the 21 Dec transaction-in-own-shares notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (5w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-22T22:51:26.284463+00:00
+No new articles in the 22 Dec (22:50 UTC) news batch since the 19:01 refresh.  
 No new RNS since the 21 Dec transaction-in-own-shares notice; 8 Dec H1 remains the latest earnings disclosure.  
 Screen remains **buy** (5w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
