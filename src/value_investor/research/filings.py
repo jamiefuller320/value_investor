@@ -4364,12 +4364,15 @@ def _body_snippet_for_row(row: dict[str, Any], filings_dir: Path) -> str | None:
     row_id = str(row.get("id") or "")
     if row_id:
         candidates.append(filings_dir / "bodies" / f"{row_id}.txt")
+    from value_investor.library_remote import LibraryDataMissError, filing_body_path_exists
+    from value_investor.library_remote import read_filing_body_text
+
     for path in candidates:
-        if not path.is_file():
+        if not filing_body_path_exists(path):
             continue
         try:
-            return path.read_text(encoding="utf-8", errors="replace")[:4000]
-        except OSError:
+            return read_filing_body_text(path)[:4000]
+        except (OSError, LibraryDataMissError):
             continue
     return None
 
@@ -9886,7 +9889,9 @@ def resolve_filing_body_path_for_row(row: dict[str, Any], bodies_dir: Path) -> P
             continue
         seen.add(candidate)
         try:
-            if candidate.is_file():
+            from value_investor.library_remote import filing_body_path_exists
+
+            if filing_body_path_exists(candidate):
                 return candidate
         except OSError:
             continue
@@ -9961,8 +9966,10 @@ def _half_year_comparison_records(index: dict[str, Any], bodies_dir: Path) -> li
             )
             continue
         try:
-            body_text = path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
+            from value_investor.library_remote import LibraryDataMissError, read_filing_body_text
+
+            body_text = read_filing_body_text(path)
+        except (OSError, LibraryDataMissError):
             records.append(
                 {
                     "status": "not_extracted",
@@ -10078,8 +10085,10 @@ def extract_filing_interim_financials(
         if path is None:
             continue
         try:
-            body_text = path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
+            from value_investor.library_remote import LibraryDataMissError, read_filing_body_text
+
+            body_text = read_filing_body_text(path)
+        except (OSError, LibraryDataMissError):
             continue
         highlights = parse_statutory_interim_results_highlights(body_text)
         if highlights:
@@ -10103,8 +10112,10 @@ def extract_filing_interim_financials(
         if path is None:
             continue
         try:
-            body_text = path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
+            from value_investor.library_remote import LibraryDataMissError, read_filing_body_text
+
+            body_text = read_filing_body_text(path)
+        except (OSError, LibraryDataMissError):
             continue
         ad_rev = parse_trading_update_advertising_revenue(body_text)
         if ad_rev:
@@ -10124,8 +10135,10 @@ def extract_filing_interim_financials(
         if path is None:
             continue
         try:
-            body_text = path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
+            from value_investor.library_remote import LibraryDataMissError, read_filing_body_text
+
+            body_text = read_filing_body_text(path)
+        except (OSError, LibraryDataMissError):
             continue
         action = parse_disposal_rns_highlights(
             body_text,
@@ -10253,8 +10266,10 @@ def extract_ch_annual_year_in_numbers(
         if path is None:
             continue
         try:
-            body_text = path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
+            from value_investor.library_remote import LibraryDataMissError, read_filing_body_text
+
+            body_text = read_filing_body_text(path)
+        except (OSError, LibraryDataMissError):
             continue
         parsed = parse_ch_year_in_numbers_highlights(body_text)
         if parsed is None:
@@ -10510,8 +10525,10 @@ def extract_ir_presentation_metrics(
         if not path.is_file():
             continue
         try:
-            body_text = path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
+            from value_investor.library_remote import LibraryDataMissError, read_filing_body_text
+
+            body_text = read_filing_body_text(path)
+        except (OSError, LibraryDataMissError):
             continue
 
         source_meta = {
@@ -11482,8 +11499,10 @@ def uk_rns_bodies_empty_or_thin(
         if path is None:
             continue
         try:
-            text = path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
+            from value_investor.library_remote import LibraryDataMissError, read_filing_body_text
+
+            text = read_filing_body_text(path)
+        except (OSError, LibraryDataMissError):
             continue
         if not _filing_text_is_substantive(text, min_chars=200):
             continue
