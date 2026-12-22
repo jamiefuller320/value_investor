@@ -228,6 +228,11 @@ def test_ops_monitor_wiring(fn_name: str, needle: str) -> None:
     assert needle in inspect.getsource(getattr(ops_monitor, fn_name))
 
 
+def test_stalled_trace_store_is_committed_by_ops_monitor() -> None:
+    script = Path("scripts/gha_commit_ops_monitor.sh").read_text(encoding="utf-8")
+    assert "docs/data/complete_names_stalled_trace.json" in script
+
+
 def test_stalled_trace_runs_after_complete_names_check() -> None:
     from value_investor.ops_monitor import collect_ops_findings
 
