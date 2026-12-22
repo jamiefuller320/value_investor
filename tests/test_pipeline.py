@@ -1194,6 +1194,48 @@ def test_primary_fcf_harmonization_before_sector_cyclical_registry():
     assert healthcare["triggered"] is True
 
 
+def test_enforce_sector_cyclical_registry_caps_healthcare_after_fcf_harmonize():
+    """eng-20261221-04: export tail must cap when harmonized screen TTM is negative."""
+    from value_investor.scoring.fcf import enforce_sector_cyclical_overlay_registry_in_snapshot
+
+    snapshot = {
+        "ticker": "PHAR.L",
+        "sector": "Healthcare",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "free_cashflow": 119_000_000.0,
+        "healthcare_overlay": False,
+        "fcf": {"screen_ttm": -66_125_000.0, "filing_aligned": 119_000_000.0},
+    }
+    model_results = pd.DataFrame(
+        [
+            {
+                "ticker": "PHAR.L",
+                "model_id": "piotroski_f",
+                "passed": False,
+                "score": 3 / 9,
+                "reasons": "['F-Score=3/9']",
+                "failed_criteria": "[]",
+            }
+        ]
+    )
+
+    guarded = enforce_sector_cyclical_overlay_registry_in_snapshot(
+        snapshot,
+        model_results=model_results,
+        fcf_bundle=snapshot["fcf"],
+    )
+
+    assert guarded["healthcare_overlay"] is True
+    assert guarded["adjusted_signal"] == "buy"
+    registry = guarded["sector_cyclical_overlay_registry"]
+    healthcare = next(
+        h for h in registry["hooks"] if h["id"] == HOOK_HEALTHCARE_NEGATIVE_FCF_LOW_PIOTROSKI
+    )
+    assert healthcare["triggered"] is True
+    assert healthcare["overlay_applied"] is True
+
+
 def test_apply_healthcare_export_enforcement_caps_stale_strong_buy():
     from value_investor.scoring.healthcare_overlay import apply_healthcare_export_enforcement
 
