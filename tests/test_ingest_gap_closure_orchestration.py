@@ -8,10 +8,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 from value_investor.ingest_gap_closure import (
+    GATE_FIELDS_MISSING_SIGNATURE,
     SECTOR_HEADWIND_GATE_COVERAGE_GAP_SIGNATURE,
+    data_self_heal_gate_fields_gap_closure_rerun,
     data_self_heal_sector_headwind_gap_closure_rerun,
     evaluate_eng_idle_gap_closure_dispatch,
     evaluate_weekly_gap_closure_followup,
+    gate_fields_gap_priority_tickers,
     paper_holding_tickers,
     sector_headwind_coverage_gap_priority_tickers,
     select_library_gap_closure_candidate,
@@ -268,6 +271,176 @@ def test_select_library_gap_closure_prefers_sector_headwind_decline_pin(tmp_path
         )
     assert result["should_dispatch"] is True
     assert result["pin_ticker"] == "SAN.PA"
+
+
+def _gate_field_gap_financials() -> dict:
+    fetched_at = "2026-12-20T00:00:00+00:00"
+    return {
+        "fetched_at": fetched_at,
+        "income_statement": {
+            "2026": {"Total Revenue": 120, "Net Income": 10, "Diluted EPS": 0.2},
+            "2025": {"Total Revenue": 110, "Net Income": 9, "Diluted EPS": 0.18},
+        },
+        "cash_flow": {
+            "2026": {"Capital Expenditure": -3},
+            "2025": {"Free Cash Flow": 8, "Capital Expenditure": -2},
+        },
+        "fiscal_years_first_fetched": [{"year": "2026", "first_fetched_at": fetched_at}],
+    }
+
+
+def test_gate_fields_gap_priority_tickers_orders_p1_holdings_first(tmp_path: Path):
+    data_dir = tmp_path / "docs" / "data"
+    for _ticker, tier_path in (
+        ("MAB.L", data_dir / "research" / "MAB.L" / "sources"),
+        (
+            "OIZ.IR",
+            data_dir
+            / "library"
+            / "markets"
+            / "iseq20"
+            / "screen"
+            / "research"
+            / "OIZ.IR"
+            / "sources",
+        ),
+    ):
+        tier_path.mkdir(parents=True)
+        (tier_path / "financials_annual.json").write_text(
+            json.dumps(_gate_field_gap_financials()),
+            encoding="utf-8",
+        )
+    (data_dir / "decision_input_inventory.json").write_text(
+        json.dumps(
+            {
+                "holdings": ["MAB.L"],
+                "rows": [{"ticker": "MAB.L", "name": "MAB", "in_buy_tier": True}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (data_dir / "library_decision_input_inventory.json").write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {
+                        "ticker": "OIZ.IR",
+                        "market_id": "iseq20",
+                        "signal": "buy",
+                        "name": "Origin",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    ftse = gate_fields_gap_priority_tickers("ftse350", data_dir=data_dir)
+    assert ftse == ["MAB.L"]
+    library = gate_fields_gap_priority_tickers(
+        "iseq20", data_dir=data_dir, library_root=data_dir / "library"
+    )
+    assert library == ["OIZ.IR"]
+
+
+def test_select_library_gap_closure_prefers_gate_field_gap_pin(tmp_path: Path):
+    root = tmp_path / "library"
+    market = "iseq20"
+    gap_fin = _gate_field_gap_financials()
+    for ticker in ("OIZ.IR", "OTHER.IR"):
+        src = root / "markets" / market / "screen" / "research" / ticker / "sources"
+        filings = src / "filings"
+        filings.mkdir(parents=True)
+        (filings / "filings_index.json").write_text(
+            json.dumps(
+                {
+                    "summary": {"total": 2, "with_body": 0},
+                    "filings": [{"period": "annual", "has_body": False}],
+                }
+            ),
+            encoding="utf-8",
+        )
+        fin_payload = (
+            gap_fin
+            if ticker == "OIZ.IR"
+            else {
+                "income_statement": {"2025": {"Total Revenue": 1}},
+                "cash_flow": {"2025": {"Free Cash Flow": 1, "Capital Expenditure": -1}},
+            }
+        )
+        (src / "financials_annual.json").write_text(json.dumps(fin_payload), encoding="utf-8")
+    data_dir = tmp_path / "docs" / "data"
+    data_dir.mkdir(parents=True)
+    (data_dir / "library_decision_input_inventory.json").write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {"ticker": "OIZ.IR", "market_id": market, "signal": "buy", "name": "Origin"},
+                    {"ticker": "OTHER.IR", "market_id": market, "signal": "buy", "name": "Other"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    reports = [_library_report("OTHER.IR"), _library_report("OIZ.IR")]
+    with patch(
+        "value_investor.ingest_gap_closure.gate_fields_gap_priority_tickers",
+        return_value=["OIZ.IR"],
+    ):
+        result = select_library_gap_closure_candidate(
+            market_id=market,
+            library_root=root,
+            reports=reports,
+            coverage_gap_priority_tickers=["OIZ.IR"],
+            data_dir=data_dir,
+        )
+    assert result["should_dispatch"] is True
+    assert result["pin_ticker"] == "OIZ.IR"
+
+
+def test_data_self_heal_gate_fields_gap_closure_rerun_dispatch(tmp_path: Path):
+    task = {
+        "id": "eng-20261222-12",
+        "evidence": {"signature": GATE_FIELDS_MISSING_SIGNATURE},
+    }
+    with patch(
+        "value_investor.ingest_gap_closure.evaluate_gate_fields_gap_closure_batch",
+        return_value={
+            "should_dispatch": True,
+            "pin_ticker": "OIZ.IR",
+            "market_id": "iseq20",
+        },
+    ):
+        result = data_self_heal_gate_fields_gap_closure_rerun(task)
+    assert result["should_dispatch"] is True
+    assert result["pin_ticker"] == "OIZ.IR"
+    assert result["market_id"] == "iseq20"
+    assert result["rerun_library_ingest_loop"] is True
+    assert result["gap_closure_trigger"] == "data_self_heal_gate_fields"
+
+
+def test_data_self_heal_gate_fields_rerun_falls_back_to_ftse(tmp_path: Path):
+    task = {
+        "id": "eng-20261222-12",
+        "evidence": {"signature": GATE_FIELDS_MISSING_SIGNATURE},
+    }
+    with (
+        patch(
+            "value_investor.ingest_gap_closure.evaluate_gate_fields_gap_closure_batch",
+            return_value={"should_dispatch": False, "reason": "blocked"},
+        ),
+        patch(
+            "value_investor.ingest_gap_closure.evaluate_gate_fields_ftse_gap_closure_followup",
+            return_value={
+                "should_dispatch": True,
+                "pin_ticker": "MAB.L",
+            },
+        ),
+    ):
+        result = data_self_heal_gate_fields_gap_closure_rerun(task, data_dir=tmp_path)
+    assert result["should_dispatch"] is True
+    assert result["pin_ticker"] == "MAB.L"
+    assert result["rerun_workflow"] == "ingest-loop.yml"
+    assert result["rerun_library_ingest_loop"] is False
 
 
 def test_data_self_heal_sector_headwind_gap_closure_rerun_dispatch(tmp_path: Path):

@@ -131,6 +131,115 @@ def sector_headwind_coverage_gap_markets_with_filing_gaps(
     return out
 
 
+# eng-20261222-12 / finding family c8ccffa441ac04ff: holdings / buy-tier names whose
+# newly reported fiscal year lacks gate-read fields — filing bodies enable XBRL backfill.
+GATE_FIELDS_MISSING_SIGNATURE = "c8ccffa441ac04ff"
+
+
+def _merge_priority_tickers(*lists: list[str] | None) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for bucket in lists:
+        if not bucket:
+            continue
+        for token in bucket:
+            ticker = str(token or "").strip().upper()
+            if not ticker or ticker in seen:
+                continue
+            seen.add(ticker)
+            out.append(ticker)
+    return out
+
+
+def gate_fields_gap_priority_tickers(
+    market_id: str | None = None,
+    *,
+    data_dir: Path | None = None,
+    library_root: Path | None = None,
+) -> list[str]:
+    """P1-order tickers with gate-read rows missing on a newly reported fiscal year."""
+    from value_investor.quarterly_history_backfill import STATEMENT_NAME, load_financials_dict
+    from value_investor.research.xbrl_annual_eps import FTSE_MARKET, p1_targets
+    from value_investor.vendor_row_carry_forward import gate_fields_missing
+
+    root_dir = Path(data_dir) if data_dir is not None else Path("docs/data")
+    lib_root = Path(library_root) if library_root is not None else root_dir / "library"
+    wanted = str(market_id or "").strip()
+    out: list[str] = []
+    for target in p1_targets(data_dir=root_dir, library_root=lib_root, esef_only=False):
+        if wanted:
+            if wanted == FTSE_MARKET:
+                if str(target.market_id) != FTSE_MARKET:
+                    continue
+            elif str(target.market_id) != wanted:
+                continue
+        payload = load_financials_dict(Path(target.sources_dir) / STATEMENT_NAME)
+        if gate_fields_missing(payload):
+            out.append(str(target.ticker or "").strip().upper())
+    return out
+
+
+def library_gap_closure_fetch_priority_tickers(
+    market_id: str,
+    *,
+    gate_store_path: Path | None = None,
+    data_dir: Path | None = None,
+    library_root: Path | None = None,
+) -> list[str]:
+    """Gate-field gaps first, then sector-headwind insufficient_data buy-tier members."""
+    market = str(market_id or "").strip()
+    sector: list[str] = []
+    if is_sector_headwind_coverage_gap_market(market):
+        sector = sector_headwind_coverage_gap_priority_tickers(
+            market,
+            gate_store_path=gate_store_path,
+        )
+    return _merge_priority_tickers(
+        gate_fields_gap_priority_tickers(
+            market,
+            data_dir=data_dir,
+            library_root=library_root,
+        ),
+        sector,
+    )
+
+
+def gate_fields_gap_markets_with_filing_gaps(
+    *,
+    library_root: Path | None = None,
+    data_dir: Path | None = None,
+) -> list[str]:
+    """Library markets with both gate-field gaps and buy-tier filing gaps."""
+    from value_investor.data_library import DEFAULT_LIBRARY_ROOT
+    from value_investor.library_ingest_escalation import (
+        library_ingest_filing_gaps,
+        snapshot_library_buy_tier_filing_health,
+    )
+    from value_investor.quarterly_history_backfill import STATEMENT_NAME, load_financials_dict
+    from value_investor.research.xbrl_annual_eps import TIER_LIBRARY_BUY, p1_targets
+    from value_investor.vendor_row_carry_forward import gate_fields_missing
+
+    root_dir = Path(data_dir) if data_dir is not None else Path("docs/data")
+    lib_root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
+    out: list[str] = []
+    seen: set[str] = set()
+    for target in p1_targets(data_dir=root_dir, library_root=lib_root, esef_only=False):
+        if str(target.tier) != TIER_LIBRARY_BUY:
+            continue
+        market = str(target.market_id or "").strip()
+        if not market or market in seen:
+            continue
+        payload = load_financials_dict(Path(target.sources_dir) / STATEMENT_NAME)
+        if not gate_fields_missing(payload):
+            continue
+        health = snapshot_library_buy_tier_filing_health(market, library_root=lib_root)
+        if library_ingest_filing_gaps(health) <= 0:
+            continue
+        seen.add(market)
+        out.append(market)
+    return out
+
+
 def _apply_coverage_gap_priority_sort(
     targets: list[Any],
     *,
@@ -978,6 +1087,13 @@ def select_gap_closure_candidate(
             sticky_rank=sticky_rank,
         ),
     )
+    from value_investor.research.xbrl_annual_eps import FTSE_MARKET
+
+    viable = _apply_coverage_gap_priority_sort(
+        viable,
+        priority_tickers=gate_fields_gap_priority_tickers(FTSE_MARKET, data_dir=data_dir),
+        sticky_rank=sticky_rank,
+    )
     top = viable[0]
     reason = str(getattr(top, "reason", "") or "")
     allow = ticker_ir_allowlist_count(top.ticker)
@@ -1116,6 +1232,8 @@ def select_library_gap_closure_candidate(
     max_candidates: int = 8,
     runs_path: Path | None = None,
     coverage_gap_priority_tickers: list[str] | None = None,
+    data_dir: Path | None = None,
+    gate_store_path: Path | None = None,
 ) -> dict[str, Any]:
     """Pick the stickiest library buy-tier ticker with outstanding filing gaps."""
     from value_investor.data_library import DEFAULT_LIBRARY_ROOT
@@ -1160,8 +1278,13 @@ def select_library_gap_closure_candidate(
             sticky_rank=sticky_rank,
         ),
     )
-    if coverage_gap_priority_tickers is None and is_sector_headwind_coverage_gap_market(market):
-        coverage_gap_priority_tickers = sector_headwind_coverage_gap_priority_tickers(market)
+    if coverage_gap_priority_tickers is None:
+        coverage_gap_priority_tickers = library_gap_closure_fetch_priority_tickers(
+            market,
+            gate_store_path=gate_store_path,
+            data_dir=data_dir,
+            library_root=root,
+        )
     targets = _apply_coverage_gap_priority_sort(
         targets,
         priority_tickers=coverage_gap_priority_tickers,
@@ -1311,6 +1434,7 @@ def evaluate_library_ingest_gap_closure_followup(
     tasks_path: Path = Path("docs/data/engineering_tasks.json"),
     runs_path: Path | None = None,
     gate_store_path: Path | None = None,
+    data_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Dispatch intensive single-ticker gap closure after library stall or slowdown.
 
@@ -1380,12 +1504,12 @@ def evaluate_library_ingest_gap_closure_followup(
             "should_dispatch": False,
             "reason": f"open library ingest engineering task for {market}",
         }
-    coverage_priority: list[str] = []
-    if is_sector_headwind_coverage_gap_market(market):
-        coverage_priority = sector_headwind_coverage_gap_priority_tickers(
-            market,
-            gate_store_path=gate_store_path,
-        )
+    coverage_priority = library_gap_closure_fetch_priority_tickers(
+        market,
+        gate_store_path=gate_store_path,
+        data_dir=data_dir,
+        library_root=library_root,
+    )
     prefer = preferred_library_gap_closure_ticker(
         prefer_ticker=prefer_ticker,
         blocker_ticker=blocker_ticker,
@@ -1408,6 +1532,8 @@ def evaluate_library_ingest_gap_closure_followup(
         reports=reports,
         runs_path=runs_path,
         coverage_gap_priority_tickers=coverage_priority or None,
+        data_dir=data_dir,
+        gate_store_path=gate_store_path,
     )
     if not candidate.get("should_dispatch"):
         return candidate
@@ -1774,6 +1900,159 @@ def evaluate_sector_headwind_coverage_gap_closure_batch(
         "evaluations": evaluations,
         "markets_batch": markets,
         "finding_signature": SECTOR_HEADWIND_GATE_COVERAGE_GAP_SIGNATURE,
+    }
+
+
+def evaluate_gate_fields_ftse_gap_closure_followup(
+    *,
+    data_dir: Path = Path("docs/data"),
+    tasks_path: Path = Path("docs/data/engineering_tasks.json"),
+    runs_path: Path | None = None,
+) -> dict[str, Any]:
+    """Intensive FTSE gap closure when gate-read fields are missing on a new fiscal year."""
+    from value_investor.research.xbrl_annual_eps import FTSE_MARKET
+
+    priority = gate_fields_gap_priority_tickers(FTSE_MARKET, data_dir=data_dir)
+    if not priority:
+        return {"should_dispatch": False, "reason": "no FTSE gate-field gaps on P1 targets"}
+    if has_recent_intensive_gap_closure_run(runs_path=runs_path, within_hours=6.0):
+        return {"should_dispatch": False, "reason": "intensive gap closure run within 6h"}
+    from value_investor.ingest_loop import has_open_ingest_engineering_tasks
+
+    if has_open_ingest_engineering_tasks(tasks_path):
+        return {"should_dispatch": False, "reason": "open ingest engineering task in flight"}
+    pin: str | None = None
+    for token in priority:
+        if gap_closure_ticker_has_gaps(token, data_dir=data_dir):
+            pin = token
+            break
+    if not pin:
+        return {
+            "should_dispatch": False,
+            "reason": "FTSE gate-field gaps have no outstanding ingest filing gaps",
+        }
+    if has_recent_zero_yield_intensive_for_ticker(pin, runs_path=runs_path, market_id=None):
+        return {
+            "should_dispatch": False,
+            "reason": f"FTSE gate-field pin {pin} recently burned a zero-yield intensive",
+        }
+    allow = ticker_ir_allowlist_count(pin)
+    return {
+        "should_dispatch": True,
+        "pin_ticker": pin,
+        "reason": (
+            f"FTSE gate-field gap candidate {pin} with outstanding ingest gaps "
+            f"(ir_allowlist={allow})"
+        ),
+        "ir_allowlist_count": allow,
+        "trigger": "data_self_heal_gate_fields",
+        "title": "Gate-field gap-closure follow-up",
+        "summary": (
+            "Buy-tier / holding name has gate-read fields missing on a newly reported "
+            "fiscal year; intensive ingest pass to fetch filing bodies for XBRL backfill."
+        ),
+    }
+
+
+def evaluate_gate_fields_gap_closure_batch(
+    *,
+    library_root: Path | None = None,
+    data_dir: Path | None = None,
+    gate_store_path: Path | None = None,
+    tasks_path: Path = Path("docs/data/engineering_tasks.json"),
+    runs_path: Path | None = None,
+    stalled: bool = True,
+) -> dict[str, Any]:
+    """Pick the next library market for intensive gap closure on gate-field gaps."""
+    markets = gate_fields_gap_markets_with_filing_gaps(
+        library_root=library_root,
+        data_dir=data_dir,
+    )
+    if not markets:
+        return {
+            "should_dispatch": False,
+            "reason": "no library markets with gate-field and filing gaps",
+            "finding_signature": GATE_FIELDS_MISSING_SIGNATURE,
+        }
+    evaluations: list[dict[str, Any]] = []
+    for market in markets:
+        from value_investor.library_ingest_escalation import snapshot_library_buy_tier_filing_health
+
+        health = snapshot_library_buy_tier_filing_health(market, library_root=library_root)
+        result = evaluate_library_ingest_gap_closure_followup(
+            market_id=market,
+            health_after=health,
+            was_gap_closure_run=False,
+            stalled=stalled,
+            library_root=library_root,
+            gate_store_path=gate_store_path,
+            data_dir=data_dir,
+            tasks_path=tasks_path,
+            runs_path=runs_path,
+        )
+        result.setdefault("market_id", market)
+        result["finding_signature"] = GATE_FIELDS_MISSING_SIGNATURE
+        evaluations.append(result)
+        if result.get("should_dispatch"):
+            return {
+                **result,
+                "evaluations": evaluations,
+                "markets_batch": markets,
+            }
+    return {
+        "should_dispatch": False,
+        "reason": "gate-field markets have gaps but follow-up blocked",
+        "evaluations": evaluations,
+        "markets_batch": markets,
+        "finding_signature": GATE_FIELDS_MISSING_SIGNATURE,
+    }
+
+
+def data_self_heal_gate_fields_gap_closure_rerun(
+    task: dict[str, Any],
+    *,
+    library_root: Path | None = None,
+    data_dir: Path | None = None,
+    gate_store_path: Path | None = None,
+    tasks_path: Path = Path("docs/data/engineering_tasks.json"),
+    runs_path: Path | None = None,
+) -> dict[str, Any]:
+    """Rerun params after eng-20261222-12 merges (gate-field intensive gap-closure pin)."""
+    evidence = task.get("evidence") if isinstance(task.get("evidence"), dict) else {}
+    if str(evidence.get("signature") or "") != GATE_FIELDS_MISSING_SIGNATURE:
+        return {"should_dispatch": False, "reason": "not gate-fields missing task"}
+    batch = evaluate_gate_fields_gap_closure_batch(
+        library_root=library_root,
+        data_dir=data_dir,
+        gate_store_path=gate_store_path,
+        tasks_path=tasks_path,
+        runs_path=runs_path,
+    )
+    if not batch.get("should_dispatch"):
+        root_dir = Path(data_dir) if data_dir is not None else Path("docs/data")
+        batch = evaluate_gate_fields_ftse_gap_closure_followup(
+            data_dir=root_dir,
+            tasks_path=tasks_path,
+            runs_path=runs_path,
+        )
+    if not batch.get("should_dispatch"):
+        return batch
+    pin = str(batch.get("pin_ticker") or "").strip().upper()
+    market = str(batch.get("market_id") or "").strip()
+    if not pin:
+        return {"should_dispatch": False, "reason": "batch follow-up missing pin ticker"}
+    rerun_library = bool(market)
+    return {
+        "should_dispatch": True,
+        "reason": "gate-field gap data-self-heal verification pin",
+        "pin_ticker": pin,
+        "market_id": market or None,
+        "rerun_workflow": "euro-ingest-loop.yml" if rerun_library else "ingest-loop.yml",
+        "rerun_ingest_gap_closure": True,
+        "rerun_library_ingest_loop": rerun_library,
+        "gap_closure_trigger": "data_self_heal_gate_fields",
+        "finding_signature": GATE_FIELDS_MISSING_SIGNATURE,
+        "task_id": str(task.get("id") or ""),
     }
 
 
