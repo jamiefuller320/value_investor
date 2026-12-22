@@ -1,0 +1,99 @@
+{
+  "label": "A",
+  "slug": "sp500__URI__2026-12-21",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "cf3cd24661e4d733ca444e4e38494688a98b5469ef20c3a476efc3a3a981d132",
+    "files": 33,
+    "filing_bodies": 21,
+    "git_commit": "01cc1b95ae3284eff41a112f6ed92aa86341e487",
+    "basis": "committed_head"
+  },
+  "ok": true,
+  "verdict": "caution",
+  "risk": null,
+  "confidence": null,
+  "rationale": "Filings confirm revenue and YTD earnings momentum, but FY2024 SEC FCF barely covered dividends, FY2025 capex-heavy cash generation, and $14.2bn debt temper the screen’s buy-tier dividend/GARP passes.",
+  "risk_tags": [],
+  "book_effect": "allows",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: caution  \nRisk: medium  \nConfidence: 0.70  \nCall63: inline  \nRationale: Filings confirm revenue and YTD earnings momentum, but FY2024 SEC FCF barely covered dividends, FY2025 capex-heavy cash generation, and $14.2bn debt temper the screen’s buy-tier dividend/GARP passes.  \nRiskTags: cyclical, leverage, competitive\n\n## EVIDENCE\n\n- [filings/bodies/65d6a6cd66ee9843.txt] \"Total revenues (in millions) $16,099 $15,345\" — FY2025 vs FY2024 consolidated revenue growth in the 10-K performance table  \n- [filings/bodies/65d6a6cd66ee9843.txt] \"Total equipment rental revenue variance 6.0% 8.0%\" — Rental revenue growth drivers disclosed for 2025  \n- [filings/bodies/65d6a6cd66ee9843.txt] \"significant indebtedness, which totaled $14.2 billion at December 31, 2025\" — Balance-sheet leverage called out in risk factors  \n- [filings/bodies/65d6a6cd66ee9843.txt] \"the cyclical nature of the industry in which we operate and the industries of our customers, such as those in the construction industry\" — Cyclical end-market exposure  \n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Total revenues 4,893 4,229 13,288 11,891\" — Nine-month 2026 vs 2025 revenue in Q3 2026 10-Q  \n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Net income $ 920 $ 701 $ 2,204 $ 1,841\" — Nine-month net income improvement in Q3 2026 10-Q  \n- [filings/bodies/a9a545a1fbe0fec9.txt] \"Net cash provided by operating activities $ 4,934\" — YTD operating cash generation through Q3 2026 (cash-flow statement)\n\n**Screen reconciliation (internal):** `screening_snapshot.json` OCF/FCF of $5.19bn / $662m matches SEC FY2025 operating cash and Yahoo annual FCF; the wider snapshot uses TTM FCF ~$1.71bn for models while SEC XBRL shows FY2024 OCF−capex FCF $416m vs dividends $434m (cover &lt;1.0×) and FY2025 capex not tagged in `sec_companyfacts.json` (FCF null). Dividend-family models pass with `dividend_yield_raw` 0.74 (74% in summary—likely non-cash-yield artefact); no interim dividend cut flagged. `adjusted_signal` remains `buy`, same as raw; FCF Yield and Financial Health models still fail on filing-aligned metrics.",
+  "checks": {
+    "evidence_count": 8,
+    "evidence_filing_body": 7,
+    "quotes_found": 7,
+    "quote_resolution_rate": 0.875,
+    "numbers_count": 0,
+    "numbers_found": 0,
+    "thesis_breaks": [],
+    "hallucination_flags": {
+      "unparsed_evidence": 1,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 2098,
+    "words": 272,
+    "evidence": [
+      {
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "line": "**Screen reconciliation (internal):** `screening_snapshot.json` OCF/FCF of $5.19bn / $662m matches SEC FY2025 operating cash and Yahoo annual FCF; the wider snapshot uses TTM FCF ~$1.71bn for models while SEC XBRL shows FY2024 OCF−capex FCF $416m vs dividends $434m (cover &lt;1.0×) and FY2025 capex not tagged in `sec_companyfacts.json` (FCF null). Dividend-family models pass with `dividend_yield_raw` 0.74 (74% in summary—likely non-cash-yield artefact); no interim dividend cut flagged. `adjusted_signal` remains `buy`, same as raw; FCF Yield and Financial Health models still fail on filing-aligned metrics.",
+        "parsed": false,
+        "resolves": false,
+        "quote_found": false
+      }
+    ],
+    "numbers": []
+  },
+  "source_memo": "docs/data/strategy_book_memo_model_shadow_memos/sp500/URI/2026-12-21/composer-2.5.json"
+}

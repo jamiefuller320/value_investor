@@ -1,0 +1,100 @@
+{
+  "label": "B",
+  "slug": "nasdaq100__WDC__2026-12-21",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "235d4637abecd8f1fde380086d98b0ebf0db299856a276b65dda9050b131965f",
+    "files": 42,
+    "filing_bodies": 25,
+    "git_commit": "01cc1b95ae3284eff41a112f6ed92aa86341e487",
+    "basis": "committed_head"
+  },
+  "ok": true,
+  "verdict": "accumulate",
+  "risk": null,
+  "confidence": null,
+  "rationale": "Filings confirm the buy on cash: FY26 OCF−capex $3.51bn covers common dividends ~20× and Q1 FY27 FCF continued; 89% Cloud and three 10%+ customers leave cyclical concentration risk high.",
+  "risk_tags": [],
+  "book_effect": "allows",
+  "raw_text": "**RESEARCH VERDICT**\n\nVerdict: accumulate  \nRisk: high  \nConfidence: 0.70  \nCall63: outperform  \nRationale: Filings confirm the buy on cash: FY26 OCF−capex $3.51bn covers common dividends ~20× and Q1 FY27 FCF continued; 89% Cloud and three 10%+ customers leave cyclical concentration risk high.  \nRiskTags: cyclical, customer_concentration, competitive\n\nScreen vs filings (current `screening_snapshot.json` is cash-only; older `snapshots/20260816T130420Z.json` holds the model overlay): statutory FY26 (10-K XBRL, period ended 2026-07-03, filed 2026-08-14) OCF $3.929bn − PP&E capex $418m = FCF $3.511bn; common dividends paid $174m → cover ~20.2×. The current snapshot’s OCF/FCF match that 10-K year; Yahoo TTM FCF $4.289bn is higher because it includes the quarter ended 2026-10-02. The August snapshot used stale screen TTM FCF $2.269bn and OCF $1.691bn (FY25, not FY26), 12.0% yield and 984.1% earnings growth that are not filing-aligned (GAAP FY26 NI includes a $6.498bn Sandisk retained-interest gain; Yahoo normalised income $3.781bn). Dividend-family passed there, but filing cover is well above 1.0× and the dividend was raised, not cut (`interim_dividend_cut_flagged` false). `adjusted_signal` was buy, not below the raw signal; the current snapshot has no `adjusted_signal`. Q2 FY27 actuals are unknown.\n\n**EVIDENCE**\n- [filings/bodies/7ed76bac280df843.txt] \"Cash flows provided by operating activities $ 1,389 $ 1,123 $ 746 $ 3,929 $ 1,691 Purchases of property, plant and equipment, net (108) (145) (71) (418) (407)\" — FY26 statutory OCF $3.929bn and PP&E capex $418m (FCF $3.511bn).\n- [filings/bodies/7ed76bac280df843.txt] \"Dividends paid to shareholders (54) (44) (184) (44)\" — FY26 cash dividends $184m; FCF cover far above 1.0× versus the August 12% yield artefact.\n- [filings/bodies/7ed76bac280df843.txt] \"(Gain) loss on retained interest in Sandisk (2,050) 166 (6,498) 772\" — $6.498bn FY26 gain inflates GAAP earnings versus cash; screen 984% growth is not cash-aligned.\n- [filings/bodies/6b5dce8829e9e7e4.txt] \"Cash flow from operations of $1.60 billion; free cash flow of $1.38 billion\" — Q1 FY27 cash generation continued after the FY26 year.\n- [filings/bodies/6b5dce8829e9e7e4.txt] \"we are raising our quarterly cash dividend by 17% to $0.175 per share\" — dividend increased; no interim cut versus the screen flag.\n- [filings/bodies/1d52b0cadd9c1a13.txt] \"There is significant revenue concentration in our Cloud end market and among our top customers. For the year ended July 3, 2026, the Cloud end market accounted for 89% of our net revenue\" — customer/end-market concentration.\n- [filings/bodies/1d52b0cadd9c1a13.txt] \"For 2026, three customers accounted for 16%, 15%, and 13%, respectively, of our net revenue. For 2025, three customers accounted for 17%, 12%, and 10%, respectively, of our net revenue.\" — three 10%+ customers.\n- [filings/bodies/1d52b0cadd9c1a13.txt] \"Although much less than in the past, our business is subject to variability of sales because it is largely dependent on the buying patterns of our large Cloud customers\" — residual cyclicality in Cloud HDD demand.",
+  "checks": {
+    "evidence_count": 8,
+    "evidence_filing_body": 8,
+    "quotes_found": 8,
+    "quote_resolution_rate": 1.0,
+    "numbers_count": 0,
+    "numbers_found": 0,
+    "thesis_breaks": [],
+    "hallucination_flags": {
+      "unparsed_evidence": 0,
+      "unresolved_path": 0,
+      "quote_not_found": 0,
+      "number_not_found": 0,
+      "uncheckable_number": 0
+    },
+    "hallucination_flag_total": 0,
+    "future_year_mentions": [],
+    "chars": 3110,
+    "words": 437,
+    "evidence": [
+      {
+        "path": "filings/bodies/7ed76bac280df843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/7ed76bac280df843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/7ed76bac280df843.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/6b5dce8829e9e7e4.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/6b5dce8829e9e7e4.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/1d52b0cadd9c1a13.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/1d52b0cadd9c1a13.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      },
+      {
+        "path": "filings/bodies/1d52b0cadd9c1a13.txt",
+        "parsed": true,
+        "resolves": true,
+        "filing_body": true,
+        "quote_found": true
+      }
+    ],
+    "numbers": []
+  },
+  "source_memo": "docs/data/strategy_book_memo_model_shadow_memos/nasdaq100/WDC/2026-12-21/grok-4.6.json"
+}
