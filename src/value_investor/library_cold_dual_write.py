@@ -131,9 +131,7 @@ def run_cold_store_s3_probe(
 ) -> dict[str, Any]:
     """List cold prefix, write ``_probe/<run_id>.txt``, read it back (no bulk upload)."""
     rid = str(
-        run_id
-        or os.environ.get("GITHUB_RUN_ID")
-        or datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        run_id or os.environ.get("GITHUB_RUN_ID") or datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     ).strip()
     steps: list[ProbeStepResult] = []
     configured, reason = s3_upload_configured(explicit_backup)

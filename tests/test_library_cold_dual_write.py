@@ -43,11 +43,7 @@ class FakeS3:
         return {}
 
     def list_objects_v2(self, *, Bucket: str, Prefix: str, MaxKeys: int = 1) -> dict:
-        keys = [
-            k
-            for (b, k), _ in self.objects.items()
-            if b == Bucket and k.startswith(Prefix)
-        ]
+        keys = [k for (b, k), _ in self.objects.items() if b == Bucket and k.startswith(Prefix)]
         keys = sorted(keys)[:MaxKeys]
         return {
             "KeyCount": len(keys),
