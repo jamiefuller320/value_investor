@@ -1250,6 +1250,44 @@ def test_apply_healthcare_export_enforcement_caps_stale_strong_buy():
     assert adjusted == "buy"
 
 
+def test_enforce_healthcare_negative_fcf_overlay_in_snapshot_ignores_primary_fcf():
+    """eng-20261221-05: healthcare module caps export snapshots on screen TTM, not primary FCF."""
+    from value_investor.scoring.healthcare_overlay import (
+        enforce_healthcare_negative_fcf_overlay_in_snapshot,
+    )
+
+    snapshot = {
+        "ticker": "PHAR.L",
+        "sector": "Health Care",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "free_cashflow": 119_000_000.0,
+        "free_cashflow_screen_ttm": -66_125_000.0,
+        "primary_fcf": 119_000_000.0,
+        "healthcare_overlay": False,
+    }
+    model_results = pd.DataFrame(
+        [
+            {
+                "ticker": "PHAR.L",
+                "model_id": "piotroski_f",
+                "passed": False,
+                "score": 4 / 9,
+                "reasons": "['F-Score=4/9']",
+                "failed_criteria": "[]",
+            }
+        ]
+    )
+
+    guarded = enforce_healthcare_negative_fcf_overlay_in_snapshot(
+        snapshot,
+        model_results=model_results,
+    )
+
+    assert guarded["healthcare_overlay"] is True
+    assert guarded["adjusted_signal"] == "buy"
+
+
 def test_apply_uk_contractor_cyclical_export_enforcement_caps_stale_strong_buy():
     """eng-20261110-07: snapshot export re-caps UK contractor cyclical overlays."""
     from value_investor.scoring.uk_contractor_overlay import (
