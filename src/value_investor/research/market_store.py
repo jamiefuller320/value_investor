@@ -13,6 +13,12 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+from value_investor.library_remote import (
+    LibraryDataMissError,
+    library_path_available,
+    note_library_data_miss,
+    read_library_json,
+)
 from value_investor.research.document import ResearchDocument
 from value_investor.research.store import ResearchStore
 from value_investor.storage import read_json
@@ -160,16 +166,28 @@ def resolve_research_documents(
 
 def filing_body_count(research_ticker_dir: Path) -> int:
     idx = Path(research_ticker_dir) / "sources" / "filings" / "filings_index.json"
-    if not idx.exists():
+    if not library_path_available(idx):
         return 0
     try:
-        payload = read_json(idx)
+        payload = _read_library_json_or_disk(idx)
+    except LibraryDataMissError as exc:
+        note_library_data_miss(exc)
+        return 0
     except (OSError, ValueError, TypeError):
         return 0
     if not isinstance(payload, dict):
         return 0
     summary = payload.get("summary") or {}
     return int(summary.get("with_body") or 0)
+
+
+def _read_library_json_or_disk(path: Path) -> Any:
+    root = Path(DEFAULT_LIBRARY_ROOT).resolve()
+    try:
+        path.resolve().relative_to(root)
+        return read_library_json(path)
+    except ValueError:
+        return read_json(path)
 
 
 def rememo_reason(
@@ -378,7 +396,10 @@ def library_rememo_eligible_tickers(
         if home_dir is None or not (home_dir / "research.json").exists():
             continue
         try:
-            meta = read_json(home_dir / "research.json")
+            meta = _read_library_json_or_disk(home_dir / "research.json")
+        except LibraryDataMissError as exc:
+            note_library_data_miss(exc)
+            continue
         except (OSError, ValueError, TypeError):
             continue
         if not isinstance(meta, dict):

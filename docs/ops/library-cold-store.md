@@ -124,7 +124,7 @@ Dual-write and cutover steps include per-step rollback in the Project plan *§6 
 
 ## Out of scope (next PRs)
 
-- `LibraryStore` / S3 GET-PUT in ingest (PR3+)
+- **`LibraryStore`** read layer — `value_investor.library_remote` (`LIBRARY_DATA_MODE`, PR3); ingest upload (PR5+)
 - **Active-cohort resolver** and **promote/demote job** (PR4a/4b)
 - Workflow sparse checkout or `push_library_ingest_artifacts` changes (PR6)
 - Committed `remote_manifest.json` on `main` until dual-write (PR5)
