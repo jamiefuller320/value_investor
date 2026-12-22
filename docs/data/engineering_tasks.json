@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-21T23:21:56.419626+00:00",
+  "compiled_at": "2026-12-22T01:36:43.632381+00:00",
   "run_at": null,
   "task_count": 396,
   "tasks": [
@@ -7335,6 +7335,49 @@
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
     },
     {
+      "id": "eng-20261221-12",
+      "area": "ingest",
+      "title": "Finding family 3914be657a107a3a: Recent workflow failure: Trading 212 catalogue refresh",
+      "summary": "data defect for Recent workflow failure: Trading 212 catalogue refresh. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "3914be657a107a3a",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "merged",
+      "result_path": "output/engineering_result_eng-20261221-12.md",
+      "branch_name": "cursor/eng-20261221-12-1de3",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1672",
+      "pr_number": 1672,
+      "completed_at": "2026-12-21T14:55:29.291216+00:00",
+      "merged_at": "2026-12-21T17:22:36.905468+00:00",
+      "no_diff_count": 0
+    },
+    {
       "id": "eng-20261221-11",
       "area": "ingest",
       "title": "Finding family 050eff914ba08e5a: Recent workflow failure: FTSE Library Ladder",
@@ -7461,65 +7504,6 @@
       "completed_at": "2026-12-21T08:39:10.756913+00:00",
       "merged_at": "2026-12-21T10:34:45.519606+00:00",
       "no_diff_count": 0
-    },
-    {
-      "id": "eng-20261221-12",
-      "area": "ingest",
-      "title": "Finding family 3914be657a107a3a: Recent workflow failure: Trading 212 catalogue refresh",
-      "summary": "data defect for Recent workflow failure: Trading 212 catalogue refresh. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "3914be657a107a3a",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "merged",
-      "preflight_failures": [
-        {
-          "at": "2026-12-21T08:50:29.608609+00:00",
-          "run_id": "50761546748",
-          "checks": [
-            "clash"
-          ],
-          "clash_prs": [
-            1663
-          ],
-          "clash_kinds": [
-            "file_overlap"
-          ],
-          "stale_prs": []
-        }
-      ],
-      "result_path": "output/engineering_result_eng-20261221-12.md",
-      "branch_name": "cursor/eng-20261221-12-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-21T14:55:29.291216+00:00",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1672",
-      "pr_number": 1672,
-      "merged_at": "2026-12-21T17:22:36.905468+00:00"
     },
     {
       "id": "eng-20261221-08",
@@ -25569,7 +25553,7 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "generated_at": "2026-12-21T23:21:56.419626+00:00",
+  "generated_at": "2026-12-22T01:36:43.632381+00:00",
   "data_self_heal_compiled": true,
   "queue_block_notify": {
     "last_fingerprint": "parallel_cap|engineering-agent workflow(s) already running (2 active; max_parallel=2)",
