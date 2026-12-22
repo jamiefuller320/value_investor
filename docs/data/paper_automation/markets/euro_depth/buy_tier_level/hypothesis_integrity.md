@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-21T08:48:36.072189+00:00
+Track: `buy_tier_level` · updated 2026-12-22T08:48:42.042085+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **8** / 34 (24% count, 25% NAV)
+- Losers: **8** / 30 (27% count, 27% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -104,26 +104,12 @@ Track: `buy_tier_level` · updated 2026-12-21T08:48:36.072189+00:00
 - still buy
 - cheapness family still passes
 
-### AMRZ.SW — intact / hold_tolerate (-0.2%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 58%
-
 ### VOLV-B.ST — intact / hold_tolerate (-0.1%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 60%
-
-### SAN.PA — intact / hold_tolerate (+0.0%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 63%
 
 ### C5H.IR — intact / hold_tolerate (+0.2%)
 - still strong_buy
@@ -172,13 +158,6 @@ Track: `buy_tier_level` · updated 2026-12-21T08:48:36.072189+00:00
 - data_quality 1.00
 - conviction 50%
 
-### DG.PA — intact / hold_tolerate (+5.3%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 87%
-
 ### LOGN.SW — intact / hold_tolerate (+5.4%)
 - still buy
 - research accumulate
@@ -192,13 +171,6 @@ Track: `buy_tier_level` · updated 2026-12-21T08:48:36.072189+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 67%
-
-### STR.VI — intact / hold_tolerate (+7.6%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 79%
 
 ### SGO.PA — intact / hold_tolerate (+9.8%)
 - still strong_buy
