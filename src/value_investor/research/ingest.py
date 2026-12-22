@@ -2047,6 +2047,74 @@ def _report_verdict_gaps_in_universe(
     return sorted(gaps)
 
 
+def _committed_overlay_index_reconciled_tickers(
+    *,
+    off_universe: set[str] | list[str],
+    index_rows: list[dict[str, Any]],
+    committed_verdicts: dict[str, str],
+) -> list[str]:
+    """Off-universe memos whose verdict is already on ``latest.json`` research[] (eng-20261222-04)."""
+    index_by: dict[str, str] = {}
+    for row in index_rows:
+        ticker = _research_ticker_key(row.get("ticker"))
+        if not ticker:
+            continue
+        verdict = _normalized_research_verdict(row.get("research_verdict"))
+        if verdict:
+            index_by[ticker] = verdict
+    reconciled: list[str] = []
+    for ticker in sorted(off_universe):
+        committed = committed_verdicts.get(ticker)
+        if not committed:
+            continue
+        if index_by.get(ticker) == committed:
+            reconciled.append(ticker)
+    return reconciled
+
+
+def _effective_committed_wired_tickers(
+    *,
+    wired_tickers: set[str],
+    report_tickers: set[str],
+    index_rows: list[dict[str, Any]],
+    committed_verdicts: dict[str, str],
+) -> set[str]:
+    """reports[] wired verdicts plus off-universe names carried on the research[] overlay index."""
+    effective = set(wired_tickers)
+    off_universe = set(committed_verdicts) - report_tickers
+    effective.update(
+        _committed_overlay_index_reconciled_tickers(
+            off_universe=off_universe,
+            index_rows=index_rows,
+            committed_verdicts=committed_verdicts,
+        )
+    )
+    return effective
+
+
+def wired_missing_committed_verdicts_apply_layer(
+    *,
+    verdict_tickers: set[str],
+    wired_tickers: set[str],
+    report_tickers: set[str],
+    index_rows: list[dict[str, Any]],
+    committed_verdicts: dict[str, str],
+) -> int:
+    """
+    Apply-layer ``wired_missing_committed_verdicts`` aligned with ``system_gap_analysis``.
+
+    Off-universe committed verdicts count as wired when ``research[]`` carries the
+    same verdict (PINE.L / VTY.L-style names dropped from the screen universe).
+    """
+    effective = _effective_committed_wired_tickers(
+        wired_tickers=wired_tickers,
+        report_tickers=report_tickers,
+        index_rows=index_rows,
+        committed_verdicts=committed_verdicts,
+    )
+    return len(verdict_tickers - effective)
+
+
 def research_index_cohesion_metrics(
     *,
     data_dir: Path,
@@ -2274,10 +2342,12 @@ def research_overlay_cohesion_metrics(
     committed_root = Path(committed_root or data_dir / "research")
 
     reports: list[dict[str, Any]] = []
+    index_rows: list[dict[str, Any]] = []
     if latest_path.is_file():
         payload = read_json(latest_path)
         if isinstance(payload, dict):
             reports = [row for row in (payload.get("reports") or []) if isinstance(row, dict)]
+            index_rows = [row for row in (payload.get("research") or []) if isinstance(row, dict)]
 
     report_tickers = {
         _research_ticker_key(row.get("ticker")) for row in reports if row.get("ticker")
@@ -2318,6 +2388,19 @@ def research_overlay_cohesion_metrics(
     buy_unwired_with_committed = [
         ticker for ticker in buy_tier_unwired if ticker in verdict_tickers
     ]
+    committed_overlay_index_reconciled = _committed_overlay_index_reconciled_tickers(
+        off_universe=off_universe,
+        index_rows=index_rows,
+        committed_verdicts=committed_verdicts,
+    )
+    wired_missing_on_reports_only = sorted(verdict_tickers - wired_tickers)
+    wired_missing_apply_layer = wired_missing_committed_verdicts_apply_layer(
+        verdict_tickers=verdict_tickers,
+        wired_tickers=wired_tickers,
+        report_tickers=report_tickers,
+        index_rows=index_rows,
+        committed_verdicts=committed_verdicts,
+    )
 
     return {
         "buy_tier_count": len(buy_tier),
@@ -2327,14 +2410,17 @@ def research_overlay_cohesion_metrics(
         "committed_in_universe": len(in_universe),
         "off_universe_committed_verdicts": off_universe,
         "off_universe_committed_count": len(off_universe),
+        "committed_overlay_index_reconciled": committed_overlay_index_reconciled,
+        "wired_missing_committed_verdicts_on_reports": len(wired_missing_on_reports_only),
+        "wired_missing_committed_verdicts_apply_layer": wired_missing_apply_layer,
         "committed_not_wired_in_universe": committed_not_wired_in_universe,
         "report_verdict_drift_in_universe": report_verdict_drift_in_universe,
         "wired_missing_committed_verdicts_in_universe": len(committed_not_wired_in_universe),
-        # Off-universe committed names (e.g. dropped from FTSE screen) cannot wire on reports[].
-        "wired_missing_committed_verdicts": len(committed_not_wired_in_universe),
+        # In-universe names must bind on reports[]; off-universe uses research[] overlay index.
+        "wired_missing_committed_verdicts": wired_missing_apply_layer,
         "buy_tier_unwired_with_committed_verdict": buy_unwired_with_committed,
         "cohesive": (
-            not committed_not_wired_in_universe
+            wired_missing_apply_layer == 0
             and not report_verdict_drift_in_universe
             and not buy_unwired_with_committed
         ),
@@ -2458,6 +2544,66 @@ def research_publish_triangle_metrics(
     }
 
 
+def reconcile_committed_overlay_index(
+    *,
+    data_dir: Path,
+    dest_dir: Path = Path("docs"),
+    latest_path: Path | None = None,
+    committed_root: Path | None = None,
+    output_dir: Path | None = None,
+) -> dict[str, Any]:
+    """
+    Index off-universe committed verdicts on ``research[]`` when publish lagged (eng-20261222-04).
+
+    Names that dropped off the screen universe cannot take ``research_verdict`` on ``reports[]``;
+    ingest-improvement merges them into the dashboard research overlay index instead.
+    """
+    data_dir = Path(data_dir)
+    latest_path = Path(latest_path or data_dir / "latest.json")
+    committed_root = Path(committed_root or data_dir / "research")
+
+    overlay_before = research_overlay_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed_root,
+    )
+    index_before = research_index_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed_root,
+    )
+    off_universe = set(overlay_before.get("off_universe_committed_verdicts") or [])
+    missing_index = set(index_before.get("committed_not_indexed") or [])
+    targets = sorted(off_universe & missing_index)
+    if not targets:
+        return {
+            **overlay_before,
+            "reconciled": [],
+            "reconciled_count": 0,
+            "overlay_index_targets": [],
+        }
+
+    index_result = reconcile_committed_research_index(
+        data_dir=data_dir,
+        dest_dir=dest_dir,
+        latest_path=latest_path,
+        committed_root=committed_root,
+        output_dir=output_dir,
+        tickers=targets,
+    )
+    overlay_after = research_overlay_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed_root,
+    )
+    return {
+        **overlay_after,
+        "reconciled": index_result.get("reconciled") or [],
+        "reconciled_count": index_result.get("reconciled_count") or 0,
+        "overlay_index_targets": targets,
+    }
+
+
 def reconcile_committed_research_publish(
     *,
     data_dir: Path,
@@ -2486,6 +2632,13 @@ def reconcile_committed_research_publish(
         output_dir=output_dir,
         tickers=tickers,
     )
+    overlay_index = reconcile_committed_overlay_index(
+        data_dir=data_dir,
+        dest_dir=dest_dir,
+        latest_path=latest_path,
+        committed_root=committed_root,
+        output_dir=output_dir,
+    )
     overlay = reconcile_committed_research_overlay(
         data_dir=data_dir,
         latest_path=latest_path,
@@ -2493,7 +2646,7 @@ def reconcile_committed_research_publish(
         output_dir=output_dir,
         tickers=overlay_tickers,
     )
-    return {"index": index, "overlay": overlay}
+    return {"overlay_index": overlay_index, "index": index, "overlay": overlay}
 
 
 install_fetch_cashflow_fallback()
