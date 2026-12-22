@@ -111,6 +111,7 @@ def cmd_remote_manifest_build(args: argparse.Namespace) -> int:
         bucket_prefix=args.bucket_prefix,
         parent_manifest=parent,
         git_ref_hint=git_ref_hint(args.repo_root),
+        repo_root=args.repo_root,
     )
     summary = {
         "generation_id": manifest.generation_id,

@@ -35,6 +35,7 @@ REASON_FEEDER_CONTROL_BUY_TIER = "feeder_control_buy_tier"
 REASON_LAUNCH_QUEUE_HEAD = "launch_queue_head"
 REASON_PROMOTED_ACTIVE_COHORT = "promoted_active_cohort"
 REASON_DEMOTED_INACTIVE_30D = "demoted_inactive_cohort_30d"
+REASON_PENDING_DEMOTION_INACTIVE = "pending_demotion_inactive_cohort"
 
 _SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
 _GENERATION_ID_RE = re.compile(
