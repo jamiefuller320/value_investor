@@ -21,7 +21,10 @@ def test_library_cold_uri_sibling_prefix():
 
 def test_monthly_uri():
     backup = "s3://b/prefix/"
-    assert library_cold_monthly_uri(backup) == f"s3://b/prefix/{DEFAULT_COLD_PREFIX_SUFFIX}{MONTHLY_SUBPREFIX}"
+    assert (
+        library_cold_monthly_uri(backup)
+        == f"s3://b/prefix/{DEFAULT_COLD_PREFIX_SUFFIX}{MONTHLY_SUBPREFIX}"
+    )
 
 
 def test_prefix_under_backup_for_iam():
