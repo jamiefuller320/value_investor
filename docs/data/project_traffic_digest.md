@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-22T12:39:43.587182+00:00`
+Generated: `2026-12-22T17:39:48.816970+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -25,7 +25,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=blocked; headline=Orphan pr_open state (1 pr_open, 0 open) — recover-queue should reconcile or mark merged. _(source: docs/data/queue_health.json)_
+- [ok] Queue health overall=active; headline=Agent lane active. _(source: docs/data/queue_health.json)_
 - [ok] Ops monitor overall=warn at 2026-12-22T07:48:36.711775+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
@@ -33,6 +33,10 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
+- `ingest_narrow`/verified PR #1701 `eng-20261222-04` — Reconcile the 2 `wired_missing_committed_verdicts` against committed overlay index
+- `human`/human PR #1700 `eng-20261222-03` — Sync `operating_cashflow` (and related cash-flow fields) from `financials_annual.json` / Yahoo into `CompanyMetrics` when fetch returns `None`
+- `human`/human PR #1698 `eng-20261222-02` — Sector override map for plantation/agriculture issuers (AEP.L) away from Consumer Defensive peers
+- `human`/human PR #1699 `eng-20261222-01` — Pipeline rule: when `indexed_without_body` > 0 on buy-tier tickers, auto-queue CH PDF + Investegate HTML/PDF extract (pattern from AEP.L/ITV.L backlog samples)
 - `supervised`/human PR #1694 `eng-20261222-11` — Root cause 72fdf11e504e5ab3: Sector headwind gate price chart coverage gap
 - `data_self_heal`/verified PR #1693 `eng-20261222-12` — Root cause c8ccffa441ac04ff: Gate fields missing on newly reported fiscal year (holdings / buy tier)
 - `data_self_heal`/verified PR #1689 `eng-20261222-06` — Finding family ec5ef90c826457a0: Data pillar stalled name trace

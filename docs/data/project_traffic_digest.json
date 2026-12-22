@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T12:39:43.587182+00:00",
+  "generated_at": "2026-12-22T17:39:48.816970+00:00",
   "role": "end_of_day_project_traffic",
   "trajectory": "on_track",
   "pause_active": false,
@@ -74,7 +74,7 @@
         "probe": "human_gate block is structural, not free text"
       },
       {
-        "claim": "Queue health overall=blocked; headline=Orphan pr_open state (1 pr_open, 0 open) — recover-queue should reconcile or mark merged.",
+        "claim": "Queue health overall=active; headline=Agent lane active.",
         "source": "docs/data/queue_health.json",
         "grounded": true,
         "probe": "queue_health.overall must be set by refresh_queue_health_ui"
@@ -96,6 +96,50 @@
     "grounded_count": 11
   },
   "merges_today": [
+    {
+      "task_id": "eng-20261222-04",
+      "title": "Reconcile the 2 `wired_missing_committed_verdicts` against committed overlay index",
+      "area": "ingest",
+      "pr_number": 1701,
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1701",
+      "merged_at": "2026-12-22T17:11:55.124806+00:00",
+      "merge_class": "ingest_narrow",
+      "auto_merge": false,
+      "independently_verified": true
+    },
+    {
+      "task_id": "eng-20261222-03",
+      "title": "Sync `operating_cashflow` (and related cash-flow fields) from `financials_annual.json` / Yahoo into `CompanyMetrics` when fetch returns `None`",
+      "area": "ingest",
+      "pr_number": 1700,
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1700",
+      "merged_at": "2026-12-22T16:23:57.270458+00:00",
+      "merge_class": "human",
+      "auto_merge": false,
+      "independently_verified": false
+    },
+    {
+      "task_id": "eng-20261222-02",
+      "title": "Sector override map for plantation/agriculture issuers (AEP.L) away from Consumer Defensive peers",
+      "area": "scoring",
+      "pr_number": 1698,
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1698",
+      "merged_at": "2026-12-22T14:25:23.191069+00:00",
+      "merge_class": "human",
+      "auto_merge": false,
+      "independently_verified": false
+    },
+    {
+      "task_id": "eng-20261222-01",
+      "title": "Pipeline rule: when `indexed_without_body` > 0 on buy-tier tickers, auto-queue CH PDF + Investegate HTML/PDF extract (pattern from AEP.L/ITV.L backlog samples)",
+      "area": "ingest",
+      "pr_number": 1699,
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1699",
+      "merged_at": "2026-12-22T14:25:22.024319+00:00",
+      "merge_class": "human",
+      "auto_merge": false,
+      "independently_verified": false
+    },
     {
       "task_id": "eng-20261222-11",
       "title": "Root cause 72fdf11e504e5ab3: Sector headwind gate price chart coverage gap",
@@ -186,6 +230,17 @@
     }
   ],
   "verified_merges_today": [
+    {
+      "task_id": "eng-20261222-04",
+      "title": "Reconcile the 2 `wired_missing_committed_verdicts` against committed overlay index",
+      "area": "ingest",
+      "pr_number": 1701,
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1701",
+      "merged_at": "2026-12-22T17:11:55.124806+00:00",
+      "merge_class": "ingest_narrow",
+      "auto_merge": false,
+      "independently_verified": true
+    },
     {
       "task_id": "eng-20261222-12",
       "title": "Root cause c8ccffa441ac04ff: Gate fields missing on newly reported fiscal year (holdings / buy tier)",
