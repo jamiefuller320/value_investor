@@ -64,7 +64,8 @@ Minimum S3 actions:
   `…/backups/*` and `…/backups/ftse-library-cold/*`
 
 Deletion (`s3:DeleteObject`) is **intentionally omitted** until manifest-driven
-GC is specified; lifecycle expiration handles orphan cleanup.
+GC ships (later PR). Unreferenced blobs are removed only by that GC, not by
+lifecycle **Expiration** on `objects/`.
 
 ### Verify (human, after policy apply) {#verify-human-after-policy-apply}
 
@@ -77,15 +78,14 @@ aws s3 ls "$COLD"
 # echo ok | aws s3 cp - "${COLD}_l760-pr2-probe.txt" && aws s3 rm "${COLD}_l760-pr2-probe.txt"
 ```
 
-## Lifecycle rules (mirror tier-1 backup)
+## Lifecycle rules
 
-Same retention model as [`data-backup.md`](data-backup.md#s3-upload-optional):
+Tier-1 weekly tarballs under `BACKUP_S3_URI` still follow [`data-backup.md`](data-backup.md#s3-upload-optional) (90d root, 365d `monthly/`). Library cold differs on **`objects/`** because blobs are content-addressed and immutable while a manifest references them.
 
-| Prefix (under bucket) | Retention | Notes |
-|----------------------|-----------|-------|
-| `…/backups/ftse-library-cold/objects/` | **90 days** | Rolling content-addressed blobs (`objects/sha256/…`) |
-| `…/backups/ftse-library-cold/monthly/` | **365 days** | One pin per calendar month (future `remote-sync` / ops drill) |
-| Other keys under `…/ftse-library-cold/` (non-`objects/`) | **90 days** | Optional third rule if non-object keys land at prefix root |
+| Prefix (under bucket) | Current-object expiration | Notes |
+|----------------------|---------------------------|-------|
+| `…/backups/ftse-library-cold/objects/` | **None** | `objects/sha256/…` — written once; **do not** set `Expiration.Days` or live bodies disappear while still referenced. Lifecycle: **noncurrent** versions **90d**, **abort incomplete MPU 7d**. Orphans: manifest GC (later PR). |
+| `…/backups/ftse-library-cold/monthly/` | **365 days** | Monthly manifest / generation pins (future `remote-sync` / ops drill) |
 
 Example lifecycle JSON for the AWS CLI / console import:
 [`docs/ops/aws/library-cold-store-lifecycle.example.json`](aws/library-cold-store-lifecycle.example.json).
@@ -97,14 +97,16 @@ Replace placeholders with path segments from `library_cold_prefix_under_backup()
 | `REPLACE_LIBRARY_COLD_OBJECTS_PREFIX` | `{cold_prefix}objects/` |
 | `REPLACE_LIBRARY_COLD_MONTHLY_PREFIX` | `{cold_prefix}monthly/` |
 
-Console setup (same as backup):
+Console setup:
 
-1. Rule **library-cold-rolling** — prefix = `{library_cold}/objects/` (or entire
-   cold prefix **excluding** `monthly/` if you use a single rule), expire **90** days.
-2. Rule **library-cold-monthly** — prefix = `{library_cold}monthly/`, expire **365** days.
+1. Rule **library-cold-objects** — prefix = `{library_cold}objects/` — **no**
+   current-object expiration; noncurrent version expiration **90** days; abort
+   incomplete multipart uploads **7** days.
+2. Rule **library-cold-monthly-pins** — prefix = `{library_cold}monthly/`, expire
+   current objects after **365** days.
 
-Manifest-referenced objects are the source of truth; lifecycle is a safety net for
-unreferenced keys only.
+Manifest-referenced objects are the source of truth; only manifest-driven GC may
+delete unreferenced `objects/` keys.
 
 ## Egress
 

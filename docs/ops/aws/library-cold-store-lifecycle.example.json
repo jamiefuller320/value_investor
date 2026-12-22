@@ -1,16 +1,16 @@
 {
   "Rules": [
     {
-      "ID": "library-cold-weekly",
+      "ID": "library-cold-objects",
       "Status": "Enabled",
       "Filter": {
         "Prefix": "REPLACE_LIBRARY_COLD_OBJECTS_PREFIX"
       },
-      "Expiration": {
-        "Days": 90
-      },
       "NoncurrentVersionExpiration": {
         "NoncurrentDays": 90
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 7
       }
     },
     {
