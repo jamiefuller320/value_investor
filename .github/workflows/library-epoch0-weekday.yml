@@ -96,9 +96,17 @@ jobs:
       # owned files stay off the commit so this retry is shorter than
       # catalogue-explorer's one-name pushes (EU 08:45 UTC, 2026-11-23).
       - name: Commit epoch-0 weekday artifacts
+        # Cap overlay + push retries so a heavy stash apply cannot use the
+        # whole job wall clock (same class of loss as ingest-loop commit steps
+        # against a 120m job limit).
+        timeout-minutes: 20
         env:
           COMMIT_MESSAGE: "chore: admitted epoch-0 weekday marks [skip ci]"
           GHA_COMMIT_LABEL: "Library epoch-0 weekday"
+          # Catalogue-explorer lands on main about once a minute. The default
+          # five push attempts lost epoch-0 weekday runs on 2026-12-15–16.
+          # Match strategy-book forward and the other heavy artifact writers.
+          GHA_COMMIT_ATTEMPTS: "30"
           GHA_COMMIT_OWNED: |
             docs/data/library/equal_support_status.json
             docs/data/library/markets/**/screen/near_miss_watch.json

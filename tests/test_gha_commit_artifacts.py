@@ -261,6 +261,11 @@ def test_email_and_library_workflows_use_shared_commit_helper() -> None:
     assert "docs/data/strategy_book_exit_lab.json" in exclude
     assert "docs/data/paper_automation/markets/**/buy_tier_level/**" in epoch0
     assert "docs/data/library/equal_support_status.json" in epoch0
+    commit_step = epoch0.split("Commit epoch-0 weekday artifacts", 1)[1].split(
+        "run: bash scripts/gha_commit_artifacts.sh", 1
+    )[0]
+    assert 'GHA_COMMIT_ATTEMPTS: "30"' in commit_step
+    assert "timeout-minutes: 20" in commit_step
 
 
 def test_artifact_commit_exclude_skips_stale_ops_status(tmp_path: Path):

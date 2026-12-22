@@ -241,3 +241,5 @@ def test_epoch0_weekday_workflow_uses_artifact_commit_retry() -> None:
     assert "stefanzweifel/git-auto-commit-action@v6" not in text
     assert "git pull --rebase --autostash" not in text
     assert "docs/data/paper_automation/markets/**/weekday_batch_log.json" in text
+    assert 'GHA_COMMIT_ATTEMPTS: "30"' in text
+    assert "timeout-minutes: 20" in text
