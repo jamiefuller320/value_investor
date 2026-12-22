@@ -1523,6 +1523,66 @@ def test_eng_20261101_01_supplement_coerces_structured_cashflow_metrics(tmp_path
     assert metrics.data_sources.get("operating_cashflow") == "yahoo_financials_annual"
 
 
+def test_eng_20261221_03_fetch_backfills_structured_cash_flow_rows(tmp_path: Path, monkeypatch):
+    """Regression (eng-20261221-03): filing-style cash_flow rows backfill fetch when yfinance is empty."""
+    from types import SimpleNamespace
+
+    from value_investor import fetch as fetch_mod
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "JSON.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "JSON.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": {
+                    "value": 90_762_000.0,
+                    "concept": "ifrs-full:NetCashFromOperatingActivities",
+                },
+                "Free Cash Flow": {"value": 25_153_000.0},
+            },
+        },
+        "cashflow_metrics": {},
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+
+    class DummyTicker:
+        @property
+        def info(self):
+            return {"longName": "JSON Fixture plc", "marketCap": 2_000_000}
+
+        @property
+        def fast_info(self):
+            return SimpleNamespace(market_cap=2_000_000)
+
+        @property
+        def balance_sheet(self):
+            return None
+
+        @property
+        def income_stmt(self):
+            return None
+
+        @property
+        def cashflow(self):
+            return None
+
+        financials = pd.DataFrame()
+        quarterly_financials = None
+
+    fetch_mod.fetch_company_metrics._cashflow_fallback_installed = False  # type: ignore[attr-defined]
+    install_fetch_cashflow_fallback()
+
+    with patch.object(fetch_mod.yf, "Ticker", lambda _sym: DummyTicker()):
+        fetched = fetch_mod.fetch_company_metrics("JSON.L")
+
+    assert fetched.operating_cashflow == pytest.approx(90_762_000.0)
+    assert fetched.free_cashflow == pytest.approx(25_153_000.0)
+    assert fetched.data_sources.get("operating_cashflow") == "yahoo_financials_annual"
+    assert fetched.data_sources.get("free_cashflow") == "yahoo_financials_annual"
+
+
 def test_eng_20261101_01_fetch_backfills_ocf_from_screening_snapshot_json(
     tmp_path: Path, monkeypatch
 ):

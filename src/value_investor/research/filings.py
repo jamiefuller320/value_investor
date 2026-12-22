@@ -14120,10 +14120,19 @@ def _score_yahoo_operating_cashflow_label(label: str) -> int:
     return -1
 
 
-def _pick_yahoo_operating_cashflow_from_year_rows(year_rows: dict[str, Any]) -> float | None:
-    from value_investor.research.ingest import _CASHFLOW_LABEL_ALIASES, _annual_label_value
+def _coerced_annual_label_value(year_rows: dict[str, Any], labels: list[str]) -> float | None:
+    """Read a cash-flow row label, coercing filing-style ``{value: ...}`` payloads."""
+    for label in labels:
+        coerced = _coerce_cashflow_metric_number(year_rows.get(label))
+        if coerced is not None:
+            return coerced
+    return None
 
-    direct = _annual_label_value(year_rows, _CASHFLOW_LABEL_ALIASES["operating_cashflow"])
+
+def _pick_yahoo_operating_cashflow_from_year_rows(year_rows: dict[str, Any]) -> float | None:
+    from value_investor.research.ingest import _CASHFLOW_LABEL_ALIASES
+
+    direct = _coerced_annual_label_value(year_rows, _CASHFLOW_LABEL_ALIASES["operating_cashflow"])
     if direct is not None:
         return direct
 
@@ -14153,7 +14162,6 @@ def _extract_yahoo_statement_cashflow_metrics(financials: dict[str, Any]) -> dic
     from value_investor.research.ingest import (
         _CASHFLOW_LABEL_ALIASES,
         CASHFLOW_METRIC_KEYS,
-        _annual_label_value,
         _sorted_financial_years,
     )
 
@@ -14174,7 +14182,7 @@ def _extract_yahoo_statement_cashflow_metrics(financials: dict[str, Any]) -> dic
         ocf = _pick_yahoo_operating_cashflow_from_year_rows(latest_rows)
         if ocf is not None:
             metrics.setdefault("operating_cashflow", ocf)
-        fcf = _annual_label_value(latest_rows, _CASHFLOW_LABEL_ALIASES["free_cashflow"])
+        fcf = _coerced_annual_label_value(latest_rows, _CASHFLOW_LABEL_ALIASES["free_cashflow"])
         if fcf is not None:
             metrics.setdefault("free_cashflow", fcf)
 
@@ -14183,7 +14191,7 @@ def _extract_yahoo_statement_cashflow_metrics(financials: dict[str, Any]) -> dic
         ocf_prev = _pick_yahoo_operating_cashflow_from_year_rows(prior_rows)
         if ocf_prev is not None:
             metrics.setdefault("operating_cashflow_prev", ocf_prev)
-        fcf_prev = _annual_label_value(prior_rows, _CASHFLOW_LABEL_ALIASES["free_cashflow"])
+        fcf_prev = _coerced_annual_label_value(prior_rows, _CASHFLOW_LABEL_ALIASES["free_cashflow"])
         if fcf_prev is not None:
             metrics.setdefault("free_cashflow_prev", fcf_prev)
 
