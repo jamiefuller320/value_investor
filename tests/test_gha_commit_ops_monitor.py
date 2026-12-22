@@ -128,6 +128,31 @@ def test_ops_monitor_commit_retries_after_main_race(tmp_path: Path):
     assert _read_json(latest / "docs" / "data" / "ops_status.json")["run_at"] == "new"
 
 
+def test_ops_monitor_commit_persists_stalled_trace_store(tmp_path: Path):
+    """Stalled trace JSON is written by check_complete_names_stalled_trace but only lands on main via this script."""
+    remote, work = _seed_repo(tmp_path)
+    trace_payload = {
+        "schema_version": 1,
+        "generated_at": "2026-12-22T02:33:12+00:00",
+        "as_of": "2026-12-22",
+        "traces": [{"key": "aim:KETL.L", "blockers": ["sector_verdict"]}],
+        "loop_hint_target_ids": ["sector_verdict"],
+    }
+    _write_json(work / "docs" / "data" / "complete_names_stalled_trace.json", trace_payload)
+    _write_json(
+        work / "docs" / "data" / "ops_status.json",
+        {"run_at": "trace-run", "overall": "warn"},
+    )
+
+    result = _run_script(work)
+    assert result.returncode == 0, result.stderr
+
+    latest = tmp_path / "stalled-trace-clone"
+    _git(tmp_path, "clone", str(remote), str(latest))
+    committed = _read_json(latest / "docs" / "data" / "complete_names_stalled_trace.json")
+    assert committed["traces"][0]["key"] == "aim:KETL.L"
+
+
 def test_ops_monitor_commit_skips_raced_engineering_tasks(tmp_path: Path):
     remote, work = _seed_repo(tmp_path)
     other = tmp_path / "other"
@@ -312,6 +337,8 @@ def test_ops_monitor_commit_optional_includes_observe_instrument_stores() -> Non
     assert "cision_direct_coverage.json" in optional_line
     assert "assessment_scoreboard.json" in optional_line
     assert "paper_halt.json" in optional_line
+    assert "complete_names.json" in optional_line
+    assert "complete_names_stalled_trace.json" in optional_line
     owned_line = next(
         line for line in text.splitlines() if "GHA_COMMIT_OWNED" in line and ":-" in line
     )
