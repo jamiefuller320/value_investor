@@ -36853,5 +36853,316 @@
       },
       "cards": []
     }
+  },
+  {
+    "schema_version": 2,
+    "logged_at": "2026-12-23T14:18:49.289908+00:00",
+    "track_id": "buy_tier_level",
+    "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
+    "strategy_mode": "automated",
+    "screen_source": {
+      "path": "docs/data/paper_automation/markets/sti/screen_latest.json",
+      "run_at": "2026-12-20T06:26:38.484083+00:00",
+      "generated_at": "2026-12-23T14:18:49.108136+00:00"
+    },
+    "knob_epoch_started_at": null,
+    "gate": {
+      "local_time": "2026-12-23T14:18:49.120605+00:00",
+      "trading_day": true,
+      "after_settle": true,
+      "market_open_at": "2026-12-23T08:00:00+00:00",
+      "settle_at": "2026-12-23T09:15:00+00:00",
+      "can_act": true,
+      "reason": "ok"
+    },
+    "acted": true,
+    "note": "Rebalanced after open settle (0 trade(s)).",
+    "selection": {
+      "skip_timing_wait": true,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "use_adjusted_signal": false,
+      "require_research_accumulate": false,
+      "use_momentum_grace": false,
+      "use_graduated_allocation": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "min_rebalance_notional_gbp": 10.0,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false
+    },
+    "max_positions": 120,
+    "trade_cost_pct": 0.0018,
+    "candidates": [
+      {
+        "ticker": "J36.SI",
+        "name": "Jardine Matheson Holdings Limited",
+        "signal": "strong_buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.384625,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 57.2,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "BS6.SI",
+        "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.534735,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 4.42,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "G13.SI",
+        "name": "Genting Singapore Limited",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.29401499999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Consumer Cyclical",
+        "price": 0.535,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "screen_buy_tier": [
+      {
+        "ticker": "J36.SI",
+        "name": "Jardine Matheson Holdings Limited",
+        "signal": "strong_buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.384625,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 57.2,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "BS6.SI",
+        "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.534735,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Industrials",
+        "price": 4.42,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "G13.SI",
+        "name": "Genting Singapore Limited",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.29401499999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Consumer Cyclical",
+        "price": 0.535,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "gate_excluded": [],
+    "plan": {
+      "rules": [
+        "Universe: only strong_buy / buy names from the latest screen.",
+        "Timing filter: names with timing_signal=wait are excluded from new buys.",
+        "Conviction floor: min_conviction=0.00.",
+        "Sector cap: disabled.",
+        "Ranking: highest conviction_score first, keep at most 120 names.",
+        "Sizing: equal-weight sleeves of current NAV after exits; buys limited by remaining cash.",
+        "Costs: buy 0.18% / sell 0.18% (legacy symmetric slot 0.18%).",
+        "Hold buffer: full exit only after 2 consecutive rebalance(s) outside the target set.",
+        "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
+        "Dust guard: skip trim/top-up adjustments below \u00a310."
+      ],
+      "nav": 939.44,
+      "cash": 0.0,
+      "max_positions": 120,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "skip_timing_wait": true,
+      "use_momentum_grace": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false,
+      "min_rebalance_notional_gbp": 10.0,
+      "target_sleeve_value": 313.15,
+      "targets": [
+        {
+          "ticker": "BS6.SI",
+          "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+          "signal": "buy",
+          "conviction_score": 0.534735,
+          "price": 4.42
+        },
+        {
+          "ticker": "J36.SI",
+          "name": "Jardine Matheson Holdings Limited",
+          "signal": "strong_buy",
+          "conviction_score": 0.384625,
+          "price": 57.2
+        },
+        {
+          "ticker": "G13.SI",
+          "name": "Genting Singapore Limited",
+          "signal": "buy",
+          "conviction_score": 0.29401499999999997,
+          "price": 0.535
+        }
+      ],
+      "anticipated_exits": [],
+      "anticipated_grace_holds": [],
+      "anticipated_trims": [],
+      "anticipated_buys": [],
+      "anticipated_holds": [
+        {
+          "action": "hold",
+          "ticker": "BS6.SI",
+          "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+          "reason": "Already near equal-weight target",
+          "value": 313.14,
+          "target_value": 313.15,
+          "conviction_score": 0.534735,
+          "signal": "buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "J36.SI",
+          "name": "Jardine Matheson Holdings Limited",
+          "reason": "Already near equal-weight target",
+          "value": 313.14,
+          "target_value": 313.15,
+          "conviction_score": 0.384625,
+          "signal": "strong_buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "G13.SI",
+          "name": "Genting Singapore Limited",
+          "reason": "Already near equal-weight target",
+          "value": 313.16,
+          "target_value": 313.15,
+          "conviction_score": 0.29401499999999997,
+          "signal": "buy"
+        }
+      ],
+      "skipped": [],
+      "waitlisted": [],
+      "summary": "Next rebalance would target 3 equal-weight sleeve(s); leave 3 near-target holding(s)."
+    },
+    "trades": [],
+    "nav_before": 939.44,
+    "cash_before": 0.0,
+    "contributed_capital_before": 1000.0,
+    "holdings_before": [
+      {
+        "ticker": "BS6.SI",
+        "shares": 70.84677,
+        "avg_cost": 4.3863,
+        "sector": "Industrials",
+        "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "J36.SI",
+        "shares": 5.474394,
+        "avg_cost": 59.7111,
+        "sector": "Industrials",
+        "name": "Jardine Matheson Holdings Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "G13.SI",
+        "shares": 585.35083,
+        "avg_cost": 0.5384,
+        "sector": "Consumer Cyclical",
+        "name": "Genting Singapore Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_before": {
+      "exit_streak": {},
+      "reentry_cooldown": {}
+    },
+    "nav_after": 939.44,
+    "cash_after": 0.0,
+    "holdings_after": [
+      {
+        "ticker": "BS6.SI",
+        "shares": 70.84677,
+        "avg_cost": 4.3863,
+        "sector": "Industrials",
+        "name": "Yangzijiang Shipbuilding (Holdings) Ltd.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "J36.SI",
+        "shares": 5.474394,
+        "avg_cost": 59.7111,
+        "sector": "Industrials",
+        "name": "Jardine Matheson Holdings Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "G13.SI",
+        "shares": 585.35083,
+        "avg_cost": 0.5384,
+        "sector": "Consumer Cyclical",
+        "name": "Genting Singapore Limited",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_after": {
+      "exit_streak": {},
+      "reentry_cooldown": {}
+    },
+    "llm_agree_veto_shadow": {
+      "observe_only": true,
+      "influences_live": false,
+      "judge_backend": "evidence_heuristic",
+      "judge_spec_id": "heuristic.v1",
+      "parent_spec_id": null,
+      "verdict_counts": {
+        "agree": 0,
+        "veto": 0,
+        "abstain": 0
+      },
+      "cards": []
+    }
   }
 ]
