@@ -13,6 +13,7 @@ from value_investor.overnight_auto_review import (
     MODE_T0_ENABLED,
     _workflow_never_auto_fix,
     apply_t0_rectification,
+    apply_t1_t2_rectification,
     build_morning_digest,
     classify_run_row,
     load_overnight_policy,
@@ -317,6 +318,53 @@ def test_apply_t0_push_race_link(tmp_path: Path, monkeypatch):
     applied = apply_t0_rectification(snapshot, data_dir=tmp_path, findings=findings)
     assert len(applied) == 1
     assert calls == ["99"]
+
+
+def test_apply_t1_t2_skips_strategy_and_known_run_id(tmp_path: Path, monkeypatch):
+    drafted: list[str] = []
+
+    def fake_draft(**kwargs):
+        drafted.append(str(kwargs.get("workflow_file")))
+        return "eng-20261223-01"
+
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review._draft_overnight_engineering_task",
+        fake_draft,
+    )
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review._dispatch_engineering_queue",
+        lambda: {"returncode": 0},
+    )
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    write_json(data_dir / "overnight_review_policy.json", {"t1_enabled": True, "t2_enabled": True})
+    write_json(
+        data_dir / ACTIONS_FILENAME,
+        {"entries": [{"run_id": "5", "tier": "T0", "playbook": "rerun_transient"}]},
+    )
+    snapshot = {
+        "local_date": "2026-12-23",
+        "runs": [
+            {
+                "conclusion": "failure",
+                "run_id": 5,
+                "workflow_file": "ingest-loop.yml",
+                "suggested_tier": "T1",
+                "log_excerpt": "FAILED tests/foo",
+            },
+            {
+                "conclusion": "failure",
+                "run_id": 6,
+                "workflow_file": "strategy-book-forward.yml",
+                "suggested_tier": "T1",
+                "log_excerpt": "FAILED tests/foo",
+            },
+        ],
+    }
+    policy = load_overnight_policy(data_dir)
+    applied = apply_t1_t2_rectification(snapshot, data_dir=data_dir, policy=policy)
+    assert drafted == []
+    assert applied == []
 
 
 def test_run_overnight_t0_mode(tmp_path: Path, monkeypatch):

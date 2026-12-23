@@ -53,6 +53,7 @@ Policy: `docs/data/overnight_review_policy.json` (owner defaults committed).
 | **T1** | Draft eng task (`source=overnight_auto_review`), `auto_merge=true` when narrow + data/meta policy allows; cap **2** auto-merge dispatches/night; dispatch **engineering-queue** |
 | **T2** | Supervised draft (`auto_merge=false`) when scope is broad |
 | **Never-auto** | Strategy workflows, `BLOCKED_PATHS`, strategy gate modules — no draft |
+| **Dedup** | Skip `run_id` already in `overnight_review_actions.json` or `self_heal_log.json`; data/meta lanes only |
 
 Merges still require green CI + path guard + **hunter-merge-gate** (existing automation).
 

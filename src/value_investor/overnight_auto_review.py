@@ -928,6 +928,7 @@ def apply_t1_t2_rectification(
     auto_merge_cap = int(policy.get("max_auto_merge_dispatches_per_night") or 2)
     auto_merge_slots = max(0, auto_merge_cap - auto_merge_used)
     tasks_path = data_dir / COMMITTED_TASKS_PATH.name
+    known_run_ids = _known_rerun_run_ids(data_dir, store)
     applied: list[dict[str, Any]] = []
     drafted_any = False
 
@@ -939,10 +940,16 @@ def apply_t1_t2_rectification(
         tier = str(row.get("suggested_tier") or "")
         if tier not in {"T1", "T2"}:
             continue
+        run_id = row.get("run_id")
+        if run_id is None:
+            continue
+        run_id_s = str(run_id)
+        if run_id_s in known_run_ids:
+            continue
         workflow_file = str(row.get("workflow_file") or "")
         log_text = str(row.get("log_excerpt") or "")
 
-        if _workflow_never_auto_fix(workflow_file):
+        if not workflow_t0_rerun_allowed(workflow_file) or _workflow_never_auto_fix(workflow_file):
             continue
 
         if (
@@ -991,11 +998,13 @@ def apply_t1_t2_rectification(
             "tier": tier,
             "task_id": task_id,
             "workflow_file": workflow_file,
+            "run_id": run_id_s,
             "auto_merge": auto_merge,
             "signature": sig.get("signature"),
         }
         entries.append(action_row)
         applied.append(action_row)
+        known_run_ids.add(run_id_s)
         drafted_any = True
         if tier == "T1":
             t1_used += 1
