@@ -20,9 +20,21 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
+      # Shallow clone: full history was ~5–8m checkout on this repo size. Defer/ruff
+      # only need a shallow merge base on the PR branch (tests build their own history).
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+
+      - name: Fetch comparison refs (shallow)
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.base.sha }}"
+            git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.head.sha }}"
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "${{ github.event.before }}"
+          fi
 
       - uses: actions/setup-python@v6
         with:
@@ -42,24 +54,22 @@ jobs:
       - name: Deferred-ideas ID guard
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin "${{ github.base_ref }}"
-            ftse-defer check-ids --base "origin/${{ github.base_ref }}"
+            ftse-defer check-ids --base "${{ github.event.pull_request.base.sha }}"
           else
             ftse-defer check-ids
           fi
 
       - name: Ruff (changed Python only)
         env:
-          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+          BASE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'HEAD' }}
         run: |
           if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
             echo "Initial push — skipping scoped ruff"
             exit 0
           fi
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin "${{ github.base_ref }}"
-          fi
-          python3 scripts/check_changed_python.py --base "${BASE_REF}" --head HEAD
+          # Shallow validate: compare PR base/head SHAs directly (no merge-base walk).
+          python3 scripts/check_changed_python.py --no-merge-base --base "${BASE_REF}" --head "${HEAD_REF}"
 
   test:
     needs: validate
@@ -194,4 +204,4 @@ jobs:
             --json
 
 # ci-retrigger: empty no-op to force pull_request workflow after silent agent-push skip
-# bumped 2026-12-22T21:00Z for PR #1702 dual-write + probe_only (post-MAB cohesion fix)
+# bumped 2026-12-23T09:00Z shallow validate checkout (fetch-depth 1 + shallow base fetch)
