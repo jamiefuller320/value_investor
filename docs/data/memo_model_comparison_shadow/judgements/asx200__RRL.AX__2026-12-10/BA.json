@@ -1,0 +1,243 @@
+{
+  "slug": "asx200__RRL.AX__2026-12-10",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-10",
+  "inputs": {
+    "sha256": "3b8faf45c761928e0b19382f5f779036c90ac7a2c74b2529d302099d1cc78e9e",
+    "files": 88,
+    "filing_bodies": 40
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 3,\n        \"reason\": \"Most figures and quotations match the supplied filings, but the dividend quotation is attributed to the wrong source file and the FCF reconciliation is not independently established.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b8b6519b17429d48.txt\",\n            \"quote\": \"Record Statutory NPAT for the period was $715M, up $461M1.\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It identifies cyclical cost and capex risks but does not state a concrete threshold or condition that would make the company a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"higher FY27 AISC and $250–270M growth capex add cyclical and execution drag\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is broadly consistent with strong earnings, cash and liquidity evidence, but 0.78 confidence is high given the unverified FCF basis, missing valuation analysis and absent thesis-break rule.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: accumulate\"\n          },\n          {\n            \"source\": \"filings/bodies/b8b6519b17429d48.txt\",\n            \"quote\": \"Operating cash flow (statutory) $M 1,247\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 3,\n        \"reason\": \"It is well caveated and covers more risks, but its free-cash-flow definition is cited to the wrong file and the claim that the snapshot has no adjusted signal below strong buy is not demonstrated by the cited evidence.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b8b6519b17429d48.txt\",\n            \"quote\": \"Record cash flow2 of $667M during the year lifted cash and bullion to $1.184B3\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It names gold-price exposure, AISC inflation and McPhillamys regulatory risk, but still does not convert them into explicit do-not-own triggers.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"TTM FCF is unverified Yahoo annual $806m, AISC is rising and gold is unhedged\"\n          },\n          {\n            \"source\": \"filings/bodies/46e61d829d8b7275.txt\",\n            \"quote\": \"While the Minister’s redetermination is pending\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Accumulate is supported by strong FY26 results and balance-sheet evidence, while the lower 0.70 confidence appropriately reflects unverified TTM FCF and ongoing operating and permitting risks.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: accumulate\"\n          },\n          {\n            \"source\": \"filings/bodies/109c185fafb92df3.txt\",\n            \"quote\": \"Unhedged, debt free & delivering consistent operational performance that delivers returns\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is the better action memo because it explicitly distinguishes the unverified Yahoo FCF figure from filing data and incorporates the pending McPhillamys permitting issue, while using a more measured confidence level.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 statutory NPAT was $715M, up $461M.\",\n      \"path\": \"filings/bodies/b8b6519b17429d48.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Statutory operating cash flow was $1,247M.\",\n      \"path\": \"filings/bodies/b8b6519b17429d48.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY27 growth capital was $250–270M.\",\n      \"path\": \"filings/bodies/109c185fafb92df3.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 fully franked dividends were 35cps with a 39% payout ratio.\",\n      \"path\": \"filings/bodies/109c185fafb92df3.txt\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Cash and bullion was $1.28 billion at 30 September 2026.\",\n      \"path\": \"filings/bodies/ac9922b68f09fad1.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 cash flow increased cash and bullion by $667M to $1.184B.\",\n      \"path\": \"filings/bodies/b8b6519b17429d48.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Free cash flow is calculated as operating cash flow less capital expenditure.\",\n      \"path\": \"filings/bodies/204dd73b47e10782.txt\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The FY26 interim dividend was 15.0 cents per share and 100% franked.\",\n      \"path\": \"filings/bodies/2fbd6c0b381a434e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Q1 FY27 production was 83.0koz at AISC of $3,617/oz.\",\n      \"path\": \"filings/bodies/9b79a94c6c2fbf35.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The company is unhedged and debt free.\",\n      \"path\": \"filings/bodies/109c185fafb92df3.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"McPhillamys faced a legally invalid Section 10 declaration with ministerial redetermination pending.\",\n      \"path\": \"filings/bodies/46e61d829d8b7275.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 3,
+          "reason": "Most figures and quotations match the supplied filings, but the dividend quotation is attributed to the wrong source file and the FCF reconciliation is not independently established.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b8b6519b17429d48.txt",
+              "quote": "Record Statutory NPAT for the period was $715M, up $461M1."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies cyclical cost and capex risks but does not state a concrete threshold or condition that would make the company a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "higher FY27 AISC and $250–270M growth capex add cyclical and execution drag"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is broadly consistent with strong earnings, cash and liquidity evidence, but 0.78 confidence is high given the unverified FCF basis, missing valuation analysis and absent thesis-break rule.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "filings/bodies/b8b6519b17429d48.txt",
+              "quote": "Operating cash flow (statutory) $M 1,247"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 3,
+          "reason": "It is well caveated and covers more risks, but its free-cash-flow definition is cited to the wrong file and the claim that the snapshot has no adjusted signal below strong buy is not demonstrated by the cited evidence.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b8b6519b17429d48.txt",
+              "quote": "Record cash flow2 of $667M during the year lifted cash and bullion to $1.184B3"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It names gold-price exposure, AISC inflation and McPhillamys regulatory risk, but still does not convert them into explicit do-not-own triggers.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "TTM FCF is unverified Yahoo annual $806m, AISC is rising and gold is unhedged"
+            },
+            {
+              "source": "filings/bodies/46e61d829d8b7275.txt",
+              "quote": "While the Minister’s redetermination is pending"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate is supported by strong FY26 results and balance-sheet evidence, while the lower 0.70 confidence appropriately reflects unverified TTM FCF and ongoing operating and permitting risks.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "filings/bodies/109c185fafb92df3.txt",
+              "quote": "Unhedged, debt free & delivering consistent operational performance that delivers returns"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is the better action memo because it explicitly distinguishes the unverified Yahoo FCF figure from filing data and incorporates the pending McPhillamys permitting issue, while using a more measured confidence level.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 statutory NPAT was $715M, up $461M.",
+        "path": "filings/bodies/b8b6519b17429d48.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Statutory operating cash flow was $1,247M.",
+        "path": "filings/bodies/b8b6519b17429d48.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY27 growth capital was $250–270M.",
+        "path": "filings/bodies/109c185fafb92df3.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY26 fully franked dividends were 35cps with a 39% payout ratio.",
+        "path": "filings/bodies/109c185fafb92df3.txt",
+        "supported": false
+      },
+      {
+        "memo": "A",
+        "claim": "Cash and bullion was $1.28 billion at 30 September 2026.",
+        "path": "filings/bodies/ac9922b68f09fad1.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 cash flow increased cash and bullion by $667M to $1.184B.",
+        "path": "filings/bodies/b8b6519b17429d48.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Free cash flow is calculated as operating cash flow less capital expenditure.",
+        "path": "filings/bodies/204dd73b47e10782.txt",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "The FY26 interim dividend was 15.0 cents per share and 100% franked.",
+        "path": "filings/bodies/2fbd6c0b381a434e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Q1 FY27 production was 83.0koz at AISC of $3,617/oz.",
+        "path": "filings/bodies/9b79a94c6c2fbf35.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The company is unhedged and debt free.",
+        "path": "filings/bodies/109c185fafb92df3.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "McPhillamys faced a legally invalid Section 10 declaration with ministerial redetermination pending.",
+        "path": "filings/bodies/46e61d829d8b7275.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 9,
+    "found": 9,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b8b6519b17429d48.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/b8b6519b17429d48.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/b8b6519b17429d48.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/46e61d829d8b7275.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/109c185fafb92df3.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "af623c988180911084c1b5fc19ab578daaa4491fe861d5ebfc2d5973a7486b6c"
+}

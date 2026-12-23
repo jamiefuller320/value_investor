@@ -1,0 +1,340 @@
+{
+  "slug": "sp500__TXT__2026-12-21",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "7cdf0e2d567df635475858f872985433ef184c572ce05f10ee32bd5c14b4532d",
+    "files": 42,
+    "filing_bodies": 24
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":5,\"reason\":\"Claims are well grounded in the supplied filings and SEC facts; the cited operational, divestiture, cash-flow, concentration, leverage, backlog and LRIP figures are supported.\",\"quotes\":[{\"source\":\"filings/bodies/4d5006b577a8b895.txt\",\"quote\":\"adjusted EPS outlook raised to $6.55 - $6.65 and cash flow outlook raised to $800 - $900 million\"},{\"source\":\"sec_companyfacts.json\",\"quote\":\"\\\"free_cashflow\\\":929000000.0\"},{\"source\":\"filings/bodies/de25db1e548883fd.txt\",\"quote\":\"sell its Industrial segment (\\\"Industrial\\\"), comprising the Kautex and Textron Specialized Vehicles businesses, to an affiliate of Kingswood Capital Management for $1.2 billion.\"}]},\"thesis_break\":{\"score\":2,\"reason\":\"It identifies meaningful risks but does not state a concrete threshold or event that would make TXT a do-not-own name.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"tempered by Bell pressures and prospective Cheyenne LRIP charges.\"},{\"source\":\"filings/bodies/229b99f344531e6c.txt\",\"quote\":\"If the LRIP option is awarded during 2027, we now expect to record an unfavorable cumulative program adjustment in the range of $ 110 million to $ 150 million\"}]},\"verdict_justified\":{\"score\":4,\"reason\":\"Accumulate and medium risk are broadly consistent with the cited positive cash, outlook and divestiture evidence balanced against Bell and concentration risks, though the memo does not specify how those risks affect the 0.72 confidence.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Verdict: accumulate\"},{\"source\":\"memo\",\"quote\":\"Confidence: 0.72\"},{\"source\":\"filings/bodies/229b99f344531e6c.txt\",\"quote\":\"Approximately 27% of our 2025 revenues were derived from contracts with the U.S. Government, including those under the U.S. foreign military sales program.\"}]}},\"B\":{\"evidence\":{\"score\":3,\"reason\":\"Most cited filing quotations and calculations are supported, but it mislabels the $929m statutory FCF as FY2025 rather than the source's fiscal-year-2026 figure and makes some screening claims without a directly cited supporting file.\",\"quotes\":[{\"source\":\"sec_companyfacts.json\",\"quote\":\"\\\"fiscal_year_label\\\":\\\"2026\\\"\"},{\"source\":\"sec_companyfacts.json\",\"quote\":\"\\\"free_cashflow\\\":929000000.0\"},{\"source\":\"filings/bodies/229b99f344531e6c.txt\",\"quote\":\"Purchases of Textron common stock ( 616 ) ( 635 ) Proceeds from stock options exercised 65 25 Dividends paid ( 10 ) ( 11 )\"}]},\"thesis_break\":{\"score\":2,\"reason\":\"It names risks and a transaction dependency but does not define a concrete do-not-own trigger, loss limit or failed condition.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Bell LRIP/USG plus H1-27 sale close cap conviction.\"},{\"source\":\"filings/bodies/de25db1e548883fd.txt\",\"quote\":\"The transaction is expected to close in the first half of 2027, subject to the receipt of required regulatory approvals and other customary closing conditions.\"}]},\"verdict_justified\":{\"score\":3,\"reason\":\"The accumulate verdict is directionally consistent with the strong_buy screen and positive evidence, but the FY2025/FY2026 mislabel and strong-buy framing weaken the match between the stated 0.72 confidence and the evidence actually shown.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Verdict: accumulate\"},{\"source\":\"sources/screening_snapshot.json\",\"quote\":\"\\\"signal\\\":\\\"strong_buy\\\"\"},{\"source\":\"memo\",\"quote\":\"FY2025 statutory FCF covers dividends many times over\"}]}},\"preferred\":\"A\",\"preference_reason\":\"A is more accurate about the fiscal-year FCF and more disciplined in distinguishing filing-aligned FCF from Yahoo TTM FCF; both memos lack a concrete thesis-break rule, but B contains the material fiscal-year mislabel.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"SEC FY2026 FCF is $929m.\",\"path\":\"sec_companyfacts.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Yahoo TTM FCF is $809m and is distinct from the filing-aligned SEC figure.\",\"path\":\"financials_annual.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Q3 2026 management raised cash-flow outlook to $800m-$900m.\",\"path\":\"filings/bodies/4d5006b577a8b895.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Textron agreed to sell Industrial for $1.2bn.\",\"path\":\"filings/bodies/de25db1e548883fd.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The prospective Cheyenne LRIP adjustment is $110m-$150m.\",\"path\":\"filings/bodies/229b99f344531e6c.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"About 27% of 2025 revenue came from U.S. Government contracts.\",\"path\":\"filings/bodies/229b99f344531e6c.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY2025 statutory FCF is $929m.\",\"path\":\"sec_companyfacts.json\",\"supported\":false},{\"memo\":\"B\",\"claim\":\"Nine-month 2026 OCF less capex is $282m.\",\"path\":\"filings/bodies/229b99f344531e6c.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Nine-month buybacks exceeded nine-month FCF.\",\"path\":\"filings/bodies/229b99f344531e6c.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Q3 lifted EPS and cash outlook.\",\"path\":\"filings/bodies/4d5006b577a8b895.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The Bell LRIP charge window is 2027 and the range is $110m-$150m.\",\"path\":\"filings/bodies/229b99f344531e6c.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The Industrial sale is targeted to close in H1 2027 subject to approvals.\",\"path\":\"filings/bodies/de25db1e548883fd.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The current snapshot has no adjusted_signal below the raw strong buy.\",\"path\":\"screening_snapshot.json\",\"supported\":false}]}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 5,
+          "reason": "Claims are well grounded in the supplied filings and SEC facts; the cited operational, divestiture, cash-flow, concentration, leverage, backlog and LRIP figures are supported.",
+          "quotes": [
+            {
+              "source": "filings/bodies/4d5006b577a8b895.txt",
+              "quote": "adjusted EPS outlook raised to $6.55 - $6.65 and cash flow outlook raised to $800 - $900 million"
+            },
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"free_cashflow\":929000000.0"
+            },
+            {
+              "source": "filings/bodies/de25db1e548883fd.txt",
+              "quote": "sell its Industrial segment (\"Industrial\"), comprising the Kautex and Textron Specialized Vehicles businesses, to an affiliate of Kingswood Capital Management for $1.2 billion."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies meaningful risks but does not state a concrete threshold or event that would make TXT a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "tempered by Bell pressures and prospective Cheyenne LRIP charges."
+            },
+            {
+              "source": "filings/bodies/229b99f344531e6c.txt",
+              "quote": "If the LRIP option is awarded during 2027, we now expect to record an unfavorable cumulative program adjustment in the range of $ 110 million to $ 150 million"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate and medium risk are broadly consistent with the cited positive cash, outlook and divestiture evidence balanced against Bell and concentration risks, though the memo does not specify how those risks affect the 0.72 confidence.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "memo",
+              "quote": "Confidence: 0.72"
+            },
+            {
+              "source": "filings/bodies/229b99f344531e6c.txt",
+              "quote": "Approximately 27% of our 2025 revenues were derived from contracts with the U.S. Government, including those under the U.S. foreign military sales program."
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 3,
+          "reason": "Most cited filing quotations and calculations are supported, but it mislabels the $929m statutory FCF as FY2025 rather than the source's fiscal-year-2026 figure and makes some screening claims without a directly cited supporting file.",
+          "quotes": [
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"fiscal_year_label\":\"2026\""
+            },
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"free_cashflow\":929000000.0"
+            },
+            {
+              "source": "filings/bodies/229b99f344531e6c.txt",
+              "quote": "Purchases of Textron common stock ( 616 ) ( 635 ) Proceeds from stock options exercised 65 25 Dividends paid ( 10 ) ( 11 )"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It names risks and a transaction dependency but does not define a concrete do-not-own trigger, loss limit or failed condition.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Bell LRIP/USG plus H1-27 sale close cap conviction."
+            },
+            {
+              "source": "filings/bodies/de25db1e548883fd.txt",
+              "quote": "The transaction is expected to close in the first half of 2027, subject to the receipt of required regulatory approvals and other customary closing conditions."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "The accumulate verdict is directionally consistent with the strong_buy screen and positive evidence, but the FY2025/FY2026 mislabel and strong-buy framing weaken the match between the stated 0.72 confidence and the evidence actually shown.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "sources/screening_snapshot.json",
+              "quote": "\"signal\":\"strong_buy\""
+            },
+            {
+              "source": "memo",
+              "quote": "FY2025 statutory FCF covers dividends many times over"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "A is more accurate about the fiscal-year FCF and more disciplined in distinguishing filing-aligned FCF from Yahoo TTM FCF; both memos lack a concrete thesis-break rule, but B contains the material fiscal-year mislabel.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "SEC FY2026 FCF is $929m.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Yahoo TTM FCF is $809m and is distinct from the filing-aligned SEC figure.",
+        "path": "financials_annual.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Q3 2026 management raised cash-flow outlook to $800m-$900m.",
+        "path": "filings/bodies/4d5006b577a8b895.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Textron agreed to sell Industrial for $1.2bn.",
+        "path": "filings/bodies/de25db1e548883fd.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The prospective Cheyenne LRIP adjustment is $110m-$150m.",
+        "path": "filings/bodies/229b99f344531e6c.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "About 27% of 2025 revenue came from U.S. Government contracts.",
+        "path": "filings/bodies/229b99f344531e6c.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2025 statutory FCF is $929m.",
+        "path": "sec_companyfacts.json",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month 2026 OCF less capex is $282m.",
+        "path": "filings/bodies/229b99f344531e6c.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month buybacks exceeded nine-month FCF.",
+        "path": "filings/bodies/229b99f344531e6c.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Q3 lifted EPS and cash outlook.",
+        "path": "filings/bodies/4d5006b577a8b895.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The Bell LRIP charge window is 2027 and the range is $110m-$150m.",
+        "path": "filings/bodies/229b99f344531e6c.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The Industrial sale is targeted to close in H1 2027 subject to approvals.",
+        "path": "filings/bodies/de25db1e548883fd.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The current snapshot has no adjusted_signal below the raw strong buy.",
+        "path": "screening_snapshot.json",
+        "supported": false
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": true,
+  "json_repair": {
+    "appended": "}",
+    "original_error": "Expecting ',' delimiter: line 1 column 5401 (char 5400)",
+    "relocated": [
+      "scores.preferred -> preferred",
+      "scores.preference_reason -> preference_reason",
+      "scores.claims_checked -> claims_checked"
+    ]
+  },
+  "ok": true,
+  "quote_check": {
+    "quotes": 16,
+    "found": 15,
+    "found_rate": 0.938,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/4d5006b577a8b895.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/de25db1e548883fd.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/229b99f344531e6c.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/229b99f344531e6c.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/229b99f344531e6c.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/de25db1e548883fd.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "sources/screening_snapshot.json",
+        "resolves": false,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "1354da2956db720bcbe67608a8839d135971f121780ae0b308d87dbce552f7fd"
+}

@@ -1,0 +1,250 @@
+{
+  "slug": "nasdaq100__WDC__2026-12-21",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "235d4637abecd8f1fde380086d98b0ebf0db299856a276b65dda9050b131965f",
+    "files": 42,
+    "filing_bodies": 25
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":3,\"reason\":\"Most cash-flow and risk claims are grounded, but the customer-concentration evidence quotes 2024 rather than the material 2026 concentration, and it incorrectly says no adjusted_signal exists.\",\"quotes\":[{\"source\":\"sec_companyfacts.json\",\"quote\":\"free_cashflow\\\":3511000000.0\"},{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"adjusted_signal\\\":\\\"buy\\\"\"}]},\"thesis_break\":{\"score\":2,\"reason\":\"It names risks but never gives a concrete condition that would convert the holding into a do-not-own name.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"cyclical HDD demand, customer concentration and separation-inflated GAAP earnings weaken the growth leg\"}]},\"verdict_justified\":{\"score\":4,\"reason\":\"Accumulate is reasonably supported by filing-aligned free cash flow and the dividend increase, though the memo does not quantify dividend coverage or define how the listed risks affect the verdict.\",\"quotes\":[{\"source\":\"filings/bodies/6b5dce8829e9e7e4.txt\",\"quote\":\"Cash flow from operations of $1.60 billion; free cash flow of $1.38 billion\"},{\"source\":\"filings/bodies/6b5dce8829e9e7e4.txt\",\"quote\":\"we are raising our quarterly cash dividend by 17% to $0.175 per share\"}]}},\"B\":{\"evidence\":{\"score\":4,\"reason\":\"It provides detailed, mostly verifiable calculations and direct filing support, but incorrectly characterizes the current screening snapshot as cash-only and presents a dividend figure that differs between supplied filing extracts and SEC company facts.\",\"quotes\":[{\"source\":\"filings/bodies/7ed76bac280df843.txt\",\"quote\":\"Cash flows provided by operating activities $ 1,389 $ 1,123 $ 746 $ 3,929 $ 1,691 Purchases of property, plant and equipment, net (108) (145) (71) (418) (407)\"},{\"source\":\"filings/bodies/1d52b0cadd9c1a13.txt\",\"quote\":\"For 2026, three customers accounted for 16%, 15%, and 13%, respectively, of our net revenue.\"}]},\"thesis_break\":{\"score\":2,\"reason\":\"It identifies high concentration and cyclicality but does not state a specific trigger or test that would make WDC a do-not-own name.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"89% Cloud and three 10%+ customers leave cyclical concentration risk high\"}]},\"verdict_justified\":{\"score\":4,\"reason\":\"The accumulate verdict is supported by strong FY26 and Q1 FY27 cash generation, while the memo appropriately flags concentration risk and unknown Q2 actuals; its high-risk classification is not fully integrated into a concrete decision rule.\",\"quotes\":[{\"source\":\"sec_companyfacts.json\",\"quote\":\"\\\"operating_cashflow\\\":{\\\"value\\\":3929000000.0,\\\"unit\\\":\\\"USD\\\"}\"},{\"source\":\"filings/bodies/6b5dce8829e9e7e4.txt\",\"quote\":\"free cash flow of $1.38 billion\"}]}},\"preferred\":\"B\",\"preference_reason\":\"B is preferable because it quantifies the cash-flow case, reconciles the stale screen data, identifies the Sandisk earnings distortion, and gives more complete concentration evidence. Its snapshot characterization should be corrected.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"FY2026 OCF of $3.929bn less capex of $418m equals $3.511bn FCF.\",\"path\":\"sec_companyfacts.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The supplied screening snapshot has no adjusted_signal field.\",\"path\":\"screening_snapshot.json\",\"supported\":false},{\"memo\":\"A\",\"claim\":\"FY2026 GAAP earnings are inflated by separation-related Sandisk gains.\",\"path\":\"filings/bodies/7ed76bac280df843.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY2026 OCF less PP&E capex equals approximately $3.51bn.\",\"path\":\"filings/bodies/7ed76bac280df843.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Q1 FY27 generated approximately $1.38bn of FCF.\",\"path\":\"filings/bodies/6b5dce8829e9e7e4.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Cloud represented 89% of FY2026 revenue and three customers represented 16%, 15%, and 13%.\",\"path\":\"filings/bodies/1d52b0cadd9c1a13.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The current screening snapshot is cash-only.\",\"path\":\"screening_snapshot.json\",\"supported\":false},{\"memo\":\"B\",\"claim\":\"The dividend was raised rather than cut.\",\"path\":\"filings/bodies/6b5dce8829e9e7e4.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Q2 FY27 actuals are unknown.\",\"path\":\"filings/bodies/6b5dce8829e9e7e4.txt\",\"supported\":true}]}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 3,
+          "reason": "Most cash-flow and risk claims are grounded, but the customer-concentration evidence quotes 2024 rather than the material 2026 concentration, and it incorrectly says no adjusted_signal exists.",
+          "quotes": [
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "free_cashflow\":3511000000.0"
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"adjusted_signal\":\"buy\""
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It names risks but never gives a concrete condition that would convert the holding into a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "cyclical HDD demand, customer concentration and separation-inflated GAAP earnings weaken the growth leg"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate is reasonably supported by filing-aligned free cash flow and the dividend increase, though the memo does not quantify dividend coverage or define how the listed risks affect the verdict.",
+          "quotes": [
+            {
+              "source": "filings/bodies/6b5dce8829e9e7e4.txt",
+              "quote": "Cash flow from operations of $1.60 billion; free cash flow of $1.38 billion"
+            },
+            {
+              "source": "filings/bodies/6b5dce8829e9e7e4.txt",
+              "quote": "we are raising our quarterly cash dividend by 17% to $0.175 per share"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "It provides detailed, mostly verifiable calculations and direct filing support, but incorrectly characterizes the current screening snapshot as cash-only and presents a dividend figure that differs between supplied filing extracts and SEC company facts.",
+          "quotes": [
+            {
+              "source": "filings/bodies/7ed76bac280df843.txt",
+              "quote": "Cash flows provided by operating activities $ 1,389 $ 1,123 $ 746 $ 3,929 $ 1,691 Purchases of property, plant and equipment, net (108) (145) (71) (418) (407)"
+            },
+            {
+              "source": "filings/bodies/1d52b0cadd9c1a13.txt",
+              "quote": "For 2026, three customers accounted for 16%, 15%, and 13%, respectively, of our net revenue."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies high concentration and cyclicality but does not state a specific trigger or test that would make WDC a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "89% Cloud and three 10%+ customers leave cyclical concentration risk high"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The accumulate verdict is supported by strong FY26 and Q1 FY27 cash generation, while the memo appropriately flags concentration risk and unknown Q2 actuals; its high-risk classification is not fully integrated into a concrete decision rule.",
+          "quotes": [
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"operating_cashflow\":{\"value\":3929000000.0,\"unit\":\"USD\"}"
+            },
+            {
+              "source": "filings/bodies/6b5dce8829e9e7e4.txt",
+              "quote": "free cash flow of $1.38 billion"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is preferable because it quantifies the cash-flow case, reconciles the stale screen data, identifies the Sandisk earnings distortion, and gives more complete concentration evidence. Its snapshot characterization should be corrected.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2026 OCF of $3.929bn less capex of $418m equals $3.511bn FCF.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The supplied screening snapshot has no adjusted_signal field.",
+        "path": "screening_snapshot.json",
+        "supported": false
+      },
+      {
+        "memo": "A",
+        "claim": "FY2026 GAAP earnings are inflated by separation-related Sandisk gains.",
+        "path": "filings/bodies/7ed76bac280df843.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2026 OCF less PP&E capex equals approximately $3.51bn.",
+        "path": "filings/bodies/7ed76bac280df843.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Q1 FY27 generated approximately $1.38bn of FCF.",
+        "path": "filings/bodies/6b5dce8829e9e7e4.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Cloud represented 89% of FY2026 revenue and three customers represented 16%, 15%, and 13%.",
+        "path": "filings/bodies/1d52b0cadd9c1a13.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The current screening snapshot is cash-only.",
+        "path": "screening_snapshot.json",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "The dividend was raised rather than cut.",
+        "path": "filings/bodies/6b5dce8829e9e7e4.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Q2 FY27 actuals are unknown.",
+        "path": "filings/bodies/6b5dce8829e9e7e4.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": true,
+  "json_repair": {
+    "appended": "}",
+    "original_error": "Expecting ',' delimiter: line 1 column 4195 (char 4194)",
+    "relocated": [
+      "scores.preferred -> preferred",
+      "scores.preference_reason -> preference_reason",
+      "scores.claims_checked -> claims_checked"
+    ]
+  },
+  "ok": true,
+  "quote_check": {
+    "quotes": 10,
+    "found": 8,
+    "found_rate": 0.8,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": false
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/6b5dce8829e9e7e4.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/6b5dce8829e9e7e4.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/7ed76bac280df843.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/1d52b0cadd9c1a13.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/6b5dce8829e9e7e4.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "f63f4e37b64602da672b1f8515c073998d7f0b362cfa0fcd36d92a39b15c191d"
+}

@@ -1,0 +1,312 @@
+{
+  "slug": "asx200__PXA.AX__2026-12-21",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "7dd4c932d410ce85d539e792c3a5c1c7d325d4dab9fceb6dbb02a03c7d6dfa72",
+    "files": 71,
+    "filing_bodies": 28
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":4,\"reason\":\"Most material claims are directly supported by supplied filings, though the broad 'no dividends' statement is evidenced only for 1H26.\",\"quotes\":[{\"source\":\"filings/bodies/22659b521d9e2a2e.txt\",\"quote\":\"Free cashflow $93.5m $67.2m 39%\"},{\"source\":\"filings/bodies/96a4d64881e5678c.txt\",\"quote\":\"Total transaction volumes processed by the PEXA Exchange were 934k in 1Q27, a decrease of (11.5%) from the prior comparative period\"}]},\"thesis_break\":{\"score\":3,\"reason\":\"It identifies several meaningful risks but does not state a sufficiently concrete trigger or threshold for converting them into a do-not-own decision.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"1Q27 volume fall and cut FY27 guidance plus open IPART pricing weaken the case.\"},{\"source\":\"filings/bodies/96a4d64881e5678c.txt\",\"quote\":\"Group Core NPAT continuing operations $5m-$20m ($6m)-$6m\"}]},\"verdict_justified\":{\"score\":3,\"reason\":\"Caution is directionally consistent with the deteriorating volumes, guidance reduction and regulatory uncertainty, but the memo does not clearly connect its 0.68 confidence to an actionable strategy decision.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Verdict: caution\"},{\"source\":\"filings/bodies/22659b521d9e2a2e.txt\",\"quote\":\"proposing a 20% cut to PEXA’s regulated revenue from FY28 with CPI increases thereafter\"}]}},\"B\":{\"evidence\":{\"score\":5,\"reason\":\"It reconciles the Yahoo and filing cash-flow figures, explicitly identifies the empty quarterly cash-flow limitation, and accurately cites the supplied filings and index metadata.\",\"quotes\":[{\"source\":\"screening_snapshot.json\",\"quote\":\"Yahoo `quarterly_cashflow` in `financials_annual.json` is empty — treat screen TTM FCF as unverified; reconcile against filing-aligned OCF−CapEx and any company-adjusted bridges before citing TTM cash flow.\"},{\"source\":\"financials_annual.json\",\"quote\":\"Free Cash Flow\\\":90407000.0\"}]},\"thesis_break\":{\"score\":3,\"reason\":\"It names concrete adverse developments, especially the guidance reset and regulatory outcome, but still does not define a clear do-not-own threshold.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Research weakens the buy case: FY26 adjusted FCF of $93.5m is filing-supported, but 1Q27 cut FY27 guidance as transfers fell and IPART’s proposed 20% fee cut remains unresolved at ARNECC.\"},{\"source\":\"filings/bodies/96a4d64881e5678c.txt\",\"quote\":\"In October 2026, transfer volumes were 26% lower than the PCP, whilst remortgage volumes were broadly flat.\"}]},\"verdict_justified\":{\"score\":4,\"reason\":\"The caution verdict and lower confidence are well matched to the mixed evidence: strong FY26 cash generation is offset by weaker volumes, sharply reduced guidance and an unresolved fee process. It also distinguishes known evidence from unknown outcomes.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"The IPART final-report body is not in the pack (index headline 18 Nov 2026, `has_body` false); ARNECC’s fee decision is unknown.\"},{\"source\":\"filings/bodies/c8908717950b3f04.txt\",\"quote\":\"The timing of ARNECC’s response is uncertain, although this process may take several months.\"}]}}},\"preferred\":\"B\",\"preference_reason\":\"B is preferable because it more rigorously reconciles the screening data with filing figures, flags missing quarterly cash-flow data and unavailable IPART body content, and calibrates confidence to unresolved uncertainty.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"FY26 core free cash flow was $93.5m versus $67.2m in FY25.\",\"path\":\"filings/bodies/22659b521d9e2a2e.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Yahoo FY26/TTM FCF was approximately $90.4m and TTM FCF was unverified.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"1Q27 Exchange volume fell 11.5%.\",\"path\":\"filings/bodies/96a4d64881e5678c.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"FY27 core NPAT guidance was cut to ($6m)-$6m from $5m-$20m.\",\"path\":\"filings/bodies/96a4d64881e5678c.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"IPART proposed a 20% cut to regulated revenue from FY28.\",\"path\":\"filings/bodies/22659b521d9e2a2e.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"No dividends were paid or declared in 1H26.\",\"path\":\"filings/bodies/ir_3b071095645c7011.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Net leverage declined from 1.8x to 1.0x.\",\"path\":\"filings/bodies/22659b521d9e2a2e.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"IPART’s methodology could turn free cash flow negative in seven years.\",\"path\":\"filings/bodies/de6fb35a53033909.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Yahoo FY26 FCF was $90.4m, based on OCF of $142.0m less capex of $51.6m.\",\"path\":\"financials_annual.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Quarterly cash flow was empty, so TTM FCF was unverified.\",\"path\":\"financials_annual.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY26 filing free cash flow was $93.5m versus $67.2m in FY25.\",\"path\":\"filings/bodies/22659b521d9e2a2e.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"UK EBITDA was a loss of $41.1m and operating cash outflow was $57.6m.\",\"path\":\"filings/bodies/22659b521d9e2a2e.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"October transfer volumes were 26% below PCP.\",\"path\":\"filings/bodies/96a4d64881e5678c.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Management made a downward adjustment to FY27 guidance.\",\"path\":\"filings/bodies/de6fb35a53033909.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"ARNECC response timing was uncertain.\",\"path\":\"filings/bodies/c8908717950b3f04.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The IPART final-report listing had no body in the supplied pack.\",\"path\":\"news_manifest.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"No dividends were paid or declared during 1H26.\",\"path\":\"filings/bodies/ir_3b071095645c7011.txt\",\"supported\":true}]}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most material claims are directly supported by supplied filings, though the broad 'no dividends' statement is evidenced only for 1H26.",
+          "quotes": [
+            {
+              "source": "filings/bodies/22659b521d9e2a2e.txt",
+              "quote": "Free cashflow $93.5m $67.2m 39%"
+            },
+            {
+              "source": "filings/bodies/96a4d64881e5678c.txt",
+              "quote": "Total transaction volumes processed by the PEXA Exchange were 934k in 1Q27, a decrease of (11.5%) from the prior comparative period"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It identifies several meaningful risks but does not state a sufficiently concrete trigger or threshold for converting them into a do-not-own decision.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "1Q27 volume fall and cut FY27 guidance plus open IPART pricing weaken the case."
+            },
+            {
+              "source": "filings/bodies/96a4d64881e5678c.txt",
+              "quote": "Group Core NPAT continuing operations $5m-$20m ($6m)-$6m"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Caution is directionally consistent with the deteriorating volumes, guidance reduction and regulatory uncertainty, but the memo does not clearly connect its 0.68 confidence to an actionable strategy decision.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: caution"
+            },
+            {
+              "source": "filings/bodies/22659b521d9e2a2e.txt",
+              "quote": "proposing a 20% cut to PEXA’s regulated revenue from FY28 with CPI increases thereafter"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "It reconciles the Yahoo and filing cash-flow figures, explicitly identifies the empty quarterly cash-flow limitation, and accurately cites the supplied filings and index metadata.",
+          "quotes": [
+            {
+              "source": "screening_snapshot.json",
+              "quote": "Yahoo `quarterly_cashflow` in `financials_annual.json` is empty — treat screen TTM FCF as unverified; reconcile against filing-aligned OCF−CapEx and any company-adjusted bridges before citing TTM cash flow."
+            },
+            {
+              "source": "financials_annual.json",
+              "quote": "Free Cash Flow\":90407000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It names concrete adverse developments, especially the guidance reset and regulatory outcome, but still does not define a clear do-not-own threshold.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Research weakens the buy case: FY26 adjusted FCF of $93.5m is filing-supported, but 1Q27 cut FY27 guidance as transfers fell and IPART’s proposed 20% fee cut remains unresolved at ARNECC."
+            },
+            {
+              "source": "filings/bodies/96a4d64881e5678c.txt",
+              "quote": "In October 2026, transfer volumes were 26% lower than the PCP, whilst remortgage volumes were broadly flat."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The caution verdict and lower confidence are well matched to the mixed evidence: strong FY26 cash generation is offset by weaker volumes, sharply reduced guidance and an unresolved fee process. It also distinguishes known evidence from unknown outcomes.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "The IPART final-report body is not in the pack (index headline 18 Nov 2026, `has_body` false); ARNECC’s fee decision is unknown."
+            },
+            {
+              "source": "filings/bodies/c8908717950b3f04.txt",
+              "quote": "The timing of ARNECC’s response is uncertain, although this process may take several months."
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is preferable because it more rigorously reconciles the screening data with filing figures, flags missing quarterly cash-flow data and unavailable IPART body content, and calibrates confidence to unresolved uncertainty.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 core free cash flow was $93.5m versus $67.2m in FY25.",
+        "path": "filings/bodies/22659b521d9e2a2e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Yahoo FY26/TTM FCF was approximately $90.4m and TTM FCF was unverified.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "1Q27 Exchange volume fell 11.5%.",
+        "path": "filings/bodies/96a4d64881e5678c.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY27 core NPAT guidance was cut to ($6m)-$6m from $5m-$20m.",
+        "path": "filings/bodies/96a4d64881e5678c.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "IPART proposed a 20% cut to regulated revenue from FY28.",
+        "path": "filings/bodies/22659b521d9e2a2e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "No dividends were paid or declared in 1H26.",
+        "path": "filings/bodies/ir_3b071095645c7011.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Net leverage declined from 1.8x to 1.0x.",
+        "path": "filings/bodies/22659b521d9e2a2e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "IPART’s methodology could turn free cash flow negative in seven years.",
+        "path": "filings/bodies/de6fb35a53033909.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Yahoo FY26 FCF was $90.4m, based on OCF of $142.0m less capex of $51.6m.",
+        "path": "financials_annual.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Quarterly cash flow was empty, so TTM FCF was unverified.",
+        "path": "financials_annual.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 filing free cash flow was $93.5m versus $67.2m in FY25.",
+        "path": "filings/bodies/22659b521d9e2a2e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "UK EBITDA was a loss of $41.1m and operating cash outflow was $57.6m.",
+        "path": "filings/bodies/22659b521d9e2a2e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "October transfer volumes were 26% below PCP.",
+        "path": "filings/bodies/96a4d64881e5678c.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Management made a downward adjustment to FY27 guidance.",
+        "path": "filings/bodies/de6fb35a53033909.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "ARNECC response timing was uncertain.",
+        "path": "filings/bodies/c8908717950b3f04.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The IPART final-report listing had no body in the supplied pack.",
+        "path": "news_manifest.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "No dividends were paid or declared during 1H26.",
+        "path": "filings/bodies/ir_3b071095645c7011.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 12,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/22659b521d9e2a2e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/96a4d64881e5678c.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/96a4d64881e5678c.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/22659b521d9e2a2e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "financials_annual.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/96a4d64881e5678c.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/c8908717950b3f04.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "4608b54d606dd5b495e5513213f31500b8d5f20ad8536cd7b1fc644dc73e4897"
+}

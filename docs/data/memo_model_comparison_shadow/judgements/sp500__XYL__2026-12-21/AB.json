@@ -1,0 +1,266 @@
+{
+  "slug": "sp500__XYL__2026-12-21",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "705807a51141d1e809304e531c72d707891ba8aa2c306f361a694db2c5b595a3",
+    "files": 45,
+    "filing_bodies": 27
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"Claims are closely tied to the cited filings, and the key calculations reconcile to the supplied cash-flow and filing data.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"Net Cash — Operating activities 729 698\"\n          },\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"Capital expenditures ( 268 ) ( 248 )\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It identifies leverage, buybacks exceeding free cash flow, acquisition risk and cyclicality, but does not state concrete thresholds or conditions that would explicitly make XYL a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"RiskTags: leverage, cyclical, key_person, litigation\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 5,\n        \"reason\": \"Neutral is consistent with the mixed evidence: strong operating results and cash generation are offset by substantial buybacks, new debt and a pending acquisition.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Rationale: Research is neutral on the strong buy: statutory FY2025 FCF of $910m matches the screen and covers dividends 2.3x, but 9M 2026 buybacks of $1.58bn versus FCF of $461m and a pending $1.46bn deal raise leverage.\"\n          },\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"The purchase price is approximately $ 1,460 million, subject to customary adjustments for working capital and other matters\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"The cited operating, cash-flow, tariff and authorization claims are supported, but the memo gives limited attention to the filing evidence on buybacks, debt issuance and acquisition-related leverage.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"Revenue 2,201 2,268 6,662 6,638\"\n          },\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"Net income $ 738 $ 617\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 1,\n        \"reason\": \"It lists risks but does not explain what specific development would convert the thesis into a do-not-own decision.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"RiskTags: regulatory, cyclical, leverage, competitive\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is supported by higher earnings, slightly higher operating cash flow and broadly flat revenue, but the confidence is stronger than the evidence warrants because material leverage and capital-allocation risks are not integrated into the conclusion.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Rationale: FY2025 SEC cash flow ($910m FCF, ~2.3× dividends) matches the screen’s filing-aligned FCF; filings show higher YTD earnings on flat revenue, tariff-refund and M&A noise, tempering a clean strong-buy read.\"\n          },\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"Repurchase of common stock ( 1,580 ) ( 14 )\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"A\",\n  \"preference_reason\": \"Memo A is preferable because it presents the relevant positive and negative evidence more completely and its neutral verdict better matches the combination of solid operations, aggressive buybacks, new debt and acquisition risk.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Nine-month 2026 operating cash flow of $729 million less $268 million of capital expenditures implies $461 million of free cash flow.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Nine-month 2026 buybacks were approximately $1.58 billion and exceeded free cash flow.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The Cornell Pump and Roper Pump acquisition had an approximately $1.46 billion purchase price and was pending at the Q3 filing.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 operating cash flow of $1.241 billion less $331 million of capital expenditures equals $910 million of free cash flow.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The quarterly dividend was maintained and increased from $0.40 to $0.43 per share.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Xylem issued $500 million of 5.200% senior notes due 2033 and a matching $500 million 5.450% tranche due 2036.\",\n      \"path\": \"filings/bodies/f67c2aac8861adf8.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The CFO changed in 2026.\",\n      \"path\": \"filings/bodies/00f446818800ab96.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Nine-month revenue was broadly flat year over year.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Nine-month net income increased from $617 million to $738 million.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Nine-month operating cash flow increased from $698 million to $729 million.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The company continued to assess IEEPA tariff-refund submissions and expected additional recoveries.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The board authorized up to $1.5 billion of additional share repurchases.\",\n      \"path\": \"filings/bodies/1a38b4cf17d72d99.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The supplied screening snapshot reports FY2025 operating cash flow of $1.241 billion and free cash flow of $910 million.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 5,
+          "reason": "Claims are closely tied to the cited filings, and the key calculations reconcile to the supplied cash-flow and filing data.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "Net Cash — Operating activities 729 698"
+            },
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "Capital expenditures ( 268 ) ( 248 )"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies leverage, buybacks exceeding free cash flow, acquisition risk and cyclicality, but does not state concrete thresholds or conditions that would explicitly make XYL a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "RiskTags: leverage, cyclical, key_person, litigation"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 5,
+          "reason": "Neutral is consistent with the mixed evidence: strong operating results and cash generation are offset by substantial buybacks, new debt and a pending acquisition.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Rationale: Research is neutral on the strong buy: statutory FY2025 FCF of $910m matches the screen and covers dividends 2.3x, but 9M 2026 buybacks of $1.58bn versus FCF of $461m and a pending $1.46bn deal raise leverage."
+            },
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "The purchase price is approximately $ 1,460 million, subject to customary adjustments for working capital and other matters"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "The cited operating, cash-flow, tariff and authorization claims are supported, but the memo gives limited attention to the filing evidence on buybacks, debt issuance and acquisition-related leverage.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "Revenue 2,201 2,268 6,662 6,638"
+            },
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "Net income $ 738 $ 617"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 1,
+          "reason": "It lists risks but does not explain what specific development would convert the thesis into a do-not-own decision.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "RiskTags: regulatory, cyclical, leverage, competitive"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is supported by higher earnings, slightly higher operating cash flow and broadly flat revenue, but the confidence is stronger than the evidence warrants because material leverage and capital-allocation risks are not integrated into the conclusion.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Rationale: FY2025 SEC cash flow ($910m FCF, ~2.3× dividends) matches the screen’s filing-aligned FCF; filings show higher YTD earnings on flat revenue, tariff-refund and M&A noise, tempering a clean strong-buy read."
+            },
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "Repurchase of common stock ( 1,580 ) ( 14 )"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "Memo A is preferable because it presents the relevant positive and negative evidence more completely and its neutral verdict better matches the combination of solid operations, aggressive buybacks, new debt and acquisition risk.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "Nine-month 2026 operating cash flow of $729 million less $268 million of capital expenditures implies $461 million of free cash flow.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Nine-month 2026 buybacks were approximately $1.58 billion and exceeded free cash flow.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The Cornell Pump and Roper Pump acquisition had an approximately $1.46 billion purchase price and was pending at the Q3 filing.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 operating cash flow of $1.241 billion less $331 million of capital expenditures equals $910 million of free cash flow.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The quarterly dividend was maintained and increased from $0.40 to $0.43 per share.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Xylem issued $500 million of 5.200% senior notes due 2033 and a matching $500 million 5.450% tranche due 2036.",
+        "path": "filings/bodies/f67c2aac8861adf8.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The CFO changed in 2026.",
+        "path": "filings/bodies/00f446818800ab96.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month revenue was broadly flat year over year.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month net income increased from $617 million to $738 million.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month operating cash flow increased from $698 million to $729 million.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The company continued to assess IEEPA tariff-refund submissions and expected additional recoveries.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The board authorized up to $1.5 billion of additional share repurchases.",
+        "path": "filings/bodies/1a38b4cf17d72d99.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The supplied screening snapshot reports FY2025 operating cash flow of $1.241 billion and free cash flow of $910 million.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 10,
+    "found": 10,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "a6397b1a0c1f8940764c6d29ba63c1712d4e28100b4b9fb1c39f5d8877212e8e"
+}

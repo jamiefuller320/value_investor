@@ -1,0 +1,250 @@
+{
+  "slug": "nasdaq100__TER__2026-12-21",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "3d92abf0c337e01dcc44fe71c8651986559b9ab6d80ed4b37dcbc42909f0b253",
+    "files": 31,
+    "filing_bodies": 19
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"Claims are extensively tied to filing figures and screening data, with calculations that reconcile correctly and clear separation of filing, screen, and Yahoo data.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/5102fea5f1a3a6b1.txt\",\n            \"quote\": \"Net cash provided by operating activities 1,047,875 392,776 Cash flows from investing activities: Purchases of property, plant and equipment ( 241,762 ) ( 161,121 )\"\n          },\n          {\n            \"source\": \"filings/bodies/ccaccfc99ae9d5b5.txt\",\n            \"quote\": \"Guidance for the fourth quarter of 2026 is revenue of $1,250 million to $1,350 million, with GAAP net income attributable to Teradyne of $1.88 to $2.18 per diluted share\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It identifies concrete risks involving cyclicality, customer concentration, and supply commitments, but does not state explicit thresholds or conditions that would make the name do-not-own.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/5102fea5f1a3a6b1.txt\",\n            \"quote\": \"The purchase commitments covered by the agreements aggregate to approximately $ 2,252.9 million, of which $ 1,906.4 million is for less than one year.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Neutral is well matched to strong current cash generation and earnings momentum offset by rich valuation, potentially misleading growth metrics, concentration, and cyclical exposure; the moderate confidence is appropriate.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/ccaccfc99ae9d5b5.txt\",\n            \"quote\": \"Revenue up 70% and earnings up over 150% from Q3'25, exceeding the high end of our Q3 Guidance\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most central claims are supported by the supplied screening JSON and filing excerpts, but several reconciliation conclusions and dividend-cover assertions are stated without showing the underlying calculations in the evidence section.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/ccaccfc99ae9d5b5.txt\",\n            \"quote\": \"Record revenue in Memory and Integrated Systems Test driven by all things AI\"\n          },\n          {\n            \"source\": \"filings/bodies/48472f34dcacd0df.txt\",\n            \"quote\": \"Revenue of $3.19 billion in 2025, up 13% from 2024\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It lists cyclical, competitive, and customer-concentration risks but provides no explicit do-not-own condition, monitoring threshold, or sell trigger.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/17fb649025608502.txt\",\n            \"quote\": \"one customer of the Semiconductor Test and Wireless Test segments, specified approximately 13 % of consolidated revenues\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is supported by strong reported growth and demand, but the memo also acknowledges rich multiples and failed FCF-yield and earnings-quality screens without establishing sufficient valuation upside or a clear margin of safety.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/ccaccfc99ae9d5b5.txt\",\n            \"quote\": \"Revenue up 70% and earnings up over 150% from Q3'25, exceeding the high end of our Q3 Guidance\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"A\",\n  \"preference_reason\": \"A is more useful for investment action because it reconciles the filing and screen data in greater detail, identifies more material downside mechanisms, and gives a more cautious verdict consistent with the evidence.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Nine-month 2026 operating cash flow less property, plant and equipment purchases is approximately $806 million.\",\n      \"path\": \"filings/bodies/5102fea5f1a3a6b1.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Nine-month 2026 dividends of approximately $61 million are covered about 13 times by filing free cash flow.\",\n      \"path\": \"filings/bodies/5102fea5f1a3a6b1.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The filing dividend is $0.13 per share quarterly rather than the displayed 17.0% yield.\",\n      \"path\": \"filings/bodies/17fb649025608502.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The 189.3% growth figure corresponds to third-quarter diluted EPS of $2.17 versus $0.75.\",\n      \"path\": \"filings/bodies/5102fea5f1a3a6b1.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Fourth-quarter guidance is approximately sequentially flat against third-quarter revenue and EPS.\",\n      \"path\": \"filings/bodies/ccaccfc99ae9d5b5.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"An additional direct customer accounted for 19% of consolidated revenue.\",\n      \"path\": \"filings/bodies/17fb649025608502.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Purchase commitments total approximately $2.253 billion, including $1.906 billion due within one year.\",\n      \"path\": \"filings/bodies/5102fea5f1a3a6b1.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY2025 operating cash flow was approximately $674.4 million and free cash flow approximately $450.4 million.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The displayed 17.0% yield conflicts with the filing's $0.13 quarterly dividend.\",\n      \"path\": \"filings/bodies/17fb649025608502.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The screening growth input was approximately 189.3% and sourced from Yahoo statutory earnings.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FCF Yield and Earnings Quality failed in the screening results.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The adjusted signal remained buy and no interim dividend cut was flagged.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"A customer represented approximately 13% of consolidated revenues in the updated disclosure.\",\n      \"path\": \"filings/bodies/17fb649025608502.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"First-quarter 2026 revenue and earnings were above the high end of guidance.\",\n      \"path\": \"filings/bodies/5f2c34f6d222a0d2.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 5,
+          "reason": "Claims are extensively tied to filing figures and screening data, with calculations that reconcile correctly and clear separation of filing, screen, and Yahoo data.",
+          "quotes": [
+            {
+              "source": "filings/bodies/5102fea5f1a3a6b1.txt",
+              "quote": "Net cash provided by operating activities 1,047,875 392,776 Cash flows from investing activities: Purchases of property, plant and equipment ( 241,762 ) ( 161,121 )"
+            },
+            {
+              "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+              "quote": "Guidance for the fourth quarter of 2026 is revenue of $1,250 million to $1,350 million, with GAAP net income attributable to Teradyne of $1.88 to $2.18 per diluted share"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It identifies concrete risks involving cyclicality, customer concentration, and supply commitments, but does not state explicit thresholds or conditions that would make the name do-not-own.",
+          "quotes": [
+            {
+              "source": "filings/bodies/5102fea5f1a3a6b1.txt",
+              "quote": "The purchase commitments covered by the agreements aggregate to approximately $ 2,252.9 million, of which $ 1,906.4 million is for less than one year."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Neutral is well matched to strong current cash generation and earnings momentum offset by rich valuation, potentially misleading growth metrics, concentration, and cyclical exposure; the moderate confidence is appropriate.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+              "quote": "Revenue up 70% and earnings up over 150% from Q3'25, exceeding the high end of our Q3 Guidance"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most central claims are supported by the supplied screening JSON and filing excerpts, but several reconciliation conclusions and dividend-cover assertions are stated without showing the underlying calculations in the evidence section.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+              "quote": "Record revenue in Memory and Integrated Systems Test driven by all things AI"
+            },
+            {
+              "source": "filings/bodies/48472f34dcacd0df.txt",
+              "quote": "Revenue of $3.19 billion in 2025, up 13% from 2024"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It lists cyclical, competitive, and customer-concentration risks but provides no explicit do-not-own condition, monitoring threshold, or sell trigger.",
+          "quotes": [
+            {
+              "source": "filings/bodies/17fb649025608502.txt",
+              "quote": "one customer of the Semiconductor Test and Wireless Test segments, specified approximately 13 % of consolidated revenues"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is supported by strong reported growth and demand, but the memo also acknowledges rich multiples and failed FCF-yield and earnings-quality screens without establishing sufficient valuation upside or a clear margin of safety.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+              "quote": "Revenue up 70% and earnings up over 150% from Q3'25, exceeding the high end of our Q3 Guidance"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "A is more useful for investment action because it reconciles the filing and screen data in greater detail, identifies more material downside mechanisms, and gives a more cautious verdict consistent with the evidence.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "Nine-month 2026 operating cash flow less property, plant and equipment purchases is approximately $806 million.",
+        "path": "filings/bodies/5102fea5f1a3a6b1.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Nine-month 2026 dividends of approximately $61 million are covered about 13 times by filing free cash flow.",
+        "path": "filings/bodies/5102fea5f1a3a6b1.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The filing dividend is $0.13 per share quarterly rather than the displayed 17.0% yield.",
+        "path": "filings/bodies/17fb649025608502.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The 189.3% growth figure corresponds to third-quarter diluted EPS of $2.17 versus $0.75.",
+        "path": "filings/bodies/5102fea5f1a3a6b1.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Fourth-quarter guidance is approximately sequentially flat against third-quarter revenue and EPS.",
+        "path": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "An additional direct customer accounted for 19% of consolidated revenue.",
+        "path": "filings/bodies/17fb649025608502.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Purchase commitments total approximately $2.253 billion, including $1.906 billion due within one year.",
+        "path": "filings/bodies/5102fea5f1a3a6b1.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2025 operating cash flow was approximately $674.4 million and free cash flow approximately $450.4 million.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The displayed 17.0% yield conflicts with the filing's $0.13 quarterly dividend.",
+        "path": "filings/bodies/17fb649025608502.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The screening growth input was approximately 189.3% and sourced from Yahoo statutory earnings.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FCF Yield and Earnings Quality failed in the screening results.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The adjusted signal remained buy and no interim dividend cut was flagged.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "A customer represented approximately 13% of consolidated revenues in the updated disclosure.",
+        "path": "filings/bodies/17fb649025608502.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "First-quarter 2026 revenue and earnings were above the high end of guidance.",
+        "path": "filings/bodies/5f2c34f6d222a0d2.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 8,
+    "found": 8,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/5102fea5f1a3a6b1.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/5102fea5f1a3a6b1.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/48472f34dcacd0df.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/17fb649025608502.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "f28159beec2131f0ba94443f1c476851485195aabd87cc5644bccc227b198eec"
+}

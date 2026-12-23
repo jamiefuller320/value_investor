@@ -1,0 +1,271 @@
+{
+  "slug": "ftse350__PFD.L__2026-12-09",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-09",
+  "inputs": {
+    "sha256": "34edf575c15bfc08d0dccd234510caeb90b3d917a71cb1fa5c1bb67a634cf885",
+    "files": 127,
+    "filing_bodies": 62,
+    "restored_from": "771d4c5556543e80f7a22b5b292e0f3372cfc59e"
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most material figures and filing references are accurate and traceable, though some screen-derived metrics are presented alongside filing data without fully separating their evidential status.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b42d620489ba2bfc.txt\",\n            \"quote\": \"On a statutory basis, cash generated from operating activities was £186.0m (FY24/25: £158.1m)\"\n          },\n          {\n            \"source\": \"filings/bodies/b42d620489ba2bfc.txt\",\n            \"quote\": \"Adjusted earnings per share 8 (pence) 15.8 14.5 8.7%\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It identifies risks and unresolved tensions but does not state concrete conditions or thresholds that would make PFD.L a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"RiskTags: leverage, liquidity, pension, accounting\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"`adjusted_signal` hold (below raw buy) reflects open overlay tensions after review\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Neutral with medium risk is broadly consistent with the documented cash-flow-definition conflict, liquidity classification issue, and earnings-basis divergence, although the memo does not fully explain why neutral rather than a blocking verdict follows.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: neutral\"\n          },\n          {\n            \"source\": \"filings/bodies/b42d620489ba2bfc.txt\",\n            \"quote\": \"The movement from net current assets in 2025 to net current liabilities in 2026 reflects the October 2026 £330m bond repayment falling within the current liability period.\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"It is highly evidence-grounded, covers both FY and H1 filings, distinguishes statutory, company-defined, and screen metrics, and explicitly labels unsupported screen figures as not present in the RNS.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/085d5f3e8590b9aa.txt\",\n            \"quote\": \"Basic earnings per share (pence) 4.7 5.4 (13.0%)\"\n          },\n          {\n            \"source\": \"filings/bodies/085d5f3e8590b9aa.txt\",\n            \"quote\": \"Free cash flow 13 24.0 16.7\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It presents several risks and unknowns, but still does not convert them into explicit do-not-own triggers, thresholds, or conditions that would block ownership.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Openway Food Group (RNS 7 Dec 2026) has no body, so consideration and leverage impact are unknown.\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Overlay tensions still open after this review\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 5,\n        \"reason\": \"Neutral and medium risk are well matched to the evidence: refinancing was completed, but H1 statutory EPS declined, cash-flow definitions diverge, and several quality and concentration risks remain. The confidence is supported by broader and more current evidence than in A.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: neutral\"\n          },\n          {\n            \"source\": \"filings/bodies/085d5f3e8590b9aa.txt\",\n            \"quote\": \"In October 2026, the term loan was drawn down in full, and together with existing cash reserves, the Group repaid its £330.0m Notes on 15 October 2026.\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is preferable because it checks more recent H1 evidence, clearly separates filing figures from screen-only metrics, and gives a more complete account of the reasons the buy signal should not be upgraded.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY25/26 statutory operating cash flow was £186.0m and capex was £51.9m, implying filing-aligned FCF of about £134.1m.\",\n      \"path\": \"filings/bodies/b42d620489ba2bfc.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Company-defined FY25/26 free cash flow was £153.1m.\",\n      \"path\": \"filings/bodies/b42d620489ba2bfc.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY25/26 statutory EPS grew 9.8% and adjusted EPS grew 8.7%.\",\n      \"path\": \"filings/bodies/b42d620489ba2bfc.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The £330m notes were repaid in October 2026 using a drawn term loan and cash.\",\n      \"path\": \"filings/bodies/085d5f3e8590b9aa.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"H1 FY26/27 dividends paid of £28.9m exceeded company-defined H1 FCF of £24.0m.\",\n      \"path\": \"filings/bodies/085d5f3e8590b9aa.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"H1 FY26/27 statutory EPS fell 13.0%, while adjusted EPS rose 4.0%.\",\n      \"path\": \"filings/bodies/085d5f3e8590b9aa.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The FY25/26 company-defined FCF was £153.1m versus dividends paid of £24.2m.\",\n      \"path\": \"filings/bodies/b42d620489ba2bfc.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The pension scheme was in surplus, at £501.8m at FY25/26 year-end and £473.4m at H1 FY26/27.\",\n      \"path\": \"filings/bodies/085d5f3e8590b9aa.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Four customers each represented more than 10% of FY revenue.\",\n      \"path\": \"filings/bodies/b42d620489ba2bfc.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The 7 December 2026 Openway Food Group RNS had no body in the supplied files, leaving consideration and leverage impact unknown.\",\n      \"path\": \"filings/filings_index.json\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most material figures and filing references are accurate and traceable, though some screen-derived metrics are presented alongside filing data without fully separating their evidential status.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b42d620489ba2bfc.txt",
+              "quote": "On a statutory basis, cash generated from operating activities was £186.0m (FY24/25: £158.1m)"
+            },
+            {
+              "source": "filings/bodies/b42d620489ba2bfc.txt",
+              "quote": "Adjusted earnings per share 8 (pence) 15.8 14.5 8.7%"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies risks and unresolved tensions but does not state concrete conditions or thresholds that would make PFD.L a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "RiskTags: leverage, liquidity, pension, accounting"
+            },
+            {
+              "source": "memo",
+              "quote": "`adjusted_signal` hold (below raw buy) reflects open overlay tensions after review"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Neutral with medium risk is broadly consistent with the documented cash-flow-definition conflict, liquidity classification issue, and earnings-basis divergence, although the memo does not fully explain why neutral rather than a blocking verdict follows.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: neutral"
+            },
+            {
+              "source": "filings/bodies/b42d620489ba2bfc.txt",
+              "quote": "The movement from net current assets in 2025 to net current liabilities in 2026 reflects the October 2026 £330m bond repayment falling within the current liability period."
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "It is highly evidence-grounded, covers both FY and H1 filings, distinguishes statutory, company-defined, and screen metrics, and explicitly labels unsupported screen figures as not present in the RNS.",
+          "quotes": [
+            {
+              "source": "filings/bodies/085d5f3e8590b9aa.txt",
+              "quote": "Basic earnings per share (pence) 4.7 5.4 (13.0%)"
+            },
+            {
+              "source": "filings/bodies/085d5f3e8590b9aa.txt",
+              "quote": "Free cash flow 13 24.0 16.7"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It presents several risks and unknowns, but still does not convert them into explicit do-not-own triggers, thresholds, or conditions that would block ownership.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Openway Food Group (RNS 7 Dec 2026) has no body, so consideration and leverage impact are unknown."
+            },
+            {
+              "source": "memo",
+              "quote": "Overlay tensions still open after this review"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 5,
+          "reason": "Neutral and medium risk are well matched to the evidence: refinancing was completed, but H1 statutory EPS declined, cash-flow definitions diverge, and several quality and concentration risks remain. The confidence is supported by broader and more current evidence than in A.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: neutral"
+            },
+            {
+              "source": "filings/bodies/085d5f3e8590b9aa.txt",
+              "quote": "In October 2026, the term loan was drawn down in full, and together with existing cash reserves, the Group repaid its £330.0m Notes on 15 October 2026."
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is preferable because it checks more recent H1 evidence, clearly separates filing figures from screen-only metrics, and gives a more complete account of the reasons the buy signal should not be upgraded.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY25/26 statutory operating cash flow was £186.0m and capex was £51.9m, implying filing-aligned FCF of about £134.1m.",
+        "path": "filings/bodies/b42d620489ba2bfc.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Company-defined FY25/26 free cash flow was £153.1m.",
+        "path": "filings/bodies/b42d620489ba2bfc.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY25/26 statutory EPS grew 9.8% and adjusted EPS grew 8.7%.",
+        "path": "filings/bodies/b42d620489ba2bfc.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The £330m notes were repaid in October 2026 using a drawn term loan and cash.",
+        "path": "filings/bodies/085d5f3e8590b9aa.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "H1 FY26/27 dividends paid of £28.9m exceeded company-defined H1 FCF of £24.0m.",
+        "path": "filings/bodies/085d5f3e8590b9aa.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "H1 FY26/27 statutory EPS fell 13.0%, while adjusted EPS rose 4.0%.",
+        "path": "filings/bodies/085d5f3e8590b9aa.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The FY25/26 company-defined FCF was £153.1m versus dividends paid of £24.2m.",
+        "path": "filings/bodies/b42d620489ba2bfc.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The pension scheme was in surplus, at £501.8m at FY25/26 year-end and £473.4m at H1 FY26/27.",
+        "path": "filings/bodies/085d5f3e8590b9aa.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Four customers each represented more than 10% of FY revenue.",
+        "path": "filings/bodies/b42d620489ba2bfc.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The 7 December 2026 Openway Food Group RNS had no body in the supplied files, leaving consideration and leverage impact unknown.",
+        "path": "filings/filings_index.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 12,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b42d620489ba2bfc.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b42d620489ba2bfc.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/b42d620489ba2bfc.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/085d5f3e8590b9aa.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/085d5f3e8590b9aa.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/085d5f3e8590b9aa.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "e8648e771cc08cbd8bf37043eff28fc1e4fea2d1c1537a30827a1c2e9627adc5"
+}

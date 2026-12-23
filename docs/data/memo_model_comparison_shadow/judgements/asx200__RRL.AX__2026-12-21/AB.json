@@ -1,0 +1,332 @@
+{
+  "slug": "asx200__RRL.AX__2026-12-21",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "3b8faf45c761928e0b19382f5f779036c90ac7a2c74b2529d302099d1cc78e9e",
+    "files": 88,
+    "filing_bodies": 40
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"The cited filing figures are accurate and the memo explicitly flags that the screen FCF is unverified rather than presenting it as filing data.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b8b6519b17429d48.txt\",\n            \"quote\": \"Operating cash flow (statutory) $M 1,247\"\n          },\n          {\n            \"source\": \"filings/bodies/b8b6519b17429d48.txt\",\n            \"quote\": \"Finance costs down, with no debt drawn.\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Yahoo-only FCF (no TTM)\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It identifies meaningful risks but does not state a concrete threshold or event that would change the name to do-not-own.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"rising AISC, Vault exit and Yahoo-only FCF (no TTM) leave cyclical/strategic overlays on the strong-buy signal.\"\n          },\n          {\n            \"source\": \"filings/bodies/46e61d829d8b7275.txt\",\n            \"quote\": \"Group production was 83.0koz at AISC of $3,617/oz:\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Accumulate is consistent with strong FY26 earnings, cash generation, liquidity and no drawn debt, while the medium risk and stated caveats temper the recommendation. The 0.70 confidence is somewhat assertive given unverified TTM FCF.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b8b6519b17429d48.txt\",\n            \"quote\": \"Record Statutory NPAT for the period was $715M, up $461M1.\"\n          },\n          {\n            \"source\": \"filings/bodies/ac9922b68f09fad1.txt\",\n            \"quote\": \"$1.28 billion cash and bullion2 on hand at 30 September 2026.\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: accumulate\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 3,\n        \"reason\": \"It contains extensive, mostly accurate filing citations and appropriately notes the empty quarterly cash-flow data, but its dividend-coverage discussion conflates cash dividends paid with total dividends declared and includes some screening interpretation not directly evidenced by the cited filing.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b8b6519b17429d48.txt\",\n            \"quote\": \"Record FY26 fully franked dividends declared of 35cps for a 39% payout ratio delivering a 6.1% yield5.\"\n          },\n          {\n            \"source\": \"sources/screening_snapshot.json\",\n            \"quote\": \"\\\"ttm_cashflow_suppressed\\\":true\"\n          },\n          {\n            \"source\": \"filings/bodies/b8b6519b17429d48.txt\",\n            \"quote\": \"Fully franked final dividends of 20 cents per share declared (total $151M)\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It names cyclical, cost, tax, permitting and litigation risks, but still does not define a concrete do-not-own trigger or threshold.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Q1 AISC above FY27 guidance and gold cyclicality leave the 63-session relative view unproven.\"\n          },\n          {\n            \"source\": \"filings/bodies/46e61d829d8b7275.txt\",\n            \"quote\": \"Catch up tax payment of ~$220-240M in December quarter\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is broadly supported by earnings, cash flow and dividends, but the rationale relies on an imperfect dividend comparison, unverified TTM cash flow and an unquantified relative signal, making 0.70 confidence less well supported.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b8b6519b17429d48.txt\",\n            \"quote\": \"Gold production of 379,050 ounces at an AISC of $2,945/oz.\"\n          },\n          {\n            \"source\": \"filings/bodies/9b79a94c6c2fbf35.txt\",\n            \"quote\": \"Group production was 83.0koz at AISC of $3,617/oz:\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: accumulate\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"A\",\n  \"preference_reason\": \"Memo A is more concise and transparent about the unverified FCF limitation, while Memo B adds useful detail but introduces a confusing paid-versus-declared dividend comparison and unsupported relative-signal framing.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 statutory NPAT was $715M, up $461M.\",\n      \"path\": \"filings/bodies/b8b6519b17429d48.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Statutory operating cash flow was $1,247M.\",\n      \"path\": \"filings/bodies/b8b6519b17429d48.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"There was no debt drawn and finance costs were down.\",\n      \"path\": \"filings/bodies/b8b6519b17429d48.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"First-half NPAT was $322,752,000 versus $88,446,000 previously.\",\n      \"path\": \"filings/bodies/2fbd6c0b381a434e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"First-half AISC was $2,990 versus $2,659.\",\n      \"path\": \"filings/bodies/2fbd6c0b381a434e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Cash and bullion was $1.28 billion at 30 September 2026.\",\n      \"path\": \"filings/bodies/ac9922b68f09fad1.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Vault would not submit a counterproposal under its matching rights.\",\n      \"path\": \"filings/bodies/3c98df8fdb056636.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 FCF was $806.1m and quarterly cash flow was empty or TTM cash flow suppressed.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 fully franked dividends declared were 35cps with a 39% payout ratio.\",\n      \"path\": \"filings/bodies/b8b6519b17429d48.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Cash dividends paid were $151.5m while H1 and H2 declared dividends were $114m and $151m.\",\n      \"path\": \"financials_annual.json\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Q1 production was 83.0koz at AISC of $3,617/oz.\",\n      \"path\": \"filings/bodies/9b79a94c6c2fbf35.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The December-quarter catch-up tax payment was approximately $220m-$240m.\",\n      \"path\": \"filings/bodies/46e61d829d8b7275.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The Federal Court ruled the Section 10 declaration invalid while ministerial redetermination remained pending.\",\n      \"path\": \"filings/bodies/46e61d829d8b7275.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "The cited filing figures are accurate and the memo explicitly flags that the screen FCF is unverified rather than presenting it as filing data.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b8b6519b17429d48.txt",
+              "quote": "Operating cash flow (statutory) $M 1,247"
+            },
+            {
+              "source": "filings/bodies/b8b6519b17429d48.txt",
+              "quote": "Finance costs down, with no debt drawn."
+            },
+            {
+              "source": "memo",
+              "quote": "Yahoo-only FCF (no TTM)"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies meaningful risks but does not state a concrete threshold or event that would change the name to do-not-own.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "rising AISC, Vault exit and Yahoo-only FCF (no TTM) leave cyclical/strategic overlays on the strong-buy signal."
+            },
+            {
+              "source": "filings/bodies/46e61d829d8b7275.txt",
+              "quote": "Group production was 83.0koz at AISC of $3,617/oz:"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate is consistent with strong FY26 earnings, cash generation, liquidity and no drawn debt, while the medium risk and stated caveats temper the recommendation. The 0.70 confidence is somewhat assertive given unverified TTM FCF.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b8b6519b17429d48.txt",
+              "quote": "Record Statutory NPAT for the period was $715M, up $461M1."
+            },
+            {
+              "source": "filings/bodies/ac9922b68f09fad1.txt",
+              "quote": "$1.28 billion cash and bullion2 on hand at 30 September 2026."
+            },
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 3,
+          "reason": "It contains extensive, mostly accurate filing citations and appropriately notes the empty quarterly cash-flow data, but its dividend-coverage discussion conflates cash dividends paid with total dividends declared and includes some screening interpretation not directly evidenced by the cited filing.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b8b6519b17429d48.txt",
+              "quote": "Record FY26 fully franked dividends declared of 35cps for a 39% payout ratio delivering a 6.1% yield5."
+            },
+            {
+              "source": "sources/screening_snapshot.json",
+              "quote": "\"ttm_cashflow_suppressed\":true"
+            },
+            {
+              "source": "filings/bodies/b8b6519b17429d48.txt",
+              "quote": "Fully franked final dividends of 20 cents per share declared (total $151M)"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It names cyclical, cost, tax, permitting and litigation risks, but still does not define a concrete do-not-own trigger or threshold.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Q1 AISC above FY27 guidance and gold cyclicality leave the 63-session relative view unproven."
+            },
+            {
+              "source": "filings/bodies/46e61d829d8b7275.txt",
+              "quote": "Catch up tax payment of ~$220-240M in December quarter"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is broadly supported by earnings, cash flow and dividends, but the rationale relies on an imperfect dividend comparison, unverified TTM cash flow and an unquantified relative signal, making 0.70 confidence less well supported.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b8b6519b17429d48.txt",
+              "quote": "Gold production of 379,050 ounces at an AISC of $2,945/oz."
+            },
+            {
+              "source": "filings/bodies/9b79a94c6c2fbf35.txt",
+              "quote": "Group production was 83.0koz at AISC of $3,617/oz:"
+            },
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "Memo A is more concise and transparent about the unverified FCF limitation, while Memo B adds useful detail but introduces a confusing paid-versus-declared dividend comparison and unsupported relative-signal framing.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 statutory NPAT was $715M, up $461M.",
+        "path": "filings/bodies/b8b6519b17429d48.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Statutory operating cash flow was $1,247M.",
+        "path": "filings/bodies/b8b6519b17429d48.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "There was no debt drawn and finance costs were down.",
+        "path": "filings/bodies/b8b6519b17429d48.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "First-half NPAT was $322,752,000 versus $88,446,000 previously.",
+        "path": "filings/bodies/2fbd6c0b381a434e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "First-half AISC was $2,990 versus $2,659.",
+        "path": "filings/bodies/2fbd6c0b381a434e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Cash and bullion was $1.28 billion at 30 September 2026.",
+        "path": "filings/bodies/ac9922b68f09fad1.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Vault would not submit a counterproposal under its matching rights.",
+        "path": "filings/bodies/3c98df8fdb056636.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 FCF was $806.1m and quarterly cash flow was empty or TTM cash flow suppressed.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 fully franked dividends declared were 35cps with a 39% payout ratio.",
+        "path": "filings/bodies/b8b6519b17429d48.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Cash dividends paid were $151.5m while H1 and H2 declared dividends were $114m and $151m.",
+        "path": "financials_annual.json",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "Q1 production was 83.0koz at AISC of $3,617/oz.",
+        "path": "filings/bodies/9b79a94c6c2fbf35.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The December-quarter catch-up tax payment was approximately $220m-$240m.",
+        "path": "filings/bodies/46e61d829d8b7275.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The Federal Court ruled the Section 10 declaration invalid while ministerial redetermination remained pending.",
+        "path": "filings/bodies/46e61d829d8b7275.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 16,
+    "found": 15,
+    "found_rate": 0.938,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b8b6519b17429d48.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b8b6519b17429d48.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/46e61d829d8b7275.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/b8b6519b17429d48.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/ac9922b68f09fad1.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/b8b6519b17429d48.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "sources/screening_snapshot.json",
+        "resolves": false,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/b8b6519b17429d48.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/46e61d829d8b7275.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/b8b6519b17429d48.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/9b79a94c6c2fbf35.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "ccb8c98f40f9fdd33bf72bc9abcf8dc91931086deed107c1ddfd7fa15ebb8b55"
+}

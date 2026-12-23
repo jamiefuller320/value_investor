@@ -1,0 +1,288 @@
+{
+  "slug": "asx200__PLS.AX__2026-12-10",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-10",
+  "inputs": {
+    "sha256": "d22319785da452cebca21d0dba087a3914f12cbd1eb14c295f5ccffa09fb73e8",
+    "files": 35,
+    "filing_bodies": 23
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 3,\n        \"reason\": \"Most filing-based figures and citations are accurate, but claims about the screen's aligned P/E, adjusted signal, dividend-model failures, and the absence of an interim cut are not established by the supplied files.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b830a4c9aebe5908.txt\",\n            \"quote\": \"Revenue $M 1,934 769 152\"\n          },\n          {\n            \"source\": \"filings/bodies/b830a4c9aebe5908.txt\",\n            \"quote\": \"Cash margin from operations $M 1,357 192 608\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It identifies meaningful risks—cyclicality, falling realised prices, leverage and major expansion spending—but does not specify a concrete threshold or condition that would make the stock do-not-own.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"unverified TTM FCF, a 14% Sep-Q realised-price fall and ~A$2.5bn P2000/infra spend mark peak-cycle FCF-yield\"\n          },\n          {\n            \"source\": \"filings/bodies/c09f130d76138950.txt\",\n            \"quote\": \"Capital expenditure\\n~A$1.9B\\nP2000 Project capex\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Caution is reasonably consistent with the documented price decline, unverified TTM cash flow and large committed investment, but the 0.66 confidence is not explicitly derived and the memo does not establish a clear entry-blocking conclusion.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: caution\"\n          },\n          {\n            \"source\": \"filings/bodies/c09f130d76138950.txt\",\n            \"quote\": \"Realised price US$/t 1,8091 2,1072 (14)\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 3,\n        \"reason\": \"It is well organized and most financial and filing claims are supported, but the asserted adjusted_signal, model-family results and screen reconciliation are not present in the supplied source files.\",\n        \"quotes\": [\n          {\n            \"source\": \"sources/screening_snapshot.json\",\n            \"quote\": \"\\\"signal\\\":\\\"buy\\\"\"\n          },\n          {\n            \"source\": \"sources/screening_snapshot.json\",\n            \"quote\": \"\\\"ttm_cashflow_suppressed\\\":true\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It describes cyclical weakness, leverage and growth-capital risks, but gives no concrete failure condition or do-not-own trigger.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Oct-2026 lithium weakness leaves cyclical tension versus the buy signal\"\n          },\n          {\n            \"source\": \"filings/bodies/b230ba834c164c49.txt\",\n            \"quote\": \"PLS Group has halved in four months as lithium’s comeback unravels\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is supported by the FY26 recovery and the supplied buy signal, but it is only moderately justified because the memo also highlights unverified FCF and material cyclical weakness without resolving how those risks fit a buy decision.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: accumulate\"\n          },\n          {\n            \"source\": \"filings/bodies/b830a4c9aebe5908.txt\",\n            \"quote\": \"Statutory net profit after tax of $526M reflects strong earnings\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"A\",\n  \"preference_reason\": \"A is preferable because it presents a more explicit downside case, including the realised-price decline and quantified P2000/infrastructure spending, and its cautious verdict better reflects those risks than B's accumulate verdict.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 revenue was $1,934m.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 NPAT was $526m.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 cash margin from operations was $1,357m.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Yahoo FY26 FCF was approximately $1.02bn and quarterly cash flow was empty.\",\n      \"path\": \"financials_annual.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"September-quarter realised price fell 14%.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"P2000 capital was approximately A$1.9bn and infrastructure spending was A$600–650m.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The screen P/E uses aligned NPAT and adjusted_signal remains buy.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The raw screen signal is buy.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"TTM cash flow is unverified because quarterly cash flow is empty.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY25 cash margin after mine development and sustaining capex was $28m.\",\n      \"path\": \"filings/bodies/928ce56ce0b52368.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 dividend payout was approximately 22% of adjusted FCF.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"PLS had halved in four months amid lithium weakness.\",\n      \"path\": \"filings/bodies/b230ba834c164c49.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Adjusted_signal was also buy and dividend-family screens failed.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": false\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 3,
+          "reason": "Most filing-based figures and citations are accurate, but claims about the screen's aligned P/E, adjusted signal, dividend-model failures, and the absence of an interim cut are not established by the supplied files.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b830a4c9aebe5908.txt",
+              "quote": "Revenue $M 1,934 769 152"
+            },
+            {
+              "source": "filings/bodies/b830a4c9aebe5908.txt",
+              "quote": "Cash margin from operations $M 1,357 192 608"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies meaningful risks—cyclicality, falling realised prices, leverage and major expansion spending—but does not specify a concrete threshold or condition that would make the stock do-not-own.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "unverified TTM FCF, a 14% Sep-Q realised-price fall and ~A$2.5bn P2000/infra spend mark peak-cycle FCF-yield"
+            },
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Capital expenditure\n~A$1.9B\nP2000 Project capex"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Caution is reasonably consistent with the documented price decline, unverified TTM cash flow and large committed investment, but the 0.66 confidence is not explicitly derived and the memo does not establish a clear entry-blocking conclusion.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: caution"
+            },
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Realised price US$/t 1,8091 2,1072 (14)"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 3,
+          "reason": "It is well organized and most financial and filing claims are supported, but the asserted adjusted_signal, model-family results and screen reconciliation are not present in the supplied source files.",
+          "quotes": [
+            {
+              "source": "sources/screening_snapshot.json",
+              "quote": "\"signal\":\"buy\""
+            },
+            {
+              "source": "sources/screening_snapshot.json",
+              "quote": "\"ttm_cashflow_suppressed\":true"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It describes cyclical weakness, leverage and growth-capital risks, but gives no concrete failure condition or do-not-own trigger.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Oct-2026 lithium weakness leaves cyclical tension versus the buy signal"
+            },
+            {
+              "source": "filings/bodies/b230ba834c164c49.txt",
+              "quote": "PLS Group has halved in four months as lithium’s comeback unravels"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is supported by the FY26 recovery and the supplied buy signal, but it is only moderately justified because the memo also highlights unverified FCF and material cyclical weakness without resolving how those risks fit a buy decision.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "filings/bodies/b830a4c9aebe5908.txt",
+              "quote": "Statutory net profit after tax of $526M reflects strong earnings"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "A is preferable because it presents a more explicit downside case, including the realised-price decline and quantified P2000/infrastructure spending, and its cautious verdict better reflects those risks than B's accumulate verdict.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 revenue was $1,934m.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY26 NPAT was $526m.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY26 cash margin from operations was $1,357m.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Yahoo FY26 FCF was approximately $1.02bn and quarterly cash flow was empty.",
+        "path": "financials_annual.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "September-quarter realised price fell 14%.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "P2000 capital was approximately A$1.9bn and infrastructure spending was A$600–650m.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The screen P/E uses aligned NPAT and adjusted_signal remains buy.",
+        "path": "screening_snapshot.json",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "The raw screen signal is buy.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "TTM cash flow is unverified because quarterly cash flow is empty.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY25 cash margin after mine development and sustaining capex was $28m.",
+        "path": "filings/bodies/928ce56ce0b52368.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 dividend payout was approximately 22% of adjusted FCF.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "PLS had halved in four months amid lithium weakness.",
+        "path": "filings/bodies/b230ba834c164c49.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Adjusted_signal was also buy and dividend-family screens failed.",
+        "path": "screening_snapshot.json",
+        "supported": false
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 10,
+    "found_rate": 0.833,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b830a4c9aebe5908.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b830a4c9aebe5908.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "sources/screening_snapshot.json",
+        "resolves": false,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "sources/screening_snapshot.json",
+        "resolves": false,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/b230ba834c164c49.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/b830a4c9aebe5908.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "ff3249f1a8c4458e9437843aea25a8851cb1e158d6f780799fdd90902d9d2029"
+}

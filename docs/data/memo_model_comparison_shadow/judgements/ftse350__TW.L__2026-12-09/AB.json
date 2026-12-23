@@ -1,0 +1,227 @@
+{
+  "slug": "ftse350__TW.L__2026-12-09",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-09",
+  "inputs": {
+    "sha256": "f2e2fceee28d73f7e267e7c2e23df4bea2858cbe442c54e8cf56ffb4003de86f",
+    "files": 101,
+    "filing_bodies": 12,
+    "restored_from": "771d4c5556543e80f7a22b5b292e0f3372cfc59e"
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"Claims are closely tied to the supplied filing, annual financials, screening snapshot and filings index, with clear separation between statutory and screen FCF.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/d12cd0d12bc70477.txt\",\n            \"quote\": \"Basic earnings per share pence 2.8 6.2 (54.8)%\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It identifies several concrete risks and unresolved overlays, but does not explicitly define a future threshold or event that would make TW.L a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"2026 cladding cash and H1 net-cash guide leave the screen’s hold overlay (FCF-basis mismatch vs TTM, 0.38× statutory cover, missing interim RNS) unresolved.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Caution is consistent with the earnings collapse, dividend reduction, weak statutory FCF cover and forward profit/net-cash guidance, although the memo does not explicitly explain why caution still permits entry.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: caution\"\n          },\n          {\n            \"source\": \"filings/bodies/d12cd0d12bc70477.txt\",\n            \"quote\": \"Therefore, we expect 2026 adjusted operating profit to be around £400 million\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"The memo reconciles its key figures to the supplied annual financials, screening snapshot and filings index, and explicitly flags the FCF definition mismatch instead of presenting the figures as directly comparable.\",\n        \"quotes\": [\n          {\n            \"source\": \"financials_annual.json\",\n            \"quote\": \"\\\"Free Cash Flow\\\":126500000.0\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It lists important risks and overlays but does not state a concrete do-not-own trigger, threshold or decision rule.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"open overlays: FCF definition gap, sub-1.0× statutory FCF/dividend cover, earnings decline, zero interim RNS bodies for H1 2026.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is supported by cheapness and net cash, but the relatively positive verdict and 0.68 confidence are weakened by sharply lower statutory EPS, sub-1.0× statutory FCF cover and the memo's own adjusted hold signal.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: accumulate\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Raw signal **buy**; **adjusted_signal hold**\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"A\",\n  \"preference_reason\": \"A is preferable because it presents the same evidence with a more cautious verdict and clearer emphasis on the unresolved cash-flow, regulatory and forward-liquidity risks.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 basic EPS fell from 6.2p to 2.8p, a 54.8% decline.\",\n      \"path\": \"filings/bodies/d12cd0d12bc70477.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 ordinary DPS fell 19.5%, from 9.46p to 7.62p.\",\n      \"path\": \"filings/bodies/d12cd0d12bc70477.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 statutory FCF was £126.5m and dividend cover was approximately 0.38x.\",\n      \"path\": \"financials_annual.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Screen TTM FCF was approximately £276.8m.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"2026 adjusted operating profit was guided at approximately £400m and half-year net cash at approximately £0m-£50m.\",\n      \"path\": \"filings/bodies/d12cd0d12bc70477.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"There were no interim or trading-update RNS bodies in the supplied corpus.\",\n      \"path\": \"filings/filings_index.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The filing-aligned 2025 FCF was approximately £126.5m.\",\n      \"path\": \"financials_annual.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The screen TTM FCF was approximately £276.8m and remained unreconciled.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"High Dividend Yield and Dividend Growth models failed because of the unresolved FCF basis and earnings decline.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The filings corpus contained no interim RNS for H1 2026.\",\n      \"path\": \"filings/filings_index.json\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 5,
+          "reason": "Claims are closely tied to the supplied filing, annual financials, screening snapshot and filings index, with clear separation between statutory and screen FCF.",
+          "quotes": [
+            {
+              "source": "filings/bodies/d12cd0d12bc70477.txt",
+              "quote": "Basic earnings per share pence 2.8 6.2 (54.8)%"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It identifies several concrete risks and unresolved overlays, but does not explicitly define a future threshold or event that would make TW.L a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "2026 cladding cash and H1 net-cash guide leave the screen’s hold overlay (FCF-basis mismatch vs TTM, 0.38× statutory cover, missing interim RNS) unresolved."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Caution is consistent with the earnings collapse, dividend reduction, weak statutory FCF cover and forward profit/net-cash guidance, although the memo does not explicitly explain why caution still permits entry.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: caution"
+            },
+            {
+              "source": "filings/bodies/d12cd0d12bc70477.txt",
+              "quote": "Therefore, we expect 2026 adjusted operating profit to be around £400 million"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "The memo reconciles its key figures to the supplied annual financials, screening snapshot and filings index, and explicitly flags the FCF definition mismatch instead of presenting the figures as directly comparable.",
+          "quotes": [
+            {
+              "source": "financials_annual.json",
+              "quote": "\"Free Cash Flow\":126500000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It lists important risks and overlays but does not state a concrete do-not-own trigger, threshold or decision rule.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "open overlays: FCF definition gap, sub-1.0× statutory FCF/dividend cover, earnings decline, zero interim RNS bodies for H1 2026."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is supported by cheapness and net cash, but the relatively positive verdict and 0.68 confidence are weakened by sharply lower statutory EPS, sub-1.0× statutory FCF cover and the memo's own adjusted hold signal.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "memo",
+              "quote": "Raw signal **buy**; **adjusted_signal hold**"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "A is preferable because it presents the same evidence with a more cautious verdict and clearer emphasis on the unresolved cash-flow, regulatory and forward-liquidity risks.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2025 basic EPS fell from 6.2p to 2.8p, a 54.8% decline.",
+        "path": "filings/bodies/d12cd0d12bc70477.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 ordinary DPS fell 19.5%, from 9.46p to 7.62p.",
+        "path": "filings/bodies/d12cd0d12bc70477.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 statutory FCF was £126.5m and dividend cover was approximately 0.38x.",
+        "path": "financials_annual.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Screen TTM FCF was approximately £276.8m.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "2026 adjusted operating profit was guided at approximately £400m and half-year net cash at approximately £0m-£50m.",
+        "path": "filings/bodies/d12cd0d12bc70477.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "There were no interim or trading-update RNS bodies in the supplied corpus.",
+        "path": "filings/filings_index.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The filing-aligned 2025 FCF was approximately £126.5m.",
+        "path": "financials_annual.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The screen TTM FCF was approximately £276.8m and remained unreconciled.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "High Dividend Yield and Dividend Growth models failed because of the unresolved FCF basis and earnings decline.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The filings corpus contained no interim RNS for H1 2026.",
+        "path": "filings/filings_index.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 8,
+    "found": 8,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/d12cd0d12bc70477.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/d12cd0d12bc70477.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "financials_annual.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "1b9997a0af3cc6fd16144ede55775fc9fd309a19b5b6ccff488170fa10e452d2"
+}

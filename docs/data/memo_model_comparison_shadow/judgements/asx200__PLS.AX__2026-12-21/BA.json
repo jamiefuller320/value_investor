@@ -1,0 +1,278 @@
+{
+  "slug": "asx200__PLS.AX__2026-12-21",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "d22319785da452cebca21d0dba087a3914f12cbd1eb14c295f5ccffa09fb73e8",
+    "files": 35,
+    "filing_bodies": 23
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 3,\n        \"reason\": \"A cites many relevant filings, but it overstates or infers several points: the cited sources support A$1.9bn P2000 capex plus A$600–650m infrastructure, not sanctioned A$2.7bn growth capex, and the leverage conclusion is not directly demonstrated.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n            \"quote\": \"The P2000 FS supports investment of approximately A$1.9 billion (B) in P2000\"\n          },\n          {\n            \"source\": \"filings/bodies/587c676f5bdb7f9f.txt\",\n            \"quote\": \"Approximately A$600–650M investment in enhanced infrastructure at Pilgangoora\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"A identifies cyclical pricing, capex and financing risks but does not state a concrete condition that would make PLS a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"a lithium downcycle and sanctioned ~A$2.7bn growth capex weaken the buy case near term\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Caution and moderate confidence are broadly consistent with the cited operational, pricing and investment risks, but the rationale contains the unsupported capex figure and does not reconcile why a high-risk underperform call still permits entry under the stated strategy rule.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: caution\"\n          },\n          {\n            \"source\": \"filings/bodies/c09f130d76138950.txt\",\n            \"quote\": \"Revenue of $563M was 24% lower, reflecting a lower average estimated realised price\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"B is well grounded in the supplied filings and correctly flags the empty quarterly cash-flow data, provisional pricing adjustments, debt issuance and project FID. Its secondary-market context is clearly identified, though some filing quotes are truncated and the FCF remains unverified.\",\n        \"quotes\": [\n          {\n            \"source\": \"screening_snapshot.json\",\n            \"quote\": \"Yahoo `quarterly_cashflow` in `financials_annual.json` is empty — treat screen TTM FCF as unverified\"\n          },\n          {\n            \"source\": \"filings/bodies/c09f130d76138950.txt\",\n            \"quote\": \"Includes negative provisional pricing adjustments of A$69M as at 30 September 2026\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"B names pricing pressure, leverage and sector stress, but it does not define a specific trigger or threshold that would convert the thesis into do-not-own.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"while Sep-Q FY27 pricing/provisional adjustments and sector stress weaken the buy case\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"The caution verdict and 0.62 confidence appropriately reflect a recovery year with unverified screen FCF, adverse provisional pricing and substantial growth commitments. The reasoning is more internally consistent than A, although it still does not explicitly address the strategy's entry-blocking rule.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b230ba834c164c49.txt\",\n            \"quote\": \"PLS Group has halved in four months as lithium’s comeback unravels, with an EU-China deal, returning supply and 2027 demand jitters to blame\"\n          },\n          {\n            \"source\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n            \"quote\": \"PLS Group Limited (ASX: PLS) (PLS or the Company) is pleased to announce that it has taken a positive final investment decision (FID) for the P2000 Project\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is more accurate and disciplined: it explicitly treats the Yahoo FCF as unverified, incorporates the quantified provisional pricing adjustment, and separates secondary-market context from filing evidence. A contains the materially unsupported description of approximately A$2.7bn of sanctioned growth capex.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 final dividend was approximately A$161m and represented about 22% of adjusted free cash flow.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"H1 FY26 had no interim dividend because management prioritised balance-sheet strength and flexibility.\",\n      \"path\": \"filings/bodies/c664bba741782680.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY25 cash reduced by A$652m, primarily due to A$653m of cash capex.\",\n      \"path\": \"filings/bodies/928ce56ce0b52368.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The screen's A$1.02bn FCF is unverified because quarterly cash flow data is empty.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"P2000 involved approximately A$1.9bn of investment and first production from September quarter CY29.\",\n      \"path\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Enhanced infrastructure requires approximately A$600–650m through FY29.\",\n      \"path\": \"filings/bodies/587c676f5bdb7f9f.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The September FY27 quarter had A$563m revenue, 24% lower due partly to lower realised pricing.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"PLS had a second US$700m 8% senior unsecured bond issue due 2032.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"PLS sanctioned approximately A$2.7bn of growth capex.\",\n      \"path\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 underlying EBITDA was A$1.137bn with a 59% margin.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY25 had no final dividend, unlike FY26.\",\n      \"path\": \"filings/bodies/928ce56ce0b52368.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"September FY27 included A$69m of negative provisional pricing adjustments, estimated at A$88m later.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The US$700m 8% senior unsecured notes were due 2032.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"PLS took a positive FID for the P2000 project.\",\n      \"path\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Sector stress included PLS halving as lithium's comeback unravelled.\",\n      \"path\": \"filings/bodies/b230ba834c164c49.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 3,
+          "reason": "A cites many relevant filings, but it overstates or infers several points: the cited sources support A$1.9bn P2000 capex plus A$600–650m infrastructure, not sanctioned A$2.7bn growth capex, and the leverage conclusion is not directly demonstrated.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ea1b43c0732c2a00.txt",
+              "quote": "The P2000 FS supports investment of approximately A$1.9 billion (B) in P2000"
+            },
+            {
+              "source": "filings/bodies/587c676f5bdb7f9f.txt",
+              "quote": "Approximately A$600–650M investment in enhanced infrastructure at Pilgangoora"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "A identifies cyclical pricing, capex and financing risks but does not state a concrete condition that would make PLS a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "a lithium downcycle and sanctioned ~A$2.7bn growth capex weaken the buy case near term"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Caution and moderate confidence are broadly consistent with the cited operational, pricing and investment risks, but the rationale contains the unsupported capex figure and does not reconcile why a high-risk underperform call still permits entry under the stated strategy rule.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: caution"
+            },
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Revenue of $563M was 24% lower, reflecting a lower average estimated realised price"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "B is well grounded in the supplied filings and correctly flags the empty quarterly cash-flow data, provisional pricing adjustments, debt issuance and project FID. Its secondary-market context is clearly identified, though some filing quotes are truncated and the FCF remains unverified.",
+          "quotes": [
+            {
+              "source": "screening_snapshot.json",
+              "quote": "Yahoo `quarterly_cashflow` in `financials_annual.json` is empty — treat screen TTM FCF as unverified"
+            },
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Includes negative provisional pricing adjustments of A$69M as at 30 September 2026"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "B names pricing pressure, leverage and sector stress, but it does not define a specific trigger or threshold that would convert the thesis into do-not-own.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "while Sep-Q FY27 pricing/provisional adjustments and sector stress weaken the buy case"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The caution verdict and 0.62 confidence appropriately reflect a recovery year with unverified screen FCF, adverse provisional pricing and substantial growth commitments. The reasoning is more internally consistent than A, although it still does not explicitly address the strategy's entry-blocking rule.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b230ba834c164c49.txt",
+              "quote": "PLS Group has halved in four months as lithium’s comeback unravels, with an EU-China deal, returning supply and 2027 demand jitters to blame"
+            },
+            {
+              "source": "filings/bodies/ea1b43c0732c2a00.txt",
+              "quote": "PLS Group Limited (ASX: PLS) (PLS or the Company) is pleased to announce that it has taken a positive final investment decision (FID) for the P2000 Project"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is more accurate and disciplined: it explicitly treats the Yahoo FCF as unverified, incorporates the quantified provisional pricing adjustment, and separates secondary-market context from filing evidence. A contains the materially unsupported description of approximately A$2.7bn of sanctioned growth capex.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 final dividend was approximately A$161m and represented about 22% of adjusted free cash flow.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "H1 FY26 had no interim dividend because management prioritised balance-sheet strength and flexibility.",
+        "path": "filings/bodies/c664bba741782680.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY25 cash reduced by A$652m, primarily due to A$653m of cash capex.",
+        "path": "filings/bodies/928ce56ce0b52368.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The screen's A$1.02bn FCF is unverified because quarterly cash flow data is empty.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "P2000 involved approximately A$1.9bn of investment and first production from September quarter CY29.",
+        "path": "filings/bodies/ea1b43c0732c2a00.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Enhanced infrastructure requires approximately A$600–650m through FY29.",
+        "path": "filings/bodies/587c676f5bdb7f9f.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The September FY27 quarter had A$563m revenue, 24% lower due partly to lower realised pricing.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "PLS had a second US$700m 8% senior unsecured bond issue due 2032.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "PLS sanctioned approximately A$2.7bn of growth capex.",
+        "path": "filings/bodies/ea1b43c0732c2a00.txt",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 underlying EBITDA was A$1.137bn with a 59% margin.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY25 had no final dividend, unlike FY26.",
+        "path": "filings/bodies/928ce56ce0b52368.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "September FY27 included A$69m of negative provisional pricing adjustments, estimated at A$88m later.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The US$700m 8% senior unsecured notes were due 2032.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "PLS took a positive FID for the P2000 project.",
+        "path": "filings/bodies/ea1b43c0732c2a00.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Sector stress included PLS halving as lithium's comeback unravelled.",
+        "path": "filings/bodies/b230ba834c164c49.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 10,
+    "found": 10,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/ea1b43c0732c2a00.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/587c676f5bdb7f9f.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/b230ba834c164c49.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/ea1b43c0732c2a00.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "6c53816477036f3a1314fc6c8edc39c0341f6e057f176682ada59ad9411f580a"
+}
