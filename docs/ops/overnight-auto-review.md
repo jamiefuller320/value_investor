@@ -2,7 +2,8 @@
 
 Scheduled pass **before ~04:00 Europe/London** that collates overnight GitHub Actions
 activity and open ops-monitor warnings into one **morning digest** on the Daily hub.
-Rectification authority is phased in via separate PRs; **PR1 is observe-only**.
+**PR2** enables **T0** reruns only (existing playbooks + push-race link + one
+`live_network` nightly rerun/night). T1/T2 and the 02:45 schedule land in PR3–PR4.
 
 Owner decisions (2026-12-23): `allow_meta_narrow_fix=true`, **2** auto-merges/night (PR3),
 **02:45 UTC** schedule (PR4), one `live_network` nightly rerun then hub (PR2), push-race → T0
@@ -32,7 +33,16 @@ Owner decisions (2026-12-23): `allow_meta_narrow_fix=true`, **2** auto-merges/ni
 | Runbook | This doc (linked from [ops-monitor.md](ops-monitor.md)) |
 | Daily hub | `morning_digest.json` → Status strip **Overnight** row in `daily_hub_attention` |
 
-Lane: **observe-only** in PR1 (`mode=observe_only`). `auto_fixable=false` on the finding.
+Lane: `mode=observe_only` or `mode=t0_rectify` after T0 actions. Finding stays
+`auto_fixable=false`. Audit: `docs/data/overnight_review_actions.json`.
+
+### T0 (PR2)
+
+| Source | Action |
+|--------|--------|
+| Snapshot row `suggested_tier=T0` | `choose_playbook` → `gh run rerun --failed` |
+| Ops finding **Scheduled run lost to push race** | Rerun failed ingest (etc.) runs whose logs match push-race signatures |
+| `ci-main-nightly.yml` `live_network`-only pytest | One rerun per Europe/London date; repeat failures → hub (PR3) |
 
 ## Classifier
 

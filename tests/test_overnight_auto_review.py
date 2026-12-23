@@ -6,9 +6,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from value_investor.ops_monitor import OpsFinding
+from value_investor.ops_monitor import PUSH_RACE_TITLE, OpsFinding
 from value_investor.overnight_auto_review import (
     FINDING_TITLE,
+    MODE_T0_ENABLED,
+    apply_t0_rectification,
     build_morning_digest,
     classify_run_row,
     overnight_finding_from_digest,
@@ -123,3 +125,57 @@ def test_build_morning_digest_uses_findings_list(tmp_path: Path):
     ]
     digest = build_morning_digest(snapshot=snapshot, data_dir=tmp_path, findings=findings)
     assert digest["sections"]["ops_warns"]["open_count"] == 1
+
+
+def test_apply_t0_push_race_link(tmp_path: Path, monkeypatch):
+    calls: list[str] = []
+
+    def fake_rerun(run_id: str | int) -> dict[str, object]:
+        calls.append(str(run_id))
+        return {"returncode": 0, "argv": []}
+
+    monkeypatch.setattr("value_investor.overnight_auto_review._rerun_failed_run", fake_rerun)
+    snapshot = {
+        "local_date": "2026-12-23",
+        "runs": [
+            {
+                "conclusion": "failure",
+                "run_id": 99,
+                "workflow_file": "ingest-loop.yml",
+                "suggested_tier": "T3",
+                "log_excerpt": "Failed to push ingest artifacts after 2 attempts while main moved",
+            }
+        ],
+    }
+    findings = [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title=PUSH_RACE_TITLE,
+            summary="push race",
+            auto_fixable=False,
+        )
+    ]
+    applied = apply_t0_rectification(snapshot, data_dir=tmp_path, findings=findings)
+    assert len(applied) == 1
+    assert calls == ["99"]
+
+
+def test_run_overnight_t0_mode(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review.build_overnight_gha_snapshot",
+        lambda **_: {
+            "generated_at": "2026-12-23T02:45:00Z",
+            "local_date": "2026-12-23",
+            "timezone": "Europe/London",
+            "window_start_utc": "2026-12-22T18:00:00Z",
+            "summary": {"failure_runs": 0, "runs_in_window": 0, "scheduled_runs": 0},
+            "runs": [],
+        },
+    )
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review.apply_t0_rectification",
+        lambda *a, **k: [{"playbook": "rerun_transient"}],
+    )
+    _, digest, _ = run_overnight_auto_review(data_dir=tmp_path, apply_actions=True)
+    assert digest["mode"] == MODE_T0_ENABLED
