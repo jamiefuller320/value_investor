@@ -29,6 +29,8 @@ from value_investor.strategy_book_regime_wait_shadow import (
 from value_investor.strategy_book_rules import GATE_LOG_NAME, forward_start_date
 from value_investor.strategy_book_signals import repo_paths
 
+pytestmark = pytest.mark.committed_data
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MAIN_OBSERVE_AT_PIN = (
     Path(__file__).resolve().parent / "fixtures" / "strategy_book_observe_at_forward_walk_pin.py"

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from value_investor.data_library import empty_manifest, save_manifest
 from value_investor.storage import write_json
 from value_investor.t212_coverage import (
