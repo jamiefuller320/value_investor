@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 from value_investor.ops_monitor import PUSH_RACE_TITLE, OpsFinding
 from value_investor.overnight_auto_review import (
+    ACTIONS_FILENAME,
     FINDING_TITLE,
     MODE_T0_ENABLED,
     apply_t0_rectification,
@@ -16,7 +17,9 @@ from value_investor.overnight_auto_review import (
     overnight_finding_from_digest,
     overnight_window_start,
     run_overnight_auto_review,
+    workflow_t0_rerun_allowed,
 )
+from value_investor.storage import write_json
 
 
 def test_overnight_window_start_before_evening_same_day():
@@ -125,6 +128,148 @@ def test_build_morning_digest_uses_findings_list(tmp_path: Path):
     ]
     digest = build_morning_digest(snapshot=snapshot, data_dir=tmp_path, findings=findings)
     assert digest["sections"]["ops_warns"]["open_count"] == 1
+
+
+def test_workflow_t0_rerun_denies_strategy_workflow():
+    assert workflow_t0_rerun_allowed("strategy-book-forward.yml") is False
+    assert workflow_t0_rerun_allowed("paper-auto.yml") is False
+    assert workflow_t0_rerun_allowed("ingest-loop.yml") is True
+
+
+def test_apply_t0_never_reruns_strategy_workflow(tmp_path: Path, monkeypatch):
+    calls: list[str] = []
+
+    def fake_rerun(run_id: str | int) -> dict[str, object]:
+        calls.append(str(run_id))
+        return {"returncode": 0, "argv": []}
+
+    monkeypatch.setattr("value_investor.overnight_auto_review._rerun_failed_run", fake_rerun)
+    snapshot = {
+        "local_date": "2026-12-23",
+        "runs": [
+            {
+                "conclusion": "failure",
+                "run_id": 1,
+                "workflow_file": "strategy-book-forward.yml",
+                "suggested_tier": "T0",
+                "log_excerpt": "timeout",
+            }
+        ],
+    }
+    applied = apply_t0_rectification(snapshot, data_dir=tmp_path)
+    assert applied == []
+    assert calls == []
+
+
+def test_apply_t0_skips_run_id_already_in_overnight_actions(tmp_path: Path, monkeypatch):
+    calls: list[str] = []
+
+    def fake_rerun(run_id: str | int) -> dict[str, object]:
+        calls.append(str(run_id))
+        return {"returncode": 0, "argv": []}
+
+    monkeypatch.setattr("value_investor.overnight_auto_review._rerun_failed_run", fake_rerun)
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    write_json(
+        data_dir / ACTIONS_FILENAME,
+        {"entries": [{"run_id": "42", "tier": "T0", "playbook": "rerun_transient"}]},
+    )
+    snapshot = {
+        "local_date": "2026-12-23",
+        "runs": [
+            {
+                "conclusion": "failure",
+                "run_id": 42,
+                "workflow_file": "ingest-loop.yml",
+                "suggested_tier": "T0",
+                "log_excerpt": "error",
+            }
+        ],
+    }
+    applied = apply_t0_rectification(snapshot, data_dir=data_dir)
+    assert applied == []
+    assert calls == []
+
+
+def test_apply_t0_skips_run_id_in_self_heal_log(tmp_path: Path, monkeypatch):
+    calls: list[str] = []
+
+    def fake_rerun(run_id: str | int) -> dict[str, object]:
+        calls.append(str(run_id))
+        return {"returncode": 0, "argv": []}
+
+    monkeypatch.setattr("value_investor.overnight_auto_review._rerun_failed_run", fake_rerun)
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    write_json(
+        data_dir / "self_heal_log.json",
+        {
+            "schema_version": 1,
+            "entries": [{"run_id": "77", "signature": "sig", "action": "playbook"}],
+        },
+    )
+    snapshot = {
+        "local_date": "2026-12-23",
+        "runs": [
+            {
+                "conclusion": "failure",
+                "run_id": 77,
+                "workflow_file": "ingest-loop.yml",
+                "suggested_tier": "T0",
+                "log_excerpt": "Process completed with exit code 1",
+            }
+        ],
+    }
+    applied = apply_t0_rectification(snapshot, data_dir=data_dir)
+    assert applied == []
+    assert calls == []
+
+
+def test_apply_t0_respects_playbook_signature_cap(tmp_path: Path, monkeypatch):
+    from datetime import UTC, datetime
+
+    from value_investor.data_self_heal import build_signature
+
+    calls: list[str] = []
+
+    def fake_rerun(run_id: str | int) -> dict[str, object]:
+        calls.append(str(run_id))
+        return {"returncode": 0, "argv": []}
+
+    monkeypatch.setattr("value_investor.overnight_auto_review._rerun_failed_run", fake_rerun)
+    log_text = "Process completed with exit code 1"
+    sig = build_signature("ingest-loop.yml", log_text)
+    now = datetime(2026, 12, 23, 2, 45, tzinfo=UTC)
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    cap_entries = []
+    for _ in range(2):
+        cap_entries.append(
+            {
+                "signature": sig["signature"],
+                "action": "playbook",
+                "playbook": "rerun_transient",
+                "at": now.isoformat().replace("+00:00", "Z"),
+                "workflow_file": "ingest-loop.yml",
+            }
+        )
+    write_json(data_dir / "self_heal_log.json", {"schema_version": 1, "entries": cap_entries})
+    snapshot = {
+        "local_date": "2026-12-23",
+        "runs": [
+            {
+                "conclusion": "failure",
+                "run_id": 88,
+                "workflow_file": "ingest-loop.yml",
+                "suggested_tier": "T0",
+                "log_excerpt": log_text,
+            }
+        ],
+    }
+    applied = apply_t0_rectification(snapshot, data_dir=data_dir, now=now)
+    assert applied == []
+    assert calls == []
 
 
 def test_apply_t0_push_race_link(tmp_path: Path, monkeypatch):

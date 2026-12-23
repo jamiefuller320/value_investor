@@ -40,9 +40,13 @@ Lane: `mode=observe_only` or `mode=t0_rectify` after T0 actions. Finding stays
 
 | Source | Action |
 |--------|--------|
-| Snapshot row `suggested_tier=T0` | `choose_playbook` → `gh run rerun --failed` |
+| Snapshot row `suggested_tier=T0` | `choose_playbook` → `gh run rerun --failed` (data/meta workflows only) |
 | Ops finding **Scheduled run lost to push race** | Rerun failed ingest (etc.) runs whose logs match push-race signatures |
 | `ci-main-nightly.yml` `live_network`-only pytest | One rerun per Europe/London date; repeat failures → hub (PR3) |
+
+T0 skips: strategy/live-capital workflows, `run_id` already in `overnight_review_actions.json`
+or `self_heal_log.json`, and signatures at the self-heal playbook daily cap (2). Successful
+reruns append a **playbook** row to `self_heal_log.json` (`source=overnight_auto_review`).
 
 ## Classifier
 

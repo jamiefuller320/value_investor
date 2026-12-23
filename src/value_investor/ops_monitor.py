@@ -7636,7 +7636,7 @@ def run_ops_monitor(
             repo=repo,
             token=token,
             findings=findings,
-            apply_actions=True,
+            apply_actions=False,
         )
         findings = [row for row in findings if row.title != FINDING_TITLE]
         findings.append(overnight_finding)
