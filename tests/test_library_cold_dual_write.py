@@ -252,9 +252,7 @@ def test_manifest_drops_parent_row_when_upload_not_confirmed():
         errors=("put denied",),
         confirmed_s3_keys=frozenset(),
     )
-    kept = manifest_objects_verified_in_s3(
-        manifest, confirmed_s3_keys=upload.confirmed_s3_keys
-    )
+    kept = manifest_objects_verified_in_s3(manifest, confirmed_s3_keys=upload.confirmed_s3_keys)
     assert kept == []
 
 
