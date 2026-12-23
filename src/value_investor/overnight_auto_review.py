@@ -132,8 +132,7 @@ def fetch_overnight_workflow_runs(
     stop = False
     while page <= 5 and len(collected) < MAX_RUNS and not stop:
         payload = github_api_get(
-            f"/repos/{owner}/{name}/actions/runs"
-            f"?branch=main&per_page=100&page={page}",
+            f"/repos/{owner}/{name}/actions/runs?branch=main&per_page=100&page={page}",
             token=token,
         )
         batch = list((payload or {}).get("workflow_runs") or [])
@@ -334,16 +333,32 @@ def build_morning_digest(
     findings: list[OpsFinding] | None = None,
 ) -> dict[str, Any]:
     data_dir = Path(data_dir or DEFAULT_DATA_DIR)
-    ops = read_json(data_dir / "ops_status.json") if (data_dir / "ops_status.json").is_file() else {}
+    ops = (
+        read_json(data_dir / "ops_status.json") if (data_dir / "ops_status.json").is_file() else {}
+    )
     if not isinstance(ops, dict):
         ops = {}
-    eng = read_json(data_dir / "engineering_tasks.json") if (data_dir / "engineering_tasks.json").is_file() else {}
+    eng = (
+        read_json(data_dir / "engineering_tasks.json")
+        if (data_dir / "engineering_tasks.json").is_file()
+        else {}
+    )
     tasks = [t for t in (eng.get("tasks") or []) if isinstance(t, dict)]
     eng_open = [
-        t for t in tasks if str(t.get("status") or "") in {"open", "pr_open", "parked", "in_progress"}
+        t
+        for t in tasks
+        if str(t.get("status") or "") in {"open", "pr_open", "parked", "in_progress"}
     ]
-    heal = read_json(data_dir / "self_heal_log.json") if (data_dir / "self_heal_log.json").is_file() else {}
-    triage = read_json(data_dir / "gha_failure_triage.json") if (data_dir / "gha_failure_triage.json").is_file() else {}
+    heal = (
+        read_json(data_dir / "self_heal_log.json")
+        if (data_dir / "self_heal_log.json").is_file()
+        else {}
+    )
+    triage = (
+        read_json(data_dir / "gha_failure_triage.json")
+        if (data_dir / "gha_failure_triage.json").is_file()
+        else {}
+    )
     open_hub = triage.get("open") if isinstance(triage.get("open"), dict) else {}
     hub_failures = open_hub.get("failures") if isinstance(open_hub, dict) else None
     if not isinstance(hub_failures, list):
@@ -400,7 +415,11 @@ def build_morning_digest(
             "engineering_queue": {
                 "open_count": len(eng_open),
                 "head": [
-                    {"id": t.get("id"), "status": t.get("status"), "title": (t.get("title") or "")[:80]}
+                    {
+                        "id": t.get("id"),
+                        "status": t.get("status"),
+                        "title": (t.get("title") or "")[:80],
+                    }
                     for t in eng_open[:6]
                 ],
             },
