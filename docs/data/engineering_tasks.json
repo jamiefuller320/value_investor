@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-23T07:57:32.319131+00:00",
+  "compiled_at": "2026-12-23T10:24:23.247348+00:00",
   "run_at": null,
-  "task_count": 411,
+  "task_count": 412,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7408,6 +7408,46 @@
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
     },
     {
+      "id": "eng-20261223-07",
+      "area": "ingest",
+      "title": "Data self-heal 5781e1cd0798b811: library-cold-dual-write.yml",
+      "summary": "Data workflow library-cold-dual-write.yml failed step unknown. Error: recent workflow failure: library cold dual-write. unresolved run(s) since last success (failure; runs: ).",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "library-cold-dual-write.yml",
+        "signature": "5781e1cd0798b811",
+        "step": "unknown",
+        "normalized_error": "recent workflow failure: library cold dual-write. unresolved run(s) since last success (failure; runs: ).",
+        "run_id": null,
+        "run_url": null,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for .github/workflows/library-cold-dual-write.yml",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        ".github/workflows/library-cold-dual-write.yml",
+        "src/value_investor/library_cold_dual_write.py",
+        "src/value_investor/library_remote_manifest_cli.py",
+        "tests/test_library_cold_dual_write.py",
+        "tests/test_library_remote_manifest_ops.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261223-04",
       "area": "ingest",
       "title": "Data self-heal 6766a9c8ee0e435d: library-cold-dual-write.yml",
@@ -7650,12 +7690,11 @@
       "status": "merged",
       "result_path": "output/engineering_result_eng-20261223-06.md",
       "branch_name": "cursor/eng-20261223-06-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-23T08:21:15.399059+00:00",
-      "merge_class": "data_self_heal",
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1705",
       "pr_number": 1705,
-      "merged_at": "2026-12-23T09:02:30.483006+00:00"
+      "completed_at": "2026-12-23T08:21:15.399059+00:00",
+      "merged_at": "2026-12-23T09:02:30.483006+00:00",
+      "no_diff_count": 0
     },
     {
       "id": "eng-20261223-05",
@@ -7694,11 +7733,11 @@
       "status": "merged",
       "result_path": "output/engineering_result_eng-20261223-05.md",
       "branch_name": "cursor/eng-20261223-05-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-23T09:21:07.314220+00:00",
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1708",
       "pr_number": 1708,
-      "merged_at": "2026-12-23T10:04:42.766830+00:00"
+      "completed_at": "2026-12-23T09:21:07.314220+00:00",
+      "merged_at": "2026-12-23T10:04:42.766830+00:00",
+      "no_diff_count": 0
     },
     {
       "id": "eng-20261223-03",
@@ -26231,7 +26270,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 4,
-    "evaluated_at": "2026-12-23T10:23:55.375115+00:00",
+    "evaluated_at": "2026-12-23T10:04:44.589050+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -26244,6 +26283,6 @@
     "last_sent_at": "2026-12-23T08:25:03.048349+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-23T07:57:32.319131+00:00",
+  "generated_at": "2026-12-23T10:24:23.247348+00:00",
   "data_self_heal_compiled": true
 }
