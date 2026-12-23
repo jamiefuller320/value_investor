@@ -146,6 +146,8 @@ def ensure_sector_peer_manifests(
     sector: str | None = None,
     output_dir: Path | None = None,
     market: str | None = None,
+    history_dir: Path | None = None,
+    max_peer_writes: int | None = None,
 ) -> int:
     """
     Write missing ``screen_run_manifest.json`` files for sector buy-tier peers.
@@ -189,7 +191,7 @@ def ensure_sector_peer_manifests(
     if not run_at or not effective_sector:
         return 0
 
-    paired = _latest_history_run_paths(COMMITTED_HISTORY_DIR)
+    paired = _latest_history_run_paths(history_dir or COMMITTED_HISTORY_DIR)
     if paired is None:
         return 0
     run_path, _models_path = paired
@@ -221,6 +223,8 @@ def ensure_sector_peer_manifests(
                 break
         if already_present:
             continue
+        if max_peer_writes is not None and written >= max_peer_writes:
+            break
         attach_screen_run_manifest(
             primary_root / peer / "sources",
             peer,
@@ -237,16 +241,24 @@ def attach_peer_model_pass_table(
     sector: str | None = None,
     output_dir: Path | None = None,
     market: str | None = None,
+    history_dir: Path | None = None,
+    max_peer_writes: int | None = None,
 ) -> dict[str, Any]:
     """Write ``peer_model_pass_table.json`` beside gap-fill source packs."""
     resolved_output = output_dir
     if resolved_output is None:
         resolved_output = _output_dir_from_sources_dir(sources_dir)
+    if history_dir is None:
+        from value_investor.research import gap_fill_sources
+
+        history_dir = gap_fill_sources.COMMITTED_HISTORY_DIR
     ensure_sector_peer_manifests(
         ticker,
         sector=sector,
         output_dir=resolved_output,
         market=market,
+        history_dir=history_dir,
+        max_peer_writes=max_peer_writes,
     )
     table = build_peer_model_pass_table(
         ticker,
