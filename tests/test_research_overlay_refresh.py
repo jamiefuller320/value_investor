@@ -1020,3 +1020,208 @@ def test_gap_fill_library_cold_hydrate_materializes_cold_only_bodies(
     assert local_body.read_text(encoding="utf-8") == payload.decode("utf-8")
     index_after = json.loads((gap_filings / "filings_index.json").read_text(encoding="utf-8"))
     assert index_after["summary"]["with_body"] == 1
+
+
+def _cold_hybrid_fixture(
+    tmp_path: Path,
+    *,
+    rel: str,
+    ticker: str,
+    row_id: str,
+    payload: bytes,
+    monkeypatch: pytest.MonkeyPatch,
+) -> Path:
+    """In-memory hybrid store with one cold-only filing body (no warm disk copy)."""
+    import hashlib
+
+    from value_investor.library_remote import (
+        LIBRARY_DATA_MODE_HYBRID,
+        InMemoryColdFetcher,
+        LibraryStore,
+        reset_library_store_for_tests,
+    )
+    from value_investor.library_remote_manifest import LibraryRemoteManifest, LibraryRemoteObject
+
+    reset_library_store_for_tests()
+    library_root = tmp_path / "docs" / "data" / "library"
+    lib_path = library_root / rel
+    lib_path.parent.mkdir(parents=True)
+    bucket_prefix = "s3://test-bucket/ftse-library-cold/"
+    digest = hashlib.sha256(payload).hexdigest()
+    manifest = LibraryRemoteManifest(
+        bucket_prefix=bucket_prefix,
+        generation_id="gen-test",
+        created_at="2026-12-23T00:00:00Z",
+        objects=[
+            LibraryRemoteObject(
+                rel_path=rel,
+                sha256=digest,
+                bytes=len(payload),
+                s3_key=f"objects/sha256/{digest[:2]}/{digest}",
+                content_addressed=True,
+            )
+        ],
+        residency=[],
+    )
+    fetcher = InMemoryColdFetcher()
+    fetcher.put(manifest.objects[0].s3_key, payload, bucket_prefix=bucket_prefix)
+    import value_investor.library_remote.store as store_mod
+
+    store_mod._store_singleton = LibraryStore(
+        library_root=library_root,
+        mode=LIBRARY_DATA_MODE_HYBRID,
+        manifest=manifest,
+        fetcher=fetcher,
+    )
+    monkeypatch.chdir(tmp_path)
+    assert not lib_path.is_file()
+    return library_root
+
+
+def test_gap_fill_library_cold_hydrate_stale_has_body_index(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """eng-20261223-05 / b19065ad: hydrate when index claims has_body but pack has no file."""
+    from value_investor.research.overlay_refresh import _gap_fill_hydrate_library_cold_filing_bodies
+
+    ticker = "STALE.US"
+    market = "sp500"
+    row_id = "deadbeef00000001"
+    rel = f"markets/{market}/screen/research/{ticker}/sources/filings/bodies/{row_id}.txt"
+    payload = (
+        b"Stale has_body flag but warm dual-write missed this statutory filing body text. "
+        b"Operating income and revenue commentary for investors appears in this section. "
+        b"Consolidated statements and liquidity discussion continue below for the fiscal year."
+    )
+    library_root = _cold_hybrid_fixture(
+        tmp_path,
+        rel=rel,
+        ticker=ticker,
+        row_id=row_id,
+        payload=payload,
+        monkeypatch=monkeypatch,
+    )
+    lib_sources = library_root / "markets" / market / "screen" / "research" / ticker / "sources"
+    lib_index = lib_sources / "filings" / "filings_index.json"
+    lib_index.parent.mkdir(parents=True, exist_ok=True)
+    lib_index.write_text(
+        json.dumps(
+            {
+                "filings": [
+                    {
+                        "id": row_id,
+                        "has_body": True,
+                        "headline": "10-K",
+                        "url": "https://example.test/filing",
+                    }
+                ],
+                "summary": {"with_body": 1},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    gap_sources = tmp_path / "gap_stale" / "sources"
+    gap_filings = gap_sources / "filings"
+    gap_filings.mkdir(parents=True)
+    write_json(
+        gap_filings / "filings_index.json",
+        {
+            "filings": [
+                {
+                    "id": row_id,
+                    "has_body": True,
+                    "headline": "10-K",
+                    "url": "https://example.test/filing",
+                }
+            ],
+            "summary": {"with_body": 1},
+        },
+        compact=True,
+    )
+
+    out = _gap_fill_hydrate_library_cold_filing_bodies(
+        sources_dir=gap_sources,
+        ticker=ticker,
+        company_name="Stale Body Corp",
+        market=market,
+    )
+    assert out.get("skipped") is False
+    assert out["materialized"] == 1
+    assert (gap_filings / "bodies" / f"{row_id}.txt").read_text(encoding="utf-8") == payload.decode(
+        "utf-8"
+    )
+
+
+def test_gap_fill_library_cold_hydrate_catalogue_handoff_without_market(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """eng-20261223-05 / b19065ad: T212 catalogue gap-fill resolves catalogue_explorer sources."""
+    from value_investor.catalogue_universe import catalogue_sources_dir
+    from value_investor.research.overlay_refresh import _gap_fill_hydrate_library_cold_filing_bodies
+
+    ticker = "CAT.US"
+    row_id = "cafebabecafebabe"
+    rel = f"catalogue_explorer/research/{ticker}/sources/filings/bodies/{row_id}.txt"
+    payload = (
+        b"Catalogue explorer cold-only body after library-cold-dual-write workflow failed. "
+        b"Annual report narrative for Trading 212 handoff ingest without an explicit market id. "
+        b"Cash flow and balance sheet detail for gap-closure observers appears in this text file."
+    )
+    _cold_hybrid_fixture(
+        tmp_path,
+        rel=rel,
+        ticker=ticker,
+        row_id=row_id,
+        payload=payload,
+        monkeypatch=monkeypatch,
+    )
+    lib_sources = catalogue_sources_dir(tmp_path / "docs" / "data" / "library", ticker)
+    lib_index = lib_sources / "filings" / "filings_index.json"
+    lib_index.parent.mkdir(parents=True, exist_ok=True)
+    lib_index.write_text(
+        json.dumps(
+            {
+                "filings": [
+                    {
+                        "id": row_id,
+                        "has_body": False,
+                        "headline": "10-K",
+                        "url": "https://example.test/filing",
+                    }
+                ],
+                "summary": {"with_body": 0},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    gap_sources = tmp_path / "gap_cat" / "sources"
+    gap_filings = gap_sources / "filings"
+    gap_filings.mkdir(parents=True)
+    write_json(
+        gap_filings / "filings_index.json",
+        {
+            "filings": [
+                {
+                    "id": row_id,
+                    "has_body": False,
+                    "headline": "10-K",
+                    "url": "https://example.test/filing",
+                }
+            ],
+            "summary": {"with_body": 0},
+        },
+        compact=True,
+    )
+
+    out = _gap_fill_hydrate_library_cold_filing_bodies(
+        sources_dir=gap_sources,
+        ticker=ticker,
+        company_name="Catalogue Handoff Corp",
+        market=None,
+    )
+    assert out.get("skipped") is False
+    assert out["materialized"] == 1
