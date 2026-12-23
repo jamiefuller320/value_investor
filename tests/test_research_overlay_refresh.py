@@ -29,12 +29,14 @@ def _reset_gap_fill_prepare_hooks() -> None:
     from value_investor.research.overlay_refresh import (
         install_gap_fill_asx_filing_bodies_refresh_hook,
         install_gap_fill_euro_filing_bodies_refresh_hook,
+        install_gap_fill_library_cold_filing_bodies_hydrate_hook,
         install_gap_fill_peer_manifest_scope_guard,
         install_gap_fill_sec_companyfacts_refresh_hook,
         install_gap_fill_uk_filing_bodies_refresh_hook,
         install_gap_fill_us_filing_bodies_refresh_hook,
     )
 
+    install_gap_fill_library_cold_filing_bodies_hydrate_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_euro_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
@@ -44,6 +46,7 @@ def _reset_gap_fill_prepare_hooks() -> None:
     yield
     importlib.reload(peer_model_pass_table)
     _fresh_gap_fill_prepare()
+    install_gap_fill_library_cold_filing_bodies_hydrate_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_euro_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
@@ -901,3 +904,119 @@ def test_maybe_refresh_strategy_book_regime_wait_shadow_skips_when_fresh(
     out = maybe_refresh_strategy_book_regime_wait_shadow(repo_root=tmp_path, now=slot)
     assert out.get("skipped") is True
     mock_run.assert_not_called()  # type: ignore[attr-defined]
+
+
+def test_gap_fill_library_cold_hydrate_materializes_cold_only_bodies(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """eng-20261223-06 / 3640c156c660adda: gap-fill copies S3-only library bodies locally."""
+    import hashlib
+
+    from value_investor.library_remote import (
+        LIBRARY_DATA_MODE_HYBRID,
+        InMemoryColdFetcher,
+        LibraryStore,
+        reset_library_store_for_tests,
+    )
+    from value_investor.library_remote_manifest import LibraryRemoteManifest, LibraryRemoteObject
+    from value_investor.research.overlay_refresh import (
+        _gap_fill_hydrate_library_cold_filing_bodies,
+    )
+
+    reset_library_store_for_tests()
+    library_root = tmp_path / "docs" / "data" / "library"
+    ticker = "COLD.US"
+    market = "sp500"
+    row_id = "abc123deadbeef"
+    rel = f"markets/{market}/screen/research/{ticker}/sources/filings/bodies/{row_id}.txt"
+    lib_path = library_root / rel
+    lib_path.parent.mkdir(parents=True)
+    payload = (
+        b"COLD STORE CORP annual report and financial statements for the fiscal year. "
+        b"Revenue increased and operating income reflects statutory disclosure under "
+        b"exchange rules. Management discussion of results and liquidity appears below. "
+        b"Consolidated balance sheet and cash flow from operations are included herein. "
+    )
+    bucket_prefix = "s3://test-bucket/ftse-library-cold/"
+    digest = hashlib.sha256(payload).hexdigest()
+    manifest = LibraryRemoteManifest(
+        bucket_prefix=bucket_prefix,
+        generation_id="gen-test",
+        created_at="2026-12-23T00:00:00Z",
+        objects=[
+            LibraryRemoteObject(
+                rel_path=rel,
+                sha256=digest,
+                bytes=len(payload),
+                s3_key=f"objects/sha256/{digest[:2]}/{digest}",
+                content_addressed=True,
+            )
+        ],
+        residency=[],
+    )
+    fetcher = InMemoryColdFetcher()
+    fetcher.put(manifest.objects[0].s3_key, payload, bucket_prefix=bucket_prefix)
+    import value_investor.library_remote.store as store_mod
+
+    store_mod._store_singleton = LibraryStore(
+        library_root=library_root,
+        mode=LIBRARY_DATA_MODE_HYBRID,
+        manifest=manifest,
+        fetcher=fetcher,
+    )
+    monkeypatch.chdir(tmp_path)
+
+    lib_sources = library_root / "markets" / market / "screen" / "research" / ticker / "sources"
+    lib_index = lib_sources / "filings" / "filings_index.json"
+    lib_index.parent.mkdir(parents=True, exist_ok=True)
+    lib_index.write_text(
+        json.dumps(
+            {
+                "filings": [
+                    {
+                        "id": row_id,
+                        "has_body": True,
+                        "headline": "10-K",
+                        "url": "https://example.test/filing",
+                    }
+                ],
+                "summary": {"with_body": 1},
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert not lib_path.is_file()
+
+    gap_sources = tmp_path / "gap_pack" / "sources"
+    gap_filings = gap_sources / "filings"
+    gap_filings.mkdir(parents=True)
+    write_json(
+        gap_filings / "filings_index.json",
+        {
+            "filings": [
+                {
+                    "id": row_id,
+                    "has_body": False,
+                    "headline": "10-K",
+                    "url": "https://example.test/filing",
+                }
+            ],
+            "summary": {"with_body": 0},
+        },
+        compact=True,
+    )
+
+    out = _gap_fill_hydrate_library_cold_filing_bodies(
+        sources_dir=gap_sources,
+        ticker=ticker,
+        company_name="Cold Store Corp",
+        market=market,
+    )
+    assert out.get("skipped") is False
+    assert out["materialized"] == 1
+    local_body = gap_filings / "bodies" / f"{row_id}.txt"
+    assert local_body.is_file()
+    assert local_body.read_text(encoding="utf-8") == payload.decode("utf-8")
+    index_after = json.loads((gap_filings / "filings_index.json").read_text(encoding="utf-8"))
+    assert index_after["summary"]["with_body"] == 1

@@ -76,6 +76,139 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     return int((payload.get("body_refetch") or {}).get("fetched") or 0) <= 0
 
 
+_DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
+
+
+def _gap_fill_library_sources_dir(
+    sources_dir: Path,
+    *,
+    ticker: str,
+    market: str | None,
+) -> Path | None:
+    """Committed library ``…/sources`` for gap-closure when ``sources_dir`` is isolated."""
+    from value_investor.research.market_store import committed_research_dir, is_ftse_market
+
+    resolved = Path(sources_dir).resolve()
+    library_root = _DEFAULT_LIBRARY_ROOT.resolve()
+    try:
+        resolved.relative_to(library_root)
+        if resolved.name == "sources":
+            return resolved
+    except ValueError:
+        pass
+
+    mid = str(market or "").strip()
+    if not mid or is_ftse_market(mid):
+        return None
+    candidate = committed_research_dir(mid) / str(ticker or "").strip().upper() / "sources"
+    filings_index = candidate / "filings" / "filings_index.json"
+    from value_investor.library_remote import library_path_available
+
+    if filings_index.is_file() or library_path_available(filings_index):
+        return candidate
+    return None
+
+
+def _gap_fill_hydrate_library_cold_filing_bodies(
+    *,
+    sources_dir: Path,
+    ticker: str,
+    company_name: str,
+    market: str | None,
+    max_bodies: int = 20,
+) -> dict[str, Any]:
+    """Materialize cold-only filing bodies into an isolated gap-fill ``sources_dir``.
+
+    When ``library-cold-dual-write`` is overdue, statutory bodies may exist only in
+    S3/manifest. Gap-closure batching runs in isolated tmp dirs; this copies hybrid
+    reads into ``filings/bodies`` before regional refetch ladders hit the network.
+    Finding family ``3640c156c660adda`` (library cold dual-write workflow overdue).
+    """
+    from value_investor.library_remote import (
+        LibraryDataMissError,
+        filing_body_path_exists,
+        note_library_data_miss,
+        read_filing_body_text,
+    )
+    from value_investor.research.filings import reconcile_filings_index_body_flags
+    from value_investor.storage import read_json
+
+    sources_dir = Path(sources_dir)
+    filings_dir = sources_dir / "filings"
+    index_path = filings_dir / "filings_index.json"
+    bodies_dir = filings_dir / "bodies"
+    lib_sources = _gap_fill_library_sources_dir(sources_dir, ticker=ticker, market=market)
+    if lib_sources is None:
+        return {"skipped": True, "note": "not_library_gap_fill", "ticker": ticker}
+
+    if not index_path.is_file():
+        return {"skipped": True, "note": "no_local_filings_index", "ticker": ticker}
+
+    try:
+        payload = read_json(index_path)
+    except (OSError, ValueError, TypeError) as exc:
+        return {"skipped": True, "note": str(exc), "ticker": ticker}
+
+    filings = list(payload.get("filings") or [])
+    before = sum(1 for row in filings if row.get("has_body"))
+    lib_bodies = lib_sources / "filings" / "bodies"
+    bodies_dir.mkdir(parents=True, exist_ok=True)
+    materialized = 0
+    attempted = 0
+
+    for row in filings:
+        if materialized >= max_bodies:
+            break
+        if not isinstance(row, dict):
+            continue
+        row_id = str(row.get("id") or "").strip()
+        if not row_id:
+            continue
+        local_path = bodies_dir / f"{row_id}.txt"
+        if local_path.is_file():
+            continue
+        if row.get("has_body"):
+            continue
+        lib_path = lib_bodies / f"{row_id}.txt"
+        attempted += 1
+        if not filing_body_path_exists(lib_path):
+            continue
+        try:
+            text = read_filing_body_text(lib_path)
+        except (OSError, LibraryDataMissError) as exc:
+            if isinstance(exc, LibraryDataMissError):
+                note_library_data_miss(exc)
+            continue
+        if not str(text or "").strip():
+            continue
+        local_path.write_text(text, encoding="utf-8")
+        materialized += 1
+
+    reconcile: dict[str, Any] = {
+        "restored": 0,
+        "with_body_before": before,
+        "with_body_after": before,
+    }
+    if materialized > 0:
+        reconcile = reconcile_filings_index_body_flags(
+            filings_dir,
+            company_name=company_name,
+            ticker=ticker,
+        )
+
+    return {
+        "skipped": False,
+        "ticker": ticker,
+        "market": market,
+        "attempted": attempted,
+        "materialized": materialized,
+        "with_body_before": before,
+        "with_body_after": int(reconcile.get("with_body_after") or before),
+        "reconcile": reconcile,
+        "note": "gap_fill_library_cold_filing_bodies_hydrate",
+    }
+
+
 def _gap_fill_retry_us_exchange_body_refresh(payload: dict[str, Any]) -> bool:
     """True when gap-closure should run the US EDGAR ladder after ``prepare``.
 
@@ -380,6 +513,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
 
         def ensure_gap_fill_peer_table_hooks_with_sec() -> None:
             original_ensure()
+            install_gap_fill_library_cold_filing_bodies_hydrate_hook()
             install_gap_fill_sec_companyfacts_refresh_hook()
             install_gap_fill_uk_filing_bodies_refresh_hook()
             install_gap_fill_euro_filing_bodies_refresh_hook()
@@ -390,6 +524,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
         ppt.ensure_gap_fill_peer_table_hooks = ensure_gap_fill_peer_table_hooks_with_sec
 
     ppt.ensure_gap_fill_peer_table_hooks()
+    install_gap_fill_library_cold_filing_bodies_hydrate_hook()
     install_gap_fill_sec_companyfacts_refresh_hook()
     install_gap_fill_uk_filing_bodies_refresh_hook()
     install_gap_fill_euro_filing_bodies_refresh_hook()
@@ -611,6 +746,84 @@ def _refresh_gate_fields_on_sources(
     gap_after = gate_fields_missing(load_financials_dict(financials_path))
     out["gap_after"] = gap_after
     return out
+
+
+def install_gap_fill_library_cold_filing_bodies_hydrate_hook() -> None:
+    """Copy cold-store filing bodies into gap-fill packs before regional refetch ladders.
+
+    Installed innermost on ``prepare_gap_fill_source_pack`` so isolated ingest-improvement
+    batching can thicken bodies when dual-write uploads lag behind library ingest.
+    Finding family ``3640c156c660adda`` (library cold dual-write workflow overdue).
+    """
+    if getattr(install_gap_fill_library_cold_filing_bodies_hydrate_hook, "_installed", False):
+        return
+    install_gap_fill_library_cold_filing_bodies_hydrate_hook._installed = True  # type: ignore[attr-defined]
+
+    from value_investor.research import gap_fill_sources
+
+    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_library_cold_hydrate_hook", False):
+        return
+
+    def _prepare_with_library_cold_hydrate(**kwargs: Any) -> dict[str, Any]:
+        payload = original_prepare(**kwargs)
+        ticker = str(kwargs.get("ticker") or "")
+        market = kwargs.get("market")
+        sources_dir = Path(kwargs["sources_dir"])
+        company_name = str(kwargs.get("company_name") or "")
+
+        hydrate = _gap_fill_hydrate_library_cold_filing_bodies(
+            sources_dir=sources_dir,
+            ticker=ticker,
+            company_name=company_name,
+            market=market,
+        )
+        if hydrate.get("skipped"):
+            return payload
+
+        payload = dict(payload)
+        payload["library_cold_body_hydrate"] = hydrate
+        materialized = int(hydrate.get("materialized") or 0)
+        if materialized <= 0:
+            return payload
+
+        payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
+        body = dict(payload.get("body_refetch") or {})
+        if int(body.get("fetched") or 0) <= 0:
+            payload["body_refetch"] = {
+                **body,
+                "fetched": materialized,
+                "with_body_before": hydrate.get("with_body_before"),
+                "with_body_after": hydrate.get("with_body_after"),
+                "note": "library_cold_filing_bodies_hydrate",
+            }
+
+        map_path = sources_dir / "gap_fill_source_map.json"
+        resolved = resolve_json_path(map_path)
+        if resolved is not None:
+            try:
+                source_map = read_json(resolved)
+            except (OSError, ValueError, TypeError):
+                source_map = dict(payload)
+            else:
+                source_map = dict(source_map)
+            source_map["library_cold_body_hydrate"] = hydrate
+            source_map["inventory"] = payload["inventory"]
+            if int((payload.get("body_refetch") or {}).get("fetched") or 0) == materialized:
+                source_map["body_refetch"] = payload["body_refetch"]
+            instructions = str(source_map.get("instructions") or "")
+            if "library_cold_body_hydrate" not in instructions:
+                source_map["instructions"] = (
+                    instructions.rstrip()
+                    + " Compare library_cold_body_hydrate vs body_refetch when dual-write "
+                    "lag leaves filing bodies only in cold S3 (observe-only)."
+                )
+            write_json(map_path, source_map, compact=False, compress=False)
+
+        return payload
+
+    _prepare_with_library_cold_hydrate._gap_fill_library_cold_hydrate_hook = True  # type: ignore[attr-defined]
+    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_library_cold_hydrate
 
 
 def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
