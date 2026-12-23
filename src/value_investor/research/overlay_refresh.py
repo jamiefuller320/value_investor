@@ -613,106 +613,10 @@ def _refresh_gate_fields_on_sources(
     return out
 
 
-def _merge_us_fcf_gap_fill_refresh(
-    payload: dict[str, Any], refresh: dict[str, Any]
-) -> dict[str, Any]:
-    """Attach US SEC/Yahoo FCF refresh fields when gap-closure batching composes hooks."""
-    merged = dict(payload)
-    for key in (
-        "sec_companyfacts_refresh",
-        "yahoo_annual_statement_refresh",
-        "financials_cashflow_metrics_refresh",
-        "yahoo_cashflow_metrics_refresh",
-    ):
-        if key in refresh:
-            merged[key] = refresh[key]
-    return merged
-
-
-def _refresh_us_fcf_gap_fill_sources(
-    *,
-    ticker: str,
-    sources_dir: Path,
-) -> dict[str, Any]:
-    """Hydrate SEC companyfacts and Yahoo filing-aligned FCF during US gap-fill.
-
-    Finding family ``d589daf00a336e20`` (SEC filed FCF diverges from Yahoo basis on US
-    buy-tier): mirror the UK gate path by refetching Yahoo annual cash-flow rows before
-    comparing SEC OCF − capex to ``financials_annual.json`` filing_aligned lines.
-    """
-    from value_investor.quarterly_history_backfill import load_financials_dict
-    from value_investor.research.ingest import refresh_financials_cashflow_metrics
-
-    sources_dir = Path(sources_dir)
-    out: dict[str, Any] = {"ticker": ticker}
-
-    companyfacts_refresh: dict[str, Any] | None = None
-    try:
-        from value_investor.research.sec_companyfacts import refresh_sec_companyfacts_source
-
-        companyfacts_refresh = refresh_sec_companyfacts_source(
-            ticker=ticker,
-            sources_dir=sources_dir,
-        )
-    except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
-        logger.warning("SEC companyfacts gap-fill refresh failed for %s: %s", ticker, exc)
-        companyfacts_refresh = {"written": False, "ticker": ticker, "note": str(exc)}
-    out["sec_companyfacts_refresh"] = companyfacts_refresh
-
-    statement_refresh: dict[str, Any] | None = None
-    try:
-        from value_investor.ftse_statement_fetch import fetch_one_annual_statement
-
-        fetched = fetch_one_annual_statement(
-            ticker,
-            sources_dir=sources_dir,
-        )
-        statement_refresh = {
-            "dry_run": fetched.dry_run,
-            "written": str(fetched.written) if fetched.written else None,
-        }
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Yahoo annual statement gap-fill refresh failed for %s: %s", ticker, exc)
-        statement_refresh = {"written": None, "note": str(exc)}
-    out["yahoo_annual_statement_refresh"] = statement_refresh
-
-    financials_path = sources_dir / "financials_annual.json"
-    financials = load_financials_dict(financials_path)
-    metrics_refresh: dict[str, Any] = {"updated": False, "note": "no_financials"}
-    if financials:
-        try:
-            before = financials
-            refreshed = refresh_financials_cashflow_metrics(financials, sources_dir=sources_dir)
-            if refreshed != before:
-                write_json(financials_path, refreshed, compact=True, compress=False)
-            metrics_refresh = {"updated": refreshed != before}
-        except Exception as exc:  # noqa: BLE001
-            logger.warning(
-                "Financials cash-flow metrics gap-fill refresh failed for %s: %s", ticker, exc
-            )
-            metrics_refresh = {"updated": False, "note": str(exc)}
-    out["financials_cashflow_metrics_refresh"] = metrics_refresh
-
-    yahoo_refresh: dict[str, Any] | None = None
-    try:
-        from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
-
-        yahoo_refresh = refresh_sources_yahoo_cashflow_metrics(
-            ticker=ticker,
-            sources_dir=sources_dir,
-        )
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Yahoo cash-flow gap-fill refresh failed for %s: %s", ticker, exc)
-        yahoo_refresh = {"updated": False, "ticker": ticker, "note": str(exc)}
-    out["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
-    return out
-
-
 def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
     """Refresh filed fundamentals during gap-fill ``prepare_gap_fill_source_pack`` runs.
 
-    US: SEC companyfacts, Yahoo annual rewrite, and cash-flow rows (eng-20261219-14,
-    eng-20261223-01 / d589daf00a336e20).
+    US: SEC companyfacts and Yahoo cash-flow rows (eng-20261219-14).
     UK / ESEF: XBRL EPS, results text, Yahoo annual rewrite, and profit-derived share
     counts when gate-read rows are missing on a newly reported fiscal year
     (eng-20261219-11).
@@ -764,8 +668,33 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
                             )
                         write_json(map_path, source_map, compact=False, compress=False)
             return payload
-        us_fcf_refresh = _refresh_us_fcf_gap_fill_sources(ticker=ticker, sources_dir=sources_dir)
-        payload = _merge_us_fcf_gap_fill_refresh(dict(payload), us_fcf_refresh)
+        companyfacts_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.sec_companyfacts import refresh_sec_companyfacts_source
+
+            companyfacts_refresh = refresh_sec_companyfacts_source(
+                ticker=ticker,
+                sources_dir=sources_dir,
+            )
+        except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
+            logger.warning("SEC companyfacts gap-fill refresh failed for %s: %s", ticker, exc)
+            companyfacts_refresh = {"written": False, "ticker": ticker, "note": str(exc)}
+
+        yahoo_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
+
+            yahoo_refresh = refresh_sources_yahoo_cashflow_metrics(
+                ticker=ticker,
+                sources_dir=sources_dir,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Yahoo cash-flow gap-fill refresh failed for %s: %s", ticker, exc)
+            yahoo_refresh = {"updated": False, "ticker": ticker, "note": str(exc)}
+
+        payload = dict(payload)
+        payload["sec_companyfacts_refresh"] = companyfacts_refresh
+        payload["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
         payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
 
         map_path = sources_dir / "gap_fill_source_map.json"
@@ -777,7 +706,8 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
                 source_map = dict(payload)
             else:
                 source_map = dict(source_map)
-            source_map = _merge_us_fcf_gap_fill_refresh(source_map, us_fcf_refresh)
+            source_map["sec_companyfacts_refresh"] = companyfacts_refresh
+            source_map["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
             source_map["inventory"] = payload["inventory"]
             instructions = str(source_map.get("instructions") or "")
             if "sec_companyfacts_refresh" not in instructions:
@@ -1269,28 +1199,21 @@ def install_gap_fill_us_filing_bodies_refresh_hook() -> None:
             logger.warning("US exchange body gap-fill refresh failed for %s: %s", ticker, exc)
             us_refresh = {"fetched": 0, "ticker": ticker, "note": str(exc)}
 
-        payload = dict(payload)
-        us_fcf_refresh: dict[str, Any] | None = None
-        if "sec_companyfacts_refresh" not in payload:
-            us_fcf_refresh = _refresh_us_fcf_gap_fill_sources(
-                ticker=ticker, sources_dir=sources_dir
+        yahoo_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
+
+            yahoo_refresh = refresh_sources_yahoo_cashflow_metrics(
+                ticker=ticker,
+                sources_dir=sources_dir,
             )
-            payload = _merge_us_fcf_gap_fill_refresh(payload, us_fcf_refresh)
-        else:
-            yahoo_refresh: dict[str, Any] | None = None
-            try:
-                from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Yahoo cash-flow gap-fill refresh failed for %s: %s", ticker, exc)
+            yahoo_refresh = {"updated": False, "ticker": ticker, "note": str(exc)}
 
-                yahoo_refresh = refresh_sources_yahoo_cashflow_metrics(
-                    ticker=ticker,
-                    sources_dir=sources_dir,
-                )
-            except Exception as exc:  # noqa: BLE001
-                logger.warning("Yahoo cash-flow gap-fill refresh failed for %s: %s", ticker, exc)
-                yahoo_refresh = {"updated": False, "ticker": ticker, "note": str(exc)}
-            payload["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
-
+        payload = dict(payload)
         payload["us_exchange_body_refresh"] = us_refresh
+        payload["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
         if int((us_refresh or {}).get("fetched") or 0) > 0:
             payload["body_refetch"] = us_refresh
         payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
@@ -1304,13 +1227,8 @@ def install_gap_fill_us_filing_bodies_refresh_hook() -> None:
                 source_map = dict(payload)
             else:
                 source_map = dict(source_map)
-            if us_fcf_refresh is not None:
-                source_map = _merge_us_fcf_gap_fill_refresh(source_map, us_fcf_refresh)
             source_map["us_exchange_body_refresh"] = us_refresh
-            if us_fcf_refresh is None:
-                source_map["yahoo_cashflow_metrics_refresh"] = payload.get(
-                    "yahoo_cashflow_metrics_refresh"
-                )
+            source_map["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
             source_map["inventory"] = payload["inventory"]
             if int((us_refresh or {}).get("fetched") or 0) > 0:
                 source_map["body_refetch"] = us_refresh

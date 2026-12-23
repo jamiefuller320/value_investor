@@ -125,15 +125,11 @@ def test_gap_fill_us_catalogue_handoff_prepare_refreshes_sec_companyfacts(
     assert pack["sec_companyfacts_refresh"]["written"] is True
 
 
-@patch("value_investor.research.ingest.refresh_financials_cashflow_metrics")
-@patch("value_investor.ftse_statement_fetch.fetch_one_annual_statement")
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.sec_companyfacts.refresh_sec_companyfacts_source")
 def test_gap_fill_us_prepare_refreshes_sec_companyfacts_and_yahoo(
     mock_sec: object,
     mock_yahoo: object,
-    mock_annual: object,
-    mock_financials_cf: object,
     tmp_path: Path,
 ) -> None:
     """eng-20261219-14: US gap-fill must hydrate SEC filed FCF beside Yahoo cash-flow rows."""
@@ -149,12 +145,6 @@ def test_gap_fill_us_prepare_refreshes_sec_companyfacts_and_yahoo(
         "latest_free_cashflow": 2_800_000_000.0,
     }
     mock_yahoo.return_value = {"updated": True, "ticker": "GM"}  # type: ignore[attr-defined]
-    mock_annual.return_value = type(  # type: ignore[attr-defined]
-        "StatementFetch",
-        (),
-        {"dry_run": False, "written": tmp_path / "financials_annual.json"},
-    )()
-    mock_financials_cf.side_effect = lambda financials, **_: financials  # type: ignore[attr-defined]
 
     stubs = _stub_gap_fill_refetches()
     for stub in stubs:
@@ -172,10 +162,8 @@ def test_gap_fill_us_prepare_refreshes_sec_companyfacts_and_yahoo(
             stub.stop()
 
     mock_sec.assert_called_once_with(ticker="GM", sources_dir=tmp_path)  # type: ignore[attr-defined]
-    mock_annual.assert_called_once_with("GM", sources_dir=tmp_path)  # type: ignore[attr-defined]
     mock_yahoo.assert_called_once_with(ticker="GM", sources_dir=tmp_path)  # type: ignore[attr-defined]
     assert pack["sec_companyfacts_refresh"]["written"] is True
-    assert pack["yahoo_annual_statement_refresh"]["written"] is not None
     assert pack["yahoo_cashflow_metrics_refresh"]["updated"] is True
 
     saved = json.loads((tmp_path / "gap_fill_source_map.json").read_text(encoding="utf-8"))
@@ -183,57 +171,6 @@ def test_gap_fill_us_prepare_refreshes_sec_companyfacts_and_yahoo(
         2_800_000_000.0
     )
     assert "sec_companyfacts_refresh" in saved.get("instructions", "")
-
-
-@patch("value_investor.research.overlay_refresh._refresh_us_fcf_gap_fill_sources")
-@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
-@patch("value_investor.research.overlay_refresh._refetch_us_exchange_filing_bodies")
-def test_gap_fill_us_only_hook_hydrates_sec_fcf_when_sec_wrapper_missing(
-    mock_us: object,
-    mock_yahoo: object,
-    mock_us_fcf: object,
-    tmp_path: Path,
-) -> None:
-    """eng-20261223-01 / d589daf00a336e20: US body hook must refresh SEC/Yahoo when SEC hook absent."""
-    from value_investor.research import gap_fill_sources
-    from value_investor.research.overlay_refresh import (
-        install_gap_fill_us_filing_bodies_refresh_hook,
-    )
-
-    install_gap_fill_us_filing_bodies_refresh_hook()
-    mock_us.return_value = {  # type: ignore[attr-defined]
-        "fetched": 1,
-        "note": "refetch_us_exchange_filing_bodies",
-        "ticker": "STX",
-    }
-    mock_yahoo.return_value = {"updated": True, "ticker": "STX"}  # type: ignore[attr-defined]
-    mock_us_fcf.return_value = {  # type: ignore[attr-defined]
-        "ticker": "STX",
-        "sec_companyfacts_refresh": {"written": True, "ticker": "STX"},
-        "yahoo_annual_statement_refresh": {"written": "financials_annual.json"},
-        "financials_cashflow_metrics_refresh": {"updated": True},
-        "yahoo_cashflow_metrics_refresh": {"updated": True, "ticker": "STX"},
-    }
-
-    stubs = _stub_gap_fill_refetches()
-    for stub in stubs:
-        stub.start()
-    try:
-        pack = gap_fill_sources.prepare_gap_fill_source_pack(
-            ticker="STX",
-            company_name="Seagate Technology",
-            sources_dir=tmp_path,
-            open_questions=["SEC vs Yahoo filing_aligned FCF"],
-            market="nasdaq100",
-        )
-    finally:
-        for stub in reversed(stubs):
-            stub.stop()
-
-    mock_us_fcf.assert_called_once_with(ticker="STX", sources_dir=tmp_path)  # type: ignore[attr-defined]
-    mock_yahoo.assert_not_called()  # type: ignore[attr-defined]
-    assert pack["sec_companyfacts_refresh"]["written"] is True
-    assert pack["yahoo_annual_statement_refresh"]["written"] == "financials_annual.json"
 
 
 @patch("value_investor.research.gap_fill_sources.refetch_uk_primary_filing_bodies")
