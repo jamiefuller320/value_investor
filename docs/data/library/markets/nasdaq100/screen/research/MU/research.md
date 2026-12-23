@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 59 · Updated 2026-12-22T23:21:51.770013+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-23T01:10:21.398746+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.71
 Call63: inline
-Rationale: Sold-out 2027 HBM and record Q1 partly confirm the screen, but export-control selling, contract-guarantee versus revenue debate and cyclical margin scepticism leave research only partly aligned with strong buy.
+Rationale: Record FQ1 cash and fast buyback execution partly confirm the screen, but repurchase-sustainability scrutiny, export-control selling and margin-cycle scepticism leave research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -292,3 +292,8 @@ No new filings or sourced financials; screen remains strong buy with ~$59bn TTM 
 Evening headlines extend the 22 Dec chip selloff on tighter US export-control legislation, with Yahoo closing-bell fallout pieces and coverage citing roughly a 3–5% MU move.  
 Argus cut its price target by $300 but kept Buy, noting about $43bn of contract guarantees versus near-term revenue scale; dip-buy and sold-out-2027 HBM pieces sit against post–Q1 cyclical scepticism.  
 No new filings or sourced financials in this batch; screen remains strong buy with ~$59bn TTM FCF.
+
+### 2026-12-23T01:10:21.398746+00:00
+Overnight Yahoo cites roughly $19.1bn of repurchases in seven sessions and about $52bn left on authorisation, with Kelly Evans questioning how sustainable that pace is versus capex and the cycle.
+A 2027 best-AI-stocks list and Michael Burry/Nvidia rebound coverage are editorial only; no new filings or sourced financials in this batch.
+Screen remains strong buy with ~$59bn TTM FCF; post–Q1 cyclical, export-control and customer-demand debate is unchanged.

@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 58 · Updated 2026-12-22T23:22:12.415303+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-23T01:10:46.364754+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.73
 Call63: inline
-Rationale: TTM free cash flow (~$10.1bn) still supports the screen; valuation copy helps, but repeated peer cost/production themes and gold cyclicality only partly align with a full strong-buy endorsement.
+Rationale: TTM free cash flow (~$10.1bn) still supports the screen; empty 23 Dec news leaves gold, cost and peer themes only partly aligning with a full strong-buy endorsement.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -291,3 +291,8 @@ Headlines add valuation and cyclical peer colour only; no material operational c
 Since the 19:32 UTC refresh, the batch adds one Globe and Mail NEM–Agnico Eagle peer piece; the supplied summary has no operational detail beyond the headline theme.
 No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.
 Peer comparison is cyclical/competitive colour only; no material operational change versus the prior refresh.
+
+### 2026-12-23T01:10:46.364754+00:00
+News batch since the 22 Dec 23:22 UTC refresh is empty; no new articles in the supplied sources.  
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
+No material change versus the prior refresh; accumulate overlay unchanged versus the strong-buy screen.

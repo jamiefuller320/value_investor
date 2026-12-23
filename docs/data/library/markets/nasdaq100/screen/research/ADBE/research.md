@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 66 · Updated 2026-12-22T21:45:06.014787+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-22T23:44:45.345158+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -326,4 +326,9 @@ Quantitative screen signal remains **hold**.
 ### 2026-12-22T21:45:06.014787+00:00
 No material change since the 18:02 UTC refresh on 22 Dec 2026.
 The 21:44 news batch returned zero articles; no new SEC filings beyond the 9 Dec 8-K and Q3 FY2026 10-Q pack.
+Quantitative screen signal remains **hold**.
+
+### 2026-12-22T23:44:45.345158+00:00
+No material change since the 21:45 UTC refresh on 22 Dec 2026.  
+The 23:44 news batch returned zero articles; no new SEC filings beyond the 9 Dec 8-K and Q3 FY2026 10-Q pack.  
 Quantitative screen signal remains **hold**.

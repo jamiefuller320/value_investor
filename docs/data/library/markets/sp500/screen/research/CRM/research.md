@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 76 · Updated 2026-12-22T22:23:27.026271+00:00 · Mode: structured_verdict_update_
+_Version 77 · Updated 2026-12-23T00:18:20.246329+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: underperform
-Rationale: Research still weakens the Strong Buy overlay: screen cheapness and ~$14.4bn FY26 FCF do not offset soft cRPO/Q4 guidance, 10-Q leverage and competitive AI headlines.
+Rationale: Empty 23 Dec news leaves soft cRPO/Q4 guidance and 10-Q leverage intact; screen cheapness and ~$14.4bn FY26 FCF still weaken the Strong Buy overlay versus AI-competition sentiment.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -375,4 +375,9 @@ No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) a
 ### 2026-12-22T22:23:27.026271+00:00
 The 22 Dec 22:23 UTC news batch adds only a sector peer piece (Datadog vs Docusign); no CRM-specific headlines since the 18:39 UTC refresh.  
 No new primary filings; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+No material change.
+
+### 2026-12-23T00:18:20.246329+00:00
+The 23 Dec news batch adds no articles since the 22 Dec 22:23 UTC refresh.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 No material change.
