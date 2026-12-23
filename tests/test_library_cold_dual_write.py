@@ -210,11 +210,11 @@ def test_manifest_excludes_objects_when_upload_fails(tmp_path: Path, monkeypatch
     assert not upload.ok
     assert s3_key not in upload.confirmed_s3_keys
     built = build_manifest_from_disk(lib, bucket_prefix=prefix, repo_root=repo)
-    guarded = apply_manifest_s3_residency_guard(built, parent_manifest=None, upload=upload)
+    guarded = apply_manifest_s3_residency_guard(built, upload=upload)
     assert guarded.objects == []
 
 
-def test_manifest_carries_parent_row_when_upload_failed_for_same_bytes():
+def test_manifest_drops_parent_row_when_upload_not_confirmed():
     prefix = "s3://bucket/prefix/ftse-library-cold/"
     rel = "catalogue_explorer/research/P/keep.json"
     digest = "a" * 64
@@ -253,10 +253,9 @@ def test_manifest_carries_parent_row_when_upload_failed_for_same_bytes():
         confirmed_s3_keys=frozenset(),
     )
     kept = manifest_objects_verified_in_s3(
-        manifest, parent_manifest=parent, confirmed_s3_keys=upload.confirmed_s3_keys
+        manifest, confirmed_s3_keys=upload.confirmed_s3_keys
     )
-    assert len(kept) == 1
-    assert kept[0].rel_path == rel
+    assert kept == []
 
 
 def test_ops_finding_on_upload_failure():

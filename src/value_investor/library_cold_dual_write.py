@@ -302,33 +302,19 @@ def upload_cold_blobs(
 def manifest_objects_verified_in_s3(
     manifest: LibraryRemoteManifest,
     *,
-    parent_manifest: LibraryRemoteManifest | None,
     confirmed_s3_keys: frozenset[str],
 ) -> list[LibraryRemoteObject]:
-    """Drop manifest rows that are not confirmed in S3 this run and not carried from parent."""
-    parent_objects = (
-        {obj.rel_path: obj for obj in parent_manifest.objects} if parent_manifest else {}
-    )
-    kept: list[LibraryRemoteObject] = []
-    for obj in manifest.objects:
-        if obj.s3_key in confirmed_s3_keys:
-            kept.append(obj)
-            continue
-        parent_obj = parent_objects.get(obj.rel_path)
-        if parent_obj is not None and parent_obj.sha256 == obj.sha256:
-            kept.append(obj)
-    return kept
+    """Keep only rows whose content-addressed key was confirmed in S3 this run."""
+    return [obj for obj in manifest.objects if obj.s3_key in confirmed_s3_keys]
 
 
 def apply_manifest_s3_residency_guard(
     manifest: LibraryRemoteManifest,
     *,
-    parent_manifest: LibraryRemoteManifest | None,
     upload: UploadSummary,
 ) -> LibraryRemoteManifest:
     objects = manifest_objects_verified_in_s3(
         manifest,
-        parent_manifest=parent_manifest,
         confirmed_s3_keys=upload.confirmed_s3_keys,
     )
     manifest.objects = objects
@@ -425,11 +411,7 @@ def run_dual_write_sync(
         git_ref_hint=git_ref_hint(root),
         repo_root=root,
     )
-    manifest = apply_manifest_s3_residency_guard(
-        manifest,
-        parent_manifest=parent_manifest,
-        upload=upload,
-    )
+    manifest = apply_manifest_s3_residency_guard(manifest, upload=upload)
     if not dry_run:
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
         write_json(manifest_path, manifest.to_dict(), compact=False)
