@@ -129,9 +129,7 @@ def probe_marker_body(run_id: str) -> bytes:
     return f"ftse-library-cold-probe\n{run_id}\n".encode()
 
 
-BOTO3_MISSING_DETAIL = (
-    "boto3 package not installed (pip install -e '.[s3]' or bash scripts/gha_pip_install.sh -e '.[s3]')"
-)
+BOTO3_MISSING_DETAIL = "boto3 package not installed (pip install -e '.[s3]' or bash scripts/gha_pip_install.sh -e '.[s3]')"
 
 
 def create_s3_client() -> tuple[Any | None, str | None]:
