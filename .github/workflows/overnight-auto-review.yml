@@ -1,0 +1,82 @@
+name: FTSE Overnight Auto-review
+
+# Rectification pass after the 02:30 ops-monitor hub refresh. See docs/ops/overnight-auto-review.md.
+on:
+  schedule:
+    - cron: "45 2 * * *"
+  workflow_dispatch:
+    inputs:
+      observe_only:
+        description: "Snapshot/digest only — no T0/T1/T2 actions"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [overnight-auto-review]
+
+permissions:
+  contents: write
+  actions: write
+  pull-requests: read
+
+concurrency:
+  group: ftse-overnight-auto-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Configure git author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run overnight review
+        id: review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_DISPATCH_PAT: ${{ secrets.WORKFLOW_DISPATCH_PAT }}
+          OBSERVE_ONLY: ${{ github.event.inputs.observe_only || 'false' }}
+        run: |
+          ARGS=(overnight-review --json)
+          if [ "${OBSERVE_ONLY:-}" = "true" ]; then
+            ARGS+=(--observe-only)
+          fi
+          ftse-ops-monitor "${ARGS[@]}" | tee /tmp/overnight_review.json
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          data = json.loads(Path("/tmp/overnight_review.json").read_text())
+          out = Path(os.environ["GITHUB_OUTPUT"])
+          with out.open("a", encoding="utf-8") as handle:
+              handle.write(
+                  "severity="
+                  + str((data.get("finding") or {}).get("severity") or "warn")
+                  + "\n"
+              )
+          print(data.get("finding", {}).get("summary", ""))
+          PY
+
+      - name: Commit overnight artifacts
+        id: commit_artifacts
+        env:
+          COMMIT_MESSAGE: "chore: overnight auto-review [skip ci]"
+          GHA_COMMIT_LABEL: "Overnight auto-review"
+        run: bash scripts/gha_commit_ops_monitor.sh
+
+      - name: Deploy dashboard after overnight artifacts
+        if: steps.commit_artifacts.outputs.changes_detected == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_ACTIONS: "true"
+        run: bash scripts/dispatch_pages.sh

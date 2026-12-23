@@ -8,6 +8,23 @@ import sys
 from pathlib import Path
 
 
+def test_import_cron_jobs_dry_run_overnight_auto_review():
+    script = Path("scripts/import_cron_jobs.py")
+    proc = subprocess.run(
+        [sys.executable, str(script), "--job", "overnight-auto-review", "--dry-run", "--json"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    rows = json.loads(proc.stdout)
+    assert len(rows) == 1
+    payload = rows[0]["payload"]["job"]
+    assert payload["title"] == "FTSE overnight auto-review (daily)"
+    assert payload["schedule"]["hours"] == [2]
+    assert payload["schedule"]["minutes"] == [45]
+    assert "overnight-auto-review.yml" in payload["url"]
+
+
 def test_import_cron_jobs_dry_run_data_backup():
     script = Path("scripts/import_cron_jobs.py")
     proc = subprocess.run(

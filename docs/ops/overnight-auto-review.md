@@ -21,14 +21,14 @@ Owner decisions (2026-12-23): `allow_meta_narrow_fix=true`, **2** auto-merges/ni
 
 | Phase | Trigger |
 |-------|---------|
-| PR1 | End of every `run_ops_monitor` (same as ops-monitor cron today) |
-| PR4 | Dedicated **02:45 UTC** cron-job.org + workflow backup |
+| Observe refresh | End of every `run_ops_monitor` (`apply_actions=false`; digest only) |
+| Rectification | **`ftse-ops-monitor overnight-review`** at **02:45 UTC** (cron-job.org + `overnight-auto-review.yml`) |
 
 ## Full automation wiring
 
 | Requirement | Implementation |
 |-------------|----------------|
-| Scheduled | `run_ops_monitor` → `run_overnight_auto_review` (PR4 adds 02:45 job) |
+| Scheduled | `overnight-auto-review.yml` / cron `overnight-auto-review` → `run_overnight_review_pass` |
 | Persisted finding | **Overnight auto-review** in `docs/data/ops_status.json` |
 | Runbook | This doc (linked from [ops-monitor.md](ops-monitor.md)) |
 | Daily hub | `morning_digest.json` → Status strip **Overnight** row in `daily_hub_attention` |
@@ -61,6 +61,13 @@ T0 skips: strategy/live-capital workflows, `run_id` already in `overnight_review
 or `self_heal_log.json`, and signatures at the self-heal playbook daily cap (2). Successful
 reruns append a **playbook** row to `self_heal_log.json` (`source=overnight_auto_review`).
 
+### Verify (PR4)
+
+T0 dispatch rows start as `status=awaiting_verify`. The **02:45** pass calls
+`reconcile_overnight_t0_verification` before and after rectification: a later `main`
+success on the same workflow marks the row `verified`; a later failure marks
+`verify_failed` (hub / next-night T1/T2 remain available).
+
 ## Classifier
 
 `src/value_investor/overnight_auto_review.py`:
@@ -78,7 +85,12 @@ reruns append a **playbook** row to `self_heal_log.json` (`source=overnight_auto
 
 ## CLI
 
-Overnight refresh is invoked from ops-monitor only. For local drill-down:
+```bash
+ftse-ops-monitor overnight-review --json
+ftse-ops-monitor overnight-review --observe-only --json
+```
+
+For local drill-down without the CLI:
 
 ```bash
 python3 -c "

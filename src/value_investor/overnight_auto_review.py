@@ -1208,6 +1208,7 @@ def apply_t0_rectification(
             "tier": "T0",
             "returncode": rc,
             "signature": sig.get("signature"),
+            "status": "awaiting_verify" if rc == 0 else "dispatch_failed",
         }
         entries.append(action_row)
         applied.append(action_row)
@@ -1217,6 +1218,148 @@ def apply_t0_rectification(
     store["last_t0_run_at"] = _iso(now)
     write_json(data_dir / ACTIONS_FILENAME, store, compact=False)
     return applied
+
+
+def reconcile_overnight_t0_verification(
+    data_dir: Path,
+    *,
+    repo: str | None = None,
+    token: str | None = None,
+    now: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """Mark prior T0 reruns verified or failed using later workflow runs on main."""
+    now = now or _utcnow()
+    repo, token = _github_repo_token(repo, token)
+    store = _load_actions_store(data_dir)
+    entries = [row for row in (store.get("entries") or []) if isinstance(row, dict)]
+    if not repo or not token:
+        return []
+    window_start = now - timedelta(hours=36)
+    runs_cache: dict[str, list[dict[str, Any]]] = {}
+
+    def runs_for(workflow_file: str) -> list[dict[str, Any]]:
+        if workflow_file not in runs_cache:
+            runs_cache[workflow_file] = [
+                row
+                for row in fetch_overnight_workflow_runs(
+                    repo=repo,
+                    token=token,
+                    window_start=window_start,
+                    now=now,
+                )
+                if _workflow_file_from_run(row) == workflow_file
+            ]
+        return runs_cache[workflow_file]
+
+    updated: list[dict[str, Any]] = []
+    for row in entries:
+        if str(row.get("tier") or "") != "T0":
+            continue
+        status = str(row.get("status") or "")
+        if status in {"verified", "verify_failed", "dispatch_failed"}:
+            continue
+        rc = row.get("returncode")
+        if rc not in (0, None):
+            row["status"] = "dispatch_failed"
+            updated.append(row)
+            continue
+        if status not in {"awaiting_verify", ""}:
+            continue
+        row["status"] = "awaiting_verify"
+        opened = _parse_github_time(str(row.get("at") or ""))
+        if opened is None:
+            continue
+        workflow_file = str(row.get("workflow_file") or "")
+        later: list[dict[str, Any]] = []
+        for run in runs_for(workflow_file):
+            created = _parse_github_time(str(run.get("created_at") or ""))
+            if created is None or created <= opened:
+                continue
+            if str(run.get("run_id") or run.get("id") or "") == str(row.get("run_id") or ""):
+                continue
+            later.append(run)
+        if not later:
+            continue
+        later.sort(key=lambda item: str(item.get("created_at") or ""))
+        conclusion = str(later[-1].get("conclusion") or "").lower()
+        if conclusion == "success":
+            row["verify_result"] = "pass"
+            row["status"] = "verified"
+            row["verified_at"] = _iso(now)
+            opened_sig = opened
+            row["fix_latency_seconds"] = max(0, int((now - opened_sig).total_seconds()))
+            updated.append(row)
+        elif conclusion in FAILURE_CONCLUSIONS:
+            row["verify_result"] = "fail"
+            row["status"] = "verify_failed"
+            row["verified_at"] = _iso(now)
+            updated.append(row)
+
+    if updated:
+        store["entries"] = entries[-200:]
+        store["last_verify_run_at"] = _iso(now)
+        write_json(data_dir / ACTIONS_FILENAME, store, compact=False)
+    return updated
+
+
+def patch_ops_status_with_overnight_finding(
+    status_path: Path,
+    finding: OpsFinding,
+) -> None:
+    """Replace the Overnight auto-review row in a committed ops_status.json."""
+    status_path = Path(status_path)
+    if not status_path.is_file():
+        return
+    try:
+        payload = read_json(status_path)
+    except (OSError, ValueError, TypeError):
+        return
+    if not isinstance(payload, dict):
+        return
+    findings = [
+        row
+        for row in (payload.get("findings") or [])
+        if isinstance(row, dict) and row.get("title") != FINDING_TITLE
+    ]
+    findings.append(finding.to_dict())
+    payload["findings"] = findings
+    write_json(status_path, payload, compact=False)
+
+
+def run_overnight_review_pass(
+    *,
+    data_dir: Path | None = None,
+    status_path: Path | None = None,
+    repo: str | None = None,
+    token: str | None = None,
+    now: datetime | None = None,
+    timezone: str = DEFAULT_TIMEZONE,
+) -> tuple[dict[str, Any], dict[str, Any], OpsFinding, list[dict[str, Any]]]:
+    """02:45 pass: verify prior T0, apply T0/T1/T2, refresh digest, patch ops_status."""
+    data_dir = Path(data_dir or DEFAULT_DATA_DIR)
+    status_path = Path(status_path or data_dir / "ops_status.json")
+    reconcile_overnight_t0_verification(data_dir, repo=repo, token=token, now=now)
+    findings: list[OpsFinding] = []
+    if status_path.is_file():
+        try:
+            payload = read_json(status_path)
+            for row in payload.get("findings") or []:
+                if isinstance(row, dict):
+                    findings.append(OpsFinding(**row))
+        except (OSError, ValueError, TypeError):
+            findings = []
+    snapshot, digest, finding = run_overnight_auto_review(
+        data_dir=data_dir,
+        repo=repo,
+        token=token,
+        now=now,
+        timezone=timezone,
+        findings=findings,
+        apply_actions=True,
+    )
+    verified = reconcile_overnight_t0_verification(data_dir, repo=repo, token=token, now=now)
+    patch_ops_status_with_overnight_finding(status_path, finding)
+    return snapshot, digest, finding, verified
 
 
 def run_overnight_auto_review(
@@ -1229,7 +1372,7 @@ def run_overnight_auto_review(
     findings: list[OpsFinding] | None = None,
     apply_actions: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any], OpsFinding]:
-    """Build snapshot + digest; optional T0 rectification when *apply_actions* is true."""
+    """Build snapshot + digest; optional T0/T1/T2 rectification when *apply_actions* is true."""
     data_dir = Path(data_dir or DEFAULT_DATA_DIR)
     snapshot = build_overnight_gha_snapshot(
         data_dir=data_dir,
@@ -1306,6 +1449,9 @@ __all__ = [
     "overnight_window_start",
     "apply_t1_t2_rectification",
     "load_overnight_policy",
+    "patch_ops_status_with_overnight_finding",
+    "reconcile_overnight_t0_verification",
     "run_overnight_auto_review",
+    "run_overnight_review_pass",
     "workflow_t0_rerun_allowed",
 ]

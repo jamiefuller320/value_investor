@@ -273,6 +273,15 @@ def _job_specs() -> list[CronJobSpec]:
             wdays=[-1],
         ),
         CronJobSpec(
+            key="overnight-auto-review",
+            title="FTSE overnight auto-review (daily)",
+            workflow="overnight-auto-review.yml",
+            body={"ref": REF},
+            hours=[2],
+            minutes=[45],
+            wdays=[-1],
+        ),
+        CronJobSpec(
             key="ops-monitor",
             title="FTSE ops monitor (daily)",
             workflow="ops-monitor.yml",
