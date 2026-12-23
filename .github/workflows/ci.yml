@@ -30,7 +30,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+            git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.base.sha }}"
+            git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.head.sha }}"
           elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
             git fetch --no-tags --depth=1 origin "${{ github.event.before }}"
           fi
@@ -53,20 +54,21 @@ jobs:
       - name: Deferred-ideas ID guard
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            ftse-defer check-ids --base "origin/${{ github.base_ref }}"
+            ftse-defer check-ids --base "${{ github.event.pull_request.base.sha }}"
           else
             ftse-defer check-ids
           fi
 
       - name: Ruff (changed Python only)
         env:
-          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+          BASE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'HEAD' }}
         run: |
           if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
             echo "Initial push — skipping scoped ruff"
             exit 0
           fi
-          python3 scripts/check_changed_python.py --base "${BASE_REF}" --head HEAD
+          python3 scripts/check_changed_python.py --base "${BASE_REF}" --head "${HEAD_REF}"
 
   test:
     needs: validate

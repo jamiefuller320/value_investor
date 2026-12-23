@@ -23,8 +23,9 @@ def git_changed_files(
     if base_ref == head_ref:
         return []
     cwd = str(repo_root) if repo_root is not None else None
+    # Two-commit diff (not three-dot): shallow CI clones may not have a merge-base.
     proc = subprocess.run(
-        ["git", "diff", "--name-only", "--diff-filter=ACMRT", f"{base_ref}...{head_ref}"],
+        ["git", "diff", "--name-only", "--diff-filter=ACMRT", base_ref, head_ref],
         check=False,
         capture_output=True,
         text=True,
