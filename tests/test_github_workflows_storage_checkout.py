@@ -113,9 +113,7 @@ def test_ci_workflow_sparse_bulk_exclude() -> None:
     data = _parse(WF / "ci.yml")
     for job_name in ("validate", "test"):
         steps = data["jobs"][job_name]["steps"]
-        checkout = next(
-            s for s in steps if str(s.get("uses", "")).startswith("actions/checkout")
-        )
+        checkout = next(s for s in steps if str(s.get("uses", "")).startswith("actions/checkout"))
         sc = (checkout.get("with") or {}).get("sparse-checkout", "")
         for ex in BULK_EXCLUSIONS:
             assert ex in sc, f"ci.yml {job_name} missing {ex}"
@@ -127,9 +125,7 @@ def test_ci_main_nightly_test_jobs_use_full_checkout() -> None:
     data = _parse(WF / "ci-main-nightly.yml")
     for job_name in ("validate", "test"):
         steps = data["jobs"][job_name]["steps"]
-        checkout = next(
-            s for s in steps if str(s.get("uses", "")).startswith("actions/checkout")
-        )
+        checkout = next(s for s in steps if str(s.get("uses", "")).startswith("actions/checkout"))
         assert (checkout.get("with") or {}).get("sparse-checkout") is None, job_name
 
 
