@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from value_investor.ops_monitor import OpsFinding
 from value_investor.overnight_auto_review import (
     FINDING_TITLE,
     build_morning_digest,
@@ -14,7 +15,6 @@ from value_investor.overnight_auto_review import (
     overnight_window_start,
     run_overnight_auto_review,
 )
-from value_investor.ops_monitor import OpsFinding
 
 
 def test_overnight_window_start_before_evening_same_day():
