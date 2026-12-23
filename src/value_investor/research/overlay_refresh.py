@@ -79,6 +79,58 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
 _DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
 
 
+def _gap_fill_library_sources_candidate_dirs(
+    *,
+    ticker: str,
+    market: str | None,
+    library_root: Path | None = None,
+) -> list[Path]:
+    """Library ``…/sources`` trees to read when gap-fill runs in an isolated tmp dir."""
+    from value_investor.catalogue_universe import catalogue_sources_dir
+    from value_investor.library_dedupe import research_home_market
+    from value_investor.research.market_store import (
+        committed_research_dir,
+        is_ftse_market,
+        library_ticker_dir,
+    )
+
+    root = Path(library_root or _DEFAULT_LIBRARY_ROOT)
+    mid = str(market or "").strip()
+    if mid and is_ftse_market(mid):
+        return []
+
+    ordered: list[Path] = []
+
+    def _append_research_market(market_id: str) -> None:
+        ticker_dir = library_ticker_dir(
+            committed_research_dir(market_id, library_root=root), ticker
+        )
+        if ticker_dir is not None:
+            ordered.append(ticker_dir / "sources")
+
+    if mid:
+        _append_research_market(mid)
+        home = research_home_market(root, ticker)
+        if home and home != mid:
+            _append_research_market(home)
+    else:
+        ordered.append(catalogue_sources_dir(root, ticker))
+        home = research_home_market(root, ticker)
+        if home:
+            _append_research_market(home)
+
+    ordered.append(catalogue_sources_dir(root, ticker))
+    deduped: list[Path] = []
+    seen: set[Path] = set()
+    for candidate in ordered:
+        key = candidate.resolve()
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(candidate)
+    return deduped
+
+
 def _gap_fill_library_sources_dir(
     sources_dir: Path,
     *,
@@ -86,7 +138,7 @@ def _gap_fill_library_sources_dir(
     market: str | None,
 ) -> Path | None:
     """Committed library ``…/sources`` for gap-closure when ``sources_dir`` is isolated."""
-    from value_investor.research.market_store import committed_research_dir, is_ftse_market
+    from value_investor.library_remote import library_path_available
 
     resolved = Path(sources_dir).resolve()
     library_root = _DEFAULT_LIBRARY_ROOT.resolve()
@@ -97,15 +149,10 @@ def _gap_fill_library_sources_dir(
     except ValueError:
         pass
 
-    mid = str(market or "").strip()
-    if not mid or is_ftse_market(mid):
-        return None
-    candidate = committed_research_dir(mid) / str(ticker or "").strip().upper() / "sources"
-    filings_index = candidate / "filings" / "filings_index.json"
-    from value_investor.library_remote import library_path_available
-
-    if filings_index.is_file() or library_path_available(filings_index):
-        return candidate
+    for candidate in _gap_fill_library_sources_candidate_dirs(ticker=ticker, market=market):
+        filings_index = candidate / "filings" / "filings_index.json"
+        if filings_index.is_file() or library_path_available(filings_index):
+            return candidate
     return None
 
 
@@ -119,10 +166,12 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
 ) -> dict[str, Any]:
     """Materialize cold-only filing bodies into an isolated gap-fill ``sources_dir``.
 
-    When ``library-cold-dual-write`` is overdue, statutory bodies may exist only in
-    S3/manifest. Gap-closure batching runs in isolated tmp dirs; this copies hybrid
-    reads into ``filings/bodies`` before regional refetch ladders hit the network.
+    When ``library-cold-dual-write`` fails or lags, statutory bodies may exist only in
+    S3/manifest while filing indexes still show ``has_body``. Gap-closure batching runs
+    in isolated tmp dirs; this copies hybrid reads into ``filings/bodies`` before
+    regional refetch ladders hit the network.
     Finding family ``3640c156c660adda`` (library cold dual-write workflow overdue).
+    Finding family ``b19065ad1a3c35bb`` (library cold dual-write workflow failure).
     """
     from value_investor.library_remote import (
         LibraryDataMissError,
@@ -166,8 +215,6 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
             continue
         local_path = bodies_dir / f"{row_id}.txt"
         if local_path.is_file():
-            continue
-        if row.get("has_body"):
             continue
         lib_path = lib_bodies / f"{row_id}.txt"
         attempted += 1
@@ -752,8 +799,9 @@ def install_gap_fill_library_cold_filing_bodies_hydrate_hook() -> None:
     """Copy cold-store filing bodies into gap-fill packs before regional refetch ladders.
 
     Installed innermost on ``prepare_gap_fill_source_pack`` so isolated ingest-improvement
-    batching can thicken bodies when dual-write uploads lag behind library ingest.
+    batching can thicken bodies when dual-write uploads fail or lag behind library ingest.
     Finding family ``3640c156c660adda`` (library cold dual-write workflow overdue).
+    Finding family ``b19065ad1a3c35bb`` (library cold dual-write workflow failure).
     """
     if getattr(install_gap_fill_library_cold_filing_bodies_hydrate_hook, "_installed", False):
         return
