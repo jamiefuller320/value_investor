@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 65 · Updated 2026-12-23T00:21:02.007282+00:00 · Mode: structured_verdict_update_
+_Version 66 · Updated 2026-12-23T02:32:13.279798+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -324,3 +324,8 @@ Screen remains **strong_buy**; regulatory and cyclical risks are unchanged.
 The 23 Dec news batch adds no articles since the 22:26 UTC refresh.  
 On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
 Screen remains **strong_buy**; regulatory and cyclical risks are unchanged.
+
+### 2026-12-23T02:32:13.279798+00:00
+The 02:31 UTC news batch adds HPE peer-volatility copy only; no new Dell disclosures or filings.  
+On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
+Screen remains **strong_buy**; no material change.

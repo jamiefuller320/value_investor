@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 4 · Updated 2026-12-23T00:51:00.241649+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-23T03:08:28.260386+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -28,4 +28,9 @@ Yahoo quarterly cashflow remains empty; screen TTM FCF is still unverified versu
 ### 2026-12-23T00:51:00.241649+00:00
 No material news since the 22 Dec structured pass (empty articles in this batch).
 Refreshed ingest still shows FY26 US$9.7bn revenue, group FCF US$1,512m and 1H26 ex-Tencent FCF US$59m in filings.
+Yahoo quarterly cashflow remains empty; screen TTM FCF is still unverified versus filing bridges.
+
+### 2026-12-23T03:08:28.260386+00:00
+No material news in the 03:06 batch since the 00:51 structured pass (empty articles).  
+Refreshed ingest still shows FY26 US$9.7bn revenue, filing group FCF US$1,512m and 1H26 ex-Tencent FCF US$59m.  
 Yahoo quarterly cashflow remains empty; screen TTM FCF is still unverified versus filing bridges.

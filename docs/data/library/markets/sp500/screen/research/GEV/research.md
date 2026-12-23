@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 59 · Updated 2026-12-23T01:05:02.421122+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-23T03:25:16.038087+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.60
 Call63: underperform
-Rationale: No new filings or headlines; filed FY25 FCF $3.71bn remains far below TTM ~$17.15bn with prepayment and turbine-oversupply risks unresolved, so research still weakens the buy case.
+Rationale: Empty news batch and unchanged filed FY25 FCF $3.71bn vs TTM ~$17.15bn leave prepayment, oversupply and Wind risks unresolved, so research still weakens the buy case.
 RiskTags: cyclical, regulatory, governance, pension, competitive, liquidity, leverage, customer_concentration, key_person, litigation, accounting
 
 ## Weekly updates
@@ -293,4 +293,9 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and the FCF-
 ### 2026-12-23T01:05:02.421122+00:00
 No material change: incremental news since 22 Dec 23:15 UTC is empty; no new SEC filings in the pack.  
 01:04 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and the FCF-basis gap from prior runs remain unresolved.
+
+### 2026-12-23T03:25:16.038087+00:00
+No material change: incremental news since 01:05 UTC is empty; no new SEC filings in the pack.  
+03:24 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and the FCF-basis gap from prior runs remain unresolved.

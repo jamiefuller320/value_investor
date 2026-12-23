@@ -1,6 +1,6 @@
 # Currys plc (CURY.L) — Research memo
 
-_Version 28 · Updated 2026-12-23T00:20:23.191908+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-23T02:31:28.300266+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -148,4 +148,9 @@ Fundamentals unchanged from the 17 Dec “Higher profits and stronger cash flow�
 ### 2026-12-23T00:20:23.191908+00:00
 Strong buy screen holds (23rd week; trend stable); filings index refreshed 23 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
 News batch since the 22 Dec refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-23T02:31:28.300266+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 23 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 00:20 UTC refresh is empty.  
 Fundamentals unchanged from the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.

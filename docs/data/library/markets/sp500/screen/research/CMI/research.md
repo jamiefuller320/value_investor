@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 69 · Updated 2026-12-23T00:17:44.395609+00:00 · Mode: structured_verdict_update_
+_Version 70 · Updated 2026-12-23T02:28:10.124136+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -346,3 +346,8 @@ Raymond James ($625 target cut), Barclays and Morgan Stanley Equal Weight themes
 The 23 Dec 00:17 UTC news batch adds no articles since the 22 Dec 22:23 UTC refresh.
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a buy.
 Raymond James ($625 target cut), Barclays and Morgan Stanley Equal Weight themes are unchanged; no new verified filing disclosure.
+
+### 2026-12-23T02:28:10.124136+00:00
+The 23 Dec 02:27 UTC news batch adds no articles since the 00:17 UTC refresh.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a buy.  
+Raymond James, Barclays and Morgan Stanley Equal Weight themes are unchanged; no new verified filing disclosure.

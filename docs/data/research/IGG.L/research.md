@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 36 · Updated 2026-12-23T00:28:05.009392+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-23T02:43:55.248541+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Empty 23 Dec news and no RNS after 14 Dec; £486m FCF and a 21-week buy with accumulate timing are unchanged—research modestly confirms buy; regulatory and governance watches remain.
+Rationale: Empty post–00:28 news and no RNS after 14 Dec; £486m FCF and a 21-week buy with accumulate timing are unchanged—research modestly confirms buy; regulatory and governance watches remain.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -180,4 +180,9 @@ Buy screen unchanged on filing-backed FCF £486m (21 weeks, accumulate timing); 
 ### 2026-12-23T00:28:05.009392+00:00
 No new trading statements, accounts, or RNS since the 22 Dec refresh; the 23 Dec filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
 The post–22:38 news batch (`news_batch_20261223_002718.json`) is empty.  
+Buy screen unchanged on filing-backed FCF £486m (21 weeks, accumulate timing); EPS-basis and Jersey governance watch items persist.
+
+### 2026-12-23T02:43:55.248541+00:00
+No new trading statements, accounts, or RNS since the 00:28 refresh; the 23 Dec filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–00:28 news batch (`news_batch_20261223_024256.json`) is empty.  
 Buy screen unchanged on filing-backed FCF £486m (21 weeks, accumulate timing); EPS-basis and Jersey governance watch items persist.

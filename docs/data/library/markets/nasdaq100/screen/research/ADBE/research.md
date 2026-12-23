@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 67 · Updated 2026-12-22T23:44:45.345158+00:00 · Mode: structured_verdict_update_
+_Version 68 · Updated 2026-12-23T01:48:18.999310+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.60
 Call63: inline
-Rationale: Research confirms hold: no new disclosures; the 9 Dec 8-K still pairs record revenue with softer ARR and FY2027 outlook that tempers the screen case.
+Rationale: Research confirms hold: no news since 22 Dec; the 9 Dec 8-K still pairs record revenue with softer ARR and FY2027 outlook that tempers the screen case.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -331,4 +331,9 @@ Quantitative screen signal remains **hold**.
 ### 2026-12-22T23:44:45.345158+00:00
 No material change since the 21:45 UTC refresh on 22 Dec 2026.  
 The 23:44 news batch returned zero articles; no new SEC filings beyond the 9 Dec 8-K and Q3 FY2026 10-Q pack.  
+Quantitative screen signal remains **hold**.
+
+### 2026-12-23T01:48:18.999310+00:00
+No material change since the 22 Dec 23:44 UTC refresh.  
+The 23 Dec news batch returned zero articles; no new SEC filings beyond the 9 Dec 8-K and Q3 FY2026 10-Q pack.  
 Quantitative screen signal remains **hold**.

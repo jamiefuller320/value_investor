@@ -1,6 +1,6 @@
 # GlobalData Plc (DATA.L) — Research memo
 
-_Version 64 · Updated 2026-12-23T01:02:45.421362+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2026-12-23T03:22:44.168717+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: Cheapness supports the screen, but filing FCF above trailing cash flow and governance, leverage and accounting flags still limit research conviction versus Strong Buy.
+Rationale: Cheapness supports Strong Buy, but filing FCF above screen TTM and governance, leverage and accounting flags still cap research conviction.
 RiskTags: cyclical, competitive, governance, leverage, key_person, accounting, other
 
 ## Weekly updates
@@ -318,4 +318,9 @@ Screen remains **Strong Buy** (10/22, five weeks, stable); filing FCF £40M vs s
 ### 2026-12-23T01:02:45.421362+00:00
 No new GlobalData RNS since the 2 Nov total voting-rights notice; the 23 Dec filing pull adds no results or trading update.  
 News batch since 22 Dec 23:13 UTC is empty—no DATA.L-specific coverage.  
+Screen remains **Strong Buy** (10/22, five weeks, stable); filing FCF £40M vs screen TTM £30.6M mismatch unchanged.
+
+### 2026-12-23T03:22:44.168717+00:00
+No new GlobalData RNS since the 2 Nov total voting-rights notice; the 23 Dec filing pull still adds no results or trading update.  
+News batch since 23 Dec 01:02 UTC is empty—no DATA.L-specific coverage.  
 Screen remains **Strong Buy** (10/22, five weeks, stable); filing FCF £40M vs screen TTM £30.6M mismatch unchanged.

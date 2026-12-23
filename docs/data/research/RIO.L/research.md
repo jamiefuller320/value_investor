@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 32 · Updated 2026-12-23T00:53:28.771597+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-23T03:12:12.521118+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -159,5 +159,10 @@ Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earn
 
 ### 2026-12-23T00:53:28.771597+00:00
 No articles or RNS in `news_batch_20261223_005143.json` since the 22 Dec evening verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-23T03:12:12.521118+00:00
+No articles or RNS in `news_batch_20261223_030932.json` since the 23 Dec 00:53 verdict run.  
 Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
 Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
