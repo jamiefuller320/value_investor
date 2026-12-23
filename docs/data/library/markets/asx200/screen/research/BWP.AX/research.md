@@ -1,6 +1,6 @@
 # BWP Trust (BWP.AX) — Research memo
 
-_Version 1 · Updated 2026-12-21T07:52:28.196479+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-23T08:41:06.927926+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,7 +8,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.72
+Confidence: 0.74
 Call63: outperform
-Rationale: FY26 filings back cheapness and dividend growth (FFO $140.9m, 19.41c distributions, NTA $4.11), but FCF-style cover vs paid distributions stays &lt;1.0× and ~104% FFO payout leaves the screen’s dividend pass REIT-specific, not cash-cover...
+Rationale: FY26 filings support the screen’s value and income case (FFO up, NTA $4.11, growing distributions), but FY26 distributions slightly exceed FFO per security and guided FY27 payout ~104% of FFO; filing-aligned FCF (~$120m) sits below Yahoo...
 RiskTags: customer_concentration, leverage, cyclical
