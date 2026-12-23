@@ -33,7 +33,9 @@ def discover_test_files(*, test_root: Path = DEFAULT_TEST_ROOT) -> list[str]:
     return sorted(files)
 
 
-def load_duration_table(path: Path = DEFAULT_DURATIONS_PATH) -> tuple[dict[str, float], float] | None:
+def load_duration_table(
+    path: Path = DEFAULT_DURATIONS_PATH,
+) -> tuple[dict[str, float], float] | None:
     """Return (path → seconds, fallback seconds) or None when the store is absent."""
     if not path.is_file():
         return None
@@ -63,10 +65,7 @@ def partition_by_duration(
         raise ValueError("num_shards must be >= 1")
     buckets: dict[int, list[str]] = {i: [] for i in range(num_shards)}
     loads = [0.0] * num_shards
-    weighted = [
-        (path, durations.get(path, fallback_seconds))
-        for path in sorted(files)
-    ]
+    weighted = [(path, durations.get(path, fallback_seconds)) for path in sorted(files)]
     for path, weight in sorted(weighted, key=lambda item: (-item[1], item[0])):
         shard = min(range(num_shards), key=lambda i: (loads[i], i))
         buckets[shard].append(path)
