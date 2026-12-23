@@ -23,8 +23,6 @@ from value_investor.ftse_gap_scan import (
     scan_ftse_gaps,
 )
 from value_investor.ftse_gap_scan_cli import build_parser
-
-pytestmark = pytest.mark.committed_data
 from value_investor.ftse_statement_fetch import (
     EMPTY_RECORD_NAME,
     STATEMENT_NAME,
@@ -32,6 +30,8 @@ from value_investor.ftse_statement_fetch import (
     persist_missing_annual_statements,
     write_fetched_statement,
 )
+
+pytestmark = pytest.mark.committed_data
 
 ROOT = Path(__file__).resolve().parents[1]
 
