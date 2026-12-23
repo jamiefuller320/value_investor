@@ -2,8 +2,8 @@
 
 Scheduled pass **before ~04:00 Europe/London** that collates overnight GitHub Actions
 activity and open ops-monitor warnings into one **morning digest** on the Daily hub.
-**PR2** enables **T0** reruns only (existing playbooks + push-race link + one
-`live_network` nightly rerun/night). T1/T2 and the 02:45 schedule land in PR3–PR4.
+**PR2:** T0 reruns. **PR3:** policy JSON + T1/T2 drafts. **PR4:** 02:45 schedule +
+verify docs.
 
 Owner decisions (2026-12-23): `allow_meta_narrow_fix=true`, **2** auto-merges/night (PR3),
 **02:45 UTC** schedule (PR4), one `live_network` nightly rerun then hub (PR2), push-race → T0
@@ -42,7 +42,20 @@ Lane: `mode=observe_only` or `mode=t0_rectify` after T0 actions. Finding stays
 |--------|--------|
 | Snapshot row `suggested_tier=T0` | `choose_playbook` → `gh run rerun --failed` (data/meta workflows only) |
 | Ops finding **Scheduled run lost to push race** | Rerun failed ingest (etc.) runs whose logs match push-race signatures |
-| `ci-main-nightly.yml` `live_network`-only pytest | One rerun per Europe/London date; repeat failures → hub (PR3) |
+| `ci-main-nightly.yml` `live_network`-only pytest | One rerun per Europe/London date; repeat failures → hub |
+
+### T1 / T2 (PR3)
+
+Policy: `docs/data/overnight_review_policy.json` (owner defaults committed).
+
+| Tier | Behaviour |
+|------|-----------|
+| **T1** | Draft eng task (`source=overnight_auto_review`), `auto_merge=true` when narrow + data/meta policy allows; cap **2** auto-merge dispatches/night; dispatch **engineering-queue** |
+| **T2** | Supervised draft (`auto_merge=false`) when scope is broad |
+| **Never-auto** | Strategy workflows, `BLOCKED_PATHS`, strategy gate modules — no draft |
+| **Dedup** | Skip `run_id` already in `overnight_review_actions.json` or `self_heal_log.json`; data/meta lanes only |
+
+Merges still require green CI + path guard + **hunter-merge-gate** (existing automation).
 
 T0 skips: strategy/live-capital workflows, `run_id` already in `overnight_review_actions.json`
 or `self_heal_log.json`, and signatures at the self-heal playbook daily cap (2). Successful
