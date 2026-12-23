@@ -68,7 +68,8 @@ jobs:
             echo "Initial push — skipping scoped ruff"
             exit 0
           fi
-          python3 scripts/check_changed_python.py --base "${BASE_REF}" --head "${HEAD_REF}"
+          # Shallow validate: compare PR base/head SHAs directly (no merge-base walk).
+          python3 scripts/check_changed_python.py --no-merge-base --base "${BASE_REF}" --head "${HEAD_REF}"
 
   test:
     needs: validate
