@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T02:38:49.134165+00:00",
+  "generated_at": "2026-12-23T07:57:37.497824+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -8,10 +8,10 @@
   "checklist_updated_at": "2026-12-22",
   "counts": {
     "new_info": 5,
-    "unacked": 14,
+    "unacked": 13,
     "acked": 33,
     "automated": 22,
-    "human": 52,
+    "human": 51,
     "dormant": 8
   },
   "dormant_task_ids": [
@@ -39,16 +39,17 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "3 attention-parked eng tasks",
-        "updated_at": "2026-12-23T02:38:44.932344+00:00",
-        "fingerprint": "1658572d5fb22c98",
+        "headline": "4 attention-parked eng tasks",
+        "updated_at": "2026-12-23T07:57:32.319131+00:00",
+        "fingerprint": "11a9a66591c30267",
         "bullets": [
-          "Parked tasks: 3 (attention ~3)",
-          "Queue-clearing pause active: False — evaluated 2026-12-23T02:38:43.230422+00:00",
+          "Parked tasks: 4 (attention ~4)",
+          "Queue-clearing pause active: False — evaluated 2026-12-23T07:57:29.517221+00:00",
           "Traffic pause active: False",
           "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
           "eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml",
-          "eng-20261222-05: Data self-heal 6d4c3655337b5f79: memo-model-comparison.yml"
+          "eng-20261222-05: Data self-heal 6d4c3655337b5f79: memo-model-comparison.yml",
+          "eng-20261223-04: Data self-heal 6766a9c8ee0e435d: library-cold-dual-write.yml"
         ],
         "source_keys": [
           "engineering_tasks"
@@ -83,7 +84,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-23T02:38:02.768249+00:00",
+        "updated_at": "2026-12-23T07:56:39.709986+00:00",
         "fingerprint": "c24f2288a1651c00",
         "bullets": [
           "ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -249,7 +250,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-23T02:34:00.974317+00:00",
+        "updated_at": "2026-12-23T07:50:13.845807+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -292,7 +293,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-23T02:34:00.964114+00:00",
+        "updated_at": "2026-12-23T07:50:13.833060+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -334,11 +335,11 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Lifecycle queue · 38 active",
-        "updated_at": "2026-12-23T02:34:00.628567+00:00",
-        "fingerprint": "ed3387bb8a2a8026",
+        "headline": "Lifecycle queue · 43 active",
+        "updated_at": "2026-12-23T07:50:13.279815+00:00",
+        "fingerprint": "22a46a9771642463",
         "bullets": [
-          "Active uncommented cards: 38",
+          "Active uncommented cards: 43",
           "Work Lifecycle tab cards before ack."
         ],
         "source_keys": [
@@ -348,7 +349,7 @@
         "auto_ackable": false,
         "lifecycle_queue_status": {
           "ack_sufficient": false,
-          "active_count": 38,
+          "active_count": 43,
           "reason": "active_cards_pending"
         }
       },
@@ -380,37 +381,6 @@
         "headline": "See runbook for analysis inputs",
         "updated_at": null,
         "fingerprint": "4c00cc22dcbdd251",
-        "bullets": [],
-        "source_keys": []
-      },
-      "ack": {
-        "acked": false,
-        "stale": false,
-        "acked_at": null,
-        "decision": null,
-        "finding_fingerprint": null
-      },
-      "sort_bucket": "unacked",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
-      "id": "adhoc-l760-library-cold-s3-setup",
-      "title": "L760 — library cold store S3 prefix, IAM, lifecycle",
-      "summary": "One-time AWS + verify after L760 PR2 merges (James). Use the existing BACKUP_S3_URI bucket; no new GitHub secrets — extend the backup IAM user policy with docs/ops/aws/library-cold-store-iam-policy.json (prefix ftse-library-cold/ under BACKUP_S3_URI). Add lifecycle per docs/ops/aws/library-cold-store-lifecycle.example.json: ftse-library-cold/objects/ must have no current-object Expiration (content-addressed blobs stay until manifest GC); noncurrent versions 90d and abort incomplete MPU 7d on objects/; 365 days Expiration on ftse-library-cold/monthly/ (see data-backup.md and library-cold-store-s3.md). Confirm GitHub secrets BACKUP_S3_URI, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION still valid. Verify: aws s3 ls on library_cold_uri from docs/ops/library-cold-store-s3.md. Runtime upload wiring ships in later PRs; this gate unblocks them.",
-      "automated": false,
-      "cadence": "ad_hoc",
-      "section_id": "ad_hoc",
-      "section_title": "Ad hoc (when triggered)",
-      "doc_path": "docs/ops/library-cold-store-s3.md",
-      "doc_anchor": "verify-human-after-policy-apply",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/library-cold-store-s3.md#verify-human-after-policy-apply",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "See runbook for analysis inputs",
-        "updated_at": null,
-        "fingerprint": "c3c48ba4027d4a00",
         "bullets": [],
         "source_keys": []
       },

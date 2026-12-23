@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-23T07:30:09.712351+00:00",
+  "compiled_at": "2026-12-23T07:57:32.319131+00:00",
   "run_at": null,
-  "task_count": 409,
+  "task_count": 411,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7612,6 +7612,78 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261223-06",
+      "area": "ingest",
+      "title": "Finding family 3640c156c660adda: Workflow overdue: Library cold dual-write",
+      "summary": "data defect for Workflow overdue: Library cold dual-write. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "3640c156c660adda",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261223-05",
+      "area": "ingest",
+      "title": "Finding family b19065ad1a3c35bb: Recent workflow failure: Library cold dual-write",
+      "summary": "data defect for Recent workflow failure: Library cold dual-write. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "b19065ad1a3c35bb",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261223-03",
@@ -26073,7 +26145,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-22T22:25:04.238966+00:00",
+    "evaluated_at": "2026-12-23T07:57:30.213267+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -26136,8 +26208,8 @@
     "resumed_at": "2026-12-10T04:12:34.861864+00:00"
   },
   "queue_clearing": {
-    "attention_parked_count": 3,
-    "evaluated_at": "2026-12-23T07:33:14.837336+00:00",
+    "attention_parked_count": 4,
+    "evaluated_at": "2026-12-23T07:57:29.517221+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -26150,6 +26222,6 @@
     "last_sent_at": "2026-12-23T07:33:30.962726+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-23T07:30:09.712351+00:00",
+  "generated_at": "2026-12-23T07:57:32.319131+00:00",
   "data_self_heal_compiled": true
 }
