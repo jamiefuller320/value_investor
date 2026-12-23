@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import re
+import subprocess
 from datetime import UTC, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
@@ -32,7 +33,10 @@ WINDOW_LOCAL_START_HOUR = 18
 DEFAULT_DATA_DIR = Path("docs/data")
 SNAPSHOT_FILENAME = "overnight_gha_snapshot.json"
 DIGEST_FILENAME = "morning_digest.json"
+ACTIONS_FILENAME = "overnight_review_actions.json"
 FINDING_TITLE = "Overnight auto-review"
+OVERNIGHT_TASK_SOURCE = "overnight_auto_review"
+MODE_T0_ENABLED = "t0_rectify"
 MAX_RUNS = 200
 MAX_FAILURE_LOG_RUNS = 8
 FAILURE_CONCLUSIONS = frozenset({"failure", "timed_out", "cancelled", "action_required"})
@@ -253,6 +257,7 @@ def classify_run_row(
         "suggested_tier": route["tier"],
         "suggested_action": route["action"],
         "suggested_reason": route["reason"],
+        "log_excerpt": (log_text or "")[:2000],
     }
 
 
@@ -459,7 +464,7 @@ def overnight_finding_from_digest(digest: dict[str, Any]) -> OpsFinding:
     summary = (
         f"{digest.get('headline') or 'overnight review'}. "
         f"Window from {digest.get('window_start_utc') or '?'}. "
-        f"Mode={mode}; rectification disabled until PR2–PR3."
+        f"Mode={mode}."
     )
     return OpsFinding(
         severity=severity,
@@ -521,6 +526,266 @@ def check_overnight_auto_review(
     return [overnight_finding_from_digest(digest)]
 
 
+_LIVE_NETWORK_ONLY_RE = re.compile(
+    r"live_network|has_fetchable_ir|@pytest\.mark\.live_network",
+    re.I,
+)
+
+
+def _live_network_only_failure(log_text: str) -> bool:
+    text = log_text or ""
+    return bool(_LIVE_NETWORK_ONLY_RE.search(text)) and "FAILED tests/" in text
+
+
+def _push_race_log(log_text: str) -> bool:
+    from value_investor.data_self_heal import build_signature, choose_playbook
+
+    sig = build_signature("ingest-loop.yml", log_text)
+    return choose_playbook(sig, kind="failure", log_text=log_text) == "rerun_transient"
+
+
+_T0_RERUN_DENY_MARKERS = (
+    "paper-auto",
+    "strategy-book",
+    "decision-review",
+    "paper-learning",
+    "learning-director",
+    "lifecycle-experiment",
+)
+
+
+def workflow_t0_rerun_allowed(workflow_file: str) -> bool:
+    """T0 reruns only on data/meta workflows; never strategy or live-capital lanes."""
+    from value_investor.data_self_heal import STRATEGY_WORKFLOW_FILES, workflow_lane
+
+    name = str(workflow_file or "").strip()
+    if not name:
+        return False
+    if name in STRATEGY_WORKFLOW_FILES:
+        return False
+    lane = workflow_lane(name)
+    if lane not in {"data", "meta"}:
+        return False
+    lowered = name.lower()
+    return not any(marker in lowered for marker in _T0_RERUN_DENY_MARKERS)
+
+
+def _known_rerun_run_ids(data_dir: Path, store: dict[str, Any]) -> set[str]:
+    from value_investor.data_self_heal import load_log
+
+    ids: set[str] = set()
+    for row in store.get("entries") or []:
+        if isinstance(row, dict) and row.get("run_id"):
+            ids.add(str(row["run_id"]))
+    heal_path = Path(data_dir) / "self_heal_log.json"
+    for row in load_log(heal_path).get("entries") or []:
+        if isinstance(row, dict) and row.get("run_id"):
+            ids.add(str(row["run_id"]))
+    return ids
+
+
+def _overnight_playbook_within_bounds(
+    log: dict[str, Any],
+    config: dict[str, Any],
+    signature: dict[str, str],
+    *,
+    now: datetime,
+) -> tuple[bool, str]:
+    from value_investor.data_self_heal import (
+        open_entry_for_signature,
+        playbook_actions_today,
+    )
+
+    sig = signature["signature"]
+    cap = int(config.get("max_playbook_actions_per_signature_per_day") or 2)
+    if open_entry_for_signature(log, sig):
+        return False, "open self_heal entry for signature"
+    if playbook_actions_today(log, sig, now=now) >= cap:
+        return False, "max playbook actions for signature today"
+    return True, ""
+
+
+def _append_self_heal_playbook_entry(
+    *,
+    data_dir: Path,
+    signature: dict[str, str],
+    playbook: str,
+    run_id: str | int,
+    run_url: str | None,
+    reason: str,
+    now: datetime,
+) -> None:
+    from value_investor.data_self_heal import (
+        LOG_PATH,
+        _entry_from_plan,
+        load_config,
+        load_log,
+        save_log,
+    )
+
+    log_path = Path(data_dir) / LOG_PATH.name
+    config = load_config(Path(data_dir) / "self_heal_config.json")
+    log = load_log(log_path)
+    plan = {
+        "action": "playbook",
+        "playbook": playbook,
+        "reason": reason,
+        "model": "",
+        "merge_class": "",
+    }
+    entry = _entry_from_plan(
+        signature=signature,
+        plan=plan,
+        run_id=str(run_id),
+        run_url=run_url,
+        now=now,
+    )
+    entry["source"] = OVERNIGHT_TASK_SOURCE
+    entries = list(log.get("entries") or [])
+    entries.append(entry)
+    log["entries"] = entries
+    save_log(log, log_path, now=now, config=config)
+
+
+def _load_actions_store(data_dir: Path) -> dict[str, Any]:
+    path = data_dir / ACTIONS_FILENAME
+    if not path.is_file():
+        return {"schema_version": SCHEMA_VERSION, "entries": []}
+    try:
+        payload = read_json(path)
+    except (OSError, ValueError, TypeError):
+        return {"schema_version": SCHEMA_VERSION, "entries": []}
+    return (
+        payload if isinstance(payload, dict) else {"schema_version": SCHEMA_VERSION, "entries": []}
+    )
+
+
+def _live_network_rerun_used(store: dict[str, Any], local_date: str) -> bool:
+    for row in store.get("entries") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("local_date") or "") != local_date:
+            continue
+        if str(row.get("playbook") or "") == "live_network_rerun_once":
+            return True
+    return False
+
+
+def _rerun_failed_run(run_id: str | int) -> dict[str, Any]:
+    argv = ["gh", "run", "rerun", str(run_id), "--failed"]
+    try:
+        completed = subprocess.run(argv, check=False, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"argv": argv, "returncode": -1, "stderr": str(exc)}
+    return {
+        "argv": argv,
+        "returncode": completed.returncode,
+        "stderr": (completed.stderr or "")[-400:],
+    }
+
+
+def apply_t0_rectification(
+    snapshot: dict[str, Any],
+    *,
+    data_dir: Path,
+    findings: list[OpsFinding] | None = None,
+    now: datetime | None = None,
+    timezone: str = DEFAULT_TIMEZONE,
+    max_actions: int = 8,
+) -> list[dict[str, Any]]:
+    """Run bounded T0 reruns via existing playbook rules (+ push-race / live_network)."""
+    from value_investor.data_self_heal import build_signature, choose_playbook
+    from value_investor.ops_monitor import PUSH_RACE_TITLE
+
+    now = now or _utcnow()
+    local_date = str(
+        snapshot.get("local_date") or local_date_for_timezone(now=now, timezone=timezone)
+    )
+    from value_investor.data_self_heal import load_config, load_log
+
+    push_race_finding = any((f.title == PUSH_RACE_TITLE and not f.fixed) for f in (findings or []))
+    store = _load_actions_store(data_dir)
+    entries = [row for row in (store.get("entries") or []) if isinstance(row, dict)]
+    known_run_ids = _known_rerun_run_ids(data_dir, store)
+    heal_log = load_log(data_dir / "self_heal_log.json")
+    heal_config = load_config(data_dir / "self_heal_config.json")
+    applied: list[dict[str, Any]] = []
+
+    for row in snapshot.get("runs") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("conclusion") or "") not in FAILURE_CONCLUSIONS:
+            continue
+        if len(applied) >= max_actions:
+            break
+        run_id = row.get("run_id")
+        if run_id is None:
+            continue
+        run_id_s = str(run_id)
+        if run_id_s in known_run_ids:
+            continue
+        log_text = str(row.get("log_excerpt") or "")
+        workflow_file = str(row.get("workflow_file") or "")
+        if not workflow_t0_rerun_allowed(workflow_file):
+            continue
+        playbook = None
+        sig = build_signature(workflow_file or "unknown.yml", log_text)
+        if str(row.get("suggested_tier") or "") == "T0":
+            playbook = choose_playbook(sig, kind="failure", log_text=log_text)
+        elif push_race_finding and _push_race_log(log_text):
+            playbook = "rerun_transient"
+        elif (
+            workflow_file == "ci-main-nightly.yml"
+            and _live_network_only_failure(log_text)
+            and not _live_network_rerun_used(store, local_date)
+        ):
+            playbook = "live_network_rerun_once"
+        if not playbook:
+            continue
+        ok_bound, bound_reason = _overnight_playbook_within_bounds(
+            heal_log, heal_config, sig, now=now
+        )
+        if not ok_bound:
+            logger.info(
+                "overnight T0 skip run=%s workflow=%s: %s",
+                run_id_s,
+                workflow_file,
+                bound_reason,
+            )
+            continue
+        result = _rerun_failed_run(run_id)
+        rc = result.get("returncode")
+        if rc == 0:
+            _append_self_heal_playbook_entry(
+                data_dir=data_dir,
+                signature=sig,
+                playbook=playbook,
+                run_id=run_id,
+                run_url=row.get("run_url"),
+                reason=f"overnight auto-review T0 ({playbook})",
+                now=now,
+            )
+            heal_log = load_log(data_dir / "self_heal_log.json")
+        action_row = {
+            "at": _iso(now),
+            "local_date": local_date,
+            "playbook": playbook,
+            "run_id": run_id_s,
+            "workflow_file": workflow_file,
+            "tier": "T0",
+            "returncode": rc,
+            "signature": sig.get("signature"),
+        }
+        entries.append(action_row)
+        applied.append(action_row)
+        known_run_ids.add(run_id_s)
+
+    store["entries"] = entries[-200:]
+    store["last_t0_run_at"] = _iso(now)
+    write_json(data_dir / ACTIONS_FILENAME, store, compact=False)
+    return applied
+
+
 def run_overnight_auto_review(
     *,
     data_dir: Path | None = None,
@@ -531,9 +796,7 @@ def run_overnight_auto_review(
     findings: list[OpsFinding] | None = None,
     apply_actions: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any], OpsFinding]:
-    """Build snapshot + digest, persist stores. *apply_actions* is false until PR2–PR3."""
-    if apply_actions:
-        logger.warning("overnight rectification not enabled (observe-only build)")
+    """Build snapshot + digest; optional T0 rectification when *apply_actions* is true."""
     data_dir = Path(data_dir or DEFAULT_DATA_DIR)
     snapshot = build_overnight_gha_snapshot(
         data_dir=data_dir,
@@ -542,8 +805,32 @@ def run_overnight_auto_review(
         now=now,
         timezone=timezone,
     )
+    mode = MODE_OBSERVE_ONLY
+    t0_actions: list[dict[str, Any]] = []
+    if apply_actions:
+        t0_actions = apply_t0_rectification(
+            snapshot,
+            data_dir=data_dir,
+            findings=findings,
+            now=now,
+            timezone=timezone,
+        )
+        if t0_actions:
+            mode = MODE_T0_ENABLED
+    snapshot["mode"] = mode
     digest = build_morning_digest(snapshot=snapshot, data_dir=data_dir, findings=findings)
+    digest["mode"] = mode
+    if t0_actions:
+        digest.setdefault("sections", {})["t0_actions"] = {
+            "count": len(t0_actions),
+            "actions": t0_actions,
+        }
     finding = overnight_finding_from_digest(digest)
+    if t0_actions:
+        finding.summary = (
+            f"{finding.summary} T0 reruns applied: {len(t0_actions)} "
+            f"({', '.join(str(a.get('playbook')) for a in t0_actions[:3])})."
+        )
     data_dir.mkdir(parents=True, exist_ok=True)
     write_json(data_dir / SNAPSHOT_FILENAME, snapshot, compact=False)
     write_json(data_dir / DIGEST_FILENAME, digest, compact=False)
@@ -562,4 +849,5 @@ __all__ = [
     "overnight_finding_from_digest",
     "overnight_window_start",
     "run_overnight_auto_review",
+    "workflow_t0_rerun_allowed",
 ]
