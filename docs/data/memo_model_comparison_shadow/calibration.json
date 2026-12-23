@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "comparison_id": "memo-model-comparison-l703-shadow-v1",
+  "rule": "Every judged pair where (a) the judge's order-consistent preference is A or B and the mechanical direction (fewer hallucination flags, then higher quote resolution rate) is the other label, or (b) one memo's verdict blocks the entry and the other's does not. If fewer than 4, top up from the remaining judged pairs: those with a non-tie judge preference first, then the rest, each in ascending sha256('<comparison_id>|<slug>|calibration') order.",
+  "min_sample": 6,
+  "sample": [
+    {
+      "slug": "asx200__NEM.AX__2026-12-10",
+      "reasons": [
+        "top_up"
+      ],
+      "mechanical_direction": "tie",
+      "book_effect_disagreement": false
+    },
+    {
+      "slug": "asx200__RRL.AX__2026-12-21",
+      "reasons": [
+        "top_up"
+      ],
+      "mechanical_direction": "tie",
+      "book_effect_disagreement": false
+    },
+    {
+      "slug": "sp500__XYL__2026-12-21",
+      "reasons": [
+        "top_up"
+      ],
+      "mechanical_direction": "A",
+      "book_effect_disagreement": false
+    },
+    {
+      "slug": "sp500__URI__2026-12-21",
+      "reasons": [
+        "top_up"
+      ],
+      "mechanical_direction": "B",
+      "book_effect_disagreement": false
+    },
+    {
+      "slug": "sp500__TXT__2026-12-21",
+      "reasons": [
+        "top_up"
+      ],
+      "mechanical_direction": "tie",
+      "book_effect_disagreement": false
+    },
+    {
+      "slug": "nasdaq100__TER__2026-12-21",
+      "reasons": [
+        "top_up"
+      ],
+      "mechanical_direction": "tie",
+      "book_effect_disagreement": false
+    }
+  ],
+  "need_agree": 5,
+  "agree_fraction": 0.75
+}

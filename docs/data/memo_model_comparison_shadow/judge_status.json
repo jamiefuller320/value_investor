@@ -3,7 +3,7 @@
   "comparison_id": "memo-model-comparison-l703-shadow-v1",
   "decision_rule_version": "v2",
   "judge_model": "gpt-5.6-luna",
-  "state": "incomplete",
+  "state": "ready_for_calibration",
   "pairs": {
     "sti__Y92.SI__2026-12-09": {
       "orders": {
@@ -110,8 +110,8 @@
     "asx200__RRL.AX__2026-12-10": {
       "orders": {
         "AB": {
-          "ok": false,
-          "at": "2026-12-23T10:46:33.862949+00:00"
+          "ok": true,
+          "at": "2026-12-23T17:41:19.163300+00:00"
         },
         "BA": {
           "ok": true,
@@ -119,17 +119,17 @@
         }
       },
       "attempts": {
-        "AB": 1,
+        "AB": 2,
         "BA": 1
       },
       "cost": {
         "AB": {
           "estimated_usd": 0.94,
           "charged_usd": 0.0,
-          "input_tokens": 12,
-          "output_tokens": 1666,
-          "total_tokens": 197251,
-          "latency_seconds": 39.581
+          "input_tokens": 3,
+          "output_tokens": 579,
+          "total_tokens": 10919,
+          "latency_seconds": 25.717
         },
         "BA": {
           "estimated_usd": 0.94,
@@ -590,13 +590,13 @@
           "at": "2026-12-23T10:46:33.862949+00:00"
         },
         "BA": {
-          "ok": false,
-          "at": "2026-12-23T10:46:33.862949+00:00"
+          "ok": true,
+          "at": "2026-12-23T17:41:19.163300+00:00"
         }
       },
       "attempts": {
         "AB": 1,
-        "BA": 1
+        "BA": 2
       },
       "cost": {
         "AB": {
@@ -610,10 +610,10 @@
         "BA": {
           "estimated_usd": 0.94,
           "charged_usd": 0.0,
-          "input_tokens": 15,
-          "output_tokens": 1530,
-          "total_tokens": 264544,
-          "latency_seconds": 42.995
+          "input_tokens": 12,
+          "output_tokens": 1831,
+          "total_tokens": 230487,
+          "latency_seconds": 36.439
         }
       }
     },
@@ -823,23 +823,21 @@
     }
   },
   "spend": {
-    "estimated_usd": 45.12,
-    "calls": 48,
+    "estimated_usd": 47.0,
+    "calls": 50,
     "cap_usd": 56.0
   },
-  "errors": [
-    "asx200__RRL.AX__2026-12-10 AB: invalid judge output (preferred must be A, B or tie)",
-    "sp500__URI__2026-12-21 BA: invalid judge output (preferred must be A, B or tie)"
-  ],
+  "errors": [],
   "started_at": "2026-12-23T10:46:33.862949+00:00",
   "observe_only": true,
   "influences_live": false,
-  "last_run_at": "2026-12-23T10:46:33.862949+00:00",
+  "last_run_at": "2026-12-23T17:41:19.163300+00:00",
   "runtime_check": {
-    "checked_at": "2026-12-23T10:46:33.862949+00:00",
+    "checked_at": "2026-12-23T17:41:19.163300+00:00",
     "judge_model": "gpt-5.6-luna",
     "judge_family": "openai",
     "available": true
   },
-  "judged_pairs": 22
+  "judged_pairs": 24,
+  "ready_at": "2026-12-23T17:41:19.163300+00:00"
 }
