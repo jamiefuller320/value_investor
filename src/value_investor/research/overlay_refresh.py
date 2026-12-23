@@ -69,6 +69,139 @@ def _gap_fill_euro_filing_bodies_eligible(market: str | None, ticker: str) -> bo
     return bool((market or "").strip())
 
 
+def _gap_fill_committed_research_meta(
+    *,
+    sources_dir: Path,
+    ticker: str,
+    market: str | None,
+) -> dict[str, Any] | None:
+    """Load ``research.json`` for gap-fill verdict reconcile (pack tree, FTSE store, library)."""
+    sources_dir = Path(sources_dir)
+    candidates: list[Path] = []
+    pack_meta = sources_dir.parent / "research.json"
+    if pack_meta.is_file():
+        candidates.append(pack_meta)
+    committed_meta = (
+        Path("docs/data/research") / str(ticker or "").strip().upper() / "research.json"
+    )
+    if committed_meta.is_file():
+        candidates.append(committed_meta)
+    for lib_sources in _gap_fill_library_sources_candidate_dirs(ticker=ticker, market=market):
+        lib_meta = Path(lib_sources).parent / "research.json"
+        if lib_meta.is_file():
+            candidates.append(lib_meta)
+    seen: set[Path] = set()
+    for meta_path in candidates:
+        key = meta_path.resolve()
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            payload = read_json(meta_path)
+        except (OSError, ValueError, TypeError):
+            continue
+        if isinstance(payload, dict) and str(payload.get("research_verdict") or "").strip():
+            return payload
+    return None
+
+
+def _gap_fill_reconcile_screening_snapshot_verdict(
+    *,
+    sources_dir: Path,
+    ticker: str,
+    market: str | None = None,
+) -> dict[str, Any]:
+    """Pull inflated ``screening_snapshot`` verdicts down to the committed memo (observe-only).
+
+    Finding family ``7db2588d0b446574`` (verdict_inflation on MAB.L): structured memo moved to
+    neutral while ``screening_snapshot.json`` still published accumulate; committed dashboard
+    invariants trip on the snapshot layer even when ``latest.json`` overlay is coherent.
+    """
+    from value_investor.committed_data_invariants import _published_inflates_memo
+    from value_investor.research.ingest import _normalized_research_verdict
+    from value_investor.scoring.snapshot import (
+        merge_research_verdict_into_snapshot,
+        write_screening_snapshot,
+    )
+
+    sources_dir = Path(sources_dir)
+    snapshot_path = sources_dir / "screening_snapshot.json"
+    if not snapshot_path.is_file():
+        return {"skipped": True, "note": "no_screening_snapshot", "ticker": ticker}
+
+    meta = _gap_fill_committed_research_meta(
+        sources_dir=sources_dir,
+        ticker=ticker,
+        market=market,
+    )
+    if not meta:
+        return {"skipped": True, "note": "no_committed_research_meta", "ticker": ticker}
+
+    memo_verdict = _normalized_research_verdict(meta.get("research_verdict"))
+    if not memo_verdict:
+        return {"skipped": True, "note": "no_memo_verdict", "ticker": ticker}
+
+    try:
+        snapshot = read_json(snapshot_path)
+    except (OSError, ValueError, TypeError) as exc:
+        return {"skipped": True, "note": str(exc), "ticker": ticker}
+    if not isinstance(snapshot, dict):
+        return {"skipped": True, "note": "invalid_snapshot", "ticker": ticker}
+
+    snap_verdict = _normalized_research_verdict(snapshot.get("research_verdict"))
+    if not _published_inflates_memo(committed=memo_verdict, published=snap_verdict or ""):
+        return {
+            "skipped": True,
+            "note": "no_verdict_inflation",
+            "ticker": ticker,
+            "memo_verdict": memo_verdict,
+            "snapshot_verdict": snap_verdict,
+        }
+
+    merged = merge_research_verdict_into_snapshot(
+        snapshot,
+        research_verdict=memo_verdict,
+        research_risk_level=meta.get("research_risk_level"),
+        research_confidence=meta.get("research_confidence"),
+        research_rationale=meta.get("research_rationale"),
+    )
+    write_screening_snapshot(sources_dir, merged)
+    updated_dirs = [str(sources_dir)]
+
+    lib_sources = _gap_fill_library_sources_dir(sources_dir, ticker=ticker, market=market)
+    if lib_sources is not None and lib_sources.resolve() != sources_dir.resolve():
+        lib_snap_path = lib_sources / "screening_snapshot.json"
+        if lib_snap_path.is_file():
+            try:
+                lib_snapshot = read_json(lib_snap_path)
+            except (OSError, ValueError, TypeError):
+                lib_snapshot = None
+            if isinstance(lib_snapshot, dict) and _published_inflates_memo(
+                committed=memo_verdict,
+                published=_normalized_research_verdict(lib_snapshot.get("research_verdict")) or "",
+            ):
+                lib_merged = merge_research_verdict_into_snapshot(
+                    lib_snapshot,
+                    research_verdict=memo_verdict,
+                    research_risk_level=meta.get("research_risk_level"),
+                    research_confidence=meta.get("research_confidence"),
+                    research_rationale=meta.get("research_rationale"),
+                )
+                write_screening_snapshot(lib_sources, lib_merged)
+                updated_dirs.append(str(lib_sources))
+
+    return {
+        "skipped": False,
+        "updated": True,
+        "ticker": ticker,
+        "memo_verdict": memo_verdict,
+        "snapshot_verdict_before": snap_verdict,
+        "snapshot_verdict_after": memo_verdict,
+        "sources_dirs": updated_dirs,
+        "note": "gap_fill_screening_snapshot_verdict_reconcile",
+    }
+
+
 def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     """True when gap-closure should deepen UK bodies after a thin ``prepare`` pass."""
     if "ch_refetch" not in payload:
@@ -489,6 +622,19 @@ def refresh_dashboard_bundle(
     # leave latest.json looking a week stale after ingest-improvement.
     bundle["updated_at"] = datetime.now(UTC).isoformat()
     write_json(bundle_path, bundle, compact=True)
+    if resolved_committed is not None and Path(resolved_committed).is_dir():
+        for doc in documents:
+            if not str(doc.research_verdict or "").strip():
+                continue
+            ticker_key = str(doc.ticker or "").strip().upper()
+            if not ticker_key:
+                continue
+            sources = Path(resolved_committed) / ticker_key / "sources"
+            if sources.is_dir():
+                _gap_fill_reconcile_screening_snapshot_verdict(
+                    sources_dir=sources,
+                    ticker=ticker_key,
+                )
     repo_root = _repo_root_from_dashboard_bundle(bundle_path)
     if repo_root is not None:
         maybe_refresh_strategy_book_regime_wait_shadow(repo_root=repo_root)
@@ -566,6 +712,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
             install_gap_fill_euro_filing_bodies_refresh_hook()
             install_gap_fill_asx_filing_bodies_refresh_hook()
             install_gap_fill_us_filing_bodies_refresh_hook()
+            install_gap_fill_screening_snapshot_verdict_reconcile_hook()
 
         ensure_gap_fill_peer_table_hooks_with_sec._sec_after_peer_installed = True  # type: ignore[attr-defined]
         ppt.ensure_gap_fill_peer_table_hooks = ensure_gap_fill_peer_table_hooks_with_sec
@@ -577,6 +724,64 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
     install_gap_fill_euro_filing_bodies_refresh_hook()
     install_gap_fill_asx_filing_bodies_refresh_hook()
     install_gap_fill_us_filing_bodies_refresh_hook()
+    install_gap_fill_screening_snapshot_verdict_reconcile_hook()
+
+
+def install_gap_fill_screening_snapshot_verdict_reconcile_hook() -> None:
+    """Reconcile stale ``screening_snapshot`` verdicts during gap-fill ``prepare`` runs.
+
+    Ingest-improvement batching deepens filing bodies without rememo; committed memos can
+    move to neutral/caution/pass while per-ticker snapshots still publish accumulate.
+    Finding family ``7db2588d0b446574`` (MAB.L verdict_inflation).
+    """
+    if getattr(install_gap_fill_screening_snapshot_verdict_reconcile_hook, "_installed", False):
+        return
+    install_gap_fill_screening_snapshot_verdict_reconcile_hook._installed = True  # type: ignore[attr-defined]
+
+    from value_investor.research import gap_fill_sources
+
+    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_screening_snapshot_verdict_hook", False):
+        return
+
+    def _prepare_with_screening_snapshot_verdict(**kwargs: Any) -> dict[str, Any]:
+        payload = original_prepare(**kwargs)
+        ticker = str(kwargs.get("ticker") or "")
+        market = kwargs.get("market")
+        sources_dir = Path(kwargs["sources_dir"])
+        reconcile = _gap_fill_reconcile_screening_snapshot_verdict(
+            sources_dir=sources_dir,
+            ticker=ticker,
+            market=market,
+        )
+        if reconcile.get("skipped"):
+            return payload
+
+        payload = dict(payload)
+        payload["screening_snapshot_verdict_reconcile"] = reconcile
+        map_path = sources_dir / "gap_fill_source_map.json"
+        resolved = resolve_json_path(map_path)
+        if resolved is not None:
+            try:
+                source_map = read_json(resolved)
+            except (OSError, ValueError, TypeError):
+                source_map = dict(payload)
+            else:
+                source_map = dict(source_map)
+            source_map["screening_snapshot_verdict_reconcile"] = reconcile
+            instructions = str(source_map.get("instructions") or "")
+            if "screening_snapshot_verdict_reconcile" not in instructions:
+                source_map["instructions"] = (
+                    instructions.rstrip()
+                    + " Review screening_snapshot_verdict_reconcile when committed memos "
+                    "downgraded but snapshots still publish accumulate (observe-only)."
+                )
+            write_json(map_path, source_map, compact=False, compress=False)
+
+        return payload
+
+    _prepare_with_screening_snapshot_verdict._gap_fill_screening_snapshot_verdict_hook = True  # type: ignore[attr-defined]
+    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_screening_snapshot_verdict
 
 
 def _backfill_gate_fields_from_xbrl_extract(
