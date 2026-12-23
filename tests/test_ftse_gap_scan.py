@@ -31,6 +31,8 @@ from value_investor.ftse_statement_fetch import (
     write_fetched_statement,
 )
 
+pytestmark = pytest.mark.committed_data
+
 ROOT = Path(__file__).resolve().parents[1]
 
 

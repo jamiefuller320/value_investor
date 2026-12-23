@@ -218,8 +218,21 @@ committed snapshots until a code PR runs pytest.
 **CI pytest parallelism:** `ci.yml` and `ci-main-nightly.yml` run the suite as
 **four matrix shards** (`python3 -m value_investor.pytest_shard --shards 4`).
 Each shard is an independent job; together they cover every `tests/` module
-exactly once. Preflight on engineering PRs is unchanged (scoped pytest before
-open). See `src/value_investor/pytest_shard.py`.
+exactly once. Shards are balanced by committed per-module timings in
+`tests/ci_pytest_durations.json` (unknown modules use `fallback_seconds`).
+Refresh after a full `pytest -m "not live_network" --durations=0` run:
+
+`python3 scripts/refresh_ci_pytest_durations.py /path/to/pytest.log`
+
+**Nightly automation:** `ci-main-nightly.yml` uploads each shard's
+`--durations=0` log and, when all four shards pass, job
+`refresh-ci-pytest-durations` merges them and commits
+`tests/ci_pytest_durations.json` to `main` (`[skip ci]`). Ops-monitor
+`check_ci_pytest_durations` warns when the store is stale or shard spread drifts.
+Manual merge from a local full run is still fine via the same refresh script.
+
+Preflight on engineering PRs is unchanged (scoped pytest before open). See
+`src/value_investor/pytest_shard.py`.
 
 **`live_network` mark:** PR/push CI runs `pytest -m "not live_network"` so live
 IR/SEC/ASX body fetches in `test_research_filings.py` cannot stall a shard

@@ -332,6 +332,7 @@ def test_eligible_research_targets_uses_adjusted_signal_and_blocks_unresolved_mi
     assert [r.ticker for r in eligible] == ["ITV.L"]
 
 
+@pytest.mark.committed_data
 def test_committed_bridges_resolve_policy_for_itv_fgp_hik():
     for ticker, screen_ttm, expected in [
         ("ITV.L", 211_900_000.0, 187_000_000.0),

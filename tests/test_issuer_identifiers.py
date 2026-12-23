@@ -10,6 +10,7 @@ from value_investor.research.issuer_identifiers import (
     cached_isin,
     cached_issuer_identity,
     cached_lei,
+    issuer_identifiers_path,
     resolve_lei,
     save_issuer_identity,
     save_issuer_lei,
@@ -27,6 +28,12 @@ def _gleif_record(lei: str, name: str, country: str) -> dict:
             }
         },
     }
+
+
+def test_issuer_identifiers_path_env_override(tmp_path: Path, monkeypatch) -> None:
+    override = tmp_path / "env_ids.json"
+    monkeypatch.setenv("FTSE_ISSUER_IDENTIFIERS_PATH", str(override))
+    assert issuer_identifiers_path() == override
 
 
 def test_cached_lei_builtin_aed_br(tmp_path: Path):

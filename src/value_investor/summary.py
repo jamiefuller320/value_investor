@@ -2037,15 +2037,20 @@ def _schedule_publish_module_finalize() -> None:
             continue
         _schedule_publish_module_finalize._scheduled = True
 
+        def _local_publish_module_trace(frame, event, arg):
+            if event == "return" and frame.f_code.co_name == "<module>":
+                ensure_fcf_export_hooks()
+                sys.settrace(None)
+            return None
+
         def _trace_publish_finalize(frame, event, arg):
             if (
-                event == "return"
+                event == "call"
                 and frame.f_code.co_filename.endswith("publish.py")
                 and frame.f_code.co_name == "<module>"
             ):
-                ensure_fcf_export_hooks()
-                sys.settrace(None)
-            return _trace_publish_finalize
+                return _local_publish_module_trace
+            return None
 
         sys.settrace(_trace_publish_finalize)
         return
