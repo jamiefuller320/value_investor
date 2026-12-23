@@ -140,9 +140,6 @@ def build_peer_model_pass_table(
     }
 
 
-_MAX_SECTOR_PEER_MANIFEST_WRITES = 24
-
-
 def ensure_sector_peer_manifests(
     ticker: str,
     *,
@@ -150,7 +147,7 @@ def ensure_sector_peer_manifests(
     output_dir: Path | None = None,
     market: str | None = None,
     history_dir: Path | None = None,
-    max_peer_writes: int = _MAX_SECTOR_PEER_MANIFEST_WRITES,
+    max_peer_writes: int | None = None,
 ) -> int:
     """
     Write missing ``screen_run_manifest.json`` files for sector buy-tier peers.
@@ -217,12 +214,7 @@ def ensure_sector_peer_manifests(
             peer_tickers.add(peer)
 
     written = 0
-    if max_peer_writes < 1:
-        return 0
-    peers_to_scan = sorted(peer_tickers)
-    if len(peers_to_scan) > max_peer_writes:
-        peers_to_scan = peers_to_scan[:max_peer_writes]
-    for peer in peers_to_scan:
+    for peer in sorted(peer_tickers):
         already_present = False
         for root in roots:
             manifest = _load_manifest(root / peer / "sources" / "screen_run_manifest.json")
@@ -231,6 +223,8 @@ def ensure_sector_peer_manifests(
                 break
         if already_present:
             continue
+        if max_peer_writes is not None and written >= max_peer_writes:
+            break
         attach_screen_run_manifest(
             primary_root / peer / "sources",
             peer,
@@ -247,16 +241,24 @@ def attach_peer_model_pass_table(
     sector: str | None = None,
     output_dir: Path | None = None,
     market: str | None = None,
+    history_dir: Path | None = None,
+    max_peer_writes: int | None = None,
 ) -> dict[str, Any]:
     """Write ``peer_model_pass_table.json`` beside gap-fill source packs."""
     resolved_output = output_dir
     if resolved_output is None:
         resolved_output = _output_dir_from_sources_dir(sources_dir)
+    if history_dir is None:
+        from value_investor.research import gap_fill_sources
+
+        history_dir = gap_fill_sources.COMMITTED_HISTORY_DIR
     ensure_sector_peer_manifests(
         ticker,
         sector=sector,
         output_dir=resolved_output,
         market=market,
+        history_dir=history_dir,
+        max_peer_writes=max_peer_writes,
     )
     table = build_peer_model_pass_table(
         ticker,
