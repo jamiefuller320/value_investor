@@ -1845,6 +1845,7 @@ def test_run_ingest_improvement_pass_flushes_on_sigterm(
 @patch("value_investor.research.ingest_improvement.ingest_research_sources")
 @patch("value_investor.research.ingest_improvement.sanitize_filings_index")
 @patch("value_investor.research.ingest_improvement.bootstrap_buy_tier_research")
+@pytest.mark.committed_data
 def test_ingest_improvement_pass_attaches_screen_manifest_and_ir_metrics(
     mock_bootstrap,
     mock_sanitize,

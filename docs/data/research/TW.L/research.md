@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 46 · Updated 2026-12-23T03:16:26.260420+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-23T19:30:59.414415+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Empty 23 Dec incremental news and annual-only filings leave H1 unverified; on-file cheapness and accumulate timing align with Strong Buy—research neutral on the screen.
+Rationale: Empty evening news and annual-only filings leave H1 unverified; on-file cheapness and accumulate timing align with Strong Buy—research neutral on the screen.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -229,5 +229,10 @@ No filing-verified change to trading, completions or distributions.
 
 ### 2026-12-23T03:16:26.260420+00:00
 Since the 22 Dec 23:09 refresh, the 03:15 news batch is empty and the 03:16 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-23T19:30:59.414415+00:00
+Since the 03:16 refresh, the 19:30 incremental news batch is empty and the evening filings reconcile remains annual-only (no interim or trading-update RNS).  
 Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
 No filing-verified change to trading, completions or distributions.

@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from value_investor.engineering_sync import (
     audit_compile_drop_risk,
     classify_ch_body_parse_quality,
@@ -137,6 +139,7 @@ def test_enrich_gap_fill_ch_refetch_parse_quality_writes_source_map(tmp_path: Pa
 @patch("value_investor.research.gap_fill_sources.refetch_ir_allowlist_filing_bodies")
 @patch("value_investor.research.gap_fill_sources.fetch_filings_ir_allowlist", return_value=[])
 @patch("value_investor.research.gap_fill_sources.refetch_uk_primary_filing_bodies")
+@pytest.mark.committed_data
 @patch("value_investor.research.gap_fill_sources.refetch_missing_filing_bodies")
 def test_prepare_gap_fill_source_map_tags_ch_parse_quality_on_refetch(
     mock_refetch,

@@ -1,25 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T19:27:48.309852+00:00",
+  "updated_at": "2026-12-23T23:20:51.245226+00:00",
   "occasion_count": 500,
   "occasions": [
-    {
-      "id": "prf-20260922-007",
-      "recorded_at": "2026-09-22T12:20:25.596390+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "Merge conflicts in deferred store with main (L437/L438 ID clash)",
-      "pr_number": 800,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": null,
-      "details": {}
-    },
     {
       "id": "prf-20260922-008",
       "recorded_at": "2026-09-22T13:11:30.581889+00:00",
@@ -9072,30 +9055,28 @@
     },
     {
       "id": "prf-20261223-002",
-      "recorded_at": "2026-12-23T17:02:02.694219+00:00",
+      "recorded_at": "2026-12-23T17:14:12.430306+00:00",
       "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "LPT shard 0 exceeded 40m job timeout (pytest cancelled ~37m at 65%)",
-      "pr_number": 1709,
+      "kind": "merge_conflict",
+      "failure_reason": "ci.yml: sparse-checkout validate vs main shallow comparison refs",
+      "pr_number": 1713,
       "branch": null,
       "title": null,
       "url": null,
       "task_id": null,
       "head_sha": null,
       "mergeable_state": null,
-      "failed_check_names": [
-        "CI / test (0)"
-      ],
+      "failed_check_names": [],
       "notes": null,
       "details": {}
     },
     {
       "id": "prf-20261223-003",
-      "recorded_at": "2026-12-23T19:24:18.809048+00:00",
+      "recorded_at": "2026-12-23T19:27:30.014261+00:00",
       "source": "human_request",
       "kind": "ci_check",
-      "failure_reason": "shard 2 pytest hung: sys.settrace line hook in summary.py + publish yfinance without stub",
-      "pr_number": 1709,
+      "failure_reason": "sparse checkout: committed_data tests ran without marker (FileNotFound/research fixtures)",
+      "pr_number": 1713,
       "branch": null,
       "title": null,
       "url": null,
@@ -9103,9 +9084,9 @@
       "head_sha": null,
       "mergeable_state": null,
       "failed_check_names": [
-        "CI / test (2)"
+        "CI / test (1)"
       ],
-      "notes": null,
+      "notes": "16 tests marked committed_data; publish settrace + chart stubs from #1709",
       "details": {}
     },
     {
@@ -9125,6 +9106,23 @@
         "CI / test (2)"
       ],
       "notes": "prf on f3b020d; prior c7a29d5 shard0 cancelled from overstated LPT weights (prf-20261223-002?)",
+      "details": {}
+    },
+    {
+      "id": "prf-20261223-005",
+      "recorded_at": "2026-12-23T23:20:51.245226+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "merge origin/main into duration-pytest-sharding",
+      "pr_number": 1709,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": null,
       "details": {}
     }
   ],
@@ -9345,17 +9343,17 @@
         ]
       },
       {
-        "failure_reason": "Merge conflicts in deferred store with main (L437/L438 ID clash)",
+        "failure_reason": "Merge conflicts in deferred store and automation/latest snapshots",
         "count": 1,
         "sources": {
           "human_request": 1
         },
         "recent_prs": [
-          800
+          802
         ]
       },
       {
-        "failure_reason": "Merge conflicts in deferred store and automation/latest snapshots",
+        "failure_reason": "Re-merge main: automation.json and latest.json snapshot conflicts",
         "count": 1,
         "sources": {
           "human_request": 1
@@ -9368,11 +9366,11 @@
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 278
+        "count": 277
       },
       {
         "kind": "merge_conflict",
-        "count": 221
+        "count": 222
       },
       {
         "kind": "ci_and_merge",

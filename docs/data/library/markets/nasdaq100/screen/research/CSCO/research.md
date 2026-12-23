@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 60 · Updated 2026-12-23T03:21:30.344445+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-23T19:36:55.388993+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,10 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.65
+Confidence: 0.66
 Call63: underperform
-Rationale: Thin 23 Dec news and unchanged filings leave post-rally overvaluation and AI-datacentre timing risks modestly weakening hold, partly offset by steady Q1 fundamentals.
-RiskTags: regulatory, competitive, cyclical, leverage, governance
+Rationale: Mixed 23 Dec coverage reinforces the ~US$9bn AI narrative but also valuation, ETF outflows and lumpy hyperscaler demand, modestly weakening hold versus steady Q1 fundamentals.
+RiskTags: regulatory, competitive, cyclical, leverage, governance, customer_concentration
 
 ## Weekly updates
 
@@ -299,3 +299,8 @@ Sources refreshed at 01:01 UTC with no new SEC disclosure bodies beyond the note
 Since the 01:01 UTC pass, the batch adds only a generic Yahoo CSCO forecasts item and unrelated macro headlines; no company-specific events.  
 No new SEC disclosure bodies beyond the 17 Dec annual-meeting 8-K already in sources.  
 **Hold** screen unchanged at Q1 FY27 EPS $1.14 on ~US$18.5bn revenue; overvaluation, CVSS-10 and AI-datacentre timing themes persist.
+
+### 2026-12-23T19:36:55.388993+00:00
+Since the 03:21 UTC pass, headlines cite ~US$132 levels, Jim Cramer “must-own” colour and repeated ~US$9bn AI-infrastructure forecasts, alongside Yahoo valuation and hyperscaler order-lumpiness warnings.  
+GuruFocus notes ETF selling on 21 Dec; Arista/Jabil peer rally pieces are competitive colour only.  
+No new SEC disclosure bodies beyond the 17 Dec annual-meeting 8-K; **hold** screen unchanged at Q1 FY27 EPS $1.14 on ~US$18.5bn revenue.

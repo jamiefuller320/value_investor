@@ -3199,6 +3199,7 @@ def test_enforce_fcf_basis_in_snapshot_without_research_verdict_wix_style():
     assert enforced["conviction_score"] == pytest.approx(0.8304 * 0.85)
 
 
+@pytest.mark.committed_data
 def test_enrich_signals_with_fcf_basis_overlay_caps_wix_style_universe_gap(tmp_path: Path):
     """WIX.L-style ~21% filing/screen gap must cap buy in pipeline signals export."""
     signals = pd.DataFrame(
@@ -3544,6 +3545,7 @@ def test_write_screening_snapshot_enforces_vty_style_fcf_note(tmp_path: Path):
     assert written["conviction_score"] == pytest.approx(0.6598 * 0.85)
 
 
+@pytest.mark.committed_data
 def test_enrich_signals_with_run_history_fcf_action_notes_hik_style_strong_buy(
     tmp_path: Path,
 ):
@@ -3688,6 +3690,7 @@ def test_enrich_signals_with_run_history_persists_fcf_flags_for_buy_tier(
     )
 
 
+@pytest.mark.committed_data
 def test_save_run_snapshot_strong_buy_carries_fcf_divergence_action_note(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
@@ -3890,6 +3893,7 @@ def test_parse_adjusted_eps_growth_pct_handles_filing_decline_prose():
     assert parse_adjusted_eps_growth_pct(body) == pytest.approx(-0.11)
 
 
+@pytest.mark.committed_data
 def test_enrich_universe_with_filing_metrics_flags_itv_like_adjusted_eps_divergence(
     tmp_path: Path,
 ):
@@ -3950,6 +3954,7 @@ def test_enrich_universe_with_filing_metrics_flags_itv_like_adjusted_eps_diverge
     assert bool(row["adjusted_eps_filing_screen_divergence_warning"]) is True
 
 
+@pytest.mark.committed_data
 def test_enrich_universe_with_filing_metrics_extracts_adjusted_eps_growth(tmp_path: Path):
     sources = tmp_path / "research" / "FGP.L" / "sources"
     filings = sources / "filings" / "bodies"
@@ -5004,6 +5009,7 @@ def test_fcf_overlay_models_exclude_divergent_screen_ttm(tmp_path: Path):
     assert "FCF/NI=" in str(earnings_quality["reasons"])
 
 
+@pytest.mark.committed_data
 def test_suppress_fcf_yield_passes_skips_when_company_fcf_is_canonical(tmp_path: Path):
     _fgp_style_research_tree(tmp_path)
     universe = pd.DataFrame(
@@ -5862,6 +5868,7 @@ def test_leverage_override_triggered_when_yahoo_de_high_and_filing_net_debt_mode
     assert not leverage_override_triggered(yahoo_de=80.0, filing_adjusted_net_debt_gbp=50_000_000.0)
 
 
+@pytest.mark.committed_data
 def test_enrich_universe_with_leverage_override_replaces_high_yahoo_de(tmp_path: Path):
     ticker = "FGP.L"
     sources = tmp_path / "research" / ticker / "sources"
@@ -6486,6 +6493,7 @@ def test_fcf_yield_unit_fx_error_detected_for_gftu_style_screen():
     )
 
 
+@pytest.mark.committed_data
 def test_enrich_universe_with_canonical_fcf_flags_unit_fx_error(tmp_path: Path):
     from value_investor.scoring.fcf import enrich_universe_with_canonical_fcf
 

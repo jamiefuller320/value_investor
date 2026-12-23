@@ -462,6 +462,7 @@ def test_healthcare_overlay_uses_trailing_fcf_when_canonical_positive():
     assert "Healthcare overlay" in report.summary
 
 
+@pytest.mark.committed_data
 def test_healthcare_overlay_not_triggered_for_hik_like_profile():
     signals = pd.DataFrame(
         [
@@ -671,6 +672,7 @@ def test_cash_conversion_overlay_caps_hik_like_profile():
     assert "Cash-conversion overlay" in report.summary
 
 
+@pytest.mark.committed_data
 def test_cash_conversion_overlay_not_triggered_without_dividend_screen():
     signals = pd.DataFrame(
         [
@@ -1303,6 +1305,7 @@ def test_append_fcf_divergence_to_action_note():
     assert unchanged == "Buy — neutral timing"
 
 
+@pytest.mark.committed_data
 def test_build_company_reports_exports_reconciled_fcf(tmp_path: Path):
     sources = tmp_path / "research" / "HIK.L" / "sources"
     sources.mkdir(parents=True)
@@ -3070,6 +3073,7 @@ def test_export_enforced_report_dicts_honours_wix_style_stale_row():
     assert exported["conviction_score"] == pytest.approx(0.8304 * 0.85)
 
 
+@pytest.mark.committed_data
 def test_build_company_reports_fcf_basis_overlay_caps_wix_style_buy(tmp_path: Path):
     """WIX.L-style 21% universe gap must cap buy-tier signals when FCF note would fire."""
     signals = pd.DataFrame(
@@ -3301,6 +3305,7 @@ def test_honour_fcf_action_note_enforcement_caps_rio_style_strong_buy():
     assert snapshot["conviction_score"] == pytest.approx(0.6765 * 0.85)
 
 
+@pytest.mark.committed_data
 def test_build_company_reports_exports_fcf_basis_overlay_for_rio(tmp_path: Path):
     """RIO.L-style: universe divergence at 20% caps strong_buy despite sub-25% filing gap."""
     signals = pd.DataFrame(
@@ -3413,6 +3418,7 @@ def test_honour_fcf_action_note_enforcement_caps_sn_style_strong_buy():
     assert snapshot["conviction_score"] == pytest.approx(0.7012 * 0.85)
 
 
+@pytest.mark.committed_data
 def test_build_company_reports_exports_fcf_basis_overlay_for_sn(tmp_path: Path):
     """SN.L-style: universe divergence at ~24% caps strong_buy despite sub-25% filing gap."""
     signals = pd.DataFrame(
@@ -3753,6 +3759,7 @@ def test_honour_fcf_action_note_enforcement_caps_vty_style_strong_buy():
     assert snapshot["conviction_score"] == pytest.approx(0.6598 * 0.85)
 
 
+@pytest.mark.committed_data
 def test_build_company_reports_exports_fcf_basis_overlay_for_vty(tmp_path: Path):
     """VTY.L-style: universe divergence at 16% caps strong_buy despite sub-25% filing gap."""
     signals = pd.DataFrame(
@@ -4271,6 +4278,7 @@ def _model_results_for_fgp_earnings_basis_cap(*, ticker: str = "FGP.L") -> pd.Da
     )
 
 
+@pytest.mark.committed_data
 def test_build_company_reports_exports_earnings_basis_overlay_for_fgp(tmp_path: Path):
     sources = tmp_path / "research" / "FGP.L" / "sources"
     filings = sources / "filings" / "bodies"

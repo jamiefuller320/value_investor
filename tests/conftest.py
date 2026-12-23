@@ -251,3 +251,50 @@ def board_not_written(monkeypatch):
             data_dir=data_dir, checklist_path=checklist_path
         ),
     )
+
+
+def _iter_stale_publish_dashboard_functions():
+    """Yield publish_dashboard callables imported before a publish module reload."""
+    import sys
+    import types
+
+    seen: set[int] = set()
+    for mod in sys.modules.values():
+        if not isinstance(mod, types.ModuleType):
+            continue
+        for attr in vars(mod).values():
+            if not isinstance(attr, types.FunctionType):
+                continue
+            if attr.__name__ != "publish_dashboard" or attr.__module__ != "value_investor.publish":
+                continue
+            key = id(attr)
+            if key in seen:
+                continue
+            seen.add(key)
+            yield attr
+
+
+@pytest.fixture
+def stub_price_charts(monkeypatch):
+    """publish_dashboard must not hit Yahoo for synthetic AAA.L / BBB.L (hangs CI).
+
+    ``test_publish_cli_import_succeeds_after_circular_import`` reloads
+    ``value_investor.publish``; test modules that did ``from publish import
+    publish_dashboard`` keep the pre-reload function object whose globals still
+    reference the real ``ensure_price_charts``.
+    """
+
+    def noop_charts(**kwargs):
+        return []
+
+    def noop_copy(**kwargs):
+        return None
+
+    monkeypatch.setattr("value_investor.price_charts.ensure_price_charts", noop_charts)
+    import value_investor.publish as publish_mod
+
+    monkeypatch.setattr(publish_mod, "ensure_price_charts", noop_charts)
+    monkeypatch.setattr(publish_mod, "copy_charts_to_dashboard", noop_copy)
+    for func in _iter_stale_publish_dashboard_functions():
+        monkeypatch.setitem(func.__globals__, "ensure_price_charts", noop_charts)
+        monkeypatch.setitem(func.__globals__, "copy_charts_to_dashboard", noop_copy)

@@ -1,6 +1,6 @@
 # Partners Group Holding AG (PGHN.SW) — Research memo
 
-_Version 22 · Updated 2026-12-23T03:06:29.491858+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-23T19:22:47.905074+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.61
 Call63: inline
-Rationale: Empty 03:03 batch; December downgrades, evergreen outflow and Grizzly themes unchanged—buy partly supported but screen TTM FCF still unverified.
+Rationale: Empty 19:18 batch; December downgrades, evergreen outflow and Grizzly themes unchanged—buy partly supported but screen TTM FCF still unverified.
 RiskTags: cyclical, key_person, leverage, competitive, liquidity
 
 ## Weekly updates
@@ -119,3 +119,8 @@ Filings and financials were re-fetched 23 Dec but metrics are unchanged; quarter
 No new articles in the 03:03 news batch since the 00:48 verdict refresh.  
 December sell-side downgrade, evergreen outflow and Grizzly short-attack themes in the pack are unchanged.  
 Filings and financials were re-fetched 23 Dec 03:03 but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2026-12-23T19:22:47.905074+00:00
+No new articles in the 19:18 news batch since the 03:06 verdict refresh.  
+December sell-side downgrade, evergreen outflow and Grizzly short-attack themes in the pack are unchanged.  
+Filings and financials were re-fetched 23 Dec evening but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.

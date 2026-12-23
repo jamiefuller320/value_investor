@@ -1,6 +1,6 @@
 # Glanbia plc (GL9.IR) — Research memo
 
-_Version 61 · Updated 2026-12-23T02:40:30.531481+00:00 · Mode: structured_verdict_update_
+_Version 62 · Updated 2026-12-23T18:55:08.682270+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.64
 Call63: inline
-Rationale: Stable screen OCF/FCF and prior raised EPS guidance modestly support the buy, but Morgan Stanley whey/competition risks and unverified TTM FCF keep research only partly aligned with the screen.
+Rationale: Stable screen OCF/FCF and raised FY26 adjusted-EPS guidance modestly support the buy, but Morgan Stanley whey/competition risks and unverified TTM FCF keep research only partly aligned with the screen.
 RiskTags: leverage, accounting, pension, competitive
 
 ## Weekly updates
@@ -303,4 +303,9 @@ Raised adjusted-EPS outlook versus Morgan Stanley competition and whey-cost warn
 ### 2026-12-23T02:40:30.531481+00:00
 The 23 Dec 02:39 news batch adds no articles since the 00:25 refresh; the manifest is still generic quote pages and seasonal-return items.
 FY2025 screen OCF ($368.5m) and FCF (~$284m) are unchanged after the 02:39 source pull; Yahoo quarterly cashflow is still empty, so TTM FCF remains unverified.
+Raised adjusted-EPS outlook versus Morgan Stanley competition and whey-cost warnings is still the main tension in the file set.
+
+### 2026-12-23T18:55:08.682270+00:00
+The 23 Dec 18:52 news batch adds no articles since the 02:40 refresh; the manifest is still generic quote pages and seasonal-return items only.  
+FY2025 screen OCF ($368.5m) and FCF (~$284m) are unchanged after the 18:52 source pull; Yahoo quarterly cashflow is still empty, so TTM FCF remains unverified.  
 Raised adjusted-EPS outlook versus Morgan Stanley competition and whey-cost warnings is still the main tension in the file set.

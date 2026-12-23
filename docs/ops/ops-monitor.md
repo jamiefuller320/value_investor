@@ -64,6 +64,15 @@ lane change and readiness gate (see N152 / P1 pin rules).
   invariants failed** (`severity=warn`, `auto_fixable=false`) when checks fail on
   committed main.
 
+- **CI pytest shard durations** — PR CI balances pytest shards using
+  `tests/ci_pytest_durations.json`. Nightly full checkout on main runs
+  `refresh-ci-pytest-durations` in `ci-main-nightly.yml` after green shards.
+  Daily `check_ci_pytest_durations` emits **CI pytest durations store stale** or
+  **CI pytest shard load imbalanced** (`severity=warn`, `auto_fixable=false`)
+  when `generated_at` is older than 14 days or estimated shard spread exceeds
+  600s. See [ci-sparse-checkout.md](ci-sparse-checkout.md) and
+  [ci-fix-automation.md](ci-fix-automation.md).
+
 - **Strategy book post-exit counterfactual** — observe-only path after an early primary close, from the exit through session 63 from the fill, with matched excess versus the same market's cheap names. Daily `check_strategy_book_post_exit_counterfactual` refreshes `docs/data/strategy_book_post_exit_counterfactual.json` (`auto_fixable=false`). The weekday forward job also rewrites it after the walk. Frozen at maturity. Does not reopen a position, change the sealed exit, or rewrite post-sale notes. `influences_live=false`. See [strategy-book-post-exit-counterfactual.md](strategy-book-post-exit-counterfactual.md).
 
 - **Strategy book memo Call63 scoring** — observe-only sealed instrument (`memo-call-v0`) that scores every primary entry-rule candidate's `research_call_63` against matched excess at 20 and 63 sessions after the fill. Daily `check_strategy_book_memo_calls` refreshes `docs/data/strategy_book_memo_calls.json` and appends the ledger (`auto_fixable=false`). `influences_live=false`. See [strategy-book-memo-calls.md](strategy-book-memo-calls.md).

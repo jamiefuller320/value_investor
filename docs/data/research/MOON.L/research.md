@@ -1,6 +1,6 @@
 # Moonpig Group PLC (MOON.L) — Research memo
 
-_Version 15 · Updated 2026-12-23T02:55:07.438995+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-23T19:11:05.968762+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Empty 02:54 UTC news batch; 8 Dec H1 profit and cash still support the buy screen, but softer orders, Experiences and leverage/liquidity keep the overlay at accumulate.
+Rationale: Empty evening news batch; 23 Dec Baillie Gifford 10% holding RNS is immaterial for operations; 8 Dec H1 profit and cash still support the buy screen, but softer orders and leverage keep accumulate.
 RiskTags: leverage, liquidity, competitive, cyclical
 
 ## Weekly updates
@@ -84,3 +84,8 @@ Screen remains **buy** (5w, stable) with accumulate timing; leverage, liquidity 
 No new articles in the 23 Dec (02:54 UTC) news batch since the 00:37 refresh.  
 No new RNS since the 21 Dec transaction-in-own-shares notice; 8 Dec H1 remains the latest earnings disclosure.  
 Screen remains **buy** (5w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-23T19:11:05.968762+00:00
+No new articles in the 23 Dec (19:10 UTC) news batch since the 02:55 refresh.  
+23 Dec RNS: Baillie Gifford voting rights rose to 10.0% on 21 Dec (from ~9.89%); routine holdings only, no trading update.  
+Screen remains **buy** (5w, stable) with accumulate timing; 8 Dec H1 is still the latest earnings disclosure.

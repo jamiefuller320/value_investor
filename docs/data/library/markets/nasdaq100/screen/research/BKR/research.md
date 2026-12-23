@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 64 · Updated 2026-12-23T02:22:15.382574+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2026-12-23T18:34:36.768228+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: Screening metrics and TTM FCF ~$3.2bn still support the strong-buy case; unverified post-SSPS pro-forma earnings keep the research overlay below the quant signal.
+Rationale: Quantitative screen and TTM FCF ~$3.2bn confirm the strong-buy case; Barclays PT cut is unverified sell-side noise; post-SSPS pro-forma earnings gap keeps overlay at accumulate.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -319,5 +319,10 @@ No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture e
 
 ### 2026-12-23T02:22:15.382574+00:00
 No BKR articles in the 23 Dec 02:21 UTC news batch since the 00:12 refresh.  
+Strong-buy screen unchanged; Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture earnings and close timing remain unverified.
+
+### 2026-12-23T18:34:36.768228+00:00
+23 Dec batch adds Barclays Equal-Weight with price target cut to $61 and generic Mar-2027 put quotes—not SEC filing updates.  
 Strong-buy screen unchanged; Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
 No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture earnings and close timing remain unverified.

@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 20 · Updated 2026-12-23T02:26:34.084586+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-23T18:38:45.846732+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Kalkine growth and VES pieces add no filings; unchanged filing-aligned cash supports quality, but rich valuation and empty quarterly cash still only partly confirm Hold.
+Rationale: Defence-software and attention headlines add no filings; unchanged filing-aligned cash supports quality, but rich valuation and empty quarterly cash still only partly confirm Hold.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -109,3 +109,8 @@ Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged
 Since the 00:16 UTC refresh, the news batch adds two Kalkine headlines (growth story and VES LLC for US defence communications); no new filing text.  
 Yahoo annuals re-fetched 23 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; prior valuation and FCF-yield concerns are unchanged.
+
+### 2026-12-23T18:38:45.846732+00:00
+Since the 02:26 UTC refresh, the news batch adds a Kalkine piece on US Army software in the defence stack and a Simply Wall St item on recent share-move attention; no new filing text.  
+Yahoo annuals re-fetched 23 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow is still empty (TTM FCF unverified).  
+Screen signal remains Hold; valuation and FCF-yield concerns are unchanged.

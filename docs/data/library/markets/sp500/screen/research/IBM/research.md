@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 61 · Updated 2026-12-23T02:42:54.481823+00:00 · Mode: structured_verdict_update_
+_Version 62 · Updated 2026-12-23T18:57:14.635475+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.63
+Confidence: 0.64
 Call63: underperform
-Rationale: No new filings or headlines; filing-backed cash flow supports the screen buy while recurring commentary on rich multiples and momentum mildly weakens it.
+Rationale: Partnership and TV bullishness add sentiment, but unchanged filings and recurring rich-multiple momentum commentary still only partly confirm the screen buy.
 RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
@@ -304,3 +304,8 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 No material change.
 The 23 Dec news batch has no IBM-specific articles since the 00:27 structured run.
 Filings and Q3 2026 screening snapshot and cash-flow inputs are unchanged (last issuer filing in library: 19 Nov yen-note 8-K).
+
+### 2026-12-23T18:57:14.635475+00:00
+Since the 02:42 run, headlines cite a Boardwalktech AI risk-and-compliance partnership, Jim Cramer/Josh Brown bullish TV commentary noting a hard rally since November, and CEO Krishna on rising token prices—none add filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.

@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 45 · Updated 2026-12-23T03:00:26.306885+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-23T19:15:40.170802+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.55
 Call63: underperform
-Rationale: Empty 02:59 UTC news batch; nine-month OCF of $122.7B still supports the screen, but S&P downgrade, export-control and 10-Q probe overhang still weaken the strong-buy case.
+Rationale: Amplified S&P and export-control press weakens the strong-buy case despite nine-month OCF of $122.7B on the filed 10-Q and ongoing probe or control weaknesses.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -222,3 +222,8 @@ S&P downgrade, House-passed export-control and 10-Q probe themes are unchanged; 
 No material change in this pull: the 02:59 UTC news batch has no articles since the 00:41 refresh.
 No new SEC bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains $122.7B on that filing.
 S&P downgrade, House-passed export-control and 10-Q probe themes are unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-23T19:15:40.170802+00:00
+Daytime 23 Dec press amplifies S&P’s AA− cut with negative outlook on management oversight, internal controls and unresolved probes, with cited NVDA weakness and export-curb pressure on chips.  
+Market Hang panels debate whether Huang’s apology tour restores credibility; Baird reportedly omitted NVDA from 2027 top picks—commentary only, not filings.  
+No new SEC bodies beyond the 9 Dec 10-Q; nine-month operating cash flow remains $122.7B; quantitative screen signal remains strong buy.
