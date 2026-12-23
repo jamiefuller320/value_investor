@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-23T06:44:33.465872+00:00",
+  "compiled_at": "2026-12-23T07:30:09.712351+00:00",
   "run_at": null,
-  "task_count": 408,
+  "task_count": 409,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7406,6 +7406,46 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/674",
       "pr_number": 674,
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
+    },
+    {
+      "id": "eng-20261223-04",
+      "area": "ingest",
+      "title": "Data self-heal 6766a9c8ee0e435d: library-cold-dual-write.yml",
+      "summary": "Data workflow library-cold-dual-write.yml failed step python -m value_investor.library_cold_dual_write --probe-only. Error: process completed with exit code . Run: https://github.com/jamiefuller320/value_investor/actions/runs/51274393871",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "library-cold-dual-write.yml",
+        "signature": "6766a9c8ee0e435d",
+        "step": "python -m value_investor.library_cold_dual_write --probe-only",
+        "normalized_error": "process completed with exit code .",
+        "run_id": "51274393871",
+        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51274393871",
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for .github/workflows/library-cold-dual-write.yml",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        ".github/workflows/library-cold-dual-write.yml",
+        "src/value_investor/library_cold_dual_write.py",
+        "src/value_investor/library_remote_manifest_cli.py",
+        "tests/test_library_cold_dual_write.py",
+        "tests/test_library_remote_manifest_ops.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261222-05",
@@ -26107,6 +26147,6 @@
     "last_sent_at": "2026-12-23T06:53:12.991954+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-23T06:44:33.465872+00:00",
+  "generated_at": "2026-12-23T07:30:09.712351+00:00",
   "data_self_heal_compiled": true
 }
