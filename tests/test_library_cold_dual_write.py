@@ -6,11 +6,14 @@ import json
 from pathlib import Path
 
 from value_investor.library_cold_dual_write import (
+    BOTO3_MISSING_DETAIL,
     UploadSummary,
     apply_manifest_s3_residency_guard,
     bucket_and_key,
     manifest_objects_verified_in_s3,
     ops_finding_from_dual_write_status,
+    print_probe_report,
+    print_sync_report,
     probe_marker_body,
     run_cold_store_s3_probe,
     run_dual_write_sync,
@@ -271,6 +274,53 @@ def test_ops_finding_on_upload_failure():
     assert finding is not None
     assert "upload failed" in finding["title"].lower()
     assert "12" in finding["summary"]
+
+
+def test_probe_fails_without_boto3(monkeypatch, capsys):
+    monkeypatch.setenv(
+        "BACKUP_S3_URI",
+        "s3://ftse-value-investor-backups/ftse-value-investor/backups/",
+    )
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    monkeypatch.setattr(
+        "value_investor.library_cold_dual_write.create_s3_client",
+        lambda: (None, BOTO3_MISSING_DETAIL),
+    )
+    result = run_cold_store_s3_probe(run_id="run-missing-boto3")
+    assert not result["ok"]
+    assert any(step["step"] == "boto3" and not step["ok"] for step in result["steps"])
+    print_probe_report(result)
+    out = capsys.readouterr().out
+    assert "PROBE boto3: FAIL" in out
+    assert "PROBE overall: FAIL" in out
+
+
+def test_dual_write_fails_without_boto3(tmp_path: Path, monkeypatch, capsys):
+    monkeypatch.setenv(
+        "BACKUP_S3_URI",
+        "s3://ftse-value-investor-backups/ftse-value-investor/backups/",
+    )
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    repo = tmp_path / "repo"
+    _minimal_cohort(repo)
+    monkeypatch.setattr(
+        "value_investor.library_cold_dual_write.create_s3_client",
+        lambda: (None, BOTO3_MISSING_DETAIL),
+    )
+    outcome = run_dual_write_sync(
+        repo_root=repo,
+        library_root=repo / "docs" / "data" / "library",
+        manifest_path=repo / "docs/data/library/remote_manifest.json",
+        status_path=repo / "docs/data/library_cold_dual_write.json",
+    )
+    assert not outcome["upload"]["ok"]
+    assert "boto3" in str(outcome["upload"]["reason"]).lower()
+    print_sync_report(outcome)
+    out = capsys.readouterr().out
+    assert "SYNC boto3: FAIL" in out
+    assert "SYNC overall: FAIL" in out
 
 
 def test_s3_probe_passes_with_fake_client(monkeypatch):

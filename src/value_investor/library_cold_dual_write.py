@@ -129,6 +129,20 @@ def probe_marker_body(run_id: str) -> bytes:
     return f"ftse-library-cold-probe\n{run_id}\n".encode()
 
 
+BOTO3_MISSING_DETAIL = (
+    "boto3 package not installed (pip install -e '.[s3]' or bash scripts/gha_pip_install.sh -e '.[s3]')"
+)
+
+
+def create_s3_client() -> tuple[Any | None, str | None]:
+    """Return ``(s3_client, error_detail)``; client is None when boto3 is not installed."""
+    try:
+        import boto3
+    except ModuleNotFoundError:
+        return None, BOTO3_MISSING_DETAIL
+    return boto3.client("s3"), None
+
+
 def run_cold_store_s3_probe(
     *,
     run_id: str | None = None,
@@ -151,9 +165,10 @@ def run_cold_store_s3_probe(
     marker_key = f"{prefix}_probe/{rid}.txt"
 
     if client is None:
-        import boto3
-
-        client = boto3.client("s3")
+        client, boto_err = create_s3_client()
+        if client is None:
+            steps.append(ProbeStepResult("boto3", False, boto_err or BOTO3_MISSING_DETAIL))
+            return _probe_result(steps, rid, cold_uri)
 
     try:
         listing = client.list_objects_v2(Bucket=bucket, Prefix=prefix, MaxKeys=5)
@@ -220,6 +235,34 @@ def print_probe_report(result: dict[str, Any]) -> None:
         print(f"PROBE {row.get('step')}: {status} — {row.get('detail')}")
     overall = "PASS" if result.get("ok") else "FAIL"
     print(f"PROBE overall: {overall}")
+
+
+def print_sync_report(outcome: dict[str, Any]) -> None:
+    upload = outcome.get("upload") or {}
+    if not upload.get("configured"):
+        print(f"SYNC configure: PASS — skipped ({upload.get('reason')})")
+        print("SYNC overall: PASS")
+        return
+    print("SYNC configure: PASS — S3 dual-write configured")
+    reason = upload.get("reason")
+    if reason and "boto3" in str(reason).lower():
+        print(f"SYNC boto3: FAIL — {reason}")
+        print("SYNC overall: FAIL")
+        return
+    print("SYNC boto3: PASS — client available")
+    if upload.get("ok"):
+        print(
+            "SYNC upload: PASS — "
+            f"uploaded_keys={upload.get('keys_uploaded')} "
+            f"bytes={upload.get('bytes_uploaded')} "
+            f"manifest_objects={outcome.get('manifest_object_count')}"
+        )
+        print("SYNC overall: PASS")
+        return
+    errors = upload.get("errors") or []
+    err_snip = "; ".join(str(row) for row in errors[:3]) if errors else "upload failed"
+    print(f"SYNC upload: FAIL — {err_snip}")
+    print("SYNC overall: FAIL")
 
 
 def _object_exists(client: S3HeadPutClient, bucket: str, key: str) -> bool:
@@ -399,9 +442,40 @@ def run_dual_write_sync(
         }
 
     if client is None:
-        import boto3
-
-        client = boto3.client("s3")
+        client, boto_err = create_s3_client()
+        if client is None:
+            detail = boto_err or BOTO3_MISSING_DETAIL
+            upload = UploadSummary(
+                configured=True,
+                ok=False,
+                skipped=False,
+                reason=detail,
+                files_considered=0,
+                keys_uploaded=0,
+                keys_skipped=0,
+                bytes_uploaded=0,
+                errors=(detail,),
+                confirmed_s3_keys=frozenset(),
+            )
+            parent_id = parent_manifest.generation_id if parent_manifest else None
+            parent_count = (
+                parent_manifest.stats.object_count
+                if parent_manifest and parent_manifest.stats
+                else (len(parent_manifest.objects) if parent_manifest else 0)
+            )
+            if not dry_run:
+                record_status(
+                    upload=upload,
+                    manifest_generation_id=parent_id,
+                    status_path=status_path,
+                )
+            return {
+                "upload": upload.to_dict(),
+                "manifest_generation_id": parent_id,
+                "manifest_object_count": parent_count,
+                "manifest_unchanged": True,
+                "dry_run": dry_run,
+            }
 
     upload = upload_cold_blobs(lib, bucket_prefix=prefix, client=client)
     manifest = build_manifest_from_disk(
@@ -490,18 +564,8 @@ def main(argv: list[str] | None = None) -> int:
         status_path=args.status,
         dry_run=args.dry_run,
     )
+    print_sync_report(outcome)
     upload = outcome["upload"]
-    print(
-        f"sync ok={upload.get('ok')} skipped={upload.get('skipped')} "
-        f"uploaded_keys={upload.get('keys_uploaded')} "
-        f"bytes={upload.get('bytes_uploaded')} "
-        f"manifest_objects={outcome.get('manifest_object_count')}"
-    )
-    if upload.get("skipped"):
-        print(f"skip: {upload.get('reason')}")
-    if upload.get("errors"):
-        for row in upload["errors"][:10]:
-            print(f"error: {row}")
     return 0 if upload.get("ok") else 1
 
 

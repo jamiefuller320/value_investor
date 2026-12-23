@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install package
-        run: pip install -e .
+        run: bash scripts/gha_pip_install.sh -e ".[s3]"
 
       - name: S3 cold prefix probe
         if: github.event_name == 'workflow_dispatch' && inputs.probe_only == true
