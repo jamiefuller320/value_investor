@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 47 · Updated 2026-12-22T22:47:20.862383+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-23T02:52:17.062653+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.65
 Call63: inline
-Rationale: Research confirms the hold case: cheapness-only screen fits FY26 filing FCF, but pension, leverage and post-amortisation cash drain still cap edge versus buy-tier peers.
+Rationale: Research confirms hold: cheapness-only deteriorating screen fits filing FCF, but pension, leverage and post-amortisation cash outflow still cap edge versus buy-tier peers.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -234,5 +234,15 @@ No material change to FY26 trading, leverage or post-amortisation cash flow in s
 
 ### 2026-12-22T22:47:20.862383+00:00
 22 Dec 22:46 UTC news pull returned no articles since the 18:58 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-23T00:34:30.886343+00:00
+23 Dec 00:33 UTC news pull returned no articles since the 22 Dec 22:47 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-23T02:52:17.062653+00:00
+23 Dec 02:51 UTC news pull returned no articles since the 00:34 structured refresh.  
 Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo TTM £168m unchanged.  
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.

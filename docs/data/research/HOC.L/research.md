@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 28 · Updated 2026-12-22T22:36:55.499065+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-23T02:41:57.393510+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: inline
-Rationale: Research is neutral on the buy screen: 22 Dec sources add no disclosure since the 21 Oct production RNS; filing vs TTM FCF mismatch and liquidity/leverage risks are unchanged.
+Rationale: Research is neutral on the buy screen: 23 Dec 02:41 sources add no disclosure since the 21 Oct production RNS; filing vs TTM FCF mismatch and liquidity/leverage risks are unchanged.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -140,4 +140,14 @@ No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/lev
 ### 2026-12-22T22:36:55.499065+00:00
 22:36 news batch has no articles since the 18:51 refresh.  
 22:36 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1).  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-23T00:26:33.830233+00:00
+23 Dec news batch has no articles since the 22 Dec 22:36 refresh.  
+23 Dec filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1).  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-23T02:41:57.393510+00:00
+02:41 news batch has no articles since the 00:26 refresh.  
+02:41 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1); Monte Do Carmo FID is not updated in supplied sources.  
 No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.

@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 64 · Updated 2026-12-22T22:27:46.314491+00:00 · Mode: structured_verdict_update_
+_Version 66 · Updated 2026-12-23T02:32:40.489422+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: outperform
-Rationale: Filing-backed FCF still supports accumulate; thin K-LEAD 2028 headline is policy positioning only—HHS, leverage, litigation and Berkshire liquidity still temper the strong_buy screen.
+Rationale: No new articles since the prior refresh; unchanged filings and FCF still support accumulate, while regulatory, leverage, litigation and Berkshire liquidity risks temper the strong_buy screen.
 RiskTags: regulatory, leverage, litigation, liquidity
 
 ## Weekly updates
@@ -319,3 +319,13 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 Since the 18:43 UTC refresh, one StockTitan headline reports DaVita backing the K-LEAD kidney-care model due in 2028; the filing pack does not detail terms or economics.  
 No new SEC filings; HHS, leverage, litigation and Berkshire liquidity overlays are unchanged.  
 The quantitative screen remains **strong buy**.
+
+### 2026-12-23T00:21:17.803531+00:00
+No material change since the 22 December 22:27 UTC refresh.  
+The 23 December news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.
+
+### 2026-12-23T02:32:40.489422+00:00
+No material change since the 23 December 00:21 UTC refresh.  
+The 02:32 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.

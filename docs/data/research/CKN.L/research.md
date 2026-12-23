@@ -1,6 +1,6 @@
 # Clarkson PLC (CKN.L) — Research memo
 
-_Version 16 · Updated 2026-12-22T19:43:31.779873+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-23T01:22:07.685700+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.70
+Confidence: 0.68
 Call63: inline
-Rationale: The ≥£152.5m FY26 floor weakens a pure hold versus buy-tier peers, but cyclical broking strength and filing–screen FCF bases cap near-term upside conviction.
+Rationale: The ≥£152.5m FY26 floor still supports accumulation versus a hold screen, but deteriorating model count and filing–screen FCF bases limit conviction.
 RiskTags: cyclical, competitive, accounting
 
 ## Weekly updates
@@ -89,3 +89,8 @@ Quantitative screen stays buy (six models, stable thirteen weeks, neutral timing
 No RNS or filings since the 04:32 refresh; the 22 Dec evening news batch is empty.  
 Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (not less than £152.5m); the 18 Dec KPMG auditor intention is unchanged.  
 Quantitative screen is now hold (six models, one week, deteriorating trend, neutral timing; filing–screen cashflow basis gap unchanged).
+
+### 2026-12-23T01:22:07.685700+00:00
+No material change: the 23 Dec news batch is empty and adds no RNS or filings since the 22 Dec refresh.  
+Last trading disclosure remains the 8 Dec FY26 underlying PBT floor (not less than £152.5m); the 18 Dec KPMG auditor intention is unchanged.  
+Quantitative screen stays hold (six models, one week, deteriorating trend, neutral timing; filing–screen cashflow basis gap unchanged).

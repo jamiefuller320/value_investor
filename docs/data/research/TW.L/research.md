@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 44 · Updated 2026-12-22T23:09:24.585430+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-23T03:16:26.260420+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Empty 22 Dec evening news and annual-only filings leave H1 unverified; on-file cheapness and accumulate timing align with Strong Buy—research neutral on the screen.
+Rationale: Empty 23 Dec incremental news and annual-only filings leave H1 unverified; on-file cheapness and accumulate timing align with Strong Buy—research neutral on the screen.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -220,4 +220,14 @@ No filing-verified change to trading, completions or distributions.
 ### 2026-12-22T23:09:24.585430+00:00
 Since the 19:20 refresh, the 23:08 news batch is empty and filings reconcile remains annual-only (no interim or trading-update RNS).  
 Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-23T00:57:06.002585+00:00
+Since the 22 Dec 23:09 refresh, the 23 Dec news batch is empty and filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-23T03:16:26.260420+00:00
+Since the 22 Dec 23:09 refresh, the 03:15 news batch is empty and the 03:16 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
 No filing-verified change to trading, completions or distributions.

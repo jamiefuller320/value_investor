@@ -1,7 +1,7 @@
 """S3 prefix and URI helpers for the library cold store (L760 PR2).
 
 Bulk bytes live under a sibling prefix of ``BACKUP_S3_URI`` (see
-``cold_prefix_from_backup_uri``). No upload/download here yet — PR3+ wires I/O.
+``cold_prefix_from_backup_uri``). Upload/sync: ``library_cold_dual_write``; reads: ``library_remote``.
 """
 
 from __future__ import annotations

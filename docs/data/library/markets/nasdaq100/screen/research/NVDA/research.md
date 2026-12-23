@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 43 · Updated 2026-12-22T22:55:52.517240+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-23T03:00:26.306885+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.55
 Call63: underperform
-Rationale: Nine-month OCF of $122.7B still supports the screen, but the S&P downgrade, House-passed export controls and filed probe and control-weakness themes weaken the strong-buy case.
+Rationale: Empty 02:59 UTC news batch; nine-month OCF of $122.7B still supports the screen, but S&P downgrade, export-control and 10-Q probe overhang still weaken the strong-buy case.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -212,3 +212,13 @@ No new filing bodies beyond the 9 Dec 10-Q; nine-month operating cash flow remai
 Evening coverage reinforces House passage of the Export Controls Modernization Act and sector fallout after press on an S&P credit-rating cut and a cited ~4–5% share slide.  
 The batch is mostly third-party valuation and 2027-demand commentary—not new company or regulatory disclosures.  
 No new SEC bodies beyond the 9 Dec 10-Q; nine-month operating cash flow remains $122.7B; quantitative screen signal remains strong buy.
+
+### 2026-12-23T00:41:26.959966+00:00
+No material change in this pull: since 22 Dec the batch is duplicate third-party Q4 drawdown and inverse-ETF headlines—not company or regulatory news.  
+No new SEC bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains $122.7B on that filing.  
+S&P downgrade, House-passed export-control and 10-Q probe themes are unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-23T03:00:26.306885+00:00
+No material change in this pull: the 02:59 UTC news batch has no articles since the 00:41 refresh.
+No new SEC bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month operating cash flow remains $122.7B on that filing.
+S&P downgrade, House-passed export-control and 10-Q probe themes are unchanged; quantitative screen signal remains strong buy.

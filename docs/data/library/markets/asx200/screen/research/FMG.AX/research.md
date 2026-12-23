@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 69 · Updated 2026-12-22T22:33:37.219086+00:00 · Mode: structured_verdict_update_
+_Version 71 · Updated 2026-12-23T02:38:25.281417+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.64
 Call63: inline
-Rationale: Research weakens the strong buy case: FY26 cashflow supports value, but Q1 miss, stalled CMRG and China surplus themes persist; 22 Dec batch adds no disclosure.
+Rationale: Research weakens the strong buy case: FY26 cashflow supports value, but Q1 miss, stalled CMRG and China surplus themes persist; the 02:37 news batch adds no disclosure.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -344,3 +344,13 @@ No material change.
 No new articles in the 22 Dec 22:31 UTC incremental news batch since the 18:48 refresh.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda funding themes are unchanged in the pack.  
 No material change.
+
+### 2026-12-23T00:24:33.675675+00:00
+No new articles in the 23 Dec incremental news batch since the 22 Dec 22:33 UTC refresh.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda funding themes are unchanged in the pack.  
+23 Dec filings and financials refetch adds no new indexed company disclosure bodies; no material change.
+
+### 2026-12-23T02:38:25.281417+00:00
+No new articles in the 23 Dec 02:37 UTC news batch since the 00:24 refresh.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda funding themes are unchanged in the pack.  
+02:38 filings refetch adds no new indexed company disclosure bodies; no material change.

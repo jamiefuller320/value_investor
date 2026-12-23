@@ -132,6 +132,7 @@ DATA_WORKFLOW_FILES = frozenset(
         "import-ingest-crons.yml",
         "ingest-loop.yml",
         "library-epoch0-weekday.yml",
+        "library-cold-dual-write.yml",
         "library-grow.yml",
         "library-ingest-maintenance.yml",
         "library-ingest-sprint-2.yml",
@@ -220,6 +221,13 @@ WORKFLOW_ALLOWED_PATHS: dict[str, list[str]] = {
         ".github/workflows/library-ingest-maintenance.yml",
         "src/value_investor/library_ingest_loop.py",
         "tests/test_library_ingest_maintenance.py",
+    ],
+    "library-cold-dual-write.yml": [
+        ".github/workflows/library-cold-dual-write.yml",
+        "src/value_investor/library_cold_dual_write.py",
+        "src/value_investor/library_remote_manifest_cli.py",
+        "tests/test_library_cold_dual_write.py",
+        "tests/test_library_remote_manifest_ops.py",
     ],
     "library-grow.yml": [
         ".github/workflows/library-grow.yml",

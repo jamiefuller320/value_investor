@@ -1,6 +1,6 @@
 # Capstone Copper Corp. (CSC.AX) — Research memo
 
-_Version 65 · Updated 2026-12-22T22:24:10.774489+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-23T02:29:16.217174+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.59
 Call63: inline
-Rationale: Empty 22 Dec 22:23 news batch; Pinto Valley normal ops, Q3 EBITDA, low-end 2026 guidance and pending Cozamin close unchanged—research neutral on hold.
+Rationale: Empty 02:28 news batch; Pinto Valley normal ops, Q3 EBITDA streak, low-end 2026 guidance and pending Cozamin close unchanged—research neutral on hold.
 RiskTags: cyclical, regulatory, leverage, liquidity, litigation, other
 
 ## Weekly updates
@@ -325,4 +325,14 @@ No material change; primary interim financial disclosure gaps in the pack persis
 ### 2026-12-22T22:24:10.774489+00:00
 No new articles in the 22 Dec 22:23 incremental news batch since the 18:40 refresh.  
 Q3 record adjusted-EBITDA, low-end 2026 production guidance and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-23T00:18:55.278491+00:00
+No new articles in the 23 Dec incremental news batch since the 22 Dec 22:24 refresh.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance, ASX-confirmed Pinto Valley normal operations and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
+No material change; primary interim financial disclosure gaps in the pack persist.
+
+### 2026-12-23T02:29:16.217174+00:00
+No new articles in the 23 Dec 02:28 incremental news batch since the 00:18 refresh.  
+Q3 record adjusted-EBITDA, low-end 2026 production guidance, ASX-confirmed Pinto Valley normal operations and a pending Cozamin divestiture (no completion filing in the pack) are unchanged.  
 No material change; primary interim financial disclosure gaps in the pack persist.

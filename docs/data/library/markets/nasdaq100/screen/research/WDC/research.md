@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 59 · Updated 2026-12-22T23:27:46.872672+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-23T01:16:18.573201+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.62
 Call63: underperform
-Rationale: Thin evening press only refines Tuesday’s dip and overvaluation debate; zero quant passes and no filing since 20 Nov leave research only partly supportive of the buy screen.
+Rationale: Thin 23-Dec listicle news adds no fundamentals; zero quant passes and no filing since 20 Nov leave research only partly supportive of the buy screen.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -294,5 +294,10 @@ Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged
 
 ### 2026-12-22T23:27:46.872672+00:00
 The post-19:37 batch is thin: GuruFocus and Yahoo reiterate Tuesday’s ~4–4.4% dip with third-party overvaluation flags; one options quote page only.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged; `models_passed` remain zero.  
+No new WDC filing since the 20 Nov 8-K; post-Micron cyclical themes in prior press are unchanged.
+
+### 2026-12-23T01:16:18.573201+00:00
+The overnight batch adds one thin Yahoo dollar-cost-averaging retrospective; the supplied summary adds no fresh fundamentals.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged; `models_passed` remain zero.  
 No new WDC filing since the 20 Nov 8-K; post-Micron cyclical themes in prior press are unchanged.

@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 36 · Updated 2026-12-22T22:19:07.169897+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-23T02:23:33.849786+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: FY26 unaudited cash and net cash still support the buy screen; the 22 Dec annual report and AGM notice add no new figures, while UK H1 LFL weakness keeps accumulate timing.
+Rationale: No disclosure since 22 Dec; FY26 cash and the buy screen still align, but UK H1 LFL caution and unaudited accounts keep accumulate timing rather than full conviction.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -180,4 +180,14 @@ Buy screen and accumulate timing unchanged; UK H1 LFL and unaudited-accounts ris
 ### 2026-12-22T22:19:07.169897+00:00
 No material change: the 22 Dec 22:18 news pull adds no articles since the 18:33 refresh.  
 Filings re-fetched at 22:18 show no new trading, results or material RNS beyond the 22 Dec annual report and AGM notice and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-23T00:13:38.650575+00:00
+No material change: the 23 Dec news pull adds no articles since the 22 Dec 22:19 refresh.  
+Filings re-fetched at 00:13 show no new trading, results or material RNS beyond the 22 Dec annual report and AGM notice and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 LFL and unaudited-accounts risks remain as flagged.
+
+### 2026-12-23T02:23:33.849786+00:00
+No material change: the 23 Dec 02:22 news pull adds no articles since the 00:13 refresh.  
+Filings re-fetched at 02:23 show no new trading, results or material RNS beyond the 22 Dec annual report and AGM notice and 2 Dec FY26 finals.  
 Buy screen and accumulate timing unchanged; UK H1 LFL and unaudited-accounts risks remain as flagged.
