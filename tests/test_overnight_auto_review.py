@@ -4,13 +4,16 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 from zoneinfo import ZoneInfo
 
+from value_investor.engineering_tasks import load_engineering_tasks
 from value_investor.ops_monitor import PUSH_RACE_TITLE, OpsFinding
 from value_investor.overnight_auto_review import (
     ACTIONS_FILENAME,
     FINDING_TITLE,
     MODE_T0_ENABLED,
+    _apply_overnight_auto_merge_cap,
     _workflow_never_auto_fix,
     apply_t0_rectification,
     apply_t1_t2_rectification,
@@ -318,6 +321,108 @@ def test_apply_t0_push_race_link(tmp_path: Path, monkeypatch):
     applied = apply_t0_rectification(snapshot, data_dir=tmp_path, findings=findings)
     assert len(applied) == 1
     assert calls == ["99"]
+
+
+def test_apply_overnight_auto_merge_cap(tmp_path: Path):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    write_json(
+        tasks_path,
+        {"tasks": [{"id": "eng-20261223-01", "auto_merge": True, "status": "open"}]},
+    )
+    _apply_overnight_auto_merge_cap(tasks_path, "eng-20261223-01", auto_merge_slots=0)
+    row = load_engineering_tasks(tasks_path)["tasks"][0]
+    assert row["auto_merge"] is False
+
+
+def test_draft_overnight_ci_fix_honors_auto_merge_cap(tmp_path: Path, monkeypatch):
+    from value_investor.data_self_heal import build_signature
+    from value_investor.overnight_auto_review import _draft_overnight_engineering_task
+
+    tasks_path = tmp_path / "engineering_tasks.json"
+    log_text = "FAILED tests/test_foo.py::test_bar - AssertionError"
+    failures = [{"test_path": "tests/test_foo.py::test_bar", "file": "tests/test_foo.py"}]
+
+    def fake_ci_fix(*_a, **_k):
+        write_json(
+            tasks_path,
+            {
+                "tasks": [
+                    {
+                        "id": "eng-20261223-99",
+                        "auto_merge": True,
+                        "status": "open",
+                        "allowed_paths": ["tests/test_foo.py"],
+                    }
+                ]
+            },
+        )
+        return ["eng-20261223-99"]
+
+    monkeypatch.setattr(
+        "value_investor.ci_fix_tasks.parse_pytest_failures_from_log",
+        lambda _log: failures,
+    )
+    monkeypatch.setattr("value_investor.ci_fix_tasks.draft_ci_fix_task", fake_ci_fix)
+    sig = build_signature("ci-main-nightly.yml", log_text)
+    task_id = _draft_overnight_engineering_task(
+        workflow_file="ci-main-nightly.yml",
+        log_text=log_text,
+        signature=sig,
+        run_id=1,
+        run_url=None,
+        tasks_path=tasks_path,
+        policy={"allow_meta_narrow_fix": True},
+        tier="T1",
+        auto_merge_slots=0,
+        now=datetime.now(UTC),
+        data_dir=tmp_path,
+    )
+    assert task_id == "eng-20261223-99"
+    assert load_engineering_tasks(tasks_path)["tasks"][0]["auto_merge"] is False
+
+
+def test_apply_t1_dedup_same_signature_same_night(tmp_path: Path, monkeypatch):
+    drafted_run_ids: list[Any] = []
+
+    def fake_draft(**kwargs):
+        drafted_run_ids.append(kwargs.get("run_id"))
+        return "eng-20261223-01"
+
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review._draft_overnight_engineering_task",
+        fake_draft,
+    )
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review._dispatch_engineering_queue",
+        lambda: {"returncode": 0},
+    )
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    write_json(data_dir / "overnight_review_policy.json", {"t1_enabled": True, "t2_enabled": True})
+    log_excerpt = "Process completed with exit code 1 at step foo"
+    snapshot = {
+        "local_date": "2026-12-23",
+        "runs": [
+            {
+                "conclusion": "failure",
+                "run_id": 10,
+                "workflow_file": "engineering-queue.yml",
+                "suggested_tier": "T1",
+                "log_excerpt": log_excerpt,
+            },
+            {
+                "conclusion": "failure",
+                "run_id": 11,
+                "workflow_file": "engineering-queue.yml",
+                "suggested_tier": "T1",
+                "log_excerpt": log_excerpt,
+            },
+        ],
+    }
+    policy = load_overnight_policy(data_dir)
+    applied = apply_t1_t2_rectification(snapshot, data_dir=data_dir, policy=policy)
+    assert len(applied) == 1
+    assert drafted_run_ids == [10]
 
 
 def test_apply_t1_t2_skips_strategy_and_known_run_id(tmp_path: Path, monkeypatch):

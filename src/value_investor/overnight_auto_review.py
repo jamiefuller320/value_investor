@@ -743,6 +743,48 @@ def _overnight_dispatches_today(store: dict[str, Any], local_date: str) -> tuple
     return t1, t2, auto_merge
 
 
+def _overnight_signatures_for_local_date(store: dict[str, Any], local_date: str) -> set[str]:
+    sigs: set[str] = set()
+    for row in store.get("entries") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("local_date") or "") != local_date:
+            continue
+        if str(row.get("tier") or "") not in {"T1", "T2"}:
+            continue
+        sig = str(row.get("signature") or "")
+        if sig:
+            sigs.add(sig)
+    return sigs
+
+
+def _apply_overnight_auto_merge_cap(
+    tasks_path: Path,
+    task_id: str,
+    *,
+    auto_merge_slots: int,
+) -> None:
+    """Honor overnight auto-merge cap on tasks drafted by ci_fix / workflow_failure helpers."""
+    if auto_merge_slots > 0 or not task_id:
+        return
+    payload = load_engineering_tasks(tasks_path)
+    rows = list(payload.get("tasks") or [])
+    changed = False
+    for row in rows:
+        if str(row.get("id") or "") != task_id:
+            continue
+        if row.get("auto_merge"):
+            row["auto_merge"] = False
+            changed = True
+        break
+    if changed:
+        write_json(
+            tasks_path,
+            {**payload, "tasks": rows, "overnight_review_auto_merge_capped": True},
+            compact=False,
+        )
+
+
 def _paths_from_log(log_text: str, workflow_file: str) -> list[str]:
     paths: set[str] = set()
     if workflow_file:
@@ -767,6 +809,7 @@ def _draft_overnight_engineering_task(
     data_dir: Path,
 ) -> str | None:
     from value_investor.ci_fix_tasks import (
+        build_allowed_paths_for_failures,
         draft_ci_fix_task,
         parse_pytest_failures_from_log,
         task_allowed_paths_eligible_for_auto_merge,
@@ -780,16 +823,26 @@ def _draft_overnight_engineering_task(
     if workflow_file == "ci-main-nightly.yml" and "FAILED tests/" in (log_text or ""):
         failures = parse_pytest_failures_from_log(log_text)
         if failures and tier == "T1":
+            ci_paths = build_allowed_paths_for_failures(failures)
+            if _paths_never_auto(ci_paths):
+                return None
             ids = draft_ci_fix_task(
                 failures,
                 run_id=run_id,
                 run_url=run_url,
                 tasks_path=tasks_path,
             )
+            if ids:
+                _apply_overnight_auto_merge_cap(
+                    tasks_path, ids[0], auto_merge_slots=auto_merge_slots
+                )
             return ids[0] if ids else None
 
     spec = match_workflow_failure_signature(workflow_file, log_text)
     if spec and tier == "T1" and not spec.get("skip_draft"):
+        wf_paths = list(spec.get("allowed_paths") or [])
+        if _paths_never_auto(wf_paths):
+            return None
         ids = draft_workflow_failure_task(
             workflow_file=workflow_file,
             log_text=log_text,
@@ -798,6 +851,8 @@ def _draft_overnight_engineering_task(
             tasks_path=tasks_path,
             signature=spec,
         )
+        if ids:
+            _apply_overnight_auto_merge_cap(tasks_path, ids[0], auto_merge_slots=auto_merge_slots)
         return ids[0] if ids else None
 
     allowed = _paths_from_log(log_text, workflow_file)
@@ -912,7 +967,7 @@ def apply_t1_t2_rectification(
     now: datetime | None = None,
     timezone: str = DEFAULT_TIMEZONE,
 ) -> list[dict[str, Any]]:
-    from value_investor.data_self_heal import build_signature
+    from value_investor.data_self_heal import _open_task_for_signature, build_signature
 
     if not policy.get("t1_enabled") and not policy.get("t2_enabled"):
         return []
@@ -929,6 +984,7 @@ def apply_t1_t2_rectification(
     auto_merge_slots = max(0, auto_merge_cap - auto_merge_used)
     tasks_path = data_dir / COMMITTED_TASKS_PATH.name
     known_run_ids = _known_rerun_run_ids(data_dir, store)
+    signatures_tonight = _overnight_signatures_for_local_date(store, local_date)
     applied: list[dict[str, Any]] = []
     drafted_any = False
 
@@ -972,6 +1028,11 @@ def apply_t1_t2_rectification(
                 continue
 
         sig = build_signature(workflow_file or "unknown.yml", log_text)
+        sig_key = str(sig.get("signature") or "")
+        if sig_key and sig_key in signatures_tonight:
+            continue
+        if sig_key and _open_task_for_signature(tasks_path, sig_key, workflow_file):
+            continue
         task_id = _draft_overnight_engineering_task(
             workflow_file=workflow_file,
             log_text=log_text,
@@ -1005,6 +1066,8 @@ def apply_t1_t2_rectification(
         entries.append(action_row)
         applied.append(action_row)
         known_run_ids.add(run_id_s)
+        if sig_key:
+            signatures_tonight.add(sig_key)
         drafted_any = True
         if tier == "T1":
             t1_used += 1
