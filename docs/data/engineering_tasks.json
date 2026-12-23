@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-23T02:35:20.457084+00:00",
+  "compiled_at": "2026-12-23T06:44:33.465872+00:00",
   "run_at": null,
-  "task_count": 407,
+  "task_count": 408,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7569,6 +7569,47 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261223-03",
+      "area": "ingest",
+      "title": "Finding family 7db2588d0b446574: Committed dashboard data invariants failed",
+      "summary": "data defect for Committed dashboard data invariants failed. Markets: research_publish_triangle, verdict_inflation. Names: MAB.L. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "7db2588d0b446574",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [
+          "research_publish_triangle",
+          "verdict_inflation"
+        ],
+        "names": [
+          "MAB.L"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261222-08",
@@ -26066,6 +26107,6 @@
     "last_sent_at": "2026-12-22T15:20:04.084837+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-23T02:35:20.457084+00:00",
+  "generated_at": "2026-12-23T06:44:33.465872+00:00",
   "data_self_heal_compiled": true
 }
