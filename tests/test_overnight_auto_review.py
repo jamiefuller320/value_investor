@@ -11,15 +11,28 @@ from value_investor.overnight_auto_review import (
     ACTIONS_FILENAME,
     FINDING_TITLE,
     MODE_T0_ENABLED,
+    _workflow_never_auto_fix,
     apply_t0_rectification,
     build_morning_digest,
     classify_run_row,
+    load_overnight_policy,
     overnight_finding_from_digest,
     overnight_window_start,
     run_overnight_auto_review,
     workflow_t0_rerun_allowed,
 )
 from value_investor.storage import write_json
+
+
+def test_load_overnight_policy_defaults(tmp_path: Path):
+    policy = load_overnight_policy(tmp_path)
+    assert policy["allow_meta_narrow_fix"] is True
+    assert policy["max_auto_merge_dispatches_per_night"] == 2
+
+
+def test_workflow_never_auto_strategy():
+    assert _workflow_never_auto_fix("strategy-book-forward.yml") is True
+    assert _workflow_never_auto_fix("engineering-queue.yml") is False
 
 
 def test_overnight_window_start_before_evening_same_day():

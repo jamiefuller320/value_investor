@@ -14,7 +14,24 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from value_investor.data_self_heal import choose_playbook, workflow_lane
+from value_investor.data_self_heal import (
+    COMPOSER_MODEL,
+    STRATEGY_WORKFLOW_FILES,
+    choose_playbook,
+    dispatch_accepted_models,
+    path_is_data_lane,
+    path_is_strategy,
+    workflow_lane,
+)
+from value_investor.engineering_tasks import (
+    BLOCKED_PATHS,
+    COMMITTED_TASKS_PATH,
+    EngineeringTask,
+    _default_acceptance_criteria,
+    _merge_task_rows,
+    load_engineering_tasks,
+    path_matches_blocked_pattern,
+)
 from value_investor.ops_monitor import (
     OpsFinding,
     _parse_github_time,
@@ -34,9 +51,28 @@ DEFAULT_DATA_DIR = Path("docs/data")
 SNAPSHOT_FILENAME = "overnight_gha_snapshot.json"
 DIGEST_FILENAME = "morning_digest.json"
 ACTIONS_FILENAME = "overnight_review_actions.json"
+POLICY_FILENAME = "overnight_review_policy.json"
 FINDING_TITLE = "Overnight auto-review"
 OVERNIGHT_TASK_SOURCE = "overnight_auto_review"
 MODE_T0_ENABLED = "t0_rectify"
+MODE_T1T2_ENABLED = "t1_t2_rectify"
+DEFAULT_POLICY: dict[str, Any] = {
+    "schema_version": 1,
+    "allow_meta_narrow_fix": True,
+    "max_auto_merge_dispatches_per_night": 2,
+    "max_t1_drafts_per_night": 2,
+    "max_t2_drafts_per_night": 3,
+    "t0_enabled": True,
+    "t1_enabled": True,
+    "t2_enabled": True,
+    "composer_model": "composer-2.5",
+}
+_NEVER_AUTO_WORKFLOW_MARKERS = (
+    "paper-auto",
+    "strategy-book",
+    "decision-review",
+    "learning-director",
+)
 MAX_RUNS = 200
 MAX_FAILURE_LOG_RUNS = 8
 FAILURE_CONCLUSIONS = frozenset({"failure", "timed_out", "cancelled", "action_required"})
@@ -660,6 +696,331 @@ def _load_actions_store(data_dir: Path) -> dict[str, Any]:
     )
 
 
+def load_overnight_policy(data_dir: Path) -> dict[str, Any]:
+    path = data_dir / POLICY_FILENAME
+    policy = dict(DEFAULT_POLICY)
+    if not path.is_file():
+        return policy
+    try:
+        payload = read_json(path)
+    except (OSError, ValueError, TypeError):
+        return policy
+    if isinstance(payload, dict):
+        policy.update(payload)
+    return policy
+
+
+def _workflow_never_auto_fix(workflow_file: str) -> bool:
+    if workflow_file in STRATEGY_WORKFLOW_FILES:
+        return True
+    lowered = workflow_file.lower()
+    return any(marker in lowered for marker in _NEVER_AUTO_WORKFLOW_MARKERS)
+
+
+def _paths_never_auto(allowed_paths: list[str]) -> bool:
+    for path in allowed_paths:
+        for blocked in BLOCKED_PATHS:
+            if path_matches_blocked_pattern(path, blocked):
+                return True
+        if path_is_strategy(path):
+            return True
+    return False
+
+
+def _overnight_dispatches_today(store: dict[str, Any], local_date: str) -> tuple[int, int, int]:
+    t1 = t2 = auto_merge = 0
+    for row in store.get("entries") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("local_date") or "") != local_date:
+            continue
+        if str(row.get("tier") or "") == "T1":
+            t1 += 1
+        if str(row.get("tier") or "") == "T2":
+            t2 += 1
+        if row.get("auto_merge"):
+            auto_merge += 1
+    return t1, t2, auto_merge
+
+
+def _paths_from_log(log_text: str, workflow_file: str) -> list[str]:
+    paths: set[str] = set()
+    if workflow_file:
+        paths.add(f".github/workflows/{workflow_file}")
+    for match in re.finditer(r"(?:src/value_investor|tests)/[a-zA-Z0-9_/]+\.py", log_text or ""):
+        paths.add(match.group(0))
+    return sorted(paths)[:12]
+
+
+def _draft_overnight_engineering_task(
+    *,
+    workflow_file: str,
+    log_text: str,
+    signature: dict[str, str],
+    run_id: Any,
+    run_url: str | None,
+    tasks_path: Path,
+    policy: dict[str, Any],
+    tier: str,
+    auto_merge_slots: int,
+    now: datetime,
+    data_dir: Path,
+) -> str | None:
+    from value_investor.ci_fix_tasks import (
+        draft_ci_fix_task,
+        parse_pytest_failures_from_log,
+        task_allowed_paths_eligible_for_auto_merge,
+    )
+    from value_investor.data_self_heal import allocate_task_id
+    from value_investor.workflow_failure_tasks import (
+        draft_workflow_failure_task,
+        match_workflow_failure_signature,
+    )
+
+    if workflow_file == "ci-main-nightly.yml" and "FAILED tests/" in (log_text or ""):
+        failures = parse_pytest_failures_from_log(log_text)
+        if failures and tier == "T1":
+            ids = draft_ci_fix_task(
+                failures,
+                run_id=run_id,
+                run_url=run_url,
+                tasks_path=tasks_path,
+            )
+            return ids[0] if ids else None
+
+    spec = match_workflow_failure_signature(workflow_file, log_text)
+    if spec and tier == "T1" and not spec.get("skip_draft"):
+        ids = draft_workflow_failure_task(
+            workflow_file=workflow_file,
+            log_text=log_text,
+            run_id=run_id,
+            run_url=run_url,
+            tasks_path=tasks_path,
+            signature=spec,
+        )
+        return ids[0] if ids else None
+
+    allowed = _paths_from_log(log_text, workflow_file)
+    if not allowed:
+        return None
+    if _paths_never_auto(allowed):
+        return None
+
+    lane = workflow_lane(workflow_file)
+    if lane == "meta" and not policy.get("allow_meta_narrow_fix"):
+        return None
+    if lane == "meta" and tier == "T1" and len(allowed) > 6:
+        tier = "T2"
+
+    auto_merge = False
+    if tier == "T1" and auto_merge_slots > 0:
+        if lane == "data" and all(path_is_data_lane(p) for p in allowed):
+            auto_merge = True
+        elif lane == "meta" and policy.get("allow_meta_narrow_fix"):
+            auto_merge = task_allowed_paths_eligible_for_auto_merge(allowed)
+        if auto_merge and not task_allowed_paths_eligible_for_auto_merge(allowed):
+            auto_merge = False
+
+    model = str(policy.get("composer_model") or COMPOSER_MODEL)
+    if model not in dispatch_accepted_models():
+        model = COMPOSER_MODEL
+
+    payload = load_engineering_tasks(tasks_path)
+    rows = list(payload.get("tasks") or [])
+    task_id = allocate_task_id(tasks_path, now=now, log_path=data_dir / "self_heal_log.json")
+    area = "ci" if workflow_file.startswith("ci") else "ops"
+    if lane == "data":
+        area = "ingest"
+    title = f"Overnight {tier} {signature.get('signature', 'fix')}: {workflow_file}"[:160]
+    task = EngineeringTask(
+        id=task_id,
+        area=area,
+        title=title,
+        summary=(
+            f"Overnight auto-review {tier} for {workflow_file}: {signature.get('normalized_error', '')[:220]}"
+        )[:500],
+        priority="high",
+        priority_score=92.0 if tier == "T1" else 88.0,
+        source=OVERNIGHT_TASK_SOURCE,
+        evidence={
+            "workflow": workflow_file,
+            "signature": signature.get("signature"),
+            "run_id": str(run_id) if run_id is not None else None,
+            "run_url": run_url,
+            "tier": tier,
+            "overnight_review": True,
+            "model": model,
+        },
+        acceptance_criteria=_default_acceptance_criteria(area, allowed),
+        allowed_paths=allowed,
+        blocked_paths=list(BLOCKED_PATHS),
+        auto_merge=auto_merge,
+    )
+    merged = _merge_task_rows(rows, [task])
+    write_json(
+        tasks_path,
+        {
+            **payload,
+            "compiled_at": _iso(now),
+            "task_count": len(merged),
+            "tasks": merged,
+            "overnight_review_compiled": True,
+        },
+        compact=False,
+    )
+    return task_id
+
+
+def _dispatch_engineering_queue() -> dict[str, Any]:
+    argv = ["gh", "workflow", "run", "engineering-queue.yml"]
+    try:
+        completed = subprocess.run(argv, check=False, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"argv": argv, "returncode": -1, "stderr": str(exc)}
+    return {
+        "argv": argv,
+        "returncode": completed.returncode,
+        "stderr": (completed.stderr or "")[-400:],
+    }
+
+
+def _hub_live_network_exhausted(
+    row: dict[str, Any],
+    *,
+    data_dir: Path,
+) -> None:
+    from value_investor.gha_failure_triage import record_gha_failure_triage
+
+    record_gha_failure_triage(
+        workflow_file=str(row.get("workflow_file") or "ci-main-nightly.yml"),
+        kind="overnight:live_network_exhausted",
+        proposed_solution=(
+            "One automatic live_network rerun was already used tonight; "
+            "inspect flake vs code regression (hub only — no auto-merge)."
+        ),
+        run_id=row.get("run_id"),
+        run_url=row.get("run_url"),
+        data_dir=data_dir,
+    )
+
+
+def apply_t1_t2_rectification(
+    snapshot: dict[str, Any],
+    *,
+    data_dir: Path,
+    policy: dict[str, Any],
+    now: datetime | None = None,
+    timezone: str = DEFAULT_TIMEZONE,
+) -> list[dict[str, Any]]:
+    from value_investor.data_self_heal import build_signature
+
+    if not policy.get("t1_enabled") and not policy.get("t2_enabled"):
+        return []
+    now = now or _utcnow()
+    local_date = str(
+        snapshot.get("local_date") or local_date_for_timezone(now=now, timezone=timezone)
+    )
+    store = _load_actions_store(data_dir)
+    entries = [row for row in (store.get("entries") or []) if isinstance(row, dict)]
+    t1_used, t2_used, auto_merge_used = _overnight_dispatches_today(store, local_date)
+    max_t1 = int(policy.get("max_t1_drafts_per_night") or 2)
+    max_t2 = int(policy.get("max_t2_drafts_per_night") or 3)
+    auto_merge_cap = int(policy.get("max_auto_merge_dispatches_per_night") or 2)
+    auto_merge_slots = max(0, auto_merge_cap - auto_merge_used)
+    tasks_path = data_dir / COMMITTED_TASKS_PATH.name
+    applied: list[dict[str, Any]] = []
+    drafted_any = False
+
+    for row in snapshot.get("runs") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("conclusion") or "") not in FAILURE_CONCLUSIONS:
+            continue
+        tier = str(row.get("suggested_tier") or "")
+        if tier not in {"T1", "T2"}:
+            continue
+        workflow_file = str(row.get("workflow_file") or "")
+        log_text = str(row.get("log_excerpt") or "")
+
+        if _workflow_never_auto_fix(workflow_file):
+            continue
+
+        if (
+            workflow_file == "ci-main-nightly.yml"
+            and _live_network_only_failure(log_text)
+            and _live_network_rerun_used(store, local_date)
+        ):
+            _hub_live_network_exhausted(row, data_dir=data_dir)
+            continue
+
+        if tier == "T1":
+            if t1_used >= max_t1:
+                continue
+            if not policy.get("t1_enabled"):
+                continue
+        else:
+            if t2_used >= max_t2:
+                continue
+            if not policy.get("t2_enabled"):
+                continue
+
+        sig = build_signature(workflow_file or "unknown.yml", log_text)
+        task_id = _draft_overnight_engineering_task(
+            workflow_file=workflow_file,
+            log_text=log_text,
+            signature=sig,
+            run_id=row.get("run_id"),
+            run_url=row.get("run_url"),
+            tasks_path=tasks_path,
+            policy=policy,
+            tier=tier,
+            auto_merge_slots=auto_merge_slots,
+            now=now,
+            data_dir=data_dir,
+        )
+        if not task_id:
+            continue
+        task_rows = load_engineering_tasks(tasks_path).get("tasks") or []
+        task_row = next((t for t in task_rows if str(t.get("id")) == task_id), {})
+        auto_merge = bool(task_row.get("auto_merge"))
+        if auto_merge:
+            auto_merge_slots -= 1
+        action_row = {
+            "at": _iso(now),
+            "local_date": local_date,
+            "tier": tier,
+            "task_id": task_id,
+            "workflow_file": workflow_file,
+            "auto_merge": auto_merge,
+            "signature": sig.get("signature"),
+        }
+        entries.append(action_row)
+        applied.append(action_row)
+        drafted_any = True
+        if tier == "T1":
+            t1_used += 1
+        else:
+            t2_used += 1
+
+    queue_dispatch = None
+    if drafted_any:
+        queue_dispatch = _dispatch_engineering_queue()
+        entries.append(
+            {
+                "at": _iso(now),
+                "local_date": local_date,
+                "tier": "dispatch",
+                "action": "engineering-queue",
+                "returncode": queue_dispatch.get("returncode"),
+            }
+        )
+
+    store["entries"] = entries[-200:]
+    store["last_t1t2_run_at"] = _iso(now)
+    write_json(data_dir / ACTIONS_FILENAME, store, compact=False)
+    return applied
+
+
 def _live_network_rerun_used(store: dict[str, Any], local_date: str) -> bool:
     for row in store.get("entries") or []:
         if not isinstance(row, dict):
@@ -805,19 +1166,35 @@ def run_overnight_auto_review(
         now=now,
         timezone=timezone,
     )
+    policy = load_overnight_policy(data_dir)
     mode = MODE_OBSERVE_ONLY
     t0_actions: list[dict[str, Any]] = []
+    t1t2_actions: list[dict[str, Any]] = []
     if apply_actions:
-        t0_actions = apply_t0_rectification(
+        if policy.get("t0_enabled", True):
+            t0_actions = apply_t0_rectification(
+                snapshot,
+                data_dir=data_dir,
+                findings=findings,
+                now=now,
+                timezone=timezone,
+            )
+            if t0_actions:
+                mode = MODE_T0_ENABLED
+        t1t2_actions = apply_t1_t2_rectification(
             snapshot,
             data_dir=data_dir,
-            findings=findings,
+            policy=policy,
             now=now,
             timezone=timezone,
         )
-        if t0_actions:
-            mode = MODE_T0_ENABLED
+        if t1t2_actions:
+            mode = MODE_T1T2_ENABLED
     snapshot["mode"] = mode
+    snapshot["policy"] = {
+        "allow_meta_narrow_fix": policy.get("allow_meta_narrow_fix"),
+        "max_auto_merge_dispatches_per_night": policy.get("max_auto_merge_dispatches_per_night"),
+    }
     digest = build_morning_digest(snapshot=snapshot, data_dir=data_dir, findings=findings)
     digest["mode"] = mode
     if t0_actions:
@@ -825,12 +1202,19 @@ def run_overnight_auto_review(
             "count": len(t0_actions),
             "actions": t0_actions,
         }
+    if t1t2_actions:
+        digest.setdefault("sections", {})["t1_t2_actions"] = {
+            "count": len(t1t2_actions),
+            "actions": t1t2_actions,
+        }
     finding = overnight_finding_from_digest(digest)
+    extra: list[str] = []
     if t0_actions:
-        finding.summary = (
-            f"{finding.summary} T0 reruns applied: {len(t0_actions)} "
-            f"({', '.join(str(a.get('playbook')) for a in t0_actions[:3])})."
-        )
+        extra.append(f"T0×{len(t0_actions)}")
+    if t1t2_actions:
+        extra.append(f"T1/T2×{len(t1t2_actions)}")
+    if extra:
+        finding.summary = f"{finding.summary} Applied: {', '.join(extra)}."
     data_dir.mkdir(parents=True, exist_ok=True)
     write_json(data_dir / SNAPSHOT_FILENAME, snapshot, compact=False)
     write_json(data_dir / DIGEST_FILENAME, digest, compact=False)
@@ -848,6 +1232,8 @@ __all__ = [
     "fetch_overnight_workflow_runs",
     "overnight_finding_from_digest",
     "overnight_window_start",
+    "apply_t1_t2_rectification",
+    "load_overnight_policy",
     "run_overnight_auto_review",
     "workflow_t0_rerun_allowed",
 ]
