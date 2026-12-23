@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 46 · Updated 2026-12-23T19:15:40.170802+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-23T22:50:40.004455+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.55
 Call63: underperform
-Rationale: Amplified S&P and export-control press weakens the strong-buy case despite nine-month OCF of $122.7B on the filed 10-Q and ongoing probe or control weaknesses.
+Rationale: Evening press is third-party 2027 and order commentary only; S&P, export-control and filed control weaknesses still weaken the strong-buy case despite nine-month OCF of $122.7B on the 9 Dec 10-Q.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -227,3 +227,8 @@ S&P downgrade, House-passed export-control and 10-Q probe themes are unchanged; 
 Daytime 23 Dec press amplifies S&P’s AA− cut with negative outlook on management oversight, internal controls and unresolved probes, with cited NVDA weakness and export-curb pressure on chips.  
 Market Hang panels debate whether Huang’s apology tour restores credibility; Baird reportedly omitted NVDA from 2027 top picks—commentary only, not filings.  
 No new SEC bodies beyond the 9 Dec 10-Q; nine-month operating cash flow remains $122.7B; quantitative screen signal remains strong buy.
+
+### 2026-12-23T22:50:40.004455+00:00
+Since 19:15 UTC, headlines are third-party 2027 outlook, a reported $250bn customer order and Burry rotating out of NVDA into AVGO—not new company or regulatory disclosures.  
+Press cites a US–China six-month trade-truce extension; macro colour only, with no Nvidia filing in the batch.  
+No new SEC bodies beyond the 9 Dec 10-Q; nine-month OCF remains $122.7B; S&P and export-control overhang unchanged.

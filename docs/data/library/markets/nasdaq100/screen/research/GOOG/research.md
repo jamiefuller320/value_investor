@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 27 · Updated 2026-12-23T18:55:37.236615+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-23T22:33:55.312387+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.58
 Call63: outperform
-Rationale: Post-Gemini rally and agent headlines add sentiment, but unchanged negative TTM FCF, capex commentary and Waymo penalty reports still only partly confirm the buy screen.
+Rationale: Thin post-18:55 headlines repeat Waymo regulatory noise and AI-spend themes; unchanged negative TTM FCF and no new filings still only partly confirm the buy screen.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -142,5 +142,10 @@ No material change to the accumulate view.
 
 ### 2026-12-23T18:55:37.236615+00:00
 Since 02:41 UTC, headlines cite a ~10.5% four-session rally after lower-cost Gemini, a reported $2.5m Waymo California penalty, and renewed hyperscaler negative-FCF/capex commentary—not new SEC filings.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).  
+No material change to the accumulate view.
+
+### 2026-12-23T22:33:55.312387+00:00
+Since 18:55 UTC, the news batch is thin: a repeated Waymo penalty headline and Yahoo AI-infra obstacle commentary, plus tangential VOX/Reddit pieces—not Alphabet SEC disclosures.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).  
 No material change to the accumulate view.

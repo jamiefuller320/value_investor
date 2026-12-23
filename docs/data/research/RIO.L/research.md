@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 34 · Updated 2026-12-23T19:27:02.072750+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-23T23:04:12.181531+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -169,5 +169,10 @@ Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnin
 
 ### 2026-12-23T19:27:02.072750+00:00
 23 Dec batch is secondary Yahoo only: Stellantis’s McEwen Copper exit lifts Rio’s stake to 35.4% (Los Azules copper context); no RNS in `news_batch_20261223_192458.json`.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-23T23:04:12.181531+00:00
+No articles or RNS in `news_batch_20261223_230216.json` since the 23 Dec 19:27 verdict run.  
 Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
 Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.

@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 79 · Updated 2026-12-23T18:41:13.227911+00:00 · Mode: structured_verdict_update_
+_Version 80 · Updated 2026-12-23T22:21:53.824092+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: underperform
-Rationale: AI monetisation and third-party demand headlines add colour, but post-earnings cRPO/Q4 guidance and 3 Dec 10-Q leverage still weaken the Strong Buy overlay despite ~$14.4bn FY26 FCF cheapness.
+Rationale: Screen FCF cheapness holds, but soft cRPO/Q4 guidance and 3 Dec 10-Q leverage still weaken the Strong Buy overlay; tonight's news is routine insider activity only.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -391,3 +391,8 @@ No material change.
 23 Dec headlines add Yahoo and SGA commentary on AI demand, monetisation and reaccelerating growth, plus exec remarks on defence expansion, against a reported ~40% drawdown and worst-year-since-2022 framing—all coverage only.  
 Peer, options and Anthropic sector pieces fill the rest of the batch; no new primary filings since the 3 Dec 10-Q.  
 Filing-backed FY26 FCF (~$14.4bn), post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged.
+
+### 2026-12-23T22:21:53.824092+00:00
+Since 18:41 UTC, headlines are routine president/officer RSU settlements and small share sales (StockTitan); a Docusign–Synopsys peer piece and an options chart are not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze themes are unchanged.

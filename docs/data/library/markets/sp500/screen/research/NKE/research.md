@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 60 · Updated 2026-12-23T01:11:40.884458+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-23T23:20:30.226670+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.75
 Call63: underperform
-Rationale: Commentary-only refresh adds no new disclosures; filed Q2 −11% sales, reaffirmed FY27 decline, and dividend or endorsement overhang still weaken the screen buy case.
+Rationale: Commentary since the last refresh adds no new disclosures; filed Q2 miss, reaffirmed FY27 decline, and endorsement or dividend overhang still weaken the screen buy case.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -301,3 +301,8 @@ Dividend-pressure and post–Q2 valuation pieces continue; filed −11% Q2 reven
 Since the 22 Dec evening refresh, the batch is thin commentary only; one piece cites Nike as worth roughly 17% of its peak valuation—no new SEC filings.  
 Filed Q2 −11% revenue, reaffirmed FY27 decline guidance, Durant termination, LeBron endorsement reporting, and dividend-pressure themes are unchanged in the file set.  
 No material change.
+
+### 2026-12-23T23:20:30.226670+00:00
+Since the 01:11 refresh the batch is commentary only; no new SEC filings in the supplied set.  
+Headlines add CEO turnaround scepticism, longer China/inventory recovery framing, falling-estimate valuation debate, and further Durant/LeBron endorsement fallout.  
+Filed Q2 −11% revenue, reaffirmed FY27 decline, hiring freeze and dividend-pressure themes are unchanged in sources.

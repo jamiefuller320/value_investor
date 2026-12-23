@@ -1,6 +1,6 @@
 # Harvey Norman Holdings Limited (HVN.AX) — Research memo
 
-_Version 20 · Updated 2026-12-23T18:56:49.181395+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-23T22:35:07.115246+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: Research weakens the strong buy case: FY26 OCF supports value, but Jul–Oct −47% preliminary PBT, litigation and earnings-quality flags persist; 23 Dec batch adds no disclosure.
+Rationale: Research weakens the strong buy case: FY26 OCF supports value, but Jul–Oct −47% preliminary PBT, litigation and earnings-quality flags persist; 23 Dec evening batch adds no disclosure.
 RiskTags: cyclical, litigation, leverage, accounting, regulatory, competitive
 
 ## Weekly updates
@@ -109,3 +109,8 @@ Filing and financials re-fetch unchanged: Jul–Oct preliminary PBT −47% and F
 23 Dec afternoon news batch since 02:42 UTC: Simply Wall St cash-flow valuation and Kalkine FY27 regional-sales commentary—no new ASX disclosure since 24 Nov 2026.  
 Filing and financials re-fetch unchanged: Jul–Oct preliminary PBT −47% trading update with FY26 OCF/dividend themes in the pack.  
 No material change.
+
+### 2026-12-23T22:35:07.115246+00:00
+No material change.  
+23 Dec evening news batch since 18:56 UTC returned no articles; no new ASX disclosure beyond the 24 Nov 2026 trading update.  
+Filing and financials re-fetch at 22:34 UTC unchanged: Jul–Oct preliminary PBT −47% and FY26 OCF/dividend themes persist in the source pack.

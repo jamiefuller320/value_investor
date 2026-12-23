@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 41 · Updated 2026-12-23T01:14:19.775027+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-23T23:23:10.948124+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.60
 Call63: underperform
-Rationale: Research still weakens hold: zero quant passes and no filings since 14-Dec; 23-Dec news is listicle-only whilst sector, competition and insider-sale themes persist.
+Rationale: Research still weakens hold: zero quant passes and no filings since 14-Dec; Baird 2027 pick and rally are press-only whilst cyclical, valuation and insider themes persist.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -204,3 +204,8 @@ No company filings since 14-Dec; screen remains **hold** with zero quant models 
 Post-22-Dec incremental news is only a Yahoo dividend-reinvestment listicle; no new company filings.  
 Micron sector pressure, Toshiba HDD competition, Morris insider sales and pre-earnings debate from 18–22 Dec are unchanged in substance.  
 Screen remains **hold** with zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-23T23:23:10.948124+00:00
+23-Dec headlines add Baird naming STX (with GFS) among 2027 top picks and cite a ~15% weekly rally with Western Digital on AI-hardware rebound, echoing four-quarter purchase-order visibility.  
+GuruFocus valuation debate, Micron NAND weakness and SanDisk sector moves are press or peer colour; options pages dominate noise.  
+No company filings since 14-Dec; screen remains **hold** with zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

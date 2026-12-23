@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 59 · Updated 2026-12-23T01:08:27.704576+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-23T23:16:34.912922+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: inline
-Rationale: Q1 beat-and-raise still supports the screen buy; no new filings or news and unchanged TTM cash leave cyclicality, leverage and customer concentration capping overlay conviction.
+Rationale: The Dec Q1 beat-and-raise still supports the screen buy; commentary-only news and unchanged TTM cash leave cyclicality, leverage and customer concentration capping overlay conviction.
 RiskTags: cyclical, leverage, customer_concentration
 
 ## Weekly updates
@@ -295,4 +295,9 @@ Screen–filing earnings reconciliation remains unresolved; no new SEC bodies in
 ### 2026-12-23T01:08:27.704576+00:00
 Since the 22 Dec 23:19 UTC refresh, the 23 Dec news batch is empty—no new Jabil-specific headlines.  
 01:07 financial pull is unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; leverage and negative tangible book per the 16 Dec Q1 8-K.  
+Screen–filing earnings reconciliation remains unresolved; no new SEC bodies in the supplied index.
+
+### 2026-12-23T23:16:34.912922+00:00
+Since the 01:08 UTC refresh, commentary cites Jabil’s AI-outlook read-through, executive share sales, and year-end momentum lists; listed-options pages fill much of the batch.  
+The 23:16 financial pull is unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; leverage and negative tangible book per the 16 Dec Q1 8-K.  
 Screen–filing earnings reconciliation remains unresolved; no new SEC bodies in the supplied index.

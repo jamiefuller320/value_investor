@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM) — Research memo
 
-_Version 59 · Updated 2026-12-23T01:10:46.364754+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-23T23:19:04.897239+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.73
 Call63: inline
-Rationale: TTM free cash flow (~$10.1bn) still supports the screen; empty 23 Dec news leaves gold, cost and peer themes only partly aligning with a full strong-buy endorsement.
+Rationale: Filed cash generation still backs the screen, but fresh copy splits cheap multiples against peak-earnings risk, so research only partly aligns with a full strong-buy call.
 RiskTags: cyclical, regulatory, governance, litigation, customer_concentration
 
 ## Weekly updates
@@ -296,3 +296,8 @@ Peer comparison is cyclical/competitive colour only; no material operational cha
 News batch since the 22 Dec 23:22 UTC refresh is empty; no new articles in the supplied sources.  
 No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
 No material change versus the prior refresh; accumulate overlay unchanged versus the strong-buy screen.
+
+### 2026-12-23T23:19:04.897239+00:00
+Since the 23 Dec 01:10 UTC refresh, Yahoo and Simply Wall St pieces debate ~12× earnings versus peaking profits, fair value after a cited 167% run, and scepticism around bullish broker averages; the rest is mostly NEM options quote pages.  
+No new SEC filings in the supplied set; screen TTM free cash flow (~$10.1bn) and quarterly cash flow are unchanged.  
+Headlines add valuation sentiment only; no material operational change versus the prior refresh.

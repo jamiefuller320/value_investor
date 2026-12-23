@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 68 · Updated 2026-12-23T18:39:57.878257+00:00 · Mode: structured_verdict_update_
+_Version 69 · Updated 2026-12-23T22:20:46.648676+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: CVS peer-comparison and third-party DCF headlines only; the ≥$30.60 adjusted-EPS floor and screen cheapness confirm value while PBM reform and client concentration temper the strong-buy signal.
+Rationale: On-disk filings unchanged; empty 22:20 UTC news adds no disclosures—the ≥$30.60 adjusted-EPS floor and screen metrics confirm value while PBM reform and client concentration temper strong buy.
 RiskTags: regulatory, customer_concentration, competitive
 
 ## Weekly updates
@@ -339,4 +339,9 @@ Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/C
 ### 2026-12-23T18:39:57.878257+00:00
 Since the 02:27 refresh, the 18:39 batch has a Yahoo CVS-vs-CI PBM comparison (favours CVS; no new CI metrics) and GuruFocus DCF framing; BCBA/Brazil false ticker matches.  
 No new The Cigna Group SEC disclosures in supplied sources.  
+Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/CMS themes are unchanged.
+
+### 2026-12-23T22:20:46.648676+00:00
+No material change since the 18:39 UTC refresh on 23 Dec.  
+The 22:20 UTC news batch is empty; no new The Cigna Group SEC disclosures in supplied sources.  
 Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/CMS themes are unchanged.

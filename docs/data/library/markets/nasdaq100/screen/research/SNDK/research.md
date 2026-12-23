@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 22 · Updated 2026-12-23T19:29:46.528112+00:00 · Mode: structured_verdict_update_
+_Version 23 · Updated 2026-12-23T23:05:28.555990+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.58
 Call63: underperform
-Rationale: Screen OCF/FCF hold, but zero quality families and export-curb volatility weaken strong buy; contract and dip-buy commentary is press-only—no SNDK filing or guidance.
+Rationale: Screen OCF/FCF hold, but zero quality families and cyclical/regulatory debate weaken strong buy; latest news is YTD listicles only—no SNDK filing or guidance.
 RiskTags: cyclical, competitive, governance, customer_concentration, regulatory, other
 
 ## Weekly updates
@@ -118,4 +118,9 @@ Cyclical, regulatory and quality gaps remain unresolved in the files.
 ### 2026-12-23T19:29:46.528112+00:00
 19:29 UTC refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
 Since the 03:15 verdict, news adds reported export-control sell-off and premarket rebound, contract-versus-valuation commentary, and mixed cyclical bull/bear press—no SNDK filing or guidance.  
+Cyclical, regulatory and quality gaps remain unresolved in the files.
+
+### 2026-12-23T23:05:28.555990+00:00
+23:05 UTC refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 19:29 verdict, news adds only YTD gain listicles (reported ~194% SNDK) and Micron peer read-through—no SNDK filing or guidance.  
 Cyclical, regulatory and quality gaps remain unresolved in the files.

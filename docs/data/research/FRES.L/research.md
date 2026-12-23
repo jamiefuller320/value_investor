@@ -1,6 +1,6 @@
 # Fresnillo plc (FRES.L) — Research memo
 
-_Version 41 · Updated 2026-12-23T03:23:38.820810+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-23T23:12:30.926257+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -205,4 +205,9 @@ No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CF
 ### 2026-12-23T03:23:38.820810+00:00
 No material change since the 01:03 UTC refresh; the 23 Dec 03:22 news batch has no articles.  
 Buy signal persists (40 weeks, conviction ~0.48); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-23T23:12:30.926257+00:00
+No material change since the 03:23 UTC refresh; the 23 Dec 23:11 news batch has no articles.  
+Buy signal persists (40 weeks, conviction ~0.48); timing neutral; adjusted vs normalised EPS growth still diverges in screen inputs.  
 No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.

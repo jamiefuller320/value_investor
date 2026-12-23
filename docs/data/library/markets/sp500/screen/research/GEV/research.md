@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 60 · Updated 2026-12-23T03:25:16.038087+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-23T23:13:27.209831+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.60
+Confidence: 0.61
 Call63: underperform
-Rationale: Empty news batch and unchanged filed FY25 FCF $3.71bn vs TTM ~$17.15bn leave prepayment, oversupply and Wind risks unresolved, so research still weakens the buy case.
+Rationale: Fresh peak-order and long-dated slot commentary reinforces oversupply and prepayment risks while filed FY25 FCF still trails TTM sharply, so research continues to weaken the buy case.
 RiskTags: cyclical, regulatory, governance, pension, competitive, liquidity, leverage, customer_concentration, key_person, litigation, accounting
 
 ## Weekly updates
@@ -299,3 +299,8 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and the FCF-
 No material change: incremental news since 01:05 UTC is empty; no new SEC filings in the pack.  
 03:24 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and the FCF-basis gap from prior runs remain unresolved.
+
+### 2026-12-23T23:13:27.209831+00:00
+23 Dec batch is commentary-led: peak-order warnings, Yahoo on 2026 turbine pricing and slots to 2032, plus grid-modernisation pieces (Poland SF6-free breaker)—unverified beyond summaries.
+No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged, with sourced TTM FCF ~$17.15bn still far above annual filed cash flow behind the screen.
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing, prepayments and the FCF-basis gap remain unresolved.

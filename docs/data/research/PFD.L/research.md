@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 64 · Updated 2026-12-23T01:12:17.566751+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2026-12-23T23:21:20.519043+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: H1 and Openway modestly support the buy tier, but unconfirmed completion and FCF, ROE and liquidity gaps keep the overlay measured.
+Rationale: H1 and Openway still support the buy tier, but unconfirmed completion and FCF, ROE and liquidity gaps keep the overlay measured.
 RiskTags: customer_concentration, regulatory, pension, competitive, liquidity, leverage
 
 ## Weekly updates
@@ -322,4 +322,9 @@ Buy screen persists (sixth week, stable); no material change to the research ove
 ### 2026-12-23T01:12:17.566751+00:00
 No new RNS or indexed filings since the 22 Dec refresh; the 23 Dec news batch is empty.  
 Latest material disclosure remains the 7 Dec Openway agreement RNS; separate completion is not confirmed in indexed filings.  
+Buy screen persists (sixth week, stable); no material change to the research overlay.
+
+### 2026-12-23T23:21:20.519043+00:00
+No new RNS or indexed filings since the 23 Dec 01:12 UTC refresh; the latest material disclosure remains the 7 Dec Openway agreement RNS, with separate completion not confirmed in indexed filings.
+The 23 Dec afternoon news batch adds one syndicated Kalkine festive-week share-price piece—no new filing-backed operating facts.
 Buy screen persists (sixth week, stable); no material change to the research overlay.

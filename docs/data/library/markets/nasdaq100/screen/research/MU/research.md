@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 60 · Updated 2026-12-23T01:10:21.398746+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-23T23:18:39.136480+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.71
 Call63: inline
-Rationale: Record FQ1 cash and fast buyback execution partly confirm the screen, but repurchase-sustainability scrutiny, export-control selling and margin-cycle scepticism leave research only partly aligned with strong buy.
+Rationale: Record FQ1 and rebound headlines partly support the screen, but analyst splits, supply-narrative scepticism and export-control overhang keep research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -297,3 +297,8 @@ No new filings or sourced financials in this batch; screen remains strong buy wi
 Overnight Yahoo cites roughly $19.1bn of repurchases in seven sessions and about $52bn left on authorisation, with Kelly Evans questioning how sustainable that pace is versus capex and the cycle.
 A 2027 best-AI-stocks list and Michael Burry/Nvidia rebound coverage are editorial only; no new filings or sourced financials in this batch.
 Screen remains strong buy with ~$59bn TTM FCF; post–Q1 cyclical, export-control and customer-demand debate is unchanged.
+
+### 2026-12-23T23:18:39.136480+00:00
+23 Dec headlines add post–Q1 rebound and YTD outperformer colour, a China chip-export-law “beneficiary” debate versus Trump-signing uncertainty, and mixed strong-buy versus strong-sell analyst pieces.  
+Coverage challenges “sold out through 2028” supply talk against CEO commentary; record FQ1 revenue repeats without new filings or sourced financials.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, regulatory and concentration risks are unchanged.

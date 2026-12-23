@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 59 · Updated 2026-12-23T01:13:45.196458+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-23T23:22:52.084391+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.62
 Call63: inline
-Rationale: Stale Sep-quarter filings, zero families passing and unverified Yahoo TTM cashflow leave research weakening the quantitative buy signal despite headline FCF metrics.
+Rationale: Headlines cite cut 2027 spodumene forecasts and lithium timing; no new operating filings and empty Yahoo quarterly cashflow still weaken the quantitative buy case.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -291,3 +291,8 @@ Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty (TTM FCF unverif
 Incremental news batch since the 22 Dec 23:25 UTC refresh is empty; filing index re-fetched 23 Dec (31 items) adds no new ASX operating filings.
 Latest indexed operating disclosure remains the 28 Oct FY27 Sep-quarter activities presentation.
 Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty (TTM FCF unverified) and zero screen families pass.
+
+### 2026-12-23T23:22:52.084391+00:00
+Four incremental headlines since the 01:13 UTC refresh (spodumene forecast cut, 2027 lithium outlook, intraday move, Citiwarrants mini-short); no verified operating disclosure in the pack.  
+Filing index re-fetched 23 Dec (31 items) is unchanged; latest operating materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
+Screen stays buy; Yahoo `quarterly_cashflow` is still empty (TTM FCF unverified) and zero screen families pass.
