@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-22",
+  "local_date": "2026-12-23",
   "timezone": "Europe/London",
-  "generated_at": "2026-12-22T07:56:37.460047Z",
+  "generated_at": "2026-12-23T02:38:49.547745Z",
   "refresh_deadline_local": "04:00",
   "stale_for_local_date": false,
   "focus_lines": [
@@ -30,7 +30,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Absolute availability on the serve order — no rememo/ingest spray on a green set; do not steal P1 for N201 or seal D.",
@@ -99,7 +99,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Fat sprint empty — maintenance + spare auto-advance only; no fourth equal sprint; no parallel eng spray from hub ambers.",
@@ -146,9 +146,15 @@
   ],
   "status_report": {
     "schema_version": 1,
-    "local_date": "2026-12-22",
+    "local_date": "2026-12-23",
     "ops_overall": "warn",
     "ops_findings": [
+      {
+        "severity": "warn",
+        "title": "Committed dashboard data invariants failed",
+        "auto_fixable": false,
+        "category": "artifacts"
+      },
       {
         "severity": "warn",
         "title": "FTSE decision-input utilization gap",
@@ -214,24 +220,18 @@
         "title": "Strategy book memo-ranking shadow stale",
         "auto_fixable": false,
         "category": "research"
-      },
-      {
-        "severity": "warn",
-        "title": "Two-lot retention beats full exit in replay",
-        "auto_fixable": false,
-        "category": "paper"
       }
     ],
-    "scoreboard_headline": "ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+    "scoreboard_headline": "ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
     "primary_track": "ai_judgment_matched30_fair",
     "control_track": "buy_tier_matched30_fair",
     "primary_vs_control": {
       "primary": "ai_judgment_matched30_fair",
       "control": "buy_tier_matched30_fair",
       "start": "2026-10-15T10:03:40.485384+00:00",
-      "primary_total_return": -0.0263,
-      "control_total_return": -0.0522,
-      "difference": 0.0259,
+      "primary_total_return": -0.0249,
+      "control_total_return": -0.0493,
+      "difference": 0.0244,
       "note": "Common window, total return. Positive means the primary's filter added value over the unfiltered buy tier. Not yet tested for significance."
     },
     "engineering_open": [
@@ -251,14 +251,19 @@
         "title": "Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
       },
       {
-        "id": "eng-20261222-06",
+        "id": "eng-20261223-02",
+        "status": "open",
+        "title": "Finding family 7db2588d0b446574: Committed dashboard data invariants failed"
+      },
+      {
+        "id": "eng-20261223-01",
         "status": "pr_open",
-        "title": "Finding family ec5ef90c826457a0: Data pillar stalled name trace"
+        "title": "Root cause d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier"
       }
     ],
-    "queue_health_headline": "Orphan pr_open state (1 pr_open, 0 open) — recover-queue should reconcile or mark merged.",
+    "queue_health_headline": "1 open task(s) blocked by file clash or policy — no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
     "post_run_clearance": {
-      "evaluated_at": "2026-12-21T22:12:09.319740+00:00",
+      "evaluated_at": "2026-12-22T12:57:27.270720+00:00",
       "trigger": "post_run_review_email",
       "applied": true,
       "should_dispatch_engineering": true
@@ -286,30 +291,30 @@
           ]
         }
       ],
-      "generated_at": "2026-12-22T07:55:42.556224+00:00"
+      "generated_at": "2026-12-23T02:38:02.798963+00:00"
     },
     "focus_relevant": true,
     "post_sell_cue_digest": {
       "present": true,
-      "generated_at": "2026-12-22T07:49:42.738622+00:00",
+      "generated_at": "2026-12-23T02:34:00.474548+00:00",
       "item_count": 6,
       "timing_cue_count": 4,
       "selection_cue_count": 2,
       "hub_feed_present": true,
       "explore_candidate_count": 6,
       "push_candidate_count": 0,
-      "headline": "4 timing + 2 selection cues; control closed sells=46; current-epoch cue n=46; epoch_unknown=0"
+      "headline": "4 timing + 2 selection cues; control closed sells=51; current-epoch cue n=51; epoch_unknown=0"
     },
     "rows": [
       {
         "id": "ops",
         "label": "Ops",
-        "value": "overall=warn; warn:FTSE decision-input utilization gap; warn:Longer holds beat live exit buffer in replay; warn:Vendor per-share rows on latest fiscal year (observe); warn:Gate fields missing on newly reported fiscal year (holdings / buy tier); warn:Annual EPS missing on latest fiscal year (holdings / buy tier)"
+        "value": "overall=warn; warn:Committed dashboard data invariants failed; warn:FTSE decision-input utilization gap; warn:Longer holds beat live exit buffer in replay; warn:Vendor per-share rows on latest fiscal year (observe); warn:Gate fields missing on newly reported fiscal year (holdings / buy tier)"
       },
       {
         "id": "scoreboard",
         "label": "Scoreboard",
-        "value": "ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73)."
+        "value": "ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73)."
       },
       {
         "id": "eng",
@@ -319,7 +324,7 @@
       {
         "id": "post_run",
         "label": "Post-run clearance",
-        "value": "2026-12-21T22:12:09.319740+00:00 trigger=post_run_review_email applied=True"
+        "value": "2026-12-22T12:57:27.270720+00:00 trigger=post_run_review_email applied=True"
       },
       {
         "id": "defer",
@@ -334,7 +339,7 @@
       {
         "id": "post_sell_cue_digest",
         "label": "Post-sell cue digest",
-        "value": "4 timing + 2 selection cues; control closed sells=46; current-epoch cue n=46; epoch_unknown=0"
+        "value": "4 timing + 2 selection cues; control closed sells=51; current-epoch cue n=51; epoch_unknown=0"
       }
     ],
     "non_actionable_observes": []
@@ -469,15 +474,15 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
           "stage_label": "warn:dismiss",
           "stage_state": "ready",
           "stage_since": "2026-11-29T14:17:46.822354+00:00",
-          "days_in_stage": 23,
-          "stage_duration": "23 days in stage",
+          "days_in_stage": 24,
+          "stage_duration": "24 days in stage",
           "waiting_for": "operator Accept on observe-safe triage",
           "how_achieved": "Accept park/dismiss triage for today",
           "provenance": [
@@ -513,8 +518,8 @@
         "stage_label": "warn:dismiss",
         "stage_state": "ready",
         "stage_since": "2026-11-29T14:17:46.822354+00:00",
-        "days_in_stage": 23,
-        "stage_duration": "23 days in stage",
+        "days_in_stage": 24,
+        "stage_duration": "24 days in stage",
         "waiting_for": "operator Accept on observe-safe triage",
         "how_achieved": "Accept park/dismiss triage for today",
         "provenance": [
@@ -592,15 +597,15 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
           "stage_label": "warn:dismiss",
           "stage_state": "ready",
           "stage_since": "2026-10-27T10:46:58.731148+00:00",
-          "days_in_stage": 56,
-          "stage_duration": "56 days in stage",
+          "days_in_stage": 57,
+          "stage_duration": "57 days in stage",
           "waiting_for": "operator Accept on observe-safe triage",
           "how_achieved": "Accept park/dismiss triage for today",
           "provenance": [
@@ -636,8 +641,8 @@
         "stage_label": "warn:dismiss",
         "stage_state": "ready",
         "stage_since": "2026-10-27T10:46:58.731148+00:00",
-        "days_in_stage": 56,
-        "stage_duration": "56 days in stage",
+        "days_in_stage": 57,
+        "stage_duration": "57 days in stage",
         "waiting_for": "operator Accept on observe-safe triage",
         "how_achieved": "Accept park/dismiss triage for today",
         "provenance": [
@@ -715,15 +720,15 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "hang_seng · ingest_deviation (ingest_deviation) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
           "stage_label": "warn:dismiss",
           "stage_state": "ready",
           "stage_since": "2026-10-06T21:33:21.615298+00:00",
-          "days_in_stage": 77,
-          "stage_duration": "77 days in stage",
+          "days_in_stage": 78,
+          "stage_duration": "78 days in stage",
           "waiting_for": "operator Accept on observe-safe triage",
           "how_achieved": "Accept park/dismiss triage for today",
           "provenance": [
@@ -759,8 +764,8 @@
         "stage_label": "warn:dismiss",
         "stage_state": "ready",
         "stage_since": "2026-10-06T21:33:21.615298+00:00",
-        "days_in_stage": 77,
-        "stage_duration": "77 days in stage",
+        "days_in_stage": 78,
+        "stage_duration": "78 days in stage",
         "waiting_for": "operator Accept on observe-safe triage",
         "how_achieved": "Accept park/dismiss triage for today",
         "provenance": [
@@ -810,8 +815,8 @@
       "work_class": "surface",
       "task_family": "workflow-ci-failures",
       "priority": 8,
-      "title": "Workflow/CI failures needing a proposed fix (2 types)",
-      "summary": "2 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 12 distinct unmatched workflow/CI failure type(s) on 2026-12-21: finding_family:270028474ac22aae, finding_family:a29c8307cb04eb28, finding_family:cdd40dc37d0eed4d, finding_family:86d6f952f350e2c5, finding_family:ae821dec9a624a75, finding_family:f90e5c16c0ebfd58 (+6). Daily hub sh\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 50751883981).",
+      "title": "Workflow/CI failures needing a proposed fix (4 types)",
+      "summary": "4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 2 distinct unmatched workflow/CI failure type(s) on 2026-12-22: finding_family:86d6f952f350e2c5, finding_family:270028474ac22aae. Daily hub shows one bundled task with proposed solutions (auto_fixable=False).\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.2% over 29 passes (46 vs 110 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 3 parked task(s): eng-20261222-05, eng-20261221-15, eng-20261218-01\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 266 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya",
       "sort_bucket": "gha_triage",
       "closeable": true,
       "close_action": "daily-focus-ack",
@@ -838,10 +843,10 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": "unmatched GHA/CI failure — not on the ci-fix allowlist",
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
-          "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (2 type(s): finding_family:86d6f952f350e2c5, finding_family:270028474ac22aae). Not on the ci-fix allowlist.",
+          "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (4 type(s): finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:eeee48b8d9c08879). Not on the ci-fix allowlist.",
           "stage_label": "gha:triage_bundle",
           "stage_state": "waiting",
           "stage_since": null,
@@ -864,11 +869,13 @@
       "closed": false,
       "prefer_discuss": true,
       "gha_failure": {
-        "local_date": "2026-12-22",
-        "failure_count": 2,
+        "local_date": "2026-12-23",
+        "failure_count": 4,
         "kinds": [
           "finding_family:86d6f952f350e2c5",
-          "finding_family:270028474ac22aae"
+          "finding_family:33bbf47ce71b0368",
+          "finding_family:3b8f4418aa90d631",
+          "finding_family:eeee48b8d9c08879"
         ],
         "failures": [
           {
@@ -876,21 +883,37 @@
             "workflow": "ops-monitor",
             "run_id": null,
             "run_url": null,
-            "proposed_solution": "Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 12 distinct unmatched workflow/CI failure type(s) on 2026-12-21: finding_family:270028474ac22aae, finding_family:a29c8307cb04eb28, finding_family:cdd40dc37d0eed4d, finding_family:86d6f952f350e2c5, finding_family:ae821dec9a624a75, finding_family:f90e5c16c0ebfd58 (+6). Daily hub sh",
-            "first_seen_at": "2026-12-22T01:36:43.632381Z"
+            "proposed_solution": "Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 2 distinct unmatched workflow/CI failure type(s) on 2026-12-22: finding_family:86d6f952f350e2c5, finding_family:270028474ac22aae. Daily hub shows one bundled task with proposed solutions (auto_fixable=False).",
+            "first_seen_at": "2026-12-23T00:05:48.261212Z"
           },
           {
-            "kind": "finding_family:270028474ac22aae",
+            "kind": "finding_family:33bbf47ce71b0368",
             "workflow": "ops-monitor",
             "run_id": null,
             "run_url": null,
-            "proposed_solution": "Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 50751883981).",
-            "first_seen_at": "2026-12-22T01:36:43.632381Z"
+            "proposed_solution": "Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.2% over 29 passes (46 vs 110 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a",
+            "first_seen_at": "2026-12-23T00:05:48.261212Z"
+          },
+          {
+            "kind": "finding_family:3b8f4418aa90d631",
+            "workflow": "ops-monitor",
+            "run_id": null,
+            "run_url": null,
+            "proposed_solution": "Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 3 parked task(s): eng-20261222-05, eng-20261221-15, eng-20261218-01",
+            "first_seen_at": "2026-12-23T00:05:48.261212Z"
+          },
+          {
+            "kind": "finding_family:eeee48b8d9c08879",
+            "workflow": "ops-monitor",
+            "run_id": null,
+            "run_url": null,
+            "proposed_solution": "Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 266 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya",
+            "first_seen_at": "2026-12-23T00:05:48.261212Z"
           }
         ]
       },
       "assessment": {
-        "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (2 type(s): finding_family:86d6f952f350e2c5, finding_family:270028474ac22aae). Not on the ci-fix allowlist.",
+        "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (4 type(s): finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:eeee48b8d9c08879). Not on the ci-fix allowlist.",
         "stage_label": "gha:triage_bundle",
         "stage_state": "waiting",
         "stage_since": null,
@@ -913,7 +936,7 @@
         "id": "rec-e3f0668a22fa",
         "task_id": "gha:workflow-ci-failures",
         "summary": "Triage unmatched workflow/CI failures in this one Daily-hub item. Accept observes for today; Discuss if the proposed fix is wrong.",
-        "rationale": "2 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 12 distinct unmatched workflow/CI failure type(s) on 2026-12-21: finding_family:270028474ac22aae, finding_family:a29c8307cb04eb28, finding_family:cdd40dc37d0eed4d, finding_family:86d6f952f350e2c5, finding_family:ae821dec9a624a75, finding_family:f90e5c16c0ebfd58 (+6). Daily hub sh\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 50751883981).",
+        "rationale": "4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 2 distinct unmatched workflow/CI failure type(s) on 2026-12-22: finding_family:86d6f952f350e2c5, finding_family:270028474ac22aae. Daily hub shows one bundled task with proposed solutions (auto_fixable=False).\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.2% over 29 passes (46 vs 110 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 3 parked task(s): eng-20261222-05, eng-20261221-15, eng-20261218-01\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 266 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya",
         "accept_action": {
           "kind": "focus-ack",
           "payload": {
@@ -921,7 +944,7 @@
             "decision": "accept"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n2 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 12 distinct unmatched workflow/CI failure type(s) on 2026-12-21: finding_family:270028474ac22aae, finding_family:a29c8307cb04eb28, finding_family:cdd40dc37d0eed4d, finding_family:86d6f952f350e2c5, finding_family:ae821dec9a624a75, finding_family:f90e5c16c0ebfd58 (+6). Daily hub sh\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 50751883981).\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
+        "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 2 distinct unmatched workflow/CI failure type(s) on 2026-12-22: finding_family:86d6f952f350e2c5, finding_family:270028474ac22aae. Daily hub shows one bundled task with proposed solutions (auto_fixable=False).\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.2% over 29 passes (46 vs 110 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 3 parked task(s): eng-20261222-05, eng-20261221-15, eng-20261218-01\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 266 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
         "priority": 8,
         "options": [
           "Accept — observe-ack this bundle for today (does not patch CI)",
@@ -966,7 +989,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 3 attention-parked eng tasks",
@@ -994,11 +1017,11 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "3 attention-parked eng tasks",
-          "updated_at": "2026-12-22T07:56:30.530635+00:00",
+          "updated_at": "2026-12-23T02:38:44.932344+00:00",
           "fingerprint": "1658572d5fb22c98",
           "bullets": [
             "Parked tasks: 3 (attention ~3)",
-            "Queue-clearing pause active: False — evaluated 2026-12-22T07:56:22.573304+00:00",
+            "Queue-clearing pause active: False — evaluated 2026-12-23T02:38:43.230422+00:00",
             "Traffic pause active: False",
             "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
             "eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml",
@@ -1025,11 +1048,11 @@
       "closed": false,
       "review_detail": {
         "headline": "3 attention-parked eng tasks",
-        "updated_at": "2026-12-22T07:56:30.530635+00:00",
+        "updated_at": "2026-12-23T02:38:44.932344+00:00",
         "fingerprint": "1658572d5fb22c98",
         "bullets": [
           "Parked tasks: 3 (attention ~3)",
-          "Queue-clearing pause active: False — evaluated 2026-12-22T07:56:22.573304+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-23T02:38:43.230422+00:00",
           "Traffic pause active: False",
           "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
           "eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml",
@@ -1066,7 +1089,7 @@
         "id": "rec-d4b3c5fe8e30",
         "task_id": "human:weekday-engineering-parked-backlog-clear",
         "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 3 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-22T07:56:22.573304+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 3 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-23T02:38:43.230422+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
@@ -1075,7 +1098,7 @@
             "finding_fingerprint": "1658572d5fb22c98"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-d4b3c5fe8e30` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 3 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-22T07:56:22.573304+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nReview detail:\n- Parked tasks: 3 (attention ~3)\n- Queue-clearing pause active: False — evaluated 2026-12-22T07:56:22.573304+00:00\n- Traffic pause active: False\n- eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\n- eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml\n- eng-20261222-05: Data self-heal 6d4c3655337b5f79: memo-model-comparison.yml\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d4b3c5fe8e30` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-d4b3c5fe8e30` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 3 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-23T02:38:43.230422+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nReview detail:\n- Parked tasks: 3 (attention ~3)\n- Queue-clearing pause active: False — evaluated 2026-12-23T02:38:43.230422+00:00\n- Traffic pause active: False\n- eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\n- eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml\n- eng-20261222-05: Data self-heal 6d4c3655337b5f79: memo-model-comparison.yml\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d4b3c5fe8e30` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 13,
         "options": [
           {
@@ -1157,7 +1180,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary indistinguishable_from_noise",
@@ -1185,18 +1208,18 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-          "updated_at": "2026-12-22T07:55:42.504755+00:00",
+          "updated_at": "2026-12-23T02:38:02.768249+00:00",
           "fingerprint": "c24f2288a1651c00",
           "bullets": [
-            "ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
-            "Primary verdict: indistinguishable_from_noise · 90% interval [-0.667, 0.2937] · excess at 3% stress -0.169",
-            "vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance)",
+            "ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+            "Primary verdict: indistinguishable_from_noise · 90% interval [-0.7055, 0.3066] · excess at 3% stress -0.171",
+            "vs control buy_tier_matched30_fair: difference 0.0244 (common window, not significance)",
             "AI gate binds: False (N189 while it never binds)",
             "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
-            "twin buy_tier_matched30_fair: difference -0.0504 over 29 days",
+            "twin buy_tier_matched30_fair: difference -0.0539 over 30 days",
             "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
             "Fork watch (shard epoch-0 · 22 admitted) — nest under this read",
-            "euro_depth: phase=3 ai=False knob=False holdings=34",
+            "euro_depth: phase=3 ai=False knob=False holdings=30",
             "aex: phase=0 ai=False knob=False holdings=8",
             "aim: phase=0 ai=False knob=False holdings=17",
             "atx: phase=0 ai=False knob=False holdings=3"
@@ -1220,15 +1243,15 @@
       "closed": false,
       "review_detail": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-22T07:55:42.504755+00:00",
+        "updated_at": "2026-12-23T02:38:02.768249+00:00",
         "fingerprint": "c24f2288a1651c00",
         "bullets": [
-          "ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
-          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.667, 0.2937] · excess at 3% stress -0.169",
-          "vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance)",
+          "ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.7055, 0.3066] · excess at 3% stress -0.171",
+          "vs control buy_tier_matched30_fair: difference 0.0244 (common window, not significance)",
           "AI gate binds: False (N189 while it never binds)",
           "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
-          "twin buy_tier_matched30_fair: difference -0.0504 over 29 days",
+          "twin buy_tier_matched30_fair: difference -0.0539 over 30 days",
           "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
           "Fork watch (shard epoch-0 · 22 admitted) — nest under this read"
         ],
@@ -1264,7 +1287,7 @@
         "id": "rec-ef3b95de56f5",
         "task_id": "human:sunday-assessment-scoreboard",
         "summary": "Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.667, 0.2937] · excess at 3% stress -0.169; vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance); AI gate binds: False (N189 while it never binds)",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.7055, 0.3066] · excess at 3% stress -0.171; vs control buy_tier_matched30_fair: difference 0.0244 (common window, not significance); AI gate binds: False (N189 while it never binds)",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
@@ -1273,7 +1296,7 @@
             "finding_fingerprint": "c24f2288a1651c00"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-ef3b95de56f5` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.667, 0.2937] · excess at 3% stress -0.169; vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: indistinguishable_from_noise · 90% interval [-0.667, 0.2937] · excess at 3% stress -0.169\n- vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0504 over 29 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-ef3b95de56f5` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-ef3b95de56f5` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.7055, 0.3066] · excess at 3% stress -0.171; vs control buy_tier_matched30_fair: difference 0.0244 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: indistinguishable_from_noise · 90% interval [-0.7055, 0.3066] · excess at 3% stress -0.171\n- vs control buy_tier_matched30_fair: difference 0.0244 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0539 over 30 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-ef3b95de56f5` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 14,
         "options": [
           {
@@ -1367,7 +1390,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Horizon scan + monthly ops hygiene",
@@ -1557,7 +1580,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Ingest deviations · 3 open",
@@ -1741,7 +1764,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 31 open",
@@ -1929,7 +1952,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -1957,7 +1980,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-22T07:49:43.564261+00:00",
+          "updated_at": "2026-12-23T02:34:00.974317+00:00",
           "fingerprint": "96a0d726993620a8",
           "bullets": [
             "Active uncommented cards: 12",
@@ -1988,7 +2011,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-22T07:49:43.564261+00:00",
+        "updated_at": "2026-12-23T02:34:00.974317+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2116,7 +2139,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -2144,7 +2167,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-22T07:49:43.549952+00:00",
+          "updated_at": "2026-12-23T02:34:00.964114+00:00",
           "fingerprint": "4aa384087c113c59",
           "bullets": [
             "Active uncommented cards: 12",
@@ -2175,7 +2198,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-22T07:49:43.549952+00:00",
+        "updated_at": "2026-12-23T02:34:00.964114+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2303,7 +2326,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 38 active",
@@ -2331,7 +2354,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 38 active",
-          "updated_at": "2026-12-22T07:49:42.981030+00:00",
+          "updated_at": "2026-12-23T02:34:00.628567+00:00",
           "fingerprint": "ed3387bb8a2a8026",
           "bullets": [
             "Active uncommented cards: 38",
@@ -2362,7 +2385,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 38 active",
-        "updated_at": "2026-12-22T07:49:42.981030+00:00",
+        "updated_at": "2026-12-23T02:34:00.628567+00:00",
         "fingerprint": "ed3387bb8a2a8026",
         "bullets": [
           "Active uncommented cards: 38",
@@ -2490,7 +2513,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2627,11 +2650,181 @@
       }
     },
     {
+      "task_ref": "human:adhoc-l760-library-cold-s3-setup",
+      "source": "human_tasks",
+      "work_class": "ops_gate",
+      "task_family": "adhoc-l760-library-cold-s3-setup",
+      "priority": 22,
+      "title": "L760 — library cold store S3 prefix, IAM, lifecycle",
+      "summary": "One-time AWS + verify after L760 PR2 merges (James). Use the existing BACKUP_S3_URI bucket; no new GitHub secrets — extend the backup IAM user policy with docs/ops/aws/library-cold-store-iam-policy.json (prefix ftse-library-cold/ under BACKUP_S3_URI). Add lifecycle per docs/ops/aws/library-cold-store-lifecycle.example.json: ftse-library-cold/objects/ must have no current-object Expiration (content-addressed blobs stay until manifest GC); noncurrent versions 90d and abort incomplete MPU 7d on objects/; 365 days Expiration on ftse-library-cold/monthly/ (see data-backup.md and library-cold-store-s3.md). Confirm GitHub secrets BACKUP_S3_URI, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION still valid. Verify: aws s3 ls on library_cold_uri from docs/ops/library-cold-store-s3.md. Runtime upload wiring ships in later PRs; this gate unblocks them.",
+      "sort_bucket": "unacked",
+      "closeable": true,
+      "close_action": "human-task-ack",
+      "close_payload": {
+        "task_id": "adhoc-l760-library-cold-s3-setup",
+        "decision": "ack_observe",
+        "finding_fingerprint": "c3c48ba4027d4a00"
+      },
+      "href": "#automation/human",
+      "recommendation_id": "rec-62894999a2f4",
+      "status": {
+        "state": "ready",
+        "label": "Proposed",
+        "next_steps": [
+          "Accept runs human-task-ack — never auto-applies knobs, crons, or capital"
+        ],
+        "waiting_on": [
+          {
+            "kind": "external",
+            "ref": null,
+            "detail": "operator Acknowledge (observe-only) or Discuss"
+          }
+        ],
+        "ready": true,
+        "ready_reason": "proposal present · no blockers",
+        "blocked_reason": null,
+        "updated_at": "2026-12-23T02:38:49.547745Z",
+        "updated_by": "morning_builder",
+        "assessment": {
+          "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
+          "stage_label": "ops_gate:unacked",
+          "stage_state": "ready",
+          "stage_since": null,
+          "days_in_stage": null,
+          "stage_duration": "duration unknown",
+          "waiting_for": "operator Acknowledge (observe-only) or Discuss",
+          "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+          "provenance": [
+            "observe:where",
+            "observe:stage_label",
+            "observe:waiting_for",
+            "observe:how"
+          ],
+          "incomplete_fields": [
+            "stage_duration"
+          ],
+          "observe_only": true
+        }
+      },
+      "human_task": {
+        "id": "adhoc-l760-library-cold-s3-setup",
+        "sort_bucket": "unacked",
+        "analysis": {
+          "headline": "See runbook for analysis inputs",
+          "updated_at": null,
+          "fingerprint": "c3c48ba4027d4a00",
+          "bullets": [],
+          "source_keys": []
+        },
+        "ack": {
+          "acked": false,
+          "stale": false,
+          "acked_at": null,
+          "decision": null,
+          "finding_fingerprint": null
+        },
+        "approval_gate": false,
+        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/library-cold-store-s3.md#verify-human-after-policy-apply",
+        "cadence": "ad_hoc"
+      },
+      "closed": false,
+      "review_detail": {
+        "headline": "See runbook for analysis inputs",
+        "updated_at": null,
+        "fingerprint": "c3c48ba4027d4a00",
+        "bullets": [],
+        "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/library-cold-store-s3.md#verify-human-after-policy-apply",
+        "cadence": "ad_hoc",
+        "source_keys": [],
+        "observe_only": true
+      },
+      "assessment": {
+        "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
+        "stage_label": "ops_gate:unacked",
+        "stage_state": "ready",
+        "stage_since": null,
+        "days_in_stage": null,
+        "stage_duration": "duration unknown",
+        "waiting_for": "operator Acknowledge (observe-only) or Discuss",
+        "how_achieved": "Accept runs human-task-ack — never auto-applies knobs, crons, or capital",
+        "provenance": [
+          "observe:where",
+          "observe:stage_label",
+          "observe:waiting_for",
+          "observe:how"
+        ],
+        "incomplete_fields": [
+          "stage_duration"
+        ],
+        "observe_only": true
+      },
+      "recommendation": {
+        "id": "rec-62894999a2f4",
+        "task_id": "human:adhoc-l760-library-cold-s3-setup",
+        "summary": "Open human gate “L760 — library cold store S3 prefix, IAM, lifecycle” — ack when reviewed; Approve only on promotion gates.",
+        "rationale": "sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs",
+        "accept_action": {
+          "kind": "human-task-ack",
+          "payload": {
+            "task_id": "adhoc-l760-library-cold-s3-setup",
+            "decision": "ack_observe",
+            "finding_fingerprint": "c3c48ba4027d4a00"
+          }
+        },
+        "discuss_prompt": "Discuss daily recommendation `rec-62894999a2f4` (human task `adhoc-l760-library-cold-s3-setup`):\nTitle: L760 — library cold store S3 prefix, IAM, lifecycle\nSummary: Open human gate “L760 — library cold store S3 prefix, IAM, lifecycle” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-62894999a2f4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "priority": 22,
+        "options": [
+          {
+            "id": "accept",
+            "label": "Accept → Acknowledge (observe-only)",
+            "action": {
+              "kind": "human-task-ack",
+              "payload": {
+                "task_id": "adhoc-l760-library-cold-s3-setup",
+                "decision": "ack_observe",
+                "finding_fingerprint": "c3c48ba4027d4a00"
+              }
+            }
+          },
+          {
+            "id": "defer",
+            "label": "Defer / rewrite runbook expectation",
+            "action": {
+              "kind": "human-task-ack",
+              "payload": {
+                "task_id": "adhoc-l760-library-cold-s3-setup",
+                "decision": "defer",
+                "finding_fingerprint": "c3c48ba4027d4a00"
+              }
+            }
+          },
+          {
+            "id": "runbook",
+            "label": "Open runbook",
+            "action": {
+              "kind": "link_only",
+              "payload": {
+                "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/library-cold-store-s3.md#verify-human-after-policy-apply"
+              }
+            }
+          },
+          {
+            "id": "discuss",
+            "label": "Discuss in Project chat",
+            "action": {
+              "kind": "discuss",
+              "payload": {}
+            }
+          }
+        ]
+      }
+    },
+    {
       "task_ref": "human:adhoc-memo-shadow-comparison-blind-review",
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-memo-shadow-comparison-blind-review",
-      "priority": 22,
+      "priority": 23,
       "title": "Rate the shadow-pair memo comparison calibration sample",
       "summary": "Second memo model comparison (L702, owner 2026-11-29): the same blind judge on 24 L703 shadow pairs, with thresholds declared up front (at least 20 complete, grok-4.6 preferred on at least 16 and composer-2.5 on at most 6, calibration sample of at least 6). When ops shows 'Shadow-pair memo model comparison ready for owner calibration', read docs/data/memo_model_comparison_shadow/review.md. Rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie), in ratings.json copied from ratings_template.json. Do not open blind_key.json, results.json, judge_results.json, calibration.json, judgements/ or judge_status.json first. Commit ratings.json to main, then run gh workflow run memo-model-comparison.yml -f action=decide_shadow. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
       "sort_bucket": "unacked",
@@ -2660,7 +2853,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2749,7 +2942,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-922df075d894` (human task `adhoc-memo-shadow-comparison-blind-review`):\nTitle: Rate the shadow-pair memo comparison calibration sample\nSummary: Open human gate “Rate the shadow-pair memo comparison calibration sample” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-922df075d894` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 22,
+        "priority": 23,
         "options": [
           {
             "id": "accept",
@@ -2801,7 +2994,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-book-stop-or-change-2027-05-11",
-      "priority": 23,
+      "priority": 24,
       "title": "Strategy book stop-or-change read (2027-05-11)",
       "summary": "On or after 2027-05-11 (Europe/London), after the 26-week interim read is published (boards.interim_read.published; finding Strategy book 26-week interim read published), apply the regime-aware owner policy in docs/ops/strategy-reorientation-plan.md (evaluation order): (a) overall n < 12 -> Narrow; (b) Stop if matched-excess bootstrap upper < +2% (overall n >= 12) OR (stressed n >= 12 and overall fair-cost upper <= 0 and stressed market-proxy upper <= 0); fair-cost name leg minus gross whole-market charted proxy for stressed metric (derive — not stored); (c) stressed n < 12 or supportive n < 12 -> Narrow; (d) Continue if supportive/stressed fair-cost and proxy legs pass (each n >= 12), overall matched excess >= +2%, and memo discriminates; (e) else Narrow. Regime per registration section 8 (supportive above/sideways; sideways reserved). Stop does not flip forward_live. Log stamp. Not adhoc-strategy-book-step-5-5-decision.",
       "sort_bucket": "unacked",
@@ -2830,7 +3023,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2919,7 +3112,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-3bb243d77205` (human task `adhoc-strategy-book-stop-or-change-2027-05-11`):\nTitle: Strategy book stop-or-change read (2027-05-11)\nSummary: Open human gate “Strategy book stop-or-change read (2027-05-11)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-3bb243d77205` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 23,
+        "priority": 24,
         "options": [
           {
             "id": "accept",
@@ -2971,7 +3164,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-book-version-review-1-deadline",
-      "priority": 24,
+      "priority": 25,
       "title": "Strategy book version review 1 — fail-to-launch deadline",
       "summary": "Completed 2026-12-20 (owner): keep the 63-session fail-to-launch deadline on owner-strategy-book-v0; no promotion at version review 1. Logged in docs/data/strategy_book_version_reviews.json (review-1). Revisit mid-February 2027 after the first forward fail-to-launch closes (November 2026 cohort) vs ladder_no_deadline and the candidate counterfactual ledger — see deferred trigger 2027-02-15. Original pack: docs/ops/strategy-book-version-review-1-pack.md. Does not flip forward_live or open live capital.",
       "sort_bucket": "unacked",
@@ -3000,7 +3193,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3089,7 +3282,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-3b6b2e06c66e` (human task `adhoc-strategy-book-version-review-1-deadline`):\nTitle: Strategy book version review 1 — fail-to-launch deadline\nSummary: Open human gate “Strategy book version review 1 — fail-to-launch deadline” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-3b6b2e06c66e` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 24,
+        "priority": 25,
         "options": [
           {
             "id": "accept",
@@ -3141,7 +3334,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-book-version-review-1-regime-wait-bench",
-      "priority": 25,
+      "priority": 26,
       "title": "Strategy book version review 1 — consider sealing skip_entry_regime_below",
       "summary": "Owner decision (2026-12-20): after reading docs/ops/strategy-book-bench-regime-wait-review.md and the regime-wait shadow store (docs/data/strategy_book_regime_wait_shadow.json), decide whether to seal bench filter skip_entry_regime_below at version review 1. Needs a free bench slot (retire one incumbent or wait for the retirement bar). Shadow marks are development evidence only and do not count toward a sealed column's promotion bar; bench scoring starts from the seal date. May be declined with no seal. Does not flip forward_live or open live capital.",
       "sort_bucket": "unacked",
@@ -3170,7 +3363,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3259,7 +3452,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-f1ee8f134663` (human task `adhoc-strategy-book-version-review-1-regime-wait-bench`):\nTitle: Strategy book version review 1 — consider sealing skip_entry_regime_below\nSummary: Open human gate “Strategy book version review 1 — consider sealing skip_entry_regime_below” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f1ee8f134663` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 25,
+        "priority": 26,
         "options": [
           {
             "id": "accept",
@@ -3311,7 +3504,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-uk-replay-confirm-deleted",
-      "priority": 26,
+      "priority": 27,
       "title": "Confirm the UK replay licensed data is deleted by 2026-12-10",
       "summary": "Plan step 3.3, still open, due 2026-12-10, after the caches are deleted. Stamp licensed_data.deleted_at on both stores with ftse-strategy-book-uk-replay confirm-deleted and ftse-strategy-book-uk-replay --registration v1 confirm-deleted, and commit the two store files. Aggregate stores stay committed; no licensed numbers are in git. deleted_at stays unset until that command is run. The 2026-11-18 subscription cancellation does not stamp it.",
       "sort_bucket": "unacked",
@@ -3340,7 +3533,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3429,7 +3622,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-f3e2e5f05e02` (human task `adhoc-strategy-uk-replay-confirm-deleted`):\nTitle: Confirm the UK replay licensed data is deleted by 2026-12-10\nSummary: Open human gate “Confirm the UK replay licensed data is deleted by 2026-12-10” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f3e2e5f05e02` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 26,
+        "priority": 27,
         "options": [
           {
             "id": "accept",
@@ -3481,7 +3674,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-strategy-uk-replay-delete-caches",
-      "priority": 27,
+      "priority": 28,
       "title": "Delete the UK replay's licensed EODHD caches by 2026-12-10",
       "summary": "Plan step 3.3, still open, due 2026-12-10. The EODHD subscription was cancelled 2026-11-18 (Europe/London, James Fuller); that does not delete these caches. The reveal removed the raw prices and statements from the working cache, but older encrypted GitHub Actions caches (keys strategy-book-uk-replay-*, about 560 MB each) still hold them until evicted. Delete every strategy-book-uk-replay-* cache under Actions > Caches (or gh cache delete <key> for each). Also remove the GitHub secret EODHD_API_TOKEN if it is still set. Do not stamp deleted_at (that is adhoc-strategy-uk-replay-confirm-deleted). Do not commit licensed numbers.",
       "sort_bucket": "unacked",
@@ -3510,7 +3703,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3599,7 +3792,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-588ada493065` (human task `adhoc-strategy-uk-replay-delete-caches`):\nTitle: Delete the UK replay's licensed EODHD caches by 2026-12-10\nSummary: Open human gate “Delete the UK replay's licensed EODHD caches by 2026-12-10” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-588ada493065` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 27,
+        "priority": 28,
         "options": [
           {
             "id": "accept",
@@ -3651,7 +3844,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "adhoc-t212-demo-mirror-secrets",
-      "priority": 28,
+      "priority": 29,
       "title": "Create a Trading 212 practice-account API key and add the demo secrets",
       "summary": "Create an API key on a Trading 212 PRACTICE account (not the live catalogue key) with orders and portfolio scopes, and add GitHub Actions secrets TRADING212_DEMO_API_KEY and TRADING212_DEMO_API_SECRET. The strategy-book forward job then places primary limit orders on the demo host only. Until the secrets exist the job plans rows and sends nothing.",
       "sort_bucket": "unacked",
@@ -3680,7 +3873,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3769,7 +3962,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-f8f963d6e6fd` (human task `adhoc-t212-demo-mirror-secrets`):\nTitle: Create a Trading 212 practice-account API key and add the demo secrets\nSummary: Open human gate “Create a Trading 212 practice-account API key and add the demo secrets” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f8f963d6e6fd` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 28,
+        "priority": 29,
         "options": [
           {
             "id": "accept",
@@ -3821,7 +4014,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "monthly-strategy-book-memo-spend-review",
-      "priority": 29,
+      "priority": 30,
       "title": "Review strategy-book memo spend vs use (every 4 weeks)",
       "summary": "Every 4 weeks from the 2026-11-10 switch-on (first review 2026-12-08; the date is in operational_switches on docs/data/strategy_book_registration.json): read the ops-monitor finding 'Strategy book memo spend this week' (requested memos, spend, and used/unused counts) and fed on each requested row in docs/data/strategy_book_memo_log.jsonl. Used is fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Decide keep, lower, or raise the raise against budget.strategy_book_memo_raise ($40 a week, 100 memos); if memos go unused, economise. Set the next review date when you log the decision. The strategy-book job still writes its signed exception (parts 1–3 and the other three F9-B binds, memo missing or older than 21 days; review indexes 63, 126, 189). The 2026-12-08 review restored the admitted body-lag rememo cap of 3 (a cross-market total; each market stays weekday 3, catch-up at most 5); the temporary cap of 10 was used by one 8-name pass on 1 Dec and closed with N281. This review does not rememo the FTSE holdings∪buy-tier memo_recent gap, thin memos without filing bodies, or N138. The finding does not ingest or change fills.",
       "sort_bucket": "unacked",
@@ -3850,7 +4043,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3939,7 +4132,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-d6fe559773d6` (human task `monthly-strategy-book-memo-spend-review`):\nTitle: Review strategy-book memo spend vs use (every 4 weeks)\nSummary: Open human gate “Review strategy-book memo spend vs use (every 4 weeks)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d6fe559773d6` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 29,
+        "priority": 30,
         "options": [
           {
             "id": "accept",
@@ -3991,7 +4184,7 @@
       "source": "human_tasks",
       "work_class": "ops_gate",
       "task_family": "weekday-finding-family-proposals",
-      "priority": 30,
+      "priority": 31,
       "title": "Accept or Discuss strategy proposals from finding families",
       "summary": "When ops-monitor groups a finding family as a strategy process change (gate threshold, rule, book design, or memo policy), the proposal lands on the Daily hub via the existing Accept/Discuss bundle. Open Automation → Daily and Accept or Discuss each finding_family proposal. Accept records the review. Discuss is the pickup. Data never applies the knob. Data-input families are healed by the automated loop and do not need this step.",
       "sort_bucket": "unacked",
@@ -4020,7 +4213,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4109,7 +4302,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-01c0011f9dc6` (human task `weekday-finding-family-proposals`):\nTitle: Accept or Discuss strategy proposals from finding families\nSummary: Open human gate “Accept or Discuss strategy proposals from finding families” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-01c0011f9dc6` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-        "priority": 30,
+        "priority": 31,
         "options": [
           {
             "id": "accept",
@@ -4157,11 +4350,143 @@
       }
     },
     {
+      "task_ref": "reconcile:dashboard_v2_stores_present_and_fresh",
+      "source": "ui_reconcile",
+      "work_class": "surface",
+      "task_family": "dashboard_v2_stores_present_and_fresh",
+      "priority": 32,
+      "title": "Strategy dashboard v2 present and fresh",
+      "summary": "stale or unreadable stores (1)",
+      "sort_bucket": "reconcile",
+      "closeable": true,
+      "close_action": "daily-focus-ack",
+      "close_payload": {
+        "focus_id": "reconcile:dashboard_v2_stores_present_and_fresh",
+        "decision": "dismiss"
+      },
+      "href": "#automation/ops",
+      "recommendation_id": "rec-80272e049032",
+      "dismissable": true,
+      "status": {
+        "state": "blocked",
+        "label": "Reconcile amber",
+        "next_steps": [
+          "Open Automation → Ops"
+        ],
+        "waiting_on": [
+          {
+            "kind": "artifact",
+            "ref": "dashboard_v2_stores_present_and_fresh",
+            "detail": "stale or unreadable stores (1)"
+          }
+        ],
+        "ready": false,
+        "ready_reason": null,
+        "blocked_reason": "stale or unreadable stores (1)",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
+        "updated_by": "morning_builder",
+        "assessment": {
+          "where_we_are": "UI reconcile amber: Strategy dashboard v2 present and fresh",
+          "stage_label": "reconcile:warn",
+          "stage_state": "blocked",
+          "stage_since": null,
+          "days_in_stage": null,
+          "stage_duration": "duration unknown",
+          "waiting_for": "stale or unreadable stores (1)",
+          "how_achieved": "Open Automation → Ops",
+          "provenance": [
+            "status:waiting_on",
+            "status:next_steps",
+            "observe:where",
+            "observe:stage_label"
+          ],
+          "incomplete_fields": [
+            "stage_duration"
+          ],
+          "observe_only": true
+        }
+      },
+      "closed": false,
+      "assessment": {
+        "where_we_are": "UI reconcile amber: Strategy dashboard v2 present and fresh",
+        "stage_label": "reconcile:warn",
+        "stage_state": "blocked",
+        "stage_since": null,
+        "days_in_stage": null,
+        "stage_duration": "duration unknown",
+        "waiting_for": "stale or unreadable stores (1)",
+        "how_achieved": "Open Automation → Ops",
+        "provenance": [
+          "status:waiting_on",
+          "status:next_steps",
+          "observe:where",
+          "observe:stage_label"
+        ],
+        "incomplete_fields": [
+          "stage_duration"
+        ],
+        "observe_only": true
+      },
+      "recommendation": {
+        "id": "rec-80272e049032",
+        "task_id": "reconcile:dashboard_v2_stores_present_and_fresh",
+        "summary": "UI reconcile warn: Strategy dashboard v2 present and fresh.",
+        "rationale": "stale or unreadable stores (1)",
+        "accept_action": {
+          "kind": "focus-ack",
+          "payload": {
+            "focus_id": "reconcile:dashboard_v2_stores_present_and_fresh",
+            "decision": "dismiss",
+            "href": "#automation/ops",
+            "runbook": "docs/ops/ops-monitor.md#daily-hub--ui-reconciliation"
+          }
+        },
+        "discuss_prompt": "Discuss daily recommendation `rec-80272e049032` (reconcile `dashboard_v2_stores_present_and_fresh`):\nSummary: UI reconcile warn: Strategy dashboard v2 present and fresh.\nRationale: stale or unreadable stores (1)\nRunbook: docs/ops/ops-monitor.md#daily-hub--ui-reconciliation\nSuggested options:\n1) Accept — observe-dismiss for today\n2) Wait ops-monitor / open Ops\n3) Discuss\n",
+        "priority": 32,
+        "options": [
+          {
+            "id": "accept",
+            "label": "Accept — observe-dismiss for today",
+            "action": {
+              "kind": "focus-ack",
+              "payload": {
+                "focus_id": "reconcile:dashboard_v2_stores_present_and_fresh",
+                "decision": "dismiss",
+                "href": "#automation/ops",
+                "runbook": "docs/ops/ops-monitor.md#daily-hub--ui-reconciliation"
+              }
+            }
+          },
+          {
+            "id": "ops",
+            "label": "Wait ops-monitor / open Ops",
+            "action": {
+              "kind": "link_only",
+              "payload": {
+                "href": "#automation/ops"
+              }
+            }
+          },
+          {
+            "id": "discuss",
+            "label": "Discuss",
+            "action": {
+              "kind": "discuss",
+              "payload": {}
+            }
+          }
+        ],
+        "dismissable": true,
+        "work_class": "surface",
+        "task_family": "dashboard_v2_stores_present_and_fresh"
+      }
+    },
+    {
       "task_ref": "push:7d0d60c2d699",
       "source": "daily_push",
       "work_class": "ops_gate",
       "task_family": "daily-push",
-      "priority": 31,
+      "priority": 33,
       "title": "Act on met deferred triggers",
       "summary": "ops finding (warn): Deferred idea triggers met",
       "sort_bucket": "push",
@@ -4190,7 +4515,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Deferred idea triggers met",
@@ -4263,7 +4588,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-42a241cb3eb3` (push `push:7d0d60c2d699`):\nAct on met deferred triggers\nWhy now: ops finding (warn): Deferred idea triggers met\nCite: ops_finding Deferred idea triggers met\nPush is execution — do not invent a new strand from chat alone.",
-        "priority": 31,
+        "priority": 33,
         "options": [
           {
             "id": "accept",
@@ -4297,7 +4622,7 @@
       "source": "daily_push",
       "work_class": "ops_gate",
       "task_family": "daily-push",
-      "priority": 32,
+      "priority": 34,
       "title": "Clear engineering parked backlog when pause still fires",
       "summary": "ops finding (warn): Parked engineering tasks need manual review",
       "sort_bucket": "push",
@@ -4326,7 +4651,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Parked engineering tasks need manual review",
@@ -4399,7 +4724,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-bad3b31b1bcc` (push `push:e99c1bad3ee9`):\nClear engineering parked backlog when pause still fires\nWhy now: ops finding (warn): Parked engineering tasks need manual review\nCite: ops_finding Parked engineering tasks need manual review\nPush is execution — do not invent a new strand from chat alone.",
-        "priority": 32,
+        "priority": 34,
         "options": [
           {
             "id": "accept",
@@ -4433,7 +4758,7 @@
       "source": "daily_explore",
       "work_class": "surface",
       "task_family": "daily-explore",
-      "priority": 33,
+      "priority": 35,
       "title": "Explore · N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)",
       "summary": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
       "sort_bucket": "explore",
@@ -4463,7 +4788,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
@@ -4532,7 +4857,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-a3d3266888ef` (explore `explore:post_sell:n200_entry_exit_levers`):\nClaim: N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)\nWhy: Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite\nFalsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-        "priority": 33,
+        "priority": 35,
         "options": [
           {
             "id": "accept",
@@ -4567,7 +4892,7 @@
       "source": "daily_explore",
       "work_class": "surface",
       "task_family": "daily-explore",
-      "priority": 34,
+      "priority": 36,
       "title": "Explore · FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)",
       "summary": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
       "sort_bucket": "explore",
@@ -4597,7 +4922,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-22T07:56:37.460047Z",
+        "updated_at": "2026-12-23T02:38:49.547745Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
@@ -4666,7 +4991,7 @@
           }
         },
         "discuss_prompt": "Discuss daily recommendation `rec-7dd5a2adbdb1` (explore `explore:post_sell:exit_timing_ready_ftse`):\nClaim: FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)\nWhy: Live hold/swap probability stays parked until closed cohorts mature\nFalsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-        "priority": 34,
+        "priority": 36,
         "options": [
           {
             "id": "accept",
@@ -4697,7 +5022,7 @@
       }
     }
   ],
-  "open_task_count": 26,
+  "open_task_count": 28,
   "recommendations": [
     {
       "id": "rec-1cd870847023",
@@ -4793,7 +5118,7 @@
       "id": "rec-e3f0668a22fa",
       "task_id": "gha:workflow-ci-failures",
       "summary": "Triage unmatched workflow/CI failures in this one Daily-hub item. Accept observes for today; Discuss if the proposed fix is wrong.",
-      "rationale": "2 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 12 distinct unmatched workflow/CI failure type(s) on 2026-12-21: finding_family:270028474ac22aae, finding_family:a29c8307cb04eb28, finding_family:cdd40dc37d0eed4d, finding_family:86d6f952f350e2c5, finding_family:ae821dec9a624a75, finding_family:f90e5c16c0ebfd58 (+6). Daily hub sh\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 50751883981).",
+      "rationale": "4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 2 distinct unmatched workflow/CI failure type(s) on 2026-12-22: finding_family:86d6f952f350e2c5, finding_family:270028474ac22aae. Daily hub shows one bundled task with proposed solutions (auto_fixable=False).\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.2% over 29 passes (46 vs 110 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 3 parked task(s): eng-20261222-05, eng-20261221-15, eng-20261218-01\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 266 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya",
       "accept_action": {
         "kind": "focus-ack",
         "payload": {
@@ -4801,7 +5126,7 @@
           "decision": "accept"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n2 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 12 distinct unmatched workflow/CI failure type(s) on 2026-12-21: finding_family:270028474ac22aae, finding_family:a29c8307cb04eb28, finding_family:cdd40dc37d0eed4d, finding_family:86d6f952f350e2c5, finding_family:ae821dec9a624a75, finding_family:f90e5c16c0ebfd58 (+6). Daily hub sh\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 50751883981).\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
+      "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 2 distinct unmatched workflow/CI failure type(s) on 2026-12-22: finding_family:86d6f952f350e2c5, finding_family:270028474ac22aae. Daily hub shows one bundled task with proposed solutions (auto_fixable=False).\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.2% over 29 passes (46 vs 110 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 3 parked task(s): eng-20261222-05, eng-20261221-15, eng-20261218-01\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 266 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
       "priority": 8,
       "options": [
         "Accept — observe-ack this bundle for today (does not patch CI)",
@@ -4815,7 +5140,7 @@
       "id": "rec-d4b3c5fe8e30",
       "task_id": "human:weekday-engineering-parked-backlog-clear",
       "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 3 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-22T07:56:22.573304+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 3 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-23T02:38:43.230422+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
@@ -4824,7 +5149,7 @@
           "finding_fingerprint": "1658572d5fb22c98"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-d4b3c5fe8e30` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 3 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-22T07:56:22.573304+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nReview detail:\n- Parked tasks: 3 (attention ~3)\n- Queue-clearing pause active: False — evaluated 2026-12-22T07:56:22.573304+00:00\n- Traffic pause active: False\n- eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\n- eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml\n- eng-20261222-05: Data self-heal 6d4c3655337b5f79: memo-model-comparison.yml\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d4b3c5fe8e30` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-d4b3c5fe8e30` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 3 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-23T02:38:43.230422+00:00; Traffic pause active: False; eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\nReview detail:\n- Parked tasks: 3 (attention ~3)\n- Queue-clearing pause active: False — evaluated 2026-12-23T02:38:43.230422+00:00\n- Traffic pause active: False\n- eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml\n- eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml\n- eng-20261222-05: Data self-heal 6d4c3655337b5f79: memo-model-comparison.yml\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d4b3c5fe8e30` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 13,
       "options": [
         {
@@ -4875,7 +5200,7 @@
       "id": "rec-ef3b95de56f5",
       "task_id": "human:sunday-assessment-scoreboard",
       "summary": "Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.667, 0.2937] · excess at 3% stress -0.169; vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance); AI gate binds: False (N189 while it never binds)",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.7055, 0.3066] · excess at 3% stress -0.171; vs control buy_tier_matched30_fair: difference 0.0244 (common window, not significance); AI gate binds: False (N189 while it never binds)",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
@@ -4884,7 +5209,7 @@
           "finding_fingerprint": "c24f2288a1651c00"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-ef3b95de56f5` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.667, 0.2937] · excess at 3% stress -0.169; vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -3.1% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: indistinguishable_from_noise · 90% interval [-0.667, 0.2937] · excess at 3% stress -0.169\n- vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0504 over 29 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-ef3b95de56f5` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-ef3b95de56f5` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.7055, 0.3066] · excess at 3% stress -0.171; vs control buy_tier_matched30_fair: difference 0.0244 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: indistinguishable_from_noise · 90% interval [-0.7055, 0.3066] · excess at 3% stress -0.171\n- vs control buy_tier_matched30_fair: difference 0.0244 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0539 over 30 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-ef3b95de56f5` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 14,
       "options": [
         {
@@ -5364,6 +5689,66 @@
       ]
     },
     {
+      "id": "rec-62894999a2f4",
+      "task_id": "human:adhoc-l760-library-cold-s3-setup",
+      "summary": "Open human gate “L760 — library cold store S3 prefix, IAM, lifecycle” — ack when reviewed; Approve only on promotion gates.",
+      "rationale": "sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs",
+      "accept_action": {
+        "kind": "human-task-ack",
+        "payload": {
+          "task_id": "adhoc-l760-library-cold-s3-setup",
+          "decision": "ack_observe",
+          "finding_fingerprint": "c3c48ba4027d4a00"
+        }
+      },
+      "discuss_prompt": "Discuss daily recommendation `rec-62894999a2f4` (human task `adhoc-l760-library-cold-s3-setup`):\nTitle: L760 — library cold store S3 prefix, IAM, lifecycle\nSummary: Open human gate “L760 — library cold store S3 prefix, IAM, lifecycle” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-62894999a2f4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "priority": 22,
+      "options": [
+        {
+          "id": "accept",
+          "label": "Accept → Acknowledge (observe-only)",
+          "action": {
+            "kind": "human-task-ack",
+            "payload": {
+              "task_id": "adhoc-l760-library-cold-s3-setup",
+              "decision": "ack_observe",
+              "finding_fingerprint": "c3c48ba4027d4a00"
+            }
+          }
+        },
+        {
+          "id": "defer",
+          "label": "Defer / rewrite runbook expectation",
+          "action": {
+            "kind": "human-task-ack",
+            "payload": {
+              "task_id": "adhoc-l760-library-cold-s3-setup",
+              "decision": "defer",
+              "finding_fingerprint": "c3c48ba4027d4a00"
+            }
+          }
+        },
+        {
+          "id": "runbook",
+          "label": "Open runbook",
+          "action": {
+            "kind": "link_only",
+            "payload": {
+              "href": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/library-cold-store-s3.md#verify-human-after-policy-apply"
+            }
+          }
+        },
+        {
+          "id": "discuss",
+          "label": "Discuss in Project chat",
+          "action": {
+            "kind": "discuss",
+            "payload": {}
+          }
+        }
+      ]
+    },
+    {
       "id": "rec-922df075d894",
       "task_id": "human:adhoc-memo-shadow-comparison-blind-review",
       "summary": "Open human gate “Rate the shadow-pair memo comparison calibration sample” — ack when reviewed; Approve only on promotion gates.",
@@ -5377,7 +5762,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-922df075d894` (human task `adhoc-memo-shadow-comparison-blind-review`):\nTitle: Rate the shadow-pair memo comparison calibration sample\nSummary: Open human gate “Rate the shadow-pair memo comparison calibration sample” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-922df075d894` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 22,
+      "priority": 23,
       "options": [
         {
           "id": "accept",
@@ -5437,7 +5822,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-3bb243d77205` (human task `adhoc-strategy-book-stop-or-change-2027-05-11`):\nTitle: Strategy book stop-or-change read (2027-05-11)\nSummary: Open human gate “Strategy book stop-or-change read (2027-05-11)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-3bb243d77205` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 23,
+      "priority": 24,
       "options": [
         {
           "id": "accept",
@@ -5497,7 +5882,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-3b6b2e06c66e` (human task `adhoc-strategy-book-version-review-1-deadline`):\nTitle: Strategy book version review 1 — fail-to-launch deadline\nSummary: Open human gate “Strategy book version review 1 — fail-to-launch deadline” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-3b6b2e06c66e` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 24,
+      "priority": 25,
       "options": [
         {
           "id": "accept",
@@ -5557,7 +5942,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-f1ee8f134663` (human task `adhoc-strategy-book-version-review-1-regime-wait-bench`):\nTitle: Strategy book version review 1 — consider sealing skip_entry_regime_below\nSummary: Open human gate “Strategy book version review 1 — consider sealing skip_entry_regime_below” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f1ee8f134663` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 25,
+      "priority": 26,
       "options": [
         {
           "id": "accept",
@@ -5617,7 +6002,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-f3e2e5f05e02` (human task `adhoc-strategy-uk-replay-confirm-deleted`):\nTitle: Confirm the UK replay licensed data is deleted by 2026-12-10\nSummary: Open human gate “Confirm the UK replay licensed data is deleted by 2026-12-10” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f3e2e5f05e02` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 26,
+      "priority": 27,
       "options": [
         {
           "id": "accept",
@@ -5677,7 +6062,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-588ada493065` (human task `adhoc-strategy-uk-replay-delete-caches`):\nTitle: Delete the UK replay's licensed EODHD caches by 2026-12-10\nSummary: Open human gate “Delete the UK replay's licensed EODHD caches by 2026-12-10” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-588ada493065` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 27,
+      "priority": 28,
       "options": [
         {
           "id": "accept",
@@ -5737,7 +6122,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-f8f963d6e6fd` (human task `adhoc-t212-demo-mirror-secrets`):\nTitle: Create a Trading 212 practice-account API key and add the demo secrets\nSummary: Open human gate “Create a Trading 212 practice-account API key and add the demo secrets” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-f8f963d6e6fd` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 28,
+      "priority": 29,
       "options": [
         {
           "id": "accept",
@@ -5797,7 +6182,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-d6fe559773d6` (human task `monthly-strategy-book-memo-spend-review`):\nTitle: Review strategy-book memo spend vs use (every 4 weeks)\nSummary: Open human gate “Review strategy-book memo spend vs use (every 4 weeks)” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-d6fe559773d6` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 29,
+      "priority": 30,
       "options": [
         {
           "id": "accept",
@@ -5857,7 +6242,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-01c0011f9dc6` (human task `weekday-finding-family-proposals`):\nTitle: Accept or Discuss strategy proposals from finding families\nSummary: Open human gate “Accept or Discuss strategy proposals from finding families” — ack when reviewed; Approve only on promotion gates.\nRationale: sort_bucket=unacked Ack / Approve never auto-apply knobs, crons, or capital. analysis: See runbook for analysis inputs\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-01c0011f9dc6` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
-      "priority": 30,
+      "priority": 31,
       "options": [
         {
           "id": "accept",
@@ -5904,6 +6289,59 @@
       ]
     },
     {
+      "id": "rec-80272e049032",
+      "task_id": "reconcile:dashboard_v2_stores_present_and_fresh",
+      "summary": "UI reconcile warn: Strategy dashboard v2 present and fresh.",
+      "rationale": "stale or unreadable stores (1)",
+      "accept_action": {
+        "kind": "focus-ack",
+        "payload": {
+          "focus_id": "reconcile:dashboard_v2_stores_present_and_fresh",
+          "decision": "dismiss",
+          "href": "#automation/ops",
+          "runbook": "docs/ops/ops-monitor.md#daily-hub--ui-reconciliation"
+        }
+      },
+      "discuss_prompt": "Discuss daily recommendation `rec-80272e049032` (reconcile `dashboard_v2_stores_present_and_fresh`):\nSummary: UI reconcile warn: Strategy dashboard v2 present and fresh.\nRationale: stale or unreadable stores (1)\nRunbook: docs/ops/ops-monitor.md#daily-hub--ui-reconciliation\nSuggested options:\n1) Accept — observe-dismiss for today\n2) Wait ops-monitor / open Ops\n3) Discuss\n",
+      "priority": 32,
+      "options": [
+        {
+          "id": "accept",
+          "label": "Accept — observe-dismiss for today",
+          "action": {
+            "kind": "focus-ack",
+            "payload": {
+              "focus_id": "reconcile:dashboard_v2_stores_present_and_fresh",
+              "decision": "dismiss",
+              "href": "#automation/ops",
+              "runbook": "docs/ops/ops-monitor.md#daily-hub--ui-reconciliation"
+            }
+          }
+        },
+        {
+          "id": "ops",
+          "label": "Wait ops-monitor / open Ops",
+          "action": {
+            "kind": "link_only",
+            "payload": {
+              "href": "#automation/ops"
+            }
+          }
+        },
+        {
+          "id": "discuss",
+          "label": "Discuss",
+          "action": {
+            "kind": "discuss",
+            "payload": {}
+          }
+        }
+      ],
+      "dismissable": true,
+      "work_class": "surface",
+      "task_family": "dashboard_v2_stores_present_and_fresh"
+    },
+    {
       "id": "rec-42a241cb3eb3",
       "task_id": "push:7d0d60c2d699",
       "summary": "Act on met deferred triggers",
@@ -5917,7 +6355,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-42a241cb3eb3` (push `push:7d0d60c2d699`):\nAct on met deferred triggers\nWhy now: ops finding (warn): Deferred idea triggers met\nCite: ops_finding Deferred idea triggers met\nPush is execution — do not invent a new strand from chat alone.",
-      "priority": 31,
+      "priority": 33,
       "options": [
         {
           "id": "accept",
@@ -5959,7 +6397,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-bad3b31b1bcc` (push `push:e99c1bad3ee9`):\nClear engineering parked backlog when pause still fires\nWhy now: ops finding (warn): Parked engineering tasks need manual review\nCite: ops_finding Parked engineering tasks need manual review\nPush is execution — do not invent a new strand from chat alone.",
-      "priority": 32,
+      "priority": 34,
       "options": [
         {
           "id": "accept",
@@ -6001,7 +6439,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-a3d3266888ef` (explore `explore:post_sell:n200_entry_exit_levers`):\nClaim: N200 (strand-b-plain-value-tech-timing-v0) entry lever win; exit lever lose (population ≠ FTSE control closed sells)\nWhy: Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite\nFalsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-      "priority": 33,
+      "priority": 35,
       "options": [
         {
           "id": "accept",
@@ -6044,7 +6482,7 @@
         }
       },
       "discuss_prompt": "Discuss daily recommendation `rec-7dd5a2adbdb1` (explore `explore:post_sell:exit_timing_ready_ftse`):\nClaim: FTSE exit-timing readiness: 0/3 tracks ready (control/DCA/AI-judgment)\nWhy: Live hold/swap probability stays parked until closed cohorts mature\nFalsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)\nLabeled not-today — park via ftse-defer add/fragment; never eng-dispatch.",
-      "priority": 34,
+      "priority": 36,
       "options": [
         {
           "id": "accept",
@@ -6080,16 +6518,16 @@
     "market_warnings": 3,
     "gha_failures": 1,
     "human_new_info": 5,
-    "human_unacked": 13,
+    "human_unacked": 14,
     "progress": 0,
-    "reconcile": 0,
+    "reconcile": 1,
     "push": 2,
     "explore": 2,
     "later": 0
   },
   "project_sync": {
     "notes_fingerprint": null,
-    "synced_at": "2026-12-22T07:56:37.460047Z",
+    "synced_at": "2026-12-23T02:38:49.547745Z",
     "method": "morning_builder_reads_committed_export_or_manual"
   },
   "illumination_hints": {
@@ -6097,7 +6535,7 @@
       "attention": true,
       "new_info": true,
       "reasons": [
-        "open_tasks=26"
+        "open_tasks=28"
       ]
     },
     "automation.human": {
@@ -6105,7 +6543,7 @@
       "new_info": true,
       "reasons": [
         "human_tasks.new_info=5",
-        "human_tasks.unacked=13"
+        "human_tasks.unacked=14"
       ]
     },
     "automation.tracks": {

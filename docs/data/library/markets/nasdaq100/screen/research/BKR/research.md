@@ -1,6 +1,6 @@
 # Baker Hughes Company (BKR) — Research memo
 
-_Version 63 · Updated 2026-12-23T00:12:45.536692+00:00 · Mode: structured_verdict_update_
+_Version 64 · Updated 2026-12-23T02:22:15.382574+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: Screening metrics and cash generation still support the strong-buy case; unverified post-SSPS pro-forma earnings keep the research overlay below the quant signal.
+Rationale: Screening metrics and TTM FCF ~$3.2bn still support the strong-buy case; unverified post-SSPS pro-forma earnings keep the research overlay below the quant signal.
 RiskTags: cyclical, leverage, competitive, regulatory
 
 ## Weekly updates
@@ -314,5 +314,10 @@ No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture e
 
 ### 2026-12-23T00:12:45.536692+00:00
 No BKR articles in the 23 Dec 00:12 UTC news batch since the 22 Dec evening refresh.  
+Strong-buy screen unchanged; Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
+No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture earnings and close timing remain unverified.
+
+### 2026-12-23T02:22:15.382574+00:00
+No BKR articles in the 23 Dec 02:21 UTC news batch since the 00:12 refresh.  
 Strong-buy screen unchanged; Q3 2026 revenue ~$8.0bn and TTM FCF ~$3.2bn per the screening snapshot.  
 No new SEC filing bodies since the 14 Dec SSPS 8-K; pro-forma post-divestiture earnings and close timing remain unverified.

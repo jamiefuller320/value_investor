@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 20 · Updated 2026-12-23T00:55:33.952793+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-23T03:15:06.144258+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.58
 Call63: underperform
-Rationale: FY26 OCF/FCF still fit the screen, but zero quality families and press on export curbs plus NAND cyclicality weaken strong buy—no new SNDK filing.
+Rationale: Screen OCF/FCF hold, but zero quality families and export-curb/cyclical press weaken strong buy; Micron undersupply commentary is peer press only—no SNDK filing.
 RiskTags: cyclical, competitive, governance, customer_concentration, regulatory, other
 
 ## Weekly updates
@@ -108,4 +108,9 @@ Cyclical, contract-timing and quality gaps remain unresolved in the files.
 ### 2026-12-23T00:55:33.952793+00:00
 23 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
 Since the 22 Dec 23:08 verdict, news adds a reported share plunge on Congress tightening chip export controls—no SNDK filing or guidance.  
+Cyclical, regulatory and quality gaps remain unresolved in the files.
+
+### 2026-12-23T03:15:06.144258+00:00
+03:14 UTC refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 00:55 verdict, news adds reported Micron commentary that NAND may stay undersupplied for years—no SNDK filing or guidance.  
 Cyclical, regulatory and quality gaps remain unresolved in the files.

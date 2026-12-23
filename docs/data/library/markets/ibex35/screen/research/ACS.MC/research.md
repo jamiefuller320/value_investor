@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 4 · Updated 2026-12-22T23:44:00.585202+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-23T01:47:49.779826+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -26,4 +26,9 @@ Refreshed feeds still show FY25 free cash flow ~€2.3bn versus TTM FCF ~€0 an
 ### 2026-12-22T23:44:00.585202+00:00
 No material change: the 23:42 UTC news batch since 21:44 UTC returned zero articles.  
 Vendor financials at 23:42 UTC still show FY25 FCF ~€2.3bn, TTM FCF ~€0, and FY25 net debt ~€2.3bn.  
+No new CNMV or ESEF disclosures in this pull.
+
+### 2026-12-23T01:47:49.779826+00:00
+No material change: the 01:46 UTC news batch since 23:44 UTC returned zero articles.  
+Vendor financials at 01:46 UTC still show FY25 FCF ~€2.3bn, TTM FCF ~€0, and FY25 net debt ~€2.3bn.  
 No new CNMV or ESEF disclosures in this pull.
