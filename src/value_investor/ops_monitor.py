@@ -592,6 +592,23 @@ def _running_inside_ops_monitor_workflow() -> bool:
     return os.environ.get("GITHUB_WORKFLOW") == "FTSE Ops Monitor"
 
 
+def check_ci_pytest_durations(repo_root: Path | None = None) -> list[OpsFinding]:
+    """Warn when CI shard timing store is stale or imbalanced (see ci-main-nightly refresh)."""
+    from value_investor.ci_pytest_durations_ops import assess_ci_pytest_durations
+
+    issues = assess_ci_pytest_durations(repo_root=Path(repo_root or Path.cwd()))
+    return [
+        OpsFinding(
+            severity="warn",
+            category="ops",
+            title=issue.title,
+            summary=issue.detail,
+            auto_fixable=False,
+        )
+        for issue in issues
+    ]
+
+
 def check_committed_data_invariants(repo_root: Path | None = None) -> list[OpsFinding]:
     """Research cohesion, verdict inflation, and pound-cap floor on committed data."""
     from value_investor.committed_data_invariants import (
@@ -7104,6 +7121,7 @@ def collect_ops_findings(
     """Run all detection checks without applying fixes."""
     findings: list[OpsFinding] = []
     findings.extend(_guarded_check(check_committed_json))
+    findings.extend(_guarded_check(check_ci_pytest_durations))
     findings.extend(_guarded_check(check_committed_data_invariants))
     findings.extend(_guarded_check(check_ingest_health_log, health_log_path))
     findings.extend(_guarded_check(check_latest_bundle, latest_path))

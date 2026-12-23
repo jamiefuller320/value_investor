@@ -103,6 +103,36 @@ def test_memo_model_comparison_fetch_depth_zero() -> None:
     assert steps[0]["with"]["fetch-depth"] == 0
 
 
+CI_LEAN_SPARSE_INCLUDES = (
+    "/docs/data/library/policy.json",
+    "/docs/data/library/remote_manifest.json",
+)
+
+
+def test_ci_workflow_sparse_bulk_exclude() -> None:
+    data = _parse(WF / "ci.yml")
+    for job_name in ("validate", "test"):
+        steps = data["jobs"][job_name]["steps"]
+        checkout = next(
+            s for s in steps if str(s.get("uses", "")).startswith("actions/checkout")
+        )
+        sc = (checkout.get("with") or {}).get("sparse-checkout", "")
+        for ex in BULK_EXCLUSIONS:
+            assert ex in sc, f"ci.yml {job_name} missing {ex}"
+        for inc in CI_LEAN_SPARSE_INCLUDES:
+            assert inc in sc, f"ci.yml {job_name} missing include {inc}"
+
+
+def test_ci_main_nightly_test_jobs_use_full_checkout() -> None:
+    data = _parse(WF / "ci-main-nightly.yml")
+    for job_name in ("validate", "test"):
+        steps = data["jobs"][job_name]["steps"]
+        checkout = next(
+            s for s in steps if str(s.get("uses", "")).startswith("actions/checkout")
+        )
+        assert (checkout.get("with") or {}).get("sparse-checkout") is None, job_name
+
+
 def test_bulk_exclude_workflows() -> None:
     for name in sorted(
         {

@@ -23,6 +23,15 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          sparse-checkout: |
+            /*
+            !/docs/data/library/
+            !/docs/data/research/
+            !/docs/data/archive/
+            !/docs/data/history/
+            /docs/data/library/policy.json
+            /docs/data/library/remote_manifest.json
+          sparse-checkout-cone-mode: false
 
       - uses: actions/setup-python@v6
         with:
@@ -81,6 +90,15 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/docs/data/library/
+            !/docs/data/research/
+            !/docs/data/archive/
+            !/docs/data/history/
+            /docs/data/library/policy.json
+            /docs/data/library/remote_manifest.json
+          sparse-checkout-cone-mode: false
 
       - uses: actions/setup-python@v6
         with:
@@ -95,11 +113,9 @@ jobs:
           set -euo pipefail
           FILES=$(python3 -m value_investor.pytest_shard --shard "${{ matrix.shard }}" --shards 4)
           echo "Running: $FILES"
-          # Skip live_network: known hang/flake class (see tests/conftest.py).
-          # Round-robin file sharding moves test_research_filings.py between
-          # shards when any earlier test module is added — concentrating the
-          # live IR fetches onto one job (#1183 shard 1 hang).
-          pytest -q -m "not live_network" --durations=20 $FILES
+          # Skip live_network (hang class) and committed_data (bulk docs/data; nightly +
+          # ci-data-invariants). See docs/ops/ci-sparse-checkout.md.
+          pytest -q -m "not live_network and not committed_data" --durations=20 $FILES
 
   engineering-path-guard:
     if: github.event_name == 'pull_request'
