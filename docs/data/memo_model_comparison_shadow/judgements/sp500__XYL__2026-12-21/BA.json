@@ -1,0 +1,271 @@
+{
+  "slug": "sp500__XYL__2026-12-21",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "705807a51141d1e809304e531c72d707891ba8aa2c306f361a694db2c5b595a3",
+    "files": 45,
+    "filing_bodies": 27
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"Claims are well grounded in the cited 10-Q, 8-K, screening snapshot, and SEC company facts; the cash-flow arithmetic and qualitative interpretation are supported.\",\n        \"quotes\": [\n          {\n            \"source\": \"sec_companyfacts.json\",\n            \"quote\": \"\\\"free_cashflow\\\":910000000.0\"\n          },\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"The Company continues to assess its ongoing submissions for refunds of IEEPA tariffs and expects to record additional recoveries as uncertainties around the refund process are resolved.\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It identifies risks but does not state a concrete condition that would make XYL a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"RiskTags: regulatory, cyclical, leverage, competitive\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Accumulate is consistent with strong annual FCF and dividend coverage while acknowledging weaker 2026 operating and regulatory evidence; confidence is reasonable but somewhat high given the missing thesis-break framework.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"filings show higher YTD earnings on flat revenue, tariff-refund and M&A noise, tempering a clean strong-buy read.\"\n          },\n          {\n            \"source\": \"screening_snapshot.json\",\n            \"quote\": \"\\\"operating_cashflow\\\":1241000000.0,\\\"free_cashflow\\\":910000000.0\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"The key numerical claims and cited events reconcile to the supplied filings, though the statement that the deal raises leverage is an inference rather than a directly reported conclusion.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"Net Cash — Operating activities 729 698 Investing Activities Capital expenditures ( 268 ) ( 248 )\"\n          },\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"Repurchase of common stock ( 1,580 ) ( 14 )\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It presents concrete deterioration markers—buybacks exceeding interim FCF, debt issuance, and a large pending acquisition—but does not define explicit do-not-own thresholds or triggers.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"9M 2026 buybacks of $1.58bn versus FCF of $461m and a pending $1.46bn deal raise leverage.\"\n          },\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"The purchase price is approximately $ 1,460 million, subject to customary adjustments for working capital and other matters\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Neutral appropriately reflects strong reported earnings and annual cash generation alongside aggressive repurchases, higher debt, and acquisition execution risk; the confidence is plausible but not fully supported by explicit valuation or downside analysis.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"statutory FY2025 FCF of $910m matches the screen and covers dividends 2.3x\"\n          },\n          {\n            \"source\": \"filings/bodies/b58ee0e088ee9387.txt\",\n            \"quote\": \"Total debt $ 2,895 $ 1,942\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is more useful for action because it connects the interim cash-flow and capital-allocation data to specific balance-sheet and acquisition risks, while still recognizing the strong annual cash-generation record.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 FCF was $910 million.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 FCF covered dividends by approximately 2.3 times.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Nine-month revenue was broadly flat year over year.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Nine-month net income increased year over year.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"IEEPA tariff refunds remain uncertain.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"A $1.5 billion share-repurchase authorization was approved.\",\n      \"path\": \"filings/bodies/1a38b4cf17d72d99.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Nine-month 2026 FCF was $461 million.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Nine-month buybacks were approximately $1.58 billion.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The Cornell Pump and Roper Pump acquisition was approximately $1.46 billion and pending at the Q3 filing.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"May 2026 notes included $500 million of 5.200% notes due 2033 and $500 million of 5.450% notes due 2036.\",\n      \"path\": \"filings/bodies/f67c2aac8861adf8.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The CFO resigned in 2026 and was replaced.\",\n      \"path\": \"filings/bodies/00f446818800ab96.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The quarterly dividend was maintained and increased from $0.40 to $0.43 per share.\",\n      \"path\": \"filings/bodies/b58ee0e088ee9387.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 5,
+          "reason": "Claims are well grounded in the cited 10-Q, 8-K, screening snapshot, and SEC company facts; the cash-flow arithmetic and qualitative interpretation are supported.",
+          "quotes": [
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"free_cashflow\":910000000.0"
+            },
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "The Company continues to assess its ongoing submissions for refunds of IEEPA tariffs and expects to record additional recoveries as uncertainties around the refund process are resolved."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies risks but does not state a concrete condition that would make XYL a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "RiskTags: regulatory, cyclical, leverage, competitive"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate is consistent with strong annual FCF and dividend coverage while acknowledging weaker 2026 operating and regulatory evidence; confidence is reasonable but somewhat high given the missing thesis-break framework.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "filings show higher YTD earnings on flat revenue, tariff-refund and M&A noise, tempering a clean strong-buy read."
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"operating_cashflow\":1241000000.0,\"free_cashflow\":910000000.0"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "The key numerical claims and cited events reconcile to the supplied filings, though the statement that the deal raises leverage is an inference rather than a directly reported conclusion.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "Net Cash — Operating activities 729 698 Investing Activities Capital expenditures ( 268 ) ( 248 )"
+            },
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "Repurchase of common stock ( 1,580 ) ( 14 )"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It presents concrete deterioration markers—buybacks exceeding interim FCF, debt issuance, and a large pending acquisition—but does not define explicit do-not-own thresholds or triggers.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "9M 2026 buybacks of $1.58bn versus FCF of $461m and a pending $1.46bn deal raise leverage."
+            },
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "The purchase price is approximately $ 1,460 million, subject to customary adjustments for working capital and other matters"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Neutral appropriately reflects strong reported earnings and annual cash generation alongside aggressive repurchases, higher debt, and acquisition execution risk; the confidence is plausible but not fully supported by explicit valuation or downside analysis.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "statutory FY2025 FCF of $910m matches the screen and covers dividends 2.3x"
+            },
+            {
+              "source": "filings/bodies/b58ee0e088ee9387.txt",
+              "quote": "Total debt $ 2,895 $ 1,942"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is more useful for action because it connects the interim cash-flow and capital-allocation data to specific balance-sheet and acquisition risks, while still recognizing the strong annual cash-generation record.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2025 FCF was $910 million.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 FCF covered dividends by approximately 2.3 times.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Nine-month revenue was broadly flat year over year.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Nine-month net income increased year over year.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "IEEPA tariff refunds remain uncertain.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "A $1.5 billion share-repurchase authorization was approved.",
+        "path": "filings/bodies/1a38b4cf17d72d99.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month 2026 FCF was $461 million.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month buybacks were approximately $1.58 billion.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The Cornell Pump and Roper Pump acquisition was approximately $1.46 billion and pending at the Q3 filing.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "May 2026 notes included $500 million of 5.200% notes due 2033 and $500 million of 5.450% notes due 2036.",
+        "path": "filings/bodies/f67c2aac8861adf8.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The CFO resigned in 2026 and was replaced.",
+        "path": "filings/bodies/00f446818800ab96.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The quarterly dividend was maintained and increased from $0.40 to $0.43 per share.",
+        "path": "filings/bodies/b58ee0e088ee9387.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 11,
+    "found": 11,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/b58ee0e088ee9387.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "6476cc01baaf4f38d21834591556dbc34559b7a2897cbcdf3de377458627821d"
+}

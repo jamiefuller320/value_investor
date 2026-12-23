@@ -1,0 +1,238 @@
+{
+  "slug": "nasdaq100__TER__2026-12-14",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-14",
+  "inputs": {
+    "sha256": "3d92abf0c337e01dcc44fe71c8651986559b9ab6d80ed4b37dcbc42909f0b253",
+    "files": 31,
+    "filing_bodies": 19
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"Claims are consistently tied to the supplied filings and snapshot, with calculations that reconcile to the cited figures.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/48472f34dcacd0df.txt\",\n            \"quote\": \"Net cash provided by operating activities 281,638 282,557 674,415 672,176\"\n          },\n          {\n            \"source\": \"snapshots/20261030T073935Z.json\",\n            \"quote\": \"\\\"free_cashflow\\\":450406000.0\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 4,\n        \"reason\": \"It identifies concrete ownership-breaking risks—cyclical demand, customer concentration, and Robotics execution—but does not specify quantitative trigger thresholds.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/ccaccfc99ae9d5b5.txt\",\n            \"quote\": \"decreased or delayed product demand from one or more significant customers; a slowdown or inability in the development, delivery and acceptance of new products; the ability to grow the Robotics business\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Neutral is appropriately cautious given the filing-supported cash generation and dividend cover alongside anomalous screen inputs and open concentration and cyclicality risks.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"FY2025 FCF covers dividends ~5.9×, yet Lynch/PEG and a 17% yield rest on a cyclical EPS spike and a misstated yield\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"The memo provides extensive, mostly accurate source reconciliation, including cash flow, dividends, customer concentration, working capital, and the screen snapshot.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/17fb649025608502.txt\",\n            \"quote\": \"In 2025, we had two customers who specified greater than 10 % of our consolidated revenues\"\n          },\n          {\n            \"source\": \"filings/bodies/ccaccfc99ae9d5b5.txt\",\n            \"quote\": \"Accounts receivable, net 1,110,798 786,913\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It notes cyclicality and concentration but does not state a concrete condition that would make TER a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"semi cyclicality and customer concentration temper the buy\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is partly supported by cash generation and dividend cover, but the memo does not adequately explain why accumulation remains appropriate after noting the anomalous yield, failed FCF-yield model, concentration, and working-capital weakness.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"the screen’s 17% yield and weak FCF-yield pass are not filing-aligned\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"A\",\n  \"preference_reason\": \"Memo A is more useful for action because it distinguishes genuine filing-supported fundamentals from unreliable screen signals and gives a clearer account of risks that could invalidate ownership. Memo B is well evidenced but its accumulate verdict is less fully justified and its thesis-break criteria are underdeveloped.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 operating cash flow was $674.4 million and PP&E capex was $224.0 million, producing approximately $450.4 million of FCF.\",\n      \"path\": \"filings/bodies/48472f34dcacd0df.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 dividends paid were approximately $76.3 million and FCF covered them approximately 5.9 times.\",\n      \"path\": \"filings/bodies/48472f34dcacd0df.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The screen's 17% yield is inconsistent with filing-based dividend information.\",\n      \"path\": \"snapshots/20261030T073935Z.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The filing-implied dividend yield was approximately 0.2%.\",\n      \"path\": \"filings/bodies/5102fea5f1a3a6b1.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"A direct customer accounted for 19% of consolidated revenue.\",\n      \"path\": \"filings/bodies/17fb649025608502.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 diluted EPS was $3.47 versus $3.32 in FY2024.\",\n      \"path\": \"filings/bodies/48472f34dcacd0df.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The filing cash flow figures support FCF dividend cover well above 1.0 times.\",\n      \"path\": \"filings/bodies/48472f34dcacd0df.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Two customers specified more than 10% of consolidated revenue and one direct customer accounted for 19%.\",\n      \"path\": \"filings/bodies/17fb649025608502.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The Board may reduce or eliminate dividends or repurchases.\",\n      \"path\": \"filings/bodies/17fb649025608502.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Q3 2026 results were driven by AI-related demand and showed record Memory and Integrated Systems Test revenue.\",\n      \"path\": \"filings/bodies/ccaccfc99ae9d5b5.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Accounts receivable increased to $1.11 billion from $786.9 million, consistent with working-capital and FCF-conversion concerns.\",\n      \"path\": \"filings/bodies/ccaccfc99ae9d5b5.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The snapshot showed a 17% yield, $450.4 million filing-aligned FCF, and approximately $799.9 million Yahoo TTM FCF.\",\n      \"path\": \"snapshots/20261030T073935Z.json\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 5,
+          "reason": "Claims are consistently tied to the supplied filings and snapshot, with calculations that reconcile to the cited figures.",
+          "quotes": [
+            {
+              "source": "filings/bodies/48472f34dcacd0df.txt",
+              "quote": "Net cash provided by operating activities 281,638 282,557 674,415 672,176"
+            },
+            {
+              "source": "snapshots/20261030T073935Z.json",
+              "quote": "\"free_cashflow\":450406000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 4,
+          "reason": "It identifies concrete ownership-breaking risks—cyclical demand, customer concentration, and Robotics execution—but does not specify quantitative trigger thresholds.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+              "quote": "decreased or delayed product demand from one or more significant customers; a slowdown or inability in the development, delivery and acceptance of new products; the ability to grow the Robotics business"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Neutral is appropriately cautious given the filing-supported cash generation and dividend cover alongside anomalous screen inputs and open concentration and cyclicality risks.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "FY2025 FCF covers dividends ~5.9×, yet Lynch/PEG and a 17% yield rest on a cyclical EPS spike and a misstated yield"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "The memo provides extensive, mostly accurate source reconciliation, including cash flow, dividends, customer concentration, working capital, and the screen snapshot.",
+          "quotes": [
+            {
+              "source": "filings/bodies/17fb649025608502.txt",
+              "quote": "In 2025, we had two customers who specified greater than 10 % of our consolidated revenues"
+            },
+            {
+              "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+              "quote": "Accounts receivable, net 1,110,798 786,913"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It notes cyclicality and concentration but does not state a concrete condition that would make TER a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "semi cyclicality and customer concentration temper the buy"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is partly supported by cash generation and dividend cover, but the memo does not adequately explain why accumulation remains appropriate after noting the anomalous yield, failed FCF-yield model, concentration, and working-capital weakness.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "the screen’s 17% yield and weak FCF-yield pass are not filing-aligned"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "Memo A is more useful for action because it distinguishes genuine filing-supported fundamentals from unreliable screen signals and gives a clearer account of risks that could invalidate ownership. Memo B is well evidenced but its accumulate verdict is less fully justified and its thesis-break criteria are underdeveloped.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2025 operating cash flow was $674.4 million and PP&E capex was $224.0 million, producing approximately $450.4 million of FCF.",
+        "path": "filings/bodies/48472f34dcacd0df.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 dividends paid were approximately $76.3 million and FCF covered them approximately 5.9 times.",
+        "path": "filings/bodies/48472f34dcacd0df.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The screen's 17% yield is inconsistent with filing-based dividend information.",
+        "path": "snapshots/20261030T073935Z.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The filing-implied dividend yield was approximately 0.2%.",
+        "path": "filings/bodies/5102fea5f1a3a6b1.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "A direct customer accounted for 19% of consolidated revenue.",
+        "path": "filings/bodies/17fb649025608502.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 diluted EPS was $3.47 versus $3.32 in FY2024.",
+        "path": "filings/bodies/48472f34dcacd0df.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The filing cash flow figures support FCF dividend cover well above 1.0 times.",
+        "path": "filings/bodies/48472f34dcacd0df.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Two customers specified more than 10% of consolidated revenue and one direct customer accounted for 19%.",
+        "path": "filings/bodies/17fb649025608502.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The Board may reduce or eliminate dividends or repurchases.",
+        "path": "filings/bodies/17fb649025608502.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Q3 2026 results were driven by AI-related demand and showed record Memory and Integrated Systems Test revenue.",
+        "path": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Accounts receivable increased to $1.11 billion from $786.9 million, consistent with working-capital and FCF-conversion concerns.",
+        "path": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The snapshot showed a 17% yield, $450.4 million filing-aligned FCF, and approximately $799.9 million Yahoo TTM FCF.",
+        "path": "snapshots/20261030T073935Z.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 8,
+    "found": 8,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/48472f34dcacd0df.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "snapshots/20261030T073935Z.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/17fb649025608502.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/ccaccfc99ae9d5b5.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "e47eb7ff509f977e9b3449d96e16e323456759802fe6c91c7e0e5dcfd1736b0a"
+}

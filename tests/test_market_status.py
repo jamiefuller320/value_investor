@@ -27,6 +27,19 @@ from value_investor.storage import write_json
 pytestmark = pytest.mark.usefixtures("board_not_written")
 
 
+@pytest.fixture
+def stub_price_charts(monkeypatch):
+    """publish_dashboard must not hit Yahoo for synthetic AAA.L / BBB.L (hangs CI)."""
+    monkeypatch.setattr(
+        "value_investor.publish.ensure_price_charts",
+        lambda **kwargs: [],
+    )
+    monkeypatch.setattr(
+        "value_investor.publish.copy_charts_to_dashboard",
+        lambda **kwargs: None,
+    )
+
+
 def _write_sample_output(output_dir: Path) -> None:
     signals = pd.DataFrame(
         [
@@ -374,6 +387,7 @@ def test_publish_includes_market_status(tmp_path: Path):
     assert live["ticker_count"] == 2
 
 
+@pytest.mark.usefixtures("stub_price_charts")
 def test_publish_writes_market_status_sidecar(tmp_path: Path):
     output_dir = tmp_path / "output"
     dest_dir = tmp_path / "docs"

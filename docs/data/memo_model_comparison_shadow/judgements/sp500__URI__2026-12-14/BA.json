@@ -1,0 +1,291 @@
+{
+  "slug": "sp500__URI__2026-12-14",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-14",
+  "inputs": {
+    "sha256": "cf3cd24661e4d733ca444e4e38494688a98b5469ef20c3a476efc3a3a981d132",
+    "files": 33,
+    "filing_bodies": 21
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":3,\"reason\":\"Most core filing quotes and 9M calculations are accurate, but the stated screen TTM FCF of $1.71bn conflicts with the supplied snapshot's $892m, and some overlay claims are not evidenced in the supplied files.\",\"quotes\":[{\"source\":\"filings/bodies/a9a545a1fbe0fec9.txt\",\"quote\":\"Net cash provided by operating activities 4,934 3,934\"},{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"free_cashflow_ttm\\\":892000000.0\"}]},\"thesis_break\":{\"score\":3,\"reason\":\"It identifies sub-1.0x statutory cash coverage, leverage and cyclicality as meaningful ownership risks, but does not define a concrete threshold or trigger that would change the verdict to a do-not-own outcome.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"dividend screens pass while statutory OCF−CapEx dividend cover is below 1.0×\"},{\"source\":\"filings/bodies/65d6a6cd66ee9843.txt\",\"quote\":\"the cyclical nature of the industry in which we operate and the industries of our customers, such as those in the construction industry;\"}]},\"verdict_justified\":{\"score\":4,\"reason\":\"The caution verdict and high risk assessment are broadly consistent with the cited cash-coverage shortfall, debt burden and cyclicality, although the unsupported TTM FCF figure weakens the stated confidence.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Research weakens the buy\"},{\"source\":\"filings/bodies/a9a545a1fbe0fec9.txt\",\"quote\":\"Dividends paid ( 371 ) ( 350 )\"}]},\"B\":{\"evidence\":{\"score\":4,\"reason\":\"The cited filing quotations are well grounded and the reconciliation distinguishes SEC figures from Yahoo figures; one important earnings-growth statement is appropriately qualified as not clearly supported, though the memo relies partly on non-filing screen data.\",\"quotes\":[{\"source\":\"filings/bodies/65d6a6cd66ee9843.txt\",\"quote\":\"Total revenues (in millions) $16,099 $15,345 Equipment rental revenue percent of total revenues 86% 85%\"},{\"source\":\"filings/bodies/a9a545a1fbe0fec9.txt\",\"quote\":\"Total revenues 4,893 4,229 13,288 11,891\"}]},\"thesis_break\":{\"score\":2,\"reason\":\"It lists leverage, cyclicality and weak FCF coverage as risks but never states concretely what evidence would make URI a do-not-own name or block entry.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"leverage, cyclical construction demand, and FY2024 filing FCF below dividends offset dividend/FCF-yield model passes.\"},{\"source\":\"filings/bodies/65d6a6cd66ee9843.txt\",\"quote\":\"our significant indebtedness, which totaled $14.2 billion at December 31, 2025 and requires a significant amount of cash for debt service\"}]},\"verdict_justified\":{\"score\":3,\"reason\":\"Accumulate is supported by revenue growth and the supplied buy signal, but the memo does not adequately explain why those positives outweigh sub-1.0x FY2024 filing dividend coverage, rising debt and cyclicality; confidence 0.70 is somewhat strong for that mixed record.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"Verdict: accumulate\"},{\"source\":\"sec_companyfacts.json\",\"quote\":\"\\\"operating_cashflow\\\":{\\\"value\\\":5190000000.0\"}]}}},\"preferred\":\"A\",\"preference_reason\":\"A is preferable because it foregrounds the most decision-relevant downside evidence—statutory cash coverage below dividends, debt and cyclicality—even though its TTM FCF figure should be corrected. B is better organized but its accumulate verdict is less well justified by the mixed evidence and lacks a concrete thesis-break rule.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"9M 2026 statutory operating cash flow was $4.934bn and rental capex was $4.339bn.\",\"path\":\"filings/bodies/a9a545a1fbe0fec9.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"9M 2026 dividends were $371m and statutory OCF minus rental capex minus other equipment purchases was about $315m.\",\"path\":\"filings/bodies/a9a545a1fbe0fec9.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The screen TTM FCF was $1.71bn.\",\"path\":\"screening_snapshot.json\",\"supported\":false},{\"memo\":\"A\",\"claim\":\"Debt was $14.7bn at September 30, 2026.\",\"path\":\"filings/bodies/a9a545a1fbe0fec9.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Debt was $14.2bn at December 31, 2025.\",\"path\":\"filings/bodies/65d6a6cd66ee9843.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The industry and customer base are cyclical, including construction.\",\"path\":\"filings/bodies/65d6a6cd66ee9843.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY2025 revenue was $16.099bn versus $15.345bn in FY2024.\",\"path\":\"filings/bodies/65d6a6cd66ee9843.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY2025 operating cash flow was $5.19bn.\",\"path\":\"sec_companyfacts.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Debt was $14.2bn at December 31, 2025.\",\"path\":\"filings/bodies/65d6a6cd66ee9843.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"URI issued $1.5bn of senior notes due 2033.\",\"path\":\"filings/bodies/1d59bbb21ceac728.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"URI issued $700m of 2029 notes and $800m of 2031 notes in October 2026.\",\"path\":\"filings/bodies/73d73f8c6eb1cb4d.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"TTM FCF in the screen was $892m.\",\"path\":\"screening_snapshot.json\",\"supported\":true}]}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 3,
+          "reason": "Most core filing quotes and 9M calculations are accurate, but the stated screen TTM FCF of $1.71bn conflicts with the supplied snapshot's $892m, and some overlay claims are not evidenced in the supplied files.",
+          "quotes": [
+            {
+              "source": "filings/bodies/a9a545a1fbe0fec9.txt",
+              "quote": "Net cash provided by operating activities 4,934 3,934"
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"free_cashflow_ttm\":892000000.0"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It identifies sub-1.0x statutory cash coverage, leverage and cyclicality as meaningful ownership risks, but does not define a concrete threshold or trigger that would change the verdict to a do-not-own outcome.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "dividend screens pass while statutory OCF−CapEx dividend cover is below 1.0×"
+            },
+            {
+              "source": "filings/bodies/65d6a6cd66ee9843.txt",
+              "quote": "the cyclical nature of the industry in which we operate and the industries of our customers, such as those in the construction industry;"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The caution verdict and high risk assessment are broadly consistent with the cited cash-coverage shortfall, debt burden and cyclicality, although the unsupported TTM FCF figure weakens the stated confidence.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Research weakens the buy"
+            },
+            {
+              "source": "filings/bodies/a9a545a1fbe0fec9.txt",
+              "quote": "Dividends paid ( 371 ) ( 350 )"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "The cited filing quotations are well grounded and the reconciliation distinguishes SEC figures from Yahoo figures; one important earnings-growth statement is appropriately qualified as not clearly supported, though the memo relies partly on non-filing screen data.",
+          "quotes": [
+            {
+              "source": "filings/bodies/65d6a6cd66ee9843.txt",
+              "quote": "Total revenues (in millions) $16,099 $15,345 Equipment rental revenue percent of total revenues 86% 85%"
+            },
+            {
+              "source": "filings/bodies/a9a545a1fbe0fec9.txt",
+              "quote": "Total revenues 4,893 4,229 13,288 11,891"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It lists leverage, cyclicality and weak FCF coverage as risks but never states concretely what evidence would make URI a do-not-own name or block entry.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "leverage, cyclical construction demand, and FY2024 filing FCF below dividends offset dividend/FCF-yield model passes."
+            },
+            {
+              "source": "filings/bodies/65d6a6cd66ee9843.txt",
+              "quote": "our significant indebtedness, which totaled $14.2 billion at December 31, 2025 and requires a significant amount of cash for debt service"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is supported by revenue growth and the supplied buy signal, but the memo does not adequately explain why those positives outweigh sub-1.0x FY2024 filing dividend coverage, rising debt and cyclicality; confidence 0.70 is somewhat strong for that mixed record.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "\"operating_cashflow\":{\"value\":5190000000.0"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "A is preferable because it foregrounds the most decision-relevant downside evidence—statutory cash coverage below dividends, debt and cyclicality—even though its TTM FCF figure should be corrected. B is better organized but its accumulate verdict is less well justified by the mixed evidence and lacks a concrete thesis-break rule.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "9M 2026 statutory operating cash flow was $4.934bn and rental capex was $4.339bn.",
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "9M 2026 dividends were $371m and statutory OCF minus rental capex minus other equipment purchases was about $315m.",
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The screen TTM FCF was $1.71bn.",
+        "path": "screening_snapshot.json",
+        "supported": false
+      },
+      {
+        "memo": "A",
+        "claim": "Debt was $14.7bn at September 30, 2026.",
+        "path": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Debt was $14.2bn at December 31, 2025.",
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The industry and customer base are cyclical, including construction.",
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2025 revenue was $16.099bn versus $15.345bn in FY2024.",
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2025 operating cash flow was $5.19bn.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Debt was $14.2bn at December 31, 2025.",
+        "path": "filings/bodies/65d6a6cd66ee9843.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "URI issued $1.5bn of senior notes due 2033.",
+        "path": "filings/bodies/1d59bbb21ceac728.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "URI issued $700m of 2029 notes and $800m of 2031 notes in October 2026.",
+        "path": "filings/bodies/73d73f8c6eb1cb4d.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "TTM FCF in the screen was $892m.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": true,
+  "json_repair": {
+    "appended": "}",
+    "original_error": "Expecting ',' delimiter: line 1 column 5055 (char 5054)",
+    "relocated": [
+      "scores.A.B -> scores.B",
+      "scores.preferred -> preferred",
+      "scores.preference_reason -> preference_reason",
+      "scores.claims_checked -> claims_checked"
+    ]
+  },
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 12,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/65d6a6cd66ee9843.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/65d6a6cd66ee9843.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/a9a545a1fbe0fec9.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/65d6a6cd66ee9843.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "12843c0b141057ecb98a50c33260cafdf5a14008a7b89fc5677459064bc55a7c"
+}

@@ -11,6 +11,28 @@ DEFAULT_PREFIXES: tuple[str, ...] = ("src/", "tests/")
 DEFAULT_EXCLUDES: tuple[str, ...] = ()
 
 
+def _git_diff_name_only(
+    base_ref: str,
+    head_ref: str,
+    *,
+    merge_base: bool,
+    repo_root: Path | None,
+) -> subprocess.CompletedProcess[str]:
+    cwd = str(repo_root) if repo_root is not None else None
+    if merge_base:
+        spec = f"{base_ref}...{head_ref}"
+        cmd = ["git", "diff", "--name-only", "--diff-filter=ACMRT", spec]
+    else:
+        cmd = ["git", "diff", "--name-only", "--diff-filter=ACMRT", base_ref, head_ref]
+    return subprocess.run(
+        cmd,
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=cwd,
+    )
+
+
 def git_changed_files(
     *,
     base_ref: str,
@@ -18,20 +40,17 @@ def git_changed_files(
     prefixes: tuple[str, ...] = DEFAULT_PREFIXES,
     excludes: tuple[str, ...] = DEFAULT_EXCLUDES,
     repo_root: Path | None = None,
+    merge_base: bool = True,
 ) -> list[Path]:
     """Return added/changed/copied/renamed Python paths under ``prefixes`` in a git range."""
     if base_ref == head_ref:
         return []
-    cwd = str(repo_root) if repo_root is not None else None
-    proc = subprocess.run(
-        ["git", "diff", "--name-only", "--diff-filter=ACMRT", f"{base_ref}...{head_ref}"],
-        check=False,
-        capture_output=True,
-        text=True,
-        cwd=cwd,
-    )
+    proc = _git_diff_name_only(base_ref, head_ref, merge_base=merge_base, repo_root=repo_root)
+    if proc.returncode != 0 and merge_base:
+        # Shallow CI clones may lack history for three-dot / merge-base; compare commits directly.
+        proc = _git_diff_name_only(base_ref, head_ref, merge_base=False, repo_root=repo_root)
     if proc.returncode != 0:
-        raise RuntimeError(proc.stderr.strip() or f"git diff failed for {base_ref}...{head_ref}")
+        raise RuntimeError(proc.stderr.strip() or f"git diff failed for {base_ref} vs {head_ref}")
     paths: list[Path] = []
     for line in proc.stdout.splitlines():
         raw = line.strip()
@@ -116,8 +135,14 @@ def check_changed_python(
     base_ref: str,
     head_ref: str = "HEAD",
     prefixes: tuple[str, ...] = DEFAULT_PREFIXES,
+    merge_base: bool = True,
 ) -> tuple[int, list[str]]:
-    files = git_changed_files(base_ref=base_ref, head_ref=head_ref, prefixes=prefixes)
+    files = git_changed_files(
+        base_ref=base_ref,
+        head_ref=head_ref,
+        prefixes=prefixes,
+        merge_base=merge_base,
+    )
     code, logs = run_ruff_on_files(files)
     return code, logs
 
@@ -134,9 +159,18 @@ def main(argv: list[str] | None = None) -> int:
         default="HEAD",
         help="Git head ref for diff range (default: HEAD)",
     )
+    parser.add_argument(
+        "--no-merge-base",
+        action="store_true",
+        help="Compare base and head commits directly (CI shallow clones); default uses three-dot",
+    )
     args = parser.parse_args(argv)
     try:
-        code, logs = check_changed_python(base_ref=args.base, head_ref=args.head)
+        code, logs = check_changed_python(
+            base_ref=args.base,
+            head_ref=args.head,
+            merge_base=not args.no_merge_base,
+        )
     except RuntimeError as exc:
         print(exc, file=sys.stderr)
         return 2

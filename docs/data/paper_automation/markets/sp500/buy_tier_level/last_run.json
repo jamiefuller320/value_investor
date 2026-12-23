@@ -1,15 +1,48 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-22T10:20:26.873624-05:00",
+    "local_time": "2026-12-23T10:21:44.417030-05:00",
     "trading_day": true,
     "after_settle": true,
-    "market_open_at": "2026-12-22T09:30:00-05:00",
-    "settle_at": "2026-12-22T10:00:00-05:00",
+    "market_open_at": "2026-12-23T09:30:00-05:00",
+    "settle_at": "2026-12-23T10:00:00-05:00",
     "can_act": true,
     "reason": "ok"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "c4868e7e-33a9-4155-8871-cd9e3c1adac0",
+      "fund_id": "890533a6-4030-4ba7-8b6b-724e6b69d77f",
+      "acted_at": "2026-12-23T10:21:44.417030-05:00",
+      "ticker": "FDX",
+      "side": "sell",
+      "sizing_mode": "shares",
+      "shares": 0.027013,
+      "price": 301.16,
+      "gross": 8.14,
+      "cost": 0.01,
+      "net_cash": 8.12,
+      "note": "Automated exit \u2014 left target set",
+      "name": "FedEx Corporation",
+      "avg_cost_at_exit": 301.16,
+      "position_closed": true
+    },
+    {
+      "id": "76298fdd-3c5f-4df6-ac11-dcff7c22c9ab",
+      "fund_id": "890533a6-4030-4ba7-8b6b-724e6b69d77f",
+      "acted_at": "2026-12-23T10:21:44.417030-05:00",
+      "ticker": "REGN",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 0.007898,
+      "price": 1029.9,
+      "gross": 8.13,
+      "cost": 0.01,
+      "net_cash": -8.15,
+      "note": "Automated buy",
+      "name": "Regeneron Pharmaceuticals, Inc."
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -23,8 +56,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 977.82,
-    "cash": 25.25,
+    "nav": 977.79,
+    "cash": 25.22,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -879,32 +912,10 @@
         "price": 167.61
       }
     ],
-    "anticipated_exits": [
-      {
-        "action": "sell",
-        "ticker": "FDX",
-        "name": "FedEx Corporation",
-        "reason": "No longer in the top conviction target set",
-        "shares": 0.027013,
-        "price": 301.16,
-        "value": 8.14
-      }
-    ],
+    "anticipated_exits": [],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [
-      {
-        "action": "buy",
-        "ticker": "REGN",
-        "name": "Regeneron Pharmaceuticals, Inc.",
-        "reason": "New sleeve",
-        "value": 8.15,
-        "price": 1029.9,
-        "target_value": 8.15,
-        "conviction_score": 0.38189999999999996,
-        "signal": "buy"
-      }
-    ],
+    "anticipated_buys": [],
     "anticipated_holds": [
       {
         "action": "hold",
@@ -1648,6 +1659,16 @@
       },
       {
         "action": "hold",
+        "ticker": "REGN",
+        "name": "Regeneron Pharmaceuticals, Inc.",
+        "reason": "Already near equal-weight target",
+        "value": 8.13,
+        "target_value": 8.15,
+        "conviction_score": 0.38189999999999996,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
         "ticker": "EFX",
         "name": "Equifax Inc.",
         "reason": "Already near equal-weight target",
@@ -1659,7 +1680,7 @@
     ],
     "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 120 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 1 buy(s); leave 75 near-target holding(s)."
+    "summary": "Next rebalance would target 120 equal-weight sleeve(s); leave 76 near-target holding(s)."
   },
   "alerts": [
     {
@@ -1693,7 +1714,7 @@
       "mark": 254.72,
       "stop_loss": null,
       "take_profit": null,
-      "timing_signal": "neutral"
+      "timing_signal": "accumulate"
     },
     {
       "ticker": "EXE",
@@ -2364,7 +2385,7 @@
       "mark": 138.4,
       "stop_loss": null,
       "take_profit": null,
-      "timing_signal": "accumulate"
+      "timing_signal": "neutral"
     },
     {
       "ticker": "CMI",
@@ -2518,7 +2539,7 @@
       "mark": 277.76,
       "stop_loss": null,
       "take_profit": null,
-      "timing_signal": "neutral"
+      "timing_signal": "accumulate"
     },
     {
       "ticker": "AOS",
@@ -2972,12 +2993,12 @@
       "timing_signal": "neutral"
     },
     {
-      "ticker": "FDX",
-      "name": "FedEx Corporation",
+      "ticker": "REGN",
+      "name": "Regeneron Pharmaceuticals, Inc.",
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 301.16,
+      "mark": 1029.9,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -2998,7 +3019,7 @@
       "id": "890533a6-4030-4ba7-8b6b-724e6b69d77f",
       "created_at": "2026-09-07T10:31:56.426930+00:00"
     },
-    "cash": 25.25,
+    "cash": 25.22,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
@@ -4311,16 +4332,16 @@
         "take_profit": null,
         "opened_at": "2026-12-21T10:22:30.394464-05:00"
       },
-      "FDX": {
-        "ticker": "FDX",
-        "shares": 0.027013,
-        "avg_cost": 301.16,
-        "name": "FedEx Corporation",
-        "sector": "Industrials",
+      "REGN": {
+        "ticker": "REGN",
+        "shares": 0.007898,
+        "avg_cost": 1029.9,
+        "name": "Regeneron Pharmaceuticals, Inc.",
+        "sector": "Healthcare",
         "currency": "USD",
         "stop_loss": null,
         "take_profit": null,
-        "opened_at": "2026-12-21T10:22:30.394464-05:00"
+        "opened_at": "2026-12-23T10:21:44.417030-05:00"
       }
     },
     "trades": [
@@ -14059,6 +14080,38 @@
         "net_cash": -8.15,
         "note": "Automated buy",
         "name": "FedEx Corporation"
+      },
+      {
+        "id": "c4868e7e-33a9-4155-8871-cd9e3c1adac0",
+        "fund_id": "890533a6-4030-4ba7-8b6b-724e6b69d77f",
+        "acted_at": "2026-12-23T10:21:44.417030-05:00",
+        "ticker": "FDX",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 0.027013,
+        "price": 301.16,
+        "gross": 8.14,
+        "cost": 0.01,
+        "net_cash": 8.12,
+        "note": "Automated exit \u2014 left target set",
+        "name": "FedEx Corporation",
+        "avg_cost_at_exit": 301.16,
+        "position_closed": true
+      },
+      {
+        "id": "76298fdd-3c5f-4df6-ac11-dcff7c22c9ab",
+        "fund_id": "890533a6-4030-4ba7-8b6b-724e6b69d77f",
+        "acted_at": "2026-12-23T10:21:44.417030-05:00",
+        "ticker": "REGN",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.007898,
+        "price": 1029.9,
+        "gross": 8.13,
+        "cost": 0.01,
+        "net_cash": -8.15,
+        "note": "Automated buy",
+        "name": "Regeneron Pharmaceuticals, Inc."
       }
     ],
     "equity_curve": [
@@ -15666,26 +15719,43 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-23T10:21:44.417030-05:00",
+        "portfolio_value": 773.38,
+        "cash": 25.22,
+        "contributed_capital": 1000.0,
+        "positions": 120,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "USD": 0.78541
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-22T10:20:26.873624-05:00",
+    "last_mark_at": "2026-12-23T10:21:44.417030-05:00",
     "rebalance_state": {
-      "exit_streak": {
+      "exit_streak": {},
+      "reentry_cooldown": {
         "FDX": 1
-      },
-      "reentry_cooldown": {}
+      }
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (2 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "sp500",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T15:20:27.119954+00:00",
+    "generated_at": "2026-12-23T15:21:44.768482+00:00",
     "observe_only": true,
-    "open_count": 223,
+    "open_count": 224,
     "closed_count": 25,
     "by_exit_kind": {
       "grace": {
@@ -15784,13 +15854,13 @@
       }
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats.",
-    "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 5
+    "ingested_this_pass": 1,
+    "checkpoints_added_this_pass": 4
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T15:20:27.130354+00:00",
+    "generated_at": "2026-12-23T15:21:44.782533+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -15844,7 +15914,7 @@
     },
     "readiness": {
       "ready_for_probability_analysis": true,
-      "hold_closed_count": 280,
+      "hold_closed_count": 281,
       "swap_closed_count": 14,
       "hold_with_data_quality_count": 372,
       "gaps": [],
@@ -15852,17 +15922,17 @@
     },
     "hold_recovery": {
       "open": {
-        "count": 97,
-        "recovered_to_breakeven": 44,
+        "count": 96,
+        "recovered_to_breakeven": 43,
         "close_reasons": {
-          "open": 97
+          "open": 96
         }
       },
       "closed": {
-        "count": 280,
-        "recovered_to_breakeven": 213,
+        "count": 281,
+        "recovered_to_breakeven": 214,
         "close_reasons": {
-          "sold_while_recovered": 187,
+          "sold_while_recovered": 188,
           "recovered_max_window": 26,
           "underwater_max_window": 10,
           "sold_while_underwater": 57
@@ -15871,9 +15941,9 @@
     },
     "swap_rotation": {
       "open": {
-        "count": 52,
+        "count": 53,
         "verdicts": {
-          "open": 52
+          "open": 53
         }
       },
       "closed": {
@@ -15886,12 +15956,12 @@
     },
     "note": "Closed cohorts reached initial targets; probability strand analysis can begin.",
     "ingested_this_pass": {
-      "hold_episodes": 1,
-      "swap_rotations": 0
+      "hold_episodes": 0,
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 1,
-      "swap_rotations": 3
+      "hold_episodes": 2,
+      "swap_rotations": 2
     }
   },
   "hypothesis_integrity": {
@@ -15899,8 +15969,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-22T15:20:27.146215+00:00",
-    "as_of": "2026-12-22T10:20:26.873624-05:00",
+    "updated_at": "2026-12-23T15:21:44.803928+00:00",
+    "as_of": "2026-12-23T10:21:44.417030-05:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -15915,8 +15985,8 @@
     "holding_count": 120,
     "underwater_count": 50,
     "thesis_status_counts": {
-      "intact": 101,
-      "weakening": 19,
+      "intact": 100,
+      "weakening": 20,
       "broken": 0,
       "insufficient_data": 0
     },
@@ -15939,10 +16009,10 @@
         "risk": 0.0
       },
       "family_fail_rate_non_losers": {
-        "cheapness": 0.0429,
-        "quality": 0.1857,
-        "dividend": 0.2714,
-        "garp": 0.2857,
+        "cheapness": 0.0571,
+        "quality": 0.1714,
+        "dividend": 0.2571,
+        "garp": 0.2714,
         "risk": 0.0
       },
       "selection_feedback_flags": [],
@@ -16208,7 +16278,7 @@
         "mark": 277.76,
         "avg_cost": 345.56,
         "signal": "strong_buy",
-        "timing_signal": "neutral",
+        "timing_signal": "accumulate",
         "conviction_score": 0.8093,
         "data_quality_score": 1.0,
         "passed_families": [
@@ -16827,7 +16897,7 @@
         "mark": 138.4,
         "avg_cost": 157.18,
         "signal": "strong_buy",
-        "timing_signal": "accumulate",
+        "timing_signal": "neutral",
         "conviction_score": 0.8413,
         "data_quality_score": 0.95,
         "passed_families": [
@@ -17159,7 +17229,7 @@
         "mark": 254.72,
         "avg_cost": 282.52,
         "signal": "strong_buy",
-        "timing_signal": "neutral",
+        "timing_signal": "accumulate",
         "conviction_score": 0.7298,
         "data_quality_score": 1.0,
         "passed_families": [
@@ -19356,44 +19426,43 @@
         "broken_reasons": []
       },
       {
-        "ticker": "FDX",
-        "name": "FedEx Corporation",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
+        "ticker": "REGN",
+        "name": "Regeneron Pharmaceuticals, Inc.",
+        "thesis_status": "weakening",
+        "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
         "unrealized_pct": 0.0,
-        "mark": 301.16,
-        "avg_cost": 301.16,
+        "mark": 1029.9,
+        "avg_cost": 1029.9,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.3692,
+        "conviction_score": 0.3819,
         "data_quality_score": 1.0,
         "passed_families": [
-          "cheapness",
+          "quality",
+          "dividend",
+          "garp",
           "risk"
         ],
         "failed_families": [
-          "quality",
-          "dividend",
-          "garp"
+          "cheapness"
         ],
         "research_verdict": "accumulate",
         "reasons": [
+          "cheapness family no longer passes",
           "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 37%"
+          "research accumulate"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
-          "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 37%"
+          "conviction 38%"
         ],
-        "weaken_reasons": [],
+        "weaken_reasons": [
+          "cheapness family no longer passes"
+        ],
         "broken_reasons": []
       },
       {
@@ -20859,27 +20928,27 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T15:20:27.166069+00:00",
+    "generated_at": "2026-12-23T15:21:45.198806+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 280,
+      "closed_total": 281,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 97,
+      "open_with_thesis": 96,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 232,
-          "recovery_rate": 0.7414,
-          "sold_underwater_rate": 0.2155,
-          "mean_peak_unrealized_pct": 0.0412,
-          "mean_trough_unrealized_pct": -0.0658,
+          "closed_count": 233,
+          "recovery_rate": 0.7425,
+          "sold_underwater_rate": 0.2146,
+          "mean_peak_unrealized_pct": 0.041,
+          "mean_trough_unrealized_pct": -0.0655,
           "outcome_labels": {
-            "recovered": 172,
+            "recovered": 173,
             "stayed_underwater": 10,
             "sold_underwater": 50
           }
@@ -20931,7 +21000,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": true,
-      "hold_closed_with_thesis": 280,
+      "hold_closed_with_thesis": 281,
       "swap_sell_legs_with_thesis": 25,
       "gaps": [],
       "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
@@ -20943,15 +21012,15 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-22T15:20:27.214603+00:00",
+    "generated_at": "2026-12-23T15:21:45.317712+00:00",
     "open_count": 26,
-    "closed_count": 222,
+    "closed_count": 223,
     "scored_count": 73,
-    "scored_count_all": 222,
-    "recommit_scored_count": 149,
+    "scored_count_all": 223,
+    "recommit_scored_count": 150,
     "entry_kind_counts": {
       "first_entry": 73,
-      "recommit": 149
+      "recommit": 150
     },
     "any_de_risk_count": 46,
     "winning_cadence_counts": {
@@ -21002,17 +21071,17 @@
       "tracks_target": 2,
       "note": "Cadence ranking is collect-only until both gates clear. Do not promote starter-size or DCA knobs from this overlay alone.",
       "first_entry_scored": 73,
-      "recommit_scored": 149
+      "recommit_scored": 150
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
-    "ingested_this_pass": 0,
+    "ingested_this_pass": 1,
     "marked_this_pass": 26,
-    "closed_this_pass": 0
+    "closed_this_pass": 1
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T10:20:26.873624-05:00",
+    "generated_at": "2026-12-23T10:21:44.417030-05:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -21036,16 +21105,16 @@
       },
       "evidence_validity": "Additive observe store \u2014 does not invalidate prior NAV / decision-review / exit_shadow marks. Those remain valid for what they measured. Do not back-label historical NAV as dual-path sleeve evidence."
     },
-    "open_count": 157,
-    "closed_count": 56,
+    "open_count": 156,
+    "closed_count": 57,
     "open_by_capital_status": {
       "on_book": 120,
-      "off_book": 30,
+      "off_book": 29,
       "never_funded": 7
     },
     "closed_by_capital_status": {
       "on_book": 0,
-      "off_book": 41,
+      "off_book": 42,
       "never_funded": 15
     },
     "readiness": {
@@ -21059,15 +21128,15 @@
     "note": "Observe-only \u2014 does not change paper capital allocation. Stratify sleeve returns by capital_status; do not mix into NAV vs ^FTSE.",
     "ingested_this_pass": {
       "opened": 0,
-      "closed": 0,
-      "tagged_on_book": 0,
-      "tagged_off_book": 0
+      "closed": 1,
+      "tagged_on_book": 1,
+      "tagged_off_book": 1
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T10:20:26.873624-05:00",
+    "generated_at": "2026-12-23T10:21:44.417030-05:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "evidence_heuristic",
@@ -21075,36 +21144,251 @@
     "parent_spec_id": null,
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 0,
-    "card_count": 0,
+    "proposal_count": 2,
+    "card_count": 2,
     "verdict_counts": {
-      "agree": 0,
-      "veto": 0,
+      "agree": 1,
+      "veto": 1,
       "abstain": 0
     },
-    "by_algo_action": {},
+    "by_algo_action": {
+      "sell": {
+        "agree": 0,
+        "veto": 1,
+        "abstain": 0
+      },
+      "buy": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      }
+    },
     "disagree_vs_heuristic_count": 0,
-    "cards": [],
+    "cards": [
+      {
+        "ticker": "FDX",
+        "name": "FedEx Corporation",
+        "algo_action": "sell",
+        "algo_reason": "Automated exit \u2014 left target set",
+        "shadow_verdict": "veto",
+        "reasons": [
+          "Capacity-bump risk: still buyish with insufficient rank drop \u2014 prefer hold over churn sell."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated exit \u2014 left target set"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 121
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 121
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.3692
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-23T10:21:44.417030-05:00",
+        "proposal_id": "buy_tier_level:FDX:sell:2026-12-23T10:21:44.417030-05:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
+      },
+      {
+        "ticker": "REGN",
+        "name": "Regeneron Pharmaceuticals, Inc.",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Buy into buyish target set \u2014 agree with algo selection."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated buy"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 119
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 119
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.38189999999999996
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-23T10:21:44.417030-05:00",
+        "proposal_id": "buy_tier_level:REGN:buy:2026-12-23T10:21:44.417030-05:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
+      }
+    ],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B.",
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-22T10:20:26.873624-05:00",
+      "generated_at": "2026-12-23T10:21:44.417030-05:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "evidence_heuristic",
       "judge_spec_id": "heuristic.v1",
       "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 0,
+      "card_count": 2,
       "verdict_counts": {
-        "agree": 0,
-        "veto": 0,
+        "agree": 1,
+        "veto": 1,
         "abstain": 0
       },
-      "by_algo_action": {},
-      "veto_sell_count": 0,
-      "veto_sell_tickers": [],
+      "by_algo_action": {
+        "sell": {
+          "agree": 0,
+          "veto": 1,
+          "abstain": 0
+        },
+        "buy": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        }
+      },
+      "veto_sell_count": 1,
+      "veto_sell_tickers": [
+        "FDX"
+      ],
       "promotion_gate": {
         "ready_for_hard_veto": false,
         "requires": [
@@ -21118,7 +21402,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
     }
   },
-  "generated_at": "2026-12-22T15:20:27.249243+00:00",
+  "generated_at": "2026-12-23T15:21:45.365965+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

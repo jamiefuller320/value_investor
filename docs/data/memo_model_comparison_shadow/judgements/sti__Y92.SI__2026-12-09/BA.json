@@ -1,0 +1,258 @@
+{
+  "slug": "sti__Y92.SI__2026-12-09",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-09",
+  "inputs": {
+    "sha256": "4754fab9150928d5ef9306ec9175af0804dd39ebbb39ca722a8c94859954a716",
+    "files": 19,
+    "filing_bodies": 7
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most key figures and quotations are supported by the supplied filings, though some Yahoo-derived and calculated claims are less directly documented.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/ir_2c865a5c0a219317.txt\",\n            \"quote\": \"the total sales revenue declined by 2.1% to Baht 333,286 million,  while net profit decreased by 11.7% to Baht 31,153 million.\"\n          },\n          {\n            \"source\": \"filings/bodies/ir_2c865a5c0a219317.txt\",\n            \"quote\": \"Net interest bearing debt to EBITDA ratio* times  3.22  2.92\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It identifies leverage, falling earnings, regulatory risk and unverified cash flow, but does not state concrete thresholds or events that would make the company a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Rationale: Research weakens the buy case\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"RiskTags: regulatory, cyclical, governance, leverage, key_person, competitive\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Caution is directionally consistent with declining sales and profit, higher leverage and unresolved governance concerns, but the memo does not clearly connect those risks to its permitted-entry verdict or confidence.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: caution\"\n          },\n          {\n            \"source\": \"filings/bodies/ir_2c865a5c0a219317.txt\",\n            \"quote\": \"Operating cash flows to operating profit ratio %  114.35  90.68\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 5,\n        \"reason\": \"It accurately quotes the filings, distinguishes filing evidence from screen and Yahoo data, and explicitly treats suppressed quarterly cash flow as unverified.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/ir_2c865a5c0a219317.txt\",\n            \"quote\": \"Operating cash flows to operating profit ratio %  114.35  90.68\"\n          },\n          {\n            \"source\": \"screening_snapshot.json\",\n            \"quote\": \"\\\"ttm_cashflow_suppressed\\\":true,\\\"ttm_cashflow_suppressed_reason\\\":\\\"quarterly_cashflow_empty\\\"\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It flags leverage, cyclical and governance risks and notes that the screen is only partly confirmed, but it does not define a concrete do-not-own trigger.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"so the strong-buy screen is only partly confirmed.\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"RiskTags: leverage, cyclical, governance\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Accumulate is reasonably supported by strong operating-cash conversion, positive interim filing cash flow after capital expenditure and stable dividends, while the memo appropriately reduces confidence for falling profit, leverage and unverified TTM FCF.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: accumulate\"\n          },\n          {\n            \"source\": \"filings/bodies/ir_ed93a9c7a6479a81.txt\",\n            \"quote\": \"Net cash from operating activities 23,046,605      20,756,740\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is more disciplined about separating filing-supported evidence from screen and Yahoo-derived data, explicitly identifies the missing quarterly cash-flow evidence, and better balances positive cash conversion against declining earnings and leverage.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 sales declined 2.1% and net profit declined 11.7% to Baht 31,153 million.\",\n      \"path\": \"filings/bodies/ir_2c865a5c0a219317.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The FY2025 total dividend was Baht 0.62 with a 61.4% payout ratio and was stable year over year.\",\n      \"path\": \"filings/bodies/ir_2c865a5c0a219317.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Net interest-bearing debt to EBITDA increased to 3.22x from 2.92x.\",\n      \"path\": \"filings/bodies/ir_2c865a5c0a219317.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Yahoo TTM FCF is unverified because quarterly cash flow is empty.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The controlling family transferred stakes to the children while Charoen retained decision authority.\",\n      \"path\": \"filings/bodies/a1669946af755415.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY2025 operating cash flows to operating profit were 114.35%.\",\n      \"path\": \"filings/bodies/ir_2c865a5c0a219317.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Six-month operating cash flow was 23,046,605 thousand Baht and PPE purchases were 5,929,668 thousand Baht.\",\n      \"path\": \"filings/bodies/ir_ed93a9c7a6479a81.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Quarterly cash flow is empty, so screen TTM FCF is unverified.\",\n      \"path\": \"financials_annual.json\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most key figures and quotations are supported by the supplied filings, though some Yahoo-derived and calculated claims are less directly documented.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ir_2c865a5c0a219317.txt",
+              "quote": "the total sales revenue declined by 2.1% to Baht 333,286 million,  while net profit decreased by 11.7% to Baht 31,153 million."
+            },
+            {
+              "source": "filings/bodies/ir_2c865a5c0a219317.txt",
+              "quote": "Net interest bearing debt to EBITDA ratio* times  3.22  2.92"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies leverage, falling earnings, regulatory risk and unverified cash flow, but does not state concrete thresholds or events that would make the company a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Rationale: Research weakens the buy case"
+            },
+            {
+              "source": "memo",
+              "quote": "RiskTags: regulatory, cyclical, governance, leverage, key_person, competitive"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Caution is directionally consistent with declining sales and profit, higher leverage and unresolved governance concerns, but the memo does not clearly connect those risks to its permitted-entry verdict or confidence.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: caution"
+            },
+            {
+              "source": "filings/bodies/ir_2c865a5c0a219317.txt",
+              "quote": "Operating cash flows to operating profit ratio %  114.35  90.68"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "It accurately quotes the filings, distinguishes filing evidence from screen and Yahoo data, and explicitly treats suppressed quarterly cash flow as unverified.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ir_2c865a5c0a219317.txt",
+              "quote": "Operating cash flows to operating profit ratio %  114.35  90.68"
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"ttm_cashflow_suppressed\":true,\"ttm_cashflow_suppressed_reason\":\"quarterly_cashflow_empty\""
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It flags leverage, cyclical and governance risks and notes that the screen is only partly confirmed, but it does not define a concrete do-not-own trigger.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "so the strong-buy screen is only partly confirmed."
+            },
+            {
+              "source": "memo",
+              "quote": "RiskTags: leverage, cyclical, governance"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Accumulate is reasonably supported by strong operating-cash conversion, positive interim filing cash flow after capital expenditure and stable dividends, while the memo appropriately reduces confidence for falling profit, leverage and unverified TTM FCF.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "filings/bodies/ir_ed93a9c7a6479a81.txt",
+              "quote": "Net cash from operating activities 23,046,605      20,756,740"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is more disciplined about separating filing-supported evidence from screen and Yahoo-derived data, explicitly identifies the missing quarterly cash-flow evidence, and better balances positive cash conversion against declining earnings and leverage.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2025 sales declined 2.1% and net profit declined 11.7% to Baht 31,153 million.",
+        "path": "filings/bodies/ir_2c865a5c0a219317.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The FY2025 total dividend was Baht 0.62 with a 61.4% payout ratio and was stable year over year.",
+        "path": "filings/bodies/ir_2c865a5c0a219317.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Net interest-bearing debt to EBITDA increased to 3.22x from 2.92x.",
+        "path": "filings/bodies/ir_2c865a5c0a219317.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Yahoo TTM FCF is unverified because quarterly cash flow is empty.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The controlling family transferred stakes to the children while Charoen retained decision authority.",
+        "path": "filings/bodies/a1669946af755415.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2025 operating cash flows to operating profit were 114.35%.",
+        "path": "filings/bodies/ir_2c865a5c0a219317.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Six-month operating cash flow was 23,046,605 thousand Baht and PPE purchases were 5,929,668 thousand Baht.",
+        "path": "filings/bodies/ir_ed93a9c7a6479a81.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Quarterly cash flow is empty, so screen TTM FCF is unverified.",
+        "path": "financials_annual.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 11,
+    "found_rate": 0.917,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/ir_2c865a5c0a219317.txt",
+        "resolves": true,
+        "found": false
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/ir_2c865a5c0a219317.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/ir_2c865a5c0a219317.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/ir_2c865a5c0a219317.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/ir_ed93a9c7a6479a81.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "d42d486e9bb54d0f2fffaf7692187ad7baaf019be510867c1c2812237499beec"
+}

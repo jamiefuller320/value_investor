@@ -93,6 +93,18 @@ def main(argv: list[str] | None = None) -> int:
     review_p.add_argument("--store-path", type=Path, default=None)
     review_p.set_defaults(func=_cmd_ingest_post_run_review)
 
+    overnight_p = sub.add_parser(
+        "overnight-review",
+        parents=[common],
+        help="02:45 rectification pass: verify T0, snapshot, T0/T1/T2 actions, patch ops_status",
+    )
+    overnight_p.add_argument(
+        "--observe-only",
+        action="store_true",
+        help="Build snapshot/digest only (no reruns or engineering drafts)",
+    )
+    overnight_p.set_defaults(func=_cmd_overnight_review)
+
     args = parser.parse_args(argv)
     return int(args.func(args))
 
@@ -213,6 +225,46 @@ def _cmd_ingest_post_run_review(args: argparse.Namespace) -> int:
             print(f"  authorised already rememoed: {', '.join(str(name) for name in names)}")
         if report.get("apply_result"):
             print(f"  applied: {report['apply_result'].get('detail')}")
+    return 0
+
+
+def _cmd_overnight_review(args: argparse.Namespace) -> int:
+    from value_investor.overnight_auto_review import (
+        run_overnight_auto_review,
+        run_overnight_review_pass,
+    )
+
+    if args.observe_only:
+        _, digest, finding = run_overnight_auto_review(
+            data_dir=args.status_path.parent,
+            apply_actions=False,
+        )
+        if args.json:
+            print(json.dumps({"finding": finding.to_dict(), "digest": digest}, indent=2))
+        else:
+            print(f"Overnight review (observe): {finding.severity} {finding.summary}")
+        return 0
+
+    snapshot, digest, finding, verified = run_overnight_review_pass(
+        data_dir=args.status_path.parent,
+        status_path=args.status_path,
+    )
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "finding": finding.to_dict(),
+                    "mode": snapshot.get("mode"),
+                    "verified_t0": verified,
+                    "digest_local_date": digest.get("local_date"),
+                },
+                indent=2,
+            )
+        )
+    else:
+        print(f"Overnight review: {finding.severity} — {finding.summary}")
+        if verified:
+            print(f"  T0 verified rows: {len(verified)}")
     return 0
 
 

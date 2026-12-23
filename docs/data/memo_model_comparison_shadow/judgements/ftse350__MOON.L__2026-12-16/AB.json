@@ -1,0 +1,307 @@
+{
+  "slug": "ftse350__MOON.L__2026-12-16",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-16",
+  "inputs": {
+    "sha256": "2dd0d6f0a843bd9e1b7aff97441b84c51b34235d5ca998eb55b96d4574f4b93f",
+    "files": 99,
+    "filing_bodies": 79,
+    "restored_from": "b02681e09f85b7f3e10f1bf1d718426903fd9256"
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Well grounded in the cited filings, with accurate core figures; however, some conclusions about liquidity and dividend-model failures are more interpretive than the filing evidence.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/7f738da9b3cc320e.txt\",\n            \"quote\": \"Free Cash Flow (FCF) (£m) 1 73.5 66.1 11.2%\"\n          },\n          {\n            \"source\": \"filings/bodies/52956d14bf54c04e.txt\",\n            \"quote\": \"Free Cash Flow for the last twelve months ended 31 October 2026 was £76.3m\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It identifies liquidity, leverage and accounting risks but does not state a concrete threshold or observable condition that would make MOON.L a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"statutory vs adjusted EPS growth divergence and net-current-liability liquidity limit full confirmation of the buy screen.\"\n          },\n          {\n            \"source\": \"filings/bodies/7f738da9b3cc320e.txt\",\n            \"quote\": \"these positions do not reflect underlying liquidity concerns.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is consistent with the supplied screen's buy and timing signals, but confidence of 0.70 is somewhat high given that only 4 of 22 models pass and Financial Health fails.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: accumulate\"\n          },\n          {\n            \"source\": \"screening_snapshot.json\",\n            \"quote\": \"failed_models\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Broad and generally accurate evidence coverage, including the AGM reversal, H1 trading data, leverage and screen divergences; the interim dividend's specific cover is inferred rather than directly shown in the cited filing.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/52956d14bf54c04e.txt\",\n            \"quote\": \"Group revenue grew 4.4%, with Moonpig up 6.1%, Greetz up 2.2% in constant currency and Experiences down 7.3%.\"\n          },\n          {\n            \"source\": \"filings/bodies/52bd7244025f954a.txt\",\n            \"quote\": \"We expect revenue at Experiences to move into year-on-year growth during the second half of the financial year.\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It presents clearer downside mechanisms than A, especially demand weakness and the Experiences revision, but still does not define an explicit do-not-own trigger.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Experiences H2 cut versus the AGM\"\n          },\n          {\n            \"source\": \"filings/bodies/52956d14bf54c04e.txt\",\n            \"quote\": \"second half revenue is now expected to be below the prior year\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Neutral and 0.64 confidence appropriately reflect strong cash generation and dividend support alongside unresolved growth-basis, leverage, liquidity and Experiences risks.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: neutral\"\n          },\n          {\n            \"source\": \"filings/bodies/52956d14bf54c04e.txt\",\n            \"quote\": \"As expected, net leverage increased to 1.29x at 31 October 2026\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is more appropriately cautious, distinguishes the AGM outlook from the later H1 update, and explains why the attractive cash and dividend evidence does not fully resolve the growth, leverage and liquidity concerns.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 free cash flow was £73.5m.\",\n      \"path\": \"filings/bodies/7f738da9b3cc320e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"H1 LTM free cash flow was £76.3m.\",\n      \"path\": \"filings/bodies/52956d14bf54c04e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 adjusted EPS growth was 19.5%.\",\n      \"path\": \"filings/bodies/7f738da9b3cc320e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The Group reported net current liabilities of £86.604m.\",\n      \"path\": \"filings/bodies/7f738da9b3cc320e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Net leverage increased to 1.29x at 31 October 2026.\",\n      \"path\": \"filings/bodies/52956d14bf54c04e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY27 outlook was unchanged at the AGM.\",\n      \"path\": \"filings/bodies/52bd7244025f954a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Experiences second-half revenue was expected to be below the prior year.\",\n      \"path\": \"filings/bodies/52956d14bf54c04e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The interim dividend was raised to 1.56p.\",\n      \"path\": \"filings/bodies/2840e7350cd831fd.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"H1 revenue grew 4.4%.\",\n      \"path\": \"filings/bodies/52956d14bf54c04e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Experiences H2 was revised from the AGM expectation of year-on-year growth to below prior-year revenue.\",\n      \"path\": \"filings/bodies/52bd7244025f954a.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The screen adjusted EPS growth was 29.3% versus filing adjusted EPS growth of 19.5%.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Net leverage was 1.29x at 31 October 2026.\",\n      \"path\": \"filings/bodies/52956d14bf54c04e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The interim dividend was raised and there was no dividend cut.\",\n      \"path\": \"filings/bodies/52956d14bf54c04e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Financial Health failed because of leverage and weak liquidity.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The filing explains negative equity as largely driven by the merger reserve.\",\n      \"path\": \"filings/bodies/7f738da9b3cc320e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"UK consumers were choosing more carefully where and when to spend.\",\n      \"path\": \"filings/bodies/52956d14bf54c04e.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Well grounded in the cited filings, with accurate core figures; however, some conclusions about liquidity and dividend-model failures are more interpretive than the filing evidence.",
+          "quotes": [
+            {
+              "source": "filings/bodies/7f738da9b3cc320e.txt",
+              "quote": "Free Cash Flow (FCF) (£m) 1 73.5 66.1 11.2%"
+            },
+            {
+              "source": "filings/bodies/52956d14bf54c04e.txt",
+              "quote": "Free Cash Flow for the last twelve months ended 31 October 2026 was £76.3m"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies liquidity, leverage and accounting risks but does not state a concrete threshold or observable condition that would make MOON.L a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "statutory vs adjusted EPS growth divergence and net-current-liability liquidity limit full confirmation of the buy screen."
+            },
+            {
+              "source": "filings/bodies/7f738da9b3cc320e.txt",
+              "quote": "these positions do not reflect underlying liquidity concerns."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is consistent with the supplied screen's buy and timing signals, but confidence of 0.70 is somewhat high given that only 4 of 22 models pass and Financial Health fails.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "failed_models"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "Broad and generally accurate evidence coverage, including the AGM reversal, H1 trading data, leverage and screen divergences; the interim dividend's specific cover is inferred rather than directly shown in the cited filing.",
+          "quotes": [
+            {
+              "source": "filings/bodies/52956d14bf54c04e.txt",
+              "quote": "Group revenue grew 4.4%, with Moonpig up 6.1%, Greetz up 2.2% in constant currency and Experiences down 7.3%."
+            },
+            {
+              "source": "filings/bodies/52bd7244025f954a.txt",
+              "quote": "We expect revenue at Experiences to move into year-on-year growth during the second half of the financial year."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It presents clearer downside mechanisms than A, especially demand weakness and the Experiences revision, but still does not define an explicit do-not-own trigger.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Experiences H2 cut versus the AGM"
+            },
+            {
+              "source": "filings/bodies/52956d14bf54c04e.txt",
+              "quote": "second half revenue is now expected to be below the prior year"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Neutral and 0.64 confidence appropriately reflect strong cash generation and dividend support alongside unresolved growth-basis, leverage, liquidity and Experiences risks.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: neutral"
+            },
+            {
+              "source": "filings/bodies/52956d14bf54c04e.txt",
+              "quote": "As expected, net leverage increased to 1.29x at 31 October 2026"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is more appropriately cautious, distinguishes the AGM outlook from the later H1 update, and explains why the attractive cash and dividend evidence does not fully resolve the growth, leverage and liquidity concerns.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 free cash flow was £73.5m.",
+        "path": "filings/bodies/7f738da9b3cc320e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "H1 LTM free cash flow was £76.3m.",
+        "path": "filings/bodies/52956d14bf54c04e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY26 adjusted EPS growth was 19.5%.",
+        "path": "filings/bodies/7f738da9b3cc320e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The Group reported net current liabilities of £86.604m.",
+        "path": "filings/bodies/7f738da9b3cc320e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Net leverage increased to 1.29x at 31 October 2026.",
+        "path": "filings/bodies/52956d14bf54c04e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY27 outlook was unchanged at the AGM.",
+        "path": "filings/bodies/52bd7244025f954a.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Experiences second-half revenue was expected to be below the prior year.",
+        "path": "filings/bodies/52956d14bf54c04e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The interim dividend was raised to 1.56p.",
+        "path": "filings/bodies/2840e7350cd831fd.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "H1 revenue grew 4.4%.",
+        "path": "filings/bodies/52956d14bf54c04e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Experiences H2 was revised from the AGM expectation of year-on-year growth to below prior-year revenue.",
+        "path": "filings/bodies/52bd7244025f954a.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The screen adjusted EPS growth was 29.3% versus filing adjusted EPS growth of 19.5%.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Net leverage was 1.29x at 31 October 2026.",
+        "path": "filings/bodies/52956d14bf54c04e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The interim dividend was raised and there was no dividend cut.",
+        "path": "filings/bodies/52956d14bf54c04e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Financial Health failed because of leverage and weak liquidity.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The filing explains negative equity as largely driven by the merger reserve.",
+        "path": "filings/bodies/7f738da9b3cc320e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "UK consumers were choosing more carefully where and when to spend.",
+        "path": "filings/bodies/52956d14bf54c04e.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 12,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/7f738da9b3cc320e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/52956d14bf54c04e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/7f738da9b3cc320e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/52956d14bf54c04e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/52bd7244025f954a.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/52956d14bf54c04e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/52956d14bf54c04e.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "c20cc0e3c45f478faa470061bd847cdedb780686e3ce18e43a5f676deebb67e7"
+}

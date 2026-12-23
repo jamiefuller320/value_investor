@@ -7092,6 +7092,12 @@ def check_scheduled_push_race_exhaustion(
     ]
 
 
+def check_overnight_auto_review(data_dir: Path | None = None) -> list[OpsFinding]:
+    from value_investor.overnight_auto_review import check_overnight_auto_review as _check
+
+    return _check(data_dir=Path(data_dir or "docs/data"))
+
+
 def check_data_self_heal() -> list[OpsFinding]:
     """Loop health. Warns when a signature needs a human. Never auto-fixes itself."""
     from value_investor.data_self_heal import health_findings
@@ -7205,6 +7211,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_lifecycle_maturity_trajectory))
     findings.extend(_guarded_check(check_ui_state_reconciliation))
     findings.extend(_guarded_check(check_gha_failure_triage))
+    findings.extend(_guarded_check(check_overnight_auto_review))
     findings.extend(_guarded_check(check_data_self_heal))
     findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
     findings.extend(_guarded_check(check_scheduled_push_race_exhaustion, repo=repo, token=token))
@@ -7638,6 +7645,21 @@ def run_ops_monitor(
             )
     except Exception:  # noqa: BLE001 — family loop must not drop the ops report
         logger.exception("finding family loop failed")
+
+    try:
+        from value_investor.overnight_auto_review import FINDING_TITLE, run_overnight_auto_review
+
+        _, _, overnight_finding = run_overnight_auto_review(
+            data_dir=status_path.parent,
+            repo=repo,
+            token=token,
+            findings=findings,
+            apply_actions=False,
+        )
+        findings = [row for row in findings if row.title != FINDING_TITLE]
+        findings.append(overnight_finding)
+    except Exception:  # noqa: BLE001 — digest must not fail the monitor
+        logger.exception("overnight auto-review refresh failed")
 
     report = OpsMonitorReport(
         run_at=run_at,

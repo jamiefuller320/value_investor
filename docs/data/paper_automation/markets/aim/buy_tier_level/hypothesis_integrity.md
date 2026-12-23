@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-22T14:18:30.238004+00:00
+Track: `buy_tier_level` · updated 2026-12-23T14:18:28.819635+00:00
 
 ## Portfolio loser feedback
 
@@ -39,7 +39,7 @@ Track: `buy_tier_level` · updated 2026-12-22T14:18:30.238004+00:00
 - cheapness family still passes
 
 ### CAM.L — weakening / watch_review (-10.4%)
-- research verdict caution
+- research verdict neutral
 - still buy
 - cheapness family still passes
 
@@ -109,9 +109,10 @@ Track: `buy_tier_level` · updated 2026-12-22T14:18:30.238004+00:00
 - conviction 62%
 
 ### KETL.L — weakening / watch_review (+2.5%)
-- conviction 29% below intact floor
+- research verdict neutral
+- conviction 24% below intact floor
 - still buy
-- research accumulate
+- cheapness family still passes
 
 ### CRW.L — weakening / watch_review (+7.8%)
 - research verdict caution

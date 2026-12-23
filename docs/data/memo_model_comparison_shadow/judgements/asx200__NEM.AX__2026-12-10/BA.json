@@ -1,0 +1,290 @@
+{
+  "slug": "asx200__NEM.AX__2026-12-10",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-10",
+  "inputs": {
+    "sha256": "f028aeb05edd8a7cef1b5c05da461293ca5105584c9006c8cd233b79c9a0b7dc",
+    "files": 48,
+    "filing_bodies": 28
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":4,\"reason\":\"Most figures are directly supported by the cited filings and snapshot, though the dividend and Yahoo-column descriptions are somewhat imprecise.\",\"quotes\":[{\"source\":\"filings/bodies/3e1cab23abda9817.txt\",\"quote\":\"Free cash flow ($M) (7) $ 1,205 $ 1,710 $ 1,571 $ 2,813 $ 7,299 $ 3,144 $ 2,205 $ 1,912 $ 7,261\"},{\"source\":\"filings/bodies/23f87274224e9164.txt\",\"quote\":\"Net debt (cash) (1) $ (3,411) $ (2,058)\"}]},\"thesis_break\":{\"score\":1,\"reason\":\"It lists risks but does not state a concrete condition that would make NEM.AX a do-not-own name.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"RiskTags: cyclical, key_person, regulatory\"},{\"source\":\"memo\",\"quote\":\"Verdict: accumulate\"}]},\"verdict_justified\":{\"score\":3,\"reason\":\"The cash-flow and balance-sheet evidence supports accumulation, but the 0-model-family result and cyclical risks are not reconciled with a 0.70 confidence or a concrete downside decision rule.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"the snapshot passes zero model families\"},{\"source\":\"sources/screening_snapshot.json\",\"quote\":\"\\\"models_passed\\\":0,\\\"model_count\\\":0,\\\"signal\\\":\\\"buy\\\"\"}]}},\"B\":{\"evidence\":{\"score\":5,\"reason\":\"It carefully reconciles FY2025, YTD 2026, and TTM cash flow figures, and its cited filing quotations match the supplied sources.\",\"quotes\":[{\"source\":\"filings/bodies/ir_aefc32585a60931f.txt\",\"quote\":\"Net cash provided by (used in) operating activities of continuing operations $ 10,334 $ 6,318 $ 2,754 Free cash flow (2) $ 7,299 $ 2,916 $ 88\"},{\"source\":\"filings/bodies/9cb6fa09df434d3c.txt\",\"quote\":\"generated $1.9 billion of free cash flow. Since our last earnings call, we have returned $1.9 billion to shareholders through quarterly\"}]},\"thesis_break\":{\"score\":3,\"reason\":\"It identifies a concrete adverse condition—an extended commodity-price decline—but does not explicitly convert that condition into a do-not-own trigger or threshold.\",\"quotes\":[{\"source\":\"filings/bodies/ir_aefc32585a60931f.txt\",\"quote\":\"A substantial or extended decline in gold, copper, silver, lead or zinc prices would have a material adverse effect on us.\"},{\"source\":\"memo\",\"quote\":\"gold-price cyclicality remains.\"}]},\"verdict_justified\":{\"score\":4,\"reason\":\"The verdict and confidence are better supported than A because it explains the FCF-period mismatch, overlay status, dividend framework, liquidity, and known cash outflow; confidence remains somewhat aggressive given zero passed model families and commodity dependence.\",\"quotes\":[{\"source\":\"sources/screening_snapshot.json\",\"quote\":\"\\\"families_passed\\\":0,\\\"passed_families\\\":null,\\\"family_count\\\":5\"},{\"source\":\"filings/bodies/9cb6fa09df434d3c.txt\",\"quote\":\"before the planned payment of $1.95 billion to Barrick under the terms of the amended NGM agreement, which is expected to be paid in the fourth quarter.\"}]}},\"preferred\":\"B\",\"preference_reason\":\"B is more rigorous and decision-useful: it reconciles the FY2025 versus TTM FCF figures, explicitly reports the failed model-family overlays, and incorporates the pending $1.95 billion payment while retaining a supported accumulate verdict.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"FY2025 free cash flow was $7.299 billion and nine-month 2026 free cash flow was $7.261 billion.\",\"path\":\"filings/bodies/3e1cab23abda9817.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Q3 2026 free cash flow was $1.9 billion.\",\"path\":\"filings/bodies/9cb6fa09df434d3c.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Newmont had a $3.2 billion net cash position at Q3 2026.\",\"path\":\"filings/bodies/9cb6fa09df434d3c.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"June 2026 net debt was negative $3.411 billion.\",\"path\":\"filings/bodies/23f87274224e9164.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The June 2026 dividend was $0.26 per share.\",\"path\":\"filings/bodies/23f87274224e9164.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The screening snapshot passed zero model families.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"FY2025 FCF was $7.299 billion and operating cash flow was $10.334 billion.\",\"path\":\"filings/bodies/ir_aefc32585a60931f.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Yahoo TTM FCF was $10.074 billion and is later-period data.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"YTD 2026 FCF plus Q4 2025 FCF equals $10.074 billion.\",\"path\":\"filings/bodies/9cb6fa09df434d3c.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Dividend-family overlays did not pass and coverage fields were null.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The interim dividend-cut flag was false.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"A $1.95 billion Barrick payment was expected in Q4 2026.\",\"path\":\"filings/bodies/9cb6fa09df434d3c.txt\",\"supported\":true}]}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most figures are directly supported by the cited filings and snapshot, though the dividend and Yahoo-column descriptions are somewhat imprecise.",
+          "quotes": [
+            {
+              "source": "filings/bodies/3e1cab23abda9817.txt",
+              "quote": "Free cash flow ($M) (7) $ 1,205 $ 1,710 $ 1,571 $ 2,813 $ 7,299 $ 3,144 $ 2,205 $ 1,912 $ 7,261"
+            },
+            {
+              "source": "filings/bodies/23f87274224e9164.txt",
+              "quote": "Net debt (cash) (1) $ (3,411) $ (2,058)"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 1,
+          "reason": "It lists risks but does not state a concrete condition that would make NEM.AX a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "RiskTags: cyclical, key_person, regulatory"
+            },
+            {
+              "source": "memo",
+              "quote": "Verdict: accumulate"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "The cash-flow and balance-sheet evidence supports accumulation, but the 0-model-family result and cyclical risks are not reconciled with a 0.70 confidence or a concrete downside decision rule.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "the snapshot passes zero model families"
+            },
+            {
+              "source": "sources/screening_snapshot.json",
+              "quote": "\"models_passed\":0,\"model_count\":0,\"signal\":\"buy\""
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 5,
+          "reason": "It carefully reconciles FY2025, YTD 2026, and TTM cash flow figures, and its cited filing quotations match the supplied sources.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ir_aefc32585a60931f.txt",
+              "quote": "Net cash provided by (used in) operating activities of continuing operations $ 10,334 $ 6,318 $ 2,754 Free cash flow (2) $ 7,299 $ 2,916 $ 88"
+            },
+            {
+              "source": "filings/bodies/9cb6fa09df434d3c.txt",
+              "quote": "generated $1.9 billion of free cash flow. Since our last earnings call, we have returned $1.9 billion to shareholders through quarterly"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It identifies a concrete adverse condition—an extended commodity-price decline—but does not explicitly convert that condition into a do-not-own trigger or threshold.",
+          "quotes": [
+            {
+              "source": "filings/bodies/ir_aefc32585a60931f.txt",
+              "quote": "A substantial or extended decline in gold, copper, silver, lead or zinc prices would have a material adverse effect on us."
+            },
+            {
+              "source": "memo",
+              "quote": "gold-price cyclicality remains."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The verdict and confidence are better supported than A because it explains the FCF-period mismatch, overlay status, dividend framework, liquidity, and known cash outflow; confidence remains somewhat aggressive given zero passed model families and commodity dependence.",
+          "quotes": [
+            {
+              "source": "sources/screening_snapshot.json",
+              "quote": "\"families_passed\":0,\"passed_families\":null,\"family_count\":5"
+            },
+            {
+              "source": "filings/bodies/9cb6fa09df434d3c.txt",
+              "quote": "before the planned payment of $1.95 billion to Barrick under the terms of the amended NGM agreement, which is expected to be paid in the fourth quarter."
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is more rigorous and decision-useful: it reconciles the FY2025 versus TTM FCF figures, explicitly reports the failed model-family overlays, and incorporates the pending $1.95 billion payment while retaining a supported accumulate verdict.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2025 free cash flow was $7.299 billion and nine-month 2026 free cash flow was $7.261 billion.",
+        "path": "filings/bodies/3e1cab23abda9817.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Q3 2026 free cash flow was $1.9 billion.",
+        "path": "filings/bodies/9cb6fa09df434d3c.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Newmont had a $3.2 billion net cash position at Q3 2026.",
+        "path": "filings/bodies/9cb6fa09df434d3c.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "June 2026 net debt was negative $3.411 billion.",
+        "path": "filings/bodies/23f87274224e9164.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The June 2026 dividend was $0.26 per share.",
+        "path": "filings/bodies/23f87274224e9164.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The screening snapshot passed zero model families.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY2025 FCF was $7.299 billion and operating cash flow was $10.334 billion.",
+        "path": "filings/bodies/ir_aefc32585a60931f.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Yahoo TTM FCF was $10.074 billion and is later-period data.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "YTD 2026 FCF plus Q4 2025 FCF equals $10.074 billion.",
+        "path": "filings/bodies/9cb6fa09df434d3c.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Dividend-family overlays did not pass and coverage fields were null.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The interim dividend-cut flag was false.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "A $1.95 billion Barrick payment was expected in Q4 2026.",
+        "path": "filings/bodies/9cb6fa09df434d3c.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": true,
+  "json_repair": {
+    "appended": "}",
+    "original_error": "Expecting ',' delimiter: line 1 column 4815 (char 4814)",
+    "relocated": [
+      "scores.preferred -> preferred",
+      "scores.preference_reason -> preference_reason",
+      "scores.claims_checked -> claims_checked"
+    ]
+  },
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 10,
+    "found_rate": 0.833,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/3e1cab23abda9817.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/23f87274224e9164.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "sources/screening_snapshot.json",
+        "resolves": false,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/ir_aefc32585a60931f.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/9cb6fa09df434d3c.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/ir_aefc32585a60931f.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "sources/screening_snapshot.json",
+        "resolves": false,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/9cb6fa09df434d3c.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "8cc792affbe61eaacd54da4627ef0c84c169fb19a91a17c8397b08919ac15c5d"
+}

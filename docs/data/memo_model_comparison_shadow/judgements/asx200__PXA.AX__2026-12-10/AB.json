@@ -1,0 +1,249 @@
+{
+  "slug": "asx200__PXA.AX__2026-12-10",
+  "order": "AB",
+  "shown_as": {
+    "A": "A",
+    "B": "B"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-10",
+  "inputs": {
+    "sha256": "7dd4c932d410ce85d539e792c3a5c1c7d325d4dab9fceb6dbb02a03c7d6dfa72",
+    "files": 71,
+    "filing_bodies": 28
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most material figures and risks are directly supported by the cited filings, though the dividend conclusion is broader than the quoted evidence.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/22659b521d9e2a2e.txt\",\n            \"quote\": \"Free cashflow $93.5m $67.2m 39%\"\n          },\n          {\n            \"source\": \"filings/bodies/96a4d64881e5678c.txt\",\n            \"quote\": \"Total transaction volumes processed by the PEXA Exchange were 934k in 1Q27, a decrease of (11.5%) from the prior comparative period\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It identifies regulatory, volume and guidance risks, but does not state a sufficiently concrete trigger that would make the stock do-not-own.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"IPART pricing uncertainty, softer 1Q27 volumes and lowered FY27 guidance weaken the quantitative buy case.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Caution is consistent with the cited regulatory and operating deterioration, and the medium risk and 0.64 confidence are reasonably calibrated, although the memo does not fully quantify the valuation impact.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/de6fb35a53033909.txt\",\n            \"quote\": \"proposed a 20% reduction in PEXA’s regulated revenue through reducing critical aspects of PEXA’s pricing\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"It provides broader and generally well-supported coverage, including the filing caveat that the final IPART report was not yet available; however, it incorrectly labels $26.3m as FY26 core NPAT when the cited filing says Group NPAT.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/22659b521d9e2a2e.txt\",\n            \"quote\": \"Group NPAT $26.3m $5m to $20m\"\n          },\n          {\n            \"source\": \"filings/bodies/96a4d64881e5678c.txt\",\n            \"quote\": \"PEXA awaits the NSW Government’s release of the final report.\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It names several concrete adverse developments but still does not explicitly define the condition under which the strategy should not own the name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"IPART’s unresolved 20% fee cut, 1Q27 volume declines and FY27 core NPAT guided at ($6m)–$6m sit outside the trailing screen.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"The caution verdict and relatively high risk are supported by the volume shock, sharply reduced guidance and unresolved regulatory outcome; confidence is plausible but the memo contains one earnings-label error.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/96a4d64881e5678c.txt\",\n            \"quote\": \"Group Core NPAT continuing operations ($6m)-$6m\"\n          },\n          {\n            \"source\": \"filings/bodies/96a4d64881e5678c.txt\",\n            \"quote\": \"In October 2026, transfer volumes were 26% lower than the PCP, whilst remortgage volumes were broadly flat.\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is preferable because it checks more operating and regulatory facts, distinguishes the unavailable final IPART outcome, and more clearly explains why the trailing screen may be stale, despite its incorrect description of FY26 Group NPAT as core NPAT.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 free cash flow was $93.5m versus $67.2m in FY25.\",\n      \"path\": \"filings/bodies/22659b521d9e2a2e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"IPART proposed a 20% cut to regulated revenue from FY28 with CPI increases thereafter.\",\n      \"path\": \"filings/bodies/22659b521d9e2a2e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"1Q27 transaction volumes fell 11.5% to 934k.\",\n      \"path\": \"filings/bodies/96a4d64881e5678c.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY27 core NPAT guidance was reduced to ($6m)-$6m.\",\n      \"path\": \"filings/bodies/96a4d64881e5678c.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"No interim dividend was declared for the six months ended 31 December 2025.\",\n      \"path\": \"filings/bodies/ir_3b071095645c7011.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The supplied screen reports FY26 free cash flow of $90.4m and suppresses TTM cash flow because quarterly cash flow is empty.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The final IPART report had been submitted but awaited NSW Government release.\",\n      \"path\": \"filings/bodies/96a4d64881e5678c.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Transfer volumes were 26% below PCP in October 2026.\",\n      \"path\": \"filings/bodies/96a4d64881e5678c.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY27 Group Core NPAT guidance was ($6m)-$6m.\",\n      \"path\": \"filings/bodies/96a4d64881e5678c.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 core NPAT was $26.3m.\",\n      \"path\": \"filings/bodies/22659b521d9e2a2e.txt\",\n      \"supported\": false\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 international EBITDA was a loss of $41.1m and operating cash outflow was $57.6m.\",\n      \"path\": \"filings/bodies/22659b521d9e2a2e.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Management said an IPART-scale revenue reduction would require significant cost-base changes.\",\n      \"path\": \"filings/bodies/de6fb35a53033909.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most material figures and risks are directly supported by the cited filings, though the dividend conclusion is broader than the quoted evidence.",
+          "quotes": [
+            {
+              "source": "filings/bodies/22659b521d9e2a2e.txt",
+              "quote": "Free cashflow $93.5m $67.2m 39%"
+            },
+            {
+              "source": "filings/bodies/96a4d64881e5678c.txt",
+              "quote": "Total transaction volumes processed by the PEXA Exchange were 934k in 1Q27, a decrease of (11.5%) from the prior comparative period"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It identifies regulatory, volume and guidance risks, but does not state a sufficiently concrete trigger that would make the stock do-not-own.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "IPART pricing uncertainty, softer 1Q27 volumes and lowered FY27 guidance weaken the quantitative buy case."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Caution is consistent with the cited regulatory and operating deterioration, and the medium risk and 0.64 confidence are reasonably calibrated, although the memo does not fully quantify the valuation impact.",
+          "quotes": [
+            {
+              "source": "filings/bodies/de6fb35a53033909.txt",
+              "quote": "proposed a 20% reduction in PEXA’s regulated revenue through reducing critical aspects of PEXA’s pricing"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "It provides broader and generally well-supported coverage, including the filing caveat that the final IPART report was not yet available; however, it incorrectly labels $26.3m as FY26 core NPAT when the cited filing says Group NPAT.",
+          "quotes": [
+            {
+              "source": "filings/bodies/22659b521d9e2a2e.txt",
+              "quote": "Group NPAT $26.3m $5m to $20m"
+            },
+            {
+              "source": "filings/bodies/96a4d64881e5678c.txt",
+              "quote": "PEXA awaits the NSW Government’s release of the final report."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It names several concrete adverse developments but still does not explicitly define the condition under which the strategy should not own the name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "IPART’s unresolved 20% fee cut, 1Q27 volume declines and FY27 core NPAT guided at ($6m)–$6m sit outside the trailing screen."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The caution verdict and relatively high risk are supported by the volume shock, sharply reduced guidance and unresolved regulatory outcome; confidence is plausible but the memo contains one earnings-label error.",
+          "quotes": [
+            {
+              "source": "filings/bodies/96a4d64881e5678c.txt",
+              "quote": "Group Core NPAT continuing operations ($6m)-$6m"
+            },
+            {
+              "source": "filings/bodies/96a4d64881e5678c.txt",
+              "quote": "In October 2026, transfer volumes were 26% lower than the PCP, whilst remortgage volumes were broadly flat."
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is preferable because it checks more operating and regulatory facts, distinguishes the unavailable final IPART outcome, and more clearly explains why the trailing screen may be stale, despite its incorrect description of FY26 Group NPAT as core NPAT.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 free cash flow was $93.5m versus $67.2m in FY25.",
+        "path": "filings/bodies/22659b521d9e2a2e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "IPART proposed a 20% cut to regulated revenue from FY28 with CPI increases thereafter.",
+        "path": "filings/bodies/22659b521d9e2a2e.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "1Q27 transaction volumes fell 11.5% to 934k.",
+        "path": "filings/bodies/96a4d64881e5678c.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY27 core NPAT guidance was reduced to ($6m)-$6m.",
+        "path": "filings/bodies/96a4d64881e5678c.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "No interim dividend was declared for the six months ended 31 December 2025.",
+        "path": "filings/bodies/ir_3b071095645c7011.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The supplied screen reports FY26 free cash flow of $90.4m and suppresses TTM cash flow because quarterly cash flow is empty.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The final IPART report had been submitted but awaited NSW Government release.",
+        "path": "filings/bodies/96a4d64881e5678c.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Transfer volumes were 26% below PCP in October 2026.",
+        "path": "filings/bodies/96a4d64881e5678c.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY27 Group Core NPAT guidance was ($6m)-$6m.",
+        "path": "filings/bodies/96a4d64881e5678c.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 core NPAT was $26.3m.",
+        "path": "filings/bodies/22659b521d9e2a2e.txt",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 international EBITDA was a loss of $41.1m and operating cash outflow was $57.6m.",
+        "path": "filings/bodies/22659b521d9e2a2e.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Management said an IPART-scale revenue reduction would require significant cost-base changes.",
+        "path": "filings/bodies/de6fb35a53033909.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 9,
+    "found": 8,
+    "found_rate": 0.889,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/22659b521d9e2a2e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/96a4d64881e5678c.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/de6fb35a53033909.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/22659b521d9e2a2e.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/96a4d64881e5678c.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/96a4d64881e5678c.txt",
+        "resolves": true,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/96a4d64881e5678c.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "4dd31851bcd397c1bdbe07fe1cc0bbf6d46fe9372833ac0ae857ffe4362647af"
+}

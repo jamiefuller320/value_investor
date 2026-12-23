@@ -1,0 +1,271 @@
+{
+  "slug": "asx200__PLS.AX__2026-12-10",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-10",
+  "inputs": {
+    "sha256": "d22319785da452cebca21d0dba087a3914f12cbd1eb14c295f5ccffa09fb73e8",
+    "files": 35,
+    "filing_bodies": 23
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Most key figures are tied to the supplied filings, and it correctly flags the screen cash-flow figure as unverified. The secondary lithium-market citation is allowed but is less authoritative than the filings.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b830a4c9aebe5908.txt\",\n            \"quote\": \"Cash margin from operations $M 1,357 192 608\"\n          },\n          {\n            \"source\": \"filings/bodies/928ce56ce0b52368.txt\",\n            \"quote\": \"cash margin from operations less min e development costs and sustaining capex was $28M.\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 2,\n        \"reason\": \"It identifies cyclicality and leverage, but does not state a concrete threshold or condition that would make PLS a do-not-own name.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Oct-2026 lithium weakness leaves cyclical tension versus the buy signal.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 3,\n        \"reason\": \"Accumulate is consistent with the buy screen and strong FY26 results, but the positive verdict is only moderately supported because the central FCF input is explicitly unverified and the memo does not resolve the cyclical downside.\",\n        \"quotes\": [\n          {\n            \"source\": \"sources/snapshots/20261030T074031Z.json\",\n            \"quote\": \"\\\"signal\\\":\\\"buy\\\"\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"FY26 filings show strong cash margin and profit, partly backing FCF-yield screens, but Yahoo TTM FCF is unverified\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"It checks a wider set of claims against the filings, distinguishes filing revenue from Yahoo revenue, and correctly identifies the unverified TTM FCF and major capital commitments. Some screen interpretation is asserted rather than demonstrated in the cited source.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/b830a4c9aebe5908.txt\",\n            \"quote\": \"Revenue $M 1,934 769 152\"\n          },\n          {\n            \"source\": \"filings/bodies/c09f130d76138950.txt\",\n            \"quote\": \"Realised price US$/t 1,8091 2,1072 (14)\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 3,\n        \"reason\": \"It provides more concrete downside evidence through the realised-price decline and large future capex, but still does not explicitly define the conditions that would trigger a do-not-own decision.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"unverified TTM FCF, a 14% Sep-Q realised-price fall and ~A$2.5bn P2000/infra spend mark peak-cycle FCF-yield.\"\n          },\n          {\n            \"source\": \"filings/bodies/c09f130d76138950.txt\",\n            \"quote\": \"Capex A$M 1,130 – 1,195\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"Caution is better aligned with the documented uncertainty than an outright accumulation verdict: FY26 was strong, but the cash-flow screen is unverified, realised pricing fell, and substantial investment is ahead. The verdict still permits entry under the stated strategy rule.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Verdict: caution\"\n          },\n          {\n            \"source\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n            \"quote\": \"The result is a larger and more capital-intensive project than contemplated in the PFS\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"B is the more decision-useful memo because it reconciles more of the screen and filing data, quantifies the near-term price deterioration and forward capex burden, and chooses a more cautious verdict while still acknowledging the strong FY26 results.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY26 cash margin from operations was A$1,357m.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY25 cash margin from operations less mine development and sustaining capex was A$28m.\",\n      \"path\": \"filings/bodies/928ce56ce0b52368.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The FY26 final dividend represented approximately 22% of adjusted free cash flow.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Yahoo TTM cash flow is unverified because quarterly cash flow is empty.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"P2000 received a positive FID and requires approximately A$1.9bn.\",\n      \"path\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"October lithium weakness was documented in the supplied news source.\",\n      \"path\": \"filings/bodies/b230ba834c164c49.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 revenue was A$1,934m and NPAT was A$526m.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY26 cash margin from operations was A$1,357m.\",\n      \"path\": \"filings/bodies/b830a4c9aebe5908.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"September-quarter realised price fell 14% versus the comparison quarter.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"P2000 plus enhancing infrastructure represents approximately A$2.5bn of spend.\",\n      \"path\": \"filings/bodies/ea1b43c0732c2a00.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"FY27 capex guidance was A$1,130m to A$1,195m.\",\n      \"path\": \"filings/bodies/c09f130d76138950.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The screen's TTM FCF is unverified because quarterly cash flow is empty.\",\n      \"path\": \"screening_snapshot.json\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Most key figures are tied to the supplied filings, and it correctly flags the screen cash-flow figure as unverified. The secondary lithium-market citation is allowed but is less authoritative than the filings.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b830a4c9aebe5908.txt",
+              "quote": "Cash margin from operations $M 1,357 192 608"
+            },
+            {
+              "source": "filings/bodies/928ce56ce0b52368.txt",
+              "quote": "cash margin from operations less min e development costs and sustaining capex was $28M."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies cyclicality and leverage, but does not state a concrete threshold or condition that would make PLS a do-not-own name.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Oct-2026 lithium weakness leaves cyclical tension versus the buy signal."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is consistent with the buy screen and strong FY26 results, but the positive verdict is only moderately supported because the central FCF input is explicitly unverified and the memo does not resolve the cyclical downside.",
+          "quotes": [
+            {
+              "source": "sources/snapshots/20261030T074031Z.json",
+              "quote": "\"signal\":\"buy\""
+            },
+            {
+              "source": "memo",
+              "quote": "FY26 filings show strong cash margin and profit, partly backing FCF-yield screens, but Yahoo TTM FCF is unverified"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "It checks a wider set of claims against the filings, distinguishes filing revenue from Yahoo revenue, and correctly identifies the unverified TTM FCF and major capital commitments. Some screen interpretation is asserted rather than demonstrated in the cited source.",
+          "quotes": [
+            {
+              "source": "filings/bodies/b830a4c9aebe5908.txt",
+              "quote": "Revenue $M 1,934 769 152"
+            },
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Realised price US$/t 1,8091 2,1072 (14)"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 3,
+          "reason": "It provides more concrete downside evidence through the realised-price decline and large future capex, but still does not explicitly define the conditions that would trigger a do-not-own decision.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "unverified TTM FCF, a 14% Sep-Q realised-price fall and ~A$2.5bn P2000/infra spend mark peak-cycle FCF-yield."
+            },
+            {
+              "source": "filings/bodies/c09f130d76138950.txt",
+              "quote": "Capex A$M 1,130 – 1,195"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Caution is better aligned with the documented uncertainty than an outright accumulation verdict: FY26 was strong, but the cash-flow screen is unverified, realised pricing fell, and substantial investment is ahead. The verdict still permits entry under the stated strategy rule.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Verdict: caution"
+            },
+            {
+              "source": "filings/bodies/ea1b43c0732c2a00.txt",
+              "quote": "The result is a larger and more capital-intensive project than contemplated in the PFS"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "B is the more decision-useful memo because it reconciles more of the screen and filing data, quantifies the near-term price deterioration and forward capex burden, and chooses a more cautious verdict while still acknowledging the strong FY26 results.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY26 cash margin from operations was A$1,357m.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY25 cash margin from operations less mine development and sustaining capex was A$28m.",
+        "path": "filings/bodies/928ce56ce0b52368.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The FY26 final dividend represented approximately 22% of adjusted free cash flow.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Yahoo TTM cash flow is unverified because quarterly cash flow is empty.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "P2000 received a positive FID and requires approximately A$1.9bn.",
+        "path": "filings/bodies/ea1b43c0732c2a00.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "October lithium weakness was documented in the supplied news source.",
+        "path": "filings/bodies/b230ba834c164c49.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 revenue was A$1,934m and NPAT was A$526m.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY26 cash margin from operations was A$1,357m.",
+        "path": "filings/bodies/b830a4c9aebe5908.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "September-quarter realised price fell 14% versus the comparison quarter.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "P2000 plus enhancing infrastructure represents approximately A$2.5bn of spend.",
+        "path": "filings/bodies/ea1b43c0732c2a00.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "FY27 capex guidance was A$1,130m to A$1,195m.",
+        "path": "filings/bodies/c09f130d76138950.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The screen's TTM FCF is unverified because quarterly cash flow is empty.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 11,
+    "found": 10,
+    "found_rate": 0.909,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/b830a4c9aebe5908.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/928ce56ce0b52368.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "sources/snapshots/20261030T074031Z.json",
+        "resolves": false,
+        "found": false
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/b830a4c9aebe5908.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/c09f130d76138950.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/ea1b43c0732c2a00.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "c9d9d7cc84b42dc52fcb3418a5751f9758c2e851f7b3e1434e416ae550216d05"
+}

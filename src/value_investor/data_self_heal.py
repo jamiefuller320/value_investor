@@ -170,6 +170,7 @@ META_WORKFLOW_FILES = frozenset(
         "human-task-ack.yml",
         "library-ladder-responder.yml",
         "ops-monitor.yml",
+        "overnight-auto-review.yml",
         "pages.yml",
         "progress-report.yml",
         "project-traffic.yml",

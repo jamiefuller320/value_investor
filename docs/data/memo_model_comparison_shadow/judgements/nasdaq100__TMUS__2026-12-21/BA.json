@@ -1,0 +1,288 @@
+{
+  "slug": "nasdaq100__TMUS__2026-12-21",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "0226090e8b3dd6886f36dfad6850202a0264273223fbbabaf5efda59e5163d17",
+    "files": 37,
+    "filing_bodies": 23
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\n  \"scores\": {\n    \"A\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"Claims are well tied to the supplied filings and snapshots, and the principal cash-flow calculations check out. A few screen and Yahoo figures are asserted without showing their source paths in the evidence section.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/51cebd3a71d9416d.txt\",\n            \"quote\": \"Net cash provided by operating activities 7,341 7,457 22,063 21,296\"\n          },\n          {\n            \"source\": \"memo\",\n            \"quote\": \"SEC XBRL FY2025 OCF $27.95bn − PP&E $9.955bn = FCF $17.995bn versus dividends $4.121bn (4.4×).\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 1,\n        \"reason\": \"A identifies competition, leverage, governance and regulatory risks, but does not state concrete thresholds or events that would convert the name into a do-not-own position.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"with leverage and wireless competition open.\"\n          },\n          {\n            \"source\": \"filings/bodies/4eddeb97eb1f1fb2.txt\",\n            \"quote\": \"There is no guarantee that we will be able to generate sufficient cash flow to service our debt obligations when due.\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"The accumulate verdict and medium risk are broadly supported by strong cash generation, dividend coverage and improving quarterly earnings, while A appropriately notes that post-October trading is unknown. The confidence is somewhat high given the lack of explicit valuation support and thesis-break triggers.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"Research confirms the buy case: FY2025 statutory OCF−PP&E of $18.0bn covers dividends 4.4× and Q3 DPS rose to $1.17\"\n          },\n          {\n            \"source\": \"filings/bodies/51cebd3a71d9416d.txt\",\n            \"quote\": \"Net income $ 3,455 $ 2,714 $ 9,198 $ 8,889\"\n          }\n        ]\n      }\n    },\n    \"B\": {\n      \"evidence\": {\n        \"score\": 4,\n        \"reason\": \"B uses direct filing quotations for competition, debt, cash flow, dividends and revenue momentum. Its figures are supported, though the evidence is narrower and gives less detail on the screen methodology than A.\",\n        \"quotes\": [\n          {\n            \"source\": \"filings/bodies/51cebd3a71d9416d.txt\",\n            \"quote\": \"Total debt $ 86,282 $ 6,891 $ ( 9,175 ) $ — $ ( 332 ) $ 83,666\"\n          },\n          {\n            \"source\": \"filings/bodies/f15c452d65498ebc.txt\",\n            \"quote\": \"Service revenues of $18.8 billion grew 11% , growth\"\n          }\n        ]\n      },\n      \"thesis_break\": {\n        \"score\": 1,\n        \"reason\": \"B flags debt-service, refinancing and competitive risks but does not define a concrete do-not-own condition, such as a coverage threshold, dividend cut or specified deterioration in competition.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"competitive U.S. wireless dynamics and screen FCF (~$11bn) below filing-aligned FY2025/TTM figures modestly temper the strong-buy screen.\"\n          },\n          {\n            \"source\": \"filings/bodies/4eddeb97eb1f1fb2.txt\",\n            \"quote\": \"our inability to service our debt obligations in accordance with their terms; • changes in the credit market conditions\"\n          }\n        ]\n      },\n      \"verdict_justified\": {\n        \"score\": 4,\n        \"reason\": \"The accumulate verdict is consistent with the cited cash-flow and dividend coverage, while the medium risk and 0.71 confidence acknowledge debt and competitive risks. B is somewhat better calibrated than A because it explicitly tempers the strong-buy screen.\",\n        \"quotes\": [\n          {\n            \"source\": \"memo\",\n            \"quote\": \"SEC-filed FY2025 OCF−PP&E FCF (~$18.0bn) well covers $4.1bn dividends, supporting dividend passes\"\n          },\n          {\n            \"source\": \"filings/bodies/51cebd3a71d9416d.txt\",\n            \"quote\": \"Dividends on common stock ( 1,089 ) ( 987 ) ( 3,310 ) ( 2,986 )\"\n          }\n        ]\n      }\n    }\n  },\n  \"preferred\": \"B\",\n  \"preference_reason\": \"Both memos are substantially evidence-grounded and reach the same permitted accumulate verdict, but B is more concise and better calibrated: it explicitly balances strong filing cash flow against total debt, refinancing risk, competition and the weaker screen FCF figure.\",\n  \"claims_checked\": [\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Q3 2026 operating cash flow was $7.341 billion and nine-month operating cash flow was $22.063 billion.\",\n      \"path\": \"filings/bodies/51cebd3a71d9416d.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Nine-month 2026 PP&E purchases were $7.596 billion.\",\n      \"path\": \"filings/bodies/51cebd3a71d9416d.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Nine-month 2026 dividends paid were $3.310 billion and Q3 dividends declared were $1.17 per share.\",\n      \"path\": \"filings/bodies/51cebd3a71d9416d.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Q3 2026 net income was $3.455 billion versus $2.714 billion in Q3 2025.\",\n      \"path\": \"filings/bodies/51cebd3a71d9416d.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"FY2025 SEC XBRL operating cash flow was $27.95 billion and PP&E was $9.955 billion.\",\n      \"path\": \"sec_companyfacts.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"The screening snapshot had a strong_buy signal and key-metrics FCF of approximately $11.04 billion.\",\n      \"path\": \"snapshots/20260725T103544Z.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"A\",\n      \"claim\": \"Competition, substantial indebtedness and Deutsche Telekom control are disclosed risks.\",\n      \"path\": \"filings/bodies/4eddeb97eb1f1fb2.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Total debt at September 30, 2026 was $86.282 billion, with third-party debt of $83.666 billion.\",\n      \"path\": \"filings/bodies/51cebd3a71d9416d.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Nine-month 2026 operating cash flow was $22.063 billion and PP&E purchases were $7.596 billion.\",\n      \"path\": \"filings/bodies/51cebd3a71d9416d.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Nine-month 2026 dividends paid were $3.310 billion.\",\n      \"path\": \"filings/bodies/51cebd3a71d9416d.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"Q1 2026 service revenue was $18.8 billion and grew 11%.\",\n      \"path\": \"filings/bodies/f15c452d65498ebc.txt\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The supplied annual snapshot showed screen FCF of approximately $11.04 billion.\",\n      \"path\": \"snapshots/20260725T103544Z.json\",\n      \"supported\": true\n    },\n    {\n      \"memo\": \"B\",\n      \"claim\": \"The filings identify competition and debt-service or credit-market conditions as risks.\",\n      \"path\": \"filings/bodies/4eddeb97eb1f1fb2.txt\",\n      \"supported\": true\n    }\n  ]\n}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 4,
+          "reason": "Claims are well tied to the supplied filings and snapshots, and the principal cash-flow calculations check out. A few screen and Yahoo figures are asserted without showing their source paths in the evidence section.",
+          "quotes": [
+            {
+              "source": "filings/bodies/51cebd3a71d9416d.txt",
+              "quote": "Net cash provided by operating activities 7,341 7,457 22,063 21,296"
+            },
+            {
+              "source": "memo",
+              "quote": "SEC XBRL FY2025 OCF $27.95bn − PP&E $9.955bn = FCF $17.995bn versus dividends $4.121bn (4.4×)."
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 1,
+          "reason": "A identifies competition, leverage, governance and regulatory risks, but does not state concrete thresholds or events that would convert the name into a do-not-own position.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "with leverage and wireless competition open."
+            },
+            {
+              "source": "filings/bodies/4eddeb97eb1f1fb2.txt",
+              "quote": "There is no guarantee that we will be able to generate sufficient cash flow to service our debt obligations when due."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The accumulate verdict and medium risk are broadly supported by strong cash generation, dividend coverage and improving quarterly earnings, while A appropriately notes that post-October trading is unknown. The confidence is somewhat high given the lack of explicit valuation support and thesis-break triggers.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "Research confirms the buy case: FY2025 statutory OCF−PP&E of $18.0bn covers dividends 4.4× and Q3 DPS rose to $1.17"
+            },
+            {
+              "source": "filings/bodies/51cebd3a71d9416d.txt",
+              "quote": "Net income $ 3,455 $ 2,714 $ 9,198 $ 8,889"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 4,
+          "reason": "B uses direct filing quotations for competition, debt, cash flow, dividends and revenue momentum. Its figures are supported, though the evidence is narrower and gives less detail on the screen methodology than A.",
+          "quotes": [
+            {
+              "source": "filings/bodies/51cebd3a71d9416d.txt",
+              "quote": "Total debt $ 86,282 $ 6,891 $ ( 9,175 ) $ — $ ( 332 ) $ 83,666"
+            },
+            {
+              "source": "filings/bodies/f15c452d65498ebc.txt",
+              "quote": "Service revenues of $18.8 billion grew 11% , growth"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 1,
+          "reason": "B flags debt-service, refinancing and competitive risks but does not define a concrete do-not-own condition, such as a coverage threshold, dividend cut or specified deterioration in competition.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "competitive U.S. wireless dynamics and screen FCF (~$11bn) below filing-aligned FY2025/TTM figures modestly temper the strong-buy screen."
+            },
+            {
+              "source": "filings/bodies/4eddeb97eb1f1fb2.txt",
+              "quote": "our inability to service our debt obligations in accordance with their terms; • changes in the credit market conditions"
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "The accumulate verdict is consistent with the cited cash-flow and dividend coverage, while the medium risk and 0.71 confidence acknowledge debt and competitive risks. B is somewhat better calibrated than A because it explicitly tempers the strong-buy screen.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "SEC-filed FY2025 OCF−PP&E FCF (~$18.0bn) well covers $4.1bn dividends, supporting dividend passes"
+            },
+            {
+              "source": "filings/bodies/51cebd3a71d9416d.txt",
+              "quote": "Dividends on common stock ( 1,089 ) ( 987 ) ( 3,310 ) ( 2,986 )"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "B",
+    "preference_reason": "Both memos are substantially evidence-grounded and reach the same permitted accumulate verdict, but B is more concise and better calibrated: it explicitly balances strong filing cash flow against total debt, refinancing risk, competition and the weaker screen FCF figure.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "Q3 2026 operating cash flow was $7.341 billion and nine-month operating cash flow was $22.063 billion.",
+        "path": "filings/bodies/51cebd3a71d9416d.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Nine-month 2026 PP&E purchases were $7.596 billion.",
+        "path": "filings/bodies/51cebd3a71d9416d.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Nine-month 2026 dividends paid were $3.310 billion and Q3 dividends declared were $1.17 per share.",
+        "path": "filings/bodies/51cebd3a71d9416d.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Q3 2026 net income was $3.455 billion versus $2.714 billion in Q3 2025.",
+        "path": "filings/bodies/51cebd3a71d9416d.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "FY2025 SEC XBRL operating cash flow was $27.95 billion and PP&E was $9.955 billion.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The screening snapshot had a strong_buy signal and key-metrics FCF of approximately $11.04 billion.",
+        "path": "snapshots/20260725T103544Z.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Competition, substantial indebtedness and Deutsche Telekom control are disclosed risks.",
+        "path": "filings/bodies/4eddeb97eb1f1fb2.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Total debt at September 30, 2026 was $86.282 billion, with third-party debt of $83.666 billion.",
+        "path": "filings/bodies/51cebd3a71d9416d.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month 2026 operating cash flow was $22.063 billion and PP&E purchases were $7.596 billion.",
+        "path": "filings/bodies/51cebd3a71d9416d.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Nine-month 2026 dividends paid were $3.310 billion.",
+        "path": "filings/bodies/51cebd3a71d9416d.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Q1 2026 service revenue was $18.8 billion and grew 11%.",
+        "path": "filings/bodies/f15c452d65498ebc.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The supplied annual snapshot showed screen FCF of approximately $11.04 billion.",
+        "path": "snapshots/20260725T103544Z.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The filings identify competition and debt-service or credit-market conditions as risks.",
+        "path": "filings/bodies/4eddeb97eb1f1fb2.txt",
+        "supported": true
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 12,
+    "found_rate": 1.0,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/51cebd3a71d9416d.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "filings/bodies/4eddeb97eb1f1fb2.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/51cebd3a71d9416d.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/51cebd3a71d9416d.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/f15c452d65498ebc.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "filings/bodies/4eddeb97eb1f1fb2.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/51cebd3a71d9416d.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "0eb97b6abd05ea27cedd7ee813ac8fea226b47fda425511bd3a003bd16846621"
+}

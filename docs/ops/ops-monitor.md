@@ -46,6 +46,13 @@ lane change and readiness gate (see N152 / P1 pin rules).
   `check_data_self_heal` is warn-only for the loop's own health
   (`auto_fixable=false`). See [data-self-heal.md](data-self-heal.md).
 
+- **Overnight auto-review** (owner 2026-12-23) — collates overnight GHA runs and
+  open ops warns into `docs/data/overnight_gha_snapshot.json` and
+  `docs/data/morning_digest.json`; finding **Overnight auto-review**
+  (`auto_fixable=false`); Daily hub Status **Overnight** row. Ops-monitor refreshes
+  the digest observe-only; **02:45 UTC** `overnight-auto-review` runs rectification.
+  See [overnight-auto-review.md](overnight-auto-review.md).
+
 - **Committed dashboard data invariants** — Dashboard jobs commit `docs/data` with
   `[skip ci]`, so PR CI does not rerun research cohesion or pound-cap tests.
   Daily `ci-data-invariants.yml` on **main** runs `pytest -m committed_data` plus
@@ -509,12 +516,13 @@ export CRONJOB_API_KEY=…   # cron-job.org → Settings → API
 export WORKFLOW_DISPATCH_PAT=…            # fine-grained PAT, Actions: Read and write on this repo
 
 CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py \
-  --job ops-monitor-early --job ops-monitor --job ops-monitor-catchup
+  --job ops-monitor-early --job overnight-auto-review --job ops-monitor --job ops-monitor-catchup
 ```
 
 | Job key | Title | UTC schedule | Role |
 |---------|-------|--------------|------|
-| `ops-monitor-early` | FTSE ops monitor early hub (daily) | `30 2 * * *` | Daily hub before **04:00 Europe/London** |
+| `ops-monitor-early` | FTSE ops monitor early hub (daily) | `30 2 * * *` | Daily hub before **04:00 Europe/London** (digest observe-only) |
+| `overnight-auto-review` | FTSE overnight auto-review (daily) | `45 2 * * *` | T0/T1/T2 rectification — [overnight-auto-review.md](overnight-auto-review.md) |
 | `ops-monitor` | FTSE ops monitor (daily) | `45 7 * * *` | Morning detect / heal |
 | `ops-monitor-catchup` | FTSE ops monitor catch-up | `15 13 * * *` | Day-complete email if still red |
 

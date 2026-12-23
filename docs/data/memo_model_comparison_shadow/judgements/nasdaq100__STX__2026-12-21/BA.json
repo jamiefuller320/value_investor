@@ -1,0 +1,312 @@
+{
+  "slug": "nasdaq100__STX__2026-12-21",
+  "order": "BA",
+  "shown_as": {
+    "A": "B",
+    "B": "A"
+  },
+  "judge_model": "gpt-5.6-luna",
+  "as_of": "2026-12-21",
+  "inputs": {
+    "sha256": "f17629d58aa60d6a111afe3fa5a09927c1a7d508278dc42032edae991cf3a190",
+    "files": 86,
+    "filing_bodies": 69
+  },
+  "at": "2026-12-23T10:46:33.862949+00:00",
+  "attempt": 1,
+  "raw_text": "{\"scores\":{\"A\":{\"evidence\":{\"score\":5,\"reason\":\"Claims are well tied to supplied filings and snapshots, with the key cash-flow, screening, cyclicality, competition, dividend, and entity-identity points supported.\",\"quotes\":[{\"source\":\"sec_companyfacts.json\",\"quote\":\"free_cashflow\\\":3105000000.0\"},{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"signal\\\":\\\"buy\\\",\\\"models_passed\\\":0,\\\"model_count\\\":0\"},{\"source\":\"filings/bodies/6a05a308a80478b8.txt\",\"quote\":\"Our mass capacity markets are subject to variability of sales\"}]},\"thesis_break\":{\"score\":2,\"reason\":\"It identifies risks but does not state a concrete threshold or observable condition that would convert the name into do-not-own.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"mass-capacity cyclicality, leverage and screen FCF-yield failure keep the hold stance appropriate.\"}]},\"verdict_justified\":{\"score\":4,\"reason\":\"Neutral is consistent with strong filed cash generation and dividend coverage offset by cyclicality, leverage, and weak or degraded screen data; confidence is reasonably cautious.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"FY2026 SEC cash flow (OCF $3.67bn, FCF $3.11bn, dividends $0.63bn) supports dividend cover well above 1.0×\"},{\"source\":\"filings/bodies/550fe7f57dd99afc.txt\",\"quote\":\"Our operating cash flow was $1.7 billion\"}]}},\"B\":{\"evidence\":{\"score\":3,\"reason\":\"Most cited filing risks and cash-flow figures are supported, but the memo conflates the policy screen FCF of about $2.30bn with filed FCF of $3.105bn and uses the unsupported characterization 'peak-cycle HDD'.\",\"quotes\":[{\"source\":\"filings/bodies/550fe7f57dd99afc.txt\",\"quote\":\"Net cash provided by operating activities 1,690 532\"},{\"source\":\"filings/bodies/0e21ebab31a84200.txt\",\"quote\":\"In fiscal year 2026, one customer accounted for approximately 14% of our consolidated revenue.\"},{\"source\":\"screening_snapshot.json\",\"quote\":\"\\\"fcf\\\":{\\\"canonical\\\":2296750080.0,\\\"source\\\":\\\"auto_fallback_screen_ttm\\\"\"}]},\"thesis_break\":{\"score\":2,\"reason\":\"It lists several risks but never defines a concrete do-not-own trigger, such as a specified cash-flow, customer, covenant, or litigation deterioration threshold.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"peak-cycle HDD, 14% customer and litigation keep risk high.\"}]},\"verdict_justified\":{\"score\":3,\"reason\":\"Accumulate is supported by strong filed FCF, dividend coverage, and current-quarter OCF, but the memo also describes high risk and degraded screening without explaining why those risks warrant a more aggressive verdict than neutral.\",\"quotes\":[{\"source\":\"memo\",\"quote\":\"FY2026 XBRL FCF $3.1bn covers dividends 4.9× and Q1 OCF $1.7bn continued\"},{\"source\":\"filings/bodies/550fe7f57dd99afc.txt\",\"quote\":\"We reduced our outstanding principal amount of debt by $1.2 billion\"}]}}},\"preferred\":\"A\",\"preference_reason\":\"A is more accurate about the distinction between filed and policy-screen cash flow, acknowledges degraded screening, and gives the more appropriately cautious neutral verdict.\",\"claims_checked\":[{\"memo\":\"A\",\"claim\":\"FY2026 OCF was $3.67bn, FCF was $3.11bn, and dividends were $0.63bn.\",\"path\":\"sec_companyfacts.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The current screening snapshot has a raw buy signal, zero models, and null adjusted_signal.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The 6 November snapshot showed buy with 10/22 models passing.\",\"path\":\"snapshots/20261106T073445Z.json\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"Mass-capacity demand is cyclical and depends on CSP procurement and deployment timing.\",\"path\":\"filings/bodies/6a05a308a80478b8.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"HDDs remain the primary medium of mass data storage because of performance, reliability, capacity, quality, and cost effectiveness.\",\"path\":\"filings/bodies/6a05a308a80478b8.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The Q1 FY2027 filing reported OCF of $1.69bn and dividends of $168m.\",\"path\":\"filings/bodies/550fe7f57dd99afc.txt\",\"supported\":true},{\"memo\":\"A\",\"claim\":\"The filings index includes Shield Therapeutics plc under LSE STX.\",\"path\":\"filings/bodies/e5ae103485a30639.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Q1 FY2027 OCF was $1.69bn and capex was $211m.\",\"path\":\"filings/bodies/550fe7f57dd99afc.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"TTM Yahoo FCF was approximately $4.16bn.\",\"path\":\"screening_snapshot.json\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Screen FCF was $3.105bn.\",\"path\":\"screening_snapshot.json\",\"supported\":false},{\"memo\":\"B\",\"claim\":\"The Board declared a quarterly dividend of $0.76 per share payable January 7, 2027.\",\"path\":\"filings/bodies/550fe7f57dd99afc.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The company reduced outstanding debt principal by $1.2bn.\",\"path\":\"filings/bodies/550fe7f57dd99afc.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"One customer represented approximately 14% of fiscal 2026 revenue.\",\"path\":\"filings/bodies/0e21ebab31a84200.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The data-storage industry has periodic fluctuations in supply and demand and ongoing technology innovation.\",\"path\":\"filings/bodies/0e21ebab31a84200.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"Seagate competes with Western Digital, Toshiba, and NAND flash suppliers.\",\"path\":\"filings/bodies/0e21ebab31a84200.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The company agreed to pay BIS $300m in quarterly installments of $15m over five years.\",\"path\":\"filings/bodies/550fe7f57dd99afc.txt\",\"supported\":true},{\"memo\":\"B\",\"claim\":\"The filings establish a peak-cycle HDD condition.\",\"path\":\"filings/bodies/0e21ebab31a84200.txt\",\"supported\":false}]}",
+  "parsed": {
+    "scores": {
+      "A": {
+        "evidence": {
+          "score": 5,
+          "reason": "Claims are well tied to supplied filings and snapshots, with the key cash-flow, screening, cyclicality, competition, dividend, and entity-identity points supported.",
+          "quotes": [
+            {
+              "source": "sec_companyfacts.json",
+              "quote": "free_cashflow\":3105000000.0"
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"signal\":\"buy\",\"models_passed\":0,\"model_count\":0"
+            },
+            {
+              "source": "filings/bodies/6a05a308a80478b8.txt",
+              "quote": "Our mass capacity markets are subject to variability of sales"
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It identifies risks but does not state a concrete threshold or observable condition that would convert the name into do-not-own.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "mass-capacity cyclicality, leverage and screen FCF-yield failure keep the hold stance appropriate."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 4,
+          "reason": "Neutral is consistent with strong filed cash generation and dividend coverage offset by cyclicality, leverage, and weak or degraded screen data; confidence is reasonably cautious.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "FY2026 SEC cash flow (OCF $3.67bn, FCF $3.11bn, dividends $0.63bn) supports dividend cover well above 1.0×"
+            },
+            {
+              "source": "filings/bodies/550fe7f57dd99afc.txt",
+              "quote": "Our operating cash flow was $1.7 billion"
+            }
+          ]
+        }
+      },
+      "B": {
+        "evidence": {
+          "score": 3,
+          "reason": "Most cited filing risks and cash-flow figures are supported, but the memo conflates the policy screen FCF of about $2.30bn with filed FCF of $3.105bn and uses the unsupported characterization 'peak-cycle HDD'.",
+          "quotes": [
+            {
+              "source": "filings/bodies/550fe7f57dd99afc.txt",
+              "quote": "Net cash provided by operating activities 1,690 532"
+            },
+            {
+              "source": "filings/bodies/0e21ebab31a84200.txt",
+              "quote": "In fiscal year 2026, one customer accounted for approximately 14% of our consolidated revenue."
+            },
+            {
+              "source": "screening_snapshot.json",
+              "quote": "\"fcf\":{\"canonical\":2296750080.0,\"source\":\"auto_fallback_screen_ttm\""
+            }
+          ]
+        },
+        "thesis_break": {
+          "score": 2,
+          "reason": "It lists several risks but never defines a concrete do-not-own trigger, such as a specified cash-flow, customer, covenant, or litigation deterioration threshold.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "peak-cycle HDD, 14% customer and litigation keep risk high."
+            }
+          ]
+        },
+        "verdict_justified": {
+          "score": 3,
+          "reason": "Accumulate is supported by strong filed FCF, dividend coverage, and current-quarter OCF, but the memo also describes high risk and degraded screening without explaining why those risks warrant a more aggressive verdict than neutral.",
+          "quotes": [
+            {
+              "source": "memo",
+              "quote": "FY2026 XBRL FCF $3.1bn covers dividends 4.9× and Q1 OCF $1.7bn continued"
+            },
+            {
+              "source": "filings/bodies/550fe7f57dd99afc.txt",
+              "quote": "We reduced our outstanding principal amount of debt by $1.2 billion"
+            }
+          ]
+        }
+      }
+    },
+    "preferred": "A",
+    "preference_reason": "A is more accurate about the distinction between filed and policy-screen cash flow, acknowledges degraded screening, and gives the more appropriately cautious neutral verdict.",
+    "claims_checked": [
+      {
+        "memo": "A",
+        "claim": "FY2026 OCF was $3.67bn, FCF was $3.11bn, and dividends were $0.63bn.",
+        "path": "sec_companyfacts.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The current screening snapshot has a raw buy signal, zero models, and null adjusted_signal.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The 6 November snapshot showed buy with 10/22 models passing.",
+        "path": "snapshots/20261106T073445Z.json",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "Mass-capacity demand is cyclical and depends on CSP procurement and deployment timing.",
+        "path": "filings/bodies/6a05a308a80478b8.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "HDDs remain the primary medium of mass data storage because of performance, reliability, capacity, quality, and cost effectiveness.",
+        "path": "filings/bodies/6a05a308a80478b8.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The Q1 FY2027 filing reported OCF of $1.69bn and dividends of $168m.",
+        "path": "filings/bodies/550fe7f57dd99afc.txt",
+        "supported": true
+      },
+      {
+        "memo": "A",
+        "claim": "The filings index includes Shield Therapeutics plc under LSE STX.",
+        "path": "filings/bodies/e5ae103485a30639.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Q1 FY2027 OCF was $1.69bn and capex was $211m.",
+        "path": "filings/bodies/550fe7f57dd99afc.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "TTM Yahoo FCF was approximately $4.16bn.",
+        "path": "screening_snapshot.json",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Screen FCF was $3.105bn.",
+        "path": "screening_snapshot.json",
+        "supported": false
+      },
+      {
+        "memo": "B",
+        "claim": "The Board declared a quarterly dividend of $0.76 per share payable January 7, 2027.",
+        "path": "filings/bodies/550fe7f57dd99afc.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The company reduced outstanding debt principal by $1.2bn.",
+        "path": "filings/bodies/550fe7f57dd99afc.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "One customer represented approximately 14% of fiscal 2026 revenue.",
+        "path": "filings/bodies/0e21ebab31a84200.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The data-storage industry has periodic fluctuations in supply and demand and ongoing technology innovation.",
+        "path": "filings/bodies/0e21ebab31a84200.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "Seagate competes with Western Digital, Toshiba, and NAND flash suppliers.",
+        "path": "filings/bodies/0e21ebab31a84200.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The company agreed to pay BIS $300m in quarterly installments of $15m over five years.",
+        "path": "filings/bodies/550fe7f57dd99afc.txt",
+        "supported": true
+      },
+      {
+        "memo": "B",
+        "claim": "The filings establish a peak-cycle HDD condition.",
+        "path": "filings/bodies/0e21ebab31a84200.txt",
+        "supported": false
+      }
+    ]
+  },
+  "problems": [],
+  "json_repaired": false,
+  "json_repair": null,
+  "ok": true,
+  "quote_check": {
+    "quotes": 12,
+    "found": 11,
+    "found_rate": 0.917,
+    "rows": [
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "sec_companyfacts.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "evidence",
+        "source": "filings/bodies/6a05a308a80478b8.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "A",
+        "key": "verdict_justified",
+        "source": "filings/bodies/550fe7f57dd99afc.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/550fe7f57dd99afc.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "filings/bodies/0e21ebab31a84200.txt",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "evidence",
+        "source": "screening_snapshot.json",
+        "resolves": true,
+        "found": false
+      },
+      {
+        "label": "B",
+        "key": "thesis_break",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "memo",
+        "resolves": true,
+        "found": true
+      },
+      {
+        "label": "B",
+        "key": "verdict_justified",
+        "source": "filings/bodies/550fe7f57dd99afc.txt",
+        "resolves": true,
+        "found": true
+      }
+    ]
+  },
+  "prompt_sha256": "8ad70db4b3a98265dd0b3b5ceb03401561b8a9fc277a0aac2ddba5d7e10041ed"
+}
