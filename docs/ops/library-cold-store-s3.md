@@ -72,7 +72,9 @@ lifecycle **Expiration** on `objects/`.
 `library-cold-dual-write.yml` → **Run workflow** with **`probe_only: true`**: lists
 `{library_cold_uri}`, writes `_probe/<GITHUB_RUN_ID>.txt`, reads it back, prints
 `PROBE … PASS/FAIL` per step. No bulk upload or manifest commit. Markers are left
-in S3 (IAM has no delete).
+in S3 (IAM has no delete). The workflow installs **`pip install -e '.[s3]'`**
+(via `scripts/gha_pip_install.sh`) so boto3 is available; without it, probe/sync
+print `PROBE boto3: FAIL` / `SYNC boto3: FAIL` and exit non-zero.
 
 ## Verify (human, after policy apply) {#verify-human-after-policy-apply}
 
