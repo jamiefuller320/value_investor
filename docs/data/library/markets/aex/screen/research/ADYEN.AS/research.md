@@ -1,6 +1,6 @@
 # Adyen N.V. (ADYEN.AS) — Research memo
 
-_Version 59 · Updated 2026-12-22T19:39:23.461447+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-23T01:18:15.560731+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -296,3 +296,8 @@ On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash
 Since the 04:28 UTC refresh, indexed news adds one 22 Dec Traders Union piece on share gains and overbought signals limiting further upside; no new issuer filings in the batch.  
 On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
 **Buy** screen signal and accumulate overlay are unchanged; the planned co-CEO handover remains the main research watch item.
+
+### 2026-12-23T01:18:15.560731+00:00
+No indexed news since the 22 Dec refresh (`news_batch_20261223_011647.json` is empty).  
+On-file FY2025 revenue, EPS and positive FCF are unchanged; Yahoo quarterly cash flow is still empty, so screen TTM FCF remains unverified.  
+**Buy** screen and accumulate overlay are unchanged; the planned co-CEO handover remains the main watch item.

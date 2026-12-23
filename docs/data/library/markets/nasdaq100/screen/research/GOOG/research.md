@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 24 · Updated 2026-12-22T22:36:16.106015+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-23T00:26:02.114072+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.58
 Call63: outperform
-Rationale: OpenRouter Gemini traction and 2027 buy commentary mildly support the screen, but unchanged negative TTM FCF and heavy 2026 capex headlines still only partly confirm the buy case.
+Rationale: Thin post-22 Dec news adds no new disclosures; unchanged negative TTM FCF and heavy capex debate still only partly confirm the buy screen despite recent Gemini traction in prior headlines.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -129,3 +129,8 @@ Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K
 Since 18:50 UTC, headlines cite Gemini leading OpenAI and Anthropic on OpenRouter developer spend after price cuts, plus Mag-7/2027 buy lists naming Alphabet alongside renewed ~$200bn 2026 AI capex debate.  
 JPMorgan’s lower S&P target is macro; Brookfield hydropower and Anthropic control stories are tangential peer/infra noise—not new SEC disclosures.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).
+
+### 2026-12-23T00:26:02.114072+00:00
+Since 22:36 UTC the news batch has one generic megacap/AI listicle only—not Alphabet-specific incremental coverage.
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).
+No material change to the accumulate view.

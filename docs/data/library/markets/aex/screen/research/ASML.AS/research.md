@@ -1,6 +1,6 @@
 # ASML Holding N.V. (ASML.AS) — Research memo
 
-_Version 23 · Updated 2026-12-22T19:42:17.018830+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-23T01:20:50.118029+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: high
-Confidence: 0.66
+Confidence: 0.67
 Call63: underperform
-Rationale: Congress sent the export package to the President and press cites ASML shortage warnings; strong library FCF still leaves the regulatory overlay weakening the buy case.
+Rationale: ASML’s servicing warning and ongoing MATCH Act overhang weaken the buy case; Trump’s sign scepticism is unresolved—strong library FCF does not clear the regulatory cloud.
 RiskTags: regulatory, cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -124,3 +124,8 @@ Indexed FCF and quarterly earnings remain strong; the quantitative buy screen is
 Since 04:30 UTC, batches confirm Congress sent the China chip-export package to the President, with toolmaker selloffs and Dutch coverage of ASML’s Match Act reaction and shortage warnings.  
 Headlines debate whether Trump will sign and stress toolmakers’ China exposure versus chip designers; no new issuer filings appear in the library pack.  
 Indexed FCF and quarterly earnings remain strong; the quantitative buy screen is unchanged.
+
+### 2026-12-23T01:20:50.118029+00:00
+Since the 22 Dec refresh, press reports ASML warning the MATCH Act could disrupt China servicing (coverage cites ~28% of Q3 sales as service and ~29% 2025 China exposure) alongside a further share fall and sector risk-off.  
+Trump signalled scepticism about signing Congress’s chip-export bill in a WSJ interview, so whether it becomes law is unknown.  
+No new issuer filings in the library pack; indexed FCF and quarterly earnings remain strong and the quantitative **buy** screen is unchanged.
