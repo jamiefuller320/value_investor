@@ -538,6 +538,7 @@ def build_daily_status_report(
     defer = _safe_read(data_dir / "deferred_trigger_check.json") or {}
     relevance = _safe_read(data_dir / "daily_hub_relevance.json") or {}
     focus = _safe_read(data_dir / "daily_focus.json") or {}
+    morning = _safe_read(data_dir / "morning_digest.json") or {}
     digest = _safe_read(data_dir / POST_SELL_CUE_DIGEST_FILENAME)
     disposition = load_b3_push_disposition(data_dir)
 
@@ -601,6 +602,15 @@ def build_daily_status_report(
         focus_relevant=focus_relevant,
         digest_row=digest_row,
     )
+    if morning.get("headline"):
+        rows.insert(
+            1,
+            {
+                "id": "overnight_review",
+                "label": "Overnight",
+                "value": str(morning.get("headline") or "")[:400],
+            },
+        )
     if non_actionable_observes:
         rows.append(
             {
@@ -639,6 +649,12 @@ def build_daily_status_report(
         },
         "focus_relevant": focus_relevant,
         "post_sell_cue_digest": digest_row,
+        "morning_digest": {
+            "headline": morning.get("headline"),
+            "local_date": morning.get("local_date"),
+            "generated_at": morning.get("generated_at"),
+            "mode": morning.get("mode"),
+        },
         "rows": rows,
         "non_actionable_observes": non_actionable_observes,
     }

@@ -46,6 +46,13 @@ lane change and readiness gate (see N152 / P1 pin rules).
   `check_data_self_heal` is warn-only for the loop's own health
   (`auto_fixable=false`). See [data-self-heal.md](data-self-heal.md).
 
+- **Overnight auto-review** (owner 2026-12-23) — collates overnight GHA runs and
+  open ops warns into `docs/data/overnight_gha_snapshot.json` and
+  `docs/data/morning_digest.json`; finding **Overnight auto-review**
+  (`auto_fixable=false`); Daily hub Status **Overnight** row. PR1 observe-only;
+  rectification and **02:45 UTC** schedule in follow-on PRs. See
+  [overnight-auto-review.md](overnight-auto-review.md).
+
 - **Committed dashboard data invariants** — Dashboard jobs commit `docs/data` with
   `[skip ci]`, so PR CI does not rerun research cohesion or pound-cap tests.
   Daily `ci-data-invariants.yml` on **main** runs `pytest -m committed_data` plus
