@@ -367,8 +367,8 @@
     "plan_monthly_usd": 20.0,
     "plan_refresh_day_of_month": 8,
     "surplus_day_before_refresh": true,
-    "estimated_spend_usd_this_cycle": 1450.74,
-    "estimated_spend_usd_this_week": 91.52,
+    "estimated_spend_usd_this_cycle": 1449.54,
+    "estimated_spend_usd_this_week": 90.32,
     "week_id": "2026-W52",
     "cycle_id": "2026-12-d8",
     "weekly_ops_cap_usd": 640.0,
@@ -581,7 +581,7 @@
       "note": "Re-live-fetch allowlist URLs from recently merged hunter tasks in the scoped library markets. Known canonical replacements are applied in filings.py; otherwise queue verify-rework or a low-priority hunter_url_repair engineering task."
     }
   },
-  "updated_at": "2026-12-23T07:42:13.098607+00:00",
+  "updated_at": "2026-12-23T07:40:00.095725+00:00",
   "ingest_parity_markets": [
     "aex",
     "aim",
@@ -593,7 +593,9 @@
     "omxs30",
     "psi20"
   ],
-  "ingest_parallel_sprint": [],
+  "ingest_parallel_sprint": [
+    "hang_seng"
+  ],
   "ingest_parallel_sprint_2": [],
   "ladder": {
     "enabled": true,
@@ -1009,16 +1011,6 @@
   },
   "parallel_sprint_graduation": {
     "history": [
-      {
-        "at": "2026-11-16T20:45:17.215972+00:00",
-        "parallel_stream": 1,
-        "from_market": "ftse_mib",
-        "to_market": "bel20",
-        "stream_markets_after": [
-          "bel20"
-        ],
-        "ingest_parity_recorded": false
-      },
       {
         "at": "2026-11-16T23:04:26.114798+00:00",
         "parallel_stream": 1,
@@ -2662,6 +2654,51 @@
           "thin": 0,
           "indexed_without_body": 1,
           "filing_gaps": -2
+        }
+      },
+      {
+        "reseeded": true,
+        "market_queue_appended": false,
+        "at": "2026-12-23T07:39:37.708374+00:00",
+        "parallel_stream": 1,
+        "from_market": null,
+        "to_market": "hang_seng",
+        "stream_markets_after": [
+          "hang_seng"
+        ],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "hang_seng",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 25,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 1,
+          "indexed_without_body": 25,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        },
+        "screen_refresh": {
+          "refreshed": true,
+          "market_id": "hang_seng",
+          "forced": true,
+          "prior_screen_at": "2026-12-20T14:22:49.246142+00:00",
+          "prior_age_days": 3,
+          "run_at": "2026-12-23T07:39:37.709410+00:00",
+          "shortlist_count": 24,
+          "ticker_count": 85
         }
       }
     ]
