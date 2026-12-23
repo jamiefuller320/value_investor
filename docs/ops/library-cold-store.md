@@ -120,11 +120,11 @@ Dual-write and cutover steps include per-step rollback in the Project plan *§6 
 ## S3 operations
 
 **PR2:** prefix, IAM template, lifecycle — [`library-cold-store-s3.md`](library-cold-store-s3.md).
-**Human setup:** `adhoc-l760-library-cold-s3-setup` on the Human tasks checklist.
+**Human setup (completed 2026-12-22):** IAM policy attached and lifecycle rules on `BACKUP_S3_URI` bucket — see [library-cold-store-s3.md](library-cold-store-s3.md).
 
 ## Out of scope (next PRs)
 
 - **`LibraryStore`** read layer — `value_investor.library_remote` (`LIBRARY_DATA_MODE`, PR3); ingest upload (PR5+)
 - **Active-cohort resolver** and **promote/demote job** (PR4a/4b)
 - Workflow sparse checkout or `push_library_ingest_artifacts` changes (PR6)
-- Committed `remote_manifest.json` on `main` until dual-write (PR5)
+- Dual-write sync (`library_cold_dual_write`, workflow `library-cold-dual-write.yml`) commits `remote_manifest.json`

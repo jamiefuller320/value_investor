@@ -1907,6 +1907,45 @@ def check_buy_tier_flip_lag(
     ]
 
 
+def check_library_cold_dual_write(
+    *,
+    status_path: Path | None = None,
+) -> list[OpsFinding]:
+    """Warn when library cold dual-write S3 upload failed (observe-only)."""
+    from value_investor.library_cold_dual_write import (
+        DEFAULT_STATUS_PATH,
+        load_dual_write_status,
+        ops_finding_from_dual_write_status,
+    )
+
+    path = Path(status_path) if status_path is not None else DEFAULT_STATUS_PATH
+    if not path.is_file():
+        return []
+    payload = load_dual_write_status(path)
+    if payload is None and path.is_file():
+        return [
+            OpsFinding(
+                severity="warn",
+                category="data",
+                title="Library cold dual-write status unreadable",
+                summary=f"Could not parse {path.as_posix()}.",
+                auto_fixable=False,
+            )
+        ]
+    finding = ops_finding_from_dual_write_status(payload)
+    if not finding:
+        return []
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "warn"),
+            category=str(finding.get("category") or "data"),
+            title=str(finding.get("title") or "Library cold dual-write upload failed"),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=bool(finding.get("auto_fixable")),
+        )
+    ]
+
+
 def check_universe_filing_archive_miss_rate(
     *,
     flip_lag_path: Path | None = None,
@@ -7076,6 +7115,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_library_decision_input_inventory))
     findings.extend(_guarded_check(check_catalogue_decision_input_inventory))
     findings.extend(_guarded_check(check_p1_first_run_pin, latest_path=latest_path))
+    findings.extend(_guarded_check(check_library_cold_dual_write))
     findings.extend(_guarded_check(check_universe_filing_archive_miss_rate))
     findings.extend(_guarded_check(check_universe_filing_archive_pack_bottleneck))
     findings.extend(_guarded_check(check_universe_filing_archive_auto_widen))
