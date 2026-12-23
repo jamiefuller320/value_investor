@@ -1,11 +1,11 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-22T14:18:32.497890+00:00",
+    "local_time": "2026-12-23T14:18:30.880277+00:00",
     "trading_day": true,
     "after_settle": true,
-    "market_open_at": "2026-12-22T08:00:00+00:00",
-    "settle_at": "2026-12-22T09:15:00+00:00",
+    "market_open_at": "2026-12-23T08:00:00+00:00",
+    "settle_at": "2026-12-23T09:15:00+00:00",
     "can_act": true,
     "reason": "ok"
   },
@@ -42,7 +42,7 @@
         "ticker": "UMI.BR",
         "name": "Umicore SA",
         "signal": "strong_buy",
-        "conviction_score": 0.60078,
+        "conviction_score": 0.7568,
         "price": 17.28
       }
     ],
@@ -58,7 +58,7 @@
         "reason": "Already near equal-weight target",
         "value": 955.25,
         "target_value": 955.25,
-        "conviction_score": 0.60078,
+        "conviction_score": 0.7568,
         "signal": "strong_buy"
       }
     ],
@@ -2067,9 +2067,26 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-23T14:18:30.880277+00:00",
+        "portfolio_value": 799.67,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 1,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.83713
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-22T14:18:32.497890+00:00",
+    "last_mark_at": "2026-12-23T14:18:30.880277+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -2082,7 +2099,7 @@
     "schema_version": 2,
     "market_id": "bel20",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T14:18:32.532008+00:00",
+    "generated_at": "2026-12-23T14:18:30.900267+00:00",
     "observe_only": true,
     "open_count": 8,
     "closed_count": 0,
@@ -2161,7 +2178,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T14:18:32.533058+00:00",
+    "generated_at": "2026-12-23T14:18:30.901206+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -2266,8 +2283,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-22T14:18:32.534508+00:00",
-    "as_of": "2026-12-22T14:18:32.497890+00:00",
+    "updated_at": "2026-12-23T14:18:30.902359+00:00",
+    "as_of": "2026-12-23T14:18:30.880277+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2282,8 +2299,8 @@
     "holding_count": 1,
     "underwater_count": 0,
     "thesis_status_counts": {
-      "intact": 0,
-      "weakening": 1,
+      "intact": 1,
+      "weakening": 0,
       "broken": 0,
       "insufficient_data": 0
     },
@@ -2320,8 +2337,8 @@
       {
         "ticker": "UMI.BR",
         "name": "Umicore SA",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
         "unrealized_pct": 0.011,
@@ -2329,7 +2346,7 @@
         "avg_cost": 17.0918,
         "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.6008,
+        "conviction_score": 0.7568,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2339,21 +2356,22 @@
           "risk"
         ],
         "failed_families": [],
-        "research_verdict": "caution",
+        "research_verdict": "accumulate",
         "reasons": [
-          "research verdict caution",
           "still strong_buy",
-          "cheapness family still passes"
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 76%"
         ],
         "intact_reasons": [
           "still strong_buy",
+          "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 60%"
+          "conviction 76%"
         ],
-        "weaken_reasons": [
-          "research verdict caution"
-        ],
+        "weaken_reasons": [],
         "broken_reasons": []
       }
     ],
@@ -2364,7 +2382,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T14:18:32.565122+00:00",
+    "generated_at": "2026-12-23T14:18:30.903830+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -2437,7 +2455,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-22T14:18:32.569279+00:00",
+    "generated_at": "2026-12-23T14:18:30.906408+00:00",
     "open_count": 0,
     "closed_count": 9,
     "scored_count": 6,
@@ -2505,7 +2523,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T14:18:32.497890+00:00",
+    "generated_at": "2026-12-23T14:18:30.880277+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2562,7 +2580,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-22T14:18:32.497890+00:00",
+    "generated_at": "2026-12-23T14:18:30.880277+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "evidence_heuristic",
@@ -2584,7 +2602,7 @@
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-22T14:18:32.497890+00:00",
+      "generated_at": "2026-12-23T14:18:30.880277+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "evidence_heuristic",
@@ -2613,7 +2631,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
     }
   },
-  "generated_at": "2026-12-22T14:18:32.574483+00:00",
+  "generated_at": "2026-12-23T14:18:30.910438+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

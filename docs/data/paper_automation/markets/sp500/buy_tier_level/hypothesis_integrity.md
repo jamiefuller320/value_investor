@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-22T15:20:27.146215+00:00
+Track: `buy_tier_level` · updated 2026-12-23T15:21:44.803928+00:00
 
 ## Portfolio loser feedback
 
@@ -616,12 +616,10 @@ Track: `buy_tier_level` · updated 2026-12-22T15:20:27.146215+00:00
 - data_quality 1.00
 - conviction 38%
 
-### FDX — intact / hold_tolerate (+0.0%)
+### REGN — weakening / watch_review (+0.0%)
+- cheapness family no longer passes
 - still buy
 - research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 37%
 
 ### WDC — intact / hold_tolerate (+0.3%)
 - still buy
