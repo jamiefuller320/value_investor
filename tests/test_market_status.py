@@ -30,7 +30,9 @@ pytestmark = pytest.mark.usefixtures("board_not_written")
 @pytest.fixture
 def stub_price_charts(monkeypatch):
     """publish_dashboard must not hit Yahoo for synthetic AAA.L / BBB.L (hangs CI)."""
-    noop_charts = lambda **kwargs: []
+    def noop_charts(**kwargs):
+        return []
+
     monkeypatch.setattr("value_investor.publish.ensure_price_charts", noop_charts)
     monkeypatch.setattr("value_investor.price_charts.ensure_price_charts", noop_charts)
     monkeypatch.setattr(
