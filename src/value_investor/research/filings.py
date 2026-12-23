@@ -13798,13 +13798,13 @@ def ingest_filings(
         groups.append(fetch_filings_asx_direct(company_name=company_name, ticker=ticker))
         groups.append(fetch_filings_asx_news(company_name=company_name, ticker=ticker))
     elif regime == "euro_filings":
-        from value_investor.research.issuer_identifiers import DEFAULT_ISSUER_IDENTIFIERS_PATH
+        from value_investor.research.issuer_identifiers import issuer_identifiers_path
 
         groups.append(
             fetch_filings_esef_direct(
                 company_name=company_name,
                 ticker=ticker,
-                identifier_map_path=DEFAULT_ISSUER_IDENTIFIERS_PATH,
+                identifier_map_path=issuer_identifiers_path(),
             )
         )
         if amf_eligible(ticker):
