@@ -109,6 +109,9 @@ jobs:
         run: pip install -e ".[dev]"
 
       - name: Pytest (shard ${{ matrix.shard }}/4)
+        env:
+          # Sparse checkout omits library/; filing tests must not dirty issuer_identifiers.json.
+          FTSE_ISSUER_IDENTIFIERS_PATH: ${{ runner.temp }}/issuer_identifiers.json
         run: |
           set -euo pipefail
           FILES=$(python3 -m value_investor.pytest_shard --shard "${{ matrix.shard }}" --shards 4)

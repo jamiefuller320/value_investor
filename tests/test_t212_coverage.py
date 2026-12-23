@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
+from pytest import mark
 
 from value_investor.data_library import empty_manifest, save_manifest
 from value_investor.storage import write_json
@@ -1030,7 +1030,7 @@ def test_cross_listing_name_matches_without_a_local_venue():
     )
 
 
-@pytest.mark.committed_data
+@mark.committed_data
 def test_trading212_catalogue_index_has_no_shared_yahoo_folders():
     """Every STOCK maps to a distinct Yahoo folder, or same ISIN when duplicated."""
     from value_investor.catalogue_explorer import _instrument_rows, t212_yahoo_folder_collisions

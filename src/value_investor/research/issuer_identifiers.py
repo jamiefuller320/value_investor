@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import urllib.error
 import urllib.parse
@@ -26,6 +27,18 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_ISSUER_IDENTIFIERS_PATH = Path("docs/data/library/issuer_identifiers.json")
 GLEIF_LEI_RECORDS_URL = "https://api.gleif.org/api/v1/lei-records"
+
+
+def issuer_identifiers_path(path: Path | None = None) -> Path:
+    """Resolve cache path; ``FTSE_ISSUER_IDENTIFIERS_PATH`` overrides for CI/tmp roots."""
+    if path is not None:
+        return Path(path)
+    override = os.environ.get("FTSE_ISSUER_IDENTIFIERS_PATH", "").strip()
+    if override:
+        return Path(override)
+    return DEFAULT_ISSUER_IDENTIFIERS_PATH
+
+
 GLEIF_PAGE_SIZE = 8
 HttpGet = Callable[..., bytes]
 
@@ -127,7 +140,7 @@ def _normalize_mic(value: str | None) -> str | None:
 
 
 def load_issuer_identifiers(path: Path | None = None) -> dict[str, Any]:
-    path = Path(path or DEFAULT_ISSUER_IDENTIFIERS_PATH)
+    path = issuer_identifiers_path(path)
     empty = {
         "schema_version": 1,
         "updated_at": None,
@@ -223,7 +236,7 @@ def save_issuer_lei(
     lei_country: str = "",
     source: str = "gleif",
 ) -> Path:
-    path = Path(path or DEFAULT_ISSUER_IDENTIFIERS_PATH)
+    path = issuer_identifiers_path(path)
     payload = load_issuer_identifiers(path)
     issuers = dict(payload.get("issuers") or {})
     key = (ticker or "").strip().upper()
@@ -262,7 +275,7 @@ def save_issuer_identity(
     source: str = "manual",
 ) -> Path:
     """Persist durable official identifiers without dropping previously cached fields."""
-    path = Path(path or DEFAULT_ISSUER_IDENTIFIERS_PATH)
+    path = issuer_identifiers_path(path)
     payload = load_issuer_identifiers(path)
     issuers = dict(payload.get("issuers") or {})
     key = (ticker or "").strip().upper()
