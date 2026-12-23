@@ -229,7 +229,10 @@ def _cmd_ingest_post_run_review(args: argparse.Namespace) -> int:
 
 
 def _cmd_overnight_review(args: argparse.Namespace) -> int:
-    from value_investor.overnight_auto_review import run_overnight_auto_review, run_overnight_review_pass
+    from value_investor.overnight_auto_review import (
+        run_overnight_auto_review,
+        run_overnight_review_pass,
+    )
 
     if args.observe_only:
         _, digest, finding = run_overnight_auto_review(
