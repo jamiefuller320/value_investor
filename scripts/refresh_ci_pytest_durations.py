@@ -13,9 +13,7 @@ from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = _REPO / "tests" / "ci_pytest_durations.json"
-_LINE = re.compile(
-    r"^\s*(?P<sec>\d+(?:\.\d+)?)s\s+(?:setup|call|teardown)\s+(?P<node>[^:]+)::"
-)
+_LINE = re.compile(r"^\s*(?P<sec>\d+(?:\.\d+)?)s\s+(?:setup|call|teardown)\s+(?P<node>[^:]+)::")
 
 
 def aggregate_durations(lines: list[str]) -> dict[str, float]:
