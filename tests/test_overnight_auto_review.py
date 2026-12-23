@@ -22,6 +22,8 @@ from value_investor.overnight_auto_review import (
     load_overnight_policy,
     overnight_finding_from_digest,
     overnight_window_start,
+    patch_ops_status_with_overnight_finding,
+    reconcile_overnight_t0_verification,
     run_overnight_auto_review,
     workflow_t0_rerun_allowed,
 )
@@ -37,6 +39,72 @@ def test_load_overnight_policy_defaults(tmp_path: Path):
 def test_workflow_never_auto_strategy():
     assert _workflow_never_auto_fix("strategy-book-forward.yml") is True
     assert _workflow_never_auto_fix("engineering-queue.yml") is False
+
+
+def test_reconcile_overnight_t0_verification_pass(tmp_path: Path, monkeypatch):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    write_json(
+        data_dir / ACTIONS_FILENAME,
+        {
+            "entries": [
+                {
+                    "tier": "T0",
+                    "at": "2026-12-22T20:00:00Z",
+                    "returncode": 0,
+                    "workflow_file": "ingest-loop.yml",
+                    "run_id": "1",
+                    "status": "awaiting_verify",
+                }
+            ]
+        },
+    )
+
+    def fake_fetch(**_kwargs):
+        return [
+            {
+                "id": 2,
+                "created_at": "2026-12-22T21:00:00Z",
+                "conclusion": "success",
+                "path": ".github/workflows/ingest-loop.yml",
+            }
+        ]
+
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review.fetch_overnight_workflow_runs",
+        fake_fetch,
+    )
+    updated = reconcile_overnight_t0_verification(data_dir, repo="o/r", token="tok")
+    assert len(updated) == 1
+    assert updated[0]["status"] == "verified"
+
+
+def test_patch_ops_status_with_overnight_finding(tmp_path: Path):
+    status_path = tmp_path / "ops_status.json"
+    write_json(
+        status_path,
+        {
+            "findings": [
+                {"title": FINDING_TITLE, "severity": "warn", "category": "ops", "summary": "old"},
+                {"title": "Other", "severity": "ok", "category": "ops", "summary": "fine"},
+            ]
+        },
+    )
+    finding = OpsFinding(
+        severity="warn",
+        category="ops",
+        title=FINDING_TITLE,
+        summary="new digest",
+        auto_fixable=False,
+    )
+    patch_ops_status_with_overnight_finding(status_path, finding)
+    from value_investor.storage import read_json
+
+    payload = read_json(status_path)
+    titles = [row["title"] for row in payload["findings"]]
+    assert titles.count(FINDING_TITLE) == 1
+    overnight = next(row for row in payload["findings"] if row["title"] == FINDING_TITLE)
+    assert overnight["summary"] == "new digest"
 
 
 def test_overnight_window_start_before_evening_same_day():
