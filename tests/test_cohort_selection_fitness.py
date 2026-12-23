@@ -11,7 +11,7 @@ from value_investor.cohort_selection_fitness import (
     discover_knob_axis_discriminability,
     summarize_cohort_observations,
 )
-from value_investor.knob_calibration import calibrate_track
+from value_investor.knob_calibration import KnobGridAxis, calibrate_track
 from value_investor.paper_automation import AutomationConfig
 from value_investor.rebalance_log import append_rebalance_log
 
@@ -243,7 +243,14 @@ def test_calibrate_track_enables_cohort_fitness_for_ai_judgment(tmp_path: Path):
             track, _calibration_log_entry(gate={"local_time": f"2026-08-{day:02d}T12:00:00+00:00"})
         )
 
-    result = calibrate_track(track, n_folds=3)
+    # Full default grid (~36 combos × walk-forward) costs minutes in CI; keep a minimal grid.
+    compact_axes = (
+        KnobGridAxis("max_positions", (3, 4)),
+        KnobGridAxis("min_conviction", (0.0, 0.15)),
+        KnobGridAxis("sector_cap", (0.25,)),
+        KnobGridAxis("skip_timing_wait", (True,)),
+    )
+    result = calibrate_track(track, n_folds=3, axes=compact_axes)
     assert result["readiness"]["use_cohort_fitness"] is True
     assert result["knob_axis_discriminability"]
     top = result["candidates_ranked"][0]

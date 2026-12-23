@@ -140,12 +140,17 @@ def build_peer_model_pass_table(
     }
 
 
+_MAX_SECTOR_PEER_MANIFEST_WRITES = 24
+
+
 def ensure_sector_peer_manifests(
     ticker: str,
     *,
     sector: str | None = None,
     output_dir: Path | None = None,
     market: str | None = None,
+    history_dir: Path | None = None,
+    max_peer_writes: int = _MAX_SECTOR_PEER_MANIFEST_WRITES,
 ) -> int:
     """
     Write missing ``screen_run_manifest.json`` files for sector buy-tier peers.
@@ -189,7 +194,7 @@ def ensure_sector_peer_manifests(
     if not run_at or not effective_sector:
         return 0
 
-    paired = _latest_history_run_paths(COMMITTED_HISTORY_DIR)
+    paired = _latest_history_run_paths(history_dir or COMMITTED_HISTORY_DIR)
     if paired is None:
         return 0
     run_path, _models_path = paired
@@ -212,7 +217,12 @@ def ensure_sector_peer_manifests(
             peer_tickers.add(peer)
 
     written = 0
-    for peer in sorted(peer_tickers):
+    if max_peer_writes < 1:
+        return 0
+    peers_to_scan = sorted(peer_tickers)
+    if len(peers_to_scan) > max_peer_writes:
+        peers_to_scan = peers_to_scan[:max_peer_writes]
+    for peer in peers_to_scan:
         already_present = False
         for root in roots:
             manifest = _load_manifest(root / peer / "sources" / "screen_run_manifest.json")
