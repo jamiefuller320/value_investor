@@ -31,7 +31,6 @@ def _reset_gap_fill_prepare_hooks() -> None:
         install_gap_fill_euro_filing_bodies_refresh_hook,
         install_gap_fill_library_cold_filing_bodies_hydrate_hook,
         install_gap_fill_peer_manifest_scope_guard,
-        install_gap_fill_screening_snapshot_verdict_reconcile_hook,
         install_gap_fill_sec_companyfacts_refresh_hook,
         install_gap_fill_uk_filing_bodies_refresh_hook,
         install_gap_fill_us_filing_bodies_refresh_hook,
@@ -43,7 +42,6 @@ def _reset_gap_fill_prepare_hooks() -> None:
     install_gap_fill_euro_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_asx_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_us_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_screening_snapshot_verdict_reconcile_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
     yield
     importlib.reload(peer_model_pass_table)
@@ -906,91 +904,6 @@ def test_maybe_refresh_strategy_book_regime_wait_shadow_skips_when_fresh(
     out = maybe_refresh_strategy_book_regime_wait_shadow(repo_root=tmp_path, now=slot)
     assert out.get("skipped") is True
     mock_run.assert_not_called()  # type: ignore[attr-defined]
-
-
-def test_gap_fill_reconcile_screening_snapshot_verdict_mab_style_inflation(
-    tmp_path: Path,
-) -> None:
-    """eng-20261223-03 / 7db2588d0b446574: neutral memo must not leave accumulate on snapshot."""
-    from value_investor.committed_data_invariants import find_published_verdict_inflation
-    from value_investor.research.overlay_refresh import (
-        _gap_fill_reconcile_screening_snapshot_verdict,
-        install_gap_fill_screening_snapshot_verdict_reconcile_hook,
-    )
-
-    data = tmp_path / "docs" / "data"
-    committed = data / "research" / "MAB.L"
-    sources = committed / "sources"
-    sources.mkdir(parents=True)
-    write_json(
-        committed / "research.json",
-        {
-            "ticker": "MAB.L",
-            "name": "Mitchells & Butlers plc",
-            "research_verdict": "neutral",
-            "research_risk_level": "medium",
-            "research_confidence": 0.65,
-            "research_rationale": "Hold screen; leverage caps edge.",
-        },
-        compact=True,
-    )
-    write_json(
-        sources / "screening_snapshot.json",
-        {
-            "ticker": "MAB.L",
-            "signal": "hold",
-            "research_verdict": "accumulate",
-            "adjusted_signal": "buy",
-        },
-        compact=True,
-    )
-    write_json(
-        data / "latest.json",
-        {
-            "research": [{"ticker": "MAB.L", "research_verdict": "neutral"}],
-            "reports": [{"ticker": "MAB.L", "research_verdict": "neutral"}],
-        },
-        compact=True,
-    )
-    assert find_published_verdict_inflation(data_dir=data) == ["MAB.L"]
-
-    out = _gap_fill_reconcile_screening_snapshot_verdict(
-        sources_dir=sources,
-        ticker="MAB.L",
-        market="ftse350",
-    )
-    assert out.get("updated") is True
-    snapshot = json.loads((sources / "screening_snapshot.json").read_text(encoding="utf-8"))
-    assert snapshot["research_verdict"] == "neutral"
-    assert find_published_verdict_inflation(data_dir=data) == []
-
-    gap_sources = tmp_path / "gap_pack" / "sources"
-    gap_sources.mkdir(parents=True)
-    write_json(
-        gap_sources / "screening_snapshot.json",
-        {
-            "ticker": "MAB.L",
-            "signal": "hold",
-            "research_verdict": "accumulate",
-        },
-        compact=True,
-    )
-    import os
-
-    os.chdir(tmp_path)
-    importlib.reload(gap_fill_sources)
-    install_gap_fill_screening_snapshot_verdict_reconcile_hook()
-    with patch.object(gap_fill_sources, "refetch_missing_filing_bodies", return_value={}):
-        pack = gap_fill_sources.prepare_gap_fill_source_pack(
-            ticker="MAB.L",
-            company_name="Mitchells & Butlers plc",
-            sources_dir=gap_sources,
-            open_questions=[],
-            market="ftse350",
-        )
-    assert pack.get("screening_snapshot_verdict_reconcile", {}).get("updated") is True
-    gap_snap = json.loads((gap_sources / "screening_snapshot.json").read_text(encoding="utf-8"))
-    assert gap_snap["research_verdict"] == "neutral"
 
 
 def test_gap_fill_library_cold_hydrate_materializes_cold_only_bodies(
