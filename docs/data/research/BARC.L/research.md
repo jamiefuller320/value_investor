@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 26 · Updated 2026-12-23T02:16:29.397553+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-23T18:26:29.373400+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Empty news since 00:05 UTC is neutral; the 19-week stable buy screen and on-file filing metrics confirm accumulate while regulatory, leverage and litigation risks stay unresolved.
+Rationale: A Barclays NVIDIA sell-side note is neutral for the issuer; the 19-week stable buy screen and on-file filing metrics still support accumulate while regulatory, leverage and litigation risks remain unresolved.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -138,4 +138,9 @@ Regulatory, leverage and litigation concerns are still unresolved; reported Inve
 ### 2026-12-23T02:16:29.397553+00:00
 No new headlines in the batch since the 23 Dec early refresh (`articles` is empty).  
 The buy screen remains buy (19 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
+Regulatory, leverage and litigation concerns are still unresolved; reported Investec UK broking deal capital impact is not in issuer accounts in this batch.
+
+### 2026-12-23T18:26:29.373400+00:00
+Since the 23 Dec early refresh, the batch has only a Barclays sell-side note on NVIDIA—not new issuer accounts or capital-policy news.  
+The buy screen (19 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.  
 Regulatory, leverage and litigation concerns are still unresolved; reported Investec UK broking deal capital impact is not in issuer accounts in this batch.

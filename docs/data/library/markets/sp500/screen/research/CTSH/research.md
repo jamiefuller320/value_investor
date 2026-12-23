@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 62 · Updated 2026-12-23T02:29:32.429668+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-23T18:42:38.915397+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -309,3 +309,8 @@ Citi outsourcing-cut, Yacktman AI-transition scrutiny, and unconfirmed Capital I
 The 23 Dec 02:29 UTC news batch since the 00:19 refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings unchanged since the 15 Dec 8-K.  
 Citi outsourcing-cut, Yacktman AI-transition scrutiny, and unconfirmed Capital IQ themes are otherwise unchanged.
+
+### 2026-12-23T18:42:38.915397+00:00
+The 23 Dec 18:42 UTC news batch since the 02:29 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings unchanged since the 15 Dec 8-K.  
+Citi outsourcing-cut, Yacktman scrutiny, and unconfirmed Capital IQ themes are otherwise unchanged.

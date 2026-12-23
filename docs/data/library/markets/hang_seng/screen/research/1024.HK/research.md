@@ -1,6 +1,6 @@
 # Kuaishou Technology (1024.HK) — Research memo
 
-_Version 77 · Updated 2026-12-23T01:41:47.970645+00:00 · Mode: structured_verdict_update_
+_Version 78 · Updated 2026-12-23T17:53:27.604244+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.72
 Call63: underperform
-Rationale: Filed Q3 operating loss and nine-month profit down 61.9% YoY still weaken the buy case; empty Yahoo quarterly cash flow leaves screen TTM FCF unverified.
+Rationale: HKEX Q3/nine-month filing still shows operating loss and 61.9% YoY nine-month profit drop, weakening buy; Yahoo quarterly cash flow empty so TTM FCF stays unverified.
 RiskTags: regulatory, competitive, leverage, key_person, other
 
 ## Weekly updates
@@ -386,3 +386,8 @@ HKEX index refreshed at 23:38 UTC; Q3/nine-month to 30 Sep 2026 unchanged; struc
 No material change since the 22 Dec 23:38 UTC refresh: the incremental news batch returned zero Kuaishou articles.  
 Yahoo pack refreshed 23 Dec—quarterly income still ends 30 Jun 2026 (filed Q3 absent); quarterly cash flow empty (TTM suppressed).  
 HKEX index refreshed; Q3/nine-month to 30 Sep 2026 unchanged; structured annual “year in numbers” extract still empty.
+
+### 2026-12-23T17:53:27.604244+00:00
+No material change since the 23 Dec 01:41 UTC refresh: the incremental batch is only a broad Hong Kong open headline, not Kuaishou-specific news.  
+Yahoo pack refreshed 23 Dec—quarterly income still ends 30 Jun 2026 (filed Q3 absent); quarterly cash flow remains empty (TTM suppressed).  
+HKEX index refreshed; Q3/nine-month to 30 Sep 2026 unchanged; no new in-window filings.

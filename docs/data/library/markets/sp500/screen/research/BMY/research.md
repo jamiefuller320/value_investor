@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 16 · Updated 2026-12-23T02:22:38.172416+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-23T18:35:00.878726+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.61
+Confidence: 0.62
 Call63: inline
-Rationale: Empty news keeps milvexian miss and patent-cliff risks in focus; intact filing-backed cash flow only partly supports the strong-buy screen.
+Rationale: Augtyro companion-diagnostic FDA approval is incremental only; milvexian miss and patent-cliff risks still limit research support for the strong-buy screen despite intact filing-backed FCF.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -75,4 +75,9 @@ Since 22 Dec 22:18 the 23 Dec news batch returned no articles; milvexian and Eli
 
 ### 2026-12-23T02:22:38.172416+00:00
 Since 00:13 UTC, the 02:22 news batch returned no articles; the milvexian and Eliquis-cliff overhang is unchanged.  
+No new issuer SEC filings in supplied sources; FY2025 operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-23T18:35:00.878726+00:00
+Since 02:22 UTC, press reports FDA approval of FoundationOne CDx as the first US companion diagnostic for Augtyro in ROS1-positive advanced NSCLC; milvexian and Eliquis-cliff overhang is otherwise unchanged.  
+23 Dec headlines add cheap-valuation debate and BMY-vs-AZN pieces favouring AZN on growth; ETF/options items are noise only.  
 No new issuer SEC filings in supplied sources; FY2025 operating and free cash flow remain $14.2bn and $12.8bn.

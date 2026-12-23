@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 66 · Updated 2026-12-23T02:32:13.279798+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-23T18:45:29.902541+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.52
 Call63: underperform
-Rationale: On-file Q3 scale holds, but export-curb noise and cash-flow-versus-price scepticism still weaken conviction versus the strong_buy screen.
+Rationale: On-file Q3 scale and ~$174bn RPO support growth, but PC competitive pressure and cash-flow-versus-valuation scepticism still weaken conviction versus the strong_buy screen.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -329,3 +329,8 @@ Screen remains **strong_buy**; regulatory and cyclical risks are unchanged.
 The 02:31 UTC news batch adds HPE peer-volatility copy only; no new Dell disclosures or filings.  
 On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
 Screen remains **strong_buy**; no material change.
+
+### 2026-12-23T18:45:29.902541+00:00
+The 18:45 UTC batch adds PC-segment pressure copy (Apple, HP, weak demand, rising costs) alongside mixed dip-buy commentary (Seeking Alpha, Cramer 2027 mentions); immaterial Trump-Account headlines also appear.  
+On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
+Screen remains **strong_buy**; CSG competitive themes are press-only, not filing-backed.

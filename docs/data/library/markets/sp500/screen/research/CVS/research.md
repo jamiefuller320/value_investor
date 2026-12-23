@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 62 · Updated 2026-12-23T00:20:47.560293+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-23T18:45:03.444233+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Q3 profits and cash still underpin accumulate; with no new filings, membership caution and undisclosed split economics still weaken, not confirm, the strong-buy screen.
+Rationale: Q3 filing cash still supports accumulate; 23 Dec PBM-versus-Cigna and dividend commentary is mildly supportive, but medical-cost and split risks still weaken the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -309,3 +309,8 @@ No material change to the accumulate overlay versus the 18:42 refresh.
 Since 22 Dec 22:26 UTC, the batch is one Hartford holiday food-assistance PR item—operational noise only (news only, not filings).  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 22 Dec refresh.
+
+### 2026-12-23T18:45:03.444233+00:00
+Since 00:20 UTC, headlines add Zacks/yfinance CVS-versus-Cigna PBM commentary, healthcare dividend-recovery roundups, and a Sen. Boozman small CVS purchase disclosure (news only, not filings).
+Danaher biotechnology duplicates are peer-only; nothing new on retail–insurance split economics.
+No new SEC extracts beyond the 4 Nov Q3 10-Q; no material change to the accumulate overlay versus the 00:20 refresh.

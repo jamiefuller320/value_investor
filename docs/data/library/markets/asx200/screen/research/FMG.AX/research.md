@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 71 · Updated 2026-12-23T02:38:25.281417+00:00 · Mode: structured_verdict_update_
+_Version 72 · Updated 2026-12-23T18:51:29.826666+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.64
 Call63: inline
-Rationale: Research weakens the strong buy case: FY26 cashflow supports value, but Q1 miss, stalled CMRG and China surplus themes persist; the 02:37 news batch adds no disclosure.
+Rationale: Research weakens the strong buy case: FY26 cashflow supports value, but Q1 miss, stalled CMRG and China surplus themes persist; the 18:50 news batch adds no disclosure.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -354,3 +354,8 @@ Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda fundi
 No new articles in the 23 Dec 02:37 UTC news batch since the 00:24 refresh.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda funding themes are unchanged in the pack.  
 02:38 filings refetch adds no new indexed company disclosure bodies; no material change.
+
+### 2026-12-23T18:51:29.826666+00:00
+One Kalkine piece since the 02:38 UTC refresh covers Eliwana electric haulage integration—no company-specific disclosure in the pack.  
+Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda funding themes are unchanged.  
+No material change; no new indexed filing bodies.
