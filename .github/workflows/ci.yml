@@ -79,7 +79,7 @@ jobs:
     # 2026-11-22: shard 2 was cancelled at 25m after test_research_filings
     # stopped printing at 56%. The same shard had finished in 12m on the
     # previous commit, inside the documented stall window.
-    timeout-minutes: 50
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -213,4 +213,4 @@ jobs:
             --json
 
 # ci-retrigger: empty no-op to force pull_request workflow after silent agent-push skip
-# bumped 2026-12-23T12:28Z PR #1713 pytest shard timeout 50m + retrigger
+# bumped 2026-12-23T12:38Z PR #1713 revert 50m timeout; rebase after #1709 merges
