@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-22T12:42:48.554396+00:00",
+  "compiled_at": "2026-12-23T00:05:48.261212+00:00",
   "run_at": null,
-  "task_count": 406,
+  "task_count": 407,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7571,6 +7571,42 @@
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
     },
     {
+      "id": "eng-20261223-01",
+      "area": "ingest",
+      "title": "Root cause d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier",
+      "summary": "root cause for SEC filed FCF diverges from Yahoo basis on US buy-tier. open 3 days. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "d589daf00a336e20",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261222-07",
       "area": "ingest",
       "title": "Finding family a53db6458ccfa100: Recent workflow failure: Memo model comparison",
@@ -7611,6 +7647,56 @@
       "pr_number": 1685,
       "completed_at": "2026-12-22T05:48:22.779704+00:00",
       "merged_at": "2026-12-22T06:21:56.155684+00:00",
+      "no_diff_count": 0
+    },
+    {
+      "id": "eng-20261222-06",
+      "area": "ingest",
+      "title": "Finding family ec5ef90c826457a0: Data pillar stalled name trace",
+      "summary": "data defect for Data pillar stalled name trace. Markets: aim, atx. Names: KETL.L, EVN.VI, JHD.L. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "ec5ef90c826457a0",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [
+          "aim",
+          "atx"
+        ],
+        "names": [
+          "KETL.L",
+          "EVN.VI",
+          "JHD.L"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "merged",
+      "result_path": "output/engineering_result_eng-20261222-06.md",
+      "branch_name": "cursor/eng-20261222-06-1de3",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1689",
+      "pr_number": 1689,
+      "completed_at": "2026-12-22T06:35:36.598431+00:00",
+      "merged_at": "2026-12-22T09:23:09.609142+00:00",
       "no_diff_count": 0
     },
     {
@@ -7751,56 +7837,6 @@
       "completed_at": "2026-12-22T04:51:31.198262+00:00",
       "merged_at": "2026-12-22T05:29:45.876630+00:00",
       "no_diff_count": 0
-    },
-    {
-      "id": "eng-20261222-06",
-      "area": "ingest",
-      "title": "Finding family ec5ef90c826457a0: Data pillar stalled name trace",
-      "summary": "data defect for Data pillar stalled name trace. Markets: aim, atx. Names: KETL.L, EVN.VI, JHD.L. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "ec5ef90c826457a0",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [
-          "aim",
-          "atx"
-        ],
-        "names": [
-          "KETL.L",
-          "EVN.VI",
-          "JHD.L"
-        ]
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "merged",
-      "result_path": "output/engineering_result_eng-20261222-06.md",
-      "branch_name": "cursor/eng-20261222-06-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-22T06:35:36.598431+00:00",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1689",
-      "pr_number": 1689,
-      "merged_at": "2026-12-22T09:23:09.609142+00:00"
     },
     {
       "id": "eng-20261221-12",
@@ -26025,5 +26061,7 @@
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
     "last_sent_at": "2026-12-22T15:20:04.084837+00:00",
     "cooldown_hours": 12.0
-  }
+  },
+  "generated_at": "2026-12-23T00:05:48.261212+00:00",
+  "data_self_heal_compiled": true
 }
