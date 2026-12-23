@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-23T12:40:22.622630+00:00`
+Generated: `2026-12-23T17:41:07.881461+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,6 +33,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
+- `data_self_heal`/verified PR #1711 `eng-20261223-03` — Finding family 7db2588d0b446574: Committed dashboard data invariants failed
 - `data_self_heal`/verified PR #1708 `eng-20261223-05` — Finding family b19065ad1a3c35bb: Recent workflow failure: Library cold dual-write
 - `data_self_heal`/verified PR #1705 `eng-20261223-06` — Finding family 3640c156c660adda: Workflow overdue: Library cold dual-write
 - `data_self_heal`/verified PR #1703 `eng-20261223-01` — Root cause d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier
