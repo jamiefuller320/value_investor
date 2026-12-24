@@ -733,9 +733,7 @@ def upload_cold_blobs(
     use_listing = existing_keys is not None  # includes empty listing (no HEAD per object)
     file_count = len(files)
     if tour_state is not None:
-        tour_origin_idx = (
-            tour_state.tour_origin_file_index if file_count else 0
-        )
+        tour_origin_idx = tour_state.tour_origin_file_index if file_count else 0
         tour_pos = tour_state.tour_position if file_count else 0
         keys_done_baseline = tour_state.keys_done_baseline
         resume_from_file_index = tour_state.resume_tour_origin_file_index

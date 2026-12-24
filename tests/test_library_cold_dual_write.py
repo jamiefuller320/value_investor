@@ -651,14 +651,7 @@ def test_run_invokes_checkpoint_cadence(tmp_path: Path, monkeypatch):
 
 def _cold_file(lib: Path, ticker: str, name: str = "a.txt") -> Path:
     body = (
-        lib
-        / "catalogue_explorer"
-        / "research"
-        / ticker
-        / "sources"
-        / "filings"
-        / "bodies"
-        / name
+        lib / "catalogue_explorer" / "research" / ticker / "sources" / "filings" / "bodies" / name
     )
     body.parent.mkdir(parents=True, exist_ok=True)
     return body
