@@ -8,6 +8,7 @@ import logging
 import os
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from collections.abc import Iterable
@@ -6893,6 +6894,43 @@ def _commit_counts_by_day(
     return counts
 
 
+class _GitHubActionsLogsRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Drop Authorization on redirect off api.github.com (Azure log blobs reject Bearer)."""
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        orig_host = urllib.parse.urlparse(req.full_url).netloc
+        new_host = urllib.parse.urlparse(newurl).netloc
+        if orig_host == new_host:
+            return urllib.request.Request(
+                newurl,
+                headers=dict(req.header_items()),
+                method=req.get_method(),
+            )
+        clean = {
+            header: value
+            for header, value in req.header_items()
+            if header.lower() != "authorization"
+        }
+        return urllib.request.Request(newurl, headers=clean, method=req.get_method())
+
+
+def _github_actions_job_log_api_url(owner: str, name: str, job_id: int | str) -> str:
+    return f"https://api.github.com/repos/{owner}/{name}/actions/jobs/{job_id}/logs"
+
+
+def _open_github_actions_job_logs(request: urllib.request.Request, *, timeout: int = 60):
+    opener = urllib.request.build_opener(_GitHubActionsLogsRedirectHandler())
+    return opener.open(request, timeout=timeout)
+
+
 def github_actions_job_log_text(
     job_id: int | str,
     *,
@@ -6903,15 +6941,24 @@ def github_actions_job_log_text(
     """Download and concatenate text from a GitHub Actions job log archive."""
     owner, name = repo.split("/", 1)
     request = urllib.request.Request(
-        f"https://api.github.com/repos/{owner}/{name}/actions/jobs/{job_id}/logs",
+        _github_actions_job_log_api_url(owner, name, job_id),
         headers={
             "Authorization": f"Bearer {token}",
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": GITHUB_API_VERSION,
         },
     )
-    with urllib.request.urlopen(request, timeout=60) as response:
-        raw = response.read(max_bytes + 1)
+    try:
+        with _open_github_actions_job_logs(request, timeout=60) as response:
+            raw = response.read(max_bytes + 1)
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as exc:
+        logger.warning(
+            "GitHub Actions job log download failed job_id=%s repo=%s: %s",
+            job_id,
+            repo,
+            exc,
+        )
+        raise
     if raw.startswith(b"PK"):
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
             return "\n".join(

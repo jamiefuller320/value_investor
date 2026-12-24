@@ -21,6 +21,7 @@ from value_investor.overnight_auto_review import (
     apply_t0_rectification,
     apply_t1_t2_rectification,
     build_morning_digest,
+    build_overnight_gha_snapshot,
     classify_run_row,
     load_overnight_policy,
     overnight_finding_from_digest,
@@ -60,6 +61,61 @@ def test_fetch_job_log_excerpt_download_path(monkeypatch):
     )
     excerpt = _fetch_job_log_excerpt(42, repo="owner/repo", token="secret")
     assert "FAILED tests/test_ci.py" in excerpt
+
+
+def test_classify_hard_failure_empty_log_suggests_daily_hub():
+    row = classify_run_row(
+        {
+            "id": 9,
+            "path": ".github/workflows/engineering-queue.yml",
+            "conclusion": "failure",
+        },
+        log_text="",
+    )
+    assert row["suggested_tier"] == "T3"
+    assert row["suggested_action"] == "daily_hub"
+    assert "flake/skip" not in (row["suggested_reason"] or "").lower()
+    assert "unavailable" in (row["suggested_reason"] or "").lower()
+
+
+def test_build_snapshot_fetches_hard_failures_not_cancelled(monkeypatch, tmp_path: Path):
+    calls: list[int | str] = []
+
+    def fake_fetch_logs(run_id, *, repo, token, max_bytes=64_000):
+        calls.append(run_id)
+        return "traceback" if run_id == 2 else ""
+
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review._fetch_job_log_excerpt",
+        fake_fetch_logs,
+    )
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review.fetch_overnight_workflow_runs",
+        lambda **_k: [
+            {
+                "id": 1,
+                "conclusion": "cancelled",
+                "path": ".github/workflows/ci.yml",
+                "event": "push",
+            },
+            {"id": 2, "conclusion": "failure", "path": ".github/workflows/engineering-queue.yml"},
+            {"id": 3, "conclusion": "cancelled", "path": ".github/workflows/ingest-loop.yml"},
+            {"id": 4, "conclusion": "failure", "path": ".github/workflows/library-grow.yml"},
+        ],
+    )
+    snap = build_overnight_gha_snapshot(
+        data_dir=tmp_path,
+        repo="o/r",
+        token="tok",
+        now=datetime(2026, 12, 24, 3, 0, tzinfo=UTC),
+    )
+    assert calls == [2, 4]
+    assert snap["summary"]["failure_logs_fetched"] == 2
+    by_id = {row["run_id"]: row for row in snap["runs"]}
+    assert by_id[1]["log_excerpt"] == ""
+    assert by_id[2]["suggested_action"] == "daily_hub"
+    assert by_id[3]["suggested_action"] == "ignore"
+    assert "cancelled" in (by_id[3]["suggested_reason"] or "").lower()
 
 
 def test_overnight_review_cli_observe_only_no_network(tmp_path: Path, monkeypatch):
