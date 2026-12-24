@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from value_investor.ops_monitor import _parse_github_time, github_api_get
 
 MAX_CANCELLED_JOBS_API_LOOKUPS = 6
@@ -18,12 +20,51 @@ _JOB_TIMEOUT_ANNOTATION_RE = re.compile(
     r"timed out after \d+ minutes",
     re.IGNORECASE,
 )
-_WORKFLOW_JOB_BLOCK_RE = re.compile(
-    r"^  ([a-zA-Z][\w-]*):\s*\n(.*?)(?=^  [a-zA-Z][\w-]*:\s*$|\Z)",
-    re.MULTILINE | re.DOTALL,
-)
-_WORKFLOW_TIMEOUT_RE = re.compile(r"^\s{4}timeout-minutes:\s*(\d+)\s*$", re.MULTILINE)
+_MATRIX_JOB_NAME_RE = re.compile(r"^(.+?)\s*\([^)]+\)\s*$")
+_GHA_EXPR_RE = re.compile(r"\$\{\{[^}]+\}\}")
 _SETUP_COMPLETE_STEP_NAMES = frozenset({"set up job", "complete job"})
+
+
+def _display_name_lookup_keys(name_value: str, job_id: str) -> list[str]:
+    """Static keys for a workflow job ``name:`` (may contain ``${{ }}``)."""
+    stripped = _GHA_EXPR_RE.sub("", name_value).strip()
+    stripped = re.sub(r"\s+", " ", stripped)
+    keys: list[str] = []
+    if stripped:
+        keys.append(stripped)
+        if "(" in stripped:
+            prefix = stripped.split("(", 1)[0].strip()
+            if prefix:
+                keys.append(prefix)
+    if job_id not in keys:
+        keys.append(job_id)
+    return keys
+
+
+def build_workflow_job_timeout_lookup(
+    workflow_data: dict[str, Any],
+    *,
+    default_minutes: int = _GITHUB_DEFAULT_JOB_TIMEOUT_MINUTES,
+) -> dict[str, int]:
+    """Map API job names and YAML job ids → timeout-minutes."""
+    lookup: dict[str, int] = {}
+    jobs = workflow_data.get("jobs")
+    if not isinstance(jobs, dict):
+        return lookup
+    for job_id, job_def in jobs.items():
+        if not isinstance(job_def, dict):
+            continue
+        raw_timeout = job_def.get("timeout-minutes", default_minutes)
+        try:
+            timeout = int(raw_timeout)
+        except (TypeError, ValueError):
+            timeout = default_minutes
+        lookup[job_id] = timeout
+        name = job_def.get("name")
+        if isinstance(name, str) and name.strip():
+            for key in _display_name_lookup_keys(name, job_id):
+                lookup.setdefault(key, timeout)
+    return lookup
 
 
 def parse_workflow_job_timeouts_minutes(
@@ -31,15 +72,16 @@ def parse_workflow_job_timeouts_minutes(
     *,
     default_minutes: int = _GITHUB_DEFAULT_JOB_TIMEOUT_MINUTES,
 ) -> dict[str, int]:
-    """Map workflow job id → timeout-minutes from committed workflow YAML text."""
-    if "jobs:" not in workflow_text:
+    """Parse committed workflow YAML into a timeout lookup table."""
+    if not workflow_text.strip():
         return {}
-    timeouts: dict[str, int] = {}
-    for match in _WORKFLOW_JOB_BLOCK_RE.finditer(workflow_text):
-        job_id, body = match.group(1), match.group(2)
-        cap = _WORKFLOW_TIMEOUT_RE.search(body)
-        timeouts[job_id] = int(cap.group(1)) if cap else default_minutes
-    return timeouts
+    try:
+        data = yaml.safe_load(workflow_text)
+    except yaml.YAMLError:
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return build_workflow_job_timeout_lookup(data, default_minutes=default_minutes)
 
 
 def load_workflow_job_timeouts_minutes(
@@ -57,6 +99,26 @@ def load_workflow_job_timeouts_minutes(
     except OSError:
         return {}
     return parse_workflow_job_timeouts_minutes(text, default_minutes=default_minutes)
+
+
+def resolve_job_timeout_minutes(
+    api_job_name: str,
+    lookup: dict[str, int],
+    *,
+    default_minutes: int = _GITHUB_DEFAULT_JOB_TIMEOUT_MINUTES,
+) -> int:
+    """Resolve GitHub Actions job display name (incl. matrix suffix) to timeout cap."""
+    name = str(api_job_name or "").strip()
+    if not name:
+        return default_minutes
+    if name in lookup:
+        return lookup[name]
+    matrix_match = _MATRIX_JOB_NAME_RE.match(name)
+    if matrix_match:
+        base = matrix_match.group(1).strip()
+        if base in lookup:
+            return lookup[base]
+    return default_minutes
 
 
 def _job_duration_seconds(job: dict[str, Any]) -> int | None:
@@ -118,7 +180,7 @@ def infer_cancelled_job_timeout(
         duration = _job_duration_seconds(job)
         if duration is None:
             continue
-        timeout_minutes = int(caps.get(job_name, _GITHUB_DEFAULT_JOB_TIMEOUT_MINUTES))
+        timeout_minutes = resolve_job_timeout_minutes(job_name, caps)
         cap_seconds = timeout_minutes * 60
         step_name = _timeout_step_hit(job)
         annotation_hit = _mentions_job_timeout_in_payload(job)
