@@ -814,10 +814,10 @@ def test_run_persists_and_resumes_upload_cursor(tmp_path: Path, monkeypatch):
     )
     payload = json.loads(status.read_text(encoding="utf-8"))
     assert payload["sync"]["resume_from_file_index"] == 0
-    assert payload["sync"]["keys_done"] == 4
-    assert payload["sync"]["keys_done_cumulative"] == 6
+    assert payload["sync"]["keys_done"] == 2
+    assert payload["sync"]["keys_done_cumulative"] == 4
     assert payload["sync"]["complete"] is True
-    assert fake.put_calls == 4
+    assert fake.put_calls == 2
     assert "upload_cursor" not in payload
 
 
@@ -1038,13 +1038,34 @@ def test_tour_spans_multiple_runs(tmp_path: Path, monkeypatch):
         unique_keys_total=6,
         prior_sync_complete=False,
     )
+    files_count = len(iter_cold_library_files(lib))
+    tour = upload_tour_file_indices(0, files_count)
+    remaining = len(tour) - state2.tour_position
+    assert remaining == 2
+
+    from value_investor import library_cold_dual_write as lcw
+    from value_investor.data_backup import sha256_file as real_sha256
+
+    hash_calls = {"n": 0}
+
+    def counting_sha(path: Path):
+        hash_calls["n"] += 1
+        return real_sha256(path)
+
+    monkeypatch.setattr(lcw, "count_unique_content_keys", lambda _root: files_count)
+    hash_calls["n"] = 0
+    monkeypatch.setattr(lcw, "sha256_file", counting_sha)
+    deadline = make_deadline(remaining)
     third, cursor3 = upload_cold_blobs(
         lib,
         bucket_prefix=prefix,
         client=fake,
         existing_keys=listed,
         tour_state=state2,
+        upload_deadline_epoch=deadline,
     )
     assert third.complete
+    assert not third.stopped_early
     assert cursor3 is None
+    assert hash_calls["n"] == remaining
     assert fake.put_calls == 6

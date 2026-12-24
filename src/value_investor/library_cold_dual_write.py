@@ -749,7 +749,6 @@ def upload_cold_blobs(
             resolved = _tour_position_for_file_index(seed_tour, resume_idx)
             tour_pos = resolved if resolved is not None else 0
     tour = upload_tour_file_indices(tour_origin_idx, file_count) if file_count else []
-    segment_start_tour_pos = tour_pos if tour else 0
     file_errors: dict[int, str] = {}
     pending = tour_state.pending_error_rel_paths if tour_state else frozenset()
     for rel in pending:
@@ -758,6 +757,9 @@ def upload_cold_blobs(
             file_errors[idx] = f"pending: {rel}"
     lap_completed = file_count == 0
     files_processed = 0
+
+    def _lap_closed() -> bool:
+        return tour_pos == 0 and files_processed > 0
 
     def _sync_errors() -> None:
         errors.clear()
@@ -825,7 +827,7 @@ def upload_cold_blobs(
             file_errors[file_index] = f"{path}: {exc}"
             tour_pos = (tour_pos + 1) % len(tour)
             files_processed += 1
-            if tour_pos == segment_start_tour_pos and files_processed > 0:
+            if _lap_closed():
                 lap_completed = True
                 break
             continue
@@ -834,7 +836,7 @@ def upload_cold_blobs(
             file_errors.pop(file_index, None)
             tour_pos = (tour_pos + 1) % len(tour)
             files_processed += 1
-            if tour_pos == segment_start_tour_pos and files_processed > 0:
+            if _lap_closed():
                 lap_completed = True
                 break
             continue
@@ -868,7 +870,7 @@ def upload_cold_blobs(
             file_errors[file_index] = f"{full_key}: {exc}"[:500]
         tour_pos = (tour_pos + 1) % len(tour)
         files_processed += 1
-        if tour_pos == segment_start_tour_pos and files_processed > 0:
+        if _lap_closed():
             lap_completed = True
             break
 
