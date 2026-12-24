@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T11:31:45.317458+00:00",
+  "generated_at": "2026-12-24T09:38:46.895838+00:00",
   "observe_only": true,
   "influences_live": false,
   "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
@@ -9,24 +9,34 @@
     "buy_tier_level": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-23T11:31:31.074075+00:00",
+      "generated_at": "2026-12-24T09:38:28.710374+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "evidence_heuristic",
       "judge_spec_id": "heuristic.v1",
       "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 2,
+      "card_count": 36,
       "verdict_counts": {
-        "agree": 2,
+        "agree": 32,
         "veto": 0,
-        "abstain": 0
+        "abstain": 4
       },
       "by_algo_action": {
         "rebuy_skip": {
-          "agree": 2,
+          "agree": 27,
           "veto": 0,
           "abstain": 0
+        },
+        "sell": {
+          "agree": 4,
+          "veto": 0,
+          "abstain": 0
+        },
+        "buy": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 4
         }
       },
       "veto_sell_count": 0,
@@ -46,24 +56,29 @@
     "buy_tier_level_dca": {
       "schema_version": 1,
       "track_id": "buy_tier_level_dca",
-      "generated_at": "2026-12-23T11:31:38.396745+00:00",
+      "generated_at": "2026-12-24T09:38:37.831420+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "evidence_heuristic",
       "judge_spec_id": "heuristic.v1",
       "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 3,
+      "card_count": 5,
       "verdict_counts": {
-        "agree": 3,
+        "agree": 4,
         "veto": 0,
-        "abstain": 0
+        "abstain": 1
       },
       "by_algo_action": {
-        "buy": {
-          "agree": 3,
+        "sell": {
+          "agree": 4,
           "veto": 0,
           "abstain": 0
+        },
+        "buy": {
+          "agree": 0,
+          "veto": 0,
+          "abstain": 1
         }
       },
       "veto_sell_count": 0,
@@ -114,22 +129,32 @@
     "ai_judgment_matched30_fair": {
       "schema_version": 1,
       "track_id": "ai_judgment_matched30_fair",
-      "generated_at": "2026-12-23T11:31:12.677015+00:00",
+      "generated_at": "2026-12-24T09:38:06.322803+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "evidence_heuristic",
       "judge_spec_id": "heuristic.v1",
       "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 3,
+      "card_count": 11,
       "verdict_counts": {
-        "agree": 3,
+        "agree": 11,
         "veto": 0,
         "abstain": 0
       },
       "by_algo_action": {
         "rebuy_skip": {
-          "agree": 3,
+          "agree": 9,
+          "veto": 0,
+          "abstain": 0
+        },
+        "sell": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        },
+        "buy": {
+          "agree": 1,
           "veto": 0,
           "abstain": 0
         }
@@ -151,35 +176,33 @@
     "buy_tier_matched30_fair": {
       "schema_version": 1,
       "track_id": "buy_tier_matched30_fair",
-      "generated_at": "2026-12-23T11:31:24.270758+00:00",
+      "generated_at": "2026-12-24T09:38:19.894359+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "evidence_heuristic",
       "judge_spec_id": "heuristic.v1",
       "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 4,
+      "card_count": 2,
       "verdict_counts": {
-        "agree": 3,
-        "veto": 1,
+        "agree": 2,
+        "veto": 0,
         "abstain": 0
       },
       "by_algo_action": {
         "sell": {
           "agree": 1,
-          "veto": 1,
+          "veto": 0,
           "abstain": 0
         },
         "buy": {
-          "agree": 2,
+          "agree": 1,
           "veto": 0,
           "abstain": 0
         }
       },
-      "veto_sell_count": 1,
-      "veto_sell_tickers": [
-        "OSB.L"
-      ],
+      "veto_sell_count": 0,
+      "veto_sell_tickers": [],
       "promotion_gate": {
         "ready_for_hard_veto": false,
         "requires": [
