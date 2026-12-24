@@ -7,8 +7,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from value_investor.ops_monitor import _parse_github_time, github_api_get
 
 MAX_CANCELLED_JOBS_API_LOOKUPS = 6
@@ -22,7 +20,36 @@ _JOB_TIMEOUT_ANNOTATION_RE = re.compile(
 )
 _MATRIX_JOB_NAME_RE = re.compile(r"^(.+?)\s*\([^)]+\)\s*$")
 _GHA_EXPR_RE = re.compile(r"\$\{\{[^}]+\}\}")
+_WORKFLOW_JOB_BLOCK_RE = re.compile(
+    r"^  ([a-zA-Z][\w-]*):\s*\n(.*?)(?=^  [a-zA-Z][\w-]*:\s*$|\Z)",
+    re.MULTILINE | re.DOTALL,
+)
+_WORKFLOW_TIMEOUT_RE = re.compile(r"^\s{4}timeout-minutes:\s*(\d+)\s*$", re.MULTILINE)
 _SETUP_COMPLETE_STEP_NAMES = frozenset({"set up job", "complete job"})
+
+
+def _load_yaml_module() -> Any | None:
+    try:
+        import yaml
+    except ImportError:
+        return None
+    return yaml
+
+
+def _parse_job_id_only_timeouts(
+    workflow_text: str,
+    *,
+    default_minutes: int = _GITHUB_DEFAULT_JOB_TIMEOUT_MINUTES,
+) -> dict[str, int]:
+    """Map workflow job id → timeout-minutes without PyYAML (display names omitted)."""
+    if "jobs:" not in workflow_text:
+        return {}
+    timeouts: dict[str, int] = {}
+    for match in _WORKFLOW_JOB_BLOCK_RE.finditer(workflow_text):
+        job_id, body = match.group(1), match.group(2)
+        cap = _WORKFLOW_TIMEOUT_RE.search(body)
+        timeouts[job_id] = int(cap.group(1)) if cap else default_minutes
+    return timeouts
 
 
 def _display_name_lookup_keys(name_value: str, job_id: str) -> list[str]:
@@ -75,12 +102,15 @@ def parse_workflow_job_timeouts_minutes(
     """Parse committed workflow YAML into a timeout lookup table."""
     if not workflow_text.strip():
         return {}
+    yaml_mod = _load_yaml_module()
+    if yaml_mod is None:
+        return _parse_job_id_only_timeouts(workflow_text, default_minutes=default_minutes)
     try:
-        data = yaml.safe_load(workflow_text)
-    except yaml.YAMLError:
-        return {}
+        data = yaml_mod.safe_load(workflow_text)
+    except yaml_mod.YAMLError:
+        return _parse_job_id_only_timeouts(workflow_text, default_minutes=default_minutes)
     if not isinstance(data, dict):
-        return {}
+        return _parse_job_id_only_timeouts(workflow_text, default_minutes=default_minutes)
     return build_workflow_job_timeout_lookup(data, default_minutes=default_minutes)
 
 

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import builtins
 import json
+import sys
 from pathlib import Path
 
 from value_investor.overnight_cancelled_timeout import (
@@ -153,6 +155,34 @@ jobs:
     lookup = parse_workflow_job_timeouts_minutes(workflow)
     assert resolve_job_timeout_minutes("Pytest (shard 0/4)", lookup) == 40
     assert resolve_job_timeout_minutes("Pytest (shard 1/4)", lookup) == 40
+
+
+def test_parse_workflow_timeouts_without_pyyaml_falls_back_to_job_ids(monkeypatch):
+    workflow = """
+name: Sample
+on: workflow_dispatch
+jobs:
+  sync:
+    name: Library cold dual-write
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+"""
+    monkeypatch.delitem(sys.modules, "yaml", raising=False)
+    real_import = builtins.__import__
+
+    def _block_yaml_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if name == "yaml":
+            raise ImportError("simulated missing PyYAML")
+        return real_import(name, globals, locals, fromlist, level)
+
+    monkeypatch.setattr(builtins, "__import__", _block_yaml_import)
+    lookup = parse_workflow_job_timeouts_minutes(workflow)
+    assert lookup["sync"] == 45
+    assert "Library cold dual-write" not in lookup
+    assert resolve_job_timeout_minutes("sync", lookup) == 45
+    assert resolve_job_timeout_minutes("Library cold dual-write", lookup) == 360
 
 
 def test_matrix_timeout_cancel_at_cap_with_display_name():
