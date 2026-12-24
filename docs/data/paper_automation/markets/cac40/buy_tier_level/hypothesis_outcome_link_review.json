@@ -3,7 +3,7 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-23T14:18:26.253438+00:00",
+  "generated_at": "2026-12-24T14:18:35.760991+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
@@ -42,15 +42,19 @@
     }
   },
   "swap_rotation_by_thesis": {
-    "closed_rotation_count": 2,
-    "sell_legs_total": 2,
+    "closed_rotation_count": 3,
+    "sell_legs_total": 7,
     "sell_legs_unknown_thesis": 0,
     "by_thesis_status": {
       "intact": {
         "leg_count": 0
       },
       "weakening": {
-        "leg_count": 0
+        "leg_count": 5,
+        "replacement_outperformed_rate": 0.0,
+        "verdicts": {
+          "exit_outperformed": 5
+        }
       },
       "broken": {
         "leg_count": 2,
@@ -65,13 +69,11 @@
     }
   },
   "readiness": {
-    "ready_for_thesis_outcome_analysis": false,
+    "ready_for_thesis_outcome_analysis": true,
     "hold_closed_with_thesis": 16,
-    "swap_sell_legs_with_thesis": 2,
-    "gaps": [
-      "swap sell legs with thesis=2 (target >=5)"
-    ],
-    "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
+    "swap_sell_legs_with_thesis": 7,
+    "gaps": [],
+    "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
   },
   "learning_hints": [],
   "note": "Links thesis_status_at_start on exit_timing cohorts to hold-recovery and swap-rotation outcomes. Does not auto-apply exit policy."

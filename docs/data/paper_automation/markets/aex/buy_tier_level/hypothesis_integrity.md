@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-23T14:18:30.487256+00:00
+Track: `buy_tier_level` · updated 2026-12-24T14:18:43.431292+00:00
 
 ## Portfolio loser feedback
 
@@ -18,13 +18,10 @@ Track: `buy_tier_level` · updated 2026-12-23T14:18:30.487256+00:00
 - data_quality 1.00
 - conviction 71%
 
-### ASM.AS — intact / hold_tolerate (-5.7%)
-- price drawdown alone does not invalidate value thesis
+### ASM.AS — weakening / watch_review (-5.7%)
+- research verdict neutral
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 1.00
-- conviction 52%
 
 ### ADYEN.AS — intact / hold_tolerate (-4.4%)
 - still buy
