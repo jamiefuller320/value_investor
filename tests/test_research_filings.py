@@ -71,6 +71,7 @@ from value_investor.research.filings import (
     headline_relevant_to_issuer,
     ingest_filings,
     install_fetch_cashflow_fallback,
+    ir_allowlist_direct_eligible,
     load_ir_url_allowlist,
     merge_filings,
     merge_ir_allowlist_filings,
@@ -8989,6 +8990,28 @@ def test_fetch_filings_ir_allowlist_barc_l_ftse350_builtin(tmp_path: Path):
     periods = {row["period"] for row in rows}
     assert "annual" in periods
     assert "interim" in periods
+
+
+def test_fetch_filings_ir_allowlist_hln_l_ftse350_builtin(tmp_path: Path):
+    """eng-20261224-02: HLN.L igc-20261224-01 had empty IR allowlist (gaps_remain_without_allowlist)."""
+    allowlist_path = tmp_path / "empty_ir.json"
+    allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
+
+    rows = fetch_filings_ir_allowlist("HLN.L", path=allowlist_path)
+    urls = {row["url"] for row in rows}
+    assert len(rows) == 4
+    assert "https://www.rns-pdf.londonstockexchange.com/rns/2433U_1-2026-2-24.pdf" in urls
+    assert "https://www.rns-pdf.londonstockexchange.com/rns/4443O_1-2026-7-29.pdf" in urls
+    assert (
+        "https://www.sec.gov/Archives/edgar/data/1900304/000110465926027443/hln-20251231x20f.htm"
+        in urls
+    )
+    assert all(row["source"] == "ir_allowlist" for row in rows)
+    periods = {row["period"] for row in rows}
+    assert "annual" in periods
+    assert "interim" in periods
+    assert "trading_update" in periods
+    assert ir_allowlist_direct_eligible("HLN.L")
 
 
 def test_builtin_ir_allowlist_includes_hoc_l():
