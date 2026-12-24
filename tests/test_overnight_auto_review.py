@@ -78,6 +78,56 @@ def test_classify_hard_failure_empty_log_suggests_daily_hub():
     assert "unavailable" in (row["suggested_reason"] or "").lower()
 
 
+def test_build_snapshot_routes_cancelled_job_timeout_to_hub(monkeypatch, tmp_path: Path):
+    timeout_diag = {
+        "kind": "job_timeout",
+        "summary": "library-cold-dual-write.yml: job sync cancelled at ~120m (cap 120m)",
+        "job_name": "sync",
+        "duration_seconds": 7200,
+        "timeout_minutes": 120,
+        "step_name": "Dual-write",
+    }
+
+    def fake_infer(**_kwargs):
+        return timeout_diag
+
+    jobs_calls: list[int | str] = []
+
+    def fake_jobs(run_id, *, repo, token):
+        jobs_calls.append(run_id)
+        return {"jobs": []}
+
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review.infer_cancelled_job_timeout",
+        fake_infer,
+    )
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review.fetch_workflow_run_jobs",
+        fake_jobs,
+    )
+    monkeypatch.setattr(
+        "value_investor.overnight_auto_review.fetch_overnight_workflow_runs",
+        lambda **_k: [
+            {
+                "id": 51524570651,
+                "conclusion": "cancelled",
+                "path": ".github/workflows/library-cold-dual-write.yml",
+            },
+        ],
+    )
+    snap = build_overnight_gha_snapshot(
+        data_dir=tmp_path,
+        repo="o/r",
+        token="tok",
+        now=datetime(2026, 12, 24, 12, 0, tzinfo=UTC),
+    )
+    assert jobs_calls == [51524570651]
+    row = snap["runs"][0]
+    assert row["suggested_action"] == "daily_hub"
+    assert row["cancelled_timeout"]["kind"] == "job_timeout"
+    assert snap["summary"]["cancelled_jobs_api_lookups"] == 1
+
+
 def test_build_snapshot_fetches_hard_failures_not_cancelled(monkeypatch, tmp_path: Path):
     calls: list[int | str] = []
 
@@ -115,7 +165,10 @@ def test_build_snapshot_fetches_hard_failures_not_cancelled(monkeypatch, tmp_pat
     assert by_id[1]["log_excerpt"] == ""
     assert by_id[2]["suggested_action"] == "daily_hub"
     assert by_id[3]["suggested_action"] == "ignore"
-    assert "cancelled" in (by_id[3]["suggested_reason"] or "").lower()
+    assert (
+        "superseded" in (by_id[3]["suggested_reason"] or "").lower()
+        or "cancelled" in (by_id[3]["suggested_reason"] or "").lower()
+    )
 
 
 def test_overnight_review_cli_observe_only_no_network(tmp_path: Path, monkeypatch):
