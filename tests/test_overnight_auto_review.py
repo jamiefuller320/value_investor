@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from io import StringIO
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
 from value_investor.engineering_tasks import load_engineering_tasks
@@ -14,6 +16,7 @@ from value_investor.overnight_auto_review import (
     FINDING_TITLE,
     MODE_T0_ENABLED,
     _apply_overnight_auto_merge_cap,
+    _fetch_job_log_excerpt,
     _workflow_never_auto_fix,
     apply_t0_rectification,
     apply_t1_t2_rectification,
@@ -34,6 +37,53 @@ def test_load_overnight_policy_defaults(tmp_path: Path):
     policy = load_overnight_policy(tmp_path)
     assert policy["allow_meta_narrow_fix"] is True
     assert policy["max_auto_merge_dispatches_per_night"] == 2
+
+
+def test_fetch_job_log_excerpt_download_path(monkeypatch):
+    """Regression: log helper must be github_actions_job_log_text (not removed _download_*)."""
+
+    def fake_api_get(url: str, token: str):
+        assert "/actions/runs/42/jobs" in url
+        return {"jobs": [{"id": 9001, "conclusion": "failure"}]}
+
+    def fake_log_text(job_id, *, repo, token, max_bytes):
+        assert job_id == 9001
+        assert repo == "owner/repo"
+        assert token == "secret"
+        assert max_bytes == 64_000
+        return "FAILED tests/test_ci.py::test_smoke - assert 0"
+
+    monkeypatch.setattr("value_investor.overnight_auto_review.github_api_get", fake_api_get)
+    monkeypatch.setattr(
+        "value_investor.ops_monitor.github_actions_job_log_text",
+        fake_log_text,
+    )
+    excerpt = _fetch_job_log_excerpt(42, repo="owner/repo", token="secret")
+    assert "FAILED tests/test_ci.py" in excerpt
+
+
+def test_overnight_review_cli_observe_only_no_network(tmp_path: Path, monkeypatch):
+    """Smoke CLI entry used by overnight-auto-review.yml (observe-only, no GitHub API)."""
+    from value_investor.ops_monitor_cli import main as ops_main
+
+    status = tmp_path / "data" / "ops_status.json"
+    status.parent.mkdir(parents=True)
+    write_json(status, {"findings": []})
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("GH_TOKEN", raising=False)
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+
+    with patch("sys.stdout", StringIO()):
+        rc = ops_main(
+            [
+                "overnight-review",
+                "--observe-only",
+                "--json",
+                "--status-path",
+                str(status),
+            ]
+        )
+    assert rc == 0
 
 
 def test_workflow_never_auto_strategy():
