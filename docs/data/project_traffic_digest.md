@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-24T12:38:31.903373+00:00`
+Generated: `2026-12-24T17:37:27.922770+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,7 +33,8 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- _(none merged today)_
+- `ingest_narrow`/verified PR #1724 `eng-20261224-02` — Seed IR allowlist for unmeasured/zero-body HLN.L — empty allowlist after 0-improve pin (igc-20261224-01)
+- `ingest_narrow`/verified PR #1721 `eng-20261224-01` — Close stubborn ingest gaps for BARC.L (chain 1/3: 0/0 bodies, run igc-20261224-01)
 
 ## PR fix occasions — common failure reasons
 - Occasion count: 500
