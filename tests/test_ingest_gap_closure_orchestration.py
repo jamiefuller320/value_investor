@@ -10,6 +10,8 @@ from unittest.mock import patch
 from value_investor.ingest_gap_closure import (
     GATE_FIELDS_MISSING_SIGNATURE,
     SECTOR_HEADWIND_GATE_COVERAGE_GAP_SIGNATURE,
+    _apply_coverage_gap_priority_sort,
+    _gap_row_pin_reason,
     data_self_heal_gate_fields_gap_closure_rerun,
     data_self_heal_sector_headwind_gap_closure_rerun,
     evaluate_eng_idle_gap_closure_dispatch,
@@ -19,6 +21,7 @@ from value_investor.ingest_gap_closure import (
     sector_headwind_coverage_gap_priority_tickers,
     select_library_gap_closure_candidate,
 )
+from value_investor.research.ingest_improvement import IngestImprovementTarget
 from value_investor.storage import write_json
 from value_investor.summary import CompanyReport
 
@@ -92,6 +95,87 @@ def test_weekly_gap_closure_followup_dispatches_when_gaps_remain(tmp_path: Path)
     assert result["should_dispatch"] is True
     assert result["trigger"] == "weekly_followup"
     assert result["pin_ticker"] == "HLN.L"
+
+
+def test_gap_row_pin_reason_for_ingest_improvement_target():
+    row = IngestImprovementTarget(
+        ticker="HLN.L",
+        name="HLN",
+        signal="buy",
+        filings_total=2,
+        filings_with_body=1,
+        indexed_without_body=1,
+        priority_score=12.0,
+    )
+    assert _gap_row_pin_reason(row) == "indexed_without_body"
+    sticky = {"unmeasured": 0, "zero_body": 1, "indexed_without_body": 2, "thin_bodies": 3}
+    ranked = _apply_coverage_gap_priority_sort(
+        [row],
+        priority_tickers=["HLN.L"],
+        sticky_rank=sticky,
+    )
+    assert ranked[0].ticker == "HLN.L"
+
+
+def test_eng_idle_gap_closure_with_gate_fields_priority_sort(tmp_path: Path):
+    data_dir = _gap_data_dir(tmp_path, ticker="HLN.L")
+    prio_ticker = "AAA.L"
+    filings = data_dir / "research" / prio_ticker / "sources" / "filings"
+    filings.mkdir(parents=True)
+    (filings / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "summary": {"total": 1, "annual": 1, "interim": 0, "with_body": 0},
+                "filings": [{"period": "annual", "has_body": False}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    latest = json.loads((data_dir / "latest.json").read_text(encoding="utf-8"))
+    latest["reports"].append(
+        {
+            "ticker": prio_ticker,
+            "name": "AAA",
+            "sector": "Health",
+            "signal": "buy",
+            "models_passed": 5,
+            "model_count": 10,
+            "composite_score": 0.7,
+            "sector_composite_score": 0.7,
+            "families_passed": 3,
+            "passed_families": "cheapness",
+            "data_quality_score": 0.8,
+            "metrics_present": 10,
+            "metrics_total": 12,
+            "weeks_at_signal": 1,
+            "signal_trend": "stable",
+            "conviction_score": 0.4,
+            "stability_label": "stable",
+            "timing_signal": "neutral",
+            "timing_score": 0.0,
+            "rsi_14": 50.0,
+            "price_vs_sma200_pct": 0.0,
+            "action_note": "",
+            "summary": "test",
+            "passed_models": [],
+            "key_metrics": {},
+        }
+    )
+    (data_dir / "latest.json").write_text(json.dumps(latest), encoding="utf-8")
+    with patch(
+        "value_investor.ingest_gap_closure.gate_fields_gap_priority_tickers",
+        return_value=[prio_ticker, "HLN.L"],
+    ):
+        result = evaluate_eng_idle_gap_closure_dispatch(
+            open_count=0,
+            pr_open_count=0,
+            latest_path=data_dir / "latest.json",
+            data_dir=data_dir,
+            tasks_path=data_dir / "engineering_tasks.json",
+            runs_path=data_dir / "ingest_gap_closure_runs.json",
+        )
+    assert result["should_dispatch"] is True
+    assert result["pin_ticker"] == prio_ticker
 
 
 def test_eng_idle_gap_closure_prefers_paper_holdings(tmp_path: Path):
