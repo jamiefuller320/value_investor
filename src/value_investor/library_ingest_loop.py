@@ -15,6 +15,7 @@ from value_investor.engineering_tasks import (
     COMMITTED_TASKS_PATH,
     compile_ingest_engineering_task_from_trial,
 )
+from value_investor.gap_pin_reason import classify_gap_pin_reason
 from value_investor.ingest_loop import has_open_ingest_engineering_tasks
 from value_investor.library_ingest_budget import (
     DEFAULT_BLOCKER_COOLDOWN_HOURS,
@@ -416,25 +417,25 @@ def select_library_ingest_targets(
         total = int(coverage["filings_total"])
         with_body = int(coverage["filings_with_body"])
         iwb = int(coverage.get("indexed_without_body") or 0)
+        reason = classify_gap_pin_reason(
+            filings_total=total,
+            filings_with_body=with_body,
+            indexed_without_body=iwb,
+        )
         score = 0.0
-        reason = "maintain"
         # Body-fill and bootstrap beat discovery-only thin churn.
-        if total == 0:
+        if reason == "unmeasured":
             score += UNMEASURED_PRIORITY_BONUS
-            reason = "unmeasured"
-        elif with_body == 0:
+        elif reason == "zero_body":
             score += ZERO_BODY_PRIORITY_BONUS
-            reason = "zero_body"
-        elif iwb > 0:
+        elif reason == "indexed_without_body":
             score += INDEXED_WITHOUT_BODY_PRIORITY_BONUS + min(iwb, 20) * 0.35
-            reason = "indexed_without_body"
-        elif with_body < max(3, total // 2):
+        elif reason == "thin_bodies":
             # Thin with bodies for every indexed row → discovery problem.
             if iwb <= 0 and with_body >= total:
                 score += THIN_DISCOVERY_PRIORITY_BONUS
             else:
                 score += THIN_BODY_PRIORITY_BONUS
-            reason = "thin_bodies"
         if reason not in GAP_REASONS and gap_only:
             continue
         if report.ticker in parked and reason not in {"unmeasured", "zero_body"}:

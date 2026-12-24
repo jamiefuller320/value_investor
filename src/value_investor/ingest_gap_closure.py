@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
+from value_investor.gap_pin_reason import classify_gap_pin_reason
 from value_investor.research.gap_fill import DEFAULT_SUGGESTIONS_PATH
 from value_investor.storage import read_json, write_json
 
@@ -249,18 +250,11 @@ def _gap_row_pin_reason(row: Any) -> str:
     explicit = getattr(row, "reason", None)
     if isinstance(explicit, str) and explicit.strip():
         return explicit.strip()
-    total = int(getattr(row, "filings_total", 0) or 0)
-    with_body = int(getattr(row, "filings_with_body", 0) or 0)
-    iwb = int(getattr(row, "indexed_without_body", 0) or 0)
-    if total == 0:
-        return "unmeasured"
-    if with_body == 0:
-        return "zero_body"
-    if iwb > 0:
-        return "indexed_without_body"
-    if with_body < max(3, total // 2):
-        return "thin_bodies"
-    return "maintain"
+    return classify_gap_pin_reason(
+        filings_total=int(getattr(row, "filings_total", 0) or 0),
+        filings_with_body=int(getattr(row, "filings_with_body", 0) or 0),
+        indexed_without_body=int(getattr(row, "indexed_without_body", 0) or 0),
+    )
 
 
 def _apply_coverage_gap_priority_sort(
