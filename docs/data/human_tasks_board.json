@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T07:57:37.497824+00:00",
+  "generated_at": "2026-12-24T02:43:38.700936+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -26,50 +26,6 @@
   ],
   "tasks": [
     {
-      "id": "weekday-engineering-parked-backlog-clear",
-      "title": "Clear engineering parked backlog when dispatch pauses",
-      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
-      "automated": false,
-      "cadence": "weekday",
-      "section_id": "weekday",
-      "section_title": "Weekday (Mon–Fri)",
-      "doc_path": "docs/ops/ops-monitor.md",
-      "doc_anchor": "engineering-parked-backlog-clearing",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "4 attention-parked eng tasks",
-        "updated_at": "2026-12-23T07:57:32.319131+00:00",
-        "fingerprint": "11a9a66591c30267",
-        "bullets": [
-          "Parked tasks: 4 (attention ~4)",
-          "Queue-clearing pause active: False — evaluated 2026-12-23T07:57:29.517221+00:00",
-          "Traffic pause active: False",
-          "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
-          "eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml",
-          "eng-20261222-05: Data self-heal 6d4c3655337b5f79: memo-model-comparison.yml",
-          "eng-20261223-04: Data self-heal 6766a9c8ee0e435d: library-cold-dual-write.yml"
-        ],
-        "source_keys": [
-          "engineering_tasks"
-        ],
-        "ack_sufficient": false,
-        "auto_ackable": false,
-        "ack_reason": "attention_parked_remaining"
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-12-06T02:42:01.613686+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "c0c3ee56f97eb146"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
       "id": "sunday-assessment-scoreboard",
       "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
       "summary": "Read docs/data/assessment_scoreboard.json (Analysis → Observe model switcher defaults to Strand A · live): continuity primary ai_judgment_fair (B3 evidentiary-demoted — not adoption/filter-skill truth; see policy_changes.evidentiary_demotion_ai_judgment_fair_v1) vs control buy_tier_level and FTAL.L on total return, the 90% interval, the 3% stress-cost column and whether the AI gate binds; also matched-30 shadow twins (NAV only vs each other), frozen hold5/graduated final records,  Nest sunday-shard-epoch0-watch here: admitted-market epoch-0 / buy-not-now / hold-near-buy fork gate (no shard AI-judgment or knob apply until marks). knob_calibration_priors readiness (Acknowledge-and-stop when confidence low and score_gap <0.005), buy_cross_archive_review (observe-only), policy_changes, and nest sunday-ai-path-scoreboard as a subsection. Judgment evidence primary is N210 fair-cost episode % (shadow until volume gates). While that demotion stamp is present and primary_track is still ai_judgment_fair, the ops warn Primary book trails its control is not a Push card; the outstanding gap is Later (crown only after shadow volume gates). Approve a promotion only when fair-cost evidence clears gates; do not enlarge the live 3-name book mid-flight; do not back-label its NAV. Calibrated/exclusion/Suite A frozen. N200/N201/N210 are sealed observe-only alone scoreboards — never a second live capital path and never a promote gate from trailing alone (F8).",
@@ -84,15 +40,15 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-23T07:56:39.709986+00:00",
+        "updated_at": "2026-12-24T02:38:32.527488+00:00",
         "fingerprint": "c24f2288a1651c00",
         "bullets": [
-          "ai_judgment_matched30_fair: total return -3.0% vs FTAL.L -0.9% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.4% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
-          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.7055, 0.3066] · excess at 3% stress -0.171",
-          "vs control buy_tier_matched30_fair: difference 0.0244 (common window, not significance)",
+          "ai_judgment_matched30_fair: total return -2.3% vs FTAL.L +0.8% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.5% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6703, 0.3185] · excess at 3% stress -0.1816",
+          "vs control buy_tier_matched30_fair: difference 0.0255 (common window, not significance)",
           "AI gate binds: False (N189 while it never binds)",
           "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
-          "twin buy_tier_matched30_fair: difference -0.0539 over 30 days",
+          "twin buy_tier_matched30_fair: difference -0.0542 over 31 days",
           "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
           "Fork watch (shard epoch-0 · 22 admitted) — nest under this read",
           "euro_depth: phase=3 ai=False knob=False holdings=30",
@@ -117,6 +73,51 @@
       "ack_sufficient": false
     },
     {
+      "id": "weekday-engineering-parked-backlog-clear",
+      "title": "Clear engineering parked backlog when dispatch pauses",
+      "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
+      "automated": false,
+      "cadence": "weekday",
+      "section_id": "weekday",
+      "section_title": "Weekday (Mon–Fri)",
+      "doc_path": "docs/ops/ops-monitor.md",
+      "doc_anchor": "engineering-parked-backlog-clearing",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ops-monitor.md#engineering-parked-backlog-clearing",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "5 attention-parked eng tasks",
+        "updated_at": "2026-12-24T01:01:35.149064+00:00",
+        "fingerprint": "92bfff78cccb0b15",
+        "bullets": [
+          "Parked tasks: 5 (attention ~5)",
+          "Queue-clearing pause active: False — evaluated 2026-12-24T02:39:36.551152+00:00",
+          "Traffic pause active: False",
+          "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
+          "eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml",
+          "eng-20261222-05: Data self-heal 6d4c3655337b5f79: memo-model-comparison.yml",
+          "eng-20261223-04: Data self-heal 6766a9c8ee0e435d: library-cold-dual-write.yml",
+          "eng-20261223-07: Data self-heal 5781e1cd0798b811: library-cold-dual-write.yml"
+        ],
+        "source_keys": [
+          "engineering_tasks"
+        ],
+        "ack_sufficient": false,
+        "auto_ackable": false,
+        "ack_reason": "attention_parked_remaining"
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-12-06T02:42:01.613686+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "c0c3ee56f97eb146"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
       "id": "monthly-horizon-scan",
       "title": "Horizon scan + deferred fragments",
       "summary": "Monthly bundle: run ftse-horizon-scan (open fragments, suggest promotes/drops) and triage deferred ideas via ftse-defer status (done/drop/promote) — replaces the quarterly-only deferred pass. Same sitting: run ftse-project-traffic common-issues (or read docs/data/pr_fix_occasions.json) and fix recurring CI/merge-conflict root causes; calibrate budget.token_usage_weekly_warning_raw_usd after 2–3 weeks of measuring (compare docs/data/agent_usage_weekly.json with the Cursor usage page; leave null until then; estimated-USD weekly_ops_cap_usd gate stays).",
@@ -131,7 +132,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Horizon scan + monthly ops hygiene",
-        "updated_at": "2026-12-21T19:37:09.226653+00:00",
+        "updated_at": "2026-12-23T19:27:30.014261+00:00",
         "fingerprint": "9aae04b4473d8bf5",
         "bullets": [
           "Open fragments: —",
@@ -172,7 +173,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-21T09:21:38.422610+00:00",
+        "updated_at": "2026-12-23T16:40:05.877121+00:00",
         "fingerprint": "b5d51361b433b28b",
         "bullets": [
           "Open deviations: 3",
@@ -250,7 +251,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-23T07:50:13.845807+00:00",
+        "updated_at": "2026-12-24T02:34:18.817598+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -293,7 +294,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-23T07:50:13.833060+00:00",
+        "updated_at": "2026-12-24T02:34:18.805888+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -335,11 +336,11 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Lifecycle queue · 43 active",
-        "updated_at": "2026-12-23T07:50:13.279815+00:00",
-        "fingerprint": "22a46a9771642463",
+        "headline": "Lifecycle queue · 48 active",
+        "updated_at": "2026-12-24T02:34:18.448533+00:00",
+        "fingerprint": "f45dc7a8ede470d4",
         "bullets": [
-          "Active uncommented cards: 43",
+          "Active uncommented cards: 48",
           "Work Lifecycle tab cards before ack."
         ],
         "source_keys": [
@@ -349,7 +350,7 @@
         "auto_ackable": false,
         "lifecycle_queue_status": {
           "ack_sufficient": false,
-          "active_count": 43,
+          "active_count": 48,
           "reason": "active_cards_pending"
         }
       },
@@ -689,7 +690,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-12-22T12:46:50.238771+00:00",
+        "updated_at": "2026-12-23T11:31:49.133799+00:00",
         "fingerprint": "b7a26f9bd0a7910e",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
@@ -1934,7 +1935,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-12-22T12:46:50.238022+00:00",
+        "updated_at": "2026-12-23T11:31:49.131466+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",

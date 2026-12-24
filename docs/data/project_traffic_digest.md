@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-23T22:10:55.041038+00:00`
+Generated: `2026-12-24T02:43:39.347700+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,10 +33,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- `data_self_heal`/verified PR #1711 `eng-20261223-03` — Finding family 7db2588d0b446574: Committed dashboard data invariants failed
-- `data_self_heal`/verified PR #1708 `eng-20261223-05` — Finding family b19065ad1a3c35bb: Recent workflow failure: Library cold dual-write
-- `data_self_heal`/verified PR #1705 `eng-20261223-06` — Finding family 3640c156c660adda: Workflow overdue: Library cold dual-write
-- `data_self_heal`/verified PR #1703 `eng-20261223-01` — Root cause d589daf00a336e20: SEC filed FCF diverges from Yahoo basis on US buy-tier
+- _(none merged today)_
 
 ## PR fix occasions — common failure reasons
 - Occasion count: 500
@@ -48,6 +45,22 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `validate job failed` — 3×
 - `deferred-ideas.json conflict after L516 merge` — 3×
 - `merge conflict with main` — 3×
+
+## Ops-monitor email handoff
+- Email subject: `FTSE Ops Monitor — WARN`
+- Findings: 24 (open=24, resolved=0)
+- [open] WARN Committed dashboard data invariants failed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN FTSE decision-input utilization gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Longer holds beat live exit buffer in replay — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Vendor per-share rows on latest fiscal year (observe) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Gate fields missing on newly reported fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Annual EPS missing on latest fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate price chart coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Ops monitor check crashed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Data pillar stalled name trace — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Strategy book memo-ranking shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 
 ## Merge authority
 - Status: **scoped_auto_merge**
