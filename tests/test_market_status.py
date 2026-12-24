@@ -27,21 +27,6 @@ from value_investor.storage import write_json
 pytestmark = pytest.mark.usefixtures("board_not_written")
 
 
-@pytest.fixture
-def stub_price_charts(monkeypatch):
-    """publish_dashboard must not hit Yahoo for synthetic AAA.L / BBB.L (hangs CI)."""
-
-    def noop_charts(**kwargs):
-        return []
-
-    monkeypatch.setattr("value_investor.publish.ensure_price_charts", noop_charts)
-    monkeypatch.setattr("value_investor.price_charts.ensure_price_charts", noop_charts)
-    monkeypatch.setattr(
-        "value_investor.publish.copy_charts_to_dashboard",
-        lambda **kwargs: None,
-    )
-
-
 def _write_sample_output(output_dir: Path) -> None:
     signals = pd.DataFrame(
         [
