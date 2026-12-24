@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-23T17:30:40.711026+00:00",
+  "generated_at": "2026-12-24T07:38:58.738939+00:00",
   "note": "Per-market stage and health snapshot for the dashboard grid. Ingest mode uses cached dispatch + policy lists; signal mix comes from the live FTSE screen or each library latest_summary.json. Admitted markets show epoch-0 buy-tier-level + equal-support near-miss (watch cut: buy-not-now / hold-near-buy). Sprint tiles add a 2-day ingest rollup and admission-progress flags. learning_gate is an observe-only Start → Bodies → Sprint → Admit → Epoch-0 → Parity → live-ready stepper with next-gate criteria and timeframe; live FTSE shows live-path status, not self catch-up. held_vs_market plots held-stock value vs local-index equivalent; knob-changed branches overlay the same dates when applied. Do not blend NAV into the gate graphic.",
   "focus_market": "euro_depth",
   "admitted_markets": [
@@ -70,7 +70,7 @@
       "us_adr_asia"
     ],
     "spare_sprint": {},
-    "equal_support_generated_at": "2026-12-23T16:02:32.198004+00:00"
+    "equal_support_generated_at": "2026-12-24T06:43:59.353605+00:00"
   },
   "markets": [
     {
@@ -1159,6 +1159,20 @@
               "buy_tier_level_dca_market": 2482.05
             },
             "market": 1008.21
+          },
+          {
+            "date": "2026-12-23",
+            "held": 997.07,
+            "nav": 997.07,
+            "held_stock": 997.07,
+            "cash": 0.0,
+            "positions": 67,
+            "contributed_capital": null,
+            "branches": {
+              "buy_tier_level_dca": 2304.33,
+              "buy_tier_level_dca_market": 2482.05
+            },
+            "market": 1008.21
           }
         ],
         "series": [
@@ -1218,16 +1232,16 @@
               "monthly_deposit": 500.0,
               "kind": "deposit_matched_index"
             },
-            "point_count": 64
+            "point_count": 65
           }
         ],
         "last": {
-          "date": "2026-12-22",
-          "held": 990.88,
+          "date": "2026-12-23",
+          "held": 997.07,
           "market": 1008.21,
-          "nav": 990.88,
+          "nav": 997.07,
           "positions": 67,
-          "excess_pct": -0.017189
+          "excess_pct": -0.011049
         }
       },
       "learning_depth": null,
@@ -1315,8 +1329,8 @@
       "is_ftse_equivalent": false,
       "ingest": "maintenance",
       "ingest_stream": null,
-      "ingest_reason": "Ingest avenues exhausted — parked 8 leftover thin/IWB name(s) (ACKB.BR, APAM.AS, BAS.DE, DQ7A.IR, ESSITY-B.ST, IFX.DE, UCB.BR, UNA.AS); sprint stops so the cascade can move on; unparked names stay on FTSE-volume maintenance",
-      "ingest_parity_met": false,
+      "ingest_reason": null,
+      "ingest_parity_met": null,
       "ingest_exhausted": true,
       "queue_rank": null,
       "shared_maintenance": true,
@@ -1365,38 +1379,8 @@
           "min_weekly_batches": 4
         }
       },
-      "filing_health": {
-        "buy_tier_count": 40,
-        "unmeasured_buy_tier": 0,
-        "zero_body_buy_tier": 0,
-        "thin_body_buy_tier": 5,
-        "indexed_without_body": 2,
-        "bodies_median": 5.0,
-        "coverage_scope": "canonical_plus_shards",
-        "ftse_equivalent": false,
-        "ingest_exhausted": true,
-        "parked_count": 8,
-        "zero_body_tickers": [],
-        "thin_body_tickers": [
-          "ACKB.BR",
-          "APAM.AS",
-          "BAS.DE",
-          "UCB.BR",
-          "DQ7A.IR"
-        ],
-        "unmeasured_tickers": [],
-        "parked_tickers": [
-          "ACKB.BR",
-          "APAM.AS",
-          "BAS.DE",
-          "DQ7A.IR",
-          "ESSITY-B.ST",
-          "IFX.DE",
-          "UCB.BR",
-          "UNA.AS"
-        ]
-      },
-      "filing_gaps": 0,
+      "filing_health": null,
+      "filing_gaps": null,
       "paper_instrument": "buy_tier_level_native",
       "ai_judgment": false,
       "knob_apply": false,
@@ -2549,7 +2533,7 @@
         "filing_ready": true,
         "span_weeks": null,
         "unique_days": null,
-        "leftover": 7,
+        "leftover": 0,
         "steps": [
           {
             "id": "start",
@@ -13545,8 +13529,8 @@
       "is_ftse_equivalent": false,
       "ingest": "maintenance",
       "ingest_stream": null,
-      "ingest_reason": null,
-      "ingest_parity_met": null,
+      "ingest_reason": "Ingest avenues exhausted — parked 10 leftover thin/IWB name(s) (0001.HK, 0027.HK, 0285.HK, 0288.HK, 0857.HK, 0883.HK, 0941.HK, 0968.HK); sprint stops so the cascade can move on; unparked names stay on FTSE-volume maintenance",
+      "ingest_parity_met": false,
       "ingest_exhausted": true,
       "queue_rank": 14,
       "shared_maintenance": true,
@@ -13582,21 +13566,47 @@
         "phase2_ready": false,
         "phase3_ready": false,
         "weekly_paper_enabled": false,
-        "weekday_paper_enabled": true,
+        "weekday_paper_enabled": false,
         "blockers": [
           "no benchmark configured for hang_seng"
         ],
         "phase1": {
-          "screen_archives": 71,
+          "screen_archives": 0,
           "observe_snapshot_count": 0
         },
         "phase2": {
           "weekly_batch_count": 0,
-          "min_weekly_batches": 4
+          "min_weekly_batches": 0
         }
       },
-      "filing_health": null,
-      "filing_gaps": null,
+      "filing_health": {
+        "buy_tier_count": 24,
+        "unmeasured_buy_tier": 0,
+        "zero_body_buy_tier": 0,
+        "thin_body_buy_tier": 1,
+        "indexed_without_body": 26,
+        "bodies_median": 11.0,
+        "coverage_scope": "canonical_plus_shards",
+        "ftse_equivalent": false,
+        "ingest_exhausted": true,
+        "parked_count": 10,
+        "zero_body_tickers": [],
+        "thin_body_tickers": [
+          "1109.HK"
+        ],
+        "unmeasured_tickers": [],
+        "parked_tickers": [
+          "0001.HK",
+          "0027.HK",
+          "0285.HK",
+          "0288.HK",
+          "0857.HK",
+          "0883.HK",
+          "0941.HK",
+          "0968.HK"
+        ]
+      },
+      "filing_gaps": 0,
       "paper_instrument": "buy_tier_level_native",
       "ai_judgment": false,
       "knob_apply": false,
@@ -14666,7 +14676,7 @@
         "filing_ready": true,
         "span_weeks": null,
         "unique_days": null,
-        "leftover": 0,
+        "leftover": 27,
         "steps": [
           {
             "id": "start",
@@ -21994,11 +22004,11 @@
         "acted": true,
         "last_run_at": "2026-12-20T08:20:38.796827+00:00",
         "holdings": 27,
-        "nav": 560.86,
+        "nav": 562.27,
         "cash": 84.77,
         "contributed_capital": 1000.0,
         "weekday_batch_count": 52,
-        "epoch0_batch_count": 21
+        "epoch0_batch_count": 20
       },
       "equal_support": {
         "present": true,
@@ -23050,6 +23060,19 @@
               "buy_tier_level_gbp_fx_warped": 476.09
             },
             "market": 999.33
+          },
+          {
+            "date": "2026-12-24",
+            "held": 962.36,
+            "nav": 1069.17,
+            "held_stock": 962.36,
+            "cash": 106.81,
+            "positions": 27,
+            "contributed_capital": 1000.0,
+            "branches": {
+              "buy_tier_level_gbp_fx_warped": 477.5
+            },
+            "market": 999.33
           }
         ],
         "series": [
@@ -23089,11 +23112,11 @@
               "capital_epoch": "contaminated_gbp_unit_mismatch",
               "note": "Do not treat as adoption-truth NAV; compare only with FX disclaimer."
             },
-            "point_count": 92
+            "point_count": 93
           }
         ],
         "last": {
-          "date": "2026-12-23",
+          "date": "2026-12-24",
           "held": 962.36,
           "market": 999.33,
           "nav": 1069.17,
@@ -23267,7 +23290,7 @@
         "hold_near_buy_count": 12,
         "not_buy_tier_count": 42,
         "never_buy_tier_count": 35,
-        "rememo_eligible_count": 0,
+        "rememo_eligible_count": 1,
         "first_time_memo_count": 0,
         "exclusion_ready_for_priors": null
       },
