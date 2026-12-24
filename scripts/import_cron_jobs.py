@@ -382,6 +382,15 @@ def _job_specs() -> list[CronJobSpec]:
             wdays=[0],
         ),
         CronJobSpec(
+            key="library-cold-dual-write",
+            title="FTSE library cold dual-write (daily)",
+            workflow="library-cold-dual-write.yml",
+            body={"ref": REF},
+            hours=[4],
+            minutes=[45],
+            wdays=[-1],
+        ),
+        CronJobSpec(
             key="engineering-queue",
             title="FTSE engineering queue (hourly weekdays)",
             workflow="engineering-queue.yml",

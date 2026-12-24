@@ -25,6 +25,47 @@ def test_import_cron_jobs_dry_run_overnight_auto_review():
     assert "overnight-auto-review.yml" in payload["url"]
 
 
+def test_import_cron_jobs_dry_run_library_cold_dual_write():
+    script = Path("scripts/import_cron_jobs.py")
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(script),
+            "--job",
+            "library-cold-dual-write",
+            "--dry-run",
+            "--json",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    rows = json.loads(proc.stdout)
+    assert len(rows) == 1
+    payload = rows[0]["payload"]["job"]
+    assert payload["title"] == "FTSE library cold dual-write (daily)"
+    assert payload["schedule"]["hours"] == [4]
+    assert payload["schedule"]["minutes"] == [45]
+    assert payload["schedule"]["wdays"] == [-1]
+    assert "library-cold-dual-write.yml" in payload["url"]
+
+
+def test_import_ingest_crons_includes_ops_backup_jobs():
+    trigger = Path(".github/workflows/import-ingest-crons.yml").read_text(encoding="utf-8")
+    for job_key in (
+        "ops-monitor-early",
+        "overnight-auto-review",
+        "library-cold-dual-write",
+    ):
+        assert f"--job {job_key}" in trigger
+    for workflow_path in (
+        ".github/workflows/ops-monitor.yml",
+        ".github/workflows/overnight-auto-review.yml",
+        ".github/workflows/library-cold-dual-write.yml",
+    ):
+        assert workflow_path in trigger
+
+
 def test_import_cron_jobs_dry_run_data_backup():
     script = Path("scripts/import_cron_jobs.py")
     proc = subprocess.run(

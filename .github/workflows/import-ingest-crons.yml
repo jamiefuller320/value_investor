@@ -1,7 +1,8 @@
 name: Import ingest crons on cadence change
 
 # After merge of schedule / import definitions, re-import euro + library ingest
-# cron-job.org slots so Mon–Sat peak + daily off-peak stay live. Soft-skips when
+# cron-job.org slots so Mon–Sat peak + daily off-peak stay live, plus ops-hub /
+# overnight / library-cold backup jobs that are not euro-ingest toggles. Soft-skips when
 # CRONJOB_API_KEY or WORKFLOW_DISPATCH_PAT is missing.
 #
 # cron-job.org 429 cool-off: import_cron_jobs.py fail-fasts after ≤2× 429 (exit 3).
@@ -25,6 +26,9 @@ on:
       - ".github/workflows/strategy-book-forward.yml"
       - ".github/workflows/strategy-book-demo-near-close.yml"
       - ".github/workflows/universe-filing-archive-pack.yml"
+      - ".github/workflows/ops-monitor.yml"
+      - ".github/workflows/overnight-auto-review.yml"
+      - ".github/workflows/library-cold-dual-write.yml"
   workflow_dispatch:
 
 permissions:
@@ -97,6 +101,9 @@ jobs:
             --job strategy-book-demo-near-close-40 \
             --job universe-filing-archive-pack \
             --job orchestrator-weekday-paper-catchup \
+            --job ops-monitor-early \
+            --job overnight-auto-review \
+            --job library-cold-dual-write \
             --disable-legacy-ingest
           rc=$?
           set -e

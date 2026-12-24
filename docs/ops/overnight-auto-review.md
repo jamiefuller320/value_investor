@@ -33,6 +33,32 @@ Owner decisions (2026-12-23): `allow_meta_narrow_fix=true`, **2** auto-merges/ni
 | Runbook | This doc (linked from [ops-monitor.md](ops-monitor.md)) |
 | Daily hub | `morning_digest.json` → Status strip **Overnight** row in `daily_hub_attention` |
 
+### cron-job.org (primary)
+
+GitHub `schedule` (`45 2 * * *`) is backup only. Register **cron-job.org** as primary
+via `scripts/import_cron_jobs.py` (idempotent by title). A merge that touches
+`scripts/import_cron_jobs.py` or `overnight-auto-review.yml` re-imports via
+[`import-ingest-crons.yml`](../../.github/workflows/import-ingest-crons.yml) (soft-skip
+when secrets missing).
+
+```bash
+export CRONJOB_API_KEY=…
+export WORKFLOW_DISPATCH_PAT=…
+CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py --job overnight-auto-review
+```
+
+| Job key | Title | UTC | Notes |
+|---------|-------|-----|-------|
+| `overnight-auto-review` | FTSE overnight auto-review (daily) | `45 2 * * *` | Runs after **02:30** `ops-monitor-early` hub refresh |
+
+Double fire (cron-job.org + GitHub backup) is safe: workflow concurrency group
+`ftse-overnight-auto-review` queues concurrent runs (`cancel-in-progress: false`).
+
+Dry-run: `./scripts/import_cron_jobs.py --job overnight-auto-review --dry-run --json`
+
+See also [ops-monitor.md § cron-job.org setup](ops-monitor.md#cron-joborg-setup-one-time) for
+the early-hub + morning cluster imported together with this job.
+
 Lane: `mode=observe_only` or `mode=t0_rectify` after T0 actions. Finding stays
 `auto_fixable=false`. Audit: `docs/data/overnight_review_actions.json`.
 
