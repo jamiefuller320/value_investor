@@ -7,9 +7,7 @@ on ``_gap_pin_sort_key`` sticky ranks.
 
 from __future__ import annotations
 
-GAP_PIN_GAP_REASONS = frozenset(
-    {"unmeasured", "zero_body", "indexed_without_body", "thin_bodies"}
-)
+GAP_PIN_GAP_REASONS = frozenset({"unmeasured", "zero_body", "indexed_without_body", "thin_bodies"})
 
 
 def classify_gap_pin_reason(
