@@ -240,6 +240,29 @@ def gate_fields_gap_markets_with_filing_gaps(
     return out
 
 
+def _gap_row_pin_reason(row: Any) -> str:
+    """Gap-pin reason for library targets (``.reason``) or FTSE ``IngestImprovementTarget`` rows.
+
+    Sort order must match ``select_library_ingest_targets`` in ``library_ingest_loop`` so
+    ``_gap_pin_sort_key`` sticky ranks apply consistently across eng-idle and library paths.
+    """
+    explicit = getattr(row, "reason", None)
+    if isinstance(explicit, str) and explicit.strip():
+        return explicit.strip()
+    total = int(getattr(row, "filings_total", 0) or 0)
+    with_body = int(getattr(row, "filings_with_body", 0) or 0)
+    iwb = int(getattr(row, "indexed_without_body", 0) or 0)
+    if total == 0:
+        return "unmeasured"
+    if with_body == 0:
+        return "zero_body"
+    if iwb > 0:
+        return "indexed_without_body"
+    if with_body < max(3, total // 2):
+        return "thin_bodies"
+    return "maintain"
+
+
 def _apply_coverage_gap_priority_sort(
     targets: list[Any],
     *,
@@ -254,7 +277,7 @@ def _apply_coverage_gap_priority_sort(
         key=lambda row: (
             rank.get(str(row.ticker or "").strip().upper(), len(rank) + 20),
             *_gap_pin_sort_key(
-                reason=str(row.reason),
+                reason=_gap_row_pin_reason(row),
                 ticker=str(row.ticker or ""),
                 priority_score=float(row.priority_score or 0.0),
                 sticky_rank=sticky_rank,
@@ -1081,9 +1104,9 @@ def select_gap_closure_candidate(
     viable = sorted(
         viable,
         key=lambda row: _gap_pin_sort_key(
-            reason=str(getattr(row, "reason", "") or ""),
+            reason=_gap_row_pin_reason(row),
             ticker=str(row.ticker or ""),
-            priority_score=float(getattr(row, "priority_score", 0.0) or 0.0),
+            priority_score=float(row.priority_score or 0.0),
             sticky_rank=sticky_rank,
         ),
     )
@@ -1095,7 +1118,7 @@ def select_gap_closure_candidate(
         sticky_rank=sticky_rank,
     )
     top = viable[0]
-    reason = str(getattr(top, "reason", "") or "")
+    reason = _gap_row_pin_reason(top)
     allow = ticker_ir_allowlist_count(top.ticker)
     return {
         "should_dispatch": True,
