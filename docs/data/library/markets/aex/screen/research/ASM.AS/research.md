@@ -1,14 +1,14 @@
 # ASM International NV (ASM.AS) — Research memo
 
-_Version 1 · Updated 2026-12-23T08:58:48.929216+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-24T08:52:08.267939+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.70
+Confidence: 0.68
 Call63: inline
-Rationale: FY2025 filings support quality, balance sheet and ~3× statutory FCF dividend cover, but FCF fell vs 2024 and H1 backlog/book-to-bill softened; screen Hold on 45% yield and TTM FCF is not filing-aligned.
+Rationale: FY2025 filings back record revenue, margins and statutory FCF cover above dividends, but statutory FCF fell to €434m, the screen’s 45% yield is not filing-aligned, and H1 order/backlog softness keeps the hold overlay tension open.
 RiskTags: cyclical, customer_concentration, competitive

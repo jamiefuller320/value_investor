@@ -1,6 +1,6 @@
 # Strabag SE (STR.VI) — Research memo
 
-_Version 1 · Updated 2026-12-23T09:06:11.208249+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-24T09:00:09.187618+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,7 +8,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.78
+Confidence: 0.72
 Call63: outperform
-Rationale: FY2025 filings back EPS growth, net cash and operating FCF well above dividends and match the screen’s filing-aligned FCF; Rasperia sanctions and construction-cycle exposure keep the overlay below a full strong-buy endorsement.
-RiskTags: cyclical, governance, pension, litigation, regulatory
+Rationale: FY2025 filings (revenue €18.7bn, EPS €7.94, OCF €1.8bn) support the strong-buy screen, with FCF comfortably covering the proposed €2.90 dividend; 2026 EBIT margin guidance of 5.0–5.5% and Rasperia-related governance overhang limit upside.
+RiskTags: cyclical, governance, pension, litigation
