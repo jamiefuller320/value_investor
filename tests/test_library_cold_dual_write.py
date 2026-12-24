@@ -9,6 +9,7 @@ from pathlib import Path
 from value_investor.library_cold_dual_write import (
     BOTO3_MISSING_DETAIL,
     CheckpointCadence,
+    UploadResumeCursor,
     UploadSummary,
     apply_manifest_s3_residency_guard,
     bucket_and_key,
@@ -19,6 +20,7 @@ from value_investor.library_cold_dual_write import (
     print_probe_report,
     print_sync_report,
     probe_marker_body,
+    resolve_upload_resume,
     run_cold_store_s3_probe,
     run_dual_write_sync,
     s3_upload_configured,
@@ -33,6 +35,7 @@ from value_investor.library_remote_manifest import (
 from value_investor.library_remote_manifest_ops import (
     build_manifest_from_disk,
     is_library_cold_rel_path,
+    iter_cold_library_files,
 )
 
 
@@ -139,12 +142,12 @@ def test_upload_skips_existing(tmp_path: Path):
     body.write_text("same-content", encoding="utf-8")
     fake = FakeS3()
     prefix = "s3://bucket/prefix/ftse-library-cold/"
-    first = upload_cold_blobs(lib, bucket_prefix=prefix, client=fake)
+    first, _, _ = upload_cold_blobs(lib, bucket_prefix=prefix, client=fake)
     assert first.keys_uploaded == 1
     assert first.complete
     listed = list_confirmed_manifest_s3_keys(fake, prefix)
     assert len(listed) == 1
-    second = upload_cold_blobs(
+    second, _, _ = upload_cold_blobs(
         lib,
         bucket_prefix=prefix,
         client=fake,
@@ -154,7 +157,7 @@ def test_upload_skips_existing(tmp_path: Path):
     assert second.keys_uploaded == 0
     assert fake.put_calls == 1
     heads_after_first = fake.head_calls
-    third = upload_cold_blobs(
+    third, _, _ = upload_cold_blobs(
         lib,
         bucket_prefix=prefix,
         client=fake,
@@ -241,7 +244,7 @@ def test_manifest_excludes_objects_when_upload_fails(tmp_path: Path, monkeypatch
     digest = sha256_file(cold)
     s3_key = content_addressed_s3_key(digest)
     _, full_key = bucket_and_key(prefix, s3_key)
-    upload = upload_cold_blobs(
+    upload, _, _ = upload_cold_blobs(
         lib,
         bucket_prefix=prefix,
         client=FakeS3(fail_put_keys=frozenset({full_key})),
@@ -463,7 +466,7 @@ def test_upload_stops_on_time_budget(tmp_path: Path):
         body.write_text(f"content-{idx}", encoding="utf-8")
     fake = FakeS3()
     prefix = "s3://bucket/prefix/ftse-library-cold/"
-    summary = upload_cold_blobs(
+    summary, next_idx, _ = upload_cold_blobs(
         lib,
         bucket_prefix=prefix,
         client=fake,
@@ -472,6 +475,7 @@ def test_upload_stops_on_time_budget(tmp_path: Path):
     assert summary.stopped_early
     assert summary.stop_reason == "upload_time_budget"
     assert summary.keys_done < summary.unique_keys_total
+    assert next_idx == 0
     assert not summary.complete
     assert summary.ok
 
@@ -495,7 +499,7 @@ def test_partial_manifest_written_on_budget_stop(tmp_path: Path):
         body.write_text(f"payload-{idx}", encoding="utf-8")
     fake = FakeS3()
     prefix = "s3://bucket/prefix/ftse-library-cold/"
-    summary = upload_cold_blobs(
+    summary, _, _ = upload_cold_blobs(
         lib,
         bucket_prefix=prefix,
         client=fake,
@@ -612,3 +616,189 @@ def test_run_invokes_checkpoint_cadence(tmp_path: Path, monkeypatch):
         checkpoint_push_fn=track_push,
     )
     assert len(checkpoints) >= 2
+
+
+def _cold_file(lib: Path, ticker: str, name: str = "a.txt") -> Path:
+    body = (
+        lib
+        / "catalogue_explorer"
+        / "research"
+        / ticker
+        / "sources"
+        / "filings"
+        / "bodies"
+        / name
+    )
+    body.parent.mkdir(parents=True, exist_ok=True)
+    return body
+
+
+def test_resolve_upload_resume_rejects_stale_totals(tmp_path: Path):
+    lib = tmp_path / "library"
+    _cold_file(lib, "A").write_text("one", encoding="utf-8")
+    files = iter_cold_library_files(lib)
+    cursor = UploadResumeCursor(
+        file_index=0,
+        keys_done_cumulative=0,
+        unique_keys_total=99,
+    ).to_dict()
+    start, baseline, validated = resolve_upload_resume(
+        stored_cursor=cursor,
+        files=files,
+        library_root=lib,
+        unique_keys_total=1,
+        prior_sync_complete=False,
+    )
+    assert start == 0
+    assert baseline == 0
+    assert validated is None
+
+
+def test_resolve_upload_resume_rejects_bad_anchor(tmp_path: Path):
+    lib = tmp_path / "library"
+    _cold_file(lib, "A").write_text("one", encoding="utf-8")
+    files = iter_cold_library_files(lib)
+    cursor = UploadResumeCursor(
+        file_index=0,
+        keys_done_cumulative=0,
+        unique_keys_total=1,
+        anchor_rel_path="wrong/path.txt",
+    ).to_dict()
+    start, _, validated = resolve_upload_resume(
+        stored_cursor=cursor,
+        files=files,
+        library_root=lib,
+        unique_keys_total=1,
+        prior_sync_complete=False,
+    )
+    assert start == 0
+    assert validated is None
+
+
+def test_upload_resumes_from_file_index(tmp_path: Path):
+    lib = tmp_path / "library"
+    paths = []
+    for idx in range(4):
+        p = _cold_file(lib, f"T{idx}")
+        p.write_text(f"payload-{idx}", encoding="utf-8")
+        paths.append(p)
+    files = iter_cold_library_files(lib)
+    assert len(files) == 4
+    fake = FakeS3()
+    prefix = "s3://bucket/prefix/ftse-library-cold/"
+    listed = frozenset()
+
+    first, next_idx, anchor = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        existing_keys=listed,
+        upload_deadline_epoch=time.time() - 1,
+    )
+    assert first.stopped_early
+    assert next_idx == 0
+    assert first.keys_done == 0
+
+    resume_idx = 2
+    second, _, _ = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        existing_keys=listed,
+        start_file_index=resume_idx,
+        keys_done_baseline=10,
+        resume_from_file_index=resume_idx,
+    )
+    assert second.keys_done == 2
+    assert second.keys_done_cumulative == 12
+    assert second.resume_from_file_index == resume_idx
+    assert fake.put_calls == 2
+
+
+def test_run_persists_and_resumes_upload_cursor(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv(
+        "BACKUP_S3_URI",
+        "s3://ftse-value-investor-backups/ftse-value-investor/backups/",
+    )
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    repo = tmp_path / "repo"
+    lib = repo / "docs" / "data" / "library"
+    for idx in range(4):
+        _cold_file(lib, f"K{idx}").write_text(json.dumps({"i": idx}), encoding="utf-8")
+    _minimal_cohort(repo)
+    manifest = repo / "docs/data/library/remote_manifest.json"
+    status = repo / "docs/data/library_cold_dual_write.json"
+    files = iter_cold_library_files(lib)
+    anchor_rel = files[2].relative_to(lib.resolve()).as_posix()
+    status.parent.mkdir(parents=True, exist_ok=True)
+    status.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "sync": {"complete": False, "configured": True, "ok": True},
+                "upload_cursor": {
+                    "file_index": 2,
+                    "keys_done_cumulative": 2,
+                    "unique_keys_total": 4,
+                    "anchor_rel_path": anchor_rel,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    fake = FakeS3()
+    run_dual_write_sync(
+        repo_root=repo,
+        library_root=lib,
+        manifest_path=manifest,
+        status_path=status,
+        client=fake,
+    )
+    payload = json.loads(status.read_text(encoding="utf-8"))
+    assert payload["sync"]["resume_from_file_index"] == 2
+    assert payload["sync"]["keys_done"] == 2
+    assert payload["sync"]["keys_done_cumulative"] == 4
+    assert payload["sync"]["complete"] is True
+    assert fake.put_calls == 2
+    assert "upload_cursor" not in payload
+
+
+def test_upload_cursor_cleared_when_complete(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv(
+        "BACKUP_S3_URI",
+        "s3://ftse-value-investor-backups/ftse-value-investor/backups/",
+    )
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    repo = tmp_path / "repo"
+    lib = repo / "docs" / "data" / "library"
+    _cold_file(lib, "DONE").write_text("{}", encoding="utf-8")
+    _minimal_cohort(repo)
+    manifest = repo / "docs/data/library/remote_manifest.json"
+    status_path = repo / "docs/data/library_cold_dual_write.json"
+    status_path.parent.mkdir(parents=True, exist_ok=True)
+    status_path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "upload_cursor": {
+                    "file_index": 0,
+                    "keys_done_cumulative": 0,
+                    "unique_keys_total": 1,
+                },
+                "sync": {"complete": False},
+            }
+        ),
+        encoding="utf-8",
+    )
+    run_dual_write_sync(
+        repo_root=repo,
+        library_root=lib,
+        manifest_path=manifest,
+        status_path=status_path,
+        client=FakeS3(),
+    )
+    payload = json.loads(status_path.read_text(encoding="utf-8"))
+    assert payload["sync"]["complete"] is True
+    assert "upload_cursor" not in payload

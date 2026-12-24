@@ -74,6 +74,74 @@ class S3ProbeClient(Protocol):
 
 
 @dataclass(frozen=True)
+class UploadResumeCursor:
+    """Persisted scan position for library cold dual-write upload walks."""
+
+    file_index: int
+    keys_done_cumulative: int
+    unique_keys_total: int
+    anchor_rel_path: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "file_index": self.file_index,
+            "keys_done_cumulative": self.keys_done_cumulative,
+            "unique_keys_total": self.unique_keys_total,
+            "anchor_rel_path": self.anchor_rel_path,
+        }
+
+    @classmethod
+    def from_payload(cls, raw: Any) -> UploadResumeCursor | None:
+        if not isinstance(raw, dict):
+            return None
+        try:
+            file_index = int(raw.get("file_index"))
+            keys_done_cumulative = int(raw.get("keys_done_cumulative"))
+            unique_keys_total = int(raw.get("unique_keys_total"))
+        except (TypeError, ValueError):
+            return None
+        anchor = raw.get("anchor_rel_path")
+        anchor_rel = str(anchor).strip() if anchor else None
+        return cls(
+            file_index=file_index,
+            keys_done_cumulative=keys_done_cumulative,
+            unique_keys_total=unique_keys_total,
+            anchor_rel_path=anchor_rel or None,
+        )
+
+
+def resolve_upload_resume(
+    *,
+    stored_cursor: Any,
+    files: list[Path],
+    library_root: Path,
+    unique_keys_total: int,
+    prior_sync_complete: bool | None,
+) -> tuple[int, int, UploadResumeCursor | None]:
+    """Return ``(start_file_index, keys_done_baseline, validated_cursor)``.
+
+    Invalid or stale cursors fall back to a full walk from file zero.
+    """
+    if prior_sync_complete is True:
+        return 0, 0, None
+    cursor = UploadResumeCursor.from_payload(stored_cursor)
+    if cursor is None:
+        return 0, 0, None
+    if cursor.unique_keys_total != unique_keys_total:
+        return 0, 0, None
+    if cursor.file_index < 0 or cursor.file_index > len(files):
+        return 0, 0, None
+    if cursor.keys_done_cumulative < 0:
+        return 0, 0, None
+    if cursor.anchor_rel_path and cursor.file_index < len(files):
+        root = library_root.resolve()
+        rel = files[cursor.file_index].relative_to(root).as_posix()
+        if rel != cursor.anchor_rel_path:
+            return 0, 0, None
+    return cursor.file_index, cursor.keys_done_cumulative, cursor
+
+
+@dataclass(frozen=True)
 class UploadSummary:
     configured: bool
     ok: bool
@@ -91,6 +159,8 @@ class UploadSummary:
     errors: tuple[str, ...]
     confirmed_s3_keys: frozenset[str] = frozenset()
     listed_s3_keys_count: int = 0
+    keys_done_cumulative: int = 0
+    resume_from_file_index: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -103,6 +173,8 @@ class UploadSummary:
             "keys_uploaded": self.keys_uploaded,
             "keys_skipped": self.keys_skipped,
             "keys_done": self.keys_done,
+            "keys_done_cumulative": self.keys_done_cumulative,
+            "resume_from_file_index": self.resume_from_file_index,
             "bytes_uploaded": self.bytes_uploaded,
             "complete": self.complete,
             "stopped_early": self.stopped_early,
@@ -111,6 +183,22 @@ class UploadSummary:
             "confirmed_s3_keys_count": len(self.confirmed_s3_keys),
             "listed_s3_keys_count": self.listed_s3_keys_count,
         }
+
+
+def upload_cursor_from_summary(
+    summary: UploadSummary,
+    *,
+    next_file_index: int,
+    anchor_rel_path: str | None,
+) -> dict[str, Any] | None:
+    if summary.complete:
+        return None
+    return {
+        "file_index": next_file_index,
+        "keys_done_cumulative": summary.keys_done_cumulative,
+        "unique_keys_total": summary.unique_keys_total,
+        "anchor_rel_path": anchor_rel_path,
+    }
 
 
 @dataclass
@@ -414,6 +502,7 @@ def print_sync_report(outcome: dict[str, Any]) -> None:
             f"uploaded_keys={upload.get('keys_uploaded')} "
             f"skipped_keys={upload.get('keys_skipped')} "
             f"keys_done={upload.get('keys_done')}/{upload.get('unique_keys_total')} "
+            f"keys_done_cumulative={upload.get('keys_done_cumulative')} "
             f"bytes={upload.get('bytes_uploaded')} "
             f"complete={complete} "
             f"stopped_early={stopped} "
@@ -471,9 +560,15 @@ def upload_cold_blobs(
     existing_keys: frozenset[str] | None = None,
     upload_deadline_epoch: float | None = None,
     cadence: CheckpointCadence | None = None,
-    on_checkpoint: Callable[[UploadSummary], None] | None = None,
-) -> UploadSummary:
-    """Upload every cold candidate file (content-addressed). Skips existing keys."""
+    on_checkpoint: Callable[[UploadSummary, int, str | None], None] | None = None,
+    start_file_index: int = 0,
+    keys_done_baseline: int = 0,
+    resume_from_file_index: int = 0,
+) -> tuple[UploadSummary, int, str | None]:
+    """Upload every cold candidate file (content-addressed). Skips existing keys.
+
+    Returns ``(summary, next_file_index, anchor_rel_path)`` for persisting ``upload_cursor``.
+    """
     root = Path(library_root).resolve()
     errors: list[str] = []
     keys_uploaded = 0
@@ -489,14 +584,24 @@ def upload_cold_blobs(
     stopped_early = False
     stop_reason: str | None = None
     use_listing = existing_keys is not None  # includes empty listing (no HEAD per object)
+    start_idx = max(0, min(start_file_index, len(files)))
+    next_file_index = start_idx
+
+    def _anchor_at(index: int) -> str | None:
+        if index < 0 or index >= len(files):
+            return None
+        return files[index].relative_to(root).as_posix()
 
     def _summary() -> UploadSummary:
         keys_done = keys_uploaded + keys_skipped
+        keys_done_cumulative = keys_done_baseline + keys_done
+        at_end = next_file_index >= len(files)
         complete = (
             not stopped_early
             and not errors
             and unique_keys_total > 0
-            and keys_done >= unique_keys_total
+            and at_end
+            and keys_done_cumulative >= unique_keys_total
         )
         if unique_keys_total == 0 and not errors and not stopped_early:
             complete = True
@@ -510,6 +615,8 @@ def upload_cold_blobs(
             keys_uploaded=keys_uploaded,
             keys_skipped=keys_skipped,
             keys_done=keys_done,
+            keys_done_cumulative=keys_done_cumulative,
+            resume_from_file_index=resume_from_file_index,
             bytes_uploaded=bytes_uploaded,
             complete=complete,
             stopped_early=stopped_early,
@@ -525,28 +632,33 @@ def upload_cold_blobs(
         summary = _summary()
         if not cadence.should_checkpoint(summary.keys_done):
             return
-        on_checkpoint(summary)
+        on_checkpoint(summary, next_file_index, _anchor_at(next_file_index))
         cadence.mark_checkpoint(summary.keys_done)
 
-    for path in files:
+    for file_index in range(start_idx, len(files)):
+        path = files[file_index]
         if upload_deadline_epoch is not None and time.time() >= upload_deadline_epoch:
             stopped_early = True
             stop_reason = "upload_time_budget"
+            next_file_index = file_index
             break
         try:
             digest = sha256_file(path)
             s3_key = content_addressed_s3_key(digest)
         except (OSError, ValueError) as exc:
             errors.append(f"{path}: {exc}")
+            next_file_index = file_index + 1
             continue
         bucket, full_key = bucket_and_key(bucket_prefix, s3_key)
         if s3_key in seen_keys:
+            next_file_index = file_index + 1
             continue
         seen_keys.add(s3_key)
         try:
             if s3_key in confirmed_manifest_keys:
                 keys_skipped += 1
                 _maybe_checkpoint()
+                next_file_index = file_index + 1
                 continue
             if use_listing:
                 payload = path.read_bytes()
@@ -566,7 +678,8 @@ def upload_cold_blobs(
             _maybe_checkpoint()
         except Exception as exc:
             errors.append(f"{full_key}: {exc}"[:500])
-    return _summary()
+        next_file_index = file_index + 1
+    return _summary(), next_file_index, _anchor_at(next_file_index)
 
 
 def manifest_objects_verified_in_s3(
@@ -647,6 +760,8 @@ def record_status(
     manifest_objects_committed: int | None = None,
     manifest_unique_keys_eligible: int | None = None,
     manifest_objects_before_s3_guard: int | None = None,
+    next_file_index: int | None = None,
+    upload_cursor_anchor: str | None = None,
 ) -> dict[str, Any]:
     path = Path(status_path)
     previous: dict[str, Any] = {}
@@ -677,6 +792,18 @@ def record_status(
         "run_id": run_id or os.environ.get("GITHUB_RUN_ID") or previous.get("run_id"),
         "sync": sync_payload,
     }
+    if next_file_index is not None:
+        built = upload_cursor_from_summary(
+            upload,
+            next_file_index=next_file_index,
+            anchor_rel_path=upload_cursor_anchor,
+        )
+        if built is not None:
+            payload["upload_cursor"] = built
+        else:
+            payload.pop("upload_cursor", None)
+    elif upload.complete:
+        payload.pop("upload_cursor", None)
     write_json(path, payload, compact=False)
     return payload
 
@@ -693,6 +820,8 @@ def persist_dual_write_artifacts(
     generation_id: str,
     dry_run: bool,
     last_checkpoint_push: CheckpointPushResult | None = None,
+    next_file_index: int | None = None,
+    upload_cursor_anchor: str | None = None,
 ) -> LibraryRemoteManifest:
     manifest = build_manifest_from_disk(
         library_root,
@@ -718,6 +847,8 @@ def persist_dual_write_artifacts(
             manifest_objects_committed=committed,
             manifest_unique_keys_eligible=manifest_unique_keys,
             manifest_objects_before_s3_guard=len(before_guard),
+            next_file_index=next_file_index,
+            upload_cursor_anchor=upload_cursor_anchor,
         )
     return manifest
 
@@ -844,9 +975,33 @@ def run_dual_write_sync(
 
     deadline = upload_deadline_epoch(max_upload_seconds=max_upload_seconds)
 
+    prior_status = load_dual_write_status(status_path)
+    prior_sync_complete = sync_complete_from_status(prior_status)
+    cold_files = iter_cold_library_files(lib)
+    unique_keys_total = count_unique_content_keys(lib)
+    stored_cursor = prior_status.get("upload_cursor") if prior_status else None
+    start_file_index, keys_done_baseline, validated_cursor = resolve_upload_resume(
+        stored_cursor=stored_cursor,
+        files=cold_files,
+        library_root=lib,
+        unique_keys_total=unique_keys_total,
+        prior_sync_complete=prior_sync_complete,
+    )
+    if validated_cursor is not None and start_file_index > 0:
+        print(
+            "SYNC resume: "
+            f"file_index={start_file_index}/{len(cold_files)} "
+            f"keys_done_cumulative={keys_done_baseline} "
+            f"unique_keys_total={unique_keys_total}"
+        )
+
     last_push: CheckpointPushResult | None = None
 
-    def on_checkpoint(partial: UploadSummary) -> None:
+    def on_checkpoint(
+        partial: UploadSummary,
+        cursor_file_index: int,
+        cursor_anchor: str | None,
+    ) -> None:
         nonlocal last_push
         manifest = persist_dual_write_artifacts(
             repo_root=root,
@@ -858,6 +1013,8 @@ def run_dual_write_sync(
             upload=partial,
             generation_id=generation_id,
             dry_run=dry_run,
+            next_file_index=cursor_file_index,
+            upload_cursor_anchor=cursor_anchor,
         )
         _ = manifest
         if dry_run:
@@ -873,14 +1030,17 @@ def run_dual_write_sync(
             manifest_generation_id=generation_id,
             status_path=status_path,
             last_checkpoint_push=last_push,
+            next_file_index=cursor_file_index,
+            upload_cursor_anchor=cursor_anchor,
         )
         status = "ok" if last_push.ok else "FAIL"
         print(
             f"SYNC checkpoint_push: {status} — {last_push.detail} "
-            f"(keys_done={partial.keys_done}/{partial.unique_keys_total})"
+            f"(keys_done={partial.keys_done}/{partial.unique_keys_total} "
+            f"cumulative={partial.keys_done_cumulative})"
         )
 
-    upload = upload_cold_blobs(
+    upload, next_file_index, cursor_anchor = upload_cold_blobs(
         lib,
         bucket_prefix=prefix,
         client=client,
@@ -888,6 +1048,9 @@ def run_dual_write_sync(
         upload_deadline_epoch=deadline,
         cadence=cadence_tracker,
         on_checkpoint=on_checkpoint if not dry_run else None,
+        start_file_index=start_file_index,
+        keys_done_baseline=keys_done_baseline,
+        resume_from_file_index=start_file_index,
     )
 
     manifest = persist_dual_write_artifacts(
@@ -901,6 +1064,8 @@ def run_dual_write_sync(
         generation_id=generation_id,
         dry_run=dry_run,
         last_checkpoint_push=last_push,
+        next_file_index=next_file_index,
+        upload_cursor_anchor=cursor_anchor,
     )
     return {
         "upload": upload.to_dict(),
