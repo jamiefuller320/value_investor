@@ -37,6 +37,12 @@ jobs:
       - name: Install package
         run: bash scripts/gha_pip_install.sh -e ".[s3]"
 
+      - name: Configure git author for in-run checkpoints
+        if: github.event_name != 'workflow_dispatch' || inputs.probe_only != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: S3 cold prefix probe
         if: github.event_name == 'workflow_dispatch' && inputs.probe_only == true
         env:
@@ -53,10 +59,16 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
+          LIBRARY_COLD_JOB_TIMEOUT_SECONDS: "7200"
+          LIBRARY_COLD_JOB_END_RESERVE_SECONDS: "1500"
+          LIBRARY_COLD_MAX_UPLOAD_SECONDS: "5700"
+          LIBRARY_COLD_CHECKPOINT_SECONDS: "1200"
+          LIBRARY_COLD_CHECKPOINT_KEYS: "500"
+          LIBRARY_COLD_CHECKPOINT_PUSH: "1"
         run: python -m value_investor.library_cold_dual_write
 
       - name: Commit manifest and sync status
-        if: (github.event_name != 'workflow_dispatch' || inputs.probe_only != true) && always()
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.probe_only != true)
         timeout-minutes: 15
         env:
           COMMIT_MESSAGE: "chore: library cold dual-write manifest [skip ci]"

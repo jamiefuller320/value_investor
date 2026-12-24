@@ -226,6 +226,7 @@ WORKFLOW_ALLOWED_PATHS: dict[str, list[str]] = {
     "library-cold-dual-write.yml": [
         ".github/workflows/library-cold-dual-write.yml",
         "src/value_investor/library_cold_dual_write.py",
+        "src/value_investor/library_cold_dual_write_git.py",
         "src/value_investor/library_remote_manifest_cli.py",
         "tests/test_library_cold_dual_write.py",
         "tests/test_library_remote_manifest_ops.py",

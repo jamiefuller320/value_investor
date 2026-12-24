@@ -1,8 +1,10 @@
 """Dual-write library cold blobs to S3 and refresh the committed manifest (L760 PR5).
 
 Uploads content-addressed objects under ``{BACKUP_S3_URI}ftse-library-cold/objects/sha256/…``,
-skips keys that already exist, never deletes. Builds ``remote_manifest.json`` via the active
-cohort resolver. Missing ``BACKUP_S3_URI`` or ``AWS_*`` secrets skip cleanly (exit 0).
+skips keys that already exist (S3 prefix listing + per-run confirmations), never deletes.
+Builds ``remote_manifest.json`` via the active cohort resolver. Missing ``BACKUP_S3_URI`` or
+``AWS_*`` secrets skip cleanly (exit 0). Long runs stop before the GHA job timeout, write
+incremental manifest/status, and optionally checkpoint-push to git during upload.
 Use ``--probe-only`` (or workflow ``probe_only``) for a list/put/get IAM smoke test only.
 """
 
@@ -10,6 +12,8 @@ from __future__ import annotations
 
 import argparse
 import os
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,6 +21,10 @@ from typing import Any, Protocol
 from urllib.parse import urlparse
 
 from value_investor.data_backup import sha256_file
+from value_investor.library_cold_dual_write_git import (
+    CheckpointPushResult,
+    push_dual_write_checkpoint,
+)
 from value_investor.library_cold_store import backup_s3_uri, library_cold_uri
 from value_investor.library_remote_manifest import (
     DEFAULT_MANIFEST_PATH,
@@ -25,6 +33,7 @@ from value_investor.library_remote_manifest import (
     compute_stats,
     content_addressed_s3_key,
     load_manifest,
+    new_generation_id,
 )
 from value_investor.library_remote_manifest_ops import (
     build_manifest_from_disk,
@@ -37,11 +46,18 @@ DEFAULT_STATUS_PATH = Path("docs/data/library_cold_dual_write.json")
 SCHEMA_VERSION = 1
 DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
 
+DEFAULT_JOB_TIMEOUT_MINUTES = 120
+DEFAULT_JOB_END_RESERVE_MINUTES = 25
+DEFAULT_CHECKPOINT_INTERVAL_SECONDS = 20 * 60
+DEFAULT_CHECKPOINT_EVERY_KEYS = 500
+
 
 class S3HeadPutClient(Protocol):
     def head_object(self, *, Bucket: str, Key: str) -> dict[str, Any]: ...
 
     def put_object(self, *, Bucket: str, Key: str, Body: bytes) -> dict[str, Any]: ...
+
+    def get_paginator(self, operation_name: str) -> Any: ...
 
 
 class S3ProbeClient(Protocol):
@@ -59,11 +75,17 @@ class UploadSummary:
     skipped: bool
     reason: str | None
     files_considered: int
+    unique_keys_total: int
     keys_uploaded: int
     keys_skipped: int
+    keys_done: int
     bytes_uploaded: int
+    complete: bool
+    stopped_early: bool
+    stop_reason: str | None
     errors: tuple[str, ...]
     confirmed_s3_keys: frozenset[str] = frozenset()
+    listed_s3_keys_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -72,12 +94,110 @@ class UploadSummary:
             "skipped": self.skipped,
             "reason": self.reason,
             "files_considered": self.files_considered,
+            "unique_keys_total": self.unique_keys_total,
             "keys_uploaded": self.keys_uploaded,
             "keys_skipped": self.keys_skipped,
+            "keys_done": self.keys_done,
             "bytes_uploaded": self.bytes_uploaded,
+            "complete": self.complete,
+            "stopped_early": self.stopped_early,
+            "stop_reason": self.stop_reason,
             "errors": list(self.errors),
             "confirmed_s3_keys_count": len(self.confirmed_s3_keys),
+            "listed_s3_keys_count": self.listed_s3_keys_count,
         }
+
+
+@dataclass
+class CheckpointCadence:
+    """Trigger when either interval seconds or key count threshold is reached."""
+
+    interval_seconds: float
+    every_keys: int
+    _last_checkpoint_monotonic: float
+    _keys_at_last: int
+
+    @classmethod
+    def from_env(cls) -> CheckpointCadence:
+        seconds = _env_float("LIBRARY_COLD_CHECKPOINT_SECONDS", DEFAULT_CHECKPOINT_INTERVAL_SECONDS)
+        keys = _env_int("LIBRARY_COLD_CHECKPOINT_KEYS", DEFAULT_CHECKPOINT_EVERY_KEYS)
+        now = time.monotonic()
+        return cls(
+            interval_seconds=max(1.0, seconds),
+            every_keys=max(1, keys),
+            _last_checkpoint_monotonic=now,
+            _keys_at_last=0,
+        )
+
+    def should_checkpoint(self, keys_done: int) -> bool:
+        if keys_done <= self._keys_at_last:
+            return False
+        if self.every_keys > 0 and (keys_done - self._keys_at_last) >= self.every_keys:
+            return True
+        elapsed = time.monotonic() - self._last_checkpoint_monotonic
+        return elapsed >= self.interval_seconds
+
+    def mark_checkpoint(self, keys_done: int) -> None:
+        self._last_checkpoint_monotonic = time.monotonic()
+        self._keys_at_last = keys_done
+
+
+def _env_float(name: str, default: float) -> float:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def _env_int(name: str, default: int) -> int:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+def default_max_upload_seconds() -> float:
+    explicit = _env_float("LIBRARY_COLD_MAX_UPLOAD_SECONDS", 0.0)
+    if explicit > 0:
+        return explicit
+    timeout_min = _env_float("LIBRARY_COLD_JOB_TIMEOUT_MINUTES", DEFAULT_JOB_TIMEOUT_MINUTES)
+    reserve_min = _env_float(
+        "LIBRARY_COLD_JOB_END_RESERVE_MINUTES", DEFAULT_JOB_END_RESERVE_MINUTES
+    )
+    return max(60.0, (timeout_min - reserve_min) * 60.0)
+
+
+def upload_deadline_epoch(*, max_upload_seconds: float | None = None) -> float | None:
+    """Wall-clock deadline for the upload loop (seconds since epoch).
+
+    When ``GITHUB_RUN_STARTED_AT`` is set (GitHub Actions), deadline is job start plus
+    timeout minus end reserve. Otherwise uses ``now + default_max_upload_seconds()``.
+    """
+    reserve_sec = _env_float(
+        "LIBRARY_COLD_JOB_END_RESERVE_SECONDS",
+        DEFAULT_JOB_END_RESERVE_MINUTES * 60.0,
+    )
+    timeout_sec = _env_float(
+        "LIBRARY_COLD_JOB_TIMEOUT_SECONDS",
+        DEFAULT_JOB_TIMEOUT_MINUTES * 60.0,
+    )
+    started_raw = os.environ.get("GITHUB_RUN_STARTED_AT", "").strip()
+    if started_raw:
+        try:
+            started = datetime.fromisoformat(started_raw.replace("Z", "+00:00"))
+            return started.timestamp() + timeout_sec - reserve_sec
+        except ValueError:
+            pass
+    seconds = max_upload_seconds if max_upload_seconds is not None else default_max_upload_seconds()
+    if seconds <= 0:
+        return None
+    return time.time() + seconds
 
 
 def s3_credentials_configured() -> bool:
@@ -113,6 +233,39 @@ def s3_bucket_and_prefix(uri: str) -> tuple[str, str]:
     base = (parsed.path or "/").lstrip("/")
     prefix = f"{base}/" if base else ""
     return bucket, prefix
+
+
+def full_key_to_manifest_s3_key(full_key: str, base_path_prefix: str) -> str | None:
+    base = base_path_prefix.rstrip("/")
+    if base:
+        needle = f"{base}/"
+        if not full_key.startswith(needle):
+            return None
+        rel = full_key[len(needle) :]
+    else:
+        rel = full_key.lstrip("/")
+    if rel.startswith("objects/sha256/"):
+        return rel
+    return None
+
+
+def list_confirmed_manifest_s3_keys(client: S3HeadPutClient, bucket_prefix: str) -> frozenset[str]:
+    """List existing content-addressed keys under ``objects/sha256/`` (manifest ``s3_key`` form)."""
+    bucket, base = s3_bucket_and_prefix(bucket_prefix)
+    base_trim = base.rstrip("/")
+    list_prefix = f"{base_trim}/objects/sha256/" if base_trim else "objects/sha256/"
+    base_for_strip = base_trim
+    keys: set[str] = set()
+    paginator = client.get_paginator("list_objects_v2")
+    for page in paginator.paginate(Bucket=bucket, Prefix=list_prefix):
+        for row in page.get("Contents") or []:
+            full_key = row.get("Key")
+            if not full_key:
+                continue
+            manifest_key = full_key_to_manifest_s3_key(str(full_key), base_for_strip)
+            if manifest_key:
+                keys.add(manifest_key)
+    return frozenset(keys)
 
 
 @dataclass(frozen=True)
@@ -249,10 +402,16 @@ def print_sync_report(outcome: dict[str, Any]) -> None:
         return
     print("SYNC boto3: PASS — client available")
     if upload.get("ok"):
+        complete = upload.get("complete")
+        stopped = upload.get("stopped_early")
         print(
             "SYNC upload: PASS — "
             f"uploaded_keys={upload.get('keys_uploaded')} "
+            f"skipped_keys={upload.get('keys_skipped')} "
+            f"keys_done={upload.get('keys_done')}/{upload.get('unique_keys_total')} "
             f"bytes={upload.get('bytes_uploaded')} "
+            f"complete={complete} "
+            f"stopped_early={stopped} "
             f"manifest_objects={outcome.get('manifest_object_count')}"
         )
         print("SYNC overall: PASS")
@@ -287,11 +446,27 @@ def _object_exists(client: S3HeadPutClient, bucket: str, key: str) -> bool:
         raise
 
 
+def count_unique_content_keys(library_root: Path) -> int:
+    root = Path(library_root).resolve()
+    seen: set[str] = set()
+    for path in iter_cold_library_files(root):
+        try:
+            digest = sha256_file(path)
+            seen.add(content_addressed_s3_key(digest))
+        except (OSError, ValueError):
+            continue
+    return len(seen)
+
+
 def upload_cold_blobs(
     library_root: Path,
     *,
     bucket_prefix: str,
     client: S3HeadPutClient,
+    existing_keys: frozenset[str] | None = None,
+    upload_deadline_epoch: float | None = None,
+    cadence: CheckpointCadence | None = None,
+    on_checkpoint: Callable[[UploadSummary], None] | None = None,
 ) -> UploadSummary:
     """Upload every cold candidate file (content-addressed). Skips existing keys."""
     root = Path(library_root).resolve()
@@ -301,8 +476,58 @@ def upload_cold_blobs(
     bytes_uploaded = 0
     seen_keys: set[str] = set()
     confirmed_manifest_keys: set[str] = set()
+    if existing_keys is not None:
+        confirmed_manifest_keys.update(existing_keys)
+    listed_count = len(existing_keys) if existing_keys is not None else 0
     files = iter_cold_library_files(root)
+    unique_keys_total = count_unique_content_keys(root)
+    stopped_early = False
+    stop_reason: str | None = None
+    use_listing = existing_keys is not None  # includes empty listing (no HEAD per object)
+
+    def _summary() -> UploadSummary:
+        keys_done = keys_uploaded + keys_skipped
+        complete = (
+            not stopped_early
+            and not errors
+            and unique_keys_total > 0
+            and keys_done >= unique_keys_total
+        )
+        if unique_keys_total == 0 and not errors and not stopped_early:
+            complete = True
+        return UploadSummary(
+            configured=True,
+            ok=not errors,
+            skipped=False,
+            reason=None,
+            files_considered=len(files),
+            unique_keys_total=unique_keys_total,
+            keys_uploaded=keys_uploaded,
+            keys_skipped=keys_skipped,
+            keys_done=keys_done,
+            bytes_uploaded=bytes_uploaded,
+            complete=complete,
+            stopped_early=stopped_early,
+            stop_reason=stop_reason,
+            errors=tuple(errors),
+            confirmed_s3_keys=frozenset(confirmed_manifest_keys),
+            listed_s3_keys_count=listed_count,
+        )
+
+    def _maybe_checkpoint() -> None:
+        if on_checkpoint is None or cadence is None:
+            return
+        summary = _summary()
+        if not cadence.should_checkpoint(summary.keys_done):
+            return
+        on_checkpoint(summary)
+        cadence.mark_checkpoint(summary.keys_done)
+
     for path in files:
+        if upload_deadline_epoch is not None and time.time() >= upload_deadline_epoch:
+            stopped_early = True
+            stop_reason = "upload_time_budget"
+            break
         try:
             digest = sha256_file(path)
             s3_key = content_addressed_s3_key(digest)
@@ -314,30 +539,29 @@ def upload_cold_blobs(
             continue
         seen_keys.add(s3_key)
         try:
-            if _object_exists(client, bucket, full_key):
+            if s3_key in confirmed_manifest_keys:
+                keys_skipped += 1
+                _maybe_checkpoint()
+                continue
+            if use_listing:
+                payload = path.read_bytes()
+                client.put_object(Bucket=bucket, Key=full_key, Body=payload)
+                keys_uploaded += 1
+                bytes_uploaded += len(payload)
+                confirmed_manifest_keys.add(s3_key)
+            elif _object_exists(client, bucket, full_key):
                 keys_skipped += 1
                 confirmed_manifest_keys.add(s3_key)
-                continue
-            payload = path.read_bytes()
-            client.put_object(Bucket=bucket, Key=full_key, Body=payload)
-            keys_uploaded += 1
-            bytes_uploaded += len(payload)
-            confirmed_manifest_keys.add(s3_key)
+            else:
+                payload = path.read_bytes()
+                client.put_object(Bucket=bucket, Key=full_key, Body=payload)
+                keys_uploaded += 1
+                bytes_uploaded += len(payload)
+                confirmed_manifest_keys.add(s3_key)
+            _maybe_checkpoint()
         except Exception as exc:
             errors.append(f"{full_key}: {exc}"[:500])
-    ok = not errors
-    return UploadSummary(
-        configured=True,
-        ok=ok,
-        skipped=False,
-        reason=None,
-        files_considered=len(files),
-        keys_uploaded=keys_uploaded,
-        keys_skipped=keys_skipped,
-        bytes_uploaded=bytes_uploaded,
-        errors=tuple(errors),
-        confirmed_s3_keys=frozenset(confirmed_manifest_keys),
-    )
+    return _summary()
 
 
 def manifest_objects_verified_in_s3(
@@ -369,6 +593,7 @@ def record_status(
     manifest_generation_id: str | None,
     status_path: Path = DEFAULT_STATUS_PATH,
     run_id: str | None = None,
+    last_checkpoint_push: CheckpointPushResult | None = None,
 ) -> dict[str, Any]:
     path = Path(status_path)
     previous: dict[str, Any] = {}
@@ -379,15 +604,57 @@ def record_status(
         except (OSError, ValueError, TypeError):
             previous = {}
     now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+    sync_payload: dict[str, Any] = {
+        "at": now,
+        "manifest_generation_id": manifest_generation_id,
+        **upload.to_dict(),
+    }
+    if last_checkpoint_push is not None:
+        sync_payload["last_checkpoint_push"] = last_checkpoint_push.to_dict()
     payload = {
         **previous,
         "schema_version": SCHEMA_VERSION,
         "updated_at": now,
         "run_id": run_id or os.environ.get("GITHUB_RUN_ID") or previous.get("run_id"),
-        "sync": {"at": now, "manifest_generation_id": manifest_generation_id, **upload.to_dict()},
+        "sync": sync_payload,
     }
     write_json(path, payload, compact=False)
     return payload
+
+
+def persist_dual_write_artifacts(
+    *,
+    repo_root: Path,
+    library_root: Path,
+    manifest_path: Path,
+    status_path: Path,
+    bucket_prefix: str,
+    parent_manifest: LibraryRemoteManifest | None,
+    upload: UploadSummary,
+    generation_id: str,
+    dry_run: bool,
+    last_checkpoint_push: CheckpointPushResult | None = None,
+) -> LibraryRemoteManifest:
+    manifest = build_manifest_from_disk(
+        library_root,
+        bucket_prefix=bucket_prefix,
+        parent_manifest=parent_manifest,
+        git_ref_hint=git_ref_hint(repo_root),
+        repo_root=repo_root,
+        generation_suffix=generation_id.split("-")[-1],
+    )
+    manifest.generation_id = generation_id
+    manifest = apply_manifest_s3_residency_guard(manifest, upload=upload)
+    if not dry_run:
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(manifest_path, manifest.to_dict(), compact=False)
+        record_status(
+            upload=upload,
+            manifest_generation_id=manifest.generation_id,
+            status_path=status_path,
+            last_checkpoint_push=last_checkpoint_push,
+        )
+    return manifest
 
 
 def run_dual_write_sync(
@@ -399,26 +666,47 @@ def run_dual_write_sync(
     bucket_prefix: str | None = None,
     client: S3HeadPutClient | None = None,
     dry_run: bool = False,
+    max_upload_seconds: float | None = None,
+    cadence: CheckpointCadence | None = None,
+    checkpoint_push_fn: Callable[..., CheckpointPushResult] | None = None,
 ) -> dict[str, Any]:
     root = Path(repo_root).resolve()
     lib = Path(library_root) if library_root is not None else root / DEFAULT_LIBRARY_ROOT
     prefix = bucket_prefix or library_cold_uri() or ""
     configured, skip_reason = s3_upload_configured()
     parent_manifest = load_manifest(manifest_path) if manifest_path.is_file() else None
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    generation_id = new_generation_id(
+        suffix=(str(run_id or "local")[-8:]).lower().replace("-", "")[:8] or "00000000"
+    )
+    checkpoint_pushes: list[CheckpointPushResult] = []
+    push_fn = checkpoint_push_fn or push_dual_write_checkpoint
+    cadence_tracker = cadence if cadence is not None else CheckpointCadence.from_env()
+
+    def _empty_upload(**overrides: Any) -> UploadSummary:
+        base = {
+            "configured": False,
+            "ok": True,
+            "skipped": True,
+            "reason": skip_reason,
+            "files_considered": 0,
+            "unique_keys_total": 0,
+            "keys_uploaded": 0,
+            "keys_skipped": 0,
+            "keys_done": 0,
+            "bytes_uploaded": 0,
+            "complete": True,
+            "stopped_early": False,
+            "stop_reason": None,
+            "errors": (),
+            "confirmed_s3_keys": frozenset(),
+            "listed_s3_keys_count": 0,
+        }
+        base.update(overrides)
+        return UploadSummary(**base)
 
     if not configured:
-        upload = UploadSummary(
-            configured=False,
-            ok=True,
-            skipped=True,
-            reason=skip_reason,
-            files_considered=0,
-            keys_uploaded=0,
-            keys_skipped=0,
-            bytes_uploaded=0,
-            errors=(),
-            confirmed_s3_keys=frozenset(),
-        )
+        upload = _empty_upload(skipped=True, reason=skip_reason)
         parent_id = parent_manifest.generation_id if parent_manifest else None
         parent_count = (
             parent_manifest.stats.object_count
@@ -437,6 +725,7 @@ def run_dual_write_sync(
             "manifest_object_count": parent_count,
             "manifest_unchanged": True,
             "dry_run": dry_run,
+            "checkpoint_pushes": [],
         }
 
     if client is None:
@@ -449,9 +738,14 @@ def run_dual_write_sync(
                 skipped=False,
                 reason=detail,
                 files_considered=0,
+                unique_keys_total=0,
                 keys_uploaded=0,
                 keys_skipped=0,
+                keys_done=0,
                 bytes_uploaded=0,
+                complete=False,
+                stopped_early=False,
+                stop_reason=None,
                 errors=(detail,),
                 confirmed_s3_keys=frozenset(),
             )
@@ -473,31 +767,83 @@ def run_dual_write_sync(
                 "manifest_object_count": parent_count,
                 "manifest_unchanged": True,
                 "dry_run": dry_run,
+                "checkpoint_pushes": [],
             }
 
-    upload = upload_cold_blobs(lib, bucket_prefix=prefix, client=client)
-    manifest = build_manifest_from_disk(
+    listed_keys: frozenset[str] | None = None
+    try:
+        listed_keys = list_confirmed_manifest_s3_keys(client, prefix)
+    except Exception as exc:
+        listed_keys = None
+        print(f"SYNC list_existing: WARN — falling back to per-key HEAD ({exc})"[:500])
+
+    deadline = upload_deadline_epoch(max_upload_seconds=max_upload_seconds)
+
+    last_push: CheckpointPushResult | None = None
+
+    def on_checkpoint(partial: UploadSummary) -> None:
+        nonlocal last_push
+        manifest = persist_dual_write_artifacts(
+            repo_root=root,
+            library_root=lib,
+            manifest_path=manifest_path,
+            status_path=status_path,
+            bucket_prefix=prefix,
+            parent_manifest=parent_manifest,
+            upload=partial,
+            generation_id=generation_id,
+            dry_run=dry_run,
+        )
+        _ = manifest
+        if dry_run:
+            return
+        last_push = push_fn(
+            root,
+            (manifest_path, status_path),
+            message="chore: library cold dual-write checkpoint [skip ci]",
+        )
+        checkpoint_pushes.append(last_push)
+        record_status(
+            upload=partial,
+            manifest_generation_id=generation_id,
+            status_path=status_path,
+            last_checkpoint_push=last_push,
+        )
+        status = "ok" if last_push.ok else "FAIL"
+        print(
+            f"SYNC checkpoint_push: {status} — {last_push.detail} "
+            f"(keys_done={partial.keys_done}/{partial.unique_keys_total})"
+        )
+
+    upload = upload_cold_blobs(
         lib,
         bucket_prefix=prefix,
-        parent_manifest=parent_manifest,
-        git_ref_hint=git_ref_hint(root),
-        repo_root=root,
+        client=client,
+        existing_keys=listed_keys,
+        upload_deadline_epoch=deadline,
+        cadence=cadence_tracker,
+        on_checkpoint=on_checkpoint if not dry_run else None,
     )
-    manifest = apply_manifest_s3_residency_guard(manifest, upload=upload)
-    if not dry_run:
-        manifest_path.parent.mkdir(parents=True, exist_ok=True)
-        write_json(manifest_path, manifest.to_dict(), compact=False)
-        record_status(
-            upload=upload,
-            manifest_generation_id=manifest.generation_id,
-            status_path=status_path,
-        )
+
+    manifest = persist_dual_write_artifacts(
+        repo_root=root,
+        library_root=lib,
+        manifest_path=manifest_path,
+        status_path=status_path,
+        bucket_prefix=prefix,
+        parent_manifest=parent_manifest,
+        upload=upload,
+        generation_id=generation_id,
+        dry_run=dry_run,
+        last_checkpoint_push=last_push,
+    )
     return {
         "upload": upload.to_dict(),
         "manifest_generation_id": manifest.generation_id,
         "manifest_object_count": manifest.stats.object_count if manifest.stats else 0,
         "manifest_unchanged": False,
         "dry_run": dry_run,
+        "checkpoint_pushes": [row.to_dict() for row in checkpoint_pushes],
     }
 
 
@@ -522,6 +868,8 @@ def ops_finding_from_dual_write_status(payload: dict[str, Any] | None) -> dict[s
     if sync.get("skipped") and not sync.get("configured"):
         return None
     if sync.get("ok"):
+        if sync.get("complete") is False:
+            return None
         return None
     errors = sync.get("errors") or []
     err_snip = "; ".join(str(e) for e in errors[:3])[:400]
@@ -546,6 +894,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--status", type=Path, default=DEFAULT_STATUS_PATH)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument(
+        "--max-upload-seconds",
+        type=float,
+        default=None,
+        help="Stop upload after this many seconds (default: job timeout minus reserve)",
+    )
+    parser.add_argument(
+        "--checkpoint-seconds",
+        type=float,
+        default=None,
+        help="Checkpoint cadence interval in seconds",
+    )
+    parser.add_argument(
+        "--checkpoint-keys",
+        type=int,
+        default=None,
+        help="Checkpoint after this many newly confirmed keys",
+    )
+    parser.add_argument(
         "--probe-only",
         action="store_true",
         help="S3 IAM probe: list prefix, put/get _probe/<run_id>.txt only",
@@ -555,12 +921,22 @@ def main(argv: list[str] | None = None) -> int:
         probe = run_cold_store_s3_probe()
         print_probe_report(probe)
         return 0 if probe.get("ok") else 1
+    cadence: CheckpointCadence | None = None
+    if args.checkpoint_seconds is not None or args.checkpoint_keys is not None:
+        cadence = CheckpointCadence(
+            interval_seconds=args.checkpoint_seconds or DEFAULT_CHECKPOINT_INTERVAL_SECONDS,
+            every_keys=args.checkpoint_keys or DEFAULT_CHECKPOINT_EVERY_KEYS,
+            _last_checkpoint_monotonic=time.monotonic(),
+            _keys_at_last=0,
+        )
     outcome = run_dual_write_sync(
         repo_root=args.repo_root,
         library_root=args.library_root,
         manifest_path=args.manifest,
         status_path=args.status,
         dry_run=args.dry_run,
+        max_upload_seconds=args.max_upload_seconds,
+        cadence=cadence,
     )
     print_sync_report(outcome)
     upload = outcome["upload"]
