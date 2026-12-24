@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 72 · Updated 2026-12-24T18:45:34.836790+00:00 · Mode: structured_verdict_update_
+_Version 73 · Updated 2026-12-24T22:17:36.285828+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Filings unchanged; latest news is options noise and false matches—≥$30.60 EPS floor and screen metrics confirm value while PBM reform and client concentration temper strong buy.
+Rationale: Filings unchanged; latest news is a false ticker match—≥$30.60 EPS floor and screen metrics support value while PBM reform and client concentration temper the strong buy.
 RiskTags: regulatory, customer_concentration, competitive
 
 ## Weekly updates
@@ -359,4 +359,9 @@ Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/C
 ### 2026-12-24T18:45:34.836790+00:00
 No material change since the 24 Dec 02:33 UTC refresh.  
 The 18:45 UTC batch is a Nasdaq Feb 2027 options headline and BCBA false ticker matches only; no new The Cigna Group SEC disclosures.  
+Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/CMS themes are unchanged.
+
+### 2026-12-24T22:17:36.285828+00:00
+No material change since the 24 Dec 18:45 UTC refresh.  
+The 22:17 UTC batch is a BCBA false ticker match only; no new The Cigna Group SEC disclosures in supplied sources.  
 Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/CMS themes are unchanged.

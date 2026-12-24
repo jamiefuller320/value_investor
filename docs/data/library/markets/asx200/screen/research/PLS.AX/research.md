@@ -1,6 +1,6 @@
 # PLS Group Limited (PLS.AX) — Research memo
 
-_Version 60 · Updated 2026-12-23T23:22:52.084391+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-24T23:17:16.305122+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.62
 Call63: inline
-Rationale: Headlines cite cut 2027 spodumene forecasts and lithium timing; no new operating filings and empty Yahoo quarterly cashflow still weaken the quantitative buy case.
+Rationale: Screen remains buy but zero families pass; no post-AGM operating filings and empty Yahoo quarterly cashflow leave TTM FCF unverified, so filing evidence still weakens the quantitative buy case.
 RiskTags: cyclical, leverage, customer_concentration, competitive, liquidity
 
 ## Weekly updates
@@ -296,3 +296,8 @@ Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty (TTM FCF unverif
 Four incremental headlines since the 01:13 UTC refresh (spodumene forecast cut, 2027 lithium outlook, intraday move, Citiwarrants mini-short); no verified operating disclosure in the pack.  
 Filing index re-fetched 23 Dec (31 items) is unchanged; latest operating materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
 Screen stays buy; Yahoo `quarterly_cashflow` is still empty (TTM FCF unverified) and zero screen families pass.
+
+### 2026-12-24T23:17:16.305122+00:00
+One incremental TradingView market-cap headline since the 23 Dec refresh; no verified operating disclosure in the pack.  
+Filing index re-fetched 24 Dec (31 items) is unchanged; latest operating materials remain the 28 Oct FY27 Sep-quarter pack plus 24 Nov AGM.  
+Screen stays **buy**; Yahoo `quarterly_cashflow` is still empty (TTM FCF unverified) and zero screen families pass.

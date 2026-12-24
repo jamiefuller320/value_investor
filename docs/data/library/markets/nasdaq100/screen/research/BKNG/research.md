@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 66 · Updated 2026-12-24T18:38:21.556201+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-24T22:12:39.795387+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Boyar and Simply Wall St repeat cheapness versus AI fears; filing-backed FCF (~$9.1bn) still confirms the buy case; cyclical, competitive, regulatory and leverage risks are unchanged.
+Rationale: Empty news batch and an unchanged filing pack; filing-backed FCF (~$9.1bn) still supports the buy screen, with cyclical, competitive, regulatory and leverage risks unchanged.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -331,3 +331,8 @@ No material change.
 Since the 02:25 UTC verdict, readable flow is a Yahoo/Boyar piece (~13× forward earnings, AI-fear selloff) and a Simply Wall St fair-value headline; the rest are options-chart stubs.
 EDGAR re-fetch at 18:38 UTC still shows 23 filings and 22 bodies with no new extracts.
 Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-24T22:12:39.795387+00:00
+No articles in the 22:12 UTC news batch since the 18:38 UTC structured verdict.  
+EDGAR re-fetch at 22:12 UTC still shows 23 filings and 22 bodies with no new extracts.  
+No material change.

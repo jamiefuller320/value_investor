@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 62 · Updated 2026-12-24T03:32:53.341940+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-24T23:13:44.455358+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: high
-Confidence: 0.71
+Confidence: 0.72
 Call63: inline
-Rationale: Record FQ1 and Wolfspeed/HBM headlines nudge the thesis, but overnight weakness, cyclical scepticism and export-control overhang keep research only partly aligned with strong buy.
+Rationale: Trump’s intent to sign chip export controls eases veto uncertainty modestly, but post-FQ1 cyclical scepticism and missed sector rebound leave research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -306,4 +306,9 @@ Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, regulatory
 ### 2026-12-24T03:32:53.341940+00:00
 24 Dec headlines add overnight softness despite a reported ~9.6% Wolfspeed stake, a small director share sale, and mixed undervaluation versus 2028 cycle-scepticism editorials; Yahoo’s Jeep price-hike piece is auto demand colour only.  
 No new filings or sourced financials in this batch.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, regulatory and concentration risks are unchanged.
+
+### 2026-12-24T23:13:44.455358+00:00
+24 Dec evening headlines add Trump planning to sign tighter chip export controls (backing off veto threats), more AI-memory shortage and reported long-dated buyer-deal bulls, and repeated Wolfspeed-stake filing colour versus cycle-peak and earnings-collapse editorials.  
+Coverage notes MU lagged Wednesday’s tech rebound; no new filings or sourced financials.  
 Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, regulatory and concentration risks are unchanged.

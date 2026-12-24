@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 83 · Updated 2026-12-24T18:46:47.397539+00:00 · Mode: structured_verdict_update_
+_Version 84 · Updated 2026-12-24T22:18:35.410269+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -411,3 +411,8 @@ No material change.
 24 Dec headlines add Yahoo hold-versus-trim framing near ~$154 (~40% off highs), syndicated FY-raise/AI fund-letter pieces, and Soros cost-basis commentary—not issuer disclosures.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 Post-earnings soft cRPO/Q4 guidance and leverage/Braze themes are unchanged.
+
+### 2026-12-24T22:18:35.410269+00:00
+The 24 Dec 22:18 UTC news batch adds no articles since the 18:46 UTC refresh.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+No material change.

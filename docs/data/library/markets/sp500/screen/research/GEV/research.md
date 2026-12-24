@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 62 · Updated 2026-12-24T03:27:26.476514+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-24T23:08:27.813739+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.61
 Call63: underperform
-Rationale: Post-buyback valuation commentary and a Poland grid contract add no filings; filed FY25 FCF still trails TTM and peak-order risks persist, so research still weakens the buy case.
+Rationale: Dividend and buyback commentary plus peak-order and valuation debates add no filings; filed FY25 FCF still trails TTM underpinning the screen, so research still weakens the buy case.
 RiskTags: cyclical, regulatory, governance, pension, competitive, liquidity, leverage, customer_concentration, key_person, litigation, accounting
 
 ## Weekly updates
@@ -308,4 +308,9 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing, prepayments
 ### 2026-12-24T03:27:26.476514+00:00
 24 Dec batch adds Yahoo valuation debate after the dividend and buyback boost, plus press on 200+ SF6-free breakers for Poland’s grid; a SpaceX supercomputer headline is peer noise only.  
 No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged, with sourced TTM FCF ~$17.15bn still far above annual filed cash flow behind the screen.  
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing, prepayments and the FCF-basis gap remain unresolved.
+
+### 2026-12-24T23:08:27.813739+00:00
+Late 24 Dec batch adds Yahoo valuation debate after the dividend and buyback move, a Parnassus Q3 pressures recap, and Seeking Alpha on gas-turbine shortage timing—all commentary only.
+23:08 UTC source refresh leaves filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged; sourced TTM FCF ~$17.15bn still far exceeds annual filed cash flow behind the screen.
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing, prepayments and the FCF-basis gap remain unresolved.

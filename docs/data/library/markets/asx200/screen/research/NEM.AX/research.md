@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 55 · Updated 2026-12-24T03:33:57.728817+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-24T23:15:11.813859+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: inline
-Rationale: Steady on-file FCF and no new disclosure keep research accumulate; empty news and unchanged cost-cycle press leave research neutral on the hold screen.
+Rationale: Steady on-file FCF and no new filings keep research accumulate; headline-only Eve press on gold demand and Q3 Australia leaves research neutral on the hold screen.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -276,3 +276,8 @@ Filings index refreshed 23 Dec with 21 items; no new company-specific disclosure
 News batch since the 23 Dec 23:20 refresh is empty; no new articles in the supplied sources.  
 Hold screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
 Filings index refreshed on 24 Dec with 21 items; no new company-specific disclosure in the batch.
+
+### 2026-12-24T23:15:11.813859+00:00
+Since the 03:33 refresh, three items: yfinance on gold-demand screening (NEM named) and a retiree-dividend piece; Kalkine headlines Q3 Australian output and projects without usable body detail.  
+Hold screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
+Filings index refreshed at 23:14 on 24 Dec with 21 items; no new company-specific disclosure in the batch.

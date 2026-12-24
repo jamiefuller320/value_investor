@@ -1,6 +1,6 @@
 # Seagate Technology Holdings plc (STX) — Research memo
 
-_Version 42 · Updated 2026-12-23T23:23:10.948124+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-24T23:17:42.792500+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.60
 Call63: underperform
-Rationale: Research still weakens hold: zero quant passes and no filings since 14-Dec; Baird 2027 pick and rally are press-only whilst cyclical, valuation and insider themes persist.
+Rationale: Research still weakens hold: zero quant passes and no filings since 14-Dec; 24-Dec margin-peak warning and prior Baird rally are press-only whilst cyclical, valuation and insider themes persist.
 RiskTags: cyclical, competitive, customer_concentration, leverage, regulatory, key_person
 
 ## Weekly updates
@@ -209,3 +209,8 @@ Screen remains **hold** with zero quant models passed; on-file FY2026 OCF/FCF me
 23-Dec headlines add Baird naming STX (with GFS) among 2027 top picks and cite a ~15% weekly rally with Western Digital on AI-hardware rebound, echoing four-quarter purchase-order visibility.  
 GuruFocus valuation debate, Micron NAND weakness and SanDisk sector moves are press or peer colour; options pages dominate noise.  
 No company filings since 14-Dec; screen remains **hold** with zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.
+
+### 2026-12-24T23:17:42.792500+00:00
+24-Dec Yahoo frames cited record operating margin (~49%) as a cyclical warning, echoing earlier margin-peak debate; Western Digital valuation and a dividend listicle are peer or noise.  
+Baird 2027 pick, pre-earnings and valuation themes from 22–23 Dec are unchanged in substance; no new company filings.  
+Screen remains **hold** with zero quant models passed; on-file FY2026 OCF/FCF metrics unchanged.

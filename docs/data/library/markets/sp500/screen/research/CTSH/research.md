@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 67 · Updated 2026-12-24T18:47:53.851320+00:00 · Mode: structured_verdict_update_
+_Version 68 · Updated 2026-12-24T22:19:44.644630+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Filing-backed Q3 free cash flow still anchors the strong-buy screen; Dean Capital AI-breadth commentary is supportive but peer renewal-risk and Citi spend-cut themes are unconfirmed.
+Rationale: Q3 free cash flow in the filing pack still anchors the strong-buy screen; empty incremental news and unconfirmed Citi spend-cut and peer renewal-risk themes leave the overlay unchanged.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage, governance
 
 ## Weekly updates
@@ -334,3 +334,8 @@ Citi outsourcing-cut commentary, Yacktman AI-transition scrutiny, and unconfirme
 The 24 Dec batch adds Dean Capital Q3 letter commentary that CTSH rallied as AI enthusiasm broadens to IT services, plus a Yahoo peer cybersecurity-spend piece centred on Accenture—not new CTSH disclosures.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings are unchanged since the 15 Dec 8-K.  
 Citi outsourcing-cut, Yacktman scrutiny, and unconfirmed Capital IQ themes are otherwise unchanged.
+
+### 2026-12-24T22:19:44.644630+00:00
+The 24 Dec 22:19 UTC news batch since the 18:47 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings are unchanged since the 15 Dec 8-K.  
+Citi outsourcing-cut commentary, Yacktman AI-transition scrutiny, and unconfirmed Capital IQ themes are otherwise unchanged.

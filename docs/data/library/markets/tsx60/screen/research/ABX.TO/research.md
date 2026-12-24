@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 73 · Updated 2026-12-24T17:59:34.358830+00:00 · Mode: structured_verdict_update_
+_Version 74 · Updated 2026-12-24T21:42:44.301768+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -364,5 +364,10 @@ Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unch
 
 ### 2026-12-24T17:59:34.358830+00:00
 The 17:58 UTC batch adds one Kalkine metals-spotlight piece (24 Dec); the summary discloses no new operating or financial data.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged on this pull.  
+21 Dec Reko Diq force majeure remains the latest operating headline; no new Barrick regulatory filings with fundamentals.
+
+### 2026-12-24T21:42:44.301768+00:00
+The 21:42 UTC batch adds one Yahoo piece (24 Dec) on gold miners, including Barrick, tracking bullion demand; the summary discloses no new operating or financial data.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged on this pull.  
 21 Dec Reko Diq force majeure remains the latest operating headline; no new Barrick regulatory filings with fundamentals.

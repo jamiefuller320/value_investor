@@ -1,6 +1,6 @@
 # Snap-On Incorporated (SNA) — Research memo
 
-_Version 20 · Updated 2026-12-24T19:35:17.694405+00:00 · Mode: structured_verdict_update_
+_Version 21 · Updated 2026-12-24T23:00:47.851714+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -108,4 +108,9 @@ No material change.
 ### 2026-12-24T19:35:17.694405+00:00
 No new SEC filing after the 22 Oct Q3 10-Q; on-file sources remain that interim report and the Feb FY2026 10-K.
 The 24 Dec 19:34 news batch since the 03:18 refresh has no articles and no company-specific disclosures.
+No material change.
+
+### 2026-12-24T23:00:47.851714+00:00
+No new SEC filing after the 22 Oct Q3 10-Q; on-file sources remain that interim report and the Feb FY2026 10-K.  
+The 24 Dec 23:00 news batch since the 19:35 refresh has no articles and no company-specific disclosures.  
 No material change.

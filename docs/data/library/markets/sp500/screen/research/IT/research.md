@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 66 · Updated 2026-12-24T19:02:34.825081+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-24T22:32:49.105985+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: 24 Dec 19:02 refresh adds no filings after the 7 Dec EVP 8-K; Christmas Eve news is generic IT-ticker noise—research stays neutral on the strong buy versus filed Q3.
+Rationale: 24 Dec 22:31 refresh adds no filings after the 7 Dec EVP 8-K; holiday-evening news is generic IT-ticker noise—research stays neutral on the strong buy versus filed Q3.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -328,4 +328,9 @@ No material change to filed Q3 economics, guidance, or prior risk themes.
 ### 2026-12-24T19:02:34.825081+00:00
 Filings refreshed at 19:02 UTC on 24 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 19:02 news batch has no Gartner-specific items—only generic “IT” ticker noise (Amazon, Nvidia, broad IT-services sector listicles, and similar).  
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2026-12-24T22:32:49.105985+00:00
+Filings refreshed at 22:31 UTC on 24 Dec add nothing after the 7 Dec EVP departure 8-K; Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest economic disclosures.
+The 22:31 news batch has no Gartner-specific items—only generic “IT” ticker noise (RH, Verizon, CrowdStrike dividend pieces, and similar).
 No material change to filed Q3 economics, guidance, or prior risk themes.

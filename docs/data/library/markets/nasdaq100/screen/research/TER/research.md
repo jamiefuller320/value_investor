@@ -1,6 +1,6 @@
 # Teradyne, Inc. (TER) — Research memo
 
-_Version 60 · Updated 2026-12-23T23:23:36.708569+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-24T23:18:10.411096+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.62
 Call63: underperform
-Rationale: Sector-linked Tuesday slide and AMAT vs TER headlines add no new filings; zero quant passes still weaken the buy screen on cyclicality and valuation.
+Rationale: Press-only Magnum E2 and momentum pieces clash with “fully priced” views; no filings since the Oct 10-Q and zero quant passes still weaken the screen buy on cyclicality and valuation.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -300,4 +300,9 @@ Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior
 ### 2026-12-23T23:23:36.708569+00:00
 Since the 01:14 refresh, Yahoo links a further ~8.3% Tuesday fall to wider chip-equipment weakness and adds an AMAT vs TER valuation comparison; the batch is mostly options quotes.  
 Filings index refreshed at 23:23 UTC; still no SEC bodies after the 30 Oct 2026 10-Q.  
+Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation concerns are unchanged.
+
+### 2026-12-24T23:18:10.411096+00:00
+Since the 23 Dec refresh, coverage highlights Magnum E2 and record memory-test sales versus KLA and Cohu, plus Zacks momentum and 2027 robotics list mentions, offset by Simply Wall St flagging the stock as fully priced.  
+The batch is mostly options quotes; the filings index was refreshed with no new SEC bodies after the 30 Oct 2026 10-Q.  
 Yahoo TTM free cash flow remains about $800m; zero quant models passed and prior valuation concerns are unchanged.

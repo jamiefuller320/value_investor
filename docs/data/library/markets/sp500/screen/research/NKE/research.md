@@ -1,6 +1,6 @@
 # NIKE, Inc. (NKE) — Research memo
 
-_Version 62 · Updated 2026-12-24T03:34:14.738203+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-24T23:15:35.927906+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.75
 Call63: underperform
-Rationale: Empty batch adds no new disclosures; filed Q2 miss, reaffirmed FY27 decline, and dividend or endorsement overhang still weaken the screen buy case.
+Rationale: LeBron’s reaffirmed deal only softens endorsement noise; filed Q2 miss, FY27 decline guide, peer preference and fading analyst confidence still weaken the screen buy.
 RiskTags: cyclical, competitive, regulatory, customer_concentration, litigation, governance, leverage
 
 ## Weekly updates
@@ -311,3 +311,8 @@ Filed Q2 −11% revenue, reaffirmed FY27 decline, hiring freeze and dividend-pre
 Since the 23 Dec refresh the news batch is empty; no new SEC filings in the supplied set.  
 Filed Q2 (−11% revenue), reaffirmed FY27 decline, hiring freeze, and dividend or endorsement themes are unchanged in sources.  
 No material change.
+
+### 2026-12-24T23:15:35.927906+00:00
+Since the 03:34 refresh, the batch is commentary only; no new SEC filings in the supplied set.  
+Headlines cite LeBron James reaffirming his Nike lifetime deal after Kevin Durant’s exit, UBS favouring On/Hoka over Nike, and wrap pieces flagging weaker Wall Street confidence in NKE.  
+Filed Q2 (−11% revenue), reaffirmed FY27 decline, hiring freeze and dividend-pressure themes are unchanged in sources.

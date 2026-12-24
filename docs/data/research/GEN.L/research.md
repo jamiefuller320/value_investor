@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 46 · Updated 2026-12-24T03:27:08.042583+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-24T23:08:12.255020+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -230,4 +230,9 @@ The Oct ~£84m underlying profit guide on soft Heating is unchanged.
 ### 2026-12-24T03:27:08.042583+00:00
 No material change: the 24 Dec news batch is empty and there is still no trading or results RNS after the 20 Oct update.
 Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA per the latest snapshot.
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-24T23:08:12.255020+00:00
+No material change: the 24 Dec evening news batch since the morning refresh is empty and there is still no trading or results RNS after the 20 Oct update.  
+Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA per the latest snapshot.  
 The Oct ~£84m underlying profit guide on soft Heating is unchanged.

@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 31 · Updated 2026-12-24T18:59:13.357890+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-24T22:29:39.624667+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.59
 Call63: outperform
-Rationale: Sell-side custom-chip and private-stake headlines mildly support the buy case, but unchanged ~$19.7bn TTM FCF and no Alphabet SEC filing after 24 Nov leave capex timing unresolved.
+Rationale: Anthropic valuation headlines mildly support the stake thesis and Yahoo cites a recent rally, but unchanged ~$19.7bn TTM FCF and no SEC filing after 24 Nov leave capex timing unresolved.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -163,4 +163,9 @@ No material change to the accumulate view.
 ### 2026-12-24T18:59:13.357890+00:00
 Since 02:47 UTC, headlines cite Dan Ives on custom AI chips and SpaceX/Anthropic stake value, plus a Seeking Alpha pullback upgrade—not SEC disclosures.  
 Christmas Eve megacap strength and Mag-7 2027 commentary are broad; screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).  
+No material change to the accumulate view.
+
+### 2026-12-24T22:29:39.624667+00:00
+Since 18:59 UTC, Christmas Eve headlines cite Anthropic’s record valuation (Alphabet stake theme), Yahoo on mixed 90-day weakness versus a recent rally, and broad big-tech market-drag commentary—not SEC disclosures.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).  
 No material change to the accumulate view.

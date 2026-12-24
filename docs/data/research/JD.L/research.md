@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 59 · Updated 2026-12-24T19:07:24.113027+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2026-12-24T22:37:40.120509+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.69
 Call63: inline
-Rationale: 24 Dec press rehashes Queens NYC store; filings still lack Q3 trading RNS. Buy screen and accumulate timing confirm value; narrowed FY guidance, broker Holds and FCF gap weaken near-term conviction.
+Rationale: No news since 19:07; filings still lack Q3 trading RNS. Buy with accumulate timing confirms value; narrowed FY guidance, broker Holds and FCF gap weaken near-term conviction.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -295,4 +295,9 @@ Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overla
 ### 2026-12-24T19:07:24.113027+00:00
 24 Dec Yahoo piece recaps the Queens Center Mall 50th NYC-area store and recent share-price moves—no new guidance or trading figures beyond the 22 Dec opening story.  
 Filings re-index (19:07 UTC) adds nothing; still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-24T22:37:40.120509+00:00
+No material change since the 19:07 UTC refresh (24 Dec Yahoo Queens recap already noted).  
+Evening news batch (since 19:07 UTC) returned no articles; filings re-index (22:36 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
 Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.

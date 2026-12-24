@@ -1,6 +1,6 @@
 # Western Digital Corporation (WDC) — Research memo
 
-_Version 60 · Updated 2026-12-23T01:16:18.573201+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-24T23:19:30.509261+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.62
 Call63: underperform
-Rationale: Thin 23-Dec listicle news adds no fundamentals; zero quant passes and no filing since 20 Nov leave research only partly supportive of the buy screen.
+Rationale: Holiday valuation and peer-cycle noise adds no filings; zero quant passes leave research only partly supportive of the buy screen despite constructive third-party HDD narrative.
 RiskTags: cyclical, customer_concentration, competitive, accounting, regulatory
 
 ## Weekly updates
@@ -301,3 +301,8 @@ No new WDC filing since the 20 Nov 8-K; post-Micron cyclical themes in prior pre
 The overnight batch adds one thin Yahoo dollar-cost-averaging retrospective; the supplied summary adds no fresh fundamentals.  
 Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged; `models_passed` remain zero.  
 No new WDC filing since the 20 Nov 8-K; post-Micron cyclical themes in prior press are unchanged.
+
+### 2026-12-24T23:19:30.509261+00:00
+Christmas Eve’s batch is mostly third-party valuation debate (~25× earnings, post-doubling), WDC–Micron–SMCI comparisons and a constructive Seeking Alpha HDD piece, with persistent post-Micron peak-cycle peer warnings; much else is options noise.  
+Q1 FY26 revenue of $4.38bn and TTM free cash flow of about $4.29bn are unchanged; `models_passed` remain zero.  
+No new WDC filing in the supplied sources since the 20 Nov 8-K.
