@@ -194,7 +194,32 @@ jobs:
             COMMIT_MSG="chore(ci): autofix on changed files"
           fi
           git commit -m "$COMMIT_MSG"
-          git push origin "HEAD:${BRANCH}"
+
+          push_autofix() {
+            git push origin "HEAD:${BRANCH}"
+          }
+
+          if ! push_autofix; then
+            echo "Push rejected (branch likely moved) — fetch, rebase onto remote tip, retry once"
+            git fetch --no-tags origin "$BRANCH"
+            if ! git rebase "origin/$BRANCH"; then
+              echo "Rebase conflicted after remote moved — exiting cleanly (no force-push)"
+              git rebase --abort 2>/dev/null || true
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if git diff --quiet "origin/$BRANCH"..HEAD; then
+              echo "After rebase, autofix is a no-op — exiting cleanly"
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if ! push_autofix; then
+              echo "Push still rejected after rebase — exiting cleanly"
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "commit_message=$COMMIT_MSG" >> "$GITHUB_OUTPUT"

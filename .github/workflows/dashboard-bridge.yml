@@ -28,7 +28,11 @@ jobs:
     if: github.event_name != 'repository_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      # Sparse partial clone can flake (bad pack header / promisor remote); retry once.
+      - name: Check out repository
+        id: checkout
+        continue-on-error: true
+        uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 1
@@ -39,6 +43,21 @@ jobs:
             !/docs/data/archive/
             !/docs/data/history/
           sparse-checkout-cone-mode: false
+
+      - name: Retry check out repository (transient git flake)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /*
+            !/docs/data/library/
+            !/docs/data/research/
+            !/docs/data/archive/
+            !/docs/data/history/
+          sparse-checkout-cone-mode: false
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
