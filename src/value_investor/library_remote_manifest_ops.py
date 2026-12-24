@@ -95,6 +95,7 @@ def git_ref_hint(repo_root: Path | None = None) -> str | None:
 
 
 def iter_cold_library_files(library_root: Path) -> list[Path]:
+    """Cold-store candidate paths in stable sorted order (POSIX rel paths)."""
     root = library_root.resolve()
     if not root.is_dir():
         return []
@@ -105,6 +106,7 @@ def iter_cold_library_files(library_root: Path) -> list[Path]:
         rel = path.relative_to(root).as_posix()
         if is_library_cold_rel_path(rel):
             found.append(path)
+    found.sort(key=lambda p: p.relative_to(root).as_posix())
     return found
 
 
