@@ -14,6 +14,7 @@ from value_investor.library_cold_dual_write import (
     apply_manifest_s3_residency_guard,
     bucket_and_key,
     full_key_to_manifest_s3_key,
+    index_for_anchor_rel_path,
     list_confirmed_manifest_s3_keys,
     manifest_objects_verified_in_s3,
     ops_finding_from_dual_write_status,
@@ -25,6 +26,7 @@ from value_investor.library_cold_dual_write import (
     run_dual_write_sync,
     s3_upload_configured,
     upload_cold_blobs,
+    upload_tour_file_indices,
 )
 from value_investor.library_cold_dual_write_git import CheckpointPushResult
 from value_investor.library_remote_manifest import (
@@ -97,6 +99,21 @@ class _ListPaginator:
 
 class _NotFound(Exception):
     response = {"Error": {"Code": "404"}}
+
+
+class FailOncePutS3(FakeS3):
+    """Fail the first put per full S3 key, then succeed."""
+
+    def __init__(self, fail_full_keys: frozenset[str]) -> None:
+        super().__init__()
+        self.fail_full_keys = fail_full_keys
+        self._failed_once: set[str] = set()
+
+    def put_object(self, *, Bucket: str, Key: str, Body: bytes) -> dict:
+        if Key not in self._failed_once and Key in self.fail_full_keys:
+            self._failed_once.add(Key)
+            raise RuntimeError("fail once")
+        return super().put_object(Bucket=Bucket, Key=Key, Body=Body)
 
 
 def _minimal_cohort(repo: Path) -> None:
@@ -633,25 +650,41 @@ def _cold_file(lib: Path, ticker: str, name: str = "a.txt") -> Path:
     return body
 
 
-def test_resolve_upload_resume_rejects_stale_totals(tmp_path: Path):
+def test_iter_cold_library_files_sorted(tmp_path: Path):
+    lib = tmp_path / "library"
+    _cold_file(lib, "Z").write_text("z", encoding="utf-8")
+    _cold_file(lib, "A").write_text("a", encoding="utf-8")
+    files = iter_cold_library_files(lib)
+    rels = [p.relative_to(lib.resolve()).as_posix() for p in files]
+    assert rels == sorted(rels)
+
+
+def test_upload_tour_indices_wrap():
+    assert upload_tour_file_indices(2, 4) == [2, 3, 0, 1]
+    assert upload_tour_file_indices(0, 3) == [0, 1, 2]
+
+
+def test_resolve_upload_resume_tolerates_unique_keys_growth(tmp_path: Path):
     lib = tmp_path / "library"
     _cold_file(lib, "A").write_text("one", encoding="utf-8")
     files = iter_cold_library_files(lib)
+    anchor = files[0].relative_to(lib.resolve()).as_posix()
     cursor = UploadResumeCursor(
-        file_index=0,
-        keys_done_cumulative=0,
-        unique_keys_total=99,
+        file_index=99,
+        keys_done_cumulative=42,
+        unique_keys_total=148203,
+        anchor_rel_path=anchor,
     ).to_dict()
     start, baseline, validated = resolve_upload_resume(
         stored_cursor=cursor,
         files=files,
         library_root=lib,
-        unique_keys_total=1,
+        unique_keys_total=148326,
         prior_sync_complete=False,
     )
+    assert validated is not None
     assert start == 0
-    assert baseline == 0
-    assert validated is None
+    assert baseline == 42
 
 
 def test_resolve_upload_resume_rejects_bad_anchor(tmp_path: Path):
@@ -709,10 +742,11 @@ def test_upload_resumes_from_file_index(tmp_path: Path):
         keys_done_baseline=10,
         resume_from_file_index=resume_idx,
     )
-    assert second.keys_done == 2
-    assert second.keys_done_cumulative == 12
+    assert second.keys_done == 4
+    assert second.keys_done_cumulative == 14
+    assert second.complete
     assert second.resume_from_file_index == resume_idx
-    assert fake.put_calls == 2
+    assert fake.put_calls == 4
 
 
 def test_run_persists_and_resumes_upload_cursor(tmp_path: Path, monkeypatch):
@@ -757,11 +791,117 @@ def test_run_persists_and_resumes_upload_cursor(tmp_path: Path, monkeypatch):
     )
     payload = json.loads(status.read_text(encoding="utf-8"))
     assert payload["sync"]["resume_from_file_index"] == 2
-    assert payload["sync"]["keys_done"] == 2
-    assert payload["sync"]["keys_done_cumulative"] == 4
+    assert payload["sync"]["keys_done"] == 4
+    assert payload["sync"]["keys_done_cumulative"] == 6
     assert payload["sync"]["complete"] is True
-    assert fake.put_calls == 2
+    assert fake.put_calls == 4
     assert "upload_cursor" not in payload
+
+
+def test_new_files_before_anchor_uploaded_in_wrap(tmp_path: Path):
+    lib = tmp_path / "library"
+    for ticker in ("T0", "T2", "T3"):
+        _cold_file(lib, ticker).write_text(f"body-{ticker}", encoding="utf-8")
+    files = iter_cold_library_files(lib)
+    anchor_rel = files[1].relative_to(lib.resolve()).as_posix()
+    new_path = _cold_file(lib, "T1")
+    new_path.write_text("inserted-in-wrap-leg", encoding="utf-8")
+    files = iter_cold_library_files(lib)
+    assert len(files) == 4
+    start = index_for_anchor_rel_path(files, library_root=lib, anchor_rel_path=anchor_rel)
+    assert start == 2
+    fake = FakeS3()
+    prefix = "s3://bucket/prefix/ftse-library-cold/"
+    summary, _, _ = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        existing_keys=frozenset(),
+        start_file_index=start,
+        resume_from_file_index=start,
+    )
+    assert summary.complete
+    assert fake.put_calls == 4
+    from value_investor.data_backup import sha256_file
+    from value_investor.library_remote_manifest import content_addressed_s3_key
+
+    _, full_new_key = bucket_and_key(
+        prefix,
+        content_addressed_s3_key(sha256_file(new_path)),
+    )
+    assert full_new_key in {k for (_, k) in fake.objects}
+
+
+def test_forward_end_not_complete_until_wrap(tmp_path: Path, monkeypatch):
+    lib = tmp_path / "library"
+    for idx in range(4):
+        _cold_file(lib, f"T{idx}").write_text(f"c-{idx}", encoding="utf-8")
+    fake = FakeS3()
+    prefix = "s3://bucket/prefix/ftse-library-cold/"
+    real_time = time.time
+    checks = {"n": 0}
+
+    def fake_time() -> float:
+        checks["n"] += 1
+        if checks["n"] > 3:
+            return real_time() + 99999
+        return real_time()
+
+    monkeypatch.setattr("value_investor.library_cold_dual_write.time.time", fake_time)
+    summary, next_idx, _ = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        existing_keys=frozenset(),
+        start_file_index=2,
+        resume_from_file_index=2,
+        upload_deadline_epoch=real_time() + 1000,
+    )
+    assert not summary.complete
+    assert summary.stopped_early
+    assert next_idx == 1
+    assert fake.put_calls == 3
+
+
+def test_errored_wrap_file_succeeds_on_following_run(tmp_path: Path):
+    lib = tmp_path / "library"
+    for idx in range(4):
+        _cold_file(lib, f"T{idx}").write_text(f"payload-{idx}", encoding="utf-8")
+    files = iter_cold_library_files(lib)
+    wrap_target = files[0]
+    prefix = "s3://bucket/prefix/ftse-library-cold/"
+    from value_investor.data_backup import sha256_file
+    from value_investor.library_remote_manifest import content_addressed_s3_key
+
+    digest = sha256_file(wrap_target)
+    s3_key = content_addressed_s3_key(digest)
+    _, fail_key = bucket_and_key(prefix, s3_key)
+    fake = FailOncePutS3(fail_full_keys=frozenset({fail_key}))
+    start = index_for_anchor_rel_path(
+        files,
+        library_root=lib,
+        anchor_rel_path=files[2].relative_to(lib.resolve()).as_posix(),
+    )
+    first, next_idx, anchor = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        existing_keys=frozenset(),
+        start_file_index=start,
+        resume_from_file_index=start,
+    )
+    assert not first.complete
+    assert next_idx == 0
+    assert anchor == wrap_target.relative_to(lib.resolve()).as_posix()
+    second, _, _ = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        existing_keys=frozenset(),
+        start_file_index=next_idx,
+        resume_from_file_index=next_idx,
+    )
+    assert second.complete
 
 
 def test_upload_cursor_cleared_when_complete(tmp_path: Path, monkeypatch):

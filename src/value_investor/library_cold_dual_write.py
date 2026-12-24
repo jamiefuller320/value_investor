@@ -110,6 +110,34 @@ class UploadResumeCursor:
         )
 
 
+def _rel_path_in_library(path: Path, library_root: Path) -> str:
+    return path.relative_to(library_root.resolve()).as_posix()
+
+
+def index_for_anchor_rel_path(
+    files: list[Path],
+    *,
+    library_root: Path,
+    anchor_rel_path: str,
+) -> int | None:
+    matches = [
+        idx
+        for idx, path in enumerate(files)
+        if _rel_path_in_library(path, library_root) == anchor_rel_path
+    ]
+    if not matches:
+        return None
+    return matches[0]
+
+
+def upload_tour_file_indices(start_file_index: int, file_count: int) -> list[int]:
+    """Indices to visit in one full catalog tour (forward leg then wrap to ``start``)."""
+    if file_count <= 0:
+        return []
+    start = start_file_index % file_count
+    return list(range(start, file_count)) + list(range(0, start))
+
+
 def resolve_upload_resume(
     *,
     stored_cursor: Any,
@@ -120,25 +148,31 @@ def resolve_upload_resume(
 ) -> tuple[int, int, UploadResumeCursor | None]:
     """Return ``(start_file_index, keys_done_baseline, validated_cursor)``.
 
-    Invalid or stale cursors fall back to a full walk from file zero.
+    Position is resolved from ``anchor_rel_path`` in the current sorted file list.
+    Invalid cursors (missing anchor, bad payload) fall back to a full walk from file zero.
+    ``unique_keys_total`` is accepted for reporting continuity only — growth does not invalidate.
     """
+    _ = unique_keys_total
     if prior_sync_complete is True:
         return 0, 0, None
     cursor = UploadResumeCursor.from_payload(stored_cursor)
     if cursor is None:
         return 0, 0, None
-    if cursor.unique_keys_total != unique_keys_total:
-        return 0, 0, None
-    if cursor.file_index < 0 or cursor.file_index > len(files):
-        return 0, 0, None
     if cursor.keys_done_cumulative < 0:
         return 0, 0, None
-    if cursor.anchor_rel_path and cursor.file_index < len(files):
-        root = library_root.resolve()
-        rel = files[cursor.file_index].relative_to(root).as_posix()
-        if rel != cursor.anchor_rel_path:
+    root = library_root.resolve()
+    if cursor.anchor_rel_path:
+        found = index_for_anchor_rel_path(
+            files,
+            library_root=root,
+            anchor_rel_path=cursor.anchor_rel_path,
+        )
+        if found is None:
             return 0, 0, None
-    return cursor.file_index, cursor.keys_done_cumulative, cursor
+        return found, max(0, cursor.keys_done_cumulative), cursor
+    if cursor.file_index < 0 or cursor.file_index >= len(files):
+        return 0, 0, None
+    return cursor.file_index, max(0, cursor.keys_done_cumulative), cursor
 
 
 @dataclass(frozen=True)
@@ -584,33 +618,43 @@ def upload_cold_blobs(
     stopped_early = False
     stop_reason: str | None = None
     use_listing = existing_keys is not None  # includes empty listing (no HEAD per object)
-    start_idx = max(0, min(start_file_index, len(files)))
+    file_count = len(files)
+    start_idx = 0 if file_count == 0 else max(0, min(start_file_index, file_count - 1))
+    if file_count == 0:
+        start_idx = 0
+    tour = upload_tour_file_indices(start_idx, file_count)
     next_file_index = start_idx
+    tour_completed = file_count == 0
+    file_errors: dict[int, str] = {}
 
     def _anchor_at(index: int) -> str | None:
         if index < 0 or index >= len(files):
             return None
-        return files[index].relative_to(root).as_posix()
+        return _rel_path_in_library(files[index], root)
+
+    def _sync_errors() -> None:
+        errors.clear()
+        for idx in sorted(file_errors):
+            errors.append(file_errors[idx])
 
     def _summary() -> UploadSummary:
         keys_done = keys_uploaded + keys_skipped
         keys_done_cumulative = keys_done_baseline + keys_done
-        at_end = next_file_index >= len(files)
+        _sync_errors()
         complete = (
-            not stopped_early
-            and not errors
-            and unique_keys_total > 0
-            and at_end
-            and keys_done_cumulative >= unique_keys_total
+            tour_completed
+            and not stopped_early
+            and not file_errors
+            and (file_count > 0 or not errors)
         )
-        if unique_keys_total == 0 and not errors and not stopped_early:
+        if file_count == 0 and not stopped_early:
             complete = True
         return UploadSummary(
             configured=True,
-            ok=not errors,
+            ok=not file_errors,
             skipped=False,
             reason=None,
-            files_considered=len(files),
+            files_considered=file_count,
             unique_keys_total=unique_keys_total,
             keys_uploaded=keys_uploaded,
             keys_skipped=keys_skipped,
@@ -635,7 +679,7 @@ def upload_cold_blobs(
         on_checkpoint(summary, next_file_index, _anchor_at(next_file_index))
         cadence.mark_checkpoint(summary.keys_done)
 
-    for file_index in range(start_idx, len(files)):
+    for tour_pos, file_index in enumerate(tour):
         path = files[file_index]
         if upload_deadline_epoch is not None and time.time() >= upload_deadline_epoch:
             stopped_early = True
@@ -646,19 +690,25 @@ def upload_cold_blobs(
             digest = sha256_file(path)
             s3_key = content_addressed_s3_key(digest)
         except (OSError, ValueError) as exc:
-            errors.append(f"{path}: {exc}")
-            next_file_index = file_index + 1
+            file_errors[file_index] = f"{path}: {exc}"
+            next_file_index = (
+                tour[tour_pos + 1] if tour_pos + 1 < len(tour) else start_idx
+            )
             continue
         bucket, full_key = bucket_and_key(bucket_prefix, s3_key)
         if s3_key in seen_keys:
-            next_file_index = file_index + 1
+            file_errors.pop(file_index, None)
+            next_file_index = tour[tour_pos + 1] if tour_pos + 1 < len(tour) else start_idx
             continue
         seen_keys.add(s3_key)
         try:
             if s3_key in confirmed_manifest_keys:
                 keys_skipped += 1
+                file_errors.pop(file_index, None)
                 _maybe_checkpoint()
-                next_file_index = file_index + 1
+                next_file_index = (
+                    tour[tour_pos + 1] if tour_pos + 1 < len(tour) else start_idx
+                )
                 continue
             if use_listing:
                 payload = path.read_bytes()
@@ -675,10 +725,17 @@ def upload_cold_blobs(
                 keys_uploaded += 1
                 bytes_uploaded += len(payload)
                 confirmed_manifest_keys.add(s3_key)
+            file_errors.pop(file_index, None)
             _maybe_checkpoint()
         except Exception as exc:
-            errors.append(f"{full_key}: {exc}"[:500])
-        next_file_index = file_index + 1
+            file_errors[file_index] = f"{full_key}: {exc}"[:500]
+        next_file_index = tour[tour_pos + 1] if tour_pos + 1 < len(tour) else start_idx
+    else:
+        tour_completed = True
+        if file_errors:
+            next_file_index = min(file_errors)
+        else:
+            next_file_index = start_idx
     return _summary(), next_file_index, _anchor_at(next_file_index)
 
 
