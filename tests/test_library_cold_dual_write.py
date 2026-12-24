@@ -467,7 +467,7 @@ def test_upload_stops_on_time_budget(tmp_path: Path):
         lib,
         bucket_prefix=prefix,
         client=fake,
-        upload_deadline_monotonic=time.monotonic() - 1,
+        upload_deadline_epoch=time.time() - 1,
     )
     assert summary.stopped_early
     assert summary.stop_reason == "upload_time_budget"
@@ -499,7 +499,7 @@ def test_partial_manifest_written_on_budget_stop(tmp_path: Path):
         lib,
         bucket_prefix=prefix,
         client=fake,
-        upload_deadline_monotonic=time.monotonic() - 1,
+        upload_deadline_epoch=time.time() - 1,
     )
     assert summary.stopped_early
     repo = tmp_path / "repo"

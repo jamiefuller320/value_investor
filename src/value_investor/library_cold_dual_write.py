@@ -47,7 +47,7 @@ SCHEMA_VERSION = 1
 DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
 
 DEFAULT_JOB_TIMEOUT_MINUTES = 120
-DEFAULT_UPLOAD_RESERVE_MINUTES = 15
+DEFAULT_JOB_END_RESERVE_MINUTES = 25
 DEFAULT_CHECKPOINT_INTERVAL_SECONDS = 20 * 60
 DEFAULT_CHECKPOINT_EVERY_KEYS = 500
 
@@ -167,8 +167,37 @@ def default_max_upload_seconds() -> float:
     if explicit > 0:
         return explicit
     timeout_min = _env_float("LIBRARY_COLD_JOB_TIMEOUT_MINUTES", DEFAULT_JOB_TIMEOUT_MINUTES)
-    reserve_min = _env_float("LIBRARY_COLD_UPLOAD_RESERVE_MINUTES", DEFAULT_UPLOAD_RESERVE_MINUTES)
+    reserve_min = _env_float(
+        "LIBRARY_COLD_JOB_END_RESERVE_MINUTES", DEFAULT_JOB_END_RESERVE_MINUTES
+    )
     return max(60.0, (timeout_min - reserve_min) * 60.0)
+
+
+def upload_deadline_epoch(*, max_upload_seconds: float | None = None) -> float | None:
+    """Wall-clock deadline for the upload loop (seconds since epoch).
+
+    When ``GITHUB_RUN_STARTED_AT`` is set (GitHub Actions), deadline is job start plus
+    timeout minus end reserve. Otherwise uses ``now + default_max_upload_seconds()``.
+    """
+    reserve_sec = _env_float(
+        "LIBRARY_COLD_JOB_END_RESERVE_SECONDS",
+        DEFAULT_JOB_END_RESERVE_MINUTES * 60.0,
+    )
+    timeout_sec = _env_float(
+        "LIBRARY_COLD_JOB_TIMEOUT_SECONDS",
+        DEFAULT_JOB_TIMEOUT_MINUTES * 60.0,
+    )
+    started_raw = os.environ.get("GITHUB_RUN_STARTED_AT", "").strip()
+    if started_raw:
+        try:
+            started = datetime.fromisoformat(started_raw.replace("Z", "+00:00"))
+            return started.timestamp() + timeout_sec - reserve_sec
+        except ValueError:
+            pass
+    seconds = max_upload_seconds if max_upload_seconds is not None else default_max_upload_seconds()
+    if seconds <= 0:
+        return None
+    return time.time() + seconds
 
 
 def s3_credentials_configured() -> bool:
@@ -435,7 +464,7 @@ def upload_cold_blobs(
     bucket_prefix: str,
     client: S3HeadPutClient,
     existing_keys: frozenset[str] | None = None,
-    upload_deadline_monotonic: float | None = None,
+    upload_deadline_epoch: float | None = None,
     cadence: CheckpointCadence | None = None,
     on_checkpoint: Callable[[UploadSummary], None] | None = None,
 ) -> UploadSummary:
@@ -495,7 +524,7 @@ def upload_cold_blobs(
         cadence.mark_checkpoint(summary.keys_done)
 
     for path in files:
-        if upload_deadline_monotonic is not None and time.monotonic() >= upload_deadline_monotonic:
+        if upload_deadline_epoch is not None and time.time() >= upload_deadline_epoch:
             stopped_early = True
             stop_reason = "upload_time_budget"
             break
@@ -748,10 +777,7 @@ def run_dual_write_sync(
         listed_keys = None
         print(f"SYNC list_existing: WARN — falling back to per-key HEAD ({exc})"[:500])
 
-    upload_seconds = (
-        max_upload_seconds if max_upload_seconds is not None else default_max_upload_seconds()
-    )
-    deadline = time.monotonic() + upload_seconds if upload_seconds > 0 else None
+    deadline = upload_deadline_epoch(max_upload_seconds=max_upload_seconds)
 
     last_push: CheckpointPushResult | None = None
 
@@ -794,7 +820,7 @@ def run_dual_write_sync(
         bucket_prefix=prefix,
         client=client,
         existing_keys=listed_keys,
-        upload_deadline_monotonic=deadline,
+        upload_deadline_epoch=deadline,
         cadence=cadence_tracker,
         on_checkpoint=on_checkpoint if not dry_run else None,
     )
