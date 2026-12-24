@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 65 · Updated 2026-12-24T00:30:13.610859+00:00 · Mode: structured_verdict_update_
+_Version 66 · Updated 2026-12-24T02:37:19.474588+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Q3 filing cash still supports accumulate; no new disclosures in the 24 Dec batch, while medical-cost, litigation and split risks still weaken the strong-buy screen.
+Rationale: Q3 filing cash still supports accumulate; the empty 24 Dec batch leaves medical-cost, litigation and split risks weakening the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -324,3 +324,8 @@ No material change to the accumulate overlay versus the 18:45 refresh.
 Since 23 Dec 22:25 UTC the supplied news batch is empty; no new CVS headlines in the pack.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 23 Dec refresh.
+
+### 2026-12-24T02:37:19.474588+00:00
+Since 24 Dec 00:30 UTC the supplied news batch is empty; no new CVS headlines in the pack.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 00:30 refresh.

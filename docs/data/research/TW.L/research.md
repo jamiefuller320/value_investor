@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 49 · Updated 2026-12-24T01:15:16.812217+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-24T03:20:41.814704+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -244,5 +244,10 @@ No filing-verified change to trading, completions or distributions.
 
 ### 2026-12-24T01:15:16.812217+00:00
 Since the 23 Dec refresh, the 24 Dec news batch is empty and the 01:14 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-24T03:20:41.814704+00:00
+Since the 01:15 refresh, the 03:20 news batch is empty and the 03:20 filings reconcile remains annual-only (no interim or trading-update RNS).  
 Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
 No filing-verified change to trading, completions or distributions.

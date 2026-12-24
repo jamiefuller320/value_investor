@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 46 · Updated 2026-12-23T23:17:23.474953+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-24T03:31:22.988117+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -230,4 +230,9 @@ Buy screen remains four weeks and stable with neutral timing; full-year results 
 ### 2026-12-23T23:17:23.474953+00:00
 No trading update or full-year results since the 12 November statement; the 23 December filings pull still shows no RNS after the 14 December board-changes notice.  
 The news batch since the early-morning refresh is empty—no material new disclosure.  
+Buy screen remains four weeks and stable with neutral timing; full-year results date is not in the files.
+
+### 2026-12-24T03:31:22.988117+00:00
+No trading update or full-year results since the 12 November statement; the 24 December filings pull still shows no RNS after the 14 December board-changes notice.  
+The news batch since the 23 December refresh is empty—no material new disclosure.  
 Buy screen remains four weeks and stable with neutral timing; full-year results date is not in the files.

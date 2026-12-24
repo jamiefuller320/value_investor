@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 81 · Updated 2026-12-24T00:26:34.371960+00:00 · Mode: structured_verdict_update_
+_Version 82 · Updated 2026-12-24T02:33:53.429408+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: underperform
-Rationale: Screen FCF cheapness holds, but soft cRPO/Q4 guidance and 3 Dec 10-Q leverage still weaken the Strong Buy overlay; tonight’s news is routine insider RSU activity only.
+Rationale: Filing-backed FCF cheapness still fits the screen, but post-earnings soft cRPO/Q4 guidance and 3 Dec 10-Q leverage/Braze debt partly weaken the Strong Buy overlay.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -401,3 +401,8 @@ Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze themes are unchanged
 Since the 23 Dec 22:21 UTC refresh, the batch adds only routine director/officer RSU conversions (StockTitan); no issuer filings.  
 Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in the supplied sources.  
 Post-earnings soft cRPO/Q4 guidance and 3 Dec 10-Q leverage/Braze themes are unchanged.
+
+### 2026-12-24T02:33:53.429408+00:00
+The 24 Dec 02:33 UTC news batch adds no articles since the 00:26 UTC refresh.  
+Filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in the supplied sources.  
+No material change.

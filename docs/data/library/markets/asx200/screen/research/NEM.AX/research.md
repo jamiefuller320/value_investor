@@ -1,6 +1,6 @@
 # Newmont Corporation (NEM.AX) — Research memo
 
-_Version 54 · Updated 2026-12-23T23:20:11.919102+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-24T03:33:57.728817+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: inline
-Rationale: Headline valuation debate and cost-cycle press add no filing proof; strong on-file FCF keeps research accumulate but neutral on hold as cyclical risks linger.
+Rationale: Steady on-file FCF and no new disclosure keep research accumulate; empty news and unchanged cost-cycle press leave research neutral on the hold screen.
 RiskTags: cyclical, key_person, regulatory, other
 
 ## Weekly updates
@@ -271,3 +271,8 @@ Filings index refreshed on 23 Dec with 21 items; no new company-specific disclos
 Since the 23 Dec 01:11 refresh, three yfinance items debate whether NEM is cheap or facing peaking profits (~12× earnings, ~14% fall since late September) and flag bullish brokerage views; a Southern Copper piece is not NEM-specific.  
 Hold screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
 Filings index refreshed 23 Dec with 21 items; no new company-specific disclosure in the batch.
+
+### 2026-12-24T03:33:57.728817+00:00
+News batch since the 23 Dec 23:20 refresh is empty; no new articles in the supplied sources.  
+Hold screen and zero model passes are unchanged; filing-aligned ~US$7.3bn and TTM ~US$10.1bn FCF remain steady in sources.  
+Filings index refreshed on 24 Dec with 21 items; no new company-specific disclosure in the batch.

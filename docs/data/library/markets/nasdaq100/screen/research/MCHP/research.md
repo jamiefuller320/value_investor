@@ -1,6 +1,6 @@
 # Microchip Technology Incorporated (MCHP) — Research memo
 
-_Version 42 · Updated 2026-12-23T23:18:12.508000+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-24T03:32:32.841852+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: high
 Confidence: 0.58
 Call63: underperform
-Rationale: FY2026 FCF still trails common dividends with thin cash versus net debt; third-party CEO purchase headlines add no filings, so research still weakens the screen buy.
+Rationale: FY2026 FCF still trails common dividends with thin cash versus net debt; empty news and no new filings leave research weakening the screen buy.
 RiskTags: cyclical, leverage, liquidity, competitive, litigation
 
 ## Weekly updates
@@ -209,3 +209,8 @@ No material change.
 Since the 01:09 UTC refresh, headlines add further third-party Kalkine commentary on CEO Steve Sanghi’s share purchases, plus options listings and a fund-holdings item; no new company filings.  
 Refreshed annual and quarterly files (23 Dec 23:17 UTC) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
 No material change to the filing-backed balance-sheet or dividend-coverage picture.
+
+### 2026-12-24T03:32:32.841852+00:00
+No new headlines since the 23 Dec 23:18 UTC refresh; the incremental news batch is empty.  
+Refreshed annual and quarterly files (24 Dec) still show FY2026 free cash flow below common dividends and cash near $240m versus net debt near $5.3bn.  
+No material change.

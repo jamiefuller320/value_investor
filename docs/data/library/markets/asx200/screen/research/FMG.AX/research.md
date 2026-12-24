@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 74 · Updated 2026-12-24T00:36:58.325961+00:00 · Mode: structured_verdict_update_
+_Version 75 · Updated 2026-12-24T02:43:23.773858+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
+Confidence: 0.67
 Call63: inline
-Rationale: CMRG contracts are settled and FY27 guidance is unchanged, but guided H1 sales well below shipments and inventory build keep research tilted against a clean strong-buy confirmation.
+Rationale: Settled CMRG contracts and unchanged FY27 guidance help the screen, but H1 sales well below shipments and inventory build still stop research from fully confirming strong buy.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -369,3 +369,8 @@ Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda fundi
 24 Dec ASX operational update: Fortescue concluded iron ore sales contract talks with China Mineral Resources Group; FY27 shipment, C1 and capex guidance are unchanged.  
 H1 FY27 guidance implies ~97Mt shipments but only ~82Mt sales on a 100% basis, with inventory build expected to normalise through calendar 2027.  
 One Kalkine piece on half-year dividend policy adds no company-specific disclosure beyond the announcement.
+
+### 2026-12-24T02:43:23.773858+00:00
+One Kalkine piece since the 00:36 UTC refresh recaps the 24 Dec operational update and completed China Mineral Resources Group sales talks—no new company disclosure in the pack.  
+FY27 shipment, C1 and capex guidance are unchanged; H1 FY27 ~97Mt shipments versus ~82Mt sales and inventory normalising through calendar 2027 remain the focus.  
+No material change; the 24 Dec filings refetch adds no further indexed disclosure beyond the operational update.

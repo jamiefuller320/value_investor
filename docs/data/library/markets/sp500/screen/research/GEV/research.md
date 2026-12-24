@@ -1,6 +1,6 @@
 # GE Vernova Inc. (GEV) — Research memo
 
-_Version 61 · Updated 2026-12-23T23:13:27.209831+00:00 · Mode: structured_verdict_update_
+_Version 62 · Updated 2026-12-24T03:27:26.476514+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.61
 Call63: underperform
-Rationale: Fresh peak-order and long-dated slot commentary reinforces oversupply and prepayment risks while filed FY25 FCF still trails TTM sharply, so research continues to weaken the buy case.
+Rationale: Post-buyback valuation commentary and a Poland grid contract add no filings; filed FY25 FCF still trails TTM and peak-order risks persist, so research still weakens the buy case.
 RiskTags: cyclical, regulatory, governance, pension, competitive, liquidity, leverage, customer_concentration, key_person, litigation, accounting
 
 ## Weekly updates
@@ -303,4 +303,9 @@ Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing and the FCF-
 ### 2026-12-23T23:13:27.209831+00:00
 23 Dec batch is commentary-led: peak-order warnings, Yahoo on 2026 turbine pricing and slots to 2032, plus grid-modernisation pieces (Poland SF6-free breaker)—unverified beyond summaries.
 No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn unchanged, with sourced TTM FCF ~$17.15bn still far above annual filed cash flow behind the screen.
+Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing, prepayments and the FCF-basis gap remain unresolved.
+
+### 2026-12-24T03:27:26.476514+00:00
+24 Dec batch adds Yahoo valuation debate after the dividend and buyback boost, plus press on 200+ SF6-free breakers for Poland’s grid; a SpaceX supercomputer headline is peer noise only.  
+No new SEC filings; filed FY2025 OCF $4.99bn and FCF $3.71bn are unchanged, with sourced TTM FCF ~$17.15bn still far above annual filed cash flow behind the screen.  
 Redburn/JPM oversupply, offshore-wind retrenchment, neocloud timing, prepayments and the FCF-basis gap remain unresolved.

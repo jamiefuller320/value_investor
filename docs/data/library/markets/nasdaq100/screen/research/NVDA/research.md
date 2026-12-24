@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 48 · Updated 2026-12-24T00:59:23.132391+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-24T03:05:02.731685+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.55
 Call63: underperform
-Rationale: 24 Dec news is options pages, Taiwan-restriction macro colour and third-party dip-buy talk only; filed control weaknesses, S&P cut and export curbs still weaken the strong-buy case despite $122.7B nine-month OCF.
+Rationale: Overnight press adds China rivalry and third-party 2030 talk only; filed control weaknesses, S&P cut and export curbs still weaken the strong-buy case despite $122.7B nine-month OCF.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -237,3 +237,8 @@ No new SEC bodies beyond the 9 Dec 10-Q; nine-month OCF remains $122.7B; S&P and
 Since 23 Dec 22:50 UTC, press adds Taiwan December weakness tied to US chip curbs and third-party post-selloff dip-buy commentary alongside repeat reported order headlines—not company filings.  
 The batch is mostly Yahoo options-quote pages; unrelated retail headlines are immaterial.  
 No new SEC bodies beyond the 9 Dec 10-Q; nine-month OCF remains $122.7B; S&P and export-control overhang unchanged versus the prior refresh.
+
+### 2026-12-24T03:05:02.731685+00:00
+Since 00:59 UTC, press cites Nvidia’s China stumble and Intel rivalry, third-party 2030 valuation pieces and Cramer commentary on a cited ~4% rise—not new filings.  
+No new SEC bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month OCF remains $122.7B on that filing.  
+S&P downgrade, export-control and 10-Q probe themes are unchanged; quantitative screen signal remains strong buy.

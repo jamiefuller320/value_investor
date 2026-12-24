@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 33 · Updated 2026-12-24T00:40:51.323967+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-24T02:47:41.060952+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -166,3 +166,8 @@ No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/lev
 24 Dec news batch has no articles since the 23 Dec 22:34 refresh.  
 24 Dec filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov VanEck TR-1); Monte Do Carmo FID is not updated in supplied sources.  
 No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-24T02:47:41.060952+00:00
+02:47 news batch has no articles since the 00:40 refresh on 24 Dec.  
+02:47 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov major-holding disclosure).  
+No material change; buy screen and filing-vs-TTM FCF mismatch plus liquidity/leverage flags are unchanged.

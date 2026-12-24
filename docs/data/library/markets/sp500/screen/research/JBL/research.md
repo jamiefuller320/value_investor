@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 60 · Updated 2026-12-23T23:16:34.912922+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-24T03:30:26.682603+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -300,4 +300,9 @@ Screen–filing earnings reconciliation remains unresolved; no new SEC bodies in
 ### 2026-12-23T23:16:34.912922+00:00
 Since the 01:08 UTC refresh, commentary cites Jabil’s AI-outlook read-through, executive share sales, and year-end momentum lists; listed-options pages fill much of the batch.  
 The 23:16 financial pull is unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; leverage and negative tangible book per the 16 Dec Q1 8-K.  
+Screen–filing earnings reconciliation remains unresolved; no new SEC bodies in the supplied index.
+
+### 2026-12-24T03:30:26.682603+00:00
+Since the 23 Dec 23:16 UTC refresh, commentary-only Zacks/Yahoo pieces recirculate the 16 Dec Q1 beat-and-raise and list JBL for 2027 AI/value themes; a quote comparison page fills the rest.  
+The 24 Dec financial pull is unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; leverage and negative tangible book per the 16 Dec Q1 8-K.  
 Screen–filing earnings reconciliation remains unresolved; no new SEC bodies in the supplied index.

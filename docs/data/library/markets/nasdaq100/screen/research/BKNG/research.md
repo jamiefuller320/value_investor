@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 64 · Updated 2026-12-24T00:20:38.458315+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2026-12-24T02:25:48.857533+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Empty news batch and unchanged filing-backed FCF (~$9.1bn) still confirm the buy case; cyclical, competitive, regulatory and leverage risks are unchanged.
+Rationale: Empty 02:25 UTC news batch and unchanged filing-backed FCF (~$9.1bn) still confirm the buy case; cyclical, competitive, regulatory and leverage risks are unchanged.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -320,4 +320,9 @@ No material change.
 ### 2026-12-24T00:20:38.458315+00:00
 No articles in the 00:20 UTC news batch since the 23 Dec 22:14 UTC structured verdict.  
 EDGAR re-fetch at 00:20 UTC still shows 23 filings and 22 bodies with no new extracts.  
+No material change.
+
+### 2026-12-24T02:25:48.857533+00:00
+No articles in the 02:25 UTC news batch since the 24 Dec 00:20 UTC structured verdict.  
+EDGAR re-fetch at 02:25 UTC still shows 23 filings and 22 bodies with no new extracts.  
 No material change.

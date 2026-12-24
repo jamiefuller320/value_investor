@@ -1,6 +1,6 @@
 # Micron Technology, Inc. (MU) — Research memo
 
-_Version 61 · Updated 2026-12-23T23:18:39.136480+00:00 · Mode: structured_verdict_update_
+_Version 62 · Updated 2026-12-24T03:32:53.341940+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.71
 Call63: inline
-Rationale: Record FQ1 and rebound headlines partly support the screen, but analyst splits, supply-narrative scepticism and export-control overhang keep research only partly aligned with strong buy.
+Rationale: Record FQ1 and Wolfspeed/HBM headlines nudge the thesis, but overnight weakness, cyclical scepticism and export-control overhang keep research only partly aligned with strong buy.
 RiskTags: cyclical, competitive, leverage, customer_concentration, regulatory
 
 ## Weekly updates
@@ -301,4 +301,9 @@ Screen remains strong buy with ~$59bn TTM FCF; post–Q1 cyclical, export-contro
 ### 2026-12-23T23:18:39.136480+00:00
 23 Dec headlines add post–Q1 rebound and YTD outperformer colour, a China chip-export-law “beneficiary” debate versus Trump-signing uncertainty, and mixed strong-buy versus strong-sell analyst pieces.  
 Coverage challenges “sold out through 2028” supply talk against CEO commentary; record FQ1 revenue repeats without new filings or sourced financials.  
+Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, regulatory and concentration risks are unchanged.
+
+### 2026-12-24T03:32:53.341940+00:00
+24 Dec headlines add overnight softness despite a reported ~9.6% Wolfspeed stake, a small director share sale, and mixed undervaluation versus 2028 cycle-scepticism editorials; Yahoo’s Jeep price-hike piece is auto demand colour only.  
+No new filings or sourced financials in this batch.  
 Screen remains strong buy with ~$59bn TTM FCF; filing-based cyclical, regulatory and concentration risks are unchanged.

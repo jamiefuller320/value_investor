@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 69 · Updated 2026-12-24T00:30:47.293566+00:00 · Mode: structured_verdict_update_
+_Version 70 · Updated 2026-12-24T02:37:48.514869+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.52
 Call63: underperform
-Rationale: On-file ~$174bn RPO still backs growth, but GuruFocus valuation copy and YTD-rally themes keep research neutral on the strong_buy screen; no new SEC extracts.
+Rationale: ~$174bn RPO still backs growth, but director sale press and GuruFocus overvaluation themes keep research neutral on the strong_buy screen; no new SEC extracts.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -344,3 +344,8 @@ Screen remains **strong_buy**; valuation and regulatory themes are press-only, n
 The 00:30 UTC batch since 23 Dec 22:26 adds repeat GuruFocus true-worth/overvaluation analysis and generic Wednesday risk-on market copy; Dell is not central to the latter.  
 On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
 Screen remains **strong_buy**; no material change.
+
+### 2026-12-24T02:37:48.514869+00:00
+The 02:37 UTC batch adds press on director Lynn Vojvodich Radakovich selling about $685k of stock; no new Dell SEC extracts.  
+On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged.  
+Screen remains **strong_buy**; insider-sale headline is immaterial to fundamentals.

@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 63 · Updated 2026-12-24T01:18:01.303801+00:00 · Mode: structured_verdict_update_
+_Version 64 · Updated 2026-12-24T03:24:35.784012+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.66
+Confidence: 0.67
 Call63: underperform
-Rationale: Empty 24 Dec batch leaves hold screen and Q1 fundamentals unchanged; valuation, CVSS-10 and AI-datacentre timing narratives still neutrally support holding rather than adding.
+Rationale: GuruFocus fair-value gap and Piper Sandler tech-rotation warnings reinforce overvaluation and cyclical risks; hold screen and Q1 fundamentals unchanged, so research neutrally supports the hold case.
 RiskTags: regulatory, competitive, cyclical, leverage, governance, customer_concentration
 
 ## Weekly updates
@@ -314,3 +314,8 @@ No new SEC disclosure bodies beyond the 17 Dec annual-meeting 8-K in supplied so
 No CSCO articles in the 01:17 UTC news batch since the 23 Dec evening pass.  
 No new SEC disclosure bodies beyond the 17 Dec annual-meeting 8-K in supplied sources.  
 **Hold** screen unchanged at Q1 FY27 EPS $1.14 on ~US$18.5bn revenue; valuation and CVSS-10 themes persist.
+
+### 2026-12-24T03:24:35.784012+00:00
+Since the 01:18 UTC pass, coverage adds Piper Sandler bearish tech-rotation colour naming CSCO and GuruFocus citing GF Value ~US$82.66 versus ~US$131.09.  
+A Palo Alto earnings peer piece is competitive colour only; no new SEC bodies beyond the 17 Dec annual-meeting 8-K.  
+**Hold** screen unchanged at Q1 FY27 EPS $1.14 on ~US$18.5bn revenue.

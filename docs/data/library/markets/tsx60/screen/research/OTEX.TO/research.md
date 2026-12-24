@@ -1,6 +1,6 @@
 # Open Text Corporation (OTEX.TO) — Research memo
 
-_Version 4 · Updated 2026-12-24T01:00:42.258609+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-24T03:06:51.981864+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.57
 Call63: inline
-Rationale: 01:00 vendor repull keeps FY26 FCF ~$808m intact; Sep-quarter revenue still down YoY, debt near $6.0bn and no issuer filings—research continues to weaken the strong-buy screen.
+Rationale: 03:05 repull leaves FY26 FCF ~$808m intact; Sep-quarter revenue still below prior year, debt near $6.0bn and no issuer filings—research still weakens the strong-buy screen.
 RiskTags: leverage, competitive, accounting
 
 ## Weekly updates
@@ -28,4 +28,9 @@ Filings index still shows zero announcements with body text, so regulatory confi
 ### 2026-12-24T01:00:42.258609+00:00
 News batch since the 23 Dec 22:52 refresh is empty; no OTEX-specific headlines or issuer items.  
 Screen inputs repulled at 01:00; filing-aligned FY26 FCF ~$808m and strong_buy conviction are unchanged.  
+Filings index still shows zero announcements with body text, so regulatory confirmation remains unavailable.
+
+### 2026-12-24T03:06:51.981864+00:00
+News batch since the 24 Dec 01:00 refresh is empty; no OTEX-specific headlines or issuer items.  
+Screen inputs repulled at 03:05; filing-aligned FY26 FCF ~$808m and strong_buy conviction are unchanged.  
 Filings index still shows zero announcements with body text, so regulatory confirmation remains unavailable.
