@@ -134,7 +134,7 @@ def _fetch_job_log_excerpt(
     token: str,
     max_bytes: int = 64_000,
 ) -> str:
-    from value_investor.ops_monitor import _download_job_log_text
+    from value_investor.ops_monitor import github_actions_job_log_text
 
     owner, name = repo.split("/", 1)
     jobs = github_api_get(
@@ -148,7 +148,7 @@ def _fetch_job_log_excerpt(
         if job_id is None:
             continue
         try:
-            return _download_job_log_text(job_id, repo=repo, token=token, max_bytes=max_bytes)
+            return github_actions_job_log_text(job_id, repo=repo, token=token, max_bytes=max_bytes)
         except OSError as exc:
             logger.debug("job log fetch failed run=%s job=%s: %s", run_id, job_id, exc)
     return ""
