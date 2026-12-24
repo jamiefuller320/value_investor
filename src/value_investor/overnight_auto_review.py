@@ -76,6 +76,7 @@ _NEVER_AUTO_WORKFLOW_MARKERS = (
 MAX_RUNS = 200
 MAX_FAILURE_LOG_RUNS = 8
 FAILURE_CONCLUSIONS = frozenset({"failure", "timed_out", "cancelled", "action_required"})
+HARD_FAILURE_CONCLUSIONS = frozenset({"failure", "timed_out", "action_required"})
 MODE_OBSERVE_ONLY = "observe_only"
 
 _PYTEST_FAIL_RE = re.compile(r"FAILED tests/", re.I)
@@ -148,9 +149,11 @@ def _fetch_job_log_excerpt(
         if job_id is None:
             continue
         try:
-            return github_actions_job_log_text(job_id, repo=repo, token=token, max_bytes=max_bytes)
+            text = github_actions_job_log_text(job_id, repo=repo, token=token, max_bytes=max_bytes)
+            if text:
+                return text
         except OSError as exc:
-            logger.debug("job log fetch failed run=%s job=%s: %s", run_id, job_id, exc)
+            logger.warning("job log fetch failed run=%s job=%s: %s", run_id, job_id, exc)
     return ""
 
 
@@ -232,7 +235,11 @@ def _suggest_route(
             "action": "ci_fix_draft",
             "reason": "pytest failure → draft-ci-fix path (PR3)",
         }
-    classification = classify_workflow_failure(workflow_file, log_text)
+    classification = classify_workflow_failure(
+        workflow_file,
+        log_text,
+        run_conclusion=conclusion,
+    )
     action = str(classification.get("action") or "ignore")
     if action == "hub":
         return {
@@ -259,10 +266,15 @@ def _suggest_route(
             "reason": "strategy or broad scope (PR3)",
         }
     if action == "ignore":
+        reason = (
+            str(classification.get("proposed_solution") or "")
+            or str(classification.get("kind") or "")
+            or "unclassified ignore"
+        )
         return {
             "tier": "T3",
             "action": "ignore",
-            "reason": str(classification.get("proposed_solution") or "flake/skip")[:200],
+            "reason": reason[:200],
         }
     return {"tier": "T3", "action": "observe", "reason": "unclassified"}
 
@@ -317,22 +329,29 @@ def build_overnight_gha_snapshot(
         now=now,
     )
     failures = [r for r in runs if str(r.get("conclusion") or "") in FAILURE_CONCLUSIONS]
+    log_by_run_id: dict[int | str, str] = {}
     log_fetches = 0
+    if fetch_logs and repo and token:
+        for run in runs:
+            if log_fetches >= MAX_FAILURE_LOG_RUNS:
+                break
+            conclusion = str(run.get("conclusion") or "")
+            if conclusion not in HARD_FAILURE_CONCLUSIONS:
+                continue
+            run_id = run.get("id")
+            if run_id is None:
+                continue
+            log_by_run_id[run_id] = _fetch_job_log_excerpt(run_id, repo=repo, token=token)
+            log_fetches += 1
+
     rows: list[dict[str, Any]] = []
     for run in runs:
-        log_text = ""
+        run_id = run.get("id")
         conclusion = str(run.get("conclusion") or "")
-        if (
-            fetch_logs
-            and repo
-            and token
-            and conclusion in FAILURE_CONCLUSIONS
-            and log_fetches < MAX_FAILURE_LOG_RUNS
-        ):
-            run_id = run.get("id")
-            if run_id is not None:
-                log_text = _fetch_job_log_excerpt(run_id, repo=repo, token=token)
-                log_fetches += 1
+        if conclusion in HARD_FAILURE_CONCLUSIONS and run_id is not None:
+            log_text = log_by_run_id.get(run_id, "")
+        else:
+            log_text = ""
         rows.append(classify_run_row(run, log_text=log_text))
 
     scheduled = sum(1 for r in runs if str(r.get("event") or "") == "schedule")

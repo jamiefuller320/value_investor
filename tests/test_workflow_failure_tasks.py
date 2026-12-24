@@ -74,6 +74,28 @@ def test_no_match_returns_none():
     assert match_workflow_failure_signature("ingest-loop.yml", "everything ok") is None
 
 
+def test_classify_hard_failure_empty_log_escalates_to_hub():
+    classified = classify_workflow_failure(
+        "engineering-queue.yml",
+        "",
+        run_conclusion="failure",
+    )
+    assert classified["action"] == "hub"
+    assert classified["kind"] == "log_unavailable"
+    assert "not a flake" in classified["proposed_solution"]
+
+
+def test_classify_cancelled_empty_log_explicit_ignore():
+    classified = classify_workflow_failure(
+        "ci.yml",
+        "",
+        run_conclusion="cancelled",
+    )
+    assert classified["action"] == "ignore"
+    assert classified["kind"] == "cancelled"
+    assert "skips log fetch" in classified["proposed_solution"]
+
+
 def test_draft_workflow_failure_task_appends_open_task(tmp_path: Path):
     tasks_path = tmp_path / "engineering_tasks.json"
     tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")

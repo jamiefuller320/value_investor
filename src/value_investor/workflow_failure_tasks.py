@@ -397,13 +397,19 @@ def match_workflow_failure_signature(
     return None
 
 
+_HARD_FAILURE_CONCLUSIONS = frozenset({"failure", "timed_out", "action_required"})
+
+
 def classify_workflow_failure(
     workflow_file: str,
     log_text: str,
+    *,
+    run_conclusion: str | None = None,
 ) -> dict[str, Any]:
     """Classify a failed run: allowlisted draft, skip/flake, or Daily-hub bundle."""
     workflow_file = str(workflow_file or "").strip()
     text = log_text or ""
+    conclusion = str(run_conclusion or "").lower()
     if is_known_gha_flake_log(text):
         return {
             "action": "ignore",
@@ -457,11 +463,30 @@ def classify_workflow_failure(
                 "Discuss if scope is unclear. Do not auto-patch pytest/logic."
             ),
         }
+    if conclusion in _HARD_FAILURE_CONCLUSIONS:
+        return {
+            "action": "hub",
+            "kind": "log_unavailable",
+            "signature": None,
+            "proposed_solution": (
+                f"Hard failure ({conclusion}) on `{workflow_file or 'unknown'}` but job "
+                "log empty or unavailable — inspect in Daily hub; not a flake."
+            ),
+        }
+    if conclusion == "cancelled":
+        return {
+            "action": "ignore",
+            "kind": "cancelled",
+            "signature": None,
+            "proposed_solution": (
+                "Run cancelled (superseded or manual); overnight pass skips log fetch."
+            ),
+        }
     return {
         "action": "ignore",
         "kind": "no_failure_markers",
         "signature": None,
-        "proposed_solution": "",
+        "proposed_solution": "No failure markers in log excerpt.",
     }
 
 
