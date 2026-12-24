@@ -13869,6 +13869,52 @@ def test_filing_lacks_material_body_excludes_trst_holding_in_company():
     )
 
 
+def test_filing_lacks_material_body_excludes_barc_l_dealer_disclosure_noise():
+    """eng-20261224-01: BARC.L igc-20261224-01 — Form 38.5 / Irish Takeover / compact Form8.5 stubs."""
+    from value_investor.research.filings import (
+        classify_filing_entity_type,
+        filing_counts_toward_body_penetration,
+        filing_lacks_material_body,
+    )
+
+    rows = [
+        {
+            "headline": "Irish Takeover Panel DCC ENERGY PLC",
+            "url": "https://www.investegate.co.uk/announcement/rns/barclays--barc/irish-takeover-panel-dcc-energy-plc/9941507",
+            "source": "investegate_direct",
+            "period": "other",
+            "has_body": False,
+        },
+        {
+            "headline": "Form8.5(EPT/NON-RI) MELROSE INDUSTRIES PLC REPLACE",
+            "url": "https://www.investegate.co.uk/announcement/rns/barclays--barc/form8-5-ept-non-ri-melrose-industries-plc-replace/9941101",
+            "source": "investegate_direct",
+            "period": "other",
+            "has_body": False,
+        },
+        {
+            "headline": "FORM 38.5(b) DCC ENERGY PLC",
+            "url": "https://www.investegate.co.uk/announcement/rns/barclays--barc/form-38-5-b-dcc-energy-plc/9939083",
+            "source": "investegate_direct",
+            "period": "other",
+            "has_body": False,
+        },
+        {
+            "headline": "Completion of Buyback Programme",
+            "url": "https://www.investegate.co.uk/announcement/rns/barclays--barc/completion-of-buyback-programme/9940793",
+            "source": "investegate_direct",
+            "period": "other",
+            "has_body": False,
+        },
+    ]
+    for row in rows:
+        assert filing_lacks_material_body(row) is False
+        assert filing_counts_toward_body_penetration(row) is False
+    assert classify_filing_entity_type(rows[0]) == "holding_disclosure"
+    assert classify_filing_entity_type(rows[1]) == "holding_disclosure"
+    assert classify_filing_entity_type(rows[2]) == "holding_disclosure"
+
+
 def test_filing_lacks_material_body_excludes_pinewood_holding_disclosures():
     """eng-20260923-01: PINE.L Form 8.3/8.5 and major-holding RNS are not IWB gaps."""
     from value_investor.research.filings import filing_lacks_material_body
