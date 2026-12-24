@@ -7,6 +7,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from value_investor.library_cold_dual_write import (
+    CATCHUP_BACKUP_CRON_SCHEDULE,
     CATCHUP_CRON_SCHEDULE,
     NIGHTLY_CRON_SCHEDULE,
     default_max_upload_seconds,
@@ -62,11 +63,9 @@ def test_schedule_gate_skips_catchup_when_complete(tmp_path: Path):
         '{"sync": {"configured": true, "complete": true, "skipped": false}}',
         encoding="utf-8",
     )
-    decision = evaluate_schedule_gate(
-        status_path=status,
-        cron_schedule=CATCHUP_CRON_SCHEDULE,
-    )
-    assert not decision["run_sync"]
+    for cron in (CATCHUP_CRON_SCHEDULE, CATCHUP_BACKUP_CRON_SCHEDULE):
+        decision = evaluate_schedule_gate(status_path=status, cron_schedule=cron)
+        assert not decision["run_sync"]
 
 
 def test_schedule_gate_runs_catchup_when_incomplete(tmp_path: Path):

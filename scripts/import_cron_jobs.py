@@ -396,7 +396,7 @@ def _job_specs() -> list[CronJobSpec]:
             workflow="library-cold-dual-write.yml",
             body={
                 "ref": REF,
-                "inputs": {"catchup_only_if_incomplete": True},
+                "inputs": {"catchup_only_if_incomplete": "true"},
             },
             hours=[0, 3, 6, 9, 12, 15, 18, 21],
             minutes=[0],

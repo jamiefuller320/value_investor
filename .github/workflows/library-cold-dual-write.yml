@@ -3,10 +3,12 @@ name: Library cold dual-write
 # Upload library cold blobs to S3 (content-addressed, skip existing keys) and
 # commit docs/data/library/remote_manifest.json plus sync status for ops-monitor.
 # Skips cleanly when BACKUP_S3_URI or AWS_* secrets are unset.
+# Primary: cron-job.org (daily 04:45 + catch-up :00 every 3h). GitHub schedules
+# are backups; backup_guard skips when the primary already covered the slot.
 on:
   schedule:
     - cron: "45 4 * * *"
-    - cron: "0 */3 * * *"
+    - cron: "15 */3 * * *"
   workflow_dispatch:
     inputs:
       probe_only:
@@ -20,13 +22,37 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
-  group: library-cold-dual-write
+  group: library-cold-dual-write${{ github.event_name == 'schedule' && '-backup' || '' }}
   cancel-in-progress: false
 
 jobs:
+  backup_guard:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.guard.outputs.skip || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+        with:
+          sparse-checkout: scripts/schedule_backup_guard.js
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+
+      - name: Skip GitHub backup when the primary covered this slot
+        id: guard
+        if: github.event_name == 'schedule'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const guard = require(`${process.env.GITHUB_WORKSPACE}/scripts/schedule_backup_guard.js`);
+            await guard({ github, context, core, workflowId: 'library-cold-dual-write.yml' });
+
   sync:
+    needs: backup_guard
+    if: needs.backup_guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

@@ -85,8 +85,11 @@ CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py --jo
 Merges that touch `scripts/import_cron_jobs.py` or `library-cold-dual-write.yml`
 re-import via [`import-ingest-crons.yml`](../../.github/workflows/import-ingest-crons.yml).
 
-Double fire is safe: concurrency group `library-cold-dual-write` queues overlap
-(`cancel-in-progress: false`).
+GitHub `schedule` backups use concurrency group `library-cold-dual-write-backup`
+and `backup_guard` (`scripts/schedule_backup_guard.js`) so a cron-job.org
+`workflow_dispatch` that already covered the slot does not start a second
+~100m S3 re-list. Catch-up GitHub backup is offset to **`15 */3 * * *`** (primary
+at :00 UTC).
 
 Dry-run: `./scripts/import_cron_jobs.py --job library-cold-dual-write --dry-run --json`
 
@@ -99,7 +102,7 @@ The bulk upload can exceed one runner slot. Each run:
 3. **In-run checkpoint commits** — while uploading, every **20 minutes** or **500** newly confirmed content keys (whichever first; override with `LIBRARY_COLD_CHECKPOINT_SECONDS` / `LIBRARY_COLD_CHECKPOINT_KEYS`), the job rewrites the two JSON files and **commit/pushes** them (`git -c user.name=…` / `user.email=…` for `github-actions[bot]`; workflow also sets `git config` before upload). Push uses `fetch` + `rebase` onto `origin/main`, bounded retries, never force-push. A failed checkpoint push is logged and **does not** stop upload; unpushed commits are **`git reset --soft origin/main`** so artifact files stay staged for the next checkpoint or final commit (`LIBRARY_COLD_CHECKPOINT_PUSH=0` disables pushes).
 4. **Final commit** — `gha_commit_artifacts.sh` always runs (`if: always()`) for a last overlay/push after the upload step finishes or stops on budget.
 
-Successive nightly (04:45 UTC) and **catch-up** runs (every 3h while `library_cold_dual_write.json` → `sync.complete` is false) converge: skip-existing uses the S3 listing plus the committed manifest. GitHub `schedule` includes `0 */3 * * *` as a backup when cron-job.org is unavailable; the catch-up slot exits immediately when `complete=true`. Concurrency group `library-cold-dual-write` queues overlap (`cancel-in-progress: false`).
+Successive nightly (04:45 UTC) and **catch-up** runs (every 3h at :00 UTC while `library_cold_dual_write.json` → `sync.complete` is false) converge: skip-existing uses the S3 listing plus the committed manifest. GitHub schedules `45 4 * * *` and **`15 */3 * * *`** as backups; `backup_guard` skips when the primary already succeeded for that slot. The catch-up schedule gate exits immediately when `complete=true`. Primary dispatches queue on `library-cold-dual-write` (`cancel-in-progress: false`).
 
 ### `keys_done` vs manifest `objects[]` (not a bug)
 

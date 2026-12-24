@@ -46,7 +46,7 @@ def test_import_cron_jobs_dry_run_library_cold_dual_write_catchup():
     assert "catch-up" in payload["title"].lower()
     assert payload["schedule"]["hours"] == [0, 3, 6, 9, 12, 15, 18, 21]
     body = json.loads(payload["extendedData"]["body"])
-    assert body["inputs"]["catchup_only_if_incomplete"] is True
+    assert body["inputs"]["catchup_only_if_incomplete"] == "true"
 
 
 def test_import_cron_jobs_dry_run_library_cold_dual_write():

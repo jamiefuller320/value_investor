@@ -51,7 +51,10 @@ DEFAULT_JOB_END_RESERVE_MINUTES = 25
 DEFAULT_CHECKPOINT_INTERVAL_SECONDS = 20 * 60
 DEFAULT_CHECKPOINT_EVERY_KEYS = 500
 NIGHTLY_CRON_SCHEDULE = "45 4 * * *"
+# cron-job.org primary fires at :00; GitHub schedule backup is offset to :15 (see workflow).
 CATCHUP_CRON_SCHEDULE = "0 */3 * * *"
+CATCHUP_BACKUP_CRON_SCHEDULE = "15 */3 * * *"
+CATCHUP_CRON_SCHEDULES = frozenset({CATCHUP_CRON_SCHEDULE, CATCHUP_BACKUP_CRON_SCHEDULE})
 
 
 class S3HeadPutClient(Protocol):
@@ -618,7 +621,7 @@ def evaluate_schedule_gate(
         return {"run_sync": True, "reason": "workflow_dispatch full run"}
     if cron == NIGHTLY_CRON_SCHEDULE:
         return {"run_sync": True, "reason": "nightly 04:45 UTC slot"}
-    is_catchup = catchup_only_if_incomplete or cron == CATCHUP_CRON_SCHEDULE
+    is_catchup = catchup_only_if_incomplete or cron in CATCHUP_CRON_SCHEDULES
     if is_catchup:
         if complete is True:
             return {

@@ -11,15 +11,27 @@
 const EARLY_MINUTES = 15;
 const ACTIVE = new Set(['in_progress', 'queued', 'waiting', 'pending', 'requested']);
 
-// Latest UTC H:M at or before `now` for a plain `M H * * *`-style cron.
+// Latest UTC H:M at or before `now` for `M H * * *` or `M */3 * * *` catch-up crons.
 function slotFor(cron, now) {
   const fields = String(cron || '').trim().split(/\s+/);
-  if (fields.length !== 5 || !/^\d+$/.test(fields[0]) || !/^\d+$/.test(fields[1])) {
+  if (fields.length !== 5) {
+    return null;
+  }
+  const [minF, hourF] = fields;
+  if (/^\d+$/.test(minF) && hourF === '*/3') {
+    const h = now.getUTCHours();
+    const slotHour = h - (h % 3);
+    return new Date(Date.UTC(
+      now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
+      slotHour, 0,
+    ));
+  }
+  if (!/^\d+$/.test(minF) || !/^\d+$/.test(hourF)) {
     return null;
   }
   const slot = new Date(Date.UTC(
     now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
-    Number(fields[1]), Number(fields[0]),
+    Number(hourF), Number(minF),
   ));
   if (slot > now) {
     slot.setUTCDate(slot.getUTCDate() - 1);
