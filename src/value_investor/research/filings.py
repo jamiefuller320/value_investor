@@ -1822,6 +1822,7 @@ _MATERIAL_FINANCING_PATTERNS = (
 
 _BUYBACK_PROGRAMME_PATTERNS = (
     r"\bcommencement of (?:a )?(?:share )?(?:buyback|repurchase)\b",
+    r"\bcompletion of (?:a )?(?:share )?(?:buyback|repurchase) programme\b",
     r"\bshare (?:buyback|repurchase) programme\b",
     r"\b(?:buyback|repurchase) programme\b",
 )
@@ -2651,6 +2652,17 @@ def _is_routine_governance_rns_row(row: dict[str, Any]) -> bool:
     return bool(re.search(r"\b(?:chief executive|ceo)\s+appointment\b", headline))
 
 
+_BUYBACK_PROGRAMME_COMPLETION_PATTERNS = (
+    r"\bcompletion of (?:a )?(?:share )?(?:buyback|repurchase) programme\b",
+)
+
+
+def _is_routine_buyback_programme_wrap_row(row: dict[str, Any]) -> bool:
+    """Buyback programme completion RNS — not a statutory ingest gap."""
+    headline = _headline_blob(row)
+    return any(re.search(pat, headline) for pat in _BUYBACK_PROGRAMME_COMPLETION_PATTERNS)
+
+
 def _is_holding_disclosure_row(row: dict[str, Any]) -> bool:
     """Form 8.3/8.5 and major-holding RNS — indexed for audit, not ingest ROI."""
     if str(row.get("entity_type") or "") == "holding_disclosure":
@@ -2676,6 +2688,8 @@ def filing_lacks_material_body(row: dict[str, Any]) -> bool:
         return False
     if _is_routine_governance_rns_row(row):
         return False
+    if _is_routine_buyback_programme_wrap_row(row):
+        return False
     if _is_holding_disclosure_row(row):
         return False
     if str(row.get("period") or "") == "other" and _is_material_corporate_action_row(row):
@@ -2696,6 +2710,8 @@ def filing_counts_toward_body_penetration(row: dict[str, Any]) -> bool:
     if _is_routine_own_share_or_pdmr_row(row):
         return False
     if _is_routine_governance_rns_row(row):
+        return False
+    if _is_routine_buyback_programme_wrap_row(row):
         return False
     if _is_holding_disclosure_row(row):
         return False
@@ -4283,8 +4299,12 @@ _S838_BODY_PATTERNS = (
     r"\bdistributable reserves?\b",
 )
 _HOLDING_DISCLOSURE_PATTERNS = (
-    r"\bform\s+8\.3\b",
-    r"\bform\s+8\.5\b",
+    r"\bform\s*8\.3\b",
+    r"\bform\s*8\.5\b",
+    # Irish Takeover Panel EPT stubs (Form 38.5) and dealer disclosures on other issuers.
+    r"\bform\s*38\.5\b",
+    r"\birish takeover panel\b",
+    r"\bept/non-ri\b",
     r"\bnotification of major holdings\b",
     r"\bsection\s+838\b.*\bdisclosure\b",
     r"\bholding[s]?\s+disclosure\b",
@@ -4306,7 +4326,8 @@ def classify_filing_entity_type(
     summary = str(row.get("summary") or "")
     category = str(row.get("category") or "")
     source = str(row.get("source") or "")
-    blob = f"{headline} {summary} {category}".lower()
+    url = str(row.get("url") or "")
+    blob = f"{headline} {summary} {category} {url}".lower()
 
     if any(re.search(pat, blob, flags=re.I) for pat in _HOLDING_DISCLOSURE_PATTERNS):
         return "holding_disclosure"
