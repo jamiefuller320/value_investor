@@ -38,6 +38,11 @@ from value_investor.ops_monitor import (
     github_api_get,
     workflow_failure_actionable,
 )
+from value_investor.overnight_cancelled_timeout import (
+    MAX_CANCELLED_JOBS_API_LOOKUPS,
+    fetch_workflow_run_jobs,
+    infer_cancelled_job_timeout,
+)
 from value_investor.storage import read_json, write_json
 from value_investor.ui_state_reconciliation import local_date_for_timezone
 from value_investor.workflow_failure_tasks import classify_workflow_failure
@@ -207,10 +212,17 @@ def _suggest_route(
     lane: str,
     conclusion: str,
     log_text: str,
+    cancelled_timeout: dict[str, Any] | None = None,
 ) -> dict[str, str]:
     """Observe-only planner label (PR1); execution deferred to PR2–PR3."""
     if conclusion not in FAILURE_CONCLUSIONS:
         return {"tier": "none", "action": "none", "reason": "not a failure"}
+    if conclusion == "cancelled" and cancelled_timeout:
+        return {
+            "tier": "T3",
+            "action": "daily_hub",
+            "reason": str(cancelled_timeout.get("summary") or "job_timeout")[:200],
+        }
     signature = {
         "workflow": workflow_file,
         "error_line": (log_text.splitlines()[-1] if log_text else "")[:500],
@@ -283,6 +295,7 @@ def classify_run_row(
     run: dict[str, Any],
     *,
     log_text: str = "",
+    cancelled_timeout: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     workflow_file = _workflow_file_from_run(run)
     lane = workflow_lane(workflow_file) if workflow_file else "unclassified"
@@ -292,8 +305,9 @@ def classify_run_row(
         lane=lane,
         conclusion=conclusion,
         log_text=log_text,
+        cancelled_timeout=cancelled_timeout,
     )
-    return {
+    row = {
         "run_id": run.get("id"),
         "run_url": run.get("html_url"),
         "workflow_file": workflow_file,
@@ -307,6 +321,15 @@ def classify_run_row(
         "suggested_reason": route["reason"],
         "log_excerpt": (log_text or "")[:2000],
     }
+    if cancelled_timeout:
+        row["cancelled_timeout"] = {
+            "kind": cancelled_timeout.get("kind"),
+            "job_name": cancelled_timeout.get("job_name"),
+            "duration_seconds": cancelled_timeout.get("duration_seconds"),
+            "timeout_minutes": cancelled_timeout.get("timeout_minutes"),
+            "step_name": cancelled_timeout.get("step_name"),
+        }
+    return row
 
 
 def build_overnight_gha_snapshot(
@@ -330,7 +353,9 @@ def build_overnight_gha_snapshot(
     )
     failures = [r for r in runs if str(r.get("conclusion") or "") in FAILURE_CONCLUSIONS]
     log_by_run_id: dict[int | str, str] = {}
+    cancelled_timeout_by_run_id: dict[int | str, dict[str, Any]] = {}
     log_fetches = 0
+    cancelled_jobs_lookups = 0
     if fetch_logs and repo and token:
         for run in runs:
             if log_fetches >= MAX_FAILURE_LOG_RUNS:
@@ -343,6 +368,34 @@ def build_overnight_gha_snapshot(
                 continue
             log_by_run_id[run_id] = _fetch_job_log_excerpt(run_id, repo=repo, token=token)
             log_fetches += 1
+        for run in runs:
+            if cancelled_jobs_lookups >= MAX_CANCELLED_JOBS_API_LOOKUPS:
+                break
+            conclusion = str(run.get("conclusion") or "")
+            if conclusion != "cancelled":
+                continue
+            run_id = run.get("id")
+            workflow_file = _workflow_file_from_run(run)
+            if run_id is None or not workflow_file:
+                continue
+            try:
+                jobs_payload = fetch_workflow_run_jobs(run_id, repo=repo, token=token)
+            except (OSError, RuntimeError) as exc:
+                logger.warning(
+                    "overnight cancelled jobs API failed run=%s workflow=%s: %s",
+                    run_id,
+                    workflow_file,
+                    exc,
+                )
+                cancelled_jobs_lookups += 1
+                continue
+            hit = infer_cancelled_job_timeout(
+                workflow_file=workflow_file,
+                jobs=list(jobs_payload.get("jobs") or []),
+            )
+            cancelled_jobs_lookups += 1
+            if hit:
+                cancelled_timeout_by_run_id[run_id] = hit
 
     rows: list[dict[str, Any]] = []
     for run in runs:
@@ -352,7 +405,14 @@ def build_overnight_gha_snapshot(
             log_text = log_by_run_id.get(run_id, "")
         else:
             log_text = ""
-        rows.append(classify_run_row(run, log_text=log_text))
+        timeout_diag = cancelled_timeout_by_run_id.get(run_id) if run_id is not None else None
+        rows.append(
+            classify_run_row(
+                run,
+                log_text=log_text,
+                cancelled_timeout=timeout_diag,
+            )
+        )
 
     scheduled = sum(1 for r in runs if str(r.get("event") or "") == "schedule")
     by_lane: dict[str, int] = {}
@@ -381,6 +441,7 @@ def build_overnight_gha_snapshot(
             "failures_by_lane": by_lane,
             "failures_by_suggested_tier": by_tier,
             "failure_logs_fetched": log_fetches,
+            "cancelled_jobs_api_lookups": cancelled_jobs_lookups,
         },
         "runs": rows,
     }
