@@ -1,6 +1,6 @@
 # Fresenius Medical Care AG (FME.DE) — Research memo
 
-_Version 67 · Updated 2026-12-24T02:42:06.037381+00:00 · Mode: structured_verdict_update_
+_Version 68 · Updated 2026-12-24T18:55:24.208985+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.45
 Call63: underperform
-Rationale: Research still weakens the strong_buy case: no new FMC disclosures; Q3 reimbursement and broker caution persist; wrong Investegate bodies and empty annual extract limit support.
+Rationale: Research still weakens the strong_buy case: no new FMC disclosures; Q3 reimbursement and broker caution persist; mis-indexed Investegate filings and an empty annual extract limit support.
 RiskTags: regulatory, leverage, competitive, pension, governance, key_person, other
 
 ## Weekly updates
@@ -334,3 +334,8 @@ Q3 US reimbursement, broker caution and mis-indexed Investegate bodies persist; 
 No material change since the 24 December 00:35 UTC refresh.  
 The 02:38 UTC news batch adds no articles; financials refetch is unchanged in substance (Q3 revenue ~€4.9bn; TTM FCF ~€1.79bn).  
 Q3 US reimbursement, broker caution and mis-indexed Investegate bodies persist; the annual company-numbers extract remains empty.
+
+### 2026-12-24T18:55:24.208985+00:00
+No material change since the 24 December 02:42 UTC refresh: the 18:51 UTC news batch adds no articles.
+18:51 UTC financials are unchanged in substance (Q3 revenue ~€4.9bn; vendor TTM FCF ~€1.72bn).
+Q3 US reimbursement and broker caution persist; Investegate bodies remain Future Metals NL (AIM FME) and the annual company-numbers extract is still empty.

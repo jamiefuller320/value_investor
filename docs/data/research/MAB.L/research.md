@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 53 · Updated 2026-12-24T02:57:40.161405+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-24T19:12:24.578591+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.65
 Call63: inline
-Rationale: Research confirms hold: deteriorating cheapness-only screen matches filing FCF, but pension, leverage and post-amortisation cash outflow still limit edge versus buy-tier peers.
+Rationale: 24 Dec Kalkine commentary only; research confirms hold as deteriorating cheapness-only screen fits FY26 filings but pension, leverage and post-amortisation cash still cap edge versus buy-tier peers.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -264,5 +264,10 @@ No material change to FY26 trading, leverage or post-amortisation cash flow in s
 
 ### 2026-12-24T02:57:40.161405+00:00
 24 Dec 02:57 UTC news pull returned no articles since the 24 Dec 00:51 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-24T19:12:24.578591+00:00
+24 Dec 19:11 UTC pull: one Kalkine commentary item (“ten years ahead of the market”); no new RNS or trading update in supplied sources.  
 Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.

@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 75 · Updated 2026-12-24T02:43:23.773858+00:00 · Mode: structured_verdict_update_
+_Version 76 · Updated 2026-12-24T18:56:55.995896+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -374,3 +374,8 @@ One Kalkine piece on half-year dividend policy adds no company-specific disclosu
 One Kalkine piece since the 00:36 UTC refresh recaps the 24 Dec operational update and completed China Mineral Resources Group sales talks—no new company disclosure in the pack.  
 FY27 shipment, C1 and capex guidance are unchanged; H1 FY27 ~97Mt shipments versus ~82Mt sales and inventory normalising through calendar 2027 remain the focus.  
 No material change; the 24 Dec filings refetch adds no further indexed disclosure beyond the operational update.
+
+### 2026-12-24T18:56:55.995896+00:00
+Two Kalkine articles since the 02:43 UTC refresh recap the 24 Dec operational update and completed CMRG sales talks—no new company disclosure in the pack.  
+FY27 shipment, C1 and capex guidance are unchanged; H1 ~97Mt shipments versus ~82Mt sales and inventory normalising through calendar 2027 remain the focus.  
+No material change.

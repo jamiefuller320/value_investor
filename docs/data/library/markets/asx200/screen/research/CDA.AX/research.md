@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 24 · Updated 2026-12-24T02:31:51.339669+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-24T18:44:51.164262+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: VES deal coverage has no filing terms; unchanged filing-aligned cash supports quality, but rich valuation and empty quarterly cash still only partly confirm Hold.
+Rationale: Simply Wall St echoes the VES integration story without filing terms; unchanged filing-aligned cash supports quality, but rich valuation and empty quarterly cash still only partly confirm Hold.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -128,4 +128,9 @@ Screen signal remains Hold; valuation and FCF-yield concerns are unchanged.
 ### 2026-12-24T02:31:51.339669+00:00
 Since the 00:25 UTC refresh, the news batch adds one Kalkine headline on Codan agreeing a deal for US defence software firm VES; no new filing text in that window.  
 Yahoo annuals re-fetched at 02:31 UTC are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow is still empty (TTM FCF unverified).  
+Screen signal remains Hold; valuation and FCF-yield concerns are unchanged.
+
+### 2026-12-24T18:44:51.164262+00:00
+Since the 02:31 UTC refresh, the news batch adds one Simply Wall St piece (24 Dec) on US defence tech and military integration; no new filing text in that window.  
+Yahoo annuals re-fetched 24 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; valuation and FCF-yield concerns are unchanged.

@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 38 · Updated 2026-12-24T02:57:03.627952+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-24T19:11:30.878233+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: outperform
-Rationale: No new 24 Dec headlines or filings; strong_buy and ~$2.4bn TTM FCF unchanged—July extracts still support cash yield over hold/capex risks, confirming without strengthening strong_buy.
+Rationale: 24 Dec Quiver/Yahoo valuation headlines not in filings; strong_buy and ~$2.4bn TTM FCF unchanged—July extracts still support cash yield over hold/capex risks, confirming without strengthening strong_buy.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -191,3 +191,8 @@ No material change.
 News batch since the 24 Dec 00:50 UTC refresh is empty; no new headlines or SEC filings in this pull.  
 Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
 No material change.
+
+### 2026-12-24T19:11:30.878233+00:00
+24 Dec batch: Quiver cites same-day share rise; Yahoo lists LVS among consumer names below historical valuations—not in supplied filings.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change to filing-backed hold, capex or leverage since the 02:57 UTC refresh.

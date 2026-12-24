@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 71 · Updated 2026-12-24T02:44:11.562333+00:00 · Mode: structured_verdict_update_
+_Version 72 · Updated 2026-12-24T18:57:34.215319+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: Research stays neutral on the buy screen: thin 24 December news, fundamentals still on 10 November guidance, and statutory vs management FCF/dividend cover remain unresolved.
+Rationale: The buy screen persists but filings still centre on 10 November guidance and unresolved statutory vs management FCF/dividend cover, so research neither confirms nor materially weakens the case.
 RiskTags: cyclical, competitive, accounting, key_person, regulatory
 
 ## Weekly updates
@@ -352,4 +352,9 @@ Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing
 ### 2026-12-24T02:44:11.562333+00:00
 No material change since the 00:37 refresh: the 02:43 news batch has no company-specific articles (`articles` empty).
 No new 4imprint RNS since the 10 November trading update.
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-24T18:57:34.215319+00:00
+No company-specific articles in the 24 December (18:56) news batch since the 02:44 refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
 Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).

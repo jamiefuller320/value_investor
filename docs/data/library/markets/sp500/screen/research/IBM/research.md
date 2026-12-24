@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 65 · Updated 2026-12-24T02:48:40.096541+00:00 · Mode: structured_verdict_update_
+_Version 66 · Updated 2026-12-24T19:01:01.431420+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.64
 Call63: underperform
-Rationale: No IBM headlines since the prior run and no issuer filings after the Nov yen-note 8-K; unchanged inputs leave research only partly confirming the screen buy.
+Rationale: Fresh headlines stress software-led profits and a recent rally plus H-1B press, but no issuer filings after the Nov 8-K, so research only partly confirms the screen buy.
 RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
@@ -324,3 +324,8 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 No material change.  
 The 24 Dec 02:48 news batch has no IBM-specific articles since the 00:41 structured run.  
 Filings and Q3 2026 screening snapshot and cash-flow inputs are unchanged (last issuer filing in library: 19 Nov yen-note 8-K).
+
+### 2026-12-24T19:01:01.431420+00:00
+Since the 02:48 run, headlines cite Dogs-of-the-Dow dividend framing, CNBC on software as ~46% of revenue and most operating profit, Dow gains alongside Cisco, and press on a 31 Dec H-1B relocate-or-resign ultimatum.
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.

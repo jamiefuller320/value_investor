@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 49 · Updated 2026-12-24T03:05:02.731685+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-24T19:20:44.677512+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.55
 Call63: underperform
-Rationale: Overnight press adds China rivalry and third-party 2030 talk only; filed control weaknesses, S&P cut and export curbs still weaken the strong-buy case despite $122.7B nine-month OCF.
+Rationale: Trump pledge to sign export curbs and Barron's target cut add to filed controls and S&P themes, weakening strong buy despite unchanged $122.7B nine-month OCF on the 9 Dec 10-Q.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -242,3 +242,8 @@ No new SEC bodies beyond the 9 Dec 10-Q; nine-month OCF remains $122.7B; S&P and
 Since 00:59 UTC, press cites Nvidia’s China stumble and Intel rivalry, third-party 2030 valuation pieces and Cramer commentary on a cited ~4% rise—not new filings.  
 No new SEC bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month OCF remains $122.7B on that filing.  
 S&P downgrade, export-control and 10-Q probe themes are unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-24T19:20:44.677512+00:00
+Since 03:05 UTC, press cites Trump will sign tighter AI chip-export legislation, lawmakers eye tougher 2027 curbs, and Barron’s on a bull target cut amid Huang trust-revival panels—not new filings.  
+The batch is largely third-party valuation, dip-buy and Magnificent Seven commentary; the 19:20 EDGAR pack is unchanged beyond the 9 Dec Oct-quarter 10-Q.  
+Nine-month OCF remains $122.7B on that filing; regulatory and governance overhang persists; quantitative screen signal remains strong buy.

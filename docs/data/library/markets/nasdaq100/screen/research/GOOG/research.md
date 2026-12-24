@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 30 · Updated 2026-12-24T02:47:07.640832+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-24T18:59:13.357890+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.58
+Confidence: 0.59
 Call63: outperform
-Rationale: Thin post-00:39 commentary only; unchanged negative TTM FCF and no SEC filings after 24 Nov still only partly confirm the buy screen, with capex timing unresolved.
+Rationale: Sell-side custom-chip and private-stake headlines mildly support the buy case, but unchanged ~$19.7bn TTM FCF and no Alphabet SEC filing after 24 Nov leave capex timing unresolved.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -158,4 +158,9 @@ No material change to the accumulate view.
 ### 2026-12-24T02:47:07.640832+00:00
 Since 00:39 UTC, headlines add sell-side 2027 Amazon-versus-Alphabet commentary and a tangential datacentre land-bidding story—not company SEC disclosures.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).  
+No material change to the accumulate view.
+
+### 2026-12-24T18:59:13.357890+00:00
+Since 02:47 UTC, headlines cite Dan Ives on custom AI chips and SpaceX/Anthropic stake value, plus a Seeking Alpha pullback upgrade—not SEC disclosures.  
+Christmas Eve megacap strength and Mag-7 2027 commentary are broad; screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; latest 8-K 24 Nov).  
 No material change to the accumulate view.
