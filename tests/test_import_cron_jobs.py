@@ -25,6 +25,30 @@ def test_import_cron_jobs_dry_run_overnight_auto_review():
     assert "overnight-auto-review.yml" in payload["url"]
 
 
+def test_import_cron_jobs_dry_run_library_cold_dual_write_catchup():
+    script = Path("scripts/import_cron_jobs.py")
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(script),
+            "--job",
+            "library-cold-dual-write-catchup",
+            "--dry-run",
+            "--json",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    rows = json.loads(proc.stdout)
+    assert len(rows) == 1
+    payload = rows[0]["payload"]["job"]
+    assert "catch-up" in payload["title"].lower()
+    assert payload["schedule"]["hours"] == [0, 3, 6, 9, 12, 15, 18, 21]
+    body = json.loads(payload["extendedData"]["body"])
+    assert body["inputs"]["catchup_only_if_incomplete"] is True
+
+
 def test_import_cron_jobs_dry_run_library_cold_dual_write():
     script = Path("scripts/import_cron_jobs.py")
     proc = subprocess.run(
@@ -56,6 +80,7 @@ def test_import_ingest_crons_includes_ops_backup_jobs():
         "ops-monitor-early",
         "overnight-auto-review",
         "library-cold-dual-write",
+        "library-cold-dual-write-catchup",
     ):
         assert f"--job {job_key}" in trigger
     for workflow_path in (

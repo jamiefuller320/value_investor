@@ -6,10 +6,15 @@ name: Library cold dual-write
 on:
   schedule:
     - cron: "45 4 * * *"
+    - cron: "0 */3 * * *"
   workflow_dispatch:
     inputs:
       probe_only:
         description: "IAM/S3 connectivity probe only (list prefix, _probe marker; no bulk upload)"
+        type: boolean
+        default: false
+      catchup_only_if_incomplete:
+        description: "Catch-up slot: skip when library_cold_dual_write.json sync.complete=true"
         type: boolean
         default: false
 
@@ -52,8 +57,25 @@ jobs:
           AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
         run: python -m value_investor.library_cold_dual_write --probe-only
 
-      - name: Dual-write cold blobs and refresh manifest
+      - name: Schedule gate
+        id: gate
         if: github.event_name != 'workflow_dispatch' || inputs.probe_only != true
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.catchup_only_if_incomplete }}" = "true" ]; then
+            extra+=(--catchup-only-if-incomplete)
+          fi
+          if [ -n "${{ github.event.schedule }}" ]; then
+            extra+=(--cron-schedule "${{ github.event.schedule }}")
+          fi
+          line="$(python -m value_investor.library_cold_dual_write --schedule-gate "${extra[@]}")"
+          run_sync="$(printf '%s\n' "$line" | head -1)"
+          printf '%s\n' "$line" | tail -n +2
+          echo "run_sync=${run_sync}" >> "$GITHUB_OUTPUT"
+
+      - name: Dual-write cold blobs and refresh manifest
+        if: (github.event_name != 'workflow_dispatch' || inputs.probe_only != true) && steps.gate.outputs.run_sync == 'true'
         env:
           BACKUP_S3_URI: ${{ secrets.BACKUP_S3_URI }}
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -68,7 +90,7 @@ jobs:
         run: python -m value_investor.library_cold_dual_write
 
       - name: Commit manifest and sync status
-        if: always() && (github.event_name != 'workflow_dispatch' || inputs.probe_only != true)
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.probe_only != true) && steps.gate.outputs.run_sync == 'true'
         timeout-minutes: 15
         env:
           COMMIT_MESSAGE: "chore: library cold dual-write manifest [skip ci]"

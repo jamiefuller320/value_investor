@@ -50,7 +50,7 @@ Post-run review in the email bundle feeds Analysis tab themes; clearance policy:
 | `learning-director-review.yml` | External **primary** | `55 10 * * 0` → `learning-director-review.yml` | Sun 10:55 |
 | `ops-monitor.yml` | External **primary** | Early hub `30 2 * * *` + morning `45 7 * * *` + catch-up `15 13 * * *` → `ops-monitor.yml` | Daily 02:30 + 07:45 + 13:15 |
 | `overnight-auto-review.yml` | External **primary** | Daily `45 2 * * *` → `overnight-auto-review.yml` (re-imported by `import-ingest-crons.yml` with `ops-monitor-early`) | Daily 02:45 (queues on `ftse-overnight-auto-review`) |
-| `library-cold-dual-write.yml` | External **primary** | Daily `45 4 * * *` → `library-cold-dual-write.yml` (re-imported by `import-ingest-crons.yml`) | Daily 04:45 (queues on `library-cold-dual-write`) |
+| `library-cold-dual-write.yml` | External **primary** | Daily `45 4 * * *` + catch-up `0 */3 * * *` when incomplete → `library-cold-dual-write.yml` | Daily 04:45 + 3h catch-up (queues on `library-cold-dual-write`) |
 | `strategy-book-forward.yml` | External **primary** | Mon–Fri `45 17 * * 1-5` (London / Europe close) + `30 21 * * 1-5` (US close) → `strategy-book-forward.yml` (re-imported by `import-ingest-crons.yml`) | Mon–Fri 17:45 + 21:30 (late GitHub runs are safe catch-ups) |
 | `project-traffic.yml` | External **primary** | Weekdays `30 12 * * 1-5` + `30 17 * * 1-5` → `project-traffic.yml` | Weekdays 12:30 + 17:30 |
 | `gha-secret-hygiene.yml` | External **primary** | `20 6 * * *` → `gha-secret-hygiene.yml` (skips if no merges / workflow touches in 36h) | Daily 06:20 |

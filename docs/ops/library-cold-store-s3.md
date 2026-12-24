@@ -74,12 +74,13 @@ GitHub `schedule` (`45 4 * * *`) is backup only. Register **cron-job.org** as pr
 ```bash
 export CRONJOB_API_KEY=…
 export WORKFLOW_DISPATCH_PAT=…
-CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py --job library-cold-dual-write
+CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py --job library-cold-dual-write --job library-cold-dual-write-catchup
 ```
 
 | Job key | Title | UTC | Notes |
 |---------|-------|-----|-------|
-| `library-cold-dual-write` | FTSE library cold dual-write (daily) | `45 4 * * *` | 120m workflow timeout; upload stops ~15m early; mid-run checkpoint commits; skips when `BACKUP_S3_URI` / `AWS_*` unset |
+| `library-cold-dual-write` | FTSE library cold dual-write (daily) | `45 4 * * *` | Nightly maintenance; always runs when S3 secrets set |
+| `library-cold-dual-write-catchup` | FTSE library cold dual-write catch-up | `0 0,3,6,9,12,15,18,21 * * *` | Dispatches with `catchup_only_if_incomplete`; skipped when `sync.complete=true` |
 
 Merges that touch `scripts/import_cron_jobs.py` or `library-cold-dual-write.yml`
 re-import via [`import-ingest-crons.yml`](../../.github/workflows/import-ingest-crons.yml).
@@ -98,7 +99,18 @@ The bulk upload can exceed one runner slot. Each run:
 3. **In-run checkpoint commits** — while uploading, every **20 minutes** or **500** newly confirmed content keys (whichever first; override with `LIBRARY_COLD_CHECKPOINT_SECONDS` / `LIBRARY_COLD_CHECKPOINT_KEYS`), the job rewrites the two JSON files and **commit/pushes** them (`git -c user.name=…` / `user.email=…` for `github-actions[bot]`; workflow also sets `git config` before upload). Push uses `fetch` + `rebase` onto `origin/main`, bounded retries, never force-push. A failed checkpoint push is logged and **does not** stop upload; unpushed commits are **`git reset --soft origin/main`** so artifact files stay staged for the next checkpoint or final commit (`LIBRARY_COLD_CHECKPOINT_PUSH=0` disables pushes).
 4. **Final commit** — `gha_commit_artifacts.sh` always runs (`if: always()`) for a last overlay/push after the upload step finishes or stops on budget.
 
-Successive nightly (04:45 UTC) runs converge: skip-existing uses the S3 listing plus the committed manifest; partial runs retain progress in git even on hard kill or runner loss between checkpoints.
+Successive nightly (04:45 UTC) and **catch-up** runs (every 3h while `library_cold_dual_write.json` → `sync.complete` is false) converge: skip-existing uses the S3 listing plus the committed manifest. GitHub `schedule` includes `0 */3 * * *` as a backup when cron-job.org is unavailable; the catch-up slot exits immediately when `complete=true`. Concurrency group `library-cold-dual-write` queues overlap (`cancel-in-progress: false`).
+
+### `keys_done` vs manifest `objects[]` (not a bug)
+
+| Metric | Meaning |
+|--------|---------|
+| `keys_done` / `unique_keys_total` | Unique **content-addressed** blobs processed for every cold candidate path under `docs/data/library/` (upload or skip). |
+| `manifest_objects_committed` | Rows in `remote_manifest.json` after the active-cohort **S3 residency** filter and the S3-confirmation guard. |
+
+Upload walks **all** cold-store candidate files. The manifest lists only tickers the active cohort marks **`residency=s3`** ([`object_allowed_in_manifest`](../../src/value_investor/library_active_cohort.py)). Git-hot names may still be uploaded to S3 (deduped by hash) but do not appear in `objects[]`. Status also records `manifest_unique_keys_eligible` (hashes for cohort-eligible paths) to compare with `keys_done`.
+
+Run **51573671106** (2026-12-24): checkpoint pushes **failed on `git rebase` conflicts** on `remote_manifest.json` while `main` moved (catalogue-explorer commits), not bare non-fast-forward after a successful rebase. Checkpoint push now **overlays** the two JSON files onto fresh `origin/main` (no rebase) with more attempts and jittered backoff; failed checkpoints restage artifacts for the final `gha_commit_artifacts.sh` step.
 
 ### Connectivity probe (workflow)
 
