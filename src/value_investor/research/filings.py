@@ -76,6 +76,13 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://www.hikma.com/media/5nyls5gx/hikma-2025-interim-results-presentation-07-aug-2025.pdf",
         "https://www.hikma.com/media/1u2besjf/april-2026-trading-update-vfinal.pdf",
     ],
+    # eng-20261224-02: ftse350 HLN.L igc-20261224-01 — 0 refetch (empty IR allowlist); LSE RNS + SEC 20-F.
+    "HLN.L": [
+        "https://www.rns-pdf.londonstockexchange.com/rns/2433U_1-2026-2-24.pdf",
+        "https://www.rns-pdf.londonstockexchange.com/rns/4443O_1-2026-7-29.pdf",
+        "https://www.sec.gov/Archives/edgar/data/1900304/000110465926027443/hln-20251231x20f.htm",
+        "https://www.rns-pdf.londonstockexchange.com/rns/4049F_1-2025-10-29.pdf",
+    ],
     # eng-20261007-02: ftse350 HOC.L gap-closure had 0/0 refetch (empty IR allowlist); hochschildmining.com PDFs.
     "HOC.L": [
         "https://www.hochschildmining.com/media/ntek4iun/hm-plc-2025-ara-for-website.pdf",
@@ -6805,6 +6812,10 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     "https://investorpa.com/announcement-pdf/20260511/291611.pdf": "interim",
     # Imperial Brands HY26 statutory RNS — opaque LSE rns-pdf slug (eng-20260921-07).
     "https://www.rns-pdf.londonstockexchange.com/rns/8727D_1-2026-5-11.pdf": "interim",
+    # eng-20261224-02: Haleon opaque LSE rns-pdf slugs (FY/HY results + Q3 trading).
+    "https://www.rns-pdf.londonstockexchange.com/rns/2433U_1-2026-2-24.pdf": "annual",
+    "https://www.rns-pdf.londonstockexchange.com/rns/4443O_1-2026-7-29.pdf": "interim",
+    "https://www.rns-pdf.londonstockexchange.com/rns/4049F_1-2025-10-29.pdf": "trading_update",
     # eng-20260924-01: Saint-Gobain FY2025 results PDF (opaque webdisclosure filename).
     "https://files.webdisclosure.com/1391369/CP_Resultats_2025_VA_t.pdf": "annual",
     # eng-20260930-01: Adyen brand.adyen.com Frontify asset slugs (opaque; avoid false FY token hits).
