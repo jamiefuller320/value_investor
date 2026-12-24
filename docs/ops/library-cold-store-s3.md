@@ -79,7 +79,7 @@ CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py --jo
 
 | Job key | Title | UTC | Notes |
 |---------|-------|-----|-------|
-| `library-cold-dual-write` | FTSE library cold dual-write (daily) | `45 4 * * *` | 120m workflow timeout; skips when `BACKUP_S3_URI` / `AWS_*` unset |
+| `library-cold-dual-write` | FTSE library cold dual-write (daily) | `45 4 * * *` | 120m workflow timeout; upload stops ~15m early; mid-run checkpoint commits; skips when `BACKUP_S3_URI` / `AWS_*` unset |
 
 Merges that touch `scripts/import_cron_jobs.py` or `library-cold-dual-write.yml`
 re-import via [`import-ingest-crons.yml`](../../.github/workflows/import-ingest-crons.yml).
@@ -88,6 +88,17 @@ Double fire is safe: concurrency group `library-cold-dual-write` queues overlap
 (`cancel-in-progress: false`).
 
 Dry-run: `./scripts/import_cron_jobs.py --job library-cold-dual-write --dry-run --json`
+
+### Dual-write progress and checkpoints (workflow)
+
+The bulk upload can exceed one runner slot. Each run:
+
+1. **Lists** existing keys under `{library_cold}objects/sha256/` once (resume without per-object `HeadObject` when the list succeeds).
+2. **Upload time budget** — stops cleanly before the 120m job timeout (`LIBRARY_COLD_MAX_UPLOAD_SECONDS`, default 6300 = 105m). Writes `remote_manifest.json` and `library_cold_dual_write.json` with `complete`, `keys_done`, `unique_keys_total`, and `stopped_early` / `stop_reason` when applicable. Exit 0 on budget stop so the final commit step runs.
+3. **In-run checkpoint commits** — while uploading, every **20 minutes** or **500** newly confirmed content keys (whichever first; override with `LIBRARY_COLD_CHECKPOINT_SECONDS` / `LIBRARY_COLD_CHECKPOINT_KEYS`), the job rewrites the two JSON files and **commit/pushes** them (`fetch` + `rebase` onto `origin/main`, bounded retries, never force-push). A failed checkpoint push is logged and **does not** stop the upload (`LIBRARY_COLD_CHECKPOINT_PUSH=0` disables pushes).
+4. **Final commit** — `gha_commit_artifacts.sh` always runs (`if: always()`) for a last overlay/push after the upload step finishes or stops on budget.
+
+Successive nightly (04:45 UTC) runs converge: skip-existing uses the S3 listing plus the committed manifest; partial runs retain progress in git even on hard kill or runner loss between checkpoints.
 
 ### Connectivity probe (workflow)
 

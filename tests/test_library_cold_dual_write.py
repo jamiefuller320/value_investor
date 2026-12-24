@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 from value_investor.library_cold_dual_write import (
     BOTO3_MISSING_DETAIL,
+    CheckpointCadence,
     UploadSummary,
     apply_manifest_s3_residency_guard,
     bucket_and_key,
+    full_key_to_manifest_s3_key,
+    list_confirmed_manifest_s3_keys,
     manifest_objects_verified_in_s3,
     ops_finding_from_dual_write_status,
     print_probe_report,
@@ -20,6 +24,7 @@ from value_investor.library_cold_dual_write import (
     s3_upload_configured,
     upload_cold_blobs,
 )
+from value_investor.library_cold_dual_write_git import CheckpointPushResult
 from value_investor.library_remote_manifest import (
     LibraryRemoteManifest,
     LibraryRemoteObject,
@@ -72,6 +77,20 @@ class FakeS3:
             raise _NotFound()
         return {"Body": _Body(self.objects[(Bucket, Key)])}
 
+    def get_paginator(self, operation_name: str) -> _ListPaginator:
+        return _ListPaginator(self)
+
+
+class _ListPaginator:
+    def __init__(self, client: FakeS3) -> None:
+        self._client = client
+
+    def paginate(self, *, Bucket: str, Prefix: str, **kwargs: object) -> list[dict]:
+        keys = [
+            k for (b, k), _ in self._client.objects.items() if b == Bucket and k.startswith(Prefix)
+        ]
+        return [{"Contents": [{"Key": k} for k in sorted(keys)]}]
+
 
 class _NotFound(Exception):
     response = {"Error": {"Code": "404"}}
@@ -122,10 +141,27 @@ def test_upload_skips_existing(tmp_path: Path):
     prefix = "s3://bucket/prefix/ftse-library-cold/"
     first = upload_cold_blobs(lib, bucket_prefix=prefix, client=fake)
     assert first.keys_uploaded == 1
-    second = upload_cold_blobs(lib, bucket_prefix=prefix, client=fake)
+    assert first.complete
+    listed = list_confirmed_manifest_s3_keys(fake, prefix)
+    assert len(listed) == 1
+    second = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        existing_keys=listed,
+    )
     assert second.keys_skipped == 1
     assert second.keys_uploaded == 0
     assert fake.put_calls == 1
+    heads_after_first = fake.head_calls
+    third = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        existing_keys=listed,
+    )
+    assert third.keys_skipped == 1
+    assert fake.head_calls == heads_after_first
 
 
 def test_run_skips_without_aws(monkeypatch, tmp_path: Path):
@@ -249,9 +285,14 @@ def test_manifest_drops_parent_row_when_upload_not_confirmed():
         skipped=False,
         reason=None,
         files_considered=1,
+        unique_keys_total=1,
         keys_uploaded=0,
         keys_skipped=0,
+        keys_done=0,
         bytes_uploaded=0,
+        complete=False,
+        stopped_early=False,
+        stop_reason=None,
         errors=("put denied",),
         confirmed_s3_keys=frozenset(),
     )
@@ -370,3 +411,204 @@ def test_dual_write_with_fake_client(tmp_path: Path, monkeypatch):
     loaded = json.loads(manifest.read_text(encoding="utf-8"))
     assert loaded["schema_version"] == 1
     assert is_library_cold_rel_path("catalogue_explorer/research/Y/p.json")
+    assert outcome["upload"]["complete"]
+    status_payload = json.loads(status.read_text(encoding="utf-8"))
+    assert status_payload["sync"]["complete"] is True
+
+
+def test_full_key_to_manifest_s3_key():
+    full = "ftse-value-investor/backups/ftse-library-cold/objects/sha256/ab/abcd"
+    base = "ftse-value-investor/backups/ftse-library-cold"
+    assert full_key_to_manifest_s3_key(full, base) == "objects/sha256/ab/abcd"
+
+
+def test_checkpoint_cadence_keys():
+    cadence = CheckpointCadence(
+        interval_seconds=3600,
+        every_keys=2,
+        _last_checkpoint_monotonic=time.monotonic(),
+        _keys_at_last=0,
+    )
+    assert not cadence.should_checkpoint(1)
+    assert cadence.should_checkpoint(2)
+    cadence.mark_checkpoint(2)
+    assert not cadence.should_checkpoint(3)
+    assert cadence.should_checkpoint(4)
+
+
+def test_checkpoint_cadence_time():
+    cadence = CheckpointCadence(
+        interval_seconds=0.05,
+        every_keys=10_000,
+        _last_checkpoint_monotonic=time.monotonic() - 0.1,
+        _keys_at_last=0,
+    )
+    assert cadence.should_checkpoint(1)
+
+
+def test_upload_stops_on_time_budget(tmp_path: Path):
+    lib = tmp_path / "library"
+    for idx in range(3):
+        body = (
+            lib
+            / "catalogue_explorer"
+            / "research"
+            / f"T{idx}"
+            / "sources"
+            / "filings"
+            / "bodies"
+            / "a.txt"
+        )
+        body.parent.mkdir(parents=True)
+        body.write_text(f"content-{idx}", encoding="utf-8")
+    fake = FakeS3()
+    prefix = "s3://bucket/prefix/ftse-library-cold/"
+    summary = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        upload_deadline_monotonic=time.monotonic() - 1,
+    )
+    assert summary.stopped_early
+    assert summary.stop_reason == "upload_time_budget"
+    assert summary.keys_done < summary.unique_keys_total
+    assert not summary.complete
+    assert summary.ok
+
+
+def test_partial_manifest_written_on_budget_stop(tmp_path: Path):
+    lib = tmp_path / "library"
+    for idx in range(3):
+        body = (
+            lib
+            / "markets"
+            / "m"
+            / "screen"
+            / "research"
+            / f"T{idx}"
+            / "sources"
+            / "filings"
+            / "bodies"
+            / "a.txt"
+        )
+        body.parent.mkdir(parents=True)
+        body.write_text(f"payload-{idx}", encoding="utf-8")
+    fake = FakeS3()
+    prefix = "s3://bucket/prefix/ftse-library-cold/"
+    summary = upload_cold_blobs(
+        lib,
+        bucket_prefix=prefix,
+        client=fake,
+        upload_deadline_monotonic=time.monotonic() - 1,
+    )
+    assert summary.stopped_early
+    repo = tmp_path / "repo"
+    _minimal_cohort(repo)
+    manifest_path = repo / "docs/data/library/remote_manifest.json"
+    status_path = repo / "docs/data/library_cold_dual_write.json"
+    from value_investor.library_cold_dual_write import persist_dual_write_artifacts
+
+    persist_dual_write_artifacts(
+        repo_root=repo,
+        library_root=lib,
+        manifest_path=manifest_path,
+        status_path=status_path,
+        bucket_prefix=prefix,
+        parent_manifest=None,
+        upload=summary,
+        generation_id="20260101T000000Z-00000000",
+        dry_run=False,
+    )
+    payload = json.loads(status_path.read_text(encoding="utf-8"))
+    assert payload["sync"]["complete"] is False
+    assert manifest_path.is_file()
+
+
+def test_checkpoint_push_failure_does_not_stop_upload(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv(
+        "BACKUP_S3_URI",
+        "s3://ftse-value-investor-backups/ftse-value-investor/backups/",
+    )
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    repo = tmp_path / "repo"
+    lib = repo / "docs" / "data" / "library"
+    for idx in range(3):
+        path = lib / "catalogue_explorer" / "research" / f"K{idx}" / "f.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"i": idx}), encoding="utf-8")
+    _minimal_cohort(repo)
+    manifest = repo / "docs/data/library/remote_manifest.json"
+    status = repo / "docs/data/library_cold_dual_write.json"
+    fake = FakeS3()
+    push_calls: list[int] = []
+
+    def fail_push(*args, **kwargs) -> CheckpointPushResult:
+        push_calls.append(1)
+        return CheckpointPushResult(
+            attempted=True,
+            pushed=False,
+            ok=False,
+            detail="simulated push rejection",
+        )
+
+    outcome = run_dual_write_sync(
+        repo_root=repo,
+        library_root=lib,
+        manifest_path=manifest,
+        status_path=status,
+        client=fake,
+        cadence=CheckpointCadence(
+            interval_seconds=0,
+            every_keys=1,
+            _last_checkpoint_monotonic=time.monotonic(),
+            _keys_at_last=0,
+        ),
+        checkpoint_push_fn=fail_push,
+    )
+    assert outcome["upload"]["ok"]
+    assert outcome["upload"]["keys_uploaded"] == 3
+    assert outcome["upload"]["complete"]
+    assert len(push_calls) >= 1
+    assert manifest.is_file()
+    assert outcome["manifest_object_count"] >= 0
+
+
+def test_run_invokes_checkpoint_cadence(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv(
+        "BACKUP_S3_URI",
+        "s3://ftse-value-investor-backups/ftse-value-investor/backups/",
+    )
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    repo = tmp_path / "repo"
+    lib = repo / "docs" / "data" / "library"
+    for idx in range(2):
+        path = lib / "catalogue_explorer" / "research" / f"C{idx}" / "f.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"idx": idx}), encoding="utf-8")
+    _minimal_cohort(repo)
+    manifest = repo / "docs/data/library/remote_manifest.json"
+    status = repo / "docs/data/library_cold_dual_write.json"
+    fake = FakeS3()
+    checkpoints: list[int] = []
+
+    def track_push(*args, **kwargs) -> CheckpointPushResult:
+        checkpoints.append(1)
+        return CheckpointPushResult(attempted=True, pushed=True, ok=True, detail="ok")
+
+    run_dual_write_sync(
+        repo_root=repo,
+        library_root=lib,
+        manifest_path=manifest,
+        status_path=status,
+        client=fake,
+        cadence=CheckpointCadence(
+            interval_seconds=0,
+            every_keys=1,
+            _last_checkpoint_monotonic=time.monotonic(),
+            _keys_at_last=0,
+        ),
+        checkpoint_push_fn=track_push,
+    )
+    assert len(checkpoints) >= 2
