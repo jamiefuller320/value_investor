@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T20:17:16+00:00",
+  "updated_at": "2026-12-24T15:10:33+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -19515,6 +19515,72 @@
         "all": [
           {
             "on_or_after": "2027-02-15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L763",
+      "category": "later",
+      "section": "ops",
+      "title": "Evaluate backup-skip guard for missed or doubled backup slots",
+      "summary": "schedule_backup_guard skips GitHub backup crons when cron-job.org already covered the slot. On 2026-12-28 audit ingest-loop and library-cold-dual-write runs for missed or doubled backup slots (slot coverage), complementing L761 complete-name throughput review.",
+      "revisit_when": "2026-12-28: one week after backup-skip guard merged",
+      "tags": [
+        "backups",
+        "schedule",
+        "ingest-loop",
+        "library-cold"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a2930a-dfa2-7f1b-8a69-d8386c6f7600",
+      "added_at": "2026-12-24T15:10:33+00:00",
+      "trigger": {
+        "all": [
+          {
+            "on_or_after": "2026-12-28"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L764",
+      "category": "later",
+      "section": "ops",
+      "title": "Remove dead GITHUB_RUN_STARTED_AT upload deadline branch",
+      "summary": "library_cold_dual_write.upload_deadline_epoch documents GITHUB_RUN_STARTED_AT plus job timeout minus reserve on GitHub Actions, but GitHub does not set that variable, so the fixed 95-minute LIBRARY_COLD_MAX_UPLOAD_SECONDS cap always applies. Remove the dead branch and align docs/ops/library-cold-store-s3.md on the next dual-write change.",
+      "revisit_when": "Next library cold dual-write code change",
+      "tags": [
+        "library-cold",
+        "L760",
+        "dual-write"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a2930a-dfa2-7f1b-8a69-d8386c6f7600",
+      "added_at": "2026-12-24T15:10:33+00:00"
+    },
+    {
+      "id": "N309",
+      "category": "not_now",
+      "section": "ops",
+      "title": "Propose next L760 step after library cold S3 sync completes",
+      "summary": "When library-cold-dual-write finishes uploading all cold keys (docs/data/library_cold_dual_write.json sync.complete=true), propose the next L760 increment after S3 dual-write: git footprint shrink, manifest-only clones, or phased hot eviction per docs/ops/library-cold-store.md.",
+      "revisit_when": "docs/data/library_cold_dual_write.json sync.complete=true",
+      "tags": [
+        "library-cold",
+        "L760",
+        "footprint"
+      ],
+      "status": "open",
+      "source": "https://cursor.com/agents/bc-01a2930a-dfa2-7f1b-8a69-d8386c6f7600",
+      "added_at": "2026-12-24T15:10:33+00:00",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/library_cold_dual_write.json",
+            "path": "sync.complete",
+            "op": "==",
+            "value": true
           }
         ]
       }
