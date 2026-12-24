@@ -67,6 +67,28 @@ Deletion (`s3:DeleteObject`) is **intentionally omitted** until manifest-driven
 GC ships (later PR). Unreferenced blobs are removed only by that GC, not by
 lifecycle **Expiration** on `objects/`.
 
+### cron-job.org (primary)
+
+GitHub `schedule` (`45 4 * * *`) is backup only. Register **cron-job.org** as primary:
+
+```bash
+export CRONJOB_API_KEY=…
+export WORKFLOW_DISPATCH_PAT=…
+CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py --job library-cold-dual-write
+```
+
+| Job key | Title | UTC | Notes |
+|---------|-------|-----|-------|
+| `library-cold-dual-write` | FTSE library cold dual-write (daily) | `45 4 * * *` | 120m workflow timeout; skips when `BACKUP_S3_URI` / `AWS_*` unset |
+
+Merges that touch `scripts/import_cron_jobs.py` or `library-cold-dual-write.yml`
+re-import via [`import-ingest-crons.yml`](../../.github/workflows/import-ingest-crons.yml).
+
+Double fire is safe: concurrency group `library-cold-dual-write` queues overlap
+(`cancel-in-progress: false`).
+
+Dry-run: `./scripts/import_cron_jobs.py --job library-cold-dual-write --dry-run --json`
+
 ### Connectivity probe (workflow)
 
 `library-cold-dual-write.yml` → **Run workflow** with **`probe_only: true`**: lists

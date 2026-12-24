@@ -529,6 +529,11 @@ CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py \
 `ops-monitor-early` is in `KNOWN_JOB_IDS` (jobId `8550657` as of 2026-10-01).
 Re-import only if deleted. GitHub `schedule` expressions are backup only.
 
+On merge of `scripts/import_cron_jobs.py`, `ops-monitor.yml`, `overnight-auto-review.yml`,
+or `library-cold-dual-write.yml`, [`import-ingest-crons.yml`](../../.github/workflows/import-ingest-crons.yml)
+also re-imports `ops-monitor-early`, `overnight-auto-review`, and `library-cold-dual-write`
+(soft-skip when secrets missing).
+
 Dry-run payloads: `./scripts/import_cron_jobs.py --job ops-monitor-early --dry-run --json`
 
 **curl (morning job example):**
