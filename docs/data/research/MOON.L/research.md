@@ -1,6 +1,6 @@
 # Moonpig Group PLC (MOON.L) — Research memo
 
-_Version 17 · Updated 2026-12-23T22:47:10.454271+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-24T00:54:55.518304+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Empty evening news batch; no RNS since Baillie Gifford holdings notice; 8 Dec H1 profit and cash still support the buy screen, but softer orders and leverage keep accumulate.
+Rationale: Empty 24 Dec news batch; no RNS since Baillie Gifford holdings notice; 8 Dec H1 profit and cash confirm the buy screen, but softer orders and leverage keep accumulate.
 RiskTags: leverage, liquidity, competitive, cyclical
 
 ## Weekly updates
@@ -92,5 +92,10 @@ Screen remains **buy** (5w, stable) with accumulate timing; 8 Dec H1 is still th
 
 ### 2026-12-23T22:47:10.454271+00:00
 No new articles in the 23 Dec (22:46 UTC) news batch since the 19:11 refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (5w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-24T00:54:55.518304+00:00
+No new articles in the 24 Dec (00:54 UTC) news batch since the 23 Dec refresh.  
 No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
 Screen remains **buy** (5w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.

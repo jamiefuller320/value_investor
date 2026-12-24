@@ -1,6 +1,6 @@
 # Atalaya Mining Copper, S.A. (ATYM.L) — Research memo
 
-_Version 64 · Updated 2026-12-23T21:48:03.582289+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2026-12-23T23:43:39.561034+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Q3/YTD and 7 Dec Touro DIA support the stable buy screen; 17 Dec AGM remuneration dissent caps conviction, so research confirms accumulate rather than a full buy overlay.
+Rationale: Stable buy screen with neutral timing; Q3/YTD and Touro DIA support the case, but 17 Dec AGM remuneration dissent keeps the overlay at accumulate.
 RiskTags: cyclical, regulatory, governance, leverage, other
 
 ## Weekly updates
@@ -320,4 +320,9 @@ Buy screen remains stable with neutral timing; filing set unchanged.
 ### 2026-12-23T21:48:03.582289+00:00
 No material change since the 23 Dec 18:00 UTC refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
 The news batch since 18:00 UTC (to 23 Dec 21:47 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-23T23:43:39.561034+00:00
+No material change since the 23 Dec 21:48 UTC refresh: the 17 Dec shareholder-consultation RNS is still the latest company disclosure in the filing set.  
+The news batch since 18:00 UTC (to 23 Dec 23:42 UTC) returned no new articles.  
 Buy screen remains stable with neutral timing; filing set unchanged.

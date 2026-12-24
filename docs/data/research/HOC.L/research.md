@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 32 · Updated 2026-12-23T22:34:40.792059+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-24T00:40:51.323967+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: inline
-Rationale: Research is neutral on the buy screen: 23 Dec 22:33 sources add no disclosure since the 21 Oct production RNS; filing vs TTM FCF mismatch and liquidity/leverage risks are unchanged.
+Rationale: Research is neutral on the buy screen: 24 Dec sources add no disclosure since the 21 Oct production RNS; filing vs TTM FCF mismatch and liquidity/leverage risks are unchanged.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -160,4 +160,9 @@ No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/lev
 ### 2026-12-23T22:34:40.792059+00:00
 22:33 news batch has no articles since the 18:56 refresh.  
 22:34 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1); Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-24T00:40:51.323967+00:00
+24 Dec news batch has no articles since the 23 Dec 22:34 refresh.  
+24 Dec filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov VanEck TR-1); Monte Do Carmo FID is not updated in supplied sources.  
 No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.

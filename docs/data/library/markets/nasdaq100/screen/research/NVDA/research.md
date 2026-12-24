@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 47 · Updated 2026-12-23T22:50:40.004455+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-24T00:59:23.132391+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.55
 Call63: underperform
-Rationale: Evening press is third-party 2027 and order commentary only; S&P, export-control and filed control weaknesses still weaken the strong-buy case despite nine-month OCF of $122.7B on the 9 Dec 10-Q.
+Rationale: 24 Dec news is options pages, Taiwan-restriction macro colour and third-party dip-buy talk only; filed control weaknesses, S&P cut and export curbs still weaken the strong-buy case despite $122.7B nine-month OCF.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -232,3 +232,8 @@ No new SEC bodies beyond the 9 Dec 10-Q; nine-month operating cash flow remains 
 Since 19:15 UTC, headlines are third-party 2027 outlook, a reported $250bn customer order and Burry rotating out of NVDA into AVGO—not new company or regulatory disclosures.  
 Press cites a US–China six-month trade-truce extension; macro colour only, with no Nvidia filing in the batch.  
 No new SEC bodies beyond the 9 Dec 10-Q; nine-month OCF remains $122.7B; S&P and export-control overhang unchanged.
+
+### 2026-12-24T00:59:23.132391+00:00
+Since 23 Dec 22:50 UTC, press adds Taiwan December weakness tied to US chip curbs and third-party post-selloff dip-buy commentary alongside repeat reported order headlines—not company filings.  
+The batch is mostly Yahoo options-quote pages; unrelated retail headlines are immaterial.  
+No new SEC bodies beyond the 9 Dec 10-Q; nine-month OCF remains $122.7B; S&P and export-control overhang unchanged versus the prior refresh.

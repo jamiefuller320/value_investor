@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 63 · Updated 2026-12-23T22:35:26.749270+00:00 · Mode: structured_verdict_update_
+_Version 64 · Updated 2026-12-24T00:41:59.378319+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.64
 Call63: underperform
-Rationale: No new disclosures since the 18:57 run; unchanged filings and screening inputs mean research still only partly confirms the screen buy.
+Rationale: One third-party Arista comparison restates leverage themes without new disclosures; unchanged filings and screening inputs still leave research only partly confirming the screen buy.
 RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
@@ -314,3 +314,8 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 No material change.  
 The 23 Dec 22:35 news batch has no IBM-specific articles since the 18:57 structured run.  
 Filings and Q3 2026 screening snapshot and cash-flow inputs are unchanged (last issuer filing in the library: 19 Nov yen-note 8-K).
+
+### 2026-12-24T00:41:59.378319+00:00
+Since the 22:35 run, one Motley Fool Arista-vs-IBM 2027 piece cites debt-to-equity 2.1 in third-party copy; it adds no filing-backed fundamentals.  
+No new SEC filing bodies beyond the 19 Nov yen-note 8-K already in the library.  
+Q3 2026 screening snapshot and cash-flow inputs are unchanged.

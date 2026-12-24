@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 73 · Updated 2026-12-23T22:31:34.464893+00:00 · Mode: structured_verdict_update_
+_Version 74 · Updated 2026-12-24T00:36:58.325961+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.64
+Confidence: 0.66
 Call63: inline
-Rationale: Research weakens the strong buy case: FY26 cashflow supports value, but Q1 miss, stalled CMRG and China surplus themes persist; the 22:30 news batch adds no disclosure.
+Rationale: CMRG contracts are settled and FY27 guidance is unchanged, but guided H1 sales well below shipments and inventory build keep research tilted against a clean strong-buy confirmation.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -364,3 +364,8 @@ No material change; no new indexed filing bodies.
 No new articles in the 23 Dec 22:30 UTC incremental news batch since the 18:51 refresh.  
 Q1 FY27 shipment miss, iron-ore softness, CMRG overhang and US$1.5bn/Panda funding themes are unchanged in the pack.  
 23 Dec 22:31 filings refetch adds no new indexed company disclosure bodies; no material change.
+
+### 2026-12-24T00:36:58.325961+00:00
+24 Dec ASX operational update: Fortescue concluded iron ore sales contract talks with China Mineral Resources Group; FY27 shipment, C1 and capex guidance are unchanged.  
+H1 FY27 guidance implies ~97Mt shipments but only ~82Mt sales on a 100% basis, with inventory build expected to normalise through calendar 2027.  
+One Kalkine piece on half-year dividend policy adds no company-specific disclosure beyond the announcement.

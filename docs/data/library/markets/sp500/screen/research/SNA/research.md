@@ -1,6 +1,6 @@
 # Snap-On Incorporated (SNA) — Research memo
 
-_Version 17 · Updated 2026-12-23T23:05:06.184344+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-24T01:13:19.606383+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.71
 Call63: inline
-Rationale: Empty 23:04 news batch; filings still end at 22 Oct Q3 10-Q—Q3 earnings softness and franchisee themes unchanged, partly weakening the strong-buy screen.
+Rationale: 24 Dec batch is one Yahoo forecast link; filings still end at 22 Oct Q3 10-Q—Q3 softness and franchisee themes partly weaken the strong-buy screen.
 RiskTags: cyclical, competitive, other
 
 ## Weekly updates
@@ -93,4 +93,9 @@ No material change.
 ### 2026-12-23T23:05:06.184344+00:00
 No new SEC filing after the 22 Oct Q3 10-Q; on-file sources remain that interim report and the Feb FY2026 10-K.  
 The 23 Dec 23:04 news batch since the 19:29 refresh has no articles and no company-specific disclosures.  
+No material change.
+
+### 2026-12-24T01:13:19.606383+00:00
+No new SEC filing after the 22 Oct Q3 10-Q; on-file sources remain that interim report and the Feb FY2026 10-K.  
+Since the 23 Dec 23:05 refresh, news is one generic Yahoo Finance forecasts link, not company-specific disclosure.  
 No material change.

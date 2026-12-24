@@ -1,6 +1,6 @@
 # JB Hi-Fi Limited (JBH.AX) — Research memo
 
-_Version 19 · Updated 2026-12-23T22:41:32.999563+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-24T00:48:02.665564+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.73
 Call63: inline
-Rationale: Empty post–19:04 news and unchanged filing set leave the 29 Oct Q1 FY27 picture intact; ~A$613.7m filing-reconciled FCF still supports the screen buy, with cyclical caution on flat comps.
+Rationale: Empty 24 Dec news and unchanged disclosures since 29 Oct Q1 FY27 (flat comps) leave filing-backed ~A$613.7m FCF supporting the screen buy; cyclical and competitive risks unchanged.
 RiskTags: cyclical, competitive
 
 ## Weekly updates
@@ -103,4 +103,9 @@ Filings re-indexed at 19:03 UTC (~40 items); ~A$613.7m filing-reconciled FCF scr
 ### 2026-12-23T22:41:32.999563+00:00
 No material change since the 23 Dec 19:04 UTC refresh.  
 The 22:40 UTC news batch returned no articles; filings re-indexed at 22:41 with no post–29 Oct FY27 sales update.  
+~A$613.7m filing-reconciled FCF screen buy and accumulate overlay unchanged.
+
+### 2026-12-24T00:48:02.665564+00:00
+No material change since the 23 Dec 22:41 UTC refresh.  
+The 24 Dec news batch returned no articles; filings re-indexed at 00:47 UTC with no post–29 Oct FY27 sales update.  
 ~A$613.7m filing-reconciled FCF screen buy and accumulate overlay unchanged.

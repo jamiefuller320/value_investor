@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 26 · Updated 2026-12-23T22:50:07.415511+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-24T00:58:52.260278+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: inline
-Rationale: Empty evening news batch; no RNS since 19:15—H1 £4.2bn net outflows versus +19% adjusted profit and buybacks leave research neutral on the screen buy.
+Rationale: Empty 24 Dec news batch; no RNS since 23 Dec—H1 £4.2bn net outflows versus +19% adjusted profit and buybacks leave research neutral on the screen buy.
 RiskTags: cyclical, competitive, regulatory, governance, key_person, accounting
 
 ## Weekly updates
@@ -137,5 +137,10 @@ No material change.
 
 ### 2026-12-23T22:50:07.415511+00:00
 No new RNS, filings or news in `news_batch_20261223_224916.json` since the 19:15 refresh.  
+H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend), the 21 Dec buyback RNS and the 18 Dec Protea holding notice remain the latest disclosures.  
+No material change.
+
+### 2026-12-24T00:58:52.260278+00:00
+No new RNS, filings or news in `news_batch_20261224_005802.json` since the 23 Dec 22:50 refresh.  
 H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend), the 21 Dec buyback RNS and the 18 Dec Protea holding notice remain the latest disclosures.  
 No material change.

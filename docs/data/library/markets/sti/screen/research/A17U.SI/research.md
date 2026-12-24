@@ -1,6 +1,6 @@
 # CapitaLand Ascendas REIT (A17U.SI) — Research memo
 
-_Version 35 · Updated 2026-12-23T21:42:29.505540+00:00 · Mode: structured_verdict_update_
+_Version 36 · Updated 2026-12-23T23:37:22.822788+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.51
 Call63: inline
-Rationale: Research neutral on hold: no new news; filings and IR still empty; zero models pass; FY2025 OCF ~S$1.07bn unchanged; FCF–DPU cover unverified.
+Rationale: Research neutral on hold: empty filings and IR; zero models pass; FY2025 OCF ~S$1.07bn unchanged; quarterly cash flow suppressed; FCF–DPU cover unverified.
 RiskTags: leverage, cyclical, liquidity
 
 ## Weekly updates
@@ -174,4 +174,9 @@ FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cash flow
 ### 2026-12-23T21:42:29.505540+00:00
 No new articles in the 23 Dec evening news batch since the afternoon structured verdict.  
 Evening source refresh: filings index and IR presentation metrics remain empty; zero quantitative models pass on hold.  
+FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cash flow still suppressed; FCF–DPU cover unverified on the screen.
+
+### 2026-12-23T23:37:22.822788+00:00
+No new articles in the 23 Dec late news batch since the evening structured verdict.  
+Late source refresh: filings index and IR presentation metrics remain empty; zero quantitative models pass on hold.  
 FY2025 filing-aligned operating cash flow remains ~S$1.07bn; quarterly cash flow still suppressed; FCF–DPU cover unverified on the screen.

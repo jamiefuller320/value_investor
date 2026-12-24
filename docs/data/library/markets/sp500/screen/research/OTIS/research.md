@@ -1,6 +1,6 @@
 # Otis Worldwide Corporation (OTIS) — Research memo
 
-_Version 25 · Updated 2026-12-23T22:52:28.031689+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-24T01:01:18.733099+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -133,4 +133,9 @@ Q3 Service strength versus early-December Q4 service-margin commentary is unchan
 ### 2026-12-23T22:52:28.031689+00:00
 No material company news in the 23 Dec 22:52 batch since the 19:17 refresh—the news batch is empty.  
 23 Dec filing re-fetch (22:52 UTC) unchanged; latest interim remains the 29 Oct Q3 10-Q.  
+Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.
+
+### 2026-12-24T01:01:18.733099+00:00
+No material company news in the 24 Dec batch since the 23 Dec refresh—the news batch is empty.  
+24 Dec filing re-fetch unchanged; latest interim remains the 29 Oct Q3 10-Q.  
 Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.

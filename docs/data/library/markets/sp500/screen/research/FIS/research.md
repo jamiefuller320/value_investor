@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 76 · Updated 2026-12-23T22:27:32.204173+00:00 · Mode: structured_verdict_update_
+_Version 77 · Updated 2026-12-24T00:31:36.551908+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.72
 Call63: underperform
-Rationale: Yahoo’s earnings recap stresses cyber spend versus subscription growth; without filing relief, Q3 leverage, trimmed outlook and litigation still weaken the screen’s strong buy.
+Rationale: With no new disclosure in this batch, on-file Q3 leverage, paused buybacks, trimmed outlook and litigation still weaken the screen’s strong buy case.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -378,3 +378,8 @@ Q3 leverage, paused buybacks, trimmed outlook, litigation and sell-side caution 
 No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
 Incremental news is one Yahoo earnings-recap piece flagging cyber spend competing with subscription growth—no new issuer disclosure.  
 Q3 leverage, paused buybacks, trimmed outlook and litigation are unchanged versus the prior refresh.
+
+### 2026-12-24T00:31:36.551908+00:00
+No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
+The 24 Dec news batch adds no articles since the 23 Dec refresh.  
+No material change.
