@@ -391,6 +391,18 @@ def _job_specs() -> list[CronJobSpec]:
             wdays=[-1],
         ),
         CronJobSpec(
+            key="library-cold-dual-write-catchup",
+            title="FTSE library cold dual-write catch-up (3h while incomplete)",
+            workflow="library-cold-dual-write.yml",
+            body={
+                "ref": REF,
+                "inputs": {"catchup_only_if_incomplete": "true"},
+            },
+            hours=[0, 3, 6, 9, 12, 15, 18, 21],
+            minutes=[0],
+            wdays=[-1],
+        ),
+        CronJobSpec(
             key="engineering-queue",
             title="FTSE engineering queue (hourly weekdays)",
             workflow="engineering-queue.yml",

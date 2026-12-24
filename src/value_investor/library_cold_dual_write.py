@@ -50,6 +50,11 @@ DEFAULT_JOB_TIMEOUT_MINUTES = 120
 DEFAULT_JOB_END_RESERVE_MINUTES = 25
 DEFAULT_CHECKPOINT_INTERVAL_SECONDS = 20 * 60
 DEFAULT_CHECKPOINT_EVERY_KEYS = 500
+NIGHTLY_CRON_SCHEDULE = "45 4 * * *"
+# cron-job.org primary fires at :00; GitHub schedule backup is offset to :15 (see workflow).
+CATCHUP_CRON_SCHEDULE = "0 */3 * * *"
+CATCHUP_BACKUP_CRON_SCHEDULE = "15 */3 * * *"
+CATCHUP_CRON_SCHEDULES = frozenset({CATCHUP_CRON_SCHEDULE, CATCHUP_BACKUP_CRON_SCHEDULE})
 
 
 class S3HeadPutClient(Protocol):
@@ -587,6 +592,51 @@ def apply_manifest_s3_residency_guard(
     return manifest
 
 
+def sync_complete_from_status(payload: dict[str, Any] | None) -> bool | None:
+    """Return ``True``/``False`` when known; ``None`` when status absent or not applicable."""
+    if payload is None:
+        return None
+    sync = payload.get("sync")
+    if not isinstance(sync, dict):
+        return None
+    if sync.get("skipped") and not sync.get("configured"):
+        return None
+    if "complete" not in sync:
+        return None
+    return bool(sync.get("complete"))
+
+
+def evaluate_schedule_gate(
+    *,
+    status_path: Path = DEFAULT_STATUS_PATH,
+    cron_schedule: str | None = None,
+    catchup_only_if_incomplete: bool = False,
+    workflow_dispatch: bool = False,
+) -> dict[str, Any]:
+    """Decide whether a scheduled/dispatched run should perform upload + commit."""
+    payload = load_dual_write_status(status_path)
+    complete = sync_complete_from_status(payload)
+    cron = (cron_schedule or "").strip()
+    if workflow_dispatch and not catchup_only_if_incomplete:
+        return {"run_sync": True, "reason": "workflow_dispatch full run"}
+    if cron == NIGHTLY_CRON_SCHEDULE:
+        return {"run_sync": True, "reason": "nightly 04:45 UTC slot"}
+    is_catchup = catchup_only_if_incomplete or cron in CATCHUP_CRON_SCHEDULES
+    if is_catchup:
+        if complete is True:
+            return {
+                "run_sync": False,
+                "reason": "catch-up slot skipped: library_cold_dual_write.json complete=true",
+            }
+        return {
+            "run_sync": True,
+            "reason": "catch-up while sync incomplete"
+            if complete is False
+            else "catch-up (no prior status)",
+        }
+    return {"run_sync": True, "reason": "default run"}
+
+
 def record_status(
     *,
     upload: UploadSummary,
@@ -594,6 +644,9 @@ def record_status(
     status_path: Path = DEFAULT_STATUS_PATH,
     run_id: str | None = None,
     last_checkpoint_push: CheckpointPushResult | None = None,
+    manifest_objects_committed: int | None = None,
+    manifest_unique_keys_eligible: int | None = None,
+    manifest_objects_before_s3_guard: int | None = None,
 ) -> dict[str, Any]:
     path = Path(status_path)
     previous: dict[str, Any] = {}
@@ -611,6 +664,12 @@ def record_status(
     }
     if last_checkpoint_push is not None:
         sync_payload["last_checkpoint_push"] = last_checkpoint_push.to_dict()
+    if manifest_objects_committed is not None:
+        sync_payload["manifest_objects_committed"] = manifest_objects_committed
+    if manifest_unique_keys_eligible is not None:
+        sync_payload["manifest_unique_keys_eligible"] = manifest_unique_keys_eligible
+    if manifest_objects_before_s3_guard is not None:
+        sync_payload["manifest_objects_before_s3_guard"] = manifest_objects_before_s3_guard
     payload = {
         **previous,
         "schema_version": SCHEMA_VERSION,
@@ -644,7 +703,10 @@ def persist_dual_write_artifacts(
         generation_suffix=generation_id.split("-")[-1],
     )
     manifest.generation_id = generation_id
+    before_guard = list(manifest.objects)
+    manifest_unique_keys = len({obj.s3_key for obj in before_guard})
     manifest = apply_manifest_s3_residency_guard(manifest, upload=upload)
+    committed = len(manifest.objects)
     if not dry_run:
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
         write_json(manifest_path, manifest.to_dict(), compact=False)
@@ -653,6 +715,9 @@ def persist_dual_write_artifacts(
             manifest_generation_id=manifest.generation_id,
             status_path=status_path,
             last_checkpoint_push=last_checkpoint_push,
+            manifest_objects_committed=committed,
+            manifest_unique_keys_eligible=manifest_unique_keys,
+            manifest_objects_before_s3_guard=len(before_guard),
         )
     return manifest
 
@@ -916,7 +981,30 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="S3 IAM probe: list prefix, put/get _probe/<run_id>.txt only",
     )
+    parser.add_argument(
+        "--schedule-gate",
+        action="store_true",
+        help="Print whether this invocation should run sync (true/false) and exit",
+    )
+    parser.add_argument("--cron-schedule", default=None, help="GitHub schedule cron expression")
+    parser.add_argument(
+        "--catchup-only-if-incomplete",
+        action="store_true",
+        help="workflow_dispatch catch-up: skip when sync complete=true",
+    )
     args = parser.parse_args(argv)
+    if args.schedule_gate:
+        decision = evaluate_schedule_gate(
+            status_path=args.status,
+            cron_schedule=args.cron_schedule,
+            catchup_only_if_incomplete=args.catchup_only_if_incomplete,
+            workflow_dispatch=os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch",
+        )
+        print("true" if decision["run_sync"] else "false")
+        reason = decision.get("reason")
+        if reason:
+            print(f"SCHEDULE_GATE reason: {reason}")
+        return 0
     if args.probe_only:
         probe = run_cold_store_s3_probe()
         print_probe_report(probe)

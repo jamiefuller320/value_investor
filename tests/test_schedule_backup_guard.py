@@ -18,6 +18,7 @@ GUARDED = {
     "library-ingest-maintenance.yml": ("library-ingest-maintenance", "check"),
     "ingest-loop.yml": ("ftse-ingest-loop", "check"),
     "universe-filing-archive-pack.yml": ("universe-filing-archive-pack", "archive-pack"),
+    "library-cold-dual-write.yml": ("library-cold-dual-write", "sync"),
 }
 
 node = shutil.which("node")
@@ -120,6 +121,20 @@ def test_slot_rolls_back_a_day_after_midnight() -> None:
         [_run(1, "workflow_dispatch", "2026-12-19T22:01:07Z")],
     )
     assert result["skip"] is True
+
+
+@pytest.mark.skipif(node is None, reason="node not installed")
+def test_catchup_backup_skips_when_primary_dispatched_at_block_start() -> None:
+    result = _run_guard(
+        "schedule",
+        "15 */3 * * *",
+        "2026-12-24T09:20:00Z",
+        [
+            _run(999, "schedule", "2026-12-24T09:20:00Z", "in_progress"),
+            _run(1, "workflow_dispatch", "2026-12-24T09:00:12Z"),
+        ],
+    )
+    assert result == {"skip": True, "outputs": {"skip": "true"}}
 
 
 @pytest.mark.skipif(node is None, reason="node not installed")
