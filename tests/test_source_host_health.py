@@ -163,12 +163,15 @@ def test_finding_without_investment_names_and_none_when_clear(registry: Path) ->
     assert "SEC" in shh._alternative("AAPL")
 
 
-def test_ops_monitor_check_probes_and_persists(registry: Path, tmp_path: Path) -> None:
+def test_ops_monitor_check_probes_and_persists(
+    registry: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     import inspect
 
     from value_investor.ops_monitor import check_source_host_health, collect_ops_findings
 
     shh.observe_block(EMARKET, 403, now=NOW, path=registry)
+    monkeypatch.setattr(filings, "load_ir_url_allowlist", lambda **_kw: {"AZM.MI": [EMARKET]})
     data = tmp_path / "data"
     data.mkdir()
     (data / "decision_input_inventory.json").write_text(
@@ -195,6 +198,43 @@ def test_ops_monitor_check_empty_registry_makes_no_calls(registry: Path) -> None
 
 def _http_error(url: str, code: int) -> urllib.error.HTTPError:
     return urllib.error.HTTPError(url, code, "Forbidden", {}, io.BytesIO(b""))  # type: ignore[arg-type]
+
+
+def test_user_agent_for_emarketstorage_is_browser_like() -> None:
+    ua = filings.user_agent_for_url(EMARKET)
+    assert ua != filings.USER_AGENT
+    assert "Mozilla" in ua
+    assert filings.user_agent_for_url(KPN_1) == filings.USER_AGENT
+
+
+def test_fetch_shell_blocks_body_detects_auth_portal_html() -> None:
+    html = b"<!DOCTYPE html><title trspan=\"authPortal\">Authentication portal</title>"
+    assert filings.fetch_shell_blocks_body(html, EMARKET)
+    assert not filings.fetch_shell_blocks_body(b"%PDF-1.4", EMARKET)
+
+
+def test_probe_status_uses_browser_ua_for_emarket(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[str] = []
+
+    class _Resp:
+        status = 200
+
+        def read(self, n: int = -1) -> bytes:
+            return b"%PDF-1.4 test"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args: Any) -> bool:
+            return False
+
+    def fake_open(request: urllib.request.Request, *, timeout: int = 0) -> _Resp:
+        seen.append(request.get_header("User-agent"))
+        return _Resp()
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_open)
+    assert shh.probe_status(EMARKET) == 200
+    assert seen and seen[0] != filings.USER_AGENT
 
 
 def test_fetch_filing_body_records_refusals_and_skips_blocked_hosts(
@@ -232,11 +272,11 @@ def test_ir_allowlist_body_fetch_skips_blocked_host_without_retries(
         lambda item, **_kw: (attempts.append(item["url"]), (None, None))[1],
     )
     allowlist_path = tmp_path / "ir.json"
-    allowlist_path.write_text(json.dumps({"urls": {"AZM.MI": [EMARKET]}}), encoding="utf-8")
+    allowlist_path.write_text(json.dumps({"urls": {"BLOCK.MI": [EMARKET]}}), encoding="utf-8")
     filings_dir = tmp_path / "filings"
     filings_dir.mkdir()
     result = filings.refetch_ir_allowlist_filing_bodies(
-        filings_dir, "AZM.MI", allowlist_path=allowlist_path
+        filings_dir, "BLOCK.MI", allowlist_path=allowlist_path
     )
     assert attempts == []
     index = json.loads((filings_dir / "filings_index.json").read_text())

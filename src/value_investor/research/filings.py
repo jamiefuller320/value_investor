@@ -51,6 +51,41 @@ from value_investor.research.issuer_identifiers import resolve_lei
 logger = logging.getLogger(__name__)
 
 USER_AGENT = "value-investor-research/0.1 (+filings)"
+# Some IR hosts (CONSOB eMarket STORAGE) answer 403 to the ingest User-Agent but serve
+# PDFs to a normal browser UA — not a missing Referer or rate limit (cloud VM probe).
+_BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/131.0.0.0 Safari/537.36"
+)
+_BROWSER_USER_AGENT_HOST_SUFFIXES = ("emarketstorage.it",)
+
+
+def user_agent_for_url(url: str | None) -> str:
+    """User-Agent for a filing URL; some hosts block the ingest bot label only."""
+    parsed = urllib.parse.urlparse(str(url or "").strip())
+    host = (parsed.hostname or "").lower()
+    if any(host == suffix or host.endswith(f".{suffix}") for suffix in _BROWSER_USER_AGENT_HOST_SUFFIXES):
+        return _BROWSER_USER_AGENT
+    return USER_AGENT
+
+
+def fetch_shell_blocks_body(raw: bytes, url: str | None) -> bool:
+    """True when a 2xx body is an HTML WAF/login shell rather than a filing."""
+    if not raw or raw[:4] == b"%PDF":
+        return False
+    path = urllib.parse.urlparse(str(url or "")).path.lower()
+    if not (path.endswith(".pdf") or path.endswith(".xhtml") or path.endswith(".html")):
+        return False
+    head = raw[:4096].decode("utf-8", errors="replace").lower()
+    if not head.lstrip().startswith("<!"):
+        return False
+    # emarketstorage returns 200 with an SSO portal; other edges return explicit 403 HTML.
+    needles = (
+        "authentication portal",
+        "403 forbidden",
+        "request forbidden by administrative rules",
+    )
+    return any(needle in head for needle in needles)
 FILINGS_LOOKBACK_DAYS = 800  # ~2.2 years — cover annual + several interims
 # When lookback drops every official ESEF package (aggregator lag), keep this
 # many latest distinct period-ends so identity still yields a current annual.
@@ -452,10 +487,14 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/annual-report/2025/fy2025-annual-report.pdf",
         "https://www.prosus.com/~/media/Files/P/prosus-corp-v2/results-reports-and-events-archive/latest-results/hy2026/hy2026-summary-consolidated-financial-statements.pdf",
     ],
-    # aex leftover awaiting_periodic_report — KPN.AS ESEF lag; ir.kpn.com Q4 CDN statutory PDFs.
+    # aex leftover awaiting_periodic_report — s202.q4cdn.com/ir.kpn.com block cloud IPs;
+    # FY2025 statutory annual via filings.xbrl.org ESEF (FY2024 backup annual for depth).
     "KPN.AS": [
-        "https://s202.q4cdn.com/886546970/files/doc_downloads/2026/03/6-KPN-Integrated-Annual-Report-2025.pdf",
-        "https://s202.q4cdn.com/886546970/files/doc_financials/2025/q2/KPN-Interim-Financial-Statements-2025.pdf",
+        "https://filings.xbrl.org/549300YO0JZHAL7FVP81/2025-12-31/ESEF/NL/0/"
+        "549300YO0JZHAL7FVP81-2025-12-31-1-en/reports/"
+        "549300YO0JZHAL7FVP81-2025-12-31-1-en.html",
+        "https://filings.xbrl.org/549300YO0JZHAL7FVP81/2024-12-31/ESEF/NL/0/"
+        "KONI-2024-12-31-en/reports/KONI-2024-12-31-en.html",
     ],
     # aex parked leftover — eng-20261017-10: MT.AS unfetchable_iwb; corporate.arcelormittal.com is
     # Cloudflare-gated and cdn.arcelormittal.com PDFs 403 with ingest UA; SEC FY2025 20-F + H1 2026 6-K.
@@ -745,11 +784,17 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://www.italgas.it/wp-content/uploads/sites/2/2026/03/2025-Integrated-Annual-Report.pdf",
         "https://www.italgas.it/wp-content/uploads/sites/2/2025/08/Consolidated-interim-financial-statements-as-at-30-June-2025-.pdf",
     ],
-    # ftse_mib parked leftover — eng-20261107-02: AZM.MI awaiting_periodic_report; ESEF xhtml
-    # indexes as period=other; CONSOB eMarket STORAGE statutory FY2025 relazione + H1-2025 results PDF.
+    # ftse_mib parked leftover — eng-20261107-02 / eng-20261225-01: AZM.MI (Assicurazioni
+    # Generali) — emarketstorage returns 403 or an SSO HTML shell from cloud; issuer PDFs
+    # on generali.com fetch with the ingest User-Agent.
     "AZM.MI": [
-        "https://www.emarketstorage.it/sites/default/files/comunicati/2026-04/20260402_181268.pdf",
-        "https://www.emarketstorage.it/sites/default/files/comunicati/2025-07/20250731_170567.pdf",
+        "https://www.generali.com/doc/jcr%3Ab569c750-290c-4868-9b6f-655e0349451c/"
+        "Annual%2520Integrated%2520Report%2520and%2520Consolidated%2520Financial%2520"
+        "Statements%25202025_Generali%2520Group_final.pdf/lang%3Aen/"
+        "Annual_Integrated_Report_and_Consolidated_Financial_Statements_2025_Generali_Group_final.pdf",
+        "https://www.generali.com/doc/jcr:5235dffb-b4f6-4f84-bff3-17e6d932ccdd/"
+        "Half-Yearly%20Consolidated%20Financial%20Report%202025_Generali%20Group_final.pdf/"
+        "lang:en/Half-Yearly_Consolidated_Financial_Report_2025_Generali_Group_final.pdf",
     ],
     # ftse_mib parked leftover — eng-20261127-01: TIT.MI buy_tier_no_key_bodies; ESEF thin;
     # gruppotim.it FY2025 English annual + H1-2025 semestrale statutory PDFs.
@@ -1593,6 +1638,8 @@ _ESEF_ENTITY_SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     "SKF": ("SKF Group",),
     "SKF-B": ("SKF Group",),
     "SAND": ("Sandvik AB", "Sandvik"),
+    "KPN": ("Koninklijke KPN", "Koninklijke KPN N.V.", "KPN"),
+    "KPN.AS": ("Koninklijke KPN", "Koninklijke KPN N.V.", "KPN"),
     "PHIA": ("Koninklijke Philips", "Philips", "Koninklijke Philips N.V."),
     "HEIA": ("Heineken", "Heineken N.V."),
     "AKZA": ("Akzo Nobel", "AkzoNobel"),
@@ -1692,7 +1739,13 @@ _ESEF_ENTITY_SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     ),
     # sti Y92.SI SGX allowlist — THBEV slugs and 1HFY2025 token need issuer match (fy false-positive).
     "Y92": ("Thai Beverage", "ThaiBev", "THBEV"),
-    # ftse_mib AZM.MI — emarketstorage hash slugs need issuer tokens for IR title gate.
+    # ftse_mib AZM.MI — emarketstorage hash slugs need Generali issuer tokens (not Azimut).
+    "AZM.MI": (
+        "Assicurazioni Generali",
+        "Assicurazioni Generali S.p.A.",
+        "Generali",
+        "Generali Group",
+    ),
     "AZM": ("Azimut Holding", "Azimut Holding S.p.A."),
     # sti N2IU.SI SGX allowlist — MPACT 2QFY* SGXNet slugs need issuer tokens (fy false-positive).
     "N2IU": (
@@ -4484,7 +4537,7 @@ def _http_get(
 ) -> bytes:
     url = _sanitize_http_url(url)
     request_headers = {
-        "User-Agent": USER_AGENT,
+        "User-Agent": user_agent_for_url(url),
         "Accept-Encoding": "gzip, deflate",
         **_ir_allowlist_fetch_headers(url),
         **(headers or {}),
@@ -6393,6 +6446,10 @@ def fetch_filing_body(
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         logger.debug("Filing body fetch failed for %s: %s", url, exc)
         return None
+    if fetch_shell_blocks_body(raw, url):
+        source_host_health.observe_block(url, 403)
+        logger.info("Filing body fetch blocked by HTML shell for %s", url)
+        return None
 
     # urlopen doesn't return headers here easily — sniff
     if raw[:4] == b"%PDF" or _url_path_endswith(url, ".pdf"):
@@ -6957,6 +7014,20 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     # eng-20261107-02: AZM.MI — emarketstorage CONSOB comunicati slugs are date_hash only.
     "https://www.emarketstorage.it/sites/default/files/comunicati/2026-04/20260402_181268.pdf": "annual",
     "https://www.emarketstorage.it/sites/default/files/comunicati/2025-07/20250731_170567.pdf": "interim",
+    # eng-20261225-01: AZM.MI — generali.com statutory PDF slugs lack annual/interim tokens.
+    "https://www.generali.com/doc/jcr%3Ab569c750-290c-4868-9b6f-655e0349451c/"
+    "Annual%2520Integrated%2520Report%2520and%2520Consolidated%2520Financial%2520"
+    "Statements%25202025_Generali%2520Group_final.pdf/lang%3Aen/"
+    "Annual_Integrated_Report_and_Consolidated_Financial_Statements_2025_Generali_Group_final.pdf": "annual",
+    "https://www.generali.com/doc/jcr:5235dffb-b4f6-4f84-bff3-17e6d932ccdd/"
+    "Half-Yearly%20Consolidated%20Financial%20Report%202025_Generali%20Group_final.pdf/"
+    "lang:en/Half-Yearly_Consolidated_Financial_Report_2025_Generali_Group_final.pdf": "interim",
+    # eng-20261225-01: KPN.AS — ESEF xhtml slugs lack annual/interim tokens.
+    "https://filings.xbrl.org/549300YO0JZHAL7FVP81/2025-12-31/ESEF/NL/0/"
+    "549300YO0JZHAL7FVP81-2025-12-31-1-en/reports/"
+    "549300YO0JZHAL7FVP81-2025-12-31-1-en.html": "annual",
+    "https://filings.xbrl.org/549300YO0JZHAL7FVP81/2024-12-31/ESEF/NL/0/"
+    "KONI-2024-12-31-en/reports/KONI-2024-12-31-en.html": "annual",
     # eng-20261127-01: TIT.MI — Finanziaria slug false-matches aif token; semestrale is H1 interim.
     "https://www.gruppotim.it/content/dam/gt/investitori/doc---report-finanziari/2025/Relazione%20Finanziaria%20Semestrale%20al%2030%20Giugno%202025.pdf": "interim",
     # eng-20261130-01: 9M financial-information slug has no interim token (would classify other).

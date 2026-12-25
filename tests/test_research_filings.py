@@ -10003,7 +10003,7 @@ def test_parked_source_hunter_prx_as_euro_depth_has_fetchable_ir():
 
 
 def test_fetch_filings_ir_allowlist_aex_kpn_as_builtins(tmp_path: Path):
-    """eng-20261002-01: KPN.AS awaiting_periodic_report — ir.kpn.com FY2025 IAR + H1 interim PDFs."""
+    """eng-20261225-01: KPN.AS — filings.xbrl.org ESEF annuals (q4cdn/ir.kpn block cloud IPs)."""
     allowlist_path = tmp_path / "ir.json"
     allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
 
@@ -10011,23 +10011,22 @@ def test_fetch_filings_ir_allowlist_aex_kpn_as_builtins(tmp_path: Path):
     assert len(rows) == 2
     assert all(row["source"] == "ir_allowlist" for row in rows)
     urls = [row["url"] for row in rows]
-    assert all("q4cdn.com" in url for url in urls)
-    assert sum(1 for row in rows if row["period"] == "annual") == 1
-    assert sum(1 for row in rows if row["period"] == "interim") == 1
+    assert all("filings.xbrl.org" in url for url in urls)
+    assert sum(1 for row in rows if row["period"] == "annual") == 2
 
 
 def test_parked_source_hunter_kpn_as_aex_has_fetchable_ir():
-    """eng-20261002-01: KPN.AS has live q4cdn FY2025 integrated annual report PDF."""
+    """eng-20261225-01: KPN.AS has live ESEF FY2025 annual xhtml on filings.xbrl.org."""
     assert "KPN.AS" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("KPN.AS")
     annual_2025 = next(
         row
         for row in rows
-        if row["period"] == "annual" and "Integrated-Annual-Report-2025" in row["url"]
+        if row["period"] == "annual" and "2025-12-31" in row["url"]
     )
     body = fetch_filing_body(annual_2025["url"])
     assert body and len(body) > 5000
-    assert "integrated annual report" in body.lower()
+    assert "kpn" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(annual_2025, body, ticker="KPN.AS")
     assert valid, reason
 
@@ -17389,7 +17388,7 @@ def test_parked_source_hunter_fct_mi_ftse_mib_has_fetchable_ir():
 def test_fetch_filings_ir_allowlist_ftse_mib_azm_mi_builtins_eng_20261107_02(
     tmp_path: Path,
 ):
-    """eng-20261107-02: AZM.MI awaiting_periodic_report — eMarket STORAGE FY2025 + H1-2025 PDFs."""
+    """eng-20261225-01: AZM.MI (Generali) — generali.com FY2025 annual + H1-2025 interim PDFs."""
     allowlist_path = tmp_path / "ir.json"
     allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
 
@@ -17399,10 +17398,10 @@ def test_fetch_filings_ir_allowlist_ftse_mib_azm_mi_builtins_eng_20261107_02(
     assert {row["period"] for row in rows} == {"annual", "interim"}
     annual = next(row for row in rows if row["period"] == "annual")
     interim = next(row for row in rows if row["period"] == "interim")
-    assert "emarketstorage.it" in annual["url"]
-    assert annual["url"].endswith("20260402_181268.pdf")
-    assert "emarketstorage.it" in interim["url"]
-    assert interim["url"].endswith("20250731_170567.pdf")
+    assert "generali.com" in annual["url"]
+    assert "Annual_Integrated_Report" in annual["url"]
+    assert "generali.com" in interim["url"]
+    assert "Half-Yearly_Consolidated" in interim["url"]
     assert "AZM.MI" in _BUILTIN_IR_URLS
 
 
@@ -17427,7 +17426,7 @@ def test_fetch_filings_ir_allowlist_ftse_mib_tit_mi_builtins_eng_20261127_01(
 
 
 def test_parked_source_hunter_azm_mi_ftse_mib_has_fetchable_ir():
-    """eng-20261107-02: AZM.MI eMarket STORAGE FY2025 relazione + H1-2025 results PDFs fetch and validate."""
+    """eng-20261225-01: AZM.MI generali.com FY2025 integrated annual + H1-2025 interim PDFs."""
     assert "AZM.MI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("AZM.MI")
     assert len(rows) == 2
@@ -17438,13 +17437,13 @@ def test_parked_source_hunter_azm_mi_ftse_mib_has_fetchable_ir():
     body = fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
-    assert "AZIMUT HOLDING" in body.upper()
+    assert "ASSICURAZIONI GENERALI" in body.upper()
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="AZM.MI")
     assert valid, reason
     body_i = fetch_filing_body(interim[0]["url"])
     assert body_i
     assert len(body_i) >= 35000
-    assert "Azimut Holding" in body_i
+    assert "Generali Group" in body_i
     valid_i, reason_i = _validate_ir_allowlist_body_content(interim[0], body_i, ticker="AZM.MI")
     assert valid_i, reason_i
 

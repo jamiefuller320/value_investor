@@ -199,15 +199,25 @@ def observe_block(
 
 
 def probe_status(url: str, *, timeout: int = PROBE_TIMEOUT_SECONDS) -> int | None:
-    """HTTP status for a small ranged GET with the ingest User-Agent; None on network error."""
-    from value_investor.research.filings import USER_AGENT
+    """HTTP status for a small ranged GET; None on network error."""
+    from value_investor.research.filings import USER_AGENT, user_agent_for_url
 
-    request = urllib.request.Request(
-        url, headers={"User-Agent": USER_AGENT, "Range": "bytes=0-2047"}
-    )
+    ua = user_agent_for_url(url)
+    headers: dict[str, str] = {"User-Agent": ua}
+    # Browser-UA hosts may 403 on ranged bot requests; send a normal GET head-equivalent.
+    if ua == USER_AGENT:
+        headers["Range"] = "bytes=0-2047"
+    request = urllib.request.Request(url, headers=headers)
     try:
+        from value_investor.research.filings import fetch_shell_blocks_body
+
         with urllib.request.urlopen(request, timeout=timeout) as response:
-            return int(response.status)
+            status = int(response.status)
+            if status < 400:
+                sample = response.read(8192)
+                if fetch_shell_blocks_body(sample, url):
+                    return 403
+            return status
     except urllib.error.HTTPError as exc:
         return int(exc.code)
     except (urllib.error.URLError, TimeoutError, OSError):
@@ -259,9 +269,11 @@ def probe_registry(
         url_code = root_code if url == root else fetch_status(url)
         entry["last_checked"] = moment
         entry["probe"] = {"root": root, "root_status": root_code, "url": url, "status": url_code}
-        tickers = (by_key.get(key) or {}).get("tickers") or []
-        if tickers:
-            entry["tickers"] = sorted(set(entry.get("tickers") or []) | set(tickers))
+        allowlist_tickers = (by_key.get(key) or {}).get("tickers") or []
+        if allowlist is not None:
+            entry["tickers"] = sorted(allowlist_tickers)
+        elif allowlist_tickers:
+            entry["tickers"] = sorted(set(entry.get("tickers") or []) | set(allowlist_tickers))
         if url_code is None:
             entry["last_error"] = "network error (no HTTP status)"
             continue
@@ -377,9 +389,11 @@ def ops_findings(
     for key, entry in sorted((registry.get("hosts") or {}).items()):
         if entry.get("status") != STATUS_BLOCKED:
             continue
-        tickers = sorted(
-            set(entry.get("tickers") or []) | set((by_key.get(key) or {}).get("tickers") or [])
-        )
+        from_allowlist = (by_key.get(key) or {}).get("tickers") or []
+        if allowlist is not None:
+            tickers = sorted(from_allowlist)
+        else:
+            tickers = sorted(set(entry.get("tickers") or []) | set(from_allowlist))
         labelled = []
         for ticker in tickers:
             tier = tiers.get(ticker.upper())

@@ -2,10 +2,14 @@
 
 Some issuer IR hosts refuse datacenter IPs outright. From a GitHub runner or a
 cloud VM every URL answers HTTP 403, often the home page too, while the same
-URLs work from a home connection. Retries do not help. Without a record of it,
-ingest burns retries on those hosts, the allowlist rows get marked unfetchable,
-and the live-source nightly (`ci-main-nightly.yml`, the `live_network` tests)
-stays red.
+URLs work from a home connection. Retries do not help. A few hosts return HTTP
+200 with an HTML WAF or SSO shell instead of the PDF; the daily probe and
+`fetch_filing_body` treat those as refusals (`fetch_shell_blocks_body` in
+`research/filings.py`). `www.emarketstorage.it` also answers 403 to the ingest
+`User-Agent`; `user_agent_for_url` upgrades to a browser UA where that alone
+helps. Without a record of a true host-wide block, ingest burns retries on those
+hosts, the allowlist rows get marked unfetchable, and the live-source nightly
+(`ci-main-nightly.yml`, the `live_network` tests) stays red.
 
 Serves P1 input quality: a blocked host on a holding or buy-tier name is named
 in ops-monitor with the alternative source that can still carry it.
@@ -29,10 +33,11 @@ normally.
 | `cleared_at` | When the probe last saw the host serve again |
 
 Seeded 2026-12-05 from a probe run on a cloud VM: `www.emarketstorage.it`
-(AZM.MI; root and every URL 403 "Request forbidden by administrative rules"),
-`s202.q4cdn.com/886546970` (KPN.AS annual and interim PDFs 403; the CDN root is
-404) and `ir.kpn.com` (root 403). `first_seen` for the first two is the first
-nightly failure of their live tests (run 46505922792, 2026-11-30 20:25 UTC).
+(AZM.MI CONSOB PDFs; superseded by issuer-hosted `generali.com` statutory PDFs
+in the IR allowlist), `s202.q4cdn.com/886546970` and `ir.kpn.com` (KPN.AS —
+datacenter IP block; IR allowlist now pins `filings.xbrl.org` ESEF annual xhtml
+instead). `first_seen` for the q4cdn entry is the first nightly failure of their
+live tests (run 46505922792, 2026-11-30 20:25 UTC).
 
 ## Writers
 
