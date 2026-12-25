@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 3 · Updated 2026-12-24T22:56:02.640536+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-25T01:15:16.686324+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.62
 Call63: outperform
-Rationale: Late-Dec refresh adds no news; FY26 FCF ~US$1.4bn helps the cash case, but Tencent reliance, leverage and unverified TTM FCF mean research only partly confirms the buy.
+Rationale: Empty 25 Dec news batch; FY26 FCF ~US$1.4bn still supports cash, but Tencent reliance, leverage and unverified TTM FCF mean research only partly confirms the buy.
 RiskTags: customer_concentration, leverage, governance, competitive
 
 ## Weekly updates
@@ -24,3 +24,8 @@ Filings index unchanged at five bodies including FY26 annual; no new company dis
 No articles in the 22:54 UTC incremental news batch since the 19:30 refresh.  
 Re-fetched financials are unchanged: FY26 OCF US$1.609bn and FCF US$1.401bn; Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.  
 Filings index still lists five bodies including the FY26 annual report; no new company disclosures.
+
+### 2026-12-25T01:15:16.686324+00:00
+No articles in the 01:14 UTC incremental news batch since the 22:56 refresh.  
+Re-fetched financials unchanged (FY26 OCF US$1.609bn, FCF US$1.401bn); Yahoo quarterly cashflow still empty, so screen TTM FCF remains unverified.  
+Filings index still five bodies including the FY26 annual report; no new company disclosures.

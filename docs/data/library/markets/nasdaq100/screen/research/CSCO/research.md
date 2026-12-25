@@ -1,6 +1,6 @@
 # Cisco Systems, Inc. (CSCO) — Research memo
 
-_Version 65 · Updated 2026-12-24T23:05:24.908091+00:00 · Mode: structured_verdict_update_
+_Version 66 · Updated 2026-12-25T01:23:29.926069+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.67
 Call63: underperform
-Rationale: Holiday momentum and ~US$9bn AI targets repeat, but dividend growth lags a cited 73% YTD rally and fair-value gaps persist; Q1 unchanged, so research neutrally supports hold.
+Rationale: No new disclosures; repeated AI momentum and fair-value gaps versus dividend growth still temper the hold case, so research stays neutral.
 RiskTags: regulatory, competitive, cyclical, leverage, governance, customer_concentration
 
 ## Weekly updates
@@ -324,3 +324,8 @@ A Palo Alto earnings peer piece is competitive colour only; no new SEC bodies be
 Since the 03:24 UTC pass, headlines cite a ~1.6% session gain to ~US$133, repeat a cited 73% 2026 YTD run versus 2.4% dividend growth, and add Zacks momentum plus a US$142 target on the ~US$9bn AI-revenue narrative.  
 Piper Sandler tech-rotation caution reappears; cybersecurity-ETF rally is peer colour; no new SEC bodies beyond the 17 Dec annual-meeting 8-K.  
 **Hold** screen unchanged at Q1 FY27 EPS $1.14 on ~US$18.5bn revenue.
+
+### 2026-12-25T01:23:29.926069+00:00
+No CSCO articles in the 25 Dec news batch since the 24 Dec pass; filings refresh adds no disclosure beyond the 17 Dec annual-meeting 8-K.  
+**Hold** screen unchanged at Q1 FY27 EPS $1.14 on ~US$18.5bn revenue per the snapshot.  
+Valuation, CVSS-10 patching and AI-datacentre timing narratives are unchanged.

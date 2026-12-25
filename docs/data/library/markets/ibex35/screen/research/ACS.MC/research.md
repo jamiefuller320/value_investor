@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 3 · Updated 2026-12-24T21:45:06.261668+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-24T23:51:58.248598+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -24,3 +24,8 @@ Buy screen metrics hold; filing-aligned FCF ~€1.3bn vs Yahoo FY2025 ~€2.3bn 
 Evening source refresh (~21:42 UTC): vendor financials unchanged; FY2025 FCF ~€2.3bn and TTM FCF ~€‑3m still stand.  
 Eight filing bodies including FY2025 ESEF are unchanged since the afternoon pass.  
 News since 18:01 is immaterial (daily quote piece only: +0.69% to €88.10).
+
+### 2026-12-24T23:51:58.248598+00:00
+Late-night source refresh (~23:50 UTC): vendor FY2025 FCF ~€2.3bn and TTM FCF ~€‑3m unchanged; eight filing bodies including FY2025 ESEF match the evening pass.  
+No news articles since 21:45.  
+No material change to buy metrics or unresolved filing–vendor cash, pension and leverage flags.

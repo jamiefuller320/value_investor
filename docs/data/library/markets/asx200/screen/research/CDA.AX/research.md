@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 26 · Updated 2026-12-24T22:16:52.946492+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-25T00:30:57.573651+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -139,3 +139,8 @@ Screen signal remains Hold; valuation and FCF-yield concerns are unchanged.
 No new articles in the 22:16 UTC news batch since the 18:44 refresh.  
 Yahoo annuals re-fetched 24 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; valuation and FCF-yield concerns are unchanged.
+
+### 2026-12-25T00:30:57.573651+00:00
+No new articles in the 00:30 UTC news batch since the 22:16 refresh.  
+Yahoo annuals re-fetched 25 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; filing-aligned cash and prior valuation/FCF-yield concerns are unchanged.

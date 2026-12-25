@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 40 · Updated 2026-12-24T22:40:49.562768+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2026-12-25T00:57:39.893805+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: outperform
-Rationale: Post-19:11 GuruFocus undervaluation headline uncorroborated in filings; strong_buy and ~$2.4bn TTM FCF unchanged—July extracts still support cash yield over hold/capex risks, confirming without strengthening strong_buy.
+Rationale: Empty 25 Dec news; strong_buy and ~$2.4bn TTM FCF unchanged. Snapshot Q3 EPS $0.48—no new filings in batch; July–Oct extracts still support cash yield over hold/capex risks, confirming not strengthening strong_buy.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -201,3 +201,8 @@ No material change to filing-backed hold, capex or leverage since the 02:57 UTC 
 Post-19:11 batch: GuruFocus cites ~4% share rise and undervaluation theme—not corroborated in supplied filings.  
 Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
 No material change to filing-backed hold, capex or leverage since the 19:11 UTC refresh.
+
+### 2026-12-25T00:57:39.893805+00:00
+News batch since the 24 Dec 22:40 UTC refresh is empty; no new headlines or SEC filings in this pull.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change.

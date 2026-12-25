@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 50 · Updated 2026-12-24T23:04:55.593444+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-25T01:23:10.766069+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Audited HY27 and upgraded FY27 guidance on file still support the buy screen; one syndicated Kalkine piece on the 7 December CFO hire only—no new RNS or guidance since 14 December.
+Rationale: Audited HY27 and upgraded FY27 guidance on file still support the buy screen; empty news since 24 December and no RNS or guidance change after 14 December.
 RiskTags: competitive, cyclical, customer_concentration, key_person, governance
 
 ## Weekly updates
@@ -250,3 +250,8 @@ Last substantive disclosure remains 13 October audited HY27, CyberOne and upgrad
 No material change since the 03:23 UTC refresh on 24 December.  
 The 23:04 UTC news batch is one syndicated Kalkine piece on the 7 December CFO appointment—nothing beyond prior RNS.  
 No trading statement or FY27 guidance change since 14 December; last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded guidance.
+
+### 2026-12-25T01:23:10.766069+00:00
+No material change since the 24 December refresh.  
+The 25 December news batch is empty; no new trading statement, guidance change or RNS since the 14 December AGM voting-results update.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus the 7 December CFO appointment).

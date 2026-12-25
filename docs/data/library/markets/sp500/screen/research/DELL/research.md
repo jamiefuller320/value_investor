@@ -1,6 +1,6 @@
 # Dell Technologies Inc. (DELL) — Research memo
 
-_Version 72 · Updated 2026-12-24T22:22:08.097011+00:00 · Mode: structured_verdict_update_
+_Version 73 · Updated 2026-12-25T00:35:48.684690+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.53
 Call63: inline
-Rationale: On-file ~$174bn RPO supports the growth screen, but Eve rally and backlog replays are press-only, so research stays neutral on strong_buy.
+Rationale: On-file ~$174bn RPO supports the growth screen, but the empty 25 Dec news batch adds no new corroboration, so research stays neutral on strong_buy.
 RiskTags: leverage, cyclical, competitive, customer_concentration, regulatory, litigation, governance
 
 ## Weekly updates
@@ -359,3 +359,8 @@ Screen remains **strong_buy**; filing-backed themes unchanged, sentiment louder.
 The 22:21 UTC batch adds Christmas Eve rally copy (press cites ~2.9%) on eased US–China trade tension and repeated ~$132bn AI-order headlines.  
 On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
 Screen remains **strong_buy**; filing-backed themes unchanged, sentiment louder.
+
+### 2026-12-25T00:35:48.684690+00:00
+The 00:35 UTC batch on 25 Dec adds no articles since the 24 Dec 22:22 UTC refresh.  
+On-file Q3 FY2027 10-Q (~$174bn RPO, ~$37.7bn debt) is unchanged; no new SEC extracts.  
+Screen remains **strong_buy**; no material change.
