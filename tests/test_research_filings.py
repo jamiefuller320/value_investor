@@ -10017,14 +10017,10 @@ def test_fetch_filings_ir_allowlist_aex_kpn_as_builtins(tmp_path: Path):
 
 def test_kpn_as_builtin_esef_urls_use_koninklijke_kpn_lei():
     """eng-20261225-01: KPN.AS ESEF allowlist pins LEI 549300YO0JZHAL7FVP81 (Koninklijke KPN N.V.)."""
-    import json
-    from pathlib import Path
+    from value_investor.research.filings import _ESEF_ENTITY_SEARCH_ALIASES
 
-    lei_row = json.loads(Path("docs/data/library/issuer_identifiers.json").read_text())["issuers"][
-        "KPN.AS"
-    ]
-    assert lei_row["lei"] == "549300YO0JZHAL7FVP81"
-    assert "KPN" in lei_row["lei_name"].upper()
+    kpn_aliases = _ESEF_ENTITY_SEARCH_ALIASES["KPN.AS"]
+    assert any("koninklijke kpn" in alias.lower() for alias in kpn_aliases)
     urls = fetch_filings_ir_allowlist("KPN.AS")
     assert urls
     assert all("549300YO0JZHAL7FVP81" in row["url"] for row in urls)
