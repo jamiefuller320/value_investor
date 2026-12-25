@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 78 · Updated 2026-12-25T00:40:59.808291+00:00 · Mode: structured_verdict_update_
+_Version 79 · Updated 2026-12-25T02:44:31.096240+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: inline
-Rationale: Completed CMRG sales contracts and unchanged FY27 guidance support the screen, but H1 sales well below shipments and inventory normalising through 2027 still stop research fully confirming strong buy.
+Rationale: Concluded CMRG sales contracts and unchanged FY27 guidance support the screen, but H1 sales well below shipments and inventory normalising through 2027 still stop research fully confirming strong buy.
 RiskTags: cyclical, regulatory, governance, litigation, key_person, customer_concentration, competitive, accounting
 
 ## Weekly updates
@@ -389,3 +389,8 @@ No material change; the 24 Dec sources refetch adds no further indexed disclosur
 No new articles in the 25 Dec incremental news batch since the 24 Dec 22:27 UTC refresh.  
 The 24 Dec operational update (concluded CMRG sales talks; unchanged FY27 shipment, C1 and capex guidance; H1 ~97Mt shipments versus ~82Mt sales) remains the anchor.  
 No material change; the 25 Dec sources refetch adds no new indexed company disclosure beyond the operational update already in the pack.
+
+### 2026-12-25T02:44:31.096240+00:00
+No new articles in the 25 Dec 02:42 UTC incremental news batch since the 00:40 UTC refresh.  
+The 24 Dec operational update (concluded China Mineral Resources Group sales talks; unchanged FY27 shipment, C1 and capex guidance; H1 ~97Mt shipments versus ~82Mt sales) remains the anchor.  
+No material change; the 25 Dec sources refetch adds no new indexed company disclosure beyond that update.

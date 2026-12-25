@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 33 · Updated 2026-12-25T00:45:09.257649+00:00 · Mode: structured_verdict_update_
+_Version 34 · Updated 2026-12-25T02:47:26.451732+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.59
 Call63: outperform
-Rationale: Empty post–Christmas Eve news is neutral on the buy case; unchanged ~$19.7bn TTM FCF and no SEC filing after 24 Nov leave AI capex timing unresolved.
+Rationale: An empty news batch is neutral on the buy case; unchanged ~$19.7bn TTM FCF and no Alphabet SEC filing after 24 Nov leave AI capex returns unresolved.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -174,3 +174,8 @@ No material change to the accumulate view.
 No incremental headlines since the 24 Dec Christmas Eve pass; the news batch is empty.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).  
 No material change to the accumulate view.
+
+### 2026-12-25T02:47:26.451732+00:00
+No incremental headlines since the 00:45 UTC pass; the news batch is empty.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).  
+No material change.

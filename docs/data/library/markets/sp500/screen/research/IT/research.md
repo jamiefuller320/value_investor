@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 68 · Updated 2026-12-25T00:48:31.542398+00:00 · Mode: structured_verdict_update_
+_Version 69 · Updated 2026-12-25T02:51:09.645482+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: 25 Dec refresh adds no filings after the 7 Dec EVP 8-K; a lone Barchart “IT” headline is not Gartner-specific—research stays neutral on the strong buy versus filed Q3.
+Rationale: No filings after the 7 Dec EVP 8-K; the 25 Dec Netflix/Motley Fool hit is IT-ticker noise only—research stays neutral on the strong buy versus filed Q3.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -338,4 +338,9 @@ No material change to filed Q3 economics, guidance, or prior risk themes.
 ### 2026-12-25T00:48:31.542398+00:00
 Filings refreshed at 00:48 UTC on 25 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 25 Dec batch has one Barchart dividend headline from the “IT” ticker query; the supplied summary does not tie it to Gartner.  
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2026-12-25T02:51:09.645482+00:00
+Filings refreshed at 02:50 UTC on 25 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 02:50 news batch has one generic “IT” ticker headline (Motley Fool on Netflix)—not Gartner-specific.  
 No material change to filed Q3 economics, guidance, or prior risk themes.

@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 69 · Updated 2026-12-25T00:35:22.132191+00:00 · Mode: structured_verdict_update_
+_Version 70 · Updated 2026-12-25T02:37:13.060627+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Q3 filing cash supports value, but undisclosed split economics, Omnicare FCA appeal withdrawal and peer MA favouritism weaken conviction versus the strong-buy screen.
+Rationale: Q3 filing cash still supports value, but undisclosed split economics and peer insurer favouritism leave research only partly aligned with the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -344,3 +344,8 @@ No material change to the accumulate overlay versus the 18:50 refresh.
 Since 24 Dec 22:21 UTC the supplied news batch is empty; no new CVS headlines in the pack.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 24 Dec refresh.
+
+### 2026-12-25T02:37:13.060627+00:00
+Since 00:35 UTC, one GuruFocus piece asks whether CVS is overvalued after a reported ~1.4% rally—commentary only, not filings.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 00:35 refresh.

@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 52 · Updated 2026-12-25T01:07:36.606000+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-25T03:12:47.819931+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.55
 Call63: underperform
-Rationale: Empty 25 Dec news batch; filed 10-Q probes, S&P cut and export-signing overhang unchanged—research still weakens strong buy despite $122.7B nine-month OCF.
+Rationale: 25 Dec press is third-party demand and chip-rental colour only; filed probes, S&P cut and export-signing overhang unchanged—research still weakens strong buy despite $122.7B nine-month OCF.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -257,3 +257,8 @@ Export-control, S&P and 10-Q probe themes are unchanged; quantitative screen sig
 No material change in this pull: the 25 Dec news batch has no articles since the 24 Dec 22:48 UTC refresh.  
 No new SEC bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month OCF remains $122.7B on that filing.  
 Export-control, S&P downgrade and 10-Q probe themes are unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-25T03:12:47.819931+00:00
+Since 01:07 UTC, press repeats a reported SpaceX $250bn chip-spend plan and Huang’s chip-rental optimism—third-party commentary, not filings.  
+No new SEC bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month OCF remains $122.7B on that filing.  
+Export-control, S&P downgrade and 10-Q probe overhang unchanged; quantitative screen signal remains strong buy.
