@@ -18,6 +18,7 @@ class _LaneFinding(Protocol):
     fixed: bool
     action_taken: str | None
 
+
 LANE_OPS_WARNING: Lane = "ops_warning"
 LANE_STRATEGY_FINDING: Lane = "strategy_finding"
 

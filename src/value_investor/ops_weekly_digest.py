@@ -83,11 +83,7 @@ def finding_in_daily_email_lane(row: Any) -> bool:
         severity = str(row.get("severity") or "")
     else:
         return False
-    return (
-        severity in {"fail", "warn"}
-        and not fixed
-        and finding_lane(row) == LANE_OPS_WARNING
-    )
+    return severity in {"fail", "warn"} and not fixed and finding_lane(row) == LANE_OPS_WARNING
 
 
 def findings_weekly_digest_eligible(findings: list[Any]) -> list[dict[str, Any]]:

@@ -557,9 +557,7 @@ def build_daily_status_report(
         and not f.get("fixed")
     ]
     strategy_finding_count = sum(
-        1
-        for f in findings
-        if finding_lane(f) == LANE_STRATEGY_FINDING and not f.get("fixed")
+        1 for f in findings if finding_lane(f) == LANE_STRATEGY_FINDING and not f.get("fixed")
     )
     warn_fail_sorted = sorted(
         ops_warning_rows,
