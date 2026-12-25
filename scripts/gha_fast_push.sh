@@ -108,6 +108,11 @@ stage_listed_paths() {
   rm -f "$existing" "$missing"
 }
 
+# True when git push stderr indicates origin/main moved under us (retry with rebase).
+main_moved_under_push() {
+  grep -E -q 'fetch first|cannot lock ref|non-fast-forward|remote contains work that you do' "$1"
+}
+
 # Replay HEAD onto <onto>. Prints ok, conflict, or empty on stdout.
 # --merge runs the catalogue union drivers. Rebase progress stays on stderr
 # so the caller can capture the token.

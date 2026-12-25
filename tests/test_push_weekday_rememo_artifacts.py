@@ -35,9 +35,10 @@ def test_push_weekday_rememo_commits_latest_not_ops_status(tmp_path: Path):
     (data / "latest.json").write_text('{"research":[]}\n', encoding="utf-8")
     (research_md / "AAA.L.md").write_text("# AAA\n", encoding="utf-8")
     (work / "scripts").mkdir()
-    script_src = Path("scripts/push_weekday_rememo_artifacts.sh").read_text(encoding="utf-8")
-    (work / "scripts" / "push_weekday_rememo_artifacts.sh").write_text(script_src, encoding="utf-8")
-    os.chmod(work / "scripts" / "push_weekday_rememo_artifacts.sh", 0o755)
+    for name in ("push_weekday_rememo_artifacts.sh", "gha_fast_push.sh"):
+        script = work / "scripts" / name
+        script.write_text(Path("scripts", name).read_text(encoding="utf-8"), encoding="utf-8")
+        os.chmod(script, 0o755)
 
     _git(
         work,

@@ -1,0 +1,69 @@
+"""Unit tests for scripts/gha_fast_push.sh helpers."""
+
+from __future__ import annotations
+
+import os
+import subprocess
+from pathlib import Path
+
+
+def _bash_snippet(snippet: str) -> subprocess.CompletedProcess[str]:
+    lib = Path("scripts/gha_fast_push.sh").resolve()
+    return subprocess.run(
+        ["bash", "-c", f'source "{lib}"; {snippet}'],
+        capture_output=True,
+        text=True,
+        env={**os.environ, "RACE_RETRY_SLEEP": "0"},
+    )
+
+
+def test_main_moved_under_push_detects_fetch_first(tmp_path: Path):
+    log = tmp_path / "push.log"
+    log.write_text(
+        " ! [rejected] HEAD -> main (fetch first)\n"
+        "error: failed to push some refs\n",
+        encoding="utf-8",
+    )
+    proc = _bash_snippet(f'main_moved_under_push "{log}" && echo yes || echo no')
+    assert proc.returncode == 0
+    assert proc.stdout.strip() == "yes"
+
+
+def test_main_moved_under_push_ignores_hook_errors(tmp_path: Path):
+    log = tmp_path / "push.log"
+    log.write_text("remote: error: GH006: Protected branch hook declined\n", encoding="utf-8")
+    proc = _bash_snippet(f'main_moved_under_push "{log}" && echo yes || echo no')
+    assert proc.returncode == 0
+    assert proc.stdout.strip() == "no"
+
+
+def test_fast_push_sleep_zero_base_is_instant():
+    proc = _bash_snippet("fast_push_sleep 1 0 8")
+    assert proc.returncode == 0
+
+
+def test_try_rebase_onto_reports_empty_when_no_delta(tmp_path: Path):
+    work = tmp_path / "work"
+    work.mkdir()
+    subprocess.run(["git", "init", "-b", "main"], cwd=work, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.email", "t@example.com"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "t"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+    )
+    (work / "f.txt").write_text("a\n", encoding="utf-8")
+    subprocess.run(["git", "add", "f.txt"], cwd=work, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "seed"], cwd=work, check=True, capture_output=True)
+    onto = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=work, text=True).strip()
+    proc = _bash_snippet(
+        f'cd "{work}" && try_rebase_onto "{onto}"',
+    )
+    assert proc.returncode == 0
+    assert proc.stdout.strip() == "empty"
