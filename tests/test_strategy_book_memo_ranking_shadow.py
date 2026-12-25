@@ -24,7 +24,10 @@ from value_investor.strategy_book_memo_ranking_shadow import (
     TITLE_MISSING,
     TITLE_REFRESHED,
     TITLE_STALE,
+    TITLE_MEMO_PASS_CUT_SHORT,
     TITLE_UNREADABLE,
+    MEMO_PASS_COMPLETE,
+    MEMO_PASS_PER_RUN_CAP,
     MemoFacts,
     collect_candidates,
     compare_outcomes,
@@ -530,6 +533,100 @@ def test_observe_memo_plan_reuses_fresh_memos_and_keeps_the_raise() -> None:
     assert [row["ticker"] for row in inside["selected"]] == ["A.L", "B.L"]
     assert inside["held_for_budget"] == []
     assert inside["sampling_applied"] is False
+
+
+def test_observe_memo_per_run_cap_stops_cleanly(tmp_path: Path) -> None:
+    calls: list[str] = []
+
+    def runner(**kwargs):
+        calls.append(kwargs["ticker"])
+        return {"verdict": "accumulate", "finished_at": "2026-11-17T01:00:00+00:00", "written_paths": []}
+
+    names = [
+        {
+            "market": "ftse350",
+            "ticker": f"T{i}.L",
+            "disposition": "filled",
+            "session": "2026-11-16",
+            "memo_at": None,
+            "rank": 0,
+        }
+        for i in range(5)
+    ]
+    result = request_observe_memos(
+        names,
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 17, 1, tzinfo=UTC),
+        spent_this_week_usd=0.0,
+        full_width_over_budget=False,
+        apply=True,
+        per_run_cap=2,
+        time_budget_seconds=3600.0,
+        runner=runner,
+        budget_status=lambda: {"remaining_weekly_ops_usd": 50.0},
+        record_spend=lambda _amount: None,
+    )
+    assert result["memo_pass_status"] == MEMO_PASS_PER_RUN_CAP
+    assert result["memo_pass_attempted"] == 2
+    assert len(calls) == 2
+    skipped = [row for row in result["names"] if row.get("skip_reason") == "memo_per_run_cap"]
+    assert len(skipped) == 3
+
+
+def test_observe_memo_holdings_sort_before_other_names(tmp_path: Path, monkeypatch) -> None:
+    data = tmp_path / "docs" / "data"
+    data.mkdir(parents=True)
+    (data / "strategy_book_observe.json").write_text(
+        json.dumps(
+            {
+                "episodes": [
+                    {
+                        "column": "primary",
+                        "status": "open",
+                        "market": "ftse350",
+                        "ticker": "HOLD.L",
+                        "fill_session": "2026-11-10",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    due = [
+        {"market": "ftse350", "ticker": "ZZZ.L", "disposition": "filled", "session": "2026-11-16", "rank": 0},
+        {"market": "ftse350", "ticker": "HOLD.L", "disposition": "filled", "session": "2026-11-16", "rank": 0},
+    ]
+    plan = plan_observe_memos(
+        due,
+        now=datetime(2026, 11, 17, 1, tzinfo=UTC),
+        spent_this_week_usd=0.0,
+        full_width_over_budget=False,
+        repo_root=tmp_path,
+    )
+    assert plan["selected"][0]["ticker"] == "HOLD.L"
+
+
+def test_fresh_store_warns_when_memo_pass_cut_short_twice() -> None:
+    fresh = {
+        "generated_at": "2026-11-16T21:40:00+00:00",
+        "influences_live": False,
+        "counts": {"candidates": 1, "filled": 1, "skipped_no_slot": 0, "gate_rejected": 0, "scored": 0},
+        "markets": {},
+        "cost": {"usd_per_candidate_per_day": 0.4, "weekday_week_usd": 8.0},
+        "input_gaps": {"ranked_sources": []},
+        "readout": {"status": "awaiting_closed_outcomes", "counts_as_evidence": False},
+        "memo_run": {
+            "memo_pass_status": MEMO_PASS_PER_RUN_CAP,
+            "memo_pass_planned": 50,
+            "memo_pass_attempted": 45,
+            "cut_short_streak": 2,
+            "memo_per_run_cap": 45,
+            "memo_time_budget_seconds": 5400,
+        },
+    }
+    rows = findings_from_store(fresh, now=datetime(2026, 11, 16, 22, tzinfo=UTC))
+    cut = [row for row in rows if row["title"] == TITLE_MEMO_PASS_CUT_SHORT]
+    assert cut and cut[0]["severity"] == "warn"
 
 
 def test_observe_memo_request_records_spend_and_stays_observe_only(tmp_path: Path) -> None:

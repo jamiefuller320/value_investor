@@ -364,8 +364,15 @@ ticker order within a priority; one new memo per name per week. The shared
 `weekly_ops` headroom check still applies.
 
 ```bash
-ftse-strategy-book-memo-ranking-shadow --repo-root . --request-memos --apply
+ftse-strategy-book-memo-ranking-shadow --repo-root . --request-memos --apply \
+  --memo-time-budget-seconds 5400 --memo-per-run-cap 45
 ```
+
+The forward workflow passes those limits so the step stops cleanly before its
+105-minute GHA cap. Holdings and imminent signal-day fill closes are requested
+first (same order as the strategy-book memo job). The store records
+``memo_run.memo_pass_status`` (`complete`, ``time_budget``, or ``per_run_cap``)
+and ``cut_short_streak`` so ops-monitor can warn when passes keep ending early.
 
 A memo written after the candidate's session close is not a cite for that
 session, so it does not score it. The run records the $0.40 estimate on
@@ -431,6 +438,7 @@ The check does not walk and it does not spend.
 | Strategy book memo-ranking shadow unreadable | warn | File is not valid JSON |
 | Strategy book memo-ranking cost | info | Store is fresh. Names the full-width estimate and, when the week is above the $640 safety ceiling, sampling proposal `l694-memo-sample-v1`. `auto_fixable` false. `influences_live` stays false |
 | Strategy book memo-ranking input gaps | info | Store is fresh. Names the P1 cite rank on these candidates. `auto_fixable` false. No ingest |
+| Strategy book memo-ranking memo pass cut short | info or warn | Store is fresh but the observe memo pass stopped on the per-run cap or time budget. Warn when `cut_short_streak` is 2 or more. No rememo or ingest |
 
 ### Out of scope
 

@@ -36,6 +36,7 @@ REPORT_WARN_FAIL_LANES: dict[str, str] = {
     "Ops monitor check crashed": LANE_OPS_WARNING,
     "Data pillar stalled name trace": LANE_STRATEGY_FINDING,
     "Strategy book memo-ranking shadow stale": LANE_OPS_WARNING,
+    "Strategy book memo-ranking memo pass cut short": LANE_OPS_WARNING,
     "Two-lot retention beats full exit in replay": LANE_STRATEGY_FINDING,
     "SEC filed FCF diverges from Yahoo basis on US buy-tier": LANE_STRATEGY_FINDING,
     "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier": LANE_STRATEGY_FINDING,

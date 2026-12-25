@@ -246,6 +246,8 @@ def test_forward_job_commits_closes_before_the_ranking_shadow() -> None:
     assert prices_at < chart_commit_at < walk_at < shadow_at < final_commit_at
     shadow = forward[shadow_at : forward.index("Outcome-scored memo model shadow")]
     assert "timeout-minutes: 105" in shadow
+    assert "--memo-time-budget-seconds 5400" in shadow
+    assert "--memo-per-run-cap 45" in shadow
     assert "timeout-minutes: 135" in forward
     assert "continue-on-error: true" in shadow
     owned = forward[chart_commit_at:walk_at]
