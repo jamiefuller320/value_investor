@@ -10036,9 +10036,7 @@ def test_parked_source_hunter_kpn_as_aex_has_fetchable_ir():
     )
     body = _live_fetch_filing_body(annual_2025["url"])
     if not body:
-        pytest.skip(
-            "filings.xbrl.org body fetch unavailable (SSL / network) — retry on nightly"
-        )
+        pytest.skip("filings.xbrl.org body fetch unavailable (SSL / network) — retry on nightly")
     assert len(body) > 5000
     assert "kpn" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(annual_2025, body, ticker="KPN.AS")
