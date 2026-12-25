@@ -564,11 +564,7 @@ def plan_close_refresh(
         takes[item["market"]]["buy"] = take_buy
     remaining = max(
         0,
-        int(budget)
-        - sum(
-            len(bucket["episode"]) + len(bucket["buy"])
-            for bucket in takes.values()
-        ),
+        int(budget) - sum(len(bucket["episode"]) + len(bucket["buy"]) for bucket in takes.values()),
     )
     coverage_rank = _sector_pool_order_key(paths)
     sector_order = sorted(
@@ -635,8 +631,12 @@ def plan_close_refresh(
             "buy_tier_backlog_take": sum(
                 int(row.get("buy_tier_backlog_take") or 0) for row in planned.values()
             ),
-            "sector_pool_due": sum(int(row.get("sector_pool_due") or 0) for row in planned.values()),
-            "sector_pool_take": sum(int(row.get("sector_pool_take") or 0) for row in planned.values()),
+            "sector_pool_due": sum(
+                int(row.get("sector_pool_due") or 0) for row in planned.values()
+            ),
+            "sector_pool_take": sum(
+                int(row.get("sector_pool_take") or 0) for row in planned.values()
+            ),
         },
         "would_refresh": sum(int(row["would_refresh"]) for row in planned.values()),
         "left_alone": sum(int(row["left_alone"]) for row in planned.values()),
