@@ -12,6 +12,7 @@ from value_investor.ops_monitor import (
     collect_ops_findings,
 )
 from value_investor.strategy_book_memo_ranking_shadow import (
+    MEMO_PASS_PER_RUN_CAP,
     OBSERVE_CEILING_MEMOS,
     OBSERVE_CEILING_REVIEW_ON,
     OBSERVE_CEILING_USD,
@@ -21,13 +22,11 @@ from value_investor.strategy_book_memo_ranking_shadow import (
     RULE_ID,
     TITLE_COST,
     TITLE_GAPS,
+    TITLE_MEMO_PASS_CUT_SHORT,
     TITLE_MISSING,
     TITLE_REFRESHED,
     TITLE_STALE,
-    TITLE_MEMO_PASS_CUT_SHORT,
     TITLE_UNREADABLE,
-    MEMO_PASS_COMPLETE,
-    MEMO_PASS_PER_RUN_CAP,
     MemoFacts,
     collect_candidates,
     compare_outcomes,
