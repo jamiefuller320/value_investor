@@ -1,47 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T17:47:54.428301+00:00",
+  "updated_at": "2026-12-25T19:07:55.751486+00:00",
   "occasion_count": 500,
   "occasions": [
-    {
-      "id": "prf-20260922-010",
-      "recorded_at": "2026-09-22T18:47:06.005577+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "Merge conflict markers left in engineering_recovery.py after rebase",
-      "pr_number": 806,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "CI / validate",
-        "CI / engineering-path-guard"
-      ],
-      "notes": null,
-      "details": {}
-    },
-    {
-      "id": "prf-20260923-001",
-      "recorded_at": "2026-09-23T09:55:20.462629+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "test_run_ops_monitor_reverifies_after_health_log_repair fails: unmocked check_thin_memo_learning_gap returns live fail finding",
-      "pr_number": 809,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "CI / test (2)"
-      ],
-      "notes": "PR added check_thin_memo_learning_gap to run_ops_monitor; test needs same empty mock as sibling check_* patches",
-      "details": {}
-    },
     {
       "id": "prf-20260923-002",
       "recorded_at": "2026-09-23T09:56:15.537361+00:00",
@@ -9126,6 +9087,25 @@
       "failed_check_names": [],
       "notes": null,
       "details": {}
+    },
+    {
+      "id": "prf-20261225-003",
+      "recorded_at": "2026-12-25T19:07:47.088882+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "CI main nightly: refresh-ci-pytest-durations push race; Tesco live test fails on transport-only flakes",
+      "pr_number": 1740,
+      "branch": "cursor/nightly-refresh-and-tesco-skip-e030",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/1740",
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI main nightly"
+      ],
+      "notes": "Follow-up to #1736; git-auto-commit fetch-first; ssl handshake timeout shard 0",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -9345,17 +9325,18 @@
         ]
       },
       {
-        "failure_reason": "Merge conflict markers left in engineering_recovery.py after rebase",
-        "count": 1,
+        "failure_reason": "CI main nightly: refresh-ci-pytest-durations push race; Tesco live test fails on transport-only flakes",
+        "count": 2,
         "sources": {
-          "human_request": 1
+          "human_request": 2
         },
         "recent_prs": [
-          806
+          0,
+          1740
         ]
       },
       {
-        "failure_reason": "test_run_ops_monitor_reverifies_after_health_log_repair fails: unmocked check_thin_memo_learning_gap returns live fail finding",
+        "failure_reason": "PR mergeable=CONFLICTING against main after CI fix push",
         "count": 1,
         "sources": {
           "human_request": 1
