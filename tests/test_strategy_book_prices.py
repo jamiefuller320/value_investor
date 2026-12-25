@@ -140,3 +140,82 @@ def test_run_close_refresh_sector_pool_fetches_gate_short_session_current_chart(
 
     payload = json.loads((charts / chart_filename("PEER.IR")).read_text(encoding="utf-8"))
     assert len(payload["dates"]) > 126
+
+
+def test_plan_close_refresh_reserves_sector_pool_when_gate_reports_chart_gaps(
+    tmp_path: Path,
+) -> None:
+    """Buy-tier backlog must not starve sector-pool refill for headwind gate gaps."""
+    repo = tmp_path / "repo"
+    data = repo / "docs" / "data"
+    screen_day = date(2026, 12, 21)
+    completed = date(2026, 12, 24)
+    ftse_buy = [f"FT{i}.L" for i in range(120)]
+    _write(
+        data / "history" / f"run_{screen_day.strftime('%Y%m%d')}_120000.json",
+        {
+            "run_at": screen_day.isoformat(),
+            "reports": [{"ticker": t, "signal": "buy", "name": t} for t in ftse_buy],
+        },
+    )
+    _write(data / "latest.json", {"run_at": screen_day.isoformat(), "reports": []})
+    iseq_screen = data / "library" / "markets" / "iseq20" / "screen"
+    iseq_screen.mkdir(parents=True)
+    _write(iseq_screen / "latest_summary.json", {"run_at": screen_day.isoformat()})
+    (iseq_screen / "latest_signals.csv").write_text(
+        "ticker,name,sector,signal\n"
+        "MIO.IR,Mincon,Industrials,buy\n"
+        "IR5B.IR,ICG,Industrials,avoid\n"
+        "KRX.IR,Kingspan,Industrials,hold\n"
+        "RYA.IR,Ryanair,Industrials,buy\n",
+        encoding="utf-8",
+    )
+    _write(
+        data / "market_status.json",
+        {"markets": [{"market_id": "iseq20", "is_graduated": True}]},
+    )
+    _write(
+        data / "sector_headwind_gate.json",
+        {
+            "sectors": {
+                "iseq20:Industrials": {
+                    "market": "iseq20",
+                    "sector": "Industrials",
+                    "verdict": "insufficient_data",
+                    "members": ["MIO.IR", "IR5B.IR", "KRX.IR", "RYA.IR"],
+                    "buy_tier_members": ["MIO.IR", "RYA.IR"],
+                    "metrics": {
+                        "member_count": 4,
+                        "price_member_count": 3,
+                        "sector_return_126d_member_count": 3,
+                    },
+                    "reasons": [
+                        {
+                            "code": "INSUFFICIENT_CORE_COVERAGE",
+                            "detail": "Missing sufficient price breadth, 126d sector trend",
+                        }
+                    ],
+                }
+            }
+        },
+    )
+    charts = data / "charts"
+    charts.mkdir(parents=True)
+    for ticker in ftse_buy:
+        _short_current_chart(charts / f"{ticker}.json", last=screen_day)
+    for ticker in ("MIO.IR", "KRX.IR", "RYA.IR"):
+        _short_current_chart(charts / f"{ticker}.json", last=completed, days=200)
+    _short_current_chart(charts / "IR5B.IR.json", last=date(2026, 11, 20), days=1)
+
+    plan = plan_close_refresh(
+        repo_root=repo,
+        now=datetime(2026, 12, 25, 22, 0, tzinfo=UTC),
+        budget=100,
+    )
+    iseq = plan["markets"]["iseq20"]
+    assert iseq["sector_pool_take"] > 0
+    assert "IR5B.IR" in iseq["refresh_tickers"]
+    assert plan["budget_take"] == 100
+    sector_take_total = sum(int(row.get("sector_pool_take") or 0) for row in plan["markets"].values())
+    assert sector_take_total > 0
+    assert plan["markets"]["ftse350"]["budget_take"] < 100

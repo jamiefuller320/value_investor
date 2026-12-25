@@ -32,7 +32,10 @@ from value_investor.sector_gate_chart_members import (
     order_sector_pool_chart_refill,
     sector_pool_reports,
 )
-from value_investor.sector_headwind_gate import market_price_chart_coverage_ranks
+from value_investor.sector_headwind_gate import (
+    market_price_chart_coverage_ranks,
+    summarize_price_chart_coverage_gaps,
+)
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_rules import (
     CLOSES_STATE_NAME,
@@ -57,6 +60,9 @@ from value_investor.strategy_book_signals import (
 NAMES_PER_RUN = 500
 # Sector-pool rotation must not let one large market spend the whole post-buy cap.
 SECTOR_POOL_MAX_PER_MARKET_PER_RUN = 48
+# When the sector gate store reports price-chart coverage gaps, hold back buy-tier
+# budget so sector-pool refill still runs (buy-tier stale names can exceed NAMES_PER_RUN).
+SECTOR_POOL_GAP_RESERVE_BUDGET = 64
 SECTOR_HEADWIND_GATE_STORE = "sector_headwind_gate.json"
 # Pause between market batches. Tests pass 0.
 PAUSE_SECONDS = 1.0
@@ -128,6 +134,22 @@ def _buy_rows(history: Path, session: date) -> dict[str, dict[str, Any]]:
         if str(row.get("signal") or "").strip() in BUY_SIGNALS:
             rows[ticker] = row
     return rows
+
+
+def _sector_pool_budget_reserve(
+    gate_payload: dict[str, Any] | None,
+    pending: list[dict[str, Any]],
+) -> int:
+    """Names to reserve for sector-pool when the gate store has chart-coverage gaps."""
+    if not gate_payload or not pending:
+        return 0
+    gaps = summarize_price_chart_coverage_gaps(gate_payload)
+    if not int(gaps.get("sector_rows") or 0):
+        return 0
+    due = sum(len(item.get("sector_due") or []) for item in pending)
+    if due <= 0:
+        return 0
+    return min(SECTOR_POOL_GAP_RESERVE_BUDGET, due)
 
 
 def _sector_pool_order_key(paths: RepoPaths) -> dict[str, float]:
@@ -521,10 +543,14 @@ def plan_close_refresh(
     # A per-market pass let the first markets' sector pools spend the whole cap
     # (16 Dec 2026: sp500 and nasdaq100 buy-tier budget_take 0).
     takes: dict[str, dict[str, list[str]]] = {}
+    sector_reserve = min(_sector_pool_budget_reserve(gate_payload, pending), remaining)
+    buy_budget = max(0, remaining - sector_reserve)
+    remaining_buy = buy_budget
     for item in pending:
-        take_buy = item["buy_due"][:remaining]
-        remaining -= len(take_buy)
+        take_buy = item["buy_due"][:remaining_buy]
+        remaining_buy -= len(take_buy)
         takes[item["market"]] = {"buy": take_buy, "sector": []}
+    remaining = max(0, int(budget) - sum(len(bucket["buy"]) for bucket in takes.values()))
     coverage_rank = _sector_pool_order_key(paths)
     sector_order = sorted(
         pending,
