@@ -6202,8 +6202,15 @@ def draft_ops_engineering_tasks(
     max_tasks: int = 3,
 ) -> list[str]:
     """Queue ops-area engineering tasks for findings that need a supervised PR."""
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+
     actionable = [
-        row for row in findings if row.severity == "fail" and not row.fixed and not row.auto_fixable
+        row
+        for row in findings
+        if row.severity == "fail"
+        and not row.fixed
+        and not row.auto_fixable
+        and finding_lane(row) == LANE_OPS_WARNING
     ]
     if not actionable:
         return []
@@ -6607,10 +6614,13 @@ def apply_auto_fixes(
 
 
 def _overall_status(findings: list[OpsFinding]) -> str:
-    """Grade from unfixed findings only — healed rows do not keep the report red."""
-    if any(row.severity == "fail" and not row.fixed for row in findings):
+    """Grade from unfixed ops_warning rows only — strategy findings do not redden overall."""
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+
+    ops_rows = [row for row in findings if finding_lane(row) == LANE_OPS_WARNING]
+    if any(row.severity == "fail" and not row.fixed for row in ops_rows):
         return "fail"
-    if any(row.severity in {"fail", "warn"} and not row.fixed for row in findings):
+    if any(row.severity in {"fail", "warn"} and not row.fixed for row in ops_rows):
         return "warn"
     return "ok"
 
@@ -7582,10 +7592,13 @@ def run_ops_monitor(
     drafted_ids: list[str] = []
     if draft_tasks and apply_fixes:
         # Do not mint ops tasks for findings that are still expected to clear today.
+        from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+
         draftable = [
             row
             for row in findings
             if not row.fixed
+            and finding_lane(row) == LANE_OPS_WARNING
             and finding_email_defer_reason(row, workflow_checks=workflow_checks) is None
         ]
         drafted_ids = draft_ops_engineering_tasks(draftable, tasks_path=tasks_path)

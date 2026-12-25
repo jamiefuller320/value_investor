@@ -1149,6 +1149,12 @@ roll into one family finding listing markets. Overnight auto-review thresholds a
 the daily hub status strip count **`ops_warning`** warn/fail only; strategy findings
 appear as a collapsed **Learning signals** count.
 
+**Fail-safe:** unregistered titles with `warn` or `fail` default to `ops_warning`
+(surfaced on daily email) unless the category is `backtest`, `paper`, or `observe`.
+`info` rows keep the category default. Checks may set `lane=` explicitly; registry
+application does not overwrite an explicit lane. **`overall`**, engineering drafting,
+and dispatch gates use **`ops_warning`** unfixed rows only.
+
 **Maintain the registry** when adding a check with a new stable `title`:
 
 1. Prefer an explicit `lane=` at `OpsFinding(...)` if the title is unique.

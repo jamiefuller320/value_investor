@@ -23,6 +23,9 @@ LANE_STRATEGY_FINDING: Lane = "strategy_finding"
 
 CLOSES_SHORT_TITLE = "Strategy book closes short of session"
 
+# Unregistered warn/fail defaults to ops_warning except in these categories (fail-safe).
+_STRATEGY_ONLY_CATEGORIES = frozenset({"backtest", "paper", "observe"})
+
 # Default lane when a title is not in OPS_FINDING_LANE_REGISTRY (category wins).
 CATEGORY_DEFAULT_LANE: dict[str, Lane] = {
     "workflows": LANE_OPS_WARNING,
@@ -77,6 +80,12 @@ OPS_FINDING_LANE_REGISTRY: dict[str, Lane] = {
     "Sector headwind gate coverage gap": LANE_STRATEGY_FINDING,
     "Deferred idea triggers met": LANE_STRATEGY_FINDING,
     "Deferred idea triggers name frozen books": LANE_STRATEGY_FINDING,
+    "Vendor per-share rows on latest fiscal year (observe)": LANE_STRATEGY_FINDING,
+    "Gate fields missing on newly reported fiscal year (holdings / buy tier)": LANE_STRATEGY_FINDING,
+    "Annual EPS missing on latest fiscal year (holdings / buy tier)": LANE_STRATEGY_FINDING,
+    "Data pillar stalled name trace": LANE_STRATEGY_FINDING,
+    "SEC filed FCF diverges from Yahoo basis on US buy-tier": LANE_STRATEGY_FINDING,
+    "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier": LANE_STRATEGY_FINDING,
     CLOSES_SHORT_TITLE: LANE_STRATEGY_FINDING,
     # --- research operational (job / data path) ---
     "Sector headwind gate price chart coverage gap": LANE_OPS_WARNING,
@@ -112,7 +121,7 @@ def lane_registry_for_status() -> dict[str, Any]:
     }
 
 
-def resolve_lane(*, title: str, category: str) -> Lane:
+def resolve_lane(*, title: str, category: str, severity: str = "info") -> Lane:
     exact = OPS_FINDING_LANE_REGISTRY.get(title)
     if exact:
         return exact
@@ -120,6 +129,11 @@ def resolve_lane(*, title: str, category: str) -> Lane:
     for prefix, lane in _TITLE_PREFIX_LANE:
         if lowered.startswith(prefix.lower()):
             return lane
+    sev = str(severity or "info").lower()
+    if sev in {"warn", "fail"}:
+        if category in _STRATEGY_ONLY_CATEGORIES:
+            return CATEGORY_DEFAULT_LANE.get(category, LANE_STRATEGY_FINDING)
+        return LANE_OPS_WARNING
     return CATEGORY_DEFAULT_LANE.get(category, LANE_STRATEGY_FINDING)
 
 
@@ -130,16 +144,24 @@ def finding_lane(row: _LaneFinding | dict[str, Any]) -> Lane:
             return lane  # type: ignore[return-value]
         title = str(row.get("title") or "")
         category = str(row.get("category") or "")
+        severity = str(row.get("severity") or "info")
     else:
         if row.lane in (LANE_OPS_WARNING, LANE_STRATEGY_FINDING):
             return row.lane  # type: ignore[return-value]
         title = row.title
         category = row.category
-    return resolve_lane(title=title, category=category)
+        severity = row.severity
+    return resolve_lane(title=title, category=category, severity=severity)
 
 
 def apply_lane_to_finding(finding: _LaneFinding) -> None:
-    finding.lane = resolve_lane(title=finding.title, category=finding.category)
+    if finding.lane in (LANE_OPS_WARNING, LANE_STRATEGY_FINDING):
+        return
+    finding.lane = resolve_lane(
+        title=finding.title,
+        category=finding.category,
+        severity=finding.severity,
+    )
 
 
 def rollup_closes_short_findings(findings: list[Any]) -> list[Any]:
@@ -177,7 +199,7 @@ def rollup_closes_short_findings(findings: list[Any]) -> list[Any]:
         title=CLOSES_SHORT_TITLE,
         summary=merged_summary,
         auto_fixable=False,
-        fixed=any(row.fixed for row in short_rows),
+        fixed=all(row.fixed for row in short_rows),
         action_taken=short_rows[0].action_taken if short_rows else None,
     )
     return others + [merged]
@@ -195,6 +217,7 @@ def legacy_infer_lane(finding: dict[str, Any]) -> Lane:
     return resolve_lane(
         title=str(finding.get("title") or ""),
         category=str(finding.get("category") or ""),
+        severity=str(finding.get("severity") or "info"),
     )
 
 
