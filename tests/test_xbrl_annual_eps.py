@@ -487,6 +487,23 @@ def test_resolve_rejects_entity_with_unrelated_name():
     assert xe.resolve_xbrl_lei("HBR.L", "Harbour Energy plc", client, gleif_search=False) is None
 
 
+def test_get_json_retries_transient_timeout():
+    calls: list[str] = []
+
+    def flaky(url, *, headers=None, timeout=30):
+        calls.append(url)
+        if len(calls) < 2:
+            raise TimeoutError("slow")
+        return json.dumps({"data": []}).encode()
+
+    client = xe.XbrlClient(http_get=flaky, sleep_s=0)
+    assert client.get_json("https://filings.xbrl.org/api/entities/X/filings", timeout=10) == {
+        "data": []
+    }
+    assert len(calls) == 2
+    assert not client.errors
+
+
 def test_list_filings_fail_soft_keeps_previous_extract(tmp_path: Path):
     sources = tmp_path / "HBR.L" / "sources"
     _write_financials(sources, _financials({"2025": {"Total Revenue": 1.0}}))
@@ -710,7 +727,8 @@ def test_run_respects_ticker_budget(tmp_path: Path):
 def test_live_tesco_filings_list_and_extract():
     client = xe.XbrlClient()
     filings = client.list_filings(TSCO_LEI)
-    assert filings and filings[0]["period_end"] >= "2026-02-28"
+    assert filings, f"list_filings returned nothing; errors={client.errors!r}"
+    assert filings[0]["period_end"] >= "2026-02-28"
     payload = client.filing_json(filings[0]["json_url"])
     years = xe.extract_annual_facts(payload or {})
     assert years["2026"]["basic_eps"] == pytest.approx(0.275)
