@@ -355,3 +355,110 @@ def test_p1_roundtrip_producer_overlay_slim_and_agree_veto(tmp_path: Path):
     assert card.influences_live is False
     assert card.observe_only is True
     assert card.shadow_verdict == "agree"
+
+
+def test_gap_fill_retry_uk_primary_body_refresh_after_ir_allowlist_only() -> None:
+    """eng-20261225-02 / 5fb2c7a3f7da0571: IR-only prepare must still run UK primary on gap-closure."""
+    from value_investor.research.overlay_refresh import _gap_fill_retry_uk_primary_body_refresh
+
+    assert _gap_fill_retry_uk_primary_body_refresh(
+        {
+            "ch_refetch": {},
+            "body_refetch": {
+                "fetched": 1,
+                "note": "refetch_ir_allowlist_filing_bodies",
+            },
+        }
+    )
+    assert not _gap_fill_retry_uk_primary_body_refresh(
+        {
+            "ch_refetch": {},
+            "body_refetch": {
+                "fetched": 4,
+                "note": "refetch_uk_primary_filing_bodies",
+            },
+        }
+    )
+    assert not _gap_fill_retry_uk_primary_body_refresh(
+        {
+            "ch_refetch": {},
+            "body_refetch": {"fetched": 2},
+        }
+    )
+
+
+def test_gap_fill_ftse_prepare_retries_uk_primary_after_ir_only(tmp_path: Path) -> None:
+    """eng-20261225-02: FTSE buy-tier gap-fill deepens after thin IR prepare (FGP.L)."""
+    import importlib
+    from unittest.mock import patch
+
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_uk_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
+    importlib.reload(gap_fill_sources)
+    install_gap_fill_uk_filing_bodies_refresh_hook()
+
+    patches = (
+        patch(
+            "value_investor.research.gap_fill_sources.fetch_alternate_gap_fill_news",
+            return_value=[],
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.fetch_filings_ir_allowlist",
+            return_value=[{"url": "https://www.firstgroupplc.com/investors/results/2025.pdf"}],
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_ir_allowlist_filing_bodies",
+            return_value={
+                "fetched": 1,
+                "note": "refetch_ir_allowlist_filing_bodies",
+            },
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_uk_primary_filing_bodies",
+            return_value={"fetched": 0, "companies_house": {}},
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_missing_filing_bodies",
+            return_value={"fetched": 0, "with_body_after": 0},
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.attach_screen_run_manifest",
+            return_value={"attached": False},
+        ),
+        patch(
+            "value_investor.research.filings.refetch_uk_primary_filing_bodies",
+            return_value={
+                "fetched": 2,
+                "with_body_after": 5,
+                "note": "refetch_uk_primary_filing_bodies",
+            },
+        ),
+        patch(
+            "value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics",
+            return_value={"updated": True, "ticker": "FGP.L"},
+        ),
+        patch(
+            "value_investor.research.filings.reconcile_filings_index_body_flags",
+            return_value={"reconciled": 1},
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="FGP.L",
+            company_name="FirstGroup plc",
+            sources_dir=tmp_path,
+            open_questions=["statutory annual report bodies"],
+            market="ftse350",
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    assert pack["uk_primary_body_refresh"]["fetched"] == 2
+    assert pack["body_refetch"]["fetched"] == 2

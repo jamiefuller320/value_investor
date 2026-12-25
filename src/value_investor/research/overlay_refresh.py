@@ -70,10 +70,25 @@ def _gap_fill_euro_filing_bodies_eligible(market: str | None, ticker: str) -> bo
 
 
 def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
-    """True when gap-closure should deepen UK bodies after a thin ``prepare`` pass."""
+    """True when gap-closure should deepen UK bodies after a thin ``prepare`` pass.
+
+    ``prepare_gap_fill_source_pack`` runs UK primary then IR allowlist; a partial IR
+    fetch overwrites ``body_refetch`` and must not skip the gap-closure UK ladder.
+    Finding family ``5fb2c7a3f7da0571`` (FTSE decision-input utilization: BTRW.L, FGP.L,
+    IAG.L, KIE.L, LRE.L).
+    """
+    body = dict(payload.get("body_refetch") or {})
+    note = str(body.get("note") or "")
+    if "refetch_uk_primary_filing_bodies" in note:
+        return False
+    uk = dict(payload.get("uk_primary_body_refresh") or {})
+    if "refetch_uk_primary_filing_bodies" in str(uk.get("note") or ""):
+        return False
     if "ch_refetch" not in payload:
         return True
-    return int((payload.get("body_refetch") or {}).get("fetched") or 0) <= 0
+    if int(body.get("fetched") or 0) <= 0:
+        return True
+    return note == "refetch_ir_allowlist_filing_bodies"
 
 
 _DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
