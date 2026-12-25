@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-24T15:23:00.323027+00:00
+Track: `buy_tier_level` · updated 2026-12-25T15:22:46.643412+00:00
 
 ## Portfolio loser feedback
 
@@ -209,13 +209,10 @@ Track: `buy_tier_level` · updated 2026-12-24T15:23:00.323027+00:00
 - data_quality 0.90
 - conviction 59%
 
-### VLO — intact / hold_tolerate (-10.6%)
-- price drawdown alone does not invalidate value thesis
+### VLO — weakening / watch_review (-10.6%)
+- timing=wait while underwater
 - still buy
 - research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 50%
 
 ### ACN — intact / hold_tolerate (-10.3%)
 - price drawdown alone does not invalidate value thesis
