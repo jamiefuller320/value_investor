@@ -64,7 +64,10 @@ def user_agent_for_url(url: str | None) -> str:
     """User-Agent for a filing URL; some hosts block the ingest bot label only."""
     parsed = urllib.parse.urlparse(str(url or "").strip())
     host = (parsed.hostname or "").lower()
-    if any(host == suffix or host.endswith(f".{suffix}") for suffix in _BROWSER_USER_AGENT_HOST_SUFFIXES):
+    if any(
+        host == suffix or host.endswith(f".{suffix}")
+        for suffix in _BROWSER_USER_AGENT_HOST_SUFFIXES
+    ):
         return _BROWSER_USER_AGENT
     return USER_AGENT
 
@@ -86,6 +89,8 @@ def fetch_shell_blocks_body(raw: bytes, url: str | None) -> bool:
         "request forbidden by administrative rules",
     )
     return any(needle in head for needle in needles)
+
+
 FILINGS_LOOKBACK_DAYS = 800  # ~2.2 years — cover annual + several interims
 # When lookback drops every official ESEF package (aggregator lag), keep this
 # many latest distinct period-ends so identity still yields a current annual.

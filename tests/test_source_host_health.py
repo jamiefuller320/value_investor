@@ -208,7 +208,7 @@ def test_user_agent_for_emarketstorage_is_browser_like() -> None:
 
 
 def test_fetch_shell_blocks_body_detects_auth_portal_html() -> None:
-    html = b"<!DOCTYPE html><title trspan=\"authPortal\">Authentication portal</title>"
+    html = b'<!DOCTYPE html><title trspan="authPortal">Authentication portal</title>'
     assert filings.fetch_shell_blocks_body(html, EMARKET)
     assert not filings.fetch_shell_blocks_body(b"%PDF-1.4", EMARKET)
 

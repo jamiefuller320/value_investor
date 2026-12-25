@@ -10036,9 +10036,7 @@ def test_parked_source_hunter_kpn_as_aex_has_fetchable_ir():
     assert "KPN.AS" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("KPN.AS")
     annual_2025 = next(
-        row
-        for row in rows
-        if row["period"] == "annual" and "2025-12-31" in row["url"]
+        row for row in rows if row["period"] == "annual" and "2025-12-31" in row["url"]
     )
     body = fetch_filing_body(annual_2025["url"])
     assert body and len(body) > 5000
