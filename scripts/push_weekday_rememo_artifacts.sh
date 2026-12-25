@@ -36,11 +36,7 @@ restore_usage_shards() {
 }
 
 git_clean_state() {
-  git merge --abort 2>/dev/null || true
-  git rebase --abort 2>/dev/null || true
-  if [ -n "$(git diff --name-only --diff-filter=U 2>/dev/null || true)" ]; then
-    git reset --hard HEAD
-  fi
+  discard_unstashed_worktree
 }
 
 stage_rememo_artifacts() {

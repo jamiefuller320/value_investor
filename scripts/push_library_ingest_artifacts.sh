@@ -50,11 +50,7 @@ restore_usage_shards() {
 }
 
 git_clean_state() {
-  git merge --abort 2>/dev/null || true
-  git rebase --abort 2>/dev/null || true
-  if [ -n "$(git diff --name-only --diff-filter=U 2>/dev/null || true)" ]; then
-    git reset --hard HEAD
-  fi
+  discard_unstashed_worktree
 }
 
 path_is_allowed() {
@@ -207,8 +203,8 @@ if git diff --cached --quiet && [ -z "$(git status --porcelain -- "${LIBRARY_ING
 fi
 
 collect_dirty_artifact_paths > "$DIRTY_LIST"
-# Stash the whole docs/data tree so leftover dirty files (ops_status, …)
-# cannot fail `checkout -B main origin/main`. Restore is allowlisted + dirty-only.
+# Stash the whole docs/data tree (legacy belt-and-braces). overlay_and_commit
+# also calls discard_unstashed_worktree before checkout. Restore is allowlisted + dirty-only.
 git stash push -u -m "$STASH_LABEL" -- docs/data/
 register_catalogue_merge_drivers
 

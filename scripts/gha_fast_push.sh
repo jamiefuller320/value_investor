@@ -113,6 +113,15 @@ main_moved_under_push() {
   grep -E -q 'fetch first|cannot lock ref|non-fast-forward|remote contains work that you do' "$1"
 }
 
+# Drop unstashed changes before syncing to origin/main. Partial stashes leave
+# dirty ops_status / automation.json on the tree; checkout -B would abort without this.
+discard_unstashed_worktree() {
+  git merge --abort 2>/dev/null || true
+  git rebase --abort 2>/dev/null || true
+  git reset --hard HEAD
+  git clean -fd -- docs/data/ docs/research/ 2>/dev/null || true
+}
+
 # Replay HEAD onto <onto>. Prints ok, conflict, or empty on stdout.
 # --merge runs the catalogue union drivers. Rebase progress stays on stderr
 # so the caller can capture the token.

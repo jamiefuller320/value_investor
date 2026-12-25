@@ -42,6 +42,43 @@ def test_fast_push_sleep_zero_base_is_instant():
     assert proc.returncode == 0
 
 
+def test_discard_unstashed_worktree_clears_leftover_dirty(tmp_path: Path):
+    work = tmp_path / "work"
+    work.mkdir()
+    subprocess.run(["git", "init", "-b", "main"], cwd=work, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.email", "t@example.com"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "t"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+    )
+    data = work / "docs" / "data"
+    data.mkdir(parents=True)
+    (data / "ops_status.json").write_text('{"run_at":"committed"}\n', encoding="utf-8")
+    subprocess.run(["git", "add", "docs/data/ops_status.json"], cwd=work, check=True)
+    subprocess.run(["git", "commit", "-m", "seed"], cwd=work, check=True, capture_output=True)
+    (data / "ops_status.json").write_text('{"run_at":"dirty"}\n', encoding="utf-8")
+    (data / "automation.json").write_text("{}\n", encoding="utf-8")
+    proc = _bash_snippet(f'cd "{work}" && discard_unstashed_worktree')
+    assert proc.returncode == 0
+    status = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert status.stdout.strip() == ""
+    assert (data / "ops_status.json").read_text(encoding="utf-8") == '{"run_at":"committed"}\n'
+    assert not (data / "automation.json").exists()
+
+
 def test_try_rebase_onto_reports_empty_when_no_delta(tmp_path: Path):
     work = tmp_path / "work"
     work.mkdir()
