@@ -32,7 +32,10 @@ from value_investor.sector_gate_chart_members import (
     order_sector_pool_chart_refill,
     sector_pool_reports,
 )
-from value_investor.sector_headwind_gate import market_price_chart_coverage_ranks
+from value_investor.sector_headwind_gate import (
+    market_price_chart_coverage_ranks,
+    summarize_price_chart_coverage_gaps,
+)
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_rules import (
     CLOSES_STATE_NAME,
@@ -57,6 +60,9 @@ from value_investor.strategy_book_signals import (
 NAMES_PER_RUN = 500
 # Sector-pool rotation must not let one large market spend the whole post-buy cap.
 SECTOR_POOL_MAX_PER_MARKET_PER_RUN = 48
+# When the sector gate store reports price-chart coverage gaps, hold back buy-tier
+# budget so sector-pool refill still runs (buy-tier stale names can exceed NAMES_PER_RUN).
+SECTOR_POOL_GAP_RESERVE_BUDGET = 64
 SECTOR_HEADWIND_GATE_STORE = "sector_headwind_gate.json"
 # Pause between market batches. Tests pass 0.
 PAUSE_SECONDS = 1.0
@@ -128,6 +134,22 @@ def _buy_rows(history: Path, session: date) -> dict[str, dict[str, Any]]:
         if str(row.get("signal") or "").strip() in BUY_SIGNALS:
             rows[ticker] = row
     return rows
+
+
+def _sector_pool_budget_reserve(
+    gate_payload: dict[str, Any] | None,
+    pending: list[dict[str, Any]],
+) -> int:
+    """Names to reserve for sector-pool when the gate store has chart-coverage gaps."""
+    if not gate_payload or not pending:
+        return 0
+    gaps = summarize_price_chart_coverage_gaps(gate_payload)
+    if not int(gaps.get("sector_rows") or 0):
+        return 0
+    due = sum(len(item.get("sector_due") or []) for item in pending)
+    if due <= 0:
+        return 0
+    return min(SECTOR_POOL_GAP_RESERVE_BUDGET, due)
 
 
 def _sector_pool_order_key(paths: RepoPaths) -> dict[str, float]:
@@ -497,6 +519,9 @@ def plan_close_refresh(
         )
         cursor = _sector_gate_refill_cursor(paths, market) if sector_due else 0
         rotated = sector_due[cursor:] + sector_due[:cursor] if sector_due else []
+        episode_set = extras.get(market) or set()
+        episode_due = [ticker for ticker in buy_due if ticker in episode_set]
+        buy_tier_due = [ticker for ticker in buy_due if ticker not in episode_set]
         pending.append(
             {
                 "market": market,
@@ -506,6 +531,8 @@ def plan_close_refresh(
                 "wanted": wanted,
                 "closed_at": closed_at,
                 "buy_due": buy_due,
+                "episode_due": episode_due,
+                "buy_tier_due": buy_tier_due,
                 "current": current,
                 "behind_session": behind_session,
                 "partial": partial,
@@ -517,14 +544,28 @@ def plan_close_refresh(
             }
         )
 
-    # Buy-tier and open-episode names across every market, then sector refill.
+    # Open-episode and immature held primary names, then sector-pool reserve when
+    # the gate store has chart gaps, then buy-tier backlog, then sector takes.
     # A per-market pass let the first markets' sector pools spend the whole cap
     # (16 Dec 2026: sp500 and nasdaq100 buy-tier budget_take 0).
-    takes: dict[str, dict[str, list[str]]] = {}
+    takes: dict[str, dict[str, list[str]]] = {
+        item["market"]: {"episode": [], "buy": [], "sector": []} for item in pending
+    }
     for item in pending:
-        take_buy = item["buy_due"][:remaining]
-        remaining -= len(take_buy)
-        takes[item["market"]] = {"buy": take_buy, "sector": []}
+        take_episode = item["episode_due"][:remaining]
+        remaining -= len(take_episode)
+        takes[item["market"]]["episode"] = take_episode
+    sector_reserve = min(_sector_pool_budget_reserve(gate_payload, pending), remaining)
+    buy_budget = max(0, remaining - sector_reserve)
+    remaining_buy = buy_budget
+    for item in pending:
+        take_buy = item["buy_tier_due"][:remaining_buy]
+        remaining_buy -= len(take_buy)
+        takes[item["market"]]["buy"] = take_buy
+    remaining = max(
+        0,
+        int(budget) - sum(len(bucket["episode"]) + len(bucket["buy"]) for bucket in takes.values()),
+    )
     coverage_rank = _sector_pool_order_key(paths)
     sector_order = sorted(
         pending,
@@ -539,9 +580,10 @@ def plan_close_refresh(
 
     for item in pending:
         market = item["market"]
+        take_episode = takes[market]["episode"]
         take_buy = takes[market]["buy"]
         take_sector = takes[market]["sector"]
-        take = [*take_buy, *take_sector]
+        take = [*take_episode, *take_buy, *take_sector]
         report_lookup = sector_pool_reports(item["pool_rows"], buy_reports=item["rows"])
         buy_count = len(item["rows"])
         behind_session = item["behind_session"]
@@ -553,6 +595,10 @@ def plan_close_refresh(
             "closes_through": item["completed"].isoformat(),
             "prior_session": item["prior"].isoformat(),
             "buy_tier": buy_count,
+            "episode_due": len(item["episode_due"]),
+            "episode_take": len(take_episode),
+            "buy_tier_backlog_due": len(item["buy_tier_due"]),
+            "buy_tier_backlog_take": len(take_buy),
             "sector_pool": len(sector_only),
             "sector_pool_due": len(sector_due),
             "sector_pool_take": len(take_sector),
@@ -576,6 +622,22 @@ def plan_close_refresh(
         "budget": int(budget),
         "markets": planned,
         "errors": errors,
+        "session_due": {
+            "episode_due": sum(int(row.get("episode_due") or 0) for row in planned.values()),
+            "episode_take": sum(int(row.get("episode_take") or 0) for row in planned.values()),
+            "buy_tier_backlog_due": sum(
+                int(row.get("buy_tier_backlog_due") or 0) for row in planned.values()
+            ),
+            "buy_tier_backlog_take": sum(
+                int(row.get("buy_tier_backlog_take") or 0) for row in planned.values()
+            ),
+            "sector_pool_due": sum(
+                int(row.get("sector_pool_due") or 0) for row in planned.values()
+            ),
+            "sector_pool_take": sum(
+                int(row.get("sector_pool_take") or 0) for row in planned.values()
+            ),
+        },
         "would_refresh": sum(int(row["would_refresh"]) for row in planned.values()),
         "left_alone": sum(int(row["left_alone"]) for row in planned.values()),
         "budget_take": sum(int(row["budget_take"]) for row in planned.values()),
