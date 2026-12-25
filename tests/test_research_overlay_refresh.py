@@ -648,6 +648,138 @@ def test_gap_fill_euro_depth_skips_refetch_when_prepare_already_fetched_bodies(
     assert pack["body_refetch"]["fetched"] == 4
 
 
+def test_gap_fill_retry_euro_primary_body_refresh_after_ir_allowlist_only() -> None:
+    """eng-20261225-01: IR-only prepare must still run euro primary on gap-closure."""
+    from value_investor.research.overlay_refresh import _gap_fill_retry_euro_primary_body_refresh
+
+    assert _gap_fill_retry_euro_primary_body_refresh(
+        {
+            "body_refetch": {
+                "fetched": 1,
+                "note": "refetch_ir_allowlist_filing_bodies",
+            }
+        }
+    )
+    assert not _gap_fill_retry_euro_primary_body_refresh(
+        {
+            "body_refetch": {
+                "fetched": 4,
+                "note": "refetch_missing_filing_bodies",
+            }
+        }
+    )
+    assert not _gap_fill_retry_euro_primary_body_refresh(
+        {
+            "body_refetch": {
+                "fetched": 3,
+                "note": "refetch_euro_filings_primary_bodies",
+            }
+        }
+    )
+
+
+@patch("value_investor.research.filings.reconcile_filings_index_body_flags")
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.filings.refetch_euro_filings_primary_bodies")
+def test_gap_fill_dax_prepare_retries_euro_primary_after_ir_only(
+    mock_euro: object,
+    mock_yahoo: object,
+    mock_reconcile: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261225-01 / ec5ef90c826457a0: dax gap-fill deepens after thin IR prepare (DTE.DE)."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_euro_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_euro_filing_bodies_refresh_hook()
+    mock_euro.return_value = {  # type: ignore[attr-defined]
+        "fetched": 3,
+        "with_body_after": 4,
+        "note": "refetch_euro_filings_primary_bodies",
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "DTE.DE"}  # type: ignore[attr-defined]
+    mock_reconcile.return_value = {"reconciled": 1}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches()
+    patches = stubs + (
+        patch(
+            "value_investor.research.gap_fill_sources.fetch_filings_ir_allowlist",
+            return_value=[{"url": "https://report.telekom.com/annual-report-2025/x.pdf"}],
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_ir_allowlist_filing_bodies",
+            return_value={
+                "fetched": 1,
+                "note": "refetch_ir_allowlist_filing_bodies",
+            },
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="DTE.DE",
+            company_name="Deutsche Telekom AG",
+            sources_dir=tmp_path,
+            open_questions=["annual statutory filing bodies"],
+            market="dax",
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    mock_euro.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["euro_primary_body_refresh"]["fetched"] == 3
+    assert pack["body_refetch"]["fetched"] == 3
+
+
+def test_committed_dir_library_context_parses_shard_path() -> None:
+    from value_investor.research.overlay_refresh import _committed_dir_library_context
+
+    root, market = _committed_dir_library_context(
+        Path("docs/data/library/markets/cac40/screen/research")
+    )
+    assert market == "cac40"
+    assert root is not None and root.name == "library"
+
+
+def test_load_research_documents_unions_sibling_library_home_memo(tmp_path: Path) -> None:
+    """eng-20261225-01: cac40 overlay refresh must see euro_stoxx50 memo home (TTE.PA)."""
+    from value_investor.research.document import ResearchDocument
+    from value_investor.research.overlay_refresh import _load_research_documents
+
+    library = tmp_path / "docs" / "data" / "library"
+    home = library / "markets" / "euro_stoxx50" / "screen" / "research" / "TTE.PA"
+    home.mkdir(parents=True)
+    write_json(
+        home / "research.json",
+        ResearchDocument(
+            ticker="TTE.PA",
+            name="TotalEnergies SE",
+            signal="strong_buy",
+            version=2,
+            created_at="2026-12-01T00:00:00+00:00",
+            updated_at="2026-12-20T00:00:00+00:00",
+            mode="structured_verdict_update",
+            research_verdict="accumulate",
+            research_risk_level="medium",
+            research_confidence=0.7,
+        ).to_dict(),
+        compact=True,
+    )
+    committed = library / "markets" / "cac40" / "screen" / "research"
+    committed.mkdir(parents=True)
+    docs = _load_research_documents(
+        tmp_path / "output",
+        {"reports": [{"ticker": "TTE.PA", "signal": "strong_buy"}]},
+        committed_dir=committed,
+    )
+    assert len(docs) == 1
+    assert docs[0].research_verdict == "accumulate"
+
+
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.overlay_refresh._refetch_asx_exchange_filing_bodies")
 def test_gap_fill_asx_prepare_retries_announcement_bodies_when_prepare_thin(

@@ -274,6 +274,51 @@ def _gap_fill_retry_us_exchange_body_refresh(payload: dict[str, Any]) -> bool:
     return True
 
 
+def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
+    """True when gap-closure should run ``refetch_euro_filings_primary_bodies`` after ``prepare``.
+
+    ``prepare_gap_fill_source_pack`` often stops after IR allowlist or a thin missing-body
+    pass. Graduated euro library shards (atx, cac40, dax) still need the primary euro ladder
+    on gap-closure batching. Finding family ``ec5ef90c826457a0`` (Data pillar stalled name
+    trace: DTE.DE, TTE.PA, VOE.VI).
+    """
+    body = dict(payload.get("body_refetch") or {})
+    note = str(body.get("note") or "")
+    if "refetch_euro_filings_primary_bodies" in note:
+        return False
+    euro = dict(payload.get("euro_primary_body_refresh") or {})
+    if "refetch_euro_filings_primary_bodies" in str(euro.get("note") or ""):
+        return False
+    if int(body.get("fetched") or 0) <= 0:
+        return True
+    # IR-only prepare must not block the deeper euro primary refetch (e.g. DTE.DE).
+    return note == "refetch_ir_allowlist_filing_bodies"
+
+
+def _committed_dir_library_context(
+    committed_dir: Path | None,
+) -> tuple[Path | None, str | None]:
+    """Return ``(library_root, market_id)`` when ``committed_dir`` is a library shard research tree."""
+    if committed_dir is None:
+        return None, None
+    resolved = Path(committed_dir).resolve()
+    parts = resolved.parts
+    if "markets" not in parts or "library" not in parts:
+        return None, None
+    try:
+        lib_idx = parts.index("library")
+        markets_idx = parts.index("markets")
+    except ValueError:
+        return None, None
+    if markets_idx != lib_idx + 1 or markets_idx + 3 >= len(parts):
+        return None, None
+    if parts[markets_idx + 2] != "screen":
+        return None, None
+    market_id = parts[markets_idx + 1]
+    library_root = Path(*parts[: lib_idx + 1])
+    return library_root, market_id
+
+
 def _company_report_from_dict(data: dict[str, Any]) -> CompanyReport:
     """Rebuild a report from a published bundle row without dropping overlay fields."""
     return CompanyReport.from_dict(data)
@@ -324,10 +369,13 @@ def _load_research_documents(
     *,
     committed_dir: Path | None = None,
 ) -> list[ResearchDocument]:
+    library_root, market_id = _committed_dir_library_context(committed_dir)
     return resolve_research_documents(
         output_dir=output_dir,
         bundle=bundle,
         committed_dir=committed_dir,
+        library_root=library_root,
+        market_id=market_id,
     )
 
 
@@ -1132,11 +1180,12 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
         euro_refresh: dict[str, Any] | None = None
         try:
             from value_investor.research.filings import (
+                reconcile_filings_index_body_flags,
                 refetch_euro_filings_primary_bodies,
                 refresh_sources_yahoo_cashflow_metrics,
             )
 
-            if _gap_fill_retry_uk_primary_body_refresh(payload):
+            if _gap_fill_retry_euro_primary_body_refresh(payload):
                 euro_refresh = refetch_euro_filings_primary_bodies(
                     filings_dir,
                     ticker=ticker,
@@ -1149,6 +1198,11 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
                 )
                 euro_refresh.setdefault("ticker", ticker)
                 euro_refresh.setdefault("note", "refetch_euro_filings_primary_bodies")
+            reconcile_filings_index_body_flags(
+                filings_dir,
+                company_name=company_name,
+                ticker=ticker,
+            )
         except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
             logger.warning("Euro primary body gap-fill refresh failed for %s: %s", ticker, exc)
             euro_refresh = {"fetched": 0, "ticker": ticker, "note": str(exc)}
