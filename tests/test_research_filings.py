@@ -10015,6 +10015,22 @@ def test_fetch_filings_ir_allowlist_aex_kpn_as_builtins(tmp_path: Path):
     assert sum(1 for row in rows if row["period"] == "annual") == 2
 
 
+def test_kpn_as_builtin_esef_urls_use_koninklijke_kpn_lei():
+    """eng-20261225-01: KPN.AS ESEF allowlist pins LEI 549300YO0JZHAL7FVP81 (Koninklijke KPN N.V.)."""
+    import json
+    from pathlib import Path
+
+    lei_row = json.loads(Path("docs/data/library/issuer_identifiers.json").read_text())[
+        "issuers"
+    ]["KPN.AS"]
+    assert lei_row["lei"] == "549300YO0JZHAL7FVP81"
+    assert "KPN" in lei_row["lei_name"].upper()
+    urls = fetch_filings_ir_allowlist("KPN.AS")
+    assert urls
+    assert all("549300YO0JZHAL7FVP81" in row["url"] for row in urls)
+    assert all("filings.xbrl.org" in row["url"] for row in urls)
+
+
 def test_parked_source_hunter_kpn_as_aex_has_fetchable_ir():
     """eng-20261225-01: KPN.AS has live ESEF FY2025 annual xhtml on filings.xbrl.org."""
     assert "KPN.AS" not in PARKED_SOURCE_HUNTER_SKIP
@@ -17388,7 +17404,7 @@ def test_parked_source_hunter_fct_mi_ftse_mib_has_fetchable_ir():
 def test_fetch_filings_ir_allowlist_ftse_mib_azm_mi_builtins_eng_20261107_02(
     tmp_path: Path,
 ):
-    """eng-20261225-01: AZM.MI (Generali) — generali.com FY2025 annual + H1-2025 interim PDFs."""
+    """eng-20261225-01: AZM.MI (Azimut Holding) — backend.azimut.it FY2025 annual + H1 interim PDFs."""
     allowlist_path = tmp_path / "ir.json"
     allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
 
@@ -17398,10 +17414,10 @@ def test_fetch_filings_ir_allowlist_ftse_mib_azm_mi_builtins_eng_20261107_02(
     assert {row["period"] for row in rows} == {"annual", "interim"}
     annual = next(row for row in rows if row["period"] == "annual")
     interim = next(row for row in rows if row["period"] == "interim")
-    assert "generali.com" in annual["url"]
-    assert "Annual_Integrated_Report" in annual["url"]
-    assert "generali.com" in interim["url"]
-    assert "Half-Yearly_Consolidated" in interim["url"]
+    assert "backend.azimut.it" in annual["url"]
+    assert "annual-report-31-12-2025" in annual["url"]
+    assert "backend.azimut.it" in interim["url"]
+    assert "Consolidated%20interim%20financial%20report" in interim["url"]
     assert "AZM.MI" in _BUILTIN_IR_URLS
 
 
@@ -17426,7 +17442,7 @@ def test_fetch_filings_ir_allowlist_ftse_mib_tit_mi_builtins_eng_20261127_01(
 
 
 def test_parked_source_hunter_azm_mi_ftse_mib_has_fetchable_ir():
-    """eng-20261225-01: AZM.MI generali.com FY2025 integrated annual + H1-2025 interim PDFs."""
+    """eng-20261225-01: AZM.MI backend.azimut.it FY2025 annual + H1-2025 interim PDFs."""
     assert "AZM.MI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("AZM.MI")
     assert len(rows) == 2
@@ -17437,15 +17453,34 @@ def test_parked_source_hunter_azm_mi_ftse_mib_has_fetchable_ir():
     body = fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
-    assert "ASSICURAZIONI GENERALI" in body.upper()
+    assert "AZIMUT HOLDING" in body.upper()
+    assert "ASSICURAZIONI GENERALI" not in body.upper()
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="AZM.MI")
     assert valid, reason
     body_i = fetch_filing_body(interim[0]["url"])
     assert body_i
     assert len(body_i) >= 35000
-    assert "Generali Group" in body_i
+    assert "Azimut Holding" in body_i
+    assert "Generali Group" not in body_i
     valid_i, reason_i = _validate_ir_allowlist_body_content(interim[0], body_i, ticker="AZM.MI")
     assert valid_i, reason_i
+
+
+def test_azm_mi_ir_allowlist_rejects_generali_body_text():
+    """AZM.MI is Azimut Holding (ftse_mib screen), not Assicurazioni Generali (G.MI)."""
+    from value_investor.research.filings import _ESEF_ENTITY_SEARCH_ALIASES
+
+    rows = fetch_filings_ir_allowlist("AZM.MI")
+    assert rows
+    assert "Azimut Holding" in _ESEF_ENTITY_SEARCH_ALIASES["AZM.MI"][0]
+    generali_body = (
+        "ANNUAL INTEGRATED REPORT AND CONSOLIDATED FINANCIAL STATEMENTS 2025 "
+        "Assicurazioni Generali S.p.A. Generali Group consolidated financial statements "
+        + ("revenues operating profit net result " * 200)
+    )
+    valid, reason = _validate_ir_allowlist_body_content(rows[0], generali_body, ticker="AZM.MI")
+    assert not valid
+    assert reason != "ok"
 
 
 def test_parked_source_hunter_tit_mi_ftse_mib_has_fetchable_ir():

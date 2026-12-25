@@ -784,17 +784,15 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://www.italgas.it/wp-content/uploads/sites/2/2026/03/2025-Integrated-Annual-Report.pdf",
         "https://www.italgas.it/wp-content/uploads/sites/2/2025/08/Consolidated-interim-financial-statements-as-at-30-June-2025-.pdf",
     ],
-    # ftse_mib parked leftover — eng-20261107-02 / eng-20261225-01: AZM.MI (Assicurazioni
-    # Generali) — emarketstorage returns 403 or an SSO HTML shell from cloud; issuer PDFs
-    # on generali.com fetch with the ingest User-Agent.
+    # ftse_mib parked leftover — eng-20261107-02 / eng-20261225-01: AZM.MI Azimut Holding;
+    # emarketstorage returns 403 or an SSO HTML shell from cloud; issuer PDFs on
+    # backend.azimut.it fetch with the ingest User-Agent (ESEF annual also available).
     "AZM.MI": [
-        "https://www.generali.com/doc/jcr%3Ab569c750-290c-4868-9b6f-655e0349451c/"
-        "Annual%2520Integrated%2520Report%2520and%2520Consolidated%2520Financial%2520"
-        "Statements%25202025_Generali%2520Group_final.pdf/lang%3Aen/"
-        "Annual_Integrated_Report_and_Consolidated_Financial_Statements_2025_Generali_Group_final.pdf",
-        "https://www.generali.com/doc/jcr:5235dffb-b4f6-4f84-bff3-17e6d932ccdd/"
-        "Half-Yearly%20Consolidated%20Financial%20Report%202025_Generali%20Group_final.pdf/"
-        "lang:en/Half-Yearly_Consolidated_Financial_Report_2025_Generali_Group_final.pdf",
+        "https://backend.azimut.it/documents/154279/602374/annual-report-31-12-2025.pdf/"
+        "88911031-35dc-8f5d-f23c-9a6e72e561cf",
+        "https://backend.azimut.it/documents/154279/602374/"
+        "Consolidated%20interim%20financial%20report%20as%20of%2030%20June%202025.pdf/"
+        "b9bb429d-8923-30da-cef6-a3254739be6f",
     ],
     # ftse_mib parked leftover — eng-20261127-01: TIT.MI buy_tier_no_key_bodies; ESEF thin;
     # gruppotim.it FY2025 English annual + H1-2025 semestrale statutory PDFs.
@@ -1638,6 +1636,8 @@ _ESEF_ENTITY_SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     "SKF": ("SKF Group",),
     "SKF-B": ("SKF Group",),
     "SAND": ("Sandvik AB", "Sandvik"),
+    "AZM": ("Azimut Holding", "Azimut Holding S.p.A."),
+    "AZM.MI": ("Azimut Holding", "Azimut Holding S.p.A."),
     "KPN": ("Koninklijke KPN", "Koninklijke KPN N.V.", "KPN"),
     "KPN.AS": ("Koninklijke KPN", "Koninklijke KPN N.V.", "KPN"),
     "PHIA": ("Koninklijke Philips", "Philips", "Koninklijke Philips N.V."),
@@ -1739,13 +1739,8 @@ _ESEF_ENTITY_SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     ),
     # sti Y92.SI SGX allowlist — THBEV slugs and 1HFY2025 token need issuer match (fy false-positive).
     "Y92": ("Thai Beverage", "ThaiBev", "THBEV"),
-    # ftse_mib AZM.MI — emarketstorage hash slugs need Generali issuer tokens (not Azimut).
-    "AZM.MI": (
-        "Assicurazioni Generali",
-        "Assicurazioni Generali S.p.A.",
-        "Generali",
-        "Generali Group",
-    ),
+    # ftse_mib AZM.MI — emarketstorage hash slugs need Azimut issuer tokens for IR title gate.
+    "AZM.MI": ("Azimut Holding", "Azimut Holding S.p.A.", "Azimut", "AZIMUT HOLDING"),
     "AZM": ("Azimut Holding", "Azimut Holding S.p.A."),
     # sti N2IU.SI SGX allowlist — MPACT 2QFY* SGXNet slugs need issuer tokens (fy false-positive).
     "N2IU": (
@@ -7014,14 +7009,12 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     # eng-20261107-02: AZM.MI — emarketstorage CONSOB comunicati slugs are date_hash only.
     "https://www.emarketstorage.it/sites/default/files/comunicati/2026-04/20260402_181268.pdf": "annual",
     "https://www.emarketstorage.it/sites/default/files/comunicati/2025-07/20250731_170567.pdf": "interim",
-    # eng-20261225-01: AZM.MI — generali.com statutory PDF slugs lack annual/interim tokens.
-    "https://www.generali.com/doc/jcr%3Ab569c750-290c-4868-9b6f-655e0349451c/"
-    "Annual%2520Integrated%2520Report%2520and%2520Consolidated%2520Financial%2520"
-    "Statements%25202025_Generali%2520Group_final.pdf/lang%3Aen/"
-    "Annual_Integrated_Report_and_Consolidated_Financial_Statements_2025_Generali_Group_final.pdf": "annual",
-    "https://www.generali.com/doc/jcr:5235dffb-b4f6-4f84-bff3-17e6d932ccdd/"
-    "Half-Yearly%20Consolidated%20Financial%20Report%202025_Generali%20Group_final.pdf/"
-    "lang:en/Half-Yearly_Consolidated_Financial_Report_2025_Generali_Group_final.pdf": "interim",
+    # eng-20261225-01: AZM.MI — backend.azimut.it Liferay PDF slugs lack annual/interim tokens.
+    "https://backend.azimut.it/documents/154279/602374/annual-report-31-12-2025.pdf/"
+    "88911031-35dc-8f5d-f23c-9a6e72e561cf": "annual",
+    "https://backend.azimut.it/documents/154279/602374/"
+    "Consolidated%20interim%20financial%20report%20as%20of%2030%20June%202025.pdf/"
+    "b9bb429d-8923-30da-cef6-a3254739be6f": "interim",
     # eng-20261225-01: KPN.AS — ESEF xhtml slugs lack annual/interim tokens.
     "https://filings.xbrl.org/549300YO0JZHAL7FVP81/2025-12-31/ESEF/NL/0/"
     "549300YO0JZHAL7FVP81-2025-12-31-1-en/reports/"

@@ -33,8 +33,8 @@ normally.
 | `cleared_at` | When the probe last saw the host serve again |
 
 Seeded 2026-12-05 from a probe run on a cloud VM: `www.emarketstorage.it`
-(AZM.MI CONSOB PDFs; superseded by issuer-hosted `generali.com` statutory PDFs
-in the IR allowlist), `s202.q4cdn.com/886546970` and `ir.kpn.com` (KPN.AS —
+(AZM.MI CONSOB PDFs; superseded by `backend.azimut.it` statutory PDFs in the IR
+allowlist), `s202.q4cdn.com/886546970` and `ir.kpn.com` (KPN.AS —
 datacenter IP block; IR allowlist now pins `filings.xbrl.org` ESEF annual xhtml
 instead). `first_seen` for the q4cdn entry is the first nightly failure of their
 live tests (run 46505922792, 2026-11-30 20:25 UTC).
