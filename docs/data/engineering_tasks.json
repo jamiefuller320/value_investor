@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-24T13:35:12.944376+00:00",
+  "compiled_at": "2026-12-25T02:41:28.364373+00:00",
   "run_at": null,
   "task_count": 414,
   "tasks": [
@@ -9299,190 +9299,6 @@
       "merged_at": "2026-09-15T17:28:46.479225+00:00"
     },
     {
-      "id": "eng-20261224-02",
-      "area": "ingest",
-      "title": "Seed IR allowlist for unmeasured/zero-body HLN.L — empty allowlist after 0-improve pin (igc-20261224-01)",
-      "summary": "Gap-closure run igc-20261224-01 targeted HLN.L with outstanding coverage holes but zero IR allowlist URLs (refetch never attempted). Seed `_BUILTIN_IR_URLS` / issuer PDFs or fix discovery; do not keep re-pinning empty intensify. Add a regression test; verify with a pinned library ingest gap-closure / ingest-loop pass.",
-      "priority": "high",
-      "priority_score": 88.0,
-      "source": "ingest_gap_closure",
-      "evidence": {
-        "gap_closure_run_id": "igc-20261224-01",
-        "trial_id": "igc-20261224-01",
-        "chain_root_id": "igc-20261224-01",
-        "chain_round": 2,
-        "tickers": [
-          "HLN.L"
-        ],
-        "ticker": "HLN.L",
-        "market_id": null,
-        "library_market": null,
-        "universe": "ftse350",
-        "rerun_ingest_gap_closure": true,
-        "rerun_ingest_trial": true,
-        "rerun_library_ingest_loop": false,
-        "refetch_attempted": 0,
-        "refetch_fetched": 0,
-        "gap_closure_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "bootstrap_seed_cap": 0,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "HLN.L"
-          ]
-        },
-        "trial_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "bootstrap_seed_cap": 0,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "HLN.L"
-          ]
-        },
-        "compile_reason": "gaps_remain_without_allowlist",
-        "merge_class": "ingest_narrow"
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for HLN.L",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/filings.py",
-        "src/value_investor/research/gap_fill_sources.py",
-        "src/value_investor/research/ingest.py",
-        "src/value_investor/research/ingest_improvement.py",
-        "src/value_investor/research/companies_house.py",
-        "src/value_investor/companies_house.py",
-        "tests/test_research_filings.py",
-        "tests/test_research_ingest.py",
-        "tests/test_gap_fill_deepen.py",
-        "tests/test_ingest_improvement.py",
-        "tests/test_companies_house.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": false,
-      "status": "merged",
-      "preflight_failures": [
-        {
-          "at": "2026-12-24T13:47:03.245283+00:00",
-          "run_id": "51595747634",
-          "checks": [
-            "path_guard"
-          ],
-          "clash_prs": [],
-          "clash_kinds": [],
-          "stale_prs": []
-        }
-      ],
-      "result_path": "output/engineering_result_eng-20261224-02.md",
-      "branch_name": "cursor/eng-20261224-02-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-24T14:12:41.811766+00:00",
-      "merge_class": "ingest_narrow",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1724",
-      "pr_number": 1724,
-      "merged_at": "2026-12-24T14:26:44.577833+00:00"
-    },
-    {
-      "id": "eng-20261224-01",
-      "area": "ingest",
-      "title": "Close stubborn ingest gaps for BARC.L (chain 1/3: 0/0 bodies, run igc-20261224-01)",
-      "summary": "Ingest gap-closure run igc-20261224-01 (chain root igc-20261224-01, round 1) targeted BARC.L with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
-      "priority": "high",
-      "priority_score": 88.0,
-      "source": "ingest_gap_closure",
-      "evidence": {
-        "gap_closure_run_id": "igc-20261224-01",
-        "trial_id": "igc-20261224-01",
-        "chain_root_id": "igc-20261224-01",
-        "chain_round": 1,
-        "tickers": [
-          "BARC.L"
-        ],
-        "ticker": "BARC.L",
-        "market_id": null,
-        "library_market": null,
-        "universe": "ftse350",
-        "rerun_ingest_gap_closure": true,
-        "rerun_ingest_trial": true,
-        "rerun_library_ingest_loop": false,
-        "refetch_attempted": 0,
-        "refetch_fetched": 0,
-        "gap_closure_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "bootstrap_seed_cap": 0,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "BARC.L"
-          ]
-        },
-        "trial_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "bootstrap_seed_cap": 0,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "BARC.L"
-          ]
-        },
-        "compile_reason": "gaps_remain_without_refetch",
-        "merge_class": "ingest_narrow"
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for BARC.L",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/filings.py",
-        "src/value_investor/research/gap_fill_sources.py",
-        "src/value_investor/research/ingest.py",
-        "src/value_investor/research/ingest_improvement.py",
-        "src/value_investor/research/companies_house.py",
-        "src/value_investor/companies_house.py",
-        "tests/test_research_filings.py",
-        "tests/test_research_ingest.py",
-        "tests/test_gap_fill_deepen.py",
-        "tests/test_ingest_improvement.py",
-        "tests/test_companies_house.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": false,
-      "status": "merged",
-      "result_path": "output/engineering_result_eng-20261224-01.md",
-      "branch_name": "cursor/eng-20261224-01-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-24T12:49:55.487969+00:00",
-      "merge_class": "ingest_narrow",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1721",
-      "pr_number": 1721,
-      "merged_at": "2026-12-24T13:07:17.313227+00:00"
-    },
-    {
       "id": "eng-20261130-02",
       "area": "ingest",
       "title": "Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)",
@@ -10096,6 +9912,190 @@
       "cancelled_reason": "tier-1 housekeep: superseded gap-closure — duplicate of merged eng-20261111-01",
       "cancelled_at": "2026-11-12T03:17:31.862476+00:00",
       "cancelled_policy": "superseded_gap_closure"
+    },
+    {
+      "id": "eng-20261224-02",
+      "area": "ingest",
+      "title": "Seed IR allowlist for unmeasured/zero-body HLN.L — empty allowlist after 0-improve pin (igc-20261224-01)",
+      "summary": "Gap-closure run igc-20261224-01 targeted HLN.L with outstanding coverage holes but zero IR allowlist URLs (refetch never attempted). Seed `_BUILTIN_IR_URLS` / issuer PDFs or fix discovery; do not keep re-pinning empty intensify. Add a regression test; verify with a pinned library ingest gap-closure / ingest-loop pass.",
+      "priority": "high",
+      "priority_score": 88.0,
+      "source": "ingest_gap_closure",
+      "evidence": {
+        "gap_closure_run_id": "igc-20261224-01",
+        "trial_id": "igc-20261224-01",
+        "chain_root_id": "igc-20261224-01",
+        "chain_round": 2,
+        "tickers": [
+          "HLN.L"
+        ],
+        "ticker": "HLN.L",
+        "market_id": null,
+        "library_market": null,
+        "universe": "ftse350",
+        "rerun_ingest_gap_closure": true,
+        "rerun_ingest_trial": true,
+        "rerun_library_ingest_loop": false,
+        "refetch_attempted": 0,
+        "refetch_fetched": 0,
+        "gap_closure_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "bootstrap_seed_cap": 0,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "HLN.L"
+          ]
+        },
+        "trial_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "bootstrap_seed_cap": 0,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "HLN.L"
+          ]
+        },
+        "compile_reason": "gaps_remain_without_allowlist",
+        "merge_class": "ingest_narrow"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for HLN.L",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "merged",
+      "preflight_failures": [
+        {
+          "at": "2026-12-24T13:47:03.245283+00:00",
+          "run_id": "51595747634",
+          "checks": [
+            "path_guard"
+          ],
+          "clash_prs": [],
+          "clash_kinds": [],
+          "stale_prs": []
+        }
+      ],
+      "result_path": "output/engineering_result_eng-20261224-02.md",
+      "branch_name": "cursor/eng-20261224-02-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-24T14:12:41.811766+00:00",
+      "merge_class": "ingest_narrow",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1724",
+      "pr_number": 1724,
+      "merged_at": "2026-12-24T14:26:44.577833+00:00"
+    },
+    {
+      "id": "eng-20261224-01",
+      "area": "ingest",
+      "title": "Close stubborn ingest gaps for BARC.L (chain 1/3: 0/0 bodies, run igc-20261224-01)",
+      "summary": "Ingest gap-closure run igc-20261224-01 (chain root igc-20261224-01, round 1) targeted BARC.L with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
+      "priority": "high",
+      "priority_score": 88.0,
+      "source": "ingest_gap_closure",
+      "evidence": {
+        "gap_closure_run_id": "igc-20261224-01",
+        "trial_id": "igc-20261224-01",
+        "chain_root_id": "igc-20261224-01",
+        "chain_round": 1,
+        "tickers": [
+          "BARC.L"
+        ],
+        "ticker": "BARC.L",
+        "market_id": null,
+        "library_market": null,
+        "universe": "ftse350",
+        "rerun_ingest_gap_closure": true,
+        "rerun_ingest_trial": true,
+        "rerun_library_ingest_loop": false,
+        "refetch_attempted": 0,
+        "refetch_fetched": 0,
+        "gap_closure_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "bootstrap_seed_cap": 0,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "BARC.L"
+          ]
+        },
+        "trial_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "bootstrap_seed_cap": 0,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "BARC.L"
+          ]
+        },
+        "compile_reason": "gaps_remain_without_refetch",
+        "merge_class": "ingest_narrow"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for BARC.L",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "merged",
+      "result_path": "output/engineering_result_eng-20261224-01.md",
+      "branch_name": "cursor/eng-20261224-01-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-24T12:49:55.487969+00:00",
+      "merge_class": "ingest_narrow",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1721",
+      "pr_number": 1721,
+      "merged_at": "2026-12-24T13:07:17.313227+00:00"
     },
     {
       "id": "eng-20261203-02",
@@ -26396,7 +26396,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-24T22:11:05.869853+00:00",
+    "evaluated_at": "2026-12-25T02:39:05.434806+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -26460,7 +26460,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 5,
-    "evaluated_at": "2026-12-25T02:23:34.856268+00:00",
+    "evaluated_at": "2026-12-25T02:39:05.380457+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -26476,7 +26476,7 @@
   "generated_at": "2026-12-24T01:01:35.149064+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
-  "source_gap_closure_run_id": "igc-20261224-01",
-  "source_trial_id": "igc-20261224-01",
-  "source_chain_root_id": "igc-20261224-01"
+  "source_gap_closure_run_id": "igc-20261126-04",
+  "source_trial_id": "igc-20261126-04",
+  "source_chain_root_id": "igc-20261126-04"
 }

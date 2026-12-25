@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-24T22:11:05.869853+00:00`
+Generated: `2026-12-25T02:41:52.078814+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,8 +33,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- `ingest_narrow`/verified PR #1724 `eng-20261224-02` — Seed IR allowlist for unmeasured/zero-body HLN.L — empty allowlist after 0-improve pin (igc-20261224-01)
-- `ingest_narrow`/verified PR #1721 `eng-20261224-01` — Close stubborn ingest gaps for BARC.L (chain 1/3: 0/0 bodies, run igc-20261224-01)
+- _(none merged today)_
 
 ## PR fix occasions — common failure reasons
 - Occasion count: 500
@@ -46,6 +45,22 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `validate job failed` — 3×
 - `deferred-ideas.json conflict after L516 merge` — 3×
 - `merge conflict with main` — 3×
+
+## Ops-monitor email handoff
+- Email subject: `FTSE Ops Monitor — WARN`
+- Findings: 24 (open=24, resolved=0)
+- [open] WARN CI pytest shard load imbalanced — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Committed dashboard data invariants failed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN FTSE decision-input utilization gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Longer holds beat live exit buffer in replay — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Vendor per-share rows on latest fiscal year (observe) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Gate fields missing on newly reported fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Annual EPS missing on latest fiscal year (holdings / buy tier) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate price chart coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Ops monitor check crashed — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Data pillar stalled name trace — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 
 ## Merge authority
 - Status: **scoped_auto_merge**

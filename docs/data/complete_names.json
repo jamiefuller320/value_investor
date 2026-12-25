@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T07:50:36.579125+00:00",
-  "as_of": "2026-12-24",
+  "generated_at": "2026-12-25T02:35:06.345891+00:00",
+  "as_of": "2026-12-25",
   "observe_only": true,
   "influences_live": false,
   "guiding_objective": "Produce complete, usable names for the strategy. Supporting goals: speed (complete names per day) and quality (accuracy, and differentiation between similar names).",
@@ -9,11 +9,13 @@
   "runbook": "docs/ops/complete-names-scoreboard.md",
   "today": {
     "scope": 442,
-    "complete": 405,
-    "complete_share": 0.9163,
-    "complete_7d_ago": 349,
-    "prior_date": "2026-12-23",
-    "newly_complete": [],
+    "complete": 406,
+    "complete_share": 0.9186,
+    "complete_7d_ago": 350,
+    "prior_date": "2026-12-24",
+    "newly_complete": [
+      "ftse350:KIE.L"
+    ],
     "dropped": [],
     "left_scope_while_complete": [],
     "by_market": {
@@ -51,7 +53,7 @@
       },
       "ftse350": {
         "scope": 69,
-        "complete": 67
+        "complete": 68
       },
       "ftse_mib": {
         "scope": 6,
@@ -109,7 +111,7 @@
     "gap_counts": {
       "bind_inventory_row": 2,
       "screen_row": 0,
-      "decline_verdict": 11,
+      "decline_verdict": 10,
       "sector_verdict": 13,
       "price_chart": 0,
       "filing_bodies": 4,
@@ -130,7 +132,6 @@
         "asx200:CYL.AX",
         "asx200:PMV.AX",
         "asx200:WGX.AX",
-        "ftse350:KIE.L",
         "ftse_smallcap:ULTP.L",
         "iseq20:OIZ.IR",
         "tsx60:MFC.TO"
@@ -182,25 +183,25 @@
     "dropped_7d": 6,
     "net_7d": 80,
     "newly_complete_per_day_7d": 12.29,
-    "median_days_to_complete_28d": 0,
-    "completions_with_known_entry_28d": 51
+    "median_days_to_complete_28d": 0.0,
+    "completions_with_known_entry_28d": 52
   },
   "runner_hours_per_complete_name": {
     "available": true,
     "window_days": 7,
     "min_denominator": 5,
-    "runner_hours_7d": 324.4,
-    "runner_hours_7d_in_scope_ingest": 313.3,
+    "runner_hours_7d": 298.4,
+    "runner_hours_7d_in_scope_ingest": 287.5,
     "by_workflow": {
       "ingest-loop.yml": {
-        "runs": 82,
-        "runner_hours": 45.0,
-        "lost": 12,
+        "runs": 112,
+        "runner_hours": 47.3,
+        "lost": 18,
         "late_scheduled_starts": 12,
         "scheduled_runs": 12,
         "median_schedule_delay_minutes": 326,
         "fetch_error": null,
-        "runner_hours_share_7d": 0.1387
+        "runner_hours_share_7d": 0.1585
       },
       "euro-ingest-loop.yml": {
         "runs": 28,
@@ -208,57 +209,57 @@
         "lost": 0,
         "late_scheduled_starts": 22,
         "scheduled_runs": 26,
-        "median_schedule_delay_minutes": 154,
+        "median_schedule_delay_minutes": 177,
         "fetch_error": null,
-        "runner_hours_share_7d": 0.0059
+        "runner_hours_share_7d": 0.0064
       },
       "library-ingest-sprint.yml": {
         "runs": 53,
-        "runner_hours": 130.1,
-        "lost": 9,
-        "late_scheduled_starts": 20,
+        "runner_hours": 132.0,
+        "lost": 7,
+        "late_scheduled_starts": 21,
         "scheduled_runs": 26,
-        "median_schedule_delay_minutes": 140,
+        "median_schedule_delay_minutes": 167,
         "fetch_error": null,
-        "runner_hours_share_7d": 0.401
+        "runner_hours_share_7d": 0.4424
       },
       "library-ingest-sprint-2.yml": {
         "runs": 53,
-        "runner_hours": 51.4,
-        "lost": 9,
+        "runner_hours": 34.1,
+        "lost": 5,
         "late_scheduled_starts": 21,
         "scheduled_runs": 26,
         "median_schedule_delay_minutes": 156,
         "fetch_error": null,
-        "runner_hours_share_7d": 0.1584
+        "runner_hours_share_7d": 0.1143
       },
       "library-ingest-maintenance.yml": {
         "runs": 53,
-        "runner_hours": 84.9,
-        "lost": 5,
+        "runner_hours": 72.2,
+        "lost": 4,
         "late_scheduled_starts": 22,
         "scheduled_runs": 26,
-        "median_schedule_delay_minutes": 150,
+        "median_schedule_delay_minutes": 177,
         "fetch_error": null,
-        "runner_hours_share_7d": 0.2617
+        "runner_hours_share_7d": 0.242
       },
       "universe-filing-archive-pack.yml": {
         "runs": 47,
-        "runner_hours": 11.1,
-        "lost": 18,
+        "runner_hours": 10.9,
+        "lost": 17,
         "late_scheduled_starts": 7,
         "scheduled_runs": 7,
-        "median_schedule_delay_minutes": 200,
+        "median_schedule_delay_minutes": 243,
         "fetch_error": null,
-        "runner_hours_share_7d": 0.0342
+        "runner_hours_share_7d": 0.0365
       }
     },
     "fresh_complete_7d": 83,
     "repair_complete_7d": 3,
     "newly_complete_7d": 86,
-    "runner_hours_per_fresh_complete_7d": 3.8,
+    "runner_hours_per_fresh_complete_7d": 3.5,
     "runner_hours_per_repair_complete_7d": null,
-    "runner_hours_per_newly_complete_7d": 3.8,
+    "runner_hours_per_newly_complete_7d": 3.5,
     "runner_hours_per_fresh_complete_7d_ago": null,
     "warn": false,
     "warn_reasons": []
@@ -267,16 +268,16 @@
     "available": true,
     "window_days": 7,
     "late_start_minutes": 60,
-    "runs_7d": 316,
-    "runner_hours_7d": 324.4,
-    "lost_7d": 53,
-    "late_scheduled_starts_7d": 104,
-    "issues_7d": 157,
+    "runs_7d": 346,
+    "runner_hours_7d": 298.4,
+    "lost_7d": 51,
+    "late_scheduled_starts_7d": 105,
+    "issues_7d": 156,
     "by_workflow": {
       "ingest-loop.yml": {
-        "runs": 82,
-        "runner_hours": 45.0,
-        "lost": 12,
+        "runs": 112,
+        "runner_hours": 47.3,
+        "lost": 18,
         "late_scheduled_starts": 12,
         "scheduled_runs": 12,
         "median_schedule_delay_minutes": 326,
@@ -288,22 +289,22 @@
         "lost": 0,
         "late_scheduled_starts": 22,
         "scheduled_runs": 26,
-        "median_schedule_delay_minutes": 154,
+        "median_schedule_delay_minutes": 177,
         "fetch_error": null
       },
       "library-ingest-sprint.yml": {
         "runs": 53,
-        "runner_hours": 130.1,
-        "lost": 9,
-        "late_scheduled_starts": 20,
+        "runner_hours": 132.0,
+        "lost": 7,
+        "late_scheduled_starts": 21,
         "scheduled_runs": 26,
-        "median_schedule_delay_minutes": 140,
+        "median_schedule_delay_minutes": 167,
         "fetch_error": null
       },
       "library-ingest-sprint-2.yml": {
         "runs": 53,
-        "runner_hours": 51.4,
-        "lost": 9,
+        "runner_hours": 34.1,
+        "lost": 5,
         "late_scheduled_starts": 21,
         "scheduled_runs": 26,
         "median_schedule_delay_minutes": 156,
@@ -311,50 +312,50 @@
       },
       "library-ingest-maintenance.yml": {
         "runs": 53,
-        "runner_hours": 84.9,
-        "lost": 5,
+        "runner_hours": 72.2,
+        "lost": 4,
         "late_scheduled_starts": 22,
         "scheduled_runs": 26,
-        "median_schedule_delay_minutes": 150,
+        "median_schedule_delay_minutes": 177,
         "fetch_error": null
       },
       "universe-filing-archive-pack.yml": {
         "runs": 47,
-        "runner_hours": 11.1,
-        "lost": 18,
+        "runner_hours": 10.9,
+        "lost": 17,
         "late_scheduled_starts": 7,
         "scheduled_runs": 7,
-        "median_schedule_delay_minutes": 200,
+        "median_schedule_delay_minutes": 243,
         "fetch_error": null
       }
     },
     "examples": [
-      "ingest-loop.yml: 12 lost, 12 late of 82 runs",
+      "ingest-loop.yml: 18 lost, 12 late of 112 runs",
       "euro-ingest-loop.yml: 0 lost, 22 late of 28 runs",
-      "library-ingest-sprint.yml: 9 lost, 20 late of 53 runs",
-      "library-ingest-sprint-2.yml: 9 lost, 21 late of 53 runs",
-      "library-ingest-maintenance.yml: 5 lost, 22 late of 53 runs",
-      "universe-filing-archive-pack.yml: 18 lost, 7 late of 47 runs"
+      "library-ingest-sprint.yml: 7 lost, 21 late of 53 runs",
+      "library-ingest-sprint-2.yml: 5 lost, 21 late of 53 runs",
+      "library-ingest-maintenance.yml: 4 lost, 22 late of 53 runs",
+      "universe-filing-archive-pack.yml: 17 lost, 7 late of 47 runs"
     ],
     "newly_complete_7d": 86,
-    "runner_hours_per_newly_complete_7d": 3.8
+    "runner_hours_per_newly_complete_7d": 3.5
   },
   "cold_store": {
     "available": true,
     "runbook": "docs/ops/universe-filing-archive-pack.md",
     "last_run": {
-      "at": "2026-12-23T22:04:22.472519+00:00",
+      "at": "2026-12-24T22:04:09.672261+00:00",
       "outcome": "budget_reached",
       "objects_written": 2,
       "stage": 4,
       "max_units": 32
     },
-    "apply_runs_28d": 13,
-    "pairs_written_28d": 116,
-    "pairs_compared_28d": 82,
+    "apply_runs_28d": 14,
+    "pairs_written_28d": 118,
+    "pairs_compared_28d": 84,
     "pairs_rewritten_28d": 7,
-    "rewrite_share_28d": 0.0854,
-    "distinct_pairs_seen": 109,
+    "rewrite_share_28d": 0.0833,
+    "distinct_pairs_seen": 111,
     "retained": true,
     "entry_miss_rate": 0.2589,
     "entry_miss_count": 123,
@@ -362,9 +363,9 @@
     "persistence": {
       "recorded": true,
       "backend": "s3",
-      "updated_at": "2026-12-23T22:26:41.214632+00:00",
+      "updated_at": "2026-12-24T22:25:21.457078+00:00",
       "configured": true,
-      "restored_indexes": 365,
+      "restored_indexes": 367,
       "uploaded_files": 6,
       "ok": true,
       "error": null
@@ -442,10 +443,10 @@
   },
   "memo_delivery": {
     "window_days": 28,
-    "primary_fills": 38,
+    "primary_fills": 35,
     "memo_not_ready": 11,
     "memo_blocked": 0,
-    "not_ready_share": 0.2245,
+    "not_ready_share": 0.2391,
     "examples": [
       "nasdaq100:CPRT",
       "nasdaq100:TMUS",
@@ -470,7 +471,7 @@
       "bind_inventory_row": 0,
       "screen_row": 2024,
       "decline_verdict": 480,
-      "sector_verdict": 2209,
+      "sector_verdict": 2174,
       "price_chart": 2731,
       "filing_bodies": 1100,
       "fcf_basis": 386,
@@ -605,16 +606,32 @@
           "fcf_basis": 386,
           "research_overlay": 2825
         }
+      },
+      {
+        "date": "2026-12-25",
+        "scope": 2825,
+        "complete": 0,
+        "newly_complete": 0,
+        "gap_counts": {
+          "bind_inventory_row": 0,
+          "screen_row": 2024,
+          "decline_verdict": 480,
+          "sector_verdict": 2174,
+          "price_chart": 2731,
+          "filing_bodies": 1100,
+          "fcf_basis": 386,
+          "research_overlay": 2825
+        }
       }
     ],
     "tracking": {
       "bootstrap_date": "2026-12-17",
       "prior_day": {
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "complete_keys": []
       },
       "last_day": {
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "complete_keys": []
       },
       "first_in_scope": {
@@ -3471,8 +3488,8 @@
       "id": "decline_verdict",
       "kind": "completeness",
       "label": "operating-decline verdict not decidable",
-      "count": 11,
-      "count_7d_ago": 14,
+      "count": 10,
+      "count_7d_ago": 13,
       "stalled": false,
       "p1_tier": 2
     },
@@ -3507,8 +3524,8 @@
       "id": "ingest_schedule",
       "kind": "capacity",
       "label": "ingest runs lost or started late",
-      "count": 157,
-      "count_7d_ago": 162,
+      "count": 156,
+      "count_7d_ago": 161,
       "stalled": false,
       "p1_tier": 2
     },
@@ -4307,12 +4324,135 @@
       "runner_hours_per_newly_complete_7d": 3.8,
       "fresh_complete_7d": 83,
       "repair_complete_7d": 3
+    },
+    {
+      "date": "2026-12-25",
+      "scope": 442,
+      "complete": 406,
+      "newly_complete": 1,
+      "fresh_complete": 1,
+      "repair_complete": 0,
+      "dropped": 0,
+      "gap_counts": {
+        "bind_inventory_row": 2,
+        "screen_row": 0,
+        "decline_verdict": 10,
+        "sector_verdict": 13,
+        "price_chart": 0,
+        "filing_bodies": 4,
+        "fcf_basis": 5,
+        "research_overlay": 5
+      },
+      "differentiation": {
+        "sector_earnings_fallback": 363,
+        "sector_regional_basis": 44,
+        "decline_annual_only": 227
+      },
+      "memo_not_ready": 11,
+      "ingest_schedule_issues": 156,
+      "ingest_runner_hours_7d": 298.4,
+      "by_market": {
+        "aex": {
+          "scope": 10,
+          "complete": 10
+        },
+        "aim": {
+          "scope": 18,
+          "complete": 14
+        },
+        "asx200": {
+          "scope": 31,
+          "complete": 25
+        },
+        "atx": {
+          "scope": 5,
+          "complete": 2
+        },
+        "bel20": {
+          "scope": 2,
+          "complete": 2
+        },
+        "cac40": {
+          "scope": 14,
+          "complete": 13
+        },
+        "dax": {
+          "scope": 7,
+          "complete": 5
+        },
+        "euro_stoxx50": {
+          "scope": 11,
+          "complete": 9
+        },
+        "ftse350": {
+          "scope": 69,
+          "complete": 68
+        },
+        "ftse_mib": {
+          "scope": 6,
+          "complete": 4
+        },
+        "ftse_smallcap": {
+          "scope": 10,
+          "complete": 6
+        },
+        "hang_seng": {
+          "scope": 24,
+          "complete": 21
+        },
+        "ibex35": {
+          "scope": 3,
+          "complete": 3
+        },
+        "iseq20": {
+          "scope": 4,
+          "complete": 2
+        },
+        "nasdaq100": {
+          "scope": 40,
+          "complete": 40
+        },
+        "omxs30": {
+          "scope": 11,
+          "complete": 11
+        },
+        "psi20": {
+          "scope": 2,
+          "complete": 1
+        },
+        "smi": {
+          "scope": 5,
+          "complete": 5
+        },
+        "sp500": {
+          "scope": 140,
+          "complete": 138
+        },
+        "sti": {
+          "scope": 7,
+          "complete": 6
+        },
+        "tsx60": {
+          "scope": 17,
+          "complete": 15
+        },
+        "us_adr_asia": {
+          "scope": 6,
+          "complete": 6
+        }
+      },
+      "ingest_runner_hours_7d_in_scope": 287.5,
+      "runner_hours_per_fresh_complete_7d": 3.5,
+      "runner_hours_per_repair_complete_7d": null,
+      "runner_hours_per_newly_complete_7d": 3.5,
+      "fresh_complete_7d": 83,
+      "repair_complete_7d": 3
     }
   ],
   "tracking": {
     "bootstrap_date": "2026-12-10",
     "prior_day": {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "complete_keys": [
         "aex:AD.AS",
         "aex:ADYEN.AS",
@@ -4722,7 +4862,7 @@
       ]
     },
     "last_day": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "complete_keys": [
         "aex:AD.AS",
         "aex:ADYEN.AS",
@@ -4846,6 +4986,7 @@
         "ftse350:ITV.L",
         "ftse350:JD.L",
         "ftse350:JSG.L",
+        "ftse350:KIE.L",
         "ftse350:KLR.L",
         "ftse350:LRE.L",
         "ftse350:MAB.L",
@@ -5989,7 +6130,8 @@
       "sp500:EG": "2026-12-22",
       "sp500:TRV": "2026-12-22",
       "ftse350:BWY.L": "2026-12-22",
-      "asx200:RMD.AX": "2026-12-22"
+      "asx200:RMD.AX": "2026-12-22",
+      "ftse350:KIE.L": "2026-12-25"
     },
     "completions": [
       {
@@ -6586,6 +6728,11 @@
         "key": "sp500:WRB",
         "date": "2026-12-22",
         "days": 1
+      },
+      {
+        "key": "ftse350:KIE.L",
+        "date": "2026-12-25",
+        "days": 14
       }
     ],
     "cold_store": {
@@ -6698,7 +6845,9 @@
         "2026-W52:sp500|DECK": "2026-12-22",
         "2026-W52:sp500|DE": "2026-12-22",
         "2026-W52:sp500|DELL": "2026-12-23",
-        "2026-W52:sp500|DAL": "2026-12-23"
+        "2026-W52:sp500|DAL": "2026-12-23",
+        "2026-W52:sp500|DVN": "2026-12-24",
+        "2026-W52:sp500|DXCM": "2026-12-24"
       },
       "runs": [
         {
@@ -6800,6 +6949,14 @@
         {
           "run_id": "uap-20261223T220422Z-6ca000b6",
           "date": "2026-12-23",
+          "writes": 2,
+          "rewrites": 0,
+          "compared": true,
+          "objects_written": 2
+        },
+        {
+          "run_id": "uap-20261224T220409Z-99aee2df",
+          "date": "2026-12-24",
           "writes": 2,
           "rewrites": 0,
           "compared": true,
@@ -8778,10 +8935,8 @@
       "key": "ftse350:KIE.L",
       "market": "ftse350",
       "ticker": "KIE.L",
-      "complete": false,
-      "gaps": [
-        "decline_verdict"
-      ],
+      "complete": true,
+      "gaps": [],
       "differentiation_flags": [
         "decline_annual_only"
       ],
