@@ -93,9 +93,10 @@ tier does not belong on a 7–10 minute job that then sends mail.
 and EDT (20:00 UTC). Hong Kong 16:00 is 08:00 UTC, so that session is already
 closed at both slots. The per-run cap is 500 names, with a one-second pause between market
 batches. Those caps are ops limits, not registration thresholds. The cap serves
-every market's buy-tier and open-episode due names first; when the sector
-headwind gate store reports a price-chart coverage gap, up to 64 names stay
-reserved for sector-pool refill so hold-tier gate members are not starved.
+open-episode and immature held-primary due names first, then (when the sector
+headwind gate store reports a price-chart coverage gap) up to 64 names reserved
+for sector-pool refill, then the buy-tier backlog; sector-pool takes spend the
+remainder. Holdings are not cut to fund that reserve.
 
 ## Close refresh
 
