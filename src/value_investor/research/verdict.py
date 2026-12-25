@@ -214,6 +214,30 @@ def compute_adjusted_signal(signal: str, verdict: ResearchVerdict | None) -> str
     return signal
 
 
+_RESEARCH_VERDICT_RANK: dict[ResearchVerdict, int] = {
+    "pass": 0,
+    "caution": 1,
+    "neutral": 2,
+    "accumulate": 3,
+}
+
+
+def more_conservative_research_verdict(
+    *verdicts: str | ResearchVerdict | None,
+) -> ResearchVerdict | None:
+    """Return the most sceptical research verdict (pass < caution < neutral < accumulate)."""
+    ranked: list[ResearchVerdict] = []
+    for value in verdicts:
+        if value is None:
+            continue
+        coerced = coerce_research_verdict(str(value))
+        if coerced is not None:
+            ranked.append(coerced)
+    if not ranked:
+        return None
+    return min(ranked, key=lambda verdict: _RESEARCH_VERDICT_RANK[verdict])
+
+
 _SIGNAL_RANK = {
     "strong_buy": 4,
     "buy": 3,
