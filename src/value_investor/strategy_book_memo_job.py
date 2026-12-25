@@ -811,6 +811,7 @@ def _budget_skip_retry_batch(
     if not pending:
         return reserved, []
     from value_investor.strategy_book_memo_catchup import (
+        PinnedScreenRestoreError,
         drop_pinned_screens,
         restore_pinned_screens,
     )
@@ -848,7 +849,11 @@ def _budget_skip_retry_batch(
     holdings = open_primary_holdings(paths)
     try:
         if snapshots:
-            restored = restore_pinned_screens(repo_root, snapshots)
+            try:
+                restored = restore_pinned_screens(repo_root, snapshots)
+            except PinnedScreenRestoreError as exc:
+                summary.setdefault("errors", []).append(str(exc))
+                return reserved, new_rows
         for market in sorted(sessions_by_market):
             for session_iso in sessions_by_market[market]:
                 session = date.fromisoformat(session_iso)

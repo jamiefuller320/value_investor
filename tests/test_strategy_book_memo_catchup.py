@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import json
+import subprocess
+from pathlib import Path
 
 import pytest
 
 from value_investor.strategy_book_memo_catchup import (
+    PinnedScreenRestoreError,
     appended_suffix,
     apply_saved_artifacts,
+    drop_pinned_screens,
+    ensure_git_commit,
     is_publishable_artifact,
     merge_log_text,
     plan_budget_skip_catchup,
+    restore_pinned_screens,
 )
 
 COMMIT_A = "a" * 40
@@ -151,6 +157,59 @@ def test_appended_suffix_rejects_a_rewrite() -> None:
     assert appended_suffix(b"a\n", b"a\nb\n") == b"b\n"
     assert appended_suffix(b"a\n", b"a\n") == b""
     assert appended_suffix(b"a\n", b"b\n") is None
+
+
+def _run_git(cwd: Path, *args: str) -> None:
+    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
+
+
+def _head(cwd: Path) -> str:
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=cwd, text=True).strip()
+
+
+def test_restore_pinned_screens_fetches_missing_commit_in_shallow_clone(tmp_path: Path) -> None:
+    origin = tmp_path / "origin"
+    origin.mkdir()
+    _run_git(origin, "init", "-b", "main")
+    _run_git(origin, "config", "user.email", "t@example.com")
+    _run_git(origin, "config", "user.name", "t")
+    screen = origin / "docs/data/library/markets/aex/screen"
+    screen.mkdir(parents=True)
+    rel = "docs/data/library/markets/aex/screen/latest_signals.csv"
+    (screen / "latest_signals.csv").write_text("old\n", encoding="utf-8")
+    _run_git(origin, "add", ".")
+    _run_git(origin, "commit", "-m", "old screen")
+    old_sha = _head(origin)
+    (screen / "latest_signals.csv").write_text("new\n", encoding="utf-8")
+    _run_git(origin, "add", ".")
+    _run_git(origin, "commit", "-m", "new screen")
+
+    shallow = tmp_path / "shallow"
+    subprocess.run(
+        ["git", "clone", "--depth", "1", str(origin), str(shallow)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    snapshots = [{"path": rel, "commit": old_sha}]
+    restore_pinned_screens(shallow, snapshots)
+    assert (shallow / rel).read_text(encoding="utf-8") == "old\n"
+    drop_pinned_screens(shallow, [rel])
+    assert (shallow / rel).read_text(encoding="utf-8") == "new\n"
+
+
+def test_ensure_git_commit_raises_when_sha_is_unreachable(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _run_git(repo, "init", "-b", "main")
+    _run_git(repo, "config", "user.email", "t@example.com")
+    _run_git(repo, "config", "user.name", "t")
+    (repo / "README").write_text("x\n", encoding="utf-8")
+    _run_git(repo, "add", "README")
+    _run_git(repo, "commit", "-m", "init")
+    missing = "d" * 40
+    with pytest.raises(PinnedScreenRestoreError, match="budget-skip replay skipped"):
+        ensure_git_commit(repo, missing)
 
 
 def test_apply_saved_artifacts_appends_the_log_and_skips_vendor_paths(tmp_path) -> None:
