@@ -1,24 +1,53 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2026-12-25T07:59:31.283985Z",
+  "generated_at": "2026-12-25T09:32:09.478406Z",
   "local_date": "2026-12-25",
   "timezone": "Europe/London",
   "window_start_utc": "2026-12-24T18:00:00Z",
-  "headline": "2 failed GHA run(s); 25 open ops warn/fail; 6 eng task(s) open/parked/pr_open",
+  "headline": "5 failed GHA run(s); 25 open ops warn/fail; 5 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
       "runs_in_window": 200,
-      "scheduled_runs": 13,
-      "failure_runs": 2,
+      "scheduled_runs": 12,
+      "failure_runs": 5,
       "failures_by_lane": {
-        "meta": 1,
+        "meta": 3,
+        "data": 1,
         "strategy": 1
       },
       "failures_by_suggested_tier": {
-        "T3": 2
+        "T3": 5
       },
       "failures": [
+        {
+          "run_id": 51757801516,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51757801516",
+          "workflow_file": "engineering-auto-merge.yml",
+          "workflow_name": "Engineering Auto Merge",
+          "event": "workflow_run",
+          "conclusion": "failure",
+          "created_at": "2026-12-25T08:47:34Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `engineering-auto-merge.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51754723818,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51754723818",
+          "workflow_file": "engineering-agent.yml",
+          "workflow_name": "FTSE Engineering Agent",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-25T08:23:40Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
         {
           "run_id": 51747851866,
           "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51747851866",
@@ -31,6 +60,20 @@
           "suggested_tier": "T3",
           "suggested_action": "daily_hub",
           "suggested_reason": "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51743055490,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51743055490",
+          "workflow_file": "library-grow.yml",
+          "workflow_name": "FTSE Library Ladder",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-25T06:54:19Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `library-grow.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
           "log_excerpt": ""
         },
         {
@@ -137,7 +180,7 @@
       ]
     },
     "engineering_queue": {
-      "open_count": 6,
+      "open_count": 5,
       "head": [
         {
           "id": "eng-20261223-07",
@@ -163,11 +206,6 @@
           "id": "eng-20261218-01",
           "status": "parked",
           "title": "Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
-        },
-        {
-          "id": "eng-20261225-02",
-          "status": "open",
-          "title": "Root cause 5fb2c7a3f7da0571: FTSE decision-input utilization gap"
         }
       ]
     },
@@ -186,7 +224,10 @@
     }
   },
   "owner_decisions_pending": [
+    "Hard failure (failure) on `engineering-auto-merge.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Hard failure (failure) on `library-grow.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "strategy-book-demo-near-close.yml: job `near-close` cancelled at ~20m (cap 20m); step: Run actions/checkout@v5"
   ]
 }
