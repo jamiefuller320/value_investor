@@ -92,10 +92,7 @@ def test_clamp_snapshot_research_verdict_to_memo_matches_committed_memo():
 
 
 def test_deflation_invariant_treats_capped_accumulate_aliases_as_equal():
-    from value_investor.committed_data_invariants import (
-        _published_deflates_memo,
-        find_published_verdict_deflation,
-    )
+    from value_investor.committed_data_invariants import _published_deflates_memo
 
     assert not _published_deflates_memo(committed="strong_buy", published="accumulate")
     assert not _published_deflates_memo(committed="buy", published="accumulate")
