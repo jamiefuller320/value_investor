@@ -56,8 +56,12 @@ from value_investor.strategy_book_signals import (
     universe_markets,
 )
 
-# One run may download this many names. The rest wait for the next weekday.
-NAMES_PER_RUN = 500
+# One run may download this many names. The rest wait for the next weekday slot.
+# Sized from weekday GHA ``forward`` job timings (Dec 2025): ~0.36 s/name at the
+# cap with ``PAUSE_SECONDS`` between markets; ~3 min for 500 fetches; no observed
+# yfinance 429s on those runs. Two cron slots (17:45 and 21:30 UTC) already exist;
+# 1000 names per slot is ~6.5 min, within ~2x headroom before the ranking shadow.
+NAMES_PER_RUN = 1000
 # Sector-pool rotation must not let one large market spend the whole post-buy cap.
 SECTOR_POOL_MAX_PER_MARKET_PER_RUN = 48
 # When the sector gate store reports price-chart coverage gaps, hold back buy-tier

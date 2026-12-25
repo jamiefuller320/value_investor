@@ -10,6 +10,8 @@ import pandas as pd
 
 from value_investor.price_charts import chart_filename
 from value_investor.strategy_book_prices import (
+    NAMES_PER_RUN,
+    SECTOR_POOL_GAP_RESERVE_BUDGET,
     _sector_fetch_sessions,
     plan_close_refresh,
     run_close_refresh,
@@ -40,6 +42,16 @@ def _short_current_chart(path: Path, *, last: date, days: int = 100) -> None:
             "signal": "hold",
         },
     )
+
+
+def test_default_close_refresh_budget_covers_session_and_sector_progress() -> None:
+    """Cap is sized for ~534 session due plus sector refill in one weekday slot."""
+    session_due_ceiling = 534
+    assert NAMES_PER_RUN >= session_due_ceiling + SECTOR_POOL_GAP_RESERVE_BUDGET
+    sector_per_run_floor = (
+        NAMES_PER_RUN - session_due_ceiling - SECTOR_POOL_GAP_RESERVE_BUDGET - 70
+    )
+    assert sector_per_run_floor >= 300
 
 
 def test_sector_fetch_sessions_bumps_closes_through_when_gate_history_short(
