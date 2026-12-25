@@ -20,8 +20,7 @@ def _bash_snippet(snippet: str) -> subprocess.CompletedProcess[str]:
 def test_main_moved_under_push_detects_fetch_first(tmp_path: Path):
     log = tmp_path / "push.log"
     log.write_text(
-        " ! [rejected] HEAD -> main (fetch first)\n"
-        "error: failed to push some refs\n",
+        " ! [rejected] HEAD -> main (fetch first)\nerror: failed to push some refs\n",
         encoding="utf-8",
     )
     proc = _bash_snippet(f'main_moved_under_push "{log}" && echo yes || echo no')

@@ -133,7 +133,9 @@ def test_narrow_stash_push_survives_leftover_dirty_ops_status(tmp_path: Path):
     _git(other, "push", "origin", "main")
 
     (data / "ingest_health_log.json").write_text('{"entries":[{"ok":true}]}\n', encoding="utf-8")
-    (data / "ops_status.json").write_text('{"run_at":"stale-local","overall":"ok"}\n', encoding="utf-8")
+    (data / "ops_status.json").write_text(
+        '{"run_at":"stale-local","overall":"ok"}\n', encoding="utf-8"
+    )
 
     result = subprocess.run(
         ["bash", "scripts/push_ingest_loop_artifacts.sh", "chore: weekday ingest loop [skip ci]"],
