@@ -711,6 +711,39 @@ def test_ops_monitor_check_annual_eps_sources(tmp_path: Path):
     assert check_annual_eps_sources(data_dir=tmp_path / "empty") == []
 
 
+def _transport_only_client_errors(errors: list[str]) -> bool:
+    """True when every client error is a live-network transport flake, not API/data."""
+    if not errors:
+        return False
+    for err in errors:
+        if err.startswith("HTTP ") or err.startswith("ValueError "):
+            return False
+        if err.startswith(("TimeoutError ", "URLError ", "OSError ")):
+            continue
+        lower = err.lower()
+        if "ssl" in lower or "connectionerror" in lower:
+            continue
+        return False
+    return True
+
+
+def test_transport_only_client_errors():
+    assert _transport_only_client_errors(
+        ["TimeoutError https://filings.xbrl.org/api/x: _ssl.c:994: handshake timed out"]
+    )
+    assert _transport_only_client_errors(
+        ["OSError https://filings.xbrl.org/api/x: [Errno 9] Bad file descriptor"]
+    )
+    assert not _transport_only_client_errors([])
+    assert not _transport_only_client_errors(["HTTP 503 https://filings.xbrl.org/api/x"])
+    assert not _transport_only_client_errors(
+        [
+            "TimeoutError https://filings.xbrl.org/api/x: slow",
+            "HTTP 500 https://filings.xbrl.org/api/y",
+        ]
+    )
+
+
 def test_run_respects_ticker_budget(tmp_path: Path):
     data = _data_dir(tmp_path)
     client = xe.XbrlClient(http_get=FakeHttp({}), sleep_s=0)
@@ -727,7 +760,10 @@ def test_run_respects_ticker_budget(tmp_path: Path):
 def test_live_tesco_filings_list_and_extract():
     client = xe.XbrlClient()
     filings = client.list_filings(TSCO_LEI)
-    assert filings, f"list_filings returned nothing; errors={client.errors!r}"
+    if not filings:
+        if _transport_only_client_errors(client.errors):
+            pytest.skip(f"filings.xbrl.org transport failure: {client.errors}")
+        assert filings, f"list_filings returned nothing; errors={client.errors!r}"
     assert filings[0]["period_end"] >= "2026-02-28"
     payload = client.filing_json(filings[0]["json_url"])
     years = xe.extract_annual_facts(payload or {})

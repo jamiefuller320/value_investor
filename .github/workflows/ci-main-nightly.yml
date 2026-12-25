@@ -103,13 +103,13 @@ jobs:
           python3 scripts/refresh_ci_pytest_durations.py /tmp/merged-pytest-durations.log \
             --marker "nightly full suite (live_network included)"
 
-      - name: Configure git author
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
+      # gha_commit_artifacts.sh rebases and retries pushes while catalogue /
+      # ingest jobs advance main (git-auto-commit lost the race on refresh).
       - name: Commit refreshed shard durations
-        uses: stefanzweifel/git-auto-commit-action@v6
-        with:
-          commit_message: "chore: refresh CI pytest shard durations [skip ci]"
-          file_pattern: tests/ci_pytest_durations.json
+        env:
+          COMMIT_MESSAGE: "chore: refresh CI pytest shard durations [skip ci]"
+          GHA_COMMIT_LABEL: "CI pytest shard durations"
+          GHA_COMMIT_ATTEMPTS: "30"
+          GHA_COMMIT_SLEEP_CAP: "5"
+          GHA_COMMIT_OWNED: tests/ci_pytest_durations.json
+        run: bash scripts/gha_commit_artifacts.sh
