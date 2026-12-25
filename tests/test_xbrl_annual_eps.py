@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.live_network_transport import (
+from live_network_transport import (
     transport_only_client_errors as _transport_only_client_errors,
 )
 from value_investor.research import xbrl_annual_eps as xe
