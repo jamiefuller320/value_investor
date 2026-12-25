@@ -216,6 +216,8 @@ def test_plan_close_refresh_reserves_sector_pool_when_gate_reports_chart_gaps(
     assert iseq["sector_pool_take"] > 0
     assert "IR5B.IR" in iseq["refresh_tickers"]
     assert plan["budget_take"] == 100
-    sector_take_total = sum(int(row.get("sector_pool_take") or 0) for row in plan["markets"].values())
+    sector_take_total = sum(
+        int(row.get("sector_pool_take") or 0) for row in plan["markets"].values()
+    )
     assert sector_take_total > 0
     assert plan["markets"]["ftse350"]["budget_take"] < 100
