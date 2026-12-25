@@ -13,6 +13,7 @@ from value_investor.ops_monitor import (
 )
 from value_investor.strategy_book_memo_ranking_shadow import (
     MEMO_PASS_PER_RUN_CAP,
+    MEMO_PASS_TIME_BUDGET,
     OBSERVE_CEILING_MEMOS,
     OBSERVE_CEILING_REVIEW_ON,
     OBSERVE_CEILING_USD,
@@ -619,7 +620,9 @@ def test_observe_memo_holdings_sort_before_other_names(tmp_path: Path, monkeypat
     assert plan["selected"][0]["ticker"] == "HOLD.L"
 
 
-def test_fresh_store_warns_when_memo_pass_cut_short_twice() -> None:
+def test_routine_time_budget_cut_short_stays_info_strategy_lane() -> None:
+    from value_investor.ops_finding_lanes import LANE_STRATEGY_FINDING, finding_lane
+
     fresh = {
         "generated_at": "2026-11-16T21:40:00+00:00",
         "influences_live": False,
@@ -635,17 +638,50 @@ def test_fresh_store_warns_when_memo_pass_cut_short_twice() -> None:
         "input_gaps": {"ranked_sources": []},
         "readout": {"status": "awaiting_closed_outcomes", "counts_as_evidence": False},
         "memo_run": {
-            "memo_pass_status": MEMO_PASS_PER_RUN_CAP,
-            "memo_pass_planned": 50,
-            "memo_pass_attempted": 45,
-            "cut_short_streak": 2,
-            "memo_per_run_cap": 45,
+            "memo_pass_status": MEMO_PASS_TIME_BUDGET,
+            "memo_candidates_due": 200,
+            "memo_candidates_selected": 200,
+            "memo_pass_attempted": 85,
+            "memo_backlog_end": 115,
+            "memo_p1_deferred": 0,
+            "memo_backlog_grew": False,
+            "memo_per_run_cap": 120,
+            "memo_time_budget_seconds": 5400,
+        },
+    }
+    rows = findings_from_store(fresh, now=datetime(2026, 11, 16, 22, tzinfo=UTC))
+    cut = [row for row in rows if row["title"] == TITLE_MEMO_PASS_CUT_SHORT]
+    assert cut and cut[0]["severity"] == "info"
+    assert finding_lane(cut[0]) == LANE_STRATEGY_FINDING
+
+
+def test_p1_left_unmemoed_cut_short_warns_ops_lane() -> None:
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+
+    fresh = {
+        "generated_at": "2026-11-16T21:40:00+00:00",
+        "influences_live": False,
+        "counts": {"candidates": 1, "filled": 1, "skipped_no_slot": 0, "gate_rejected": 0},
+        "markets": {},
+        "cost": {"usd_per_candidate_per_day": 0.4, "weekday_week_usd": 8.0},
+        "input_gaps": {"ranked_sources": []},
+        "readout": {"status": "awaiting_closed_outcomes", "counts_as_evidence": False},
+        "memo_run": {
+            "memo_pass_status": MEMO_PASS_TIME_BUDGET,
+            "memo_candidates_due": 120,
+            "memo_candidates_selected": 120,
+            "memo_pass_attempted": 85,
+            "memo_backlog_end": 40,
+            "memo_p1_deferred": 2,
+            "memo_backlog_grew": False,
+            "memo_per_run_cap": 120,
             "memo_time_budget_seconds": 5400,
         },
     }
     rows = findings_from_store(fresh, now=datetime(2026, 11, 16, 22, tzinfo=UTC))
     cut = [row for row in rows if row["title"] == TITLE_MEMO_PASS_CUT_SHORT]
     assert cut and cut[0]["severity"] == "warn"
+    assert finding_lane(cut[0]) == LANE_OPS_WARNING
 
 
 def test_observe_memo_request_records_spend_and_stays_observe_only(tmp_path: Path) -> None:
