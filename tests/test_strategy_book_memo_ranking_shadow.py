@@ -312,9 +312,7 @@ def test_synthetic_pool_can_compare_only_after_the_rule_text() -> None:
     assert result["comparison"]["beats_registered_and_random"] is True
 
 
-def test_apply_writes_store_before_observe_memo_requests(
-    tmp_path: Path, monkeypatch
-) -> None:
+def test_apply_writes_store_before_observe_memo_requests(tmp_path: Path, monkeypatch) -> None:
     """Regression: GHA step timeouts during --request-memos must not leave a stale store."""
     data = tmp_path / "docs" / "data"
     data.mkdir(parents=True)
@@ -539,7 +537,11 @@ def test_observe_memo_per_run_cap_stops_cleanly(tmp_path: Path) -> None:
 
     def runner(**kwargs):
         calls.append(kwargs["ticker"])
-        return {"verdict": "accumulate", "finished_at": "2026-11-17T01:00:00+00:00", "written_paths": []}
+        return {
+            "verdict": "accumulate",
+            "finished_at": "2026-11-17T01:00:00+00:00",
+            "written_paths": [],
+        }
 
     names = [
         {
@@ -592,8 +594,20 @@ def test_observe_memo_holdings_sort_before_other_names(tmp_path: Path, monkeypat
         encoding="utf-8",
     )
     due = [
-        {"market": "ftse350", "ticker": "ZZZ.L", "disposition": "filled", "session": "2026-11-16", "rank": 0},
-        {"market": "ftse350", "ticker": "HOLD.L", "disposition": "filled", "session": "2026-11-16", "rank": 0},
+        {
+            "market": "ftse350",
+            "ticker": "ZZZ.L",
+            "disposition": "filled",
+            "session": "2026-11-16",
+            "rank": 0,
+        },
+        {
+            "market": "ftse350",
+            "ticker": "HOLD.L",
+            "disposition": "filled",
+            "session": "2026-11-16",
+            "rank": 0,
+        },
     ]
     plan = plan_observe_memos(
         due,
@@ -609,7 +623,13 @@ def test_fresh_store_warns_when_memo_pass_cut_short_twice() -> None:
     fresh = {
         "generated_at": "2026-11-16T21:40:00+00:00",
         "influences_live": False,
-        "counts": {"candidates": 1, "filled": 1, "skipped_no_slot": 0, "gate_rejected": 0, "scored": 0},
+        "counts": {
+            "candidates": 1,
+            "filled": 1,
+            "skipped_no_slot": 0,
+            "gate_rejected": 0,
+            "scored": 0,
+        },
         "markets": {},
         "cost": {"usd_per_candidate_per_day": 0.4, "weekday_week_usd": 8.0},
         "input_gaps": {"ranked_sources": []},

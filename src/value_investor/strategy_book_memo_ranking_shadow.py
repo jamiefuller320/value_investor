@@ -771,9 +771,7 @@ def plan_observe_memos(
         due.append(row)
     root = Path(repo_root) if repo_root is not None else Path()
     holdings = open_primary_holdings(repo_paths(root))
-    due = _prioritize_observe_due(
-        due, paths=repo_paths(root), holdings=holdings, now=now
-    )
+    due = _prioritize_observe_due(due, paths=repo_paths(root), holdings=holdings, now=now)
     room_usd = max(0.0, WEEKLY_BUDGET_USD - float(spent_this_week_usd))
     room_n = int(round(room_usd * 100)) // int(round(float(ESTIMATED_MEMO_USD) * 100))
     cap = min(room_n, WEEKLY_CAP_MEMOS)
