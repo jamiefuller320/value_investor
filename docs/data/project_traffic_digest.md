@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-25T19:04:42.039200+00:00`
+Generated: `2026-12-25T22:11:25.328963+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -37,7 +37,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `data_self_heal`/verified PR #1730 `eng-20261225-01` — Root cause ec5ef90c826457a0: Data pillar stalled name trace
 
 ## PR fix occasions — common failure reasons
-- Occasion count: 500
+- Occasion count: 499
 - `validate failed` — 12×
 - `validate check failed` — 7×
 - `merge_conflict:dirty` — 6×
