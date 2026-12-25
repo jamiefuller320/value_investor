@@ -28,6 +28,10 @@ _RESEARCH_NAMES = {"research.json", "research.md", "timeline.json", "agent_id.tx
 _VENDOR_MARKERS = ("eodhd", "sharadar")
 
 
+class PinnedScreenRestoreError(RuntimeError):
+    """Pinned screen snapshot could not be restored from git."""
+
+
 def _log_identity(row: dict[str, Any]) -> tuple[str, str, str, str, str]:
     return (
         str(row.get("market") or ""),
@@ -180,6 +184,33 @@ def _git(
     )
 
 
+def _commit_object_present(repo_root: Path, commit: str) -> bool:
+    proc = _git(repo_root, ["cat-file", "-e", f"{commit}^{{commit}}"], check=False)
+    return proc.returncode == 0
+
+
+def ensure_git_commit(repo_root: Path, commit: str) -> None:
+    """Make ``commit`` reachable in this checkout (shallow CI jobs fetch by SHA)."""
+    if not _commit_sha(commit):
+        raise PinnedScreenRestoreError(f"refusing to restore pinned screens at {commit!r}")
+    if _commit_object_present(repo_root, commit):
+        return
+    fetch = _git(
+        repo_root,
+        ["fetch", "--quiet", "--depth=1", "origin", commit],
+        check=False,
+    )
+    if fetch.returncode == 0 and _commit_object_present(repo_root, commit):
+        return
+    short = commit[:12]
+    detail = (fetch.stderr or fetch.stdout or "").strip()
+    suffix = f" ({detail})" if detail else ""
+    raise PinnedScreenRestoreError(
+        f"pinned screen commit {short} is not in this checkout and "
+        f"git fetch origin {short} failed{suffix}; budget-skip replay skipped"
+    )
+
+
 def restore_pinned_screens(repo_root: Path, snapshots: list[dict[str, str]]) -> list[str]:
     restored: list[str] = []
     try:
@@ -187,8 +218,15 @@ def restore_pinned_screens(repo_root: Path, snapshots: list[dict[str, str]]) -> 
             path = str(item.get("path") or "")
             commit = str(item.get("commit") or "").lower()
             if not _pinned_screen_path(path) or not _commit_sha(commit):
-                raise ValueError(f"refusing to check out {path} at {commit}")
-            _git(repo_root, ["checkout", commit, "--", path])
+                raise PinnedScreenRestoreError(f"refusing to check out {path} at {commit}")
+            ensure_git_commit(repo_root, commit)
+            checkout = _git(repo_root, ["checkout", commit, "--", path], check=False)
+            if checkout.returncode != 0:
+                detail = (checkout.stderr or checkout.stdout or "").strip()
+                raise PinnedScreenRestoreError(
+                    f"git checkout {commit[:12]} -- {path} failed"
+                    + (f": {detail}" if detail else "")
+                )
             restored.append(path)
     except Exception:
         drop_pinned_screens(repo_root, restored)

@@ -927,6 +927,71 @@ def _seed_budget_skip(tmp_path: Path, *, session: str = SESSION.isoformat()) -> 
     assert skipped["logged"][0]["skip_reason"] == "memo_not_ready_budget"
 
 
+def test_pinned_screen_restore_failure_surfaces_memo_job_failed(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from value_investor.strategy_book_memo_catchup import PinnedScreenRestoreError
+
+    _green(tmp_path)
+    _write_json(
+        tmp_path / "docs/data/strategy_book_registration.json",
+        {"signed": True, "spend_enabled": True},
+    )
+    pin_commit = "d" * 40
+    screen = tmp_path / "docs/data/library/markets/aex/screen"
+    screen.mkdir(parents=True)
+    (screen / "latest_signals.csv").write_text("ticker\nPRX.AS\n", encoding="utf-8")
+    (screen / "latest_summary.json").write_text("{}", encoding="utf-8")
+    log_path = tmp_path / "docs/data/strategy_book_memo_log.jsonl"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_path.write_text(
+        json.dumps(
+            {
+                "ticker": "PRX.AS",
+                "market": "aex",
+                "kind": "signal_day",
+                "session": "2026-11-20",
+                "action": "skipped",
+                "skip_reason": "memo_not_ready_budget",
+                "data_commit": pin_commit,
+                "inputs": [
+                    {
+                        "path": "docs/data/library/markets/aex/screen/latest_signals.csv",
+                        "sha256": "abc",
+                    },
+                    {
+                        "path": "docs/data/library/markets/aex/screen/latest_summary.json",
+                        "sha256": "def",
+                    },
+                ],
+            },
+            separators=(",", ":"),
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    def boom(*_args, **_kwargs):
+        raise PinnedScreenRestoreError("pinned screen commit deadbeef is missing")
+
+    monkeypatch.setattr(
+        "value_investor.strategy_book_memo_catchup.restore_pinned_screens",
+        boom,
+    )
+    summary = run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 3, 20, tzinfo=UTC),
+        markets=[],
+        persist=False,
+        runner=lambda **_kwargs: (_ for _ in ()).throw(AssertionError("runner")),
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    assert any("missing" in str(item) for item in summary.get("errors") or [])
+    findings = findings_from_memo_job(summary)
+    assert any(row.get("title") == "Strategy book memo job failed" for row in findings)
+
+
 def test_past_fill_budget_skip_retry_after_fill_close(tmp_path: Path) -> None:
     _seed_budget_skip(tmp_path)
     _extend_signal_chart(tmp_path, [date(2026, 10, 31)], [39.0])
