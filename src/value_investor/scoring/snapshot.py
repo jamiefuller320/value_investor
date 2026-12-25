@@ -444,19 +444,13 @@ def clamp_snapshot_research_verdict_to_memo(
     snapshot: dict[str, Any],
     memo_verdict: str | None,
 ) -> dict[str, Any]:
-    """Ensure publish-side snapshot verdict never reads above the committed memo."""
-    from value_investor.research.verdict import more_conservative_research_verdict
-
+    """Set snapshot ``research_verdict`` to the committed memo when one exists."""
     if not memo_verdict:
         return snapshot
     updated = dict(snapshot)
     capped_memo = cap_research_verdict_at_accumulate(memo_verdict)
-    published = cap_research_verdict_at_accumulate(updated.get("research_verdict"))  # type: ignore[arg-type]
-    clamped = more_conservative_research_verdict(published, capped_memo)
-    if clamped:
-        updated["research_verdict"] = clamped
-    elif "research_verdict" in updated:
-        updated.pop("research_verdict", None)
+    if capped_memo:
+        updated["research_verdict"] = capped_memo
     return updated
 
 

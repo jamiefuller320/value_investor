@@ -73,6 +73,18 @@ def _published_inflates_memo(*, committed: str, published: str) -> bool:
     return rank_p > rank_c
 
 
+def _published_deflates_memo(*, committed: str, published: str) -> bool:
+    canon_c = _canonical_verdict(committed)
+    canon_p = _canonical_verdict(published)
+    if not canon_c or not canon_p:
+        return False
+    rank_c = _VERDICT_RANK.get(canon_c)
+    rank_p = _VERDICT_RANK.get(canon_p)
+    if rank_c is None or rank_p is None:
+        return False
+    return rank_p < rank_c
+
+
 def find_published_verdict_inflation(
     *,
     data_dir: Path,
@@ -124,6 +136,57 @@ def find_published_verdict_inflation(
     return sorted(inflated)
 
 
+def find_published_verdict_deflation(
+    *,
+    data_dir: Path,
+    latest_path: Path | None = None,
+    committed_root: Path | None = None,
+) -> list[str]:
+    """Tickers whose publish layer reads below the committed memo verdict."""
+    from value_investor.storage import read_json
+
+    data_dir = Path(data_dir)
+    latest_path = Path(latest_path or data_dir / "latest.json")
+    committed_root = Path(committed_root or data_dir / "research")
+    committed = _committed_verdict_map(committed_root)
+    if not committed:
+        return []
+
+    deflated: set[str] = set()
+    index_by: dict[str, str] = {}
+    report_by: dict[str, str] = {}
+
+    if latest_path.is_file():
+        payload = read_json(latest_path)
+        if isinstance(payload, dict):
+            for row in payload.get("research") or []:
+                if isinstance(row, dict) and row.get("ticker"):
+                    ticker = _research_ticker_key(row.get("ticker"))
+                    index_by[ticker] = _normalized_research_verdict(row.get("research_verdict"))
+            for row in payload.get("reports") or []:
+                if isinstance(row, dict) and row.get("ticker"):
+                    ticker = _research_ticker_key(row.get("ticker"))
+                    report_by[ticker] = _normalized_research_verdict(row.get("research_verdict"))
+
+    for ticker, memo_verdict in committed.items():
+        if ticker in index_by and _published_deflates_memo(
+            committed=memo_verdict, published=index_by[ticker]
+        ):
+            deflated.add(ticker)
+        if ticker in report_by and _published_deflates_memo(
+            committed=memo_verdict, published=report_by[ticker]
+        ):
+            deflated.add(ticker)
+        snapshot_path = committed_root / ticker / "sources" / "screening_snapshot.json"
+        if snapshot_path.is_file():
+            snap = read_json(snapshot_path)
+            if isinstance(snap, dict):
+                snap_v = _normalized_research_verdict(snap.get("research_verdict"))
+                if _published_deflates_memo(committed=memo_verdict, published=snap_v):
+                    deflated.add(ticker)
+    return sorted(deflated)
+
+
 def _check_publish_triangle(*, data_dir: Path) -> list[InvariantIssue]:
     metrics = research_publish_triangle_metrics(data_dir=data_dir)
     if metrics.get("cohesive") is True:
@@ -151,20 +214,34 @@ def _check_publish_triangle(*, data_dir: Path) -> list[InvariantIssue]:
 
 
 def _check_verdict_inflation(*, data_dir: Path) -> list[InvariantIssue]:
-    tickers = find_published_verdict_inflation(data_dir=data_dir)
-    if not tickers:
-        return []
-    sample = ", ".join(tickers[:12])
-    suffix = f" (+{len(tickers) - 12} more)" if len(tickers) > 12 else ""
-    return [
-        InvariantIssue(
-            check="verdict_inflation",
-            detail=(
-                f"{len(tickers)} name(s) publish accumulate or higher while the memo "
-                f"is neutral, caution or pass: {sample}{suffix}"
-            ),
+    issues: list[InvariantIssue] = []
+    inflated = find_published_verdict_inflation(data_dir=data_dir)
+    if inflated:
+        sample = ", ".join(inflated[:12])
+        suffix = f" (+{len(inflated) - 12} more)" if len(inflated) > 12 else ""
+        issues.append(
+            InvariantIssue(
+                check="verdict_inflation",
+                detail=(
+                    f"{len(inflated)} name(s) publish accumulate or higher while the memo "
+                    f"is neutral, caution or pass: {sample}{suffix}"
+                ),
+            )
         )
-    ]
+    deflated = find_published_verdict_deflation(data_dir=data_dir)
+    if deflated:
+        sample = ", ".join(deflated[:12])
+        suffix = f" (+{len(deflated) - 12} more)" if len(deflated) > 12 else ""
+        issues.append(
+            InvariantIssue(
+                check="verdict_deflation",
+                detail=(
+                    f"{len(deflated)} name(s) publish below the committed memo verdict "
+                    f"(stale downgrade on snapshot or overlay): {sample}{suffix}"
+                ),
+            )
+        )
+    return issues
 
 
 def _check_ftse_pound_caps(*, repo_root: Path) -> list[InvariantIssue]:
