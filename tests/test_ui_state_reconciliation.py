@@ -468,6 +468,10 @@ def test_dashboard_v2_stale_store_warns(tmp_path: Path) -> None:
     assert any(
         s["store"] == "strategy_book_memo_job.json" and s["reason"] == "stale" for s in stale
     )
+    finding = ops_finding_from_reconciliation(payload)
+    assert finding is not None
+    assert finding["title"] == FINDING_TITLE
+    assert "dashboard_v2_stores_present_and_fresh" in finding["summary"]
 
 
 def test_dashboard_v2_missing_date_warns(tmp_path: Path) -> None:

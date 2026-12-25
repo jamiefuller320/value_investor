@@ -198,6 +198,38 @@ def test_restore_pinned_screens_fetches_missing_commit_in_shallow_clone(tmp_path
     assert (shallow / rel).read_text(encoding="utf-8") == "new\n"
 
 
+def test_restore_pinned_screens_checkout_failure_raises_pinned_error(
+    tmp_path: Path, monkeypatch
+) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _run_git(repo, "init", "-b", "main")
+    _run_git(repo, "config", "user.email", "t@example.com")
+    _run_git(repo, "config", "user.name", "t")
+    (repo / "README").write_text("x\n", encoding="utf-8")
+    _run_git(repo, "add", "README")
+    _run_git(repo, "commit", "-m", "init")
+    sha = _head(repo)
+    rel = "docs/data/library/markets/aex/screen/latest_signals.csv"
+    snapshots = [{"path": rel, "commit": sha}]
+
+    def fake_ensure(_root: Path, _commit: str) -> None:
+        return None
+
+    monkeypatch.setattr(
+        "value_investor.strategy_book_memo_catchup.ensure_git_commit",
+        fake_ensure,
+    )
+    monkeypatch.setattr(
+        "value_investor.strategy_book_memo_catchup._git",
+        lambda _root, args, **kwargs: subprocess.CompletedProcess(
+            args, 128, "", "path not in tree"
+        ),
+    )
+    with pytest.raises(PinnedScreenRestoreError, match="git checkout"):
+        restore_pinned_screens(repo, snapshots)
+
+
 def test_ensure_git_commit_raises_when_sha_is_unreachable(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()

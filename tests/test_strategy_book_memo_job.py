@@ -927,6 +927,115 @@ def _seed_budget_skip(tmp_path: Path, *, session: str = SESSION.isoformat()) -> 
     assert skipped["logged"][0]["skip_reason"] == "memo_not_ready_budget"
 
 
+def test_pinned_screen_restore_failure_still_persists_fresh_summary(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from value_investor.strategy_book_memo_catchup import PinnedScreenRestoreError
+
+    _green(tmp_path)
+    _write_json(
+        tmp_path / "docs/data/strategy_book_registration.json",
+        {"signed": True, "spend_enabled": True},
+    )
+    log_path = tmp_path / "docs/data/strategy_book_memo_log.jsonl"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_path.write_text(
+        json.dumps(
+            {
+                "ticker": "PRX.AS",
+                "market": "aex",
+                "kind": "signal_day",
+                "session": "2026-11-20",
+                "action": "skipped",
+                "skip_reason": "memo_not_ready_budget",
+                "data_commit": "d" * 40,
+                "inputs": [
+                    {
+                        "path": "docs/data/library/markets/aex/screen/latest_signals.csv",
+                        "sha256": "abc",
+                    }
+                ],
+            },
+            separators=(",", ":"),
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    moment = datetime(2026, 12, 25, 8, 0, tzinfo=UTC)
+
+    monkeypatch.setattr(
+        "value_investor.strategy_book_memo_catchup.restore_pinned_screens",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(
+            PinnedScreenRestoreError("git checkout deadbeef -- latest_signals.csv failed")
+        ),
+    )
+    summary = run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=moment,
+        markets=[],
+        persist=True,
+        runner=lambda **_kwargs: (_ for _ in ()).throw(AssertionError("runner")),
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    assert summary["generated_at"] == moment.isoformat()
+    stored = json.loads(
+        (tmp_path / "docs/data/strategy_book_memo_job.json").read_text(encoding="utf-8")
+    )
+    assert stored["generated_at"] == moment.isoformat()
+    assert stored["last_run_at"] == moment.isoformat()
+
+
+def test_check_strategy_book_memo_job_does_not_crash_on_pinned_restore_failure(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from value_investor.ops_monitor import check_strategy_book_memo_job
+    from value_investor.strategy_book_memo_catchup import PinnedScreenRestoreError
+
+    _green(tmp_path)
+    _write_json(
+        tmp_path / "docs/data/strategy_book_registration.json",
+        {"signed": True, "spend_enabled": True},
+    )
+    log_path = tmp_path / "docs/data/strategy_book_memo_log.jsonl"
+    log_path.write_text(
+        json.dumps(
+            {
+                "ticker": "PRX.AS",
+                "market": "aex",
+                "kind": "signal_day",
+                "session": "2026-11-20",
+                "action": "skipped",
+                "skip_reason": "memo_not_ready_budget",
+                "data_commit": "d" * 40,
+                "inputs": [
+                    {
+                        "path": "docs/data/library/markets/aex/screen/latest_signals.csv",
+                        "sha256": "abc",
+                    }
+                ],
+            },
+            separators=(",", ":"),
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "value_investor.strategy_book_memo_catchup.restore_pinned_screens",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(
+            PinnedScreenRestoreError("git checkout deadbeef failed")
+        ),
+    )
+    findings = check_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 12, 25, 8, tzinfo=UTC),
+        persist=True,
+    )
+    assert findings
+    assert all(row.title != "Ops monitor check crashed" for row in findings)
+    assert any(row.title == "Strategy book memo job failed" for row in findings)
+
+
 def test_pinned_screen_restore_failure_surfaces_memo_job_failed(
     tmp_path: Path, monkeypatch
 ) -> None:
