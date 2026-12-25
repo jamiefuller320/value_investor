@@ -12,8 +12,8 @@ from value_investor.committed_data_invariants import (
     find_published_verdict_deflation,
     find_published_verdict_inflation,
 )
-from value_investor.scoring.snapshot import clamp_snapshot_research_verdict_to_memo
 from value_investor.ops_monitor import check_committed_data_invariants
+from value_investor.scoring.snapshot import clamp_snapshot_research_verdict_to_memo
 
 
 def _write_json(path: Path, payload: object) -> None:
