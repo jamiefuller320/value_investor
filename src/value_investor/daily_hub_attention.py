@@ -542,7 +542,11 @@ def build_daily_status_report(
     digest = _safe_read(data_dir / POST_SELL_CUE_DIGEST_FILENAME)
     disposition = load_b3_push_disposition(data_dir)
 
-    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, LANE_STRATEGY_FINDING, finding_lane
+    from value_investor.ops_finding_lanes import (
+        LANE_OPS_WARNING,
+        LANE_STRATEGY_FINDING,
+        finding_lane,
+    )
 
     findings = [f for f in (ops.get("findings") or []) if isinstance(f, dict)]
     ops_warning_rows = [
