@@ -160,6 +160,9 @@ MISSING_YEAR_RECHECK_DAYS = 1
 UNRESOLVED_RECHECK_DAYS = 14
 LIST_TIMEOUT_S = 40
 JSON_TIMEOUT_S = 120
+# Nightly shards hit filings.xbrl.org in parallel; occasional 40s timeouts and 5xx.
+JSON_GET_RETRIES = 2
+_RETRYABLE_HTTP_CODES = frozenset({429, 502, 503, 504})
 
 DEFAULT_DATA_DIR = Path("docs/data")
 DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
@@ -843,8 +846,13 @@ class _KeepAliveGet:
         for attempt in (0, 1):
             if self.conn is None:
                 self.conn = http.client.HTTPSConnection(self.host, timeout=timeout)
-            elif self.conn.sock is not None:
-                self.conn.sock.settimeout(timeout)
+            else:
+                try:
+                    if self.conn.sock is not None:
+                        self.conn.sock.settimeout(timeout)
+                except OSError:
+                    self.close()
+                    self.conn = http.client.HTTPSConnection(self.host, timeout=timeout)
             try:
                 self.conn.request("GET", path, headers=request_headers)
                 response = self.conn.getresponse()
@@ -852,6 +860,12 @@ class _KeepAliveGet:
             except TimeoutError:
                 self.close()
                 raise
+            except OSError:
+                # Stale keep-alive socket (including errno 9 after a prior timeout).
+                self.close()
+                if attempt:
+                    raise
+                continue
             except (http.client.HTTPException, ConnectionError):
                 # A kept-alive socket the server already closed: reconnect once.
                 self.close()
@@ -892,18 +906,44 @@ class XbrlClient:
     def get_json(self, url: str, *, timeout: int) -> Any:
         if self._throttle is None:
             self._throttle = _Throttle(self.sleep_s)
-        self._throttle.wait()
-        self.requests += 1
-        try:
-            raw = self._getter()(url, headers={"Accept": "application/json"}, timeout=timeout)
-            return json.loads(raw.decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            if exc.code != 404:
+        for attempt in range(JSON_GET_RETRIES + 1):
+            self._throttle.wait()
+            self.requests += 1
+            try:
+                raw = self._getter()(url, headers={"Accept": "application/json"}, timeout=timeout)
+                return json.loads(raw.decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                if exc.code == 404:
+                    return None
+                if exc.code in _RETRYABLE_HTTP_CODES and attempt < JSON_GET_RETRIES:
+                    if exc.code == 429:
+                        retry_after = 5.0
+                        if exc.headers is not None:
+                            try:
+                                retry_after = float(exc.headers.get("Retry-After") or 5)
+                            except (TypeError, ValueError):
+                                pass
+                        time.sleep(min(30.0, max(self.sleep_s, retry_after)))
+                    else:
+                        time.sleep(self.sleep_s * (attempt + 1))
+                    continue
                 self.errors.append(f"HTTP {exc.code} {url}")
-            return None
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
-            self.errors.append(f"{type(exc).__name__} {url}: {exc}")
-            return None
+                return None
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                if attempt < JSON_GET_RETRIES:
+                    getter = self.http_get
+                    if getter is None:
+                        getter = self._getter()
+                    if isinstance(getter, _KeepAliveGet):
+                        getter.close()
+                    time.sleep(self.sleep_s * (attempt + 1))
+                    continue
+                self.errors.append(f"{type(exc).__name__} {url}: {exc}")
+                return None
+            except ValueError as exc:
+                self.errors.append(f"{type(exc).__name__} {url}: {exc}")
+                return None
+        return None
 
     def search_entities(self, name: str) -> list[dict[str, str]]:
         filt = json.dumps([{"name": "name", "op": "ilike", "val": f"%{name}%"}])
