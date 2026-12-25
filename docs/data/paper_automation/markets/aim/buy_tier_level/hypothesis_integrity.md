@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-24T14:18:40.318694+00:00
+Track: `buy_tier_level` · updated 2026-12-25T14:18:58.319267+00:00
 
 ## Portfolio loser feedback
 
@@ -114,6 +114,7 @@ Track: `buy_tier_level` · updated 2026-12-24T14:18:40.318694+00:00
 - research accumulate
 
 ### CRW.L — weakening / watch_review (+7.8%)
-- conviction 34% below intact floor
+- research verdict neutral
+- conviction 30% below intact floor
 - still buy
-- research accumulate
+- cheapness family still passes
