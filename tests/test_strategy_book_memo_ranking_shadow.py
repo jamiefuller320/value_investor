@@ -310,6 +310,52 @@ def test_synthetic_pool_can_compare_only_after_the_rule_text() -> None:
     assert result["comparison"]["beats_registered_and_random"] is True
 
 
+def test_apply_writes_store_before_observe_memo_requests(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Regression: GHA step timeouts during --request-memos must not leave a stale store."""
+    data = tmp_path / "docs" / "data"
+    data.mkdir(parents=True)
+    (tmp_path / "docs" / "ops").mkdir(parents=True)
+    (tmp_path / RULE_DOC).write_text(read_rule_text(ROOT), encoding="utf-8")
+    (data / "strategy_book_observe.json").write_text(
+        json.dumps({"influences_live": False, "events": [], "episodes": []}),
+        encoding="utf-8",
+    )
+    (data / "strategy_book_forward_status.json").write_text(
+        json.dumps({"candidates": []}),
+        encoding="utf-8",
+    )
+    path = data / "strategy_book_memo_ranking_shadow.json"
+    seen_store_before_memos: list[bool] = []
+
+    def _recording_request(*_args, **_kwargs):
+        seen_store_before_memos.append(path.is_file())
+        return {
+            "estimated_spend_usd": 0.0,
+            "influences_live": False,
+            "spend_enabled": False,
+            "names": [],
+        }
+
+    import value_investor.strategy_book_memo_ranking_shadow as shadow_mod
+
+    monkeypatch.setattr(shadow_mod, "request_observe_memos", _recording_request)
+    moment = datetime(2026, 12, 25, 22, tzinfo=UTC)
+    summary = run_shadow(
+        repo_root=tmp_path,
+        now=moment,
+        apply=True,
+        request_memos=True,
+        facts_for=lambda _candidate: _facts(),
+    )
+    assert seen_store_before_memos == [True]
+    assert summary["wrote"] is True
+    stored = json.loads(path.read_text(encoding="utf-8"))
+    assert stored["generated_at"] == moment.isoformat()
+    assert stored["memo_run"]["influences_live"] is False
+
+
 def test_run_does_not_score_pre_rule_sessions_or_write_the_book(tmp_path: Path) -> None:
     data = tmp_path / "docs" / "data"
     data.mkdir(parents=True)

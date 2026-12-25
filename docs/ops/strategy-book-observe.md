@@ -404,7 +404,10 @@ from this shadow.
 
 Weekdays, in `.github/workflows/strategy-book-forward.yml`, after the
 memo-free shadow (17:45 and 21:30 UTC). The step is `continue-on-error` and
-stops after 105 minutes. Charts are committed before this step.
+stops after 105 minutes. Charts are committed before this step. With
+`--apply`, the module writes `generated_at` before any `--request-memos`
+work so a step timeout still leaves a fresh store for ops-monitor; a
+completed run writes again after memos return.
 
 ```bash
 ftse-strategy-book-memo-ranking-shadow --repo-root .           # counts only

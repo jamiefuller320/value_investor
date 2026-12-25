@@ -1316,13 +1316,32 @@ def run_shadow(
         episodes = list(observe.get("episodes") or []) if episodes is None else episodes
         roster = list(status.get("candidates") or []) if roster is None else roster
     candidates = collect_candidates(events, episodes, roster)
+    cards = build_cards(candidates, repo_root=root, facts_for=facts_for)
+    rule_text = read_rule_text(root)
+    markets = market_split(candidates)
+    wrote = False
+
+    def _persist(cards_: list[dict[str, Any]], memo_run_: dict[str, Any] | None) -> dict[str, Any]:
+        nonlocal wrote
+        store_ = build_store(
+            cards=cards_,
+            markets=markets,
+            now=moment,
+            rule_text=rule_text,
+            memo_run=memo_run_,
+        )
+        store_["influences_live"] = False
+        if apply:
+            write_json(paths.data / STORE_NAME, store_)
+            wrote = True
+        return store_
+
+    # Write before observe memo requests so a workflow step timeout during
+    # ``--request-memos`` still leaves a fresh ``generated_at`` for ops-monitor.
+    store = _persist(cards, None)
+
     memo_run = None
     if request_memos:
-        preview = (
-            build_cards(candidates, repo_root=root, facts_for=facts_for)
-            if facts_for is not None
-            else None
-        )
         index = (
             {}
             if facts_for is not None
@@ -1343,10 +1362,10 @@ def run_shadow(
                     "memo_at": memo_at,
                 }
             )
-        if preview is not None:
+        if facts_for is not None:
             by_id = {
                 (card.get("market"), card.get("ticker"), card.get("session")): card
-                for card in preview
+                for card in cards
             }
             for name in names:
                 card = by_id.get((name["market"], name["ticker"], name["session"]))
@@ -1364,19 +1383,8 @@ def run_shadow(
             budget_status=budget_status,
             record_spend=record_spend,
         )
-    cards = build_cards(candidates, repo_root=root, facts_for=facts_for)
-    store = build_store(
-        cards=cards,
-        markets=market_split(candidates),
-        now=moment,
-        rule_text=read_rule_text(root),
-        memo_run=memo_run,
-    )
-    store["influences_live"] = False
-    wrote = False
-    if apply:
-        write_json(paths.data / STORE_NAME, store)
-        wrote = True
+        cards = build_cards(candidates, repo_root=root, facts_for=facts_for)
+        store = _persist(cards, memo_run)
     summary = public_summary(store)
     summary["wrote"] = wrote
     summary["errors"] = []
