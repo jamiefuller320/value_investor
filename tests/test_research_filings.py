@@ -10020,9 +10020,9 @@ def test_kpn_as_builtin_esef_urls_use_koninklijke_kpn_lei():
     import json
     from pathlib import Path
 
-    lei_row = json.loads(Path("docs/data/library/issuer_identifiers.json").read_text())[
-        "issuers"
-    ]["KPN.AS"]
+    lei_row = json.loads(Path("docs/data/library/issuer_identifiers.json").read_text())["issuers"][
+        "KPN.AS"
+    ]
     assert lei_row["lei"] == "549300YO0JZHAL7FVP81"
     assert "KPN" in lei_row["lei_name"].upper()
     urls = fetch_filings_ir_allowlist("KPN.AS")
