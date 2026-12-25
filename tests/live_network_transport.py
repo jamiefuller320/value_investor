@@ -38,9 +38,7 @@ def _recording_http_get(errors: list[str]):
     return get
 
 
-def live_fetch_filing_body_hunter(
-    url: str, *, attempts: int = 3
-) -> tuple[str | None, list[str]]:
+def live_fetch_filing_body_hunter(url: str, *, attempts: int = 3) -> tuple[str | None, list[str]]:
     """Retry body fetch; distinguish transport flakes from HTTP/empty responses."""
     errors: list[str] = []
     body: str | None = None
