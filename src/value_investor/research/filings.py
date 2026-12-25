@@ -1636,8 +1636,8 @@ _ESEF_ENTITY_SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     "SKF": ("SKF Group",),
     "SKF-B": ("SKF Group",),
     "SAND": ("Sandvik AB", "Sandvik"),
-    "AZM": ("Azimut Holding", "Azimut Holding S.p.A."),
-    "AZM.MI": ("Azimut Holding", "Azimut Holding S.p.A."),
+    "AZM": ("Azimut Holding", "Azimut Holding S.p.A.", "Azimut", "AZIMUT HOLDING"),
+    "AZM.MI": ("Azimut Holding", "Azimut Holding S.p.A.", "Azimut", "AZIMUT HOLDING"),
     "KPN": ("Koninklijke KPN", "Koninklijke KPN N.V.", "KPN"),
     "KPN.AS": ("Koninklijke KPN", "Koninklijke KPN N.V.", "KPN"),
     "PHIA": ("Koninklijke Philips", "Philips", "Koninklijke Philips N.V."),
@@ -1739,9 +1739,6 @@ _ESEF_ENTITY_SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     ),
     # sti Y92.SI SGX allowlist — THBEV slugs and 1HFY2025 token need issuer match (fy false-positive).
     "Y92": ("Thai Beverage", "ThaiBev", "THBEV"),
-    # ftse_mib AZM.MI — emarketstorage hash slugs need Azimut issuer tokens for IR title gate.
-    "AZM.MI": ("Azimut Holding", "Azimut Holding S.p.A.", "Azimut", "AZIMUT HOLDING"),
-    "AZM": ("Azimut Holding", "Azimut Holding S.p.A."),
     # sti N2IU.SI SGX allowlist — MPACT 2QFY* SGXNet slugs need issuer tokens (fy false-positive).
     "N2IU": (
         "Mapletree Pan Asia Commercial Trust",
