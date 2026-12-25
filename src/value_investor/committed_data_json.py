@@ -45,7 +45,7 @@ def check_path(path: Path) -> list[str]:
     if marker is not None:
         errors.append(f"{path}: contains merge conflict marker {marker!r}")
     try:
-        payload = json.loads(text)
+        json.loads(text)
     except json.JSONDecodeError as exc:
         errors.append(f"{path}: invalid JSON ({exc})")
         return errors

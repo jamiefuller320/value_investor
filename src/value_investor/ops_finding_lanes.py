@@ -222,9 +222,8 @@ def legacy_infer_lane(finding: dict[str, Any]) -> Lane:
 
 
 def check_ops_status_findings_have_lane(path) -> list[str]:
-    from pathlib import Path
-
     import json
+    from pathlib import Path
 
     p = Path(path)
     if not p.is_file():
