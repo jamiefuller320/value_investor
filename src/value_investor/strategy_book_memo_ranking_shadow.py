@@ -26,6 +26,7 @@ import argparse
 import json
 import random
 import statistics
+import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
@@ -44,7 +45,12 @@ from value_investor.llm_agree_veto_shadow import authorize_live_llm_influence
 from value_investor.research.verdict import ALLOWED_RISK_TAGS, coerce_research_verdict
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_forward import latest_forward_slot
-from value_investor.strategy_book_memo_job import ESTIMATED_MEMO_USD, _headroom_allows
+from value_investor.strategy_book_memo_job import (
+    ESTIMATED_MEMO_USD,
+    _headroom_allows,
+    fill_close_for_signal_session,
+    open_primary_holdings,
+)
 from value_investor.strategy_book_rules import (
     MEMO_MAX_AGE_DAYS,
     SLOT_BOOK_RANDOM_SEED,
@@ -55,6 +61,7 @@ from value_investor.strategy_book_rules import (
     session_close,
 )
 from value_investor.strategy_book_signals import (
+    RepoPaths,
     history_dir_for,
     newest_screen_run,
     parse_day,
@@ -75,6 +82,18 @@ TITLE_REFRESHED = "Strategy book memo-ranking shadow refreshed"
 TITLE_MISSING = "Strategy book memo-ranking shadow missing"
 TITLE_STALE = "Strategy book memo-ranking shadow stale"
 TITLE_UNREADABLE = "Strategy book memo-ranking shadow unreadable"
+TITLE_MEMO_PASS_CUT_SHORT = "Strategy book memo-ranking memo pass cut short"
+# GHA step cap is 105 minutes; leave margin for scoring and the artifact commit.
+DEFAULT_OBSERVE_MEMO_TIME_BUDGET_SECONDS = 90 * 60
+# Measured throughput is ~1 memo/s (~98 memos in a 105-minute kill). The 90-minute
+# budget is the primary stop (~85 memos at that pace). The per-run cap is only a
+# safety ceiling above the step timeout, not the throughput target.
+DEFAULT_OBSERVE_MEMO_PER_RUN_CAP = 120
+# P1 for cut-short severity: open primary holdings or fill close within this window.
+P1_IMMINENT_FILL_SECONDS = 7 * 24 * 3600
+MEMO_PASS_COMPLETE = "complete"
+MEMO_PASS_TIME_BUDGET = "time_budget"
+MEMO_PASS_PER_RUN_CAP = "per_run_cap"
 TITLE_COST = "Strategy book memo-ranking cost"
 TITLE_GAPS = "Strategy book memo-ranking input gaps"
 
@@ -691,12 +710,70 @@ def memo_raise_spent_usd(repo_root: Path, *, now: datetime) -> float:
     return round(spent, 2)
 
 
+def _prioritize_observe_due(
+    due: list[dict[str, Any]],
+    *,
+    paths: RepoPaths,
+    holdings: set[tuple[str, str]],
+    now: datetime,
+) -> list[dict[str, Any]]:
+    """P1 serve order on observe names: holdings, then imminent signal-day fill."""
+
+    def _key(row: dict[str, Any]) -> tuple[int, float, int, str, str]:
+        market = str(row.get("market") or "")
+        ticker = str(row.get("ticker") or "").strip().upper()
+        holding = 0 if (market, ticker) in holdings else 1
+        deadline = fill_close_for_signal_session(
+            market, str(row.get("session") or ""), paths=paths, ticker=ticker
+        )
+        if deadline is None:
+            urgency = float("inf")
+        else:
+            urgency = max(0.0, (deadline - now).total_seconds())
+        disp = int(row.get("rank") or DISPOSITION_RANK.get(str(row.get("disposition") or ""), 9))
+        return (holding, urgency, disp, ticker, market)
+
+    return sorted(due, key=_key)
+
+
+def _is_p1_observe_name(
+    row: dict[str, Any],
+    *,
+    paths: RepoPaths,
+    holdings: set[tuple[str, str]],
+    now: datetime,
+) -> bool:
+    market = str(row.get("market") or "")
+    ticker = str(row.get("ticker") or "").strip().upper()
+    if market and ticker and (market, ticker) in holdings:
+        return True
+    deadline = fill_close_for_signal_session(
+        market, str(row.get("session") or ""), paths=paths, ticker=ticker
+    )
+    if deadline is None:
+        return False
+    return (deadline - now).total_seconds() <= float(P1_IMMINENT_FILL_SECONDS)
+
+
+def _count_p1_observe_names(
+    names: list[dict[str, Any]],
+    *,
+    paths: RepoPaths,
+    holdings: set[tuple[str, str]],
+    now: datetime,
+) -> int:
+    return sum(
+        1 for row in names if _is_p1_observe_name(row, paths=paths, holdings=holdings, now=now)
+    )
+
+
 def plan_observe_memos(
     names: list[dict[str, Any]],
     *,
     now: datetime,
     spent_this_week_usd: float,
     full_width_over_budget: bool,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """One memo per name. Fresh memos are reused. The observe ceiling is the cap.
 
@@ -727,7 +804,9 @@ def plan_observe_memos(
             reused.append({"market": row["market"], "ticker": row["ticker"], "memo_age_days": age})
             continue
         due.append(row)
-    due.sort(key=lambda row: (int(row["rank"]), str(row["ticker"]), str(row["market"])))
+    root = Path(repo_root) if repo_root is not None else Path()
+    holdings = open_primary_holdings(repo_paths(root))
+    due = _prioritize_observe_due(due, paths=repo_paths(root), holdings=holdings, now=now)
     room_usd = max(0.0, WEEKLY_BUDGET_USD - float(spent_this_week_usd))
     room_n = int(round(room_usd * 100)) // int(round(float(ESTIMATED_MEMO_USD) * 100))
     cap = min(room_n, WEEKLY_CAP_MEMOS)
@@ -739,9 +818,13 @@ def plan_observe_memos(
         "spent_this_week_usd": round(float(spent_this_week_usd), 2),
         "room_usd": round(room_usd, 2),
         "cap": cap,
+        "candidates_due": len(due),
+        "candidates_selected": len(selected),
+        "candidates_held_weekly": len(held),
         "selected": selected,
         "held_for_budget": held,
         "reused": reused,
+        "holdings": holdings,
     }
 
 
@@ -774,6 +857,8 @@ def request_observe_memos(
     runner: Any = None,
     budget_status: Any = None,
     record_spend: Any = None,
+    time_budget_seconds: float | None = DEFAULT_OBSERVE_MEMO_TIME_BUDGET_SECONDS,
+    per_run_cap: int | None = DEFAULT_OBSERVE_MEMO_PER_RUN_CAP,
 ) -> dict[str, Any]:
     """Ask for observe memos. Does not set a live-capital flag.
 
@@ -785,6 +870,7 @@ def request_observe_memos(
         now=now,
         spent_this_week_usd=spent_this_week_usd,
         full_width_over_budget=full_width_over_budget,
+        repo_root=repo_root,
     )
     rows: list[dict[str, Any]] = []
     for held in plan["held_for_budget"]:
@@ -799,6 +885,14 @@ def request_observe_memos(
             }
         )
     written: list[str] = []
+    budget_seconds = (
+        float(time_budget_seconds)
+        if time_budget_seconds is not None and float(time_budget_seconds) > 0
+        else None
+    )
+    attempted = 0
+    stopped_reason: str | None = None
+    stopped_at: datetime | None = None
     if not apply:
         for item in plan["selected"]:
             rows.append(
@@ -827,7 +921,20 @@ def request_observe_memos(
         reserved = 0.0
         spent = 0.0
         log_path = repo_paths(repo_root).data / MEMO_LOG_NAME
-        for item in plan["selected"]:
+        deadline_mono: float | None = None
+        if budget_seconds is not None:
+            deadline_mono = time.monotonic() + budget_seconds
+        queue = list(plan["selected"])
+        for item in queue:
+            if per_run_cap is not None and attempted >= int(per_run_cap):
+                stopped_reason = MEMO_PASS_PER_RUN_CAP
+                stopped_at = datetime.now(UTC)
+                break
+            if deadline_mono is not None and time.monotonic() >= deadline_mono:
+                stopped_reason = MEMO_PASS_TIME_BUDGET
+                stopped_at = datetime.now(UTC)
+                break
+            attempted += 1
             record_row: dict[str, Any] = {
                 "market": item["market"],
                 "ticker": item["ticker"],
@@ -874,7 +981,43 @@ def request_observe_memos(
                     spent += float(ESTIMATED_MEMO_USD)
             rows.append(record_row)
             _append_jsonl(log_path, record_row)
+        if stopped_reason and stopped_at is not None:
+            start_idx = attempted
+            for held in queue[start_idx:]:
+                rows.append(
+                    {
+                        "market": held["market"],
+                        "ticker": held["ticker"],
+                        "disposition": held.get("disposition"),
+                        "action": "skipped",
+                        "skip_reason": (
+                            "memo_time_budget"
+                            if stopped_reason == MEMO_PASS_TIME_BUDGET
+                            else "memo_per_run_cap"
+                        ),
+                        "estimated_spend_usd": 0.0,
+                    }
+                )
     requested = sum(1 for row in rows if row.get("action") == "requested")
+    planned = len(plan["selected"])
+    paths = repo_paths(repo_root)
+    holdings = (
+        plan.get("holdings")
+        if isinstance(plan.get("holdings"), set)
+        else open_primary_holdings(paths)
+    )
+    deferred_selected = list(queue[attempted:]) if apply and stopped_reason else []
+    backlog_end = len(plan["held_for_budget"]) + len(deferred_selected)
+    still_unmemoed = list(deferred_selected) + list(plan["held_for_budget"])
+    p1_deferred = _count_p1_observe_names(still_unmemoed, paths=paths, holdings=holdings, now=now)
+    if not apply or not plan["selected"]:
+        pass_status = MEMO_PASS_COMPLETE
+    elif stopped_reason:
+        pass_status = stopped_reason
+    elif attempted >= len(plan["selected"]):
+        pass_status = MEMO_PASS_COMPLETE
+    else:
+        pass_status = MEMO_PASS_COMPLETE
     return {
         "observe_only": True,
         "influences_live": False,
@@ -887,6 +1030,17 @@ def request_observe_memos(
         "reused": len(plan["reused"]),
         "written_paths": sorted(set(written)),
         "names": rows,
+        "memo_pass_status": pass_status,
+        "memo_pass_planned": planned,
+        "memo_pass_attempted": attempted if apply else 0,
+        "memo_candidates_due": plan.get("candidates_due"),
+        "memo_candidates_selected": plan.get("candidates_selected"),
+        "memo_candidates_held_weekly": plan.get("candidates_held_weekly"),
+        "memo_backlog_end": backlog_end,
+        "memo_p1_deferred": p1_deferred,
+        "memo_time_budget_seconds": budget_seconds,
+        "memo_per_run_cap": int(per_run_cap) if per_run_cap else None,
+        "memo_pass_stopped_at": stopped_at.astimezone(UTC).isoformat() if stopped_at else None,
     }
 
 
@@ -1302,6 +1456,8 @@ def run_shadow(
     memo_runner: Any = None,
     budget_status: Any = None,
     record_spend: Any = None,
+    memo_time_budget_seconds: float | None = DEFAULT_OBSERVE_MEMO_TIME_BUDGET_SECONDS,
+    memo_per_run_cap: int | None = DEFAULT_OBSERVE_MEMO_PER_RUN_CAP,
 ) -> dict[str, Any]:
     """Build the shadow. Writes only its own store, and only when ``apply`` is set."""
     root = Path(repo_root) if repo_root is not None else Path()
@@ -1309,6 +1465,7 @@ def run_shadow(
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=UTC)
     paths = repo_paths(root)
+    prior_store, _ = load_store(root)
     if events is None or episodes is None or roster is None:
         observe = _read_object(paths.observe)
         status = _read_object(paths.data / "strategy_book_forward_status.json")
@@ -1316,13 +1473,32 @@ def run_shadow(
         episodes = list(observe.get("episodes") or []) if episodes is None else episodes
         roster = list(status.get("candidates") or []) if roster is None else roster
     candidates = collect_candidates(events, episodes, roster)
+    cards = build_cards(candidates, repo_root=root, facts_for=facts_for)
+    rule_text = read_rule_text(root)
+    markets = market_split(candidates)
+    wrote = False
+
+    def _persist(cards_: list[dict[str, Any]], memo_run_: dict[str, Any] | None) -> dict[str, Any]:
+        nonlocal wrote
+        store_ = build_store(
+            cards=cards_,
+            markets=markets,
+            now=moment,
+            rule_text=rule_text,
+            memo_run=memo_run_,
+        )
+        store_["influences_live"] = False
+        if apply:
+            write_json(paths.data / STORE_NAME, store_)
+            wrote = True
+        return store_
+
+    # Write before observe memo requests so a workflow step timeout during
+    # ``--request-memos`` still leaves a fresh ``generated_at`` for ops-monitor.
+    store = _persist(cards, None)
+
     memo_run = None
     if request_memos:
-        preview = (
-            build_cards(candidates, repo_root=root, facts_for=facts_for)
-            if facts_for is not None
-            else None
-        )
         index = (
             {}
             if facts_for is not None
@@ -1343,10 +1519,10 @@ def run_shadow(
                     "memo_at": memo_at,
                 }
             )
-        if preview is not None:
+        if facts_for is not None:
             by_id = {
                 (card.get("market"), card.get("ticker"), card.get("session")): card
-                for card in preview
+                for card in cards
             }
             for name in names:
                 card = by_id.get((name["market"], name["ticker"], name["session"]))
@@ -1363,20 +1539,27 @@ def run_shadow(
             runner=memo_runner,
             budget_status=budget_status,
             record_spend=record_spend,
+            time_budget_seconds=memo_time_budget_seconds,
+            per_run_cap=memo_per_run_cap,
         )
-    cards = build_cards(candidates, repo_root=root, facts_for=facts_for)
-    store = build_store(
-        cards=cards,
-        markets=market_split(candidates),
-        now=moment,
-        rule_text=read_rule_text(root),
-        memo_run=memo_run,
-    )
-    store["influences_live"] = False
-    wrote = False
-    if apply:
-        write_json(paths.data / STORE_NAME, store)
-        wrote = True
+        if isinstance(memo_run, dict):
+            prior_run = (
+                (prior_store or {}).get("memo_run")
+                if isinstance((prior_store or {}).get("memo_run"), dict)
+                else {}
+            )
+            try:
+                prior_backlog = prior_run.get("memo_backlog_end")
+                prior_backlog_int = int(prior_backlog) if prior_backlog is not None else None
+            except (TypeError, ValueError):
+                prior_backlog_int = None
+            backlog_end = int(memo_run.get("memo_backlog_end") or 0)
+            memo_run["memo_backlog_grew"] = (
+                prior_backlog_int is not None and backlog_end > prior_backlog_int
+            )
+            memo_run["cut_short_streak"] = _memo_cut_short_streak(prior_store, memo_run)
+        cards = build_cards(candidates, repo_root=root, facts_for=facts_for)
+        store = _persist(cards, memo_run)
     summary = public_summary(store)
     summary["wrote"] = wrote
     summary["errors"] = []
@@ -1393,14 +1576,46 @@ def _read_object(path: Path) -> dict[str, Any]:
     return payload if isinstance(payload, dict) else {}
 
 
-def _finding(severity: str, title: str, summary: str) -> dict[str, Any]:
-    return {
+def _memo_cut_short_streak(
+    prior_store: dict[str, Any] | None,
+    memo_run: dict[str, Any] | None,
+) -> int:
+    prior_run = (
+        (prior_store or {}).get("memo_run")
+        if isinstance((prior_store or {}).get("memo_run"), dict)
+        else {}
+    )
+    streak = int(prior_run.get("cut_short_streak") or 0)
+    if not isinstance(memo_run, dict):
+        return streak
+    status = str(memo_run.get("memo_pass_status") or "")
+    if status == MEMO_PASS_COMPLETE:
+        return 0
+    if status in {MEMO_PASS_TIME_BUDGET, MEMO_PASS_PER_RUN_CAP}:
+        p1_left = int(memo_run.get("memo_p1_deferred") or 0)
+        if p1_left > 0 or bool(memo_run.get("memo_backlog_grew")):
+            return streak + 1
+        return streak
+    return streak
+
+
+def _finding(
+    severity: str,
+    title: str,
+    summary: str,
+    *,
+    lane: str | None = None,
+) -> dict[str, Any]:
+    row: dict[str, Any] = {
         "severity": severity,
         "category": "research",
         "title": title,
         "summary": summary,
         "auto_fixable": False,
     }
+    if lane in {"ops_warning", "strategy_finding"}:
+        row["lane"] = lane
+    return row
 
 
 def _parse_dt(value: Any) -> datetime | None:
@@ -1471,7 +1686,7 @@ def findings_from_store(
     rank_text = ", ".join(
         f"{row.get('rank')}.{row.get('source')} unlocks {row.get('would_unlock')}" for row in ranked
     )
-    return [
+    findings = [
         _finding(
             "info",
             TITLE_REFRESHED,
@@ -1490,6 +1705,43 @@ def findings_from_store(
             "No ingest. Names outside this candidate set are not counted.",
         ),
     ]
+    memo_run = store.get("memo_run") if isinstance(store.get("memo_run"), dict) else {}
+    pass_status = str(memo_run.get("memo_pass_status") or "")
+    if pass_status and pass_status != MEMO_PASS_COMPLETE:
+        from value_investor.ops_finding_lanes import LANE_OPS_WARNING, LANE_STRATEGY_FINDING
+
+        due = memo_run.get("memo_candidates_due")
+        selected = memo_run.get("memo_candidates_selected")
+        attempted = memo_run.get("memo_pass_attempted")
+        backlog_end = memo_run.get("memo_backlog_end")
+        p1_deferred = int(memo_run.get("memo_p1_deferred") or 0)
+        backlog_grew = bool(memo_run.get("memo_backlog_grew"))
+        streak = int(memo_run.get("cut_short_streak") or 0)
+        needs_attention = p1_deferred > 0 or backlog_grew
+        severity = "warn" if needs_attention else "info"
+        lane = LANE_OPS_WARNING if needs_attention else LANE_STRATEGY_FINDING
+        throughput_note = (
+            f"Candidates due {due}, selected {selected}, requested {attempted}, "
+            f"backlog end {backlog_end}."
+        )
+        p1_note = (
+            f" P1 still unmemoed: {p1_deferred}."
+            if p1_deferred
+            else " No P1 holdings or imminent fills left unmemoed."
+        )
+        growth_note = " Backlog grew since the last pass." if backlog_grew else ""
+        findings.append(
+            _finding(
+                severity,
+                TITLE_MEMO_PASS_CUT_SHORT,
+                f"Observe memo pass ended as {pass_status} ({throughput_note}{p1_note}{growth_note} "
+                f"Attention streak {streak}. The 90-minute time budget is the primary stop; "
+                f"per-run cap {memo_run.get('memo_per_run_cap')} is a safety ceiling only. "
+                "No rememo or ingest.",
+                lane=lane,
+            )
+        )
+    return findings
 
 
 def load_store(repo_root: Path | None = None) -> tuple[dict[str, Any] | None, str | None]:
@@ -1538,6 +1790,18 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument("--as-of", help="Override the run timestamp (ISO-8601)")
+    parser.add_argument(
+        "--memo-time-budget-seconds",
+        type=float,
+        default=DEFAULT_OBSERVE_MEMO_TIME_BUDGET_SECONDS,
+        help="Stop requesting observe memos before this many seconds elapse (default 90m).",
+    )
+    parser.add_argument(
+        "--memo-per-run-cap",
+        type=int,
+        default=DEFAULT_OBSERVE_MEMO_PER_RUN_CAP,
+        help="Maximum observe memos to request in one run (default 45).",
+    )
     args = parser.parse_args(argv)
     moment = None
     if args.as_of:
@@ -1549,6 +1813,8 @@ def main(argv: list[str] | None = None) -> int:
         now=moment,
         apply=args.apply,
         request_memos=args.request_memos,
+        memo_time_budget_seconds=args.memo_time_budget_seconds,
+        memo_per_run_cap=args.memo_per_run_cap,
     )
     print(json.dumps(summary, indent=2, default=str))
     return 1 if summary.get("errors") else 0

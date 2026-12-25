@@ -275,6 +275,7 @@ jobs:
             echo 0 > "${RUNNER_TEMP:-/tmp}/l694_observe_spend_usd.txt"
           else
             ftse-strategy-book-memo-ranking-shadow --repo-root . --apply --request-memos \
+              --memo-time-budget-seconds 5400 --memo-per-run-cap 120 \
               > "${RUNNER_TEMP:-/tmp}/l694_observe_summary.json"
             python3 - <<'PY'
           import json

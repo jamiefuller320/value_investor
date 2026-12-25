@@ -3691,6 +3691,7 @@ def check_strategy_book_memo_ranking_shadow(
             title=str(finding.get("title") or TITLE_UNREADABLE),
             summary=str(finding.get("summary") or ""),
             auto_fixable=False,
+            lane=finding.get("lane"),
         )
         for finding in rows
     ]

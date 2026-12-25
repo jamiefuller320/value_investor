@@ -12,6 +12,8 @@ from value_investor.ops_monitor import (
     collect_ops_findings,
 )
 from value_investor.strategy_book_memo_ranking_shadow import (
+    MEMO_PASS_PER_RUN_CAP,
+    MEMO_PASS_TIME_BUDGET,
     OBSERVE_CEILING_MEMOS,
     OBSERVE_CEILING_REVIEW_ON,
     OBSERVE_CEILING_USD,
@@ -21,6 +23,7 @@ from value_investor.strategy_book_memo_ranking_shadow import (
     RULE_ID,
     TITLE_COST,
     TITLE_GAPS,
+    TITLE_MEMO_PASS_CUT_SHORT,
     TITLE_MISSING,
     TITLE_REFRESHED,
     TITLE_STALE,
@@ -310,6 +313,50 @@ def test_synthetic_pool_can_compare_only_after_the_rule_text() -> None:
     assert result["comparison"]["beats_registered_and_random"] is True
 
 
+def test_apply_writes_store_before_observe_memo_requests(tmp_path: Path, monkeypatch) -> None:
+    """Regression: GHA step timeouts during --request-memos must not leave a stale store."""
+    data = tmp_path / "docs" / "data"
+    data.mkdir(parents=True)
+    (tmp_path / "docs" / "ops").mkdir(parents=True)
+    (tmp_path / RULE_DOC).write_text(read_rule_text(ROOT), encoding="utf-8")
+    (data / "strategy_book_observe.json").write_text(
+        json.dumps({"influences_live": False, "events": [], "episodes": []}),
+        encoding="utf-8",
+    )
+    (data / "strategy_book_forward_status.json").write_text(
+        json.dumps({"candidates": []}),
+        encoding="utf-8",
+    )
+    path = data / "strategy_book_memo_ranking_shadow.json"
+    seen_store_before_memos: list[bool] = []
+
+    def _recording_request(*_args, **_kwargs):
+        seen_store_before_memos.append(path.is_file())
+        return {
+            "estimated_spend_usd": 0.0,
+            "influences_live": False,
+            "spend_enabled": False,
+            "names": [],
+        }
+
+    import value_investor.strategy_book_memo_ranking_shadow as shadow_mod
+
+    monkeypatch.setattr(shadow_mod, "request_observe_memos", _recording_request)
+    moment = datetime(2026, 12, 25, 22, tzinfo=UTC)
+    summary = run_shadow(
+        repo_root=tmp_path,
+        now=moment,
+        apply=True,
+        request_memos=True,
+        facts_for=lambda _candidate: _facts(),
+    )
+    assert seen_store_before_memos == [True]
+    assert summary["wrote"] is True
+    stored = json.loads(path.read_text(encoding="utf-8"))
+    assert stored["generated_at"] == moment.isoformat()
+    assert stored["memo_run"]["influences_live"] is False
+
+
 def test_run_does_not_score_pre_rule_sessions_or_write_the_book(tmp_path: Path) -> None:
     data = tmp_path / "docs" / "data"
     data.mkdir(parents=True)
@@ -484,6 +531,157 @@ def test_observe_memo_plan_reuses_fresh_memos_and_keeps_the_raise() -> None:
     assert [row["ticker"] for row in inside["selected"]] == ["A.L", "B.L"]
     assert inside["held_for_budget"] == []
     assert inside["sampling_applied"] is False
+
+
+def test_observe_memo_per_run_cap_stops_cleanly(tmp_path: Path) -> None:
+    calls: list[str] = []
+
+    def runner(**kwargs):
+        calls.append(kwargs["ticker"])
+        return {
+            "verdict": "accumulate",
+            "finished_at": "2026-11-17T01:00:00+00:00",
+            "written_paths": [],
+        }
+
+    names = [
+        {
+            "market": "ftse350",
+            "ticker": f"T{i}.L",
+            "disposition": "filled",
+            "session": "2026-11-16",
+            "memo_at": None,
+            "rank": 0,
+        }
+        for i in range(5)
+    ]
+    result = request_observe_memos(
+        names,
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 17, 1, tzinfo=UTC),
+        spent_this_week_usd=0.0,
+        full_width_over_budget=False,
+        apply=True,
+        per_run_cap=2,
+        time_budget_seconds=3600.0,
+        runner=runner,
+        budget_status=lambda: {"remaining_weekly_ops_usd": 50.0},
+        record_spend=lambda _amount: None,
+    )
+    assert result["memo_pass_status"] == MEMO_PASS_PER_RUN_CAP
+    assert result["memo_pass_attempted"] == 2
+    assert len(calls) == 2
+    skipped = [row for row in result["names"] if row.get("skip_reason") == "memo_per_run_cap"]
+    assert len(skipped) == 3
+
+
+def test_observe_memo_holdings_sort_before_other_names(tmp_path: Path, monkeypatch) -> None:
+    data = tmp_path / "docs" / "data"
+    data.mkdir(parents=True)
+    (data / "strategy_book_observe.json").write_text(
+        json.dumps(
+            {
+                "episodes": [
+                    {
+                        "column": "primary",
+                        "status": "open",
+                        "market": "ftse350",
+                        "ticker": "HOLD.L",
+                        "fill_session": "2026-11-10",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    due = [
+        {
+            "market": "ftse350",
+            "ticker": "ZZZ.L",
+            "disposition": "filled",
+            "session": "2026-11-16",
+            "rank": 0,
+        },
+        {
+            "market": "ftse350",
+            "ticker": "HOLD.L",
+            "disposition": "filled",
+            "session": "2026-11-16",
+            "rank": 0,
+        },
+    ]
+    plan = plan_observe_memos(
+        due,
+        now=datetime(2026, 11, 17, 1, tzinfo=UTC),
+        spent_this_week_usd=0.0,
+        full_width_over_budget=False,
+        repo_root=tmp_path,
+    )
+    assert plan["selected"][0]["ticker"] == "HOLD.L"
+
+
+def test_routine_time_budget_cut_short_stays_info_strategy_lane() -> None:
+    from value_investor.ops_finding_lanes import LANE_STRATEGY_FINDING, finding_lane
+
+    fresh = {
+        "generated_at": "2026-11-16T21:40:00+00:00",
+        "influences_live": False,
+        "counts": {
+            "candidates": 1,
+            "filled": 1,
+            "skipped_no_slot": 0,
+            "gate_rejected": 0,
+            "scored": 0,
+        },
+        "markets": {},
+        "cost": {"usd_per_candidate_per_day": 0.4, "weekday_week_usd": 8.0},
+        "input_gaps": {"ranked_sources": []},
+        "readout": {"status": "awaiting_closed_outcomes", "counts_as_evidence": False},
+        "memo_run": {
+            "memo_pass_status": MEMO_PASS_TIME_BUDGET,
+            "memo_candidates_due": 200,
+            "memo_candidates_selected": 200,
+            "memo_pass_attempted": 85,
+            "memo_backlog_end": 115,
+            "memo_p1_deferred": 0,
+            "memo_backlog_grew": False,
+            "memo_per_run_cap": 120,
+            "memo_time_budget_seconds": 5400,
+        },
+    }
+    rows = findings_from_store(fresh, now=datetime(2026, 11, 16, 22, tzinfo=UTC))
+    cut = [row for row in rows if row["title"] == TITLE_MEMO_PASS_CUT_SHORT]
+    assert cut and cut[0]["severity"] == "info"
+    assert finding_lane(cut[0]) == LANE_STRATEGY_FINDING
+
+
+def test_p1_left_unmemoed_cut_short_warns_ops_lane() -> None:
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+
+    fresh = {
+        "generated_at": "2026-11-16T21:40:00+00:00",
+        "influences_live": False,
+        "counts": {"candidates": 1, "filled": 1, "skipped_no_slot": 0, "gate_rejected": 0},
+        "markets": {},
+        "cost": {"usd_per_candidate_per_day": 0.4, "weekday_week_usd": 8.0},
+        "input_gaps": {"ranked_sources": []},
+        "readout": {"status": "awaiting_closed_outcomes", "counts_as_evidence": False},
+        "memo_run": {
+            "memo_pass_status": MEMO_PASS_TIME_BUDGET,
+            "memo_candidates_due": 120,
+            "memo_candidates_selected": 120,
+            "memo_pass_attempted": 85,
+            "memo_backlog_end": 40,
+            "memo_p1_deferred": 2,
+            "memo_backlog_grew": False,
+            "memo_per_run_cap": 120,
+            "memo_time_budget_seconds": 5400,
+        },
+    }
+    rows = findings_from_store(fresh, now=datetime(2026, 11, 16, 22, tzinfo=UTC))
+    cut = [row for row in rows if row["title"] == TITLE_MEMO_PASS_CUT_SHORT]
+    assert cut and cut[0]["severity"] == "warn"
+    assert finding_lane(cut[0]) == LANE_OPS_WARNING
 
 
 def test_observe_memo_request_records_spend_and_stays_observe_only(tmp_path: Path) -> None:

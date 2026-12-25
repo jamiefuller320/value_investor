@@ -91,6 +91,7 @@ OPS_FINDING_LANE_REGISTRY: dict[str, Lane] = {
     # --- research operational (job / data path) ---
     "Sector headwind gate price chart coverage gap": LANE_OPS_WARNING,
     "Strategy book memo-ranking shadow stale": LANE_OPS_WARNING,
+    "Strategy book memo-ranking memo pass cut short": LANE_STRATEGY_FINDING,
     "Strategy book closes stale": LANE_OPS_WARNING,
     "UI state reconciliation drift": LANE_OPS_WARNING,
     "Committed dashboard data invariants failed": LANE_OPS_WARNING,
