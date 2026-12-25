@@ -10,8 +10,8 @@ from unittest.mock import patch
 
 import pandas as pd
 import pytest
-
 from live_network_transport import live_fetch_filing_body_hunter, transport_only_client_errors
+
 from value_investor.fetch import CompanyMetrics
 from value_investor.financials import extract_statement_metrics
 from value_investor.research.filings import (
