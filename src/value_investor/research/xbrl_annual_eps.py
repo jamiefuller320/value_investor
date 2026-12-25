@@ -910,9 +910,7 @@ class XbrlClient:
             self._throttle.wait()
             self.requests += 1
             try:
-                raw = self._getter()(
-                    url, headers={"Accept": "application/json"}, timeout=timeout
-                )
+                raw = self._getter()(url, headers={"Accept": "application/json"}, timeout=timeout)
                 return json.loads(raw.decode("utf-8"))
             except urllib.error.HTTPError as exc:
                 if exc.code == 404:

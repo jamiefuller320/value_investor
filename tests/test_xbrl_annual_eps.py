@@ -497,9 +497,9 @@ def test_get_json_retries_transient_timeout():
         return json.dumps({"data": []}).encode()
 
     client = xe.XbrlClient(http_get=flaky, sleep_s=0)
-    assert (
-        client.get_json("https://filings.xbrl.org/api/entities/X/filings", timeout=10) == {"data": []}
-    )
+    assert client.get_json("https://filings.xbrl.org/api/entities/X/filings", timeout=10) == {
+        "data": []
+    }
     assert len(calls) == 2
     assert not client.errors
 
