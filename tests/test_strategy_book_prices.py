@@ -48,9 +48,7 @@ def test_default_close_refresh_budget_covers_session_and_sector_progress() -> No
     """Cap is sized for ~534 session due plus sector refill in one weekday slot."""
     session_due_ceiling = 534
     assert NAMES_PER_RUN >= session_due_ceiling + SECTOR_POOL_GAP_RESERVE_BUDGET
-    sector_per_run_floor = (
-        NAMES_PER_RUN - session_due_ceiling - SECTOR_POOL_GAP_RESERVE_BUDGET - 70
-    )
+    sector_per_run_floor = NAMES_PER_RUN - session_due_ceiling - SECTOR_POOL_GAP_RESERVE_BUDGET - 70
     assert sector_per_run_floor >= 300
 
 
