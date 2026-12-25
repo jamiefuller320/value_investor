@@ -35,10 +35,25 @@ def test_warn_stays_daily():
         title="Workflow overdue: email-report",
         summary="stale",
         auto_fixable=False,
+        lane="ops_warning",
     )
     assert not finding_in_weekly_digest_lane(row)
     assert finding_in_daily_email_lane(row)
     assert findings_needing_investigation([row]) == [row]
+
+
+def test_strategy_warn_goes_weekly_not_daily():
+    row = OpsFinding(
+        severity="warn",
+        category="research",
+        title="Longer holds beat live exit buffer in replay",
+        summary="observe replay",
+        auto_fixable=False,
+        lane="strategy_finding",
+    )
+    assert finding_in_weekly_digest_lane(row)
+    assert not finding_in_daily_email_lane(row)
+    assert findings_needing_investigation([row]) == []
 
 
 def test_digest_rollup_tracks_summary_change(tmp_path):

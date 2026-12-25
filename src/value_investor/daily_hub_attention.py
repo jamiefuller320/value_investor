@@ -542,11 +542,23 @@ def build_daily_status_report(
     digest = _safe_read(data_dir / POST_SELL_CUE_DIGEST_FILENAME)
     disposition = load_b3_push_disposition(data_dir)
 
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, LANE_STRATEGY_FINDING, finding_lane
+
     findings = [f for f in (ops.get("findings") or []) if isinstance(f, dict)]
-    warn_fail = [f for f in findings if str(f.get("severity") or "") in {"warn", "fail", "info"}]
-    # Prefer warn/fail first in the strip; keep a few info that are action-mapped.
+    ops_warning_rows = [
+        f
+        for f in findings
+        if finding_lane(f) == LANE_OPS_WARNING
+        and str(f.get("severity") or "") in {"warn", "fail"}
+        and not f.get("fixed")
+    ]
+    strategy_finding_count = sum(
+        1
+        for f in findings
+        if finding_lane(f) == LANE_STRATEGY_FINDING and not f.get("fixed")
+    )
     warn_fail_sorted = sorted(
-        warn_fail,
+        ops_warning_rows,
         key=lambda r: {"fail": 0, "warn": 1, "info": 2}.get(str(r.get("severity")), 9),
     )
 
@@ -559,9 +571,24 @@ def build_daily_status_report(
         for t in _eng_tasks(eng)
         if str(t.get("status") or "") in ENG_STATUS_OPEN_STATUSES and not eng_row_is_done(t)
     ]
+    strategy_warn_fail = sorted(
+        [
+            f
+            for f in findings
+            if finding_lane(f) == LANE_STRATEGY_FINDING
+            and str(f.get("severity") or "") in {"warn", "fail"}
+            and not f.get("fixed")
+        ],
+        key=lambda r: {"fail": 0, "warn": 1}.get(str(r.get("severity")), 9),
+    )
+
     # Status strip: drop healed eng rows and B3-disposed observes (labeled, not deleted).
     actionable_findings: list[dict[str, Any]] = []
     non_actionable_observes: list[dict[str, str]] = []
+    for row in strategy_warn_fail:
+        reason = b3_push_block_reason(str(row.get("title") or ""), row, disposition)
+        if reason:
+            non_actionable_observes.append(_non_actionable_observe(row, reason=reason))
     for row in warn_fail_sorted:
         reason = b3_push_block_reason(str(row.get("title") or ""), row, disposition)
         if reason:
@@ -621,12 +648,21 @@ def build_daily_status_report(
                 ),
             }
         )
+    if strategy_finding_count:
+        rows.append(
+            {
+                "id": "strategy_findings",
+                "label": "Learning signals",
+                "value": f"{strategy_finding_count} strategy finding(s) — see Inputs (v2)",
+            }
+        )
 
     return {
         "schema_version": SCHEMA_VERSION,
         "local_date": local_date or str(focus.get("local_date") or ""),
         "ops_overall": ops.get("overall"),
         "ops_findings": warn_fail_sorted[:12],
+        "strategy_finding_count": strategy_finding_count,
         "scoreboard_headline": scoreboard.get("headline") or "",
         "primary_track": scoreboard.get("primary_track"),
         "control_track": scoreboard.get("control_track"),

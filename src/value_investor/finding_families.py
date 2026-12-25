@@ -226,6 +226,9 @@ def group_families(findings: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "names": [],
                 "count": 0,
             }
+            explicit_lane = finding.get("lane")
+            if explicit_lane in {"ops_warning", "strategy_finding"}:
+                family["lane"] = str(explicit_lane)
             grouped[key] = family
         family["count"] = int(family["count"]) + 1
         summary = str(finding.get("summary") or "")
@@ -270,8 +273,7 @@ def _workflow_lane_for_display(name: str) -> str:
     return ""
 
 
-def classify_family(family: dict[str, Any]) -> str:
-    """data_input, strategy_process, ops_hub, or info."""
+def _classify_family_legacy(family: dict[str, Any]) -> str:
     title = str(family.get("normalized_title") or family.get("title") or "").lower()
     failure_name = _workflow_failure_name(str(family.get("title") or title))
     if failure_name:
@@ -297,6 +299,24 @@ def classify_family(family: dict[str, Any]) -> str:
         return "data_input"
     # Unknown warns stay off the owner-proposal path.
     return "info"
+
+
+def classify_family(family: dict[str, Any]) -> str:
+    """data_input, strategy_process, ops_hub, or info."""
+    title = str(family.get("normalized_title") or family.get("title") or "").lower()
+    if any(token in title for token in _DELEGATED_TITLES):
+        return "data_input"
+    legacy = _classify_family_legacy(family)
+    stored_lane = family.get("lane")
+    if stored_lane == "strategy_finding":
+        if legacy in {"strategy_process", "info"}:
+            return legacy
+        return "info"
+    if stored_lane == "ops_warning":
+        if legacy == "strategy_process":
+            return "ops_hub"
+        return legacy
+    return legacy
 
 
 def _latest_area_fix_at(title: str) -> datetime | None:

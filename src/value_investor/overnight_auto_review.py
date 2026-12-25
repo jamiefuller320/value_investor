@@ -485,12 +485,16 @@ def build_morning_digest(
     if not isinstance(hub_failures, list):
         hub_failures = []
 
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+
     warn_fail: list[dict[str, Any]] = []
     if findings:
         warn_fail = [
-            {"severity": f.severity, "title": f.title, "category": f.category}
+            {"severity": f.severity, "title": f.title, "category": f.category, "lane": f.lane}
             for f in findings
-            if f.severity in {"warn", "fail"} and not f.fixed
+            if f.severity in {"warn", "fail"}
+            and not f.fixed
+            and finding_lane(f) == LANE_OPS_WARNING
         ]
     else:
         warn_fail = [
@@ -499,6 +503,7 @@ def build_morning_digest(
             if isinstance(f, dict)
             and str(f.get("severity") or "") in {"warn", "fail"}
             and not f.get("fixed")
+            and finding_lane(f) == LANE_OPS_WARNING
         ]
 
     snap_summary = snapshot.get("summary") if isinstance(snapshot.get("summary"), dict) else {}
@@ -510,7 +515,7 @@ def build_morning_digest(
 
     headline_parts = [
         f"{snap_summary.get('failure_runs', 0)} failed GHA run(s)",
-        f"{len(warn_fail)} open ops warn/fail",
+        f"{len(warn_fail)} open ops_warning warn/fail",
     ]
     if eng_open:
         headline_parts.append(f"{len(eng_open)} eng task(s) open/parked/pr_open")

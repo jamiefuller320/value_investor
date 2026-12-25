@@ -1133,11 +1133,41 @@ dispatches and 6 merges, recorded on `summary.caps` in the activity log.
 Per-signature bounds stay at 2 playbook actions and 2 failed attempts.
 Dashboard: Automation → Ops (`#automation/ops`).
 
+## Finding lanes (`ops_warning` vs `strategy_finding`)
+
+Every `OpsFinding` carries a required **`lane`** persisted in `docs/data/ops_status.json`
+(`finding_lane_registry` documents category defaults and title overrides).
+
+| Lane | Meaning | Daily ops SMTP / PM handoff | Sunday weekly digest |
+|------|---------|-----------------------------|----------------------|
+| `ops_warning` | Broken scheduler, workflow/CI failure, blocked fetch, dashboard invariant, exhausted self-heal, stale job-owned instrument | Unfixed `warn` / `fail` in **NEEDS INVESTIGATION** | — |
+| `strategy_finding` | Observe instruments, P1/P2 scoreboards, replay counterfactuals, deferred-trigger owner work, info refreshes | Never | All `info` plus strategy `warn` |
+
+Assignment runs at the end of `collect_ops_findings` (`finalize_ops_findings` in
+`ops_finding_lanes.py`): per-market **Strategy book closes short of session** rows
+roll into one family finding listing markets. Overnight auto-review thresholds and
+the daily hub status strip count **`ops_warning`** warn/fail only; strategy findings
+appear as a collapsed **Learning signals** count.
+
+**Maintain the registry** when adding a check with a new stable `title`:
+
+1. Prefer an explicit `lane=` at `OpsFinding(...)` if the title is unique.
+2. Otherwise add `title → lane` to `OPS_FINDING_LANE_REGISTRY` in
+   `src/value_investor/ops_finding_lanes.py` (exact title match wins over category
+   default). Prefix rules cover workflow failure titles.
+3. Extend `tests/test_ops_finding_lanes.py` parametrized expectations.
+4. CI: `scripts/check_committed_data_json.py` fails if any committed finding omits
+   `lane`.
+
+`finding_families.py` and dashboard v2 Inputs use the stored lane (legacy inference
+only when `lane` is absent on old rows).
+
 ## Email policy
 
-By default the workflow sends email only when **unfixed** findings leave overall
-status `warn` or `fail` after heal/re-verify **and** those findings are not
-deferred for later-day catch-up.
+By default the workflow sends email only when **unfixed** `ops_warning` findings
+leave overall status `warn` or `fail` after heal/re-verify **and** those findings
+are not deferred for later-day catch-up. Strategy-lane warns do not appear on daily
+SMTP (Sunday weekly digest instead).
 
 Auto-fixes, recovery-in-flight suppressions, and pre-slot Sunday overdue alone do
 **not** send email — they still land in `ops_status.json` / `ops_monitor_log.json`.

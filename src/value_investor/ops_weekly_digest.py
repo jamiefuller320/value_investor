@@ -52,7 +52,9 @@ def _summary_fingerprint(summary: str) -> str:
 
 
 def finding_in_weekly_digest_lane(row: Any) -> bool:
-    """True when a finding should not appear on daily ops email (weekly roll-up)."""
+    """True when a finding belongs in the Sunday weekly roll-up (not daily SMTP)."""
+    from value_investor.ops_finding_lanes import LANE_STRATEGY_FINDING, finding_lane
+
     if hasattr(row, "fixed"):
         if row.fixed:
             return False
@@ -63,11 +65,16 @@ def finding_in_weekly_digest_lane(row: Any) -> bool:
         severity = str(row.get("severity") or "")
     else:
         return False
+    lane = finding_lane(row)
+    if lane == LANE_STRATEGY_FINDING:
+        return True
     return severity == "info"
 
 
 def finding_in_daily_email_lane(row: Any) -> bool:
-    """Unfixed warn/fail that keep the daily ops email path."""
+    """Unfixed ops_warning warn/fail on the daily ops email path."""
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+
     if hasattr(row, "fixed"):
         fixed = row.fixed
         severity = str(row.severity or "")
@@ -76,7 +83,11 @@ def finding_in_daily_email_lane(row: Any) -> bool:
         severity = str(row.get("severity") or "")
     else:
         return False
-    return severity in {"fail", "warn"} and not fixed
+    return (
+        severity in {"fail", "warn"}
+        and not fixed
+        and finding_lane(row) == LANE_OPS_WARNING
+    )
 
 
 def findings_weekly_digest_eligible(findings: list[Any]) -> list[dict[str, Any]]:

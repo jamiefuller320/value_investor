@@ -234,9 +234,10 @@ class OpsFinding:
     auto_fixable: bool = False
     fixed: bool = False
     action_taken: str | None = None
+    lane: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "severity": self.severity,
             "category": self.category,
             "title": self.title,
@@ -245,6 +246,9 @@ class OpsFinding:
             "fixed": self.fixed,
             "action_taken": self.action_taken,
         }
+        if self.lane is not None:
+            out["lane"] = self.lane
+        return out
 
 
 @dataclass
@@ -261,10 +265,13 @@ class OpsMonitorReport:
     email_defer_reasons: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
+        from value_investor.ops_finding_lanes import lane_registry_for_status
+
         return {
             "run_at": self.run_at,
             "overall": self.overall,
             "findings": [row.to_dict() for row in self.findings],
+            "finding_lane_registry": lane_registry_for_status(),
             "auto_fixes": self.auto_fixes,
             "drafted_task_ids": self.drafted_task_ids,
             "workflow_checks": self.workflow_checks,
@@ -6608,9 +6615,22 @@ def _overall_status(findings: list[OpsFinding]) -> str:
     return "ok"
 
 
+def findings_needing_ops_email(findings: list[OpsFinding]) -> list[OpsFinding]:
+    """Unfixed ops_warning warn/fail rows for daily SMTP and PM handoff."""
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+
+    return [
+        row
+        for row in findings
+        if row.severity in {"fail", "warn"}
+        and not row.fixed
+        and finding_lane(row) == LANE_OPS_WARNING
+    ]
+
+
 def findings_needing_investigation(findings: list[OpsFinding]) -> list[OpsFinding]:
-    """Unfixed warn/fail rows that should reach email / drafting."""
-    return [row for row in findings if row.severity in {"fail", "warn"} and not row.fixed]
+    """Alias for :func:`findings_needing_ops_email` (lane-filtered)."""
+    return findings_needing_ops_email(findings)
 
 
 def _planned_rectification_line(finding: OpsFinding) -> str:
@@ -7320,7 +7340,9 @@ def collect_ops_findings(
     findings.extend(engineering_findings)
     findings.extend(sync_findings)
     findings.extend(waste_findings)
-    return findings, queue_status, workflow_checks
+    from value_investor.ops_finding_lanes import finalize_ops_findings
+
+    return finalize_ops_findings(findings), queue_status, workflow_checks
 
 
 def run_ops_monitor(
@@ -7707,6 +7729,11 @@ def run_ops_monitor(
         findings.append(overnight_finding)
     except Exception:  # noqa: BLE001 — digest must not fail the monitor
         logger.exception("overnight auto-review refresh failed")
+
+    from value_investor.ops_finding_lanes import apply_lane_to_finding
+
+    for row in findings:
+        apply_lane_to_finding(row)
 
     report = OpsMonitorReport(
         run_at=run_at,

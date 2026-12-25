@@ -627,6 +627,32 @@
   }
 
   function classifyFindingFamily(family) {
+    const storedLane = family.lane || family.sample_lane;
+    if (storedLane === "strategy_finding") {
+      const title = String(family.normalized_title || family.title || "").toLowerCase();
+      const strategyNeedles = [
+        "threshold",
+        "knob",
+        "rule change",
+        "memo policy",
+        "memo-policy",
+        "book design",
+        "gate threshold",
+        "exit buffer",
+        "longer holds",
+        "would change",
+      ];
+      if (strategyNeedles.some((n) => title.includes(n))) return "strategy_process";
+      if (String(family.severity || "") === "info") return "info";
+      return "info";
+    }
+    if (storedLane === "ops_warning") {
+      const title = String(family.normalized_title || family.title || "").toLowerCase();
+      if (title.includes("daily-hub triage") || title.includes("parked engineering")) {
+        return "ops_hub";
+      }
+      return "data_input";
+    }
     const title = String(family.normalized_title || family.title || "").toLowerCase();
     const dataNeedles = [
       "coverage gap",
@@ -686,6 +712,7 @@
           title,
           normalized_title: key,
           severity: String(finding.severity || ""),
+          lane: finding.lane || null,
           summaries: [],
           markets: [],
           names: [],
