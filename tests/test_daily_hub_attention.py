@@ -646,7 +646,10 @@ def test_b3_demotion_drops_trail_and_demoted_saturation_from_push(tmp_path: Path
     status_titles = [str(row.get("title") or "") for row in report["ops_findings"]]
     assert "Primary book trails its control on total return" not in status_titles
     assert "Decision-review knobs saturated at bounds" not in status_titles
-    assert "N200 alone-path interesting — promotion design optional (F8)" in status_titles
+    assert report["strategy_finding_count"] >= 1
+    assert not status_titles
+    learning = next((row for row in report["rows"] if row["id"] == "strategy_findings"), None)
+    assert learning is not None
     observe = next(row for row in report["rows"] if row["id"] == "non_actionable_observes")
     assert "not Push" in observe["label"] or observe["id"] == "non_actionable_observes"
     assert "b3_evidentiary_demotion" in observe["value"]

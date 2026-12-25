@@ -48,6 +48,11 @@ def check_path(path: Path) -> list[str]:
         json.loads(text)
     except json.JSONDecodeError as exc:
         errors.append(f"{path}: invalid JSON ({exc})")
+        return errors
+    if path.as_posix().endswith("docs/data/ops_status.json"):
+        from value_investor.ops_finding_lanes import check_ops_status_findings_have_lane
+
+        errors.extend(check_ops_status_findings_have_lane(path))
     return errors
 
 

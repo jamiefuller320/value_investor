@@ -1172,6 +1172,7 @@ def test_overall_status_ignores_fixed_findings():
             summary="bad json",
             fixed=True,
             action_taken="normalized",
+            lane="ops_warning",
         )
     ]
     assert _overall_status(findings) == "ok"
@@ -1193,6 +1194,7 @@ def test_merge_healed_findings_keeps_audit_trail():
             category="dashboard",
             title="Dashboard bundle is stale",
             summary="old",
+            lane="ops_warning",
         ),
     ]
     after = [
@@ -1201,6 +1203,7 @@ def test_merge_healed_findings_keeps_audit_trail():
             category="dashboard",
             title="Dashboard bundle is stale",
             summary="old",
+            lane="ops_warning",
         )
     ]
     merged = merge_healed_findings(before, after)
