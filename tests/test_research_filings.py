@@ -11,6 +11,7 @@ from unittest.mock import patch
 import pandas as pd
 import pytest
 
+from tests.live_network_transport import live_fetch_filing_body_hunter, transport_only_client_errors
 from value_investor.fetch import CompanyMetrics
 from value_investor.financials import extract_statement_metrics
 from value_investor.research.filings import (
@@ -10034,9 +10035,11 @@ def test_parked_source_hunter_kpn_as_aex_has_fetchable_ir():
     annual_2025 = next(
         row for row in rows if row["period"] == "annual" and "2025-12-31" in row["url"]
     )
-    body = _live_fetch_filing_body(annual_2025["url"])
+    body, fetch_errors = live_fetch_filing_body_hunter(annual_2025["url"])
     if not body:
-        pytest.skip("filings.xbrl.org body fetch unavailable (SSL / network) — retry on nightly")
+        if transport_only_client_errors(fetch_errors):
+            pytest.skip(f"filings.xbrl.org transport failure: {fetch_errors}")
+        assert body, f"KPN FY2025 ESEF body missing; errors={fetch_errors!r}"
     assert len(body) > 5000
     assert "kpn" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(annual_2025, body, ticker="KPN.AS")

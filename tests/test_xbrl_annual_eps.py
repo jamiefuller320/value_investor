@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.live_network_transport import transport_only_client_errors as _transport_only_client_errors
 from value_investor.research import xbrl_annual_eps as xe
 
 FIXTURES = Path(__file__).parent / "fixtures" / "xbrl_annual_eps"
@@ -709,22 +710,6 @@ def test_ops_monitor_check_annual_eps_sources(tmp_path: Path):
     assert titles[xe.OPS_MISSING_TITLE].severity == "warn"
     assert not any(f.auto_fixable for f in findings)
     assert check_annual_eps_sources(data_dir=tmp_path / "empty") == []
-
-
-def _transport_only_client_errors(errors: list[str]) -> bool:
-    """True when every client error is a live-network transport flake, not API/data."""
-    if not errors:
-        return False
-    for err in errors:
-        if err.startswith("HTTP ") or err.startswith("ValueError "):
-            return False
-        if err.startswith(("TimeoutError ", "URLError ", "OSError ")):
-            continue
-        lower = err.lower()
-        if "ssl" in lower or "connectionerror" in lower:
-            continue
-        return False
-    return True
 
 
 def test_transport_only_client_errors():
