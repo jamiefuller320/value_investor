@@ -71,6 +71,66 @@ def test_assess_committed_data_invariants_ok_on_clean_triangle(tmp_path: Path):
     assert report.ok
 
 
+def test_ingest_research_sources_clamps_stale_report_verdict_to_memo(tmp_path: Path, monkeypatch):
+    """Regression: source re-ingest must not inflate screening_snapshot above the memo."""
+    from value_investor.research.ingest import ingest_research_sources
+
+    data = tmp_path / "docs" / "data"
+    sources_dir = data / "research" / "MAB.L" / "sources"
+    sources_dir.mkdir(parents=True)
+    _write_json(
+        sources_dir.parent / "research.json",
+        {"ticker": "MAB.L", "research_verdict": "neutral"},
+    )
+    _write_json(
+        sources_dir / "screening_snapshot.json",
+        {"ticker": "MAB.L", "signal": "hold", "research_verdict": "neutral"},
+    )
+    _write_json(
+        data / "latest.json",
+        {
+            "research": [{"ticker": "MAB.L", "research_verdict": "neutral"}],
+            "reports": [{"ticker": "MAB.L", "research_verdict": "neutral"}],
+        },
+    )
+
+    def _fake_financials(_ticker: str):
+        return {"ticker": "MAB.L", "cash_flow": {}, "cashflow_metrics": {}}
+
+    monkeypatch.setattr(
+        "value_investor.research.ingest.fetch_annual_financials",
+        _fake_financials,
+    )
+    monkeypatch.setattr(
+        "value_investor.research.ingest.enrich_screening_snapshot_with_yahoo_quarterly",
+        lambda snapshot, _financials: dict(snapshot),
+    )
+    monkeypatch.setattr(
+        "value_investor.research.ingest.fetch_yfinance_news",
+        lambda _ticker: [],
+    )
+    monkeypatch.setattr(
+        "value_investor.research.ingest.fetch_google_news_rss",
+        lambda *_args, **_kwargs: [],
+    )
+
+    ingest_research_sources(
+        ticker="MAB.L",
+        company_name="Mitchells & Butlers plc",
+        screening_snapshot={
+            "ticker": "MAB.L",
+            "signal": "hold",
+            "research_verdict": "accumulate",
+        },
+        sources_dir=sources_dir,
+        include_filings=False,
+    )
+    written = json.loads((sources_dir / "screening_snapshot.json").read_text(encoding="utf-8"))
+    assert written["research_verdict"] == "neutral"
+    inflated = find_published_verdict_inflation(data_dir=data)
+    assert inflated == []
+
+
 def test_ops_monitor_finding_uses_stable_title(tmp_path: Path):
     data = tmp_path / "docs" / "data"
     committed = data / "research" / "BBB.L"

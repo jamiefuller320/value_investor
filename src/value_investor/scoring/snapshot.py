@@ -426,6 +426,40 @@ def _ensure_sector_cyclical_overlay_snapshot_fields(
     return updated
 
 
+def memo_verdict_from_sources_dir(sources_dir: Path) -> str | None:
+    """Read ``research_verdict`` from ``{ticker}/research.json`` beside ``sources/``."""
+    from value_investor.storage import read_json
+
+    meta_path = Path(sources_dir).parent / "research.json"
+    if not meta_path.is_file():
+        return None
+    meta = read_json(meta_path)
+    if not isinstance(meta, dict):
+        return None
+    verdict = str(meta.get("research_verdict") or "").strip()
+    return verdict or None
+
+
+def clamp_snapshot_research_verdict_to_memo(
+    snapshot: dict[str, Any],
+    memo_verdict: str | None,
+) -> dict[str, Any]:
+    """Ensure publish-side snapshot verdict never reads above the committed memo."""
+    from value_investor.research.verdict import more_conservative_research_verdict
+
+    if not memo_verdict:
+        return snapshot
+    updated = dict(snapshot)
+    capped_memo = cap_research_verdict_at_accumulate(memo_verdict)
+    published = cap_research_verdict_at_accumulate(updated.get("research_verdict"))  # type: ignore[arg-type]
+    clamped = more_conservative_research_verdict(published, capped_memo)
+    if clamped:
+        updated["research_verdict"] = clamped
+    elif "research_verdict" in updated:
+        updated.pop("research_verdict", None)
+    return updated
+
+
 def merge_research_verdict_into_snapshot(
     snapshot: dict[str, Any],
     *,
@@ -458,6 +492,10 @@ def write_screening_snapshot(sources_dir: Path, snapshot: dict[str, Any]) -> Pat
     sources_dir.mkdir(parents=True, exist_ok=True)
     path = sources_dir / "screening_snapshot.json"
     output_dir = _output_dir_from_sources_dir(sources_dir)
+    snapshot = clamp_snapshot_research_verdict_to_memo(
+        snapshot,
+        memo_verdict_from_sources_dir(sources_dir),
+    )
     payload = guard_screening_snapshot_export(
         snapshot,
         output_dir=output_dir,
@@ -512,6 +550,34 @@ def refresh_snapshot_from_document(output_dir: Path, doc: Any) -> bool:
     )
     write_screening_snapshot(snapshot_path.parent, merged)
     return True
+
+
+def sync_committed_research_verdict_snapshots(
+    *,
+    committed_root: Path,
+    tickers: list[str] | None = None,
+) -> list[str]:
+    """Re-align on-disk screening snapshots with committed memo verdicts (publish layer)."""
+    from value_investor.research.document import ResearchDocument
+    from value_investor.storage import read_json
+
+    committed_root = Path(committed_root)
+    if not committed_root.is_dir():
+        return []
+    wanted = {str(t).strip().upper() for t in (tickers or []) if str(t).strip()} or None
+    healed: list[str] = []
+    output_dir = committed_root.parent
+    for meta_path in sorted(committed_root.glob("*/research.json")):
+        ticker = meta_path.parent.name.strip().upper()
+        if wanted is not None and ticker not in wanted:
+            continue
+        meta = read_json(meta_path)
+        if not isinstance(meta, dict) or not str(meta.get("research_verdict") or "").strip():
+            continue
+        doc = ResearchDocument.from_dict(meta)
+        if refresh_snapshot_from_document(output_dir, doc):
+            healed.append(ticker)
+    return sorted(healed)
 
 
 def sync_research_verdict_snapshots(

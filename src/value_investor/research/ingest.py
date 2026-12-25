@@ -1510,9 +1510,22 @@ def ingest_research_sources(
     write_json(financials_path, financials, compact=True, compress=False)
 
     snapshot_path = sources_dir / "screening_snapshot.json"
+    from value_investor.scoring.snapshot import (
+        clamp_snapshot_research_verdict_to_memo,
+        memo_verdict_from_sources_dir,
+    )
+
+    snapshot_payload = enrich_screening_snapshot_with_yahoo_quarterly(
+        screening_snapshot,
+        financials,
+    )
+    snapshot_payload = clamp_snapshot_research_verdict_to_memo(
+        snapshot_payload,
+        memo_verdict_from_sources_dir(sources_dir),
+    )
     write_json(
         snapshot_path,
-        enrich_screening_snapshot_with_yahoo_quarterly(screening_snapshot, financials),
+        snapshot_payload,
         compact=True,
         compress=False,
     )
@@ -2646,7 +2659,19 @@ def reconcile_committed_research_publish(
         output_dir=output_dir,
         tickers=overlay_tickers,
     )
-    return {"overlay_index": overlay_index, "index": index, "overlay": overlay}
+    from value_investor.scoring.snapshot import sync_committed_research_verdict_snapshots
+
+    reconcile_scope = tickers or overlay_tickers
+    snapshot_healed = sync_committed_research_verdict_snapshots(
+        committed_root=committed_root,
+        tickers=reconcile_scope,
+    )
+    return {
+        "overlay_index": overlay_index,
+        "index": index,
+        "overlay": overlay,
+        "snapshot_verdict_healed": snapshot_healed,
+    }
 
 
 install_fetch_cashflow_fallback()
