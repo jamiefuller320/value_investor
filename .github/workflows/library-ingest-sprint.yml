@@ -269,9 +269,13 @@ jobs:
 
       - name: Commit and push library ingest artifacts
         if: steps.wait_head.outputs.idle == 'true'
+        timeout-minutes: 90
         env:
           DISPATCH_PAGES: "true"
           GH_TOKEN: ${{ github.token }}
+          RACE_MAX_ATTEMPTS: "60"
+          RACE_RETRY_SLEEP: "0.5"
+          RACE_RETRY_SLEEP_CAP: "8"
         run: |
           bash scripts/push_library_ingest_artifacts.sh \
             'chore: library ingest sprint (parallel) [skip ci]'

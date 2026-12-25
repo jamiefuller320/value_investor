@@ -124,4 +124,7 @@ jobs:
             docs/data/library/remote_manifest.json
             docs/data/library_cold_dual_write.json
           GHA_COMMIT_LABEL: library-cold-dual-write
+          GHA_COMMIT_ATTEMPTS: "30"
+          GHA_COMMIT_SLEEP_BASE: "1"
+          GHA_COMMIT_SLEEP_CAP: "8"
         run: bash scripts/gha_commit_artifacts.sh

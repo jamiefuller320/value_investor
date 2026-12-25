@@ -1055,8 +1055,15 @@ read is `?`). The finding is omitted when the count is zero.
 
 The push scripts rebase the commit that already exists instead of rebuilding
 it, and the per-name ingest loops commit in batches
-(`scripts/ingest_hunt_commit.sh`). This finding is how a burst that still
-loses the race shows up.
+(`scripts/ingest_hunt_commit.sh`). Shared retry helpers live in
+`scripts/gha_fast_push.sh` (`fast_push_sleep` with jitter, `try_rebase_onto`,
+`main_moved_under_push`). `scripts/gha_commit_artifacts.sh` owns most forward and
+dashboard writers; `push_ingest_loop_artifacts.sh` / `push_library_ingest_artifacts.sh`
+stash only paths the job dirtied (not the whole `docs/data/` tree) before overlay,
+then use up to 60 main-moved race retries. Weekday rememo uses the same race loop.
+`ingest-loop.yml` sets `RACE_MAX_ATTEMPTS: 60` and a 90-minute commit-step
+timeout. Strategy-book forward commit uses `GHA_COMMIT_ATTEMPTS: 30`. This finding
+is how a burst that still loses the race shows up.
 
 ## Scheduled push race retries exhausted
 

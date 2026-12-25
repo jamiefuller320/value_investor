@@ -414,6 +414,11 @@ jobs:
           fi
 
       - name: Commit and push ingest loop artifacts
+        timeout-minutes: 90
+        env:
+          RACE_MAX_ATTEMPTS: "60"
+          RACE_RETRY_SLEEP: "0.5"
+          RACE_RETRY_SLEEP_CAP: "8"
         run: "bash scripts/push_ingest_loop_artifacts.sh 'chore: weekday ingest loop [skip ci]'"
 
       # Skip while drain/chunk chains continue so rememo sees the thickened corpus
@@ -464,6 +469,11 @@ jobs:
 
       - name: Commit weekday rememo artifacts
         if: steps.weekday_rememo.outputs.ran == 'true' && steps.weekday_rememo.outputs.rememoed != '0'
+        timeout-minutes: 45
+        env:
+          RACE_MAX_ATTEMPTS: "40"
+          RACE_RETRY_SLEEP: "0.5"
+          RACE_RETRY_SLEEP_CAP: "8"
         run: "bash scripts/push_weekday_rememo_artifacts.sh 'chore: weekday memo rememo [skip ci]'"
 
       - name: Chain ingest chunk when runtime cutoff deferred targets

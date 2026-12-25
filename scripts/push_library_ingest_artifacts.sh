@@ -22,7 +22,7 @@ source "$_FAST_PUSH_LIB"
 COMMIT_MESSAGE="${1:-chore: euro_depth ingest loop [skip ci]}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-4}"
 # Main-moved rejections only. A hook or auth failure still uses MAX_ATTEMPTS.
-RACE_MAX_ATTEMPTS="${RACE_MAX_ATTEMPTS:-40}"
+RACE_MAX_ATTEMPTS="${RACE_MAX_ATTEMPTS:-60}"
 
 # Only these paths may be restored from the stash and committed.
 LIBRARY_INGEST_ARTIFACT_PATHS=(
@@ -50,11 +50,7 @@ restore_usage_shards() {
 }
 
 git_clean_state() {
-  git merge --abort 2>/dev/null || true
-  git rebase --abort 2>/dev/null || true
-  if [ -n "$(git diff --name-only --diff-filter=U 2>/dev/null || true)" ]; then
-    git reset --hard HEAD
-  fi
+  discard_unstashed_worktree
 }
 
 path_is_allowed() {
@@ -166,10 +162,6 @@ artifacts_already_on_main() {
   return 0
 }
 
-main_moved_under_push() {
-  grep -E -q 'fetch first|cannot lock ref|non-fast-forward|remote contains work that you do' "$1"
-}
-
 finish_synced() {
   local ref="$1" reason="$2"
   echo "$reason"
@@ -211,8 +203,8 @@ if git diff --cached --quiet && [ -z "$(git status --porcelain -- "${LIBRARY_ING
 fi
 
 collect_dirty_artifact_paths > "$DIRTY_LIST"
-# Stash the whole docs/data tree so leftover dirty files (ops_status, …)
-# cannot fail `checkout -B main origin/main`. Restore is allowlisted + dirty-only.
+# Stash the whole docs/data tree (legacy belt-and-braces). overlay_and_commit
+# also calls discard_unstashed_worktree before checkout. Restore is allowlisted + dirty-only.
 git stash push -u -m "$STASH_LABEL" -- docs/data/
 register_catalogue_merge_drivers
 

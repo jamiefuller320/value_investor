@@ -17,7 +17,7 @@ MAX_ATTEMPTS="${MAX_ATTEMPTS:-4}"
 # 12 Dec 2026 runs 48904804066 and 48941404934 each lost four fetch-first
 # races (~45s per attempt) while other jobs kept landing on main. Retry by
 # rebasing the commit that already exists; rebuild it only on a real conflict.
-RACE_MAX_ATTEMPTS="${RACE_MAX_ATTEMPTS:-40}"
+RACE_MAX_ATTEMPTS="${RACE_MAX_ATTEMPTS:-60}"
 
 # Only these paths may be restored from the stash and committed.
 INGEST_ARTIFACT_PATHS=(
@@ -34,11 +34,7 @@ INGEST_ARTIFACT_PATHS=(
 )
 
 git_clean_state() {
-  git merge --abort 2>/dev/null || true
-  git rebase --abort 2>/dev/null || true
-  if [ -n "$(git diff --name-only --diff-filter=U 2>/dev/null || true)" ]; then
-    git reset --hard HEAD
-  fi
+  discard_unstashed_worktree
 }
 
 path_is_allowed() {
@@ -89,10 +85,6 @@ artifacts_already_on_main() {
     fi
   done < "$DIRTY_LIST"
   return 0
-}
-
-main_moved_under_push() {
-  grep -E -q 'fetch first|cannot lock ref|non-fast-forward|remote contains work that you do' "$1"
 }
 
 finish_synced() {
@@ -153,9 +145,14 @@ if git diff --cached --quiet && [ -z "$(git status --porcelain -- "${INGEST_ARTI
 fi
 
 collect_dirty_artifact_paths > "$DIRTY_LIST"
-# Stash the whole docs/data tree so leftover dirty files (ops_status, …)
-# cannot fail `checkout -B main origin/main`. Restore is allowlisted + dirty-only.
-git stash push -u -m "$STASH_LABEL" -- docs/data/
+if [ ! -s "$DIRTY_LIST" ]; then
+  echo "No ingest artifact changes to push"
+  exit 0
+fi
+# Stash only paths this job dirtied. A whole docs/data stash can take minutes
+# per overlay while main keeps moving (runs 50307476081 / 50334640215).
+mapfile -t _STASH_PATHS < "$DIRTY_LIST"
+git stash push -u -m "$STASH_LABEL" -- "${_STASH_PATHS[@]}"
 register_catalogue_merge_drivers
 
 overlay_and_commit() {
