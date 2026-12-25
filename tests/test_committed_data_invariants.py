@@ -91,6 +91,38 @@ def test_clamp_snapshot_research_verdict_to_memo_matches_committed_memo():
     assert unchanged["research_verdict"] == "neutral"
 
 
+def test_deflation_invariant_treats_capped_accumulate_aliases_as_equal():
+    from value_investor.committed_data_invariants import (
+        _published_deflates_memo,
+        find_published_verdict_deflation,
+    )
+
+    assert not _published_deflates_memo(committed="strong_buy", published="accumulate")
+    assert not _published_deflates_memo(committed="buy", published="accumulate")
+    assert not _published_deflates_memo(committed="confirm", published="accumulate")
+
+
+def test_find_published_verdict_deflation_ignores_snapshot_at_accumulate_cap(tmp_path: Path):
+    data = tmp_path / "docs" / "data"
+    committed = data / "research" / "CAP.L"
+    _write_json(
+        committed / "research.json",
+        {"ticker": "CAP.L", "research_verdict": "strong_buy"},
+    )
+    _write_json(
+        committed / "sources" / "screening_snapshot.json",
+        {"ticker": "CAP.L", "signal": "buy", "research_verdict": "accumulate"},
+    )
+    _write_json(
+        data / "latest.json",
+        {
+            "research": [{"ticker": "CAP.L", "research_verdict": "accumulate"}],
+            "reports": [{"ticker": "CAP.L", "research_verdict": "accumulate"}],
+        },
+    )
+    assert find_published_verdict_deflation(data_dir=data) == []
+
+
 def test_find_published_verdict_deflation_flags_accumulate_memo_as_neutral(tmp_path: Path):
     data = tmp_path / "docs" / "data"
     committed = data / "research" / "UPG.L"
