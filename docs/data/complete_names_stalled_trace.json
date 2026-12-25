@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T02:35:06.869833+00:00",
+  "generated_at": "2026-12-25T07:50:28.609977+00:00",
   "as_of": "2026-12-25",
   "observe_only": true,
   "influences_live": false,
@@ -9,9 +9,142 @@
   "complete_names_as_of": "2026-12-25",
   "traces": [
     {
-      "key": "atx:VOE.VI",
-      "market": "atx",
-      "ticker": "VOE.VI",
+      "key": "dax:VOW3.DE",
+      "market": "dax",
+      "ticker": "VOW3.DE",
+      "p1_tier": 2,
+      "complete": false,
+      "gaps": [
+        "sector_verdict"
+      ],
+      "gaps_fingerprint": "sector_verdict",
+      "blockers": [
+        "sector_verdict"
+      ],
+      "primary_blocker": "sector_verdict",
+      "loop_hint_target_id": "sector_verdict",
+      "blocking_inputs": [
+        {
+          "input_id": "sector_verdict",
+          "usable": false,
+          "blocking": true,
+          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+          "source": "docs/data/sector_headwind_gate.json",
+          "detail": {
+            "sector_verdict": "insufficient_data",
+            "sector_basis": "own_market",
+            "earnings_fallback_used": true
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "input_id": "bind_inventory_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Inventory row present",
+          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
+          "detail": {
+            "market": "dax",
+            "ticker": "VOW3.DE"
+          }
+        },
+        {
+          "input_id": "screen_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Fresh screen row with signal",
+          "source": "inventory screen_run_at / signal_as_of and bind signal",
+          "detail": {
+            "signal": "buy",
+            "screen_at": "2026-12-20"
+          }
+        },
+        {
+          "input_id": "decline_verdict",
+          "usable": true,
+          "blocking": false,
+          "step": "verdict=declining",
+          "source": "docs/data/operating_decline_gate.json",
+          "detail": {
+            "verdict": "declining"
+          }
+        },
+        {
+          "input_id": "sector_verdict",
+          "usable": false,
+          "blocking": true,
+          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+          "source": "docs/data/sector_headwind_gate.json",
+          "detail": {
+            "sector_verdict": "insufficient_data",
+            "sector_basis": "own_market",
+            "earnings_fallback_used": true
+          }
+        },
+        {
+          "input_id": "price_chart",
+          "usable": true,
+          "blocking": false,
+          "step": "chart usable (>= 30 sessions, last close within 5d)",
+          "source": "docs/data/charts/VOW3.DE.json",
+          "detail": {
+            "path": "docs/data/charts/VOW3.DE.json"
+          }
+        },
+        {
+          "input_id": "filing_bodies",
+          "usable": true,
+          "blocking": false,
+          "step": "key_filing_bodies=true",
+          "source": "decision-input inventory bind row (key_filing_bodies)",
+          "detail": {
+            "key_filing_bodies": true
+          }
+        },
+        {
+          "input_id": "fcf_basis",
+          "usable": true,
+          "blocking": false,
+          "step": "fcf_basis_bound=true",
+          "source": "decision-input inventory bind row (fcf_basis_bound)",
+          "detail": {
+            "fcf_basis_bound": true
+          }
+        },
+        {
+          "input_id": "research_overlay",
+          "usable": true,
+          "blocking": false,
+          "step": "overlay_bound=true",
+          "source": "decision-input inventory bind row (overlay_bound)",
+          "detail": {
+            "overlay_bound": true
+          }
+        },
+        {
+          "input_id": "memo_recent",
+          "usable": false,
+          "blocking": false,
+          "step": "memo not marked recent on bind (complete names do not require it)",
+          "source": "decision-input inventory bind row (memo_recent)",
+          "detail": {
+            "memo_recent": false
+          }
+        }
+      ],
+      "differentiation_flags": [
+        "sector_earnings_fallback",
+        "decline_annual_only"
+      ],
+      "traced_on": "2026-12-25",
+      "days_stuck": 15,
+      "skipped_rotation_same_gaps": false
+    },
+    {
+      "key": "euro_stoxx50:BAS.DE",
+      "market": "euro_stoxx50",
+      "ticker": "BAS.DE",
       "p1_tier": 2,
       "complete": false,
       "gaps": [
@@ -43,8 +176,8 @@
           "step": "Inventory row present",
           "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
           "detail": {
-            "market": "atx",
-            "ticker": "VOE.VI"
+            "market": "euro_stoxx50",
+            "ticker": "BAS.DE"
           }
         },
         {
@@ -85,141 +218,9 @@
           "usable": true,
           "blocking": false,
           "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/VOE.VI.json",
+          "source": "docs/data/charts/BAS.DE.json",
           "detail": {
-            "path": "docs/data/charts/VOE.VI.json"
-          }
-        },
-        {
-          "input_id": "filing_bodies",
-          "usable": true,
-          "blocking": false,
-          "step": "key_filing_bodies=true",
-          "source": "decision-input inventory bind row (key_filing_bodies)",
-          "detail": {
-            "key_filing_bodies": true
-          }
-        },
-        {
-          "input_id": "fcf_basis",
-          "usable": true,
-          "blocking": false,
-          "step": "fcf_basis_bound=true",
-          "source": "decision-input inventory bind row (fcf_basis_bound)",
-          "detail": {
-            "fcf_basis_bound": true
-          }
-        },
-        {
-          "input_id": "research_overlay",
-          "usable": false,
-          "blocking": true,
-          "step": "overlay_bound=false",
-          "source": "decision-input inventory bind row (overlay_bound)",
-          "detail": {
-            "overlay_bound": false
-          }
-        },
-        {
-          "input_id": "memo_recent",
-          "usable": false,
-          "blocking": false,
-          "step": "memo not marked recent on bind (complete names do not require it)",
-          "source": "decision-input inventory bind row (memo_recent)",
-          "detail": {
-            "memo_recent": false
-          }
-        }
-      ],
-      "differentiation_flags": [
-        "sector_earnings_fallback",
-        "sector_regional_basis",
-        "decline_annual_only"
-      ],
-      "traced_on": "2026-12-25",
-      "days_stuck": 15,
-      "skipped_rotation_same_gaps": false
-    },
-    {
-      "key": "cac40:TTE.PA",
-      "market": "cac40",
-      "ticker": "TTE.PA",
-      "p1_tier": 2,
-      "complete": false,
-      "gaps": [
-        "research_overlay"
-      ],
-      "gaps_fingerprint": "research_overlay",
-      "blockers": [
-        "research_overlay"
-      ],
-      "primary_blocker": "research_overlay",
-      "loop_hint_target_id": "research_overlay",
-      "blocking_inputs": [
-        {
-          "input_id": "research_overlay",
-          "usable": false,
-          "blocking": true,
-          "step": "overlay_bound=false",
-          "source": "decision-input inventory bind row (overlay_bound)",
-          "detail": {
-            "overlay_bound": false
-          }
-        }
-      ],
-      "inputs": [
-        {
-          "input_id": "bind_inventory_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Inventory row present",
-          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
-          "detail": {
-            "market": "cac40",
-            "ticker": "TTE.PA"
-          }
-        },
-        {
-          "input_id": "screen_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Fresh screen row with signal",
-          "source": "inventory screen_run_at / signal_as_of and bind signal",
-          "detail": {
-            "signal": "strong_buy",
-            "screen_at": "2026-12-20"
-          }
-        },
-        {
-          "input_id": "decline_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "verdict=declining",
-          "source": "docs/data/operating_decline_gate.json",
-          "detail": {
-            "verdict": "declining"
-          }
-        },
-        {
-          "input_id": "sector_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "sector_verdict=headwind",
-          "source": "docs/data/sector_headwind_gate.json",
-          "detail": {
-            "sector_verdict": "headwind",
-            "sector_basis": "regional",
-            "earnings_fallback_used": true
-          }
-        },
-        {
-          "input_id": "price_chart",
-          "usable": true,
-          "blocking": false,
-          "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/TTE.PA.json",
-          "detail": {
-            "path": "docs/data/charts/TTE.PA.json"
+            "path": "docs/data/charts/BAS.DE.json"
           }
         },
         {
@@ -272,29 +273,31 @@
       "skipped_rotation_same_gaps": false
     },
     {
-      "key": "dax:DTE.DE",
-      "market": "dax",
-      "ticker": "DTE.DE",
+      "key": "euro_stoxx50:SAN.PA",
+      "market": "euro_stoxx50",
+      "ticker": "SAN.PA",
       "p1_tier": 2,
       "complete": false,
       "gaps": [
-        "research_overlay"
+        "sector_verdict"
       ],
-      "gaps_fingerprint": "research_overlay",
+      "gaps_fingerprint": "sector_verdict",
       "blockers": [
-        "research_overlay"
+        "sector_verdict"
       ],
-      "primary_blocker": "research_overlay",
-      "loop_hint_target_id": "research_overlay",
+      "primary_blocker": "sector_verdict",
+      "loop_hint_target_id": "sector_verdict",
       "blocking_inputs": [
         {
-          "input_id": "research_overlay",
+          "input_id": "sector_verdict",
           "usable": false,
           "blocking": true,
-          "step": "overlay_bound=false",
-          "source": "decision-input inventory bind row (overlay_bound)",
+          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+          "source": "docs/data/sector_headwind_gate.json",
           "detail": {
-            "overlay_bound": false
+            "sector_verdict": "insufficient_data",
+            "sector_basis": "own_market",
+            "earnings_fallback_used": true
           }
         }
       ],
@@ -306,8 +309,8 @@
           "step": "Inventory row present",
           "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
           "detail": {
-            "market": "dax",
-            "ticker": "DTE.DE"
+            "market": "euro_stoxx50",
+            "ticker": "SAN.PA"
           }
         },
         {
@@ -317,7 +320,7 @@
           "step": "Fresh screen row with signal",
           "source": "inventory screen_run_at / signal_as_of and bind signal",
           "detail": {
-            "signal": "strong_buy",
+            "signal": "buy",
             "screen_at": "2026-12-20"
           }
         },
@@ -333,13 +336,13 @@
         },
         {
           "input_id": "sector_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "sector_verdict=sound",
+          "usable": false,
+          "blocking": true,
+          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
           "source": "docs/data/sector_headwind_gate.json",
           "detail": {
-            "sector_verdict": "sound",
-            "sector_basis": "regional",
+            "sector_verdict": "insufficient_data",
+            "sector_basis": "own_market",
             "earnings_fallback_used": true
           }
         },
@@ -348,9 +351,9 @@
           "usable": true,
           "blocking": false,
           "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/DTE.DE.json",
+          "source": "docs/data/charts/SAN.PA.json",
           "detail": {
-            "path": "docs/data/charts/DTE.DE.json"
+            "path": "docs/data/charts/SAN.PA.json"
           }
         },
         {
@@ -375,12 +378,12 @@
         },
         {
           "input_id": "research_overlay",
-          "usable": false,
-          "blocking": true,
-          "step": "overlay_bound=false",
+          "usable": true,
+          "blocking": false,
+          "step": "overlay_bound=true",
           "source": "decision-input inventory bind row (overlay_bound)",
           "detail": {
-            "overlay_bound": false
+            "overlay_bound": true
           }
         },
         {
@@ -396,7 +399,6 @@
       ],
       "differentiation_flags": [
         "sector_earnings_fallback",
-        "sector_regional_basis",
         "decline_annual_only"
       ],
       "traced_on": "2026-12-25",
@@ -405,32 +407,35 @@
     }
   ],
   "loop_hint_target_ids": [
+    "sector_verdict",
     "research_overlay"
   ],
   "current": {
-    "key": "atx:VOE.VI",
-    "market": "atx",
-    "ticker": "VOE.VI",
+    "key": "dax:VOW3.DE",
+    "market": "dax",
+    "ticker": "VOW3.DE",
     "p1_tier": 2,
     "complete": false,
     "gaps": [
-      "research_overlay"
+      "sector_verdict"
     ],
-    "gaps_fingerprint": "research_overlay",
+    "gaps_fingerprint": "sector_verdict",
     "blockers": [
-      "research_overlay"
+      "sector_verdict"
     ],
-    "primary_blocker": "research_overlay",
-    "loop_hint_target_id": "research_overlay",
+    "primary_blocker": "sector_verdict",
+    "loop_hint_target_id": "sector_verdict",
     "blocking_inputs": [
       {
-        "input_id": "research_overlay",
+        "input_id": "sector_verdict",
         "usable": false,
         "blocking": true,
-        "step": "overlay_bound=false",
-        "source": "decision-input inventory bind row (overlay_bound)",
+        "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+        "source": "docs/data/sector_headwind_gate.json",
         "detail": {
-          "overlay_bound": false
+          "sector_verdict": "insufficient_data",
+          "sector_basis": "own_market",
+          "earnings_fallback_used": true
         }
       }
     ],
@@ -442,8 +447,8 @@
         "step": "Inventory row present",
         "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
         "detail": {
-          "market": "atx",
-          "ticker": "VOE.VI"
+          "market": "dax",
+          "ticker": "VOW3.DE"
         }
       },
       {
@@ -469,13 +474,13 @@
       },
       {
         "input_id": "sector_verdict",
-        "usable": true,
-        "blocking": false,
-        "step": "sector_verdict=headwind",
+        "usable": false,
+        "blocking": true,
+        "step": "sector_verdict='insufficient_data' (need sound or headwind)",
         "source": "docs/data/sector_headwind_gate.json",
         "detail": {
-          "sector_verdict": "headwind",
-          "sector_basis": "regional",
+          "sector_verdict": "insufficient_data",
+          "sector_basis": "own_market",
           "earnings_fallback_used": true
         }
       },
@@ -484,9 +489,9 @@
         "usable": true,
         "blocking": false,
         "step": "chart usable (>= 30 sessions, last close within 5d)",
-        "source": "docs/data/charts/VOE.VI.json",
+        "source": "docs/data/charts/VOW3.DE.json",
         "detail": {
-          "path": "docs/data/charts/VOE.VI.json"
+          "path": "docs/data/charts/VOW3.DE.json"
         }
       },
       {
@@ -511,12 +516,12 @@
       },
       {
         "input_id": "research_overlay",
-        "usable": false,
-        "blocking": true,
-        "step": "overlay_bound=false",
+        "usable": true,
+        "blocking": false,
+        "step": "overlay_bound=true",
         "source": "decision-input inventory bind row (overlay_bound)",
         "detail": {
-          "overlay_bound": false
+          "overlay_bound": true
         }
       },
       {
@@ -532,7 +537,6 @@
     ],
     "differentiation_flags": [
       "sector_earnings_fallback",
-      "sector_regional_basis",
       "decline_annual_only"
     ],
     "traced_on": "2026-12-25",
@@ -657,6 +661,29 @@
         ]
       ],
       "loop_hint_target_ids": [
+        "research_overlay"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "keys": [
+        "dax:VOW3.DE",
+        "euro_stoxx50:BAS.DE",
+        "euro_stoxx50:SAN.PA"
+      ],
+      "blockers": [
+        [
+          "sector_verdict"
+        ],
+        [
+          "research_overlay"
+        ],
+        [
+          "sector_verdict"
+        ]
+      ],
+      "loop_hint_target_ids": [
+        "sector_verdict",
         "research_overlay"
       ]
     }

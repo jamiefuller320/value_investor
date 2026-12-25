@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-25T06:21:39.116515+00:00",
+  "compiled_at": "2026-12-25T07:59:29.105459+00:00",
   "run_at": null,
-  "task_count": 415,
+  "task_count": 416,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7657,10 +7657,53 @@
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
     },
     {
+      "id": "eng-20261225-02",
+      "area": "ingest",
+      "title": "Root cause 5fb2c7a3f7da0571: FTSE decision-input utilization gap",
+      "summary": "root cause for FTSE decision-input utilization gap. P1 decision-input gap is refused by the scheduled memo job. Markets: none named. Names: BTRW.L, FGP.L, IAG.L, KIE.L, LRE.L. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "5fb2c7a3f7da0571",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": [
+          "BTRW.L",
+          "FGP.L",
+          "IAG.L",
+          "KIE.L",
+          "LRE.L"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py",
+        "tests/test_overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261225-01",
       "area": "ingest",
       "title": "Root cause ec5ef90c826457a0: Data pillar stalled name trace",
-      "summary": "root cause for Data pillar stalled name trace. open 3 days. Markets: atx, cac40, dax. Names: VOE.VI, TTE.PA, DTE.DE. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "summary": "root cause for Data pillar stalled name trace. open 3 days. Markets: dax, euro_stoxx50. Names: VOW3.DE, BAS.DE, SAN.PA. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
       "priority": "high",
       "priority_score": 90.0,
       "source": "data_self_heal",
@@ -7672,14 +7715,13 @@
         "model": "composer-2.5",
         "merge_class": "data_self_heal",
         "markets": [
-          "atx",
-          "cac40",
-          "dax"
+          "dax",
+          "euro_stoxx50"
         ],
         "names": [
-          "VOE.VI",
-          "TTE.PA",
-          "DTE.DE"
+          "VOW3.DE",
+          "BAS.DE",
+          "SAN.PA"
         ]
       },
       "acceptance_criteria": [
@@ -7701,12 +7743,11 @@
       "status": "merged",
       "result_path": "output/engineering_result_eng-20261225-01.md",
       "branch_name": "cursor/eng-20261225-01-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-25T06:39:20.868383+00:00",
-      "merge_class": "data_self_heal",
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1730",
       "pr_number": 1730,
-      "merged_at": "2026-12-25T06:53:44.957097+00:00"
+      "completed_at": "2026-12-25T06:39:20.868383+00:00",
+      "merged_at": "2026-12-25T06:53:44.957097+00:00",
+      "no_diff_count": 0
     },
     {
       "id": "eng-20261223-06",
@@ -26448,7 +26489,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-25T02:39:05.434806+00:00",
+    "evaluated_at": "2026-12-25T07:55:38.607996+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -26512,7 +26553,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 5,
-    "evaluated_at": "2026-12-25T07:24:36.113570+00:00",
+    "evaluated_at": "2026-12-25T07:55:38.540109+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -26525,7 +26566,7 @@
     "last_sent_at": "2026-12-23T08:25:03.048349+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-25T06:21:39.116515+00:00",
+  "generated_at": "2026-12-25T07:59:29.105459+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-04",

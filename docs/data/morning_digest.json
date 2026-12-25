@@ -1,55 +1,63 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2026-12-25T02:48:41.212106Z",
+  "generated_at": "2026-12-25T07:59:31.283985Z",
   "local_date": "2026-12-25",
   "timezone": "Europe/London",
   "window_start_utc": "2026-12-24T18:00:00Z",
-  "headline": "2 failed GHA run(s); 24 open ops warn/fail; 5 eng task(s) open/parked/pr_open",
+  "headline": "2 failed GHA run(s); 25 open ops warn/fail; 6 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
       "runs_in_window": 200,
-      "scheduled_runs": 27,
+      "scheduled_runs": 13,
       "failure_runs": 2,
       "failures_by_lane": {
-        "meta": 2
+        "meta": 1,
+        "strategy": 1
       },
       "failures_by_suggested_tier": {
         "T3": 2
       },
       "failures": [
         {
-          "run_id": 51657272877,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51657272877",
-          "workflow_file": "data-self-heal.yml",
-          "workflow_name": "Data self-heal",
-          "event": "workflow_run",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-24T19:58:24Z",
+          "run_id": 51747851866,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51747851866",
+          "workflow_file": "ci-main-nightly.yml",
+          "workflow_name": "CI Main Nightly",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-25T07:30:56Z",
           "lane": "meta",
           "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
           "log_excerpt": ""
         },
         {
-          "run_id": 51654360498,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51654360498",
-          "workflow_file": "data-self-heal.yml",
-          "workflow_name": "Data self-heal",
-          "event": "workflow_run",
+          "run_id": 51733600870,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51733600870",
+          "workflow_file": "strategy-book-demo-near-close.yml",
+          "workflow_name": "Strategy book demo near-close",
+          "event": "workflow_dispatch",
           "conclusion": "cancelled",
-          "created_at": "2026-12-24T19:38:04Z",
-          "lane": "meta",
+          "created_at": "2026-12-25T05:40:39Z",
+          "lane": "strategy",
           "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
+          "suggested_action": "daily_hub",
+          "suggested_reason": "strategy-book-demo-near-close.yml: job `near-close` cancelled at ~20m (cap 20m); step: Run actions/checkout@v5",
+          "log_excerpt": "",
+          "cancelled_timeout": {
+            "kind": "job_timeout",
+            "job_name": "near-close",
+            "duration_seconds": 1201,
+            "timeout_minutes": 20,
+            "step_name": "Run actions/checkout@v5"
+          }
         }
       ]
     },
     "ops_warns": {
-      "open_count": 24,
+      "open_count": 25,
       "top": [
         {
           "severity": "warn",
@@ -129,7 +137,7 @@
       ]
     },
     "engineering_queue": {
-      "open_count": 5,
+      "open_count": 6,
       "head": [
         {
           "id": "eng-20261223-07",
@@ -155,6 +163,11 @@
           "id": "eng-20261218-01",
           "status": "parked",
           "title": "Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
+        },
+        {
+          "id": "eng-20261225-02",
+          "status": "open",
+          "title": "Root cause 5fb2c7a3f7da0571: FTSE decision-input utilization gap"
         }
       ]
     },
@@ -164,15 +177,16 @@
         "finding_family:86d6f952f350e2c5",
         "finding_family:33bbf47ce71b0368",
         "finding_family:3b8f4418aa90d631",
-        "finding_family:eeee48b8d9c08879"
+        "finding_family:eeee48b8d9c08879",
+        "finding_family:270028474ac22aae"
       ]
     },
     "self_heal": {
-      "open_entries": 370
+      "open_entries": 371
     }
   },
   "owner_decisions_pending": [
-    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-    "Run cancelled (superseded or manual); overnight pass skips log fetch."
+    "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "strategy-book-demo-near-close.yml: job `near-close` cancelled at ~20m (cap 20m); step: Run actions/checkout@v5"
   ]
 }
