@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 58 · Updated 2026-12-25T03:13:40.138503+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-25T19:27:16.413116+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -289,5 +289,10 @@ Screen buy signal and accumulate research overlay unchanged.
 
 ### 2026-12-25T03:13:40.138503+00:00
 News batch since the 25 Dec early refresh is empty; the 03:13 UTC filings pull shows no SEC items after the routine 23 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
+Screen buy signal and accumulate research overlay unchanged.
+
+### 2026-12-25T19:27:16.413116+00:00
+News batch since the 25 Dec early refresh is empty; the 19:26 UTC filings pull shows no SEC items after the routine 23 Dec repurchase 8-K.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.  
 Screen buy signal and accumulate research overlay unchanged.

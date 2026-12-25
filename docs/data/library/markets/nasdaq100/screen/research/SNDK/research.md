@@ -1,6 +1,6 @@
 # Sandisk Corporation (SNDK) — Research memo
 
-_Version 29 · Updated 2026-12-25T03:26:57.054845+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-25T19:39:18.683044+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.59
 Call63: underperform
-Rationale: One Yahoo drawdown piece only; unchanged FY26 cash flow, zero quality families and no issuer filing since 19 Nov still weaken the strong buy case.
+Rationale: Fresh press adds dip-buy and contract bulls but Wells Fargo/Micron cyclical warnings, zero quality families and no issuer filing since 19 Nov still weaken the strong buy case.
 RiskTags: cyclical, competitive, governance, customer_concentration, regulatory, other
 
 ## Weekly updates
@@ -153,4 +153,9 @@ No material change; cyclical, regulatory and quality gaps remain unresolved in t
 ### 2026-12-25T03:26:57.054845+00:00
 03:26 UTC refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
 Since the 01:19 verdict, news adds only a Yahoo piece on reported drawdown from highs—no SNDK filing or guidance.  
+Cyclical, regulatory and quality gaps remain unresolved in the files.
+
+### 2026-12-25T19:39:18.683044+00:00
+25 Dec refresh leaves FY26 OCF/FCF at $11.67B / $11.49B; zero passing quality families unchanged.  
+Since the 03:26 verdict, news adds mixed press—dip-buy and long-term contract commentary versus reported ~9% weekly weakness, Wells Fargo cut and Micron cyclical read-through—no SNDK filing or guidance.  
 Cyclical, regulatory and quality gaps remain unresolved in the files.

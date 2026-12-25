@@ -1,6 +1,6 @@
 # Cognizant Technology Solutions Corporation (CTSH) — Research memo
 
-_Version 70 · Updated 2026-12-25T02:35:10.510235+00:00 · Mode: structured_verdict_update_
+_Version 71 · Updated 2026-12-25T18:53:36.442689+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Refreshed Q3 free cash flow still anchors the strong-buy screen; a second empty 25 Dec news pull and unverified Citi spend-cut and peer renewal-risk themes leave the overlay unchanged.
+Rationale: Filing-backed Q3 free cash flow supports the strong-buy screen, but unverified customer spend-cut and peer renewal-risk headlines keep the research overlay at accumulate.
 RiskTags: regulatory, competitive, cyclical, customer_concentration, litigation, accounting, leverage, governance
 
 ## Weekly updates
@@ -347,5 +347,10 @@ Citi outsourcing-cut commentary, Yacktman AI-transition scrutiny, and unconfirme
 
 ### 2026-12-25T02:35:10.510235+00:00
 The 25 Dec 02:34 UTC news batch since the 00:33 refresh contains no articles.  
+Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings are unchanged since the 15 Dec 8-K.  
+Citi outsourcing-cut commentary, Yacktman AI-transition scrutiny, and unconfirmed Capital IQ themes are otherwise unchanged.
+
+### 2026-12-25T18:53:36.442689+00:00
+The 25 Dec 18:53 UTC news batch since the 02:35 refresh contains no articles.  
 Refreshed sources still show Q3 revenue about $5.66bn and quarter free cash flow $925m; filings are unchanged since the 15 Dec 8-K.  
 Citi outsourcing-cut commentary, Yacktman AI-transition scrutiny, and unconfirmed Capital IQ themes are otherwise unchanged.

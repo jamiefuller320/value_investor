@@ -1,6 +1,6 @@
 # Regis Resources Limited (RRL.AX) — Research memo
 
-_Version 62 · Updated 2026-12-25T03:25:40.895248+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-25T19:38:34.152568+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: Research neutral on strong buy: empty news since 01:18 UTC on 25 Dec; filings at 03:25 UTC add nothing after 7 Oct Q1; empty key_metrics and suppressed Yahoo cashflow leave screen TTM FCF unverified.
+Rationale: Research neutral on strong buy: one SWS institutional-stake headline only; filings at 19:38 UTC add nothing after 7 Oct Q1; empty key_metrics and suppressed Yahoo cashflow leave screen TTM FCF unverified.
 RiskTags: cyclical, regulatory, other
 
 ## Weekly updates
@@ -309,4 +309,9 @@ Screen remains strong_buy; empty key_metrics and suppressed Yahoo quarterly cash
 ### 2026-12-25T03:25:40.895248+00:00
 No material change since the 25 Dec 01:18 UTC refresh.  
 Empty incremental news batch at 03:24 UTC; filing index re-fetched at 03:25 UTC with no new ASX disclosures after the 7 Oct Q1 FY27 update and 1 Nov Duketon site visit.  
+Screen remains **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly cashflow leave TTM FCF unverified.
+
+### 2026-12-25T19:38:34.152568+00:00
+Since the 03:25 UTC refresh on 25 Dec, the news batch adds one Simply Wall St headline on a larger institutional stake at 7.37%; no matching new ASX item in the index.  
+Filing index re-fetched at 19:38 UTC with no disclosures after the 7 Oct Q1 FY27 update and 1 Nov Duketon site visit.  
 Screen remains **strong_buy**; empty `key_metrics` and suppressed Yahoo quarterly cashflow leave TTM FCF unverified.

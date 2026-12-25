@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 1 · Updated 2026-12-25T08:44:22.371224+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-25T18:12:09.496754+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,5 +10,11 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.58
 Call63: inline
-Rationale: FY2025 ESEF/CNMV filings support growth and unqualified audits, but screen FCF yield leans on ~€1.3bn filing-aligned FCF vs ~€2.3bn Yahoo FY25 while TTM FCF is ~flat—tempering the buy-rated cheapness/GARP case.
+Rationale: Research stays neutral on buy: FY25 ESEF growth is intact but FCF-yield cheapness still leans on ~€1.3bn filing-aligned FCF vs ~€2.3bn Yahoo FY25 with near-flat TTM FCF, leaving cyclical/leverage risks unresolved.
 RiskTags: cyclical, pension, leverage, accounting, governance
+
+## Weekly updates
+
+### 2026-12-25T18:12:09.496754+00:00
+No new ACS headlines in the 25 Dec afternoon news batch since the morning verdict.
+Financials/filings refresh left buy-screen metrics stable; Yahoo TTM FCF remains ~flat vs ~€1.3bn filing-aligned FCF underpinning FCF yield.

@@ -1,6 +1,6 @@
 # Fortescue Ltd (FMG.AX) — Research memo
 
-_Version 79 · Updated 2026-12-25T02:44:31.096240+00:00 · Mode: structured_verdict_update_
+_Version 80 · Updated 2026-12-25T19:02:53.158494+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -394,3 +394,8 @@ No material change; the 25 Dec sources refetch adds no new indexed company discl
 No new articles in the 25 Dec 02:42 UTC incremental news batch since the 00:40 UTC refresh.  
 The 24 Dec operational update (concluded China Mineral Resources Group sales talks; unchanged FY27 shipment, C1 and capex guidance; H1 ~97Mt shipments versus ~82Mt sales) remains the anchor.  
 No material change; the 25 Dec sources refetch adds no new indexed company disclosure beyond that update.
+
+### 2026-12-25T19:02:53.158494+00:00
+No new articles in the 25 Dec 19:01 UTC incremental batch since the 02:44 UTC refresh.  
+The 24 Dec operational update (concluded China Mineral Resources Group sales talks; unchanged FY27 shipment, C1 and capex guidance; H1 ~97Mt shipments versus ~82Mt sales) remains the anchor.  
+No material change; the 25 Dec evening sources refetch adds no new indexed company disclosure beyond that update.

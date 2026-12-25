@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 38 · Updated 2026-12-25T02:48:18.994580+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-25T19:05:54.714778+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: inline
-Rationale: Research is neutral on the buy screen: empty 25 Dec news and no operational RNS since 21 Oct; filing-vs-TTM FCF mismatch and liquidity/leverage flags are unchanged.
+Rationale: Research is neutral on the buy screen: 25 Dec news is unrelated noise; no operational RNS since 21 Oct; weak liquidity on health models and cyclical/regulatory risks are unchanged.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -191,3 +191,8 @@ No material change; buy screen and filing-vs-TTM FCF mismatch plus liquidity/lev
 02:47 news batch has no articles since the 00:45 refresh on 25 Dec.  
 02:47 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov major-holding disclosure); Monte Do Carmo FID is not updated in supplied sources.  
 No material change; buy screen and filing-vs-TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-25T19:05:54.714778+00:00
+19:05 news batch adds two unrelated Google hits (Babcock, Air Liquide “AD HOC” noise)—no Hochschild-specific disclosure since the 02:48 refresh on 25 Dec.  
+19:05 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov major-holding TR-1); Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and weak liquidity plus cyclical/regulatory/leverage flags are unchanged.

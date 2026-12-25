@@ -1,6 +1,6 @@
 # M.P. Evans Group PLC (MPE.L) — Research memo
 
-_Version 69 · Updated 2026-12-25T03:10:39.772480+00:00 · Mode: structured_verdict_update_
+_Version 70 · Updated 2026-12-25T19:24:03.762767+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: Empty 25 Dec morning news; no RNS after 24 Dec buyback; buy-tier cash screen and 27 Nov crop update still confirm buy; cyclical, regulatory, pension and liquidity caps unchanged.
+Rationale: Empty 25 Dec evening news; filings show no RNS after 24 Dec buyback; buy-tier cash screen and 27 Nov crop update still confirm buy; cyclical, regulatory, pension and liquidity caps unchanged.
 RiskTags: cyclical, regulatory, pension, liquidity
 
 ## Weekly updates
@@ -346,3 +346,8 @@ Screen **buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m 
 News batch since the 25 Dec 01:04 UTC refresh is empty; no new articles in the supplied sources.  
 Filings re-indexed at ~03:08 UTC on 25 Dec shows no RNS after the 24 Dec “transaction in own shares”; last substantive disclosure remains the 27 Nov crop and production update.  
 Screen **buy** with headline OCF/FCF US$137.1m / US$112.5m (Yahoo TTM US$149.3m / US$124.5m unchanged); accumulate overlay unchanged.
+
+### 2026-12-25T19:24:03.762767+00:00
+News batch since the 25 Dec 03:10 UTC refresh is empty; no new articles in the supplied sources.  
+Filings re-indexed at ~19:22 UTC on 25 Dec shows no RNS after the 24 Dec buyback; last substantive disclosure remains the 27 Nov crop and production update.  
+Screen buy with headline OCF/FCF US$137.1m/US$112.5m unchanged; accumulate overlay unchanged.

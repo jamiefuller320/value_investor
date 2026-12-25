@@ -1,6 +1,6 @@
 # Otis Worldwide Corporation (OTIS) — Research memo
 
-_Version 31 · Updated 2026-12-25T03:14:50.682086+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-25T19:28:25.420951+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.70
 Call63: outperform
-Rationale: 25 Dec 03:14 pack adds no OTIS news and no interim filings after 29 Oct Q3 10-Q; research still confirms the screen buy on nine-month Service trends, neutral on uncorroborated Q4 margin pressure.
+Rationale: 25 Dec 19:28 pack adds no OTIS news and no interim filings after 29 Oct Q3 10-Q; research still confirms the screen buy on nine-month Service trends, neutral on uncorroborated Q4 margin pressure.
 RiskTags: cyclical, competitive, leverage, pension, litigation, regulatory
 
 ## Weekly updates
@@ -163,4 +163,9 @@ Q3 Service strength versus early-December Q4 service-margin commentary is unchan
 ### 2026-12-25T03:14:50.682086+00:00
 No material company news in the 25 Dec 03:14 batch since the 01:10 refresh—the news batch is empty.  
 25 Dec filing re-fetch (03:14 UTC) unchanged; latest interim remains the 29 Oct Q3 10-Q.  
+Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.
+
+### 2026-12-25T19:28:25.420951+00:00
+No OTIS-specific company news in the 25 Dec 19:28 batch since the 03:14 refresh—the news batch is empty.  
+25 Dec filing re-fetch (19:28 UTC) unchanged; latest interim remains the 29 Oct Q3 10-Q.  
 Q3 Service strength versus early-December Q4 service-margin commentary is unchanged.

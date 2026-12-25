@@ -1,6 +1,6 @@
 # International Business Machines Corporation (IBM) — Research memo
 
-_Version 69 · Updated 2026-12-25T02:49:48.857318+00:00 · Mode: structured_verdict_update_
+_Version 70 · Updated 2026-12-25T19:06:40.395159+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.64
 Call63: underperform
-Rationale: An empty 25 Dec news batch is neutral; stable screen FCF and no issuer filing after the Nov yen-note 8-K still leave research only partly confirming the buy amid rally and H-1B press.
+Rationale: No IBM-specific news or new filings; stable screen FCF still only partly confirms the buy after the late-2026 rally and unverified H-1B relocation press.
 RiskTags: regulatory, leverage, pension, competitive, cyclical, litigation
 
 ## Weekly updates
@@ -343,4 +343,9 @@ Q3 2026 screening snapshot and cash-flow inputs are unchanged.
 ### 2026-12-25T02:49:48.857318+00:00
 No material change.  
 The 25 Dec 02:48 news batch has no IBM-specific articles since the 00:46 structured run.  
+Filings and Q3 2026 screening snapshot and cash-flow inputs are unchanged (last issuer filing in library: 19 Nov yen-note 8-K).
+
+### 2026-12-25T19:06:40.395159+00:00
+No material change.  
+The 25 Dec news batch has no IBM-specific articles since the 02:49 run (only Oracle pieces on the IBM query).  
 Filings and Q3 2026 screening snapshot and cash-flow inputs are unchanged (last issuer filing in library: 19 Nov yen-note 8-K).

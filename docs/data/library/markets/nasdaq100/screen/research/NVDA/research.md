@@ -1,6 +1,6 @@
 # NVIDIA Corporation (NVDA) — Research memo
 
-_Version 53 · Updated 2026-12-25T03:12:47.819931+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-25T19:26:13.603384+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.55
 Call63: underperform
-Rationale: 25 Dec press is third-party demand and chip-rental colour only; filed probes, S&P cut and export-signing overhang unchanged—research still weakens strong buy despite $122.7B nine-month OCF.
+Rationale: 25 Dec press adds Singapore Megaspeed charges and a Senate tax-answer deadline; no new filings—probes, S&P cut and export-law overhang still weaken strong buy despite $122.7B nine-month OCF.
 RiskTags: regulatory, cyclical, competitive, customer_concentration, key_person, governance, accounting, litigation
 
 ## Weekly updates
@@ -262,3 +262,8 @@ Export-control, S&P downgrade and 10-Q probe themes are unchanged; quantitative 
 Since 01:07 UTC, press repeats a reported SpaceX $250bn chip-spend plan and Huang’s chip-rental optimism—third-party commentary, not filings.  
 No new SEC bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month OCF remains $122.7B on that filing.  
 Export-control, S&P downgrade and 10-Q probe overhang unchanged; quantitative screen signal remains strong buy.
+
+### 2026-12-25T19:26:13.603384+00:00
+Since 03:12 UTC, press cites Singapore charging Megaspeed over $4.8bn of Nvidia chip purchases and a senator seeking Nvidia tax answers by January—not company filings.  
+The batch is mostly third-party bull/bear targets, Burry exiting NVDA, repeat SpaceX-order demand and competitive server-OEM commentary.  
+No new SEC bodies beyond the 9 Dec Oct-quarter 10-Q; nine-month OCF remains $122.7B; S&P and export-control overhang unchanged.

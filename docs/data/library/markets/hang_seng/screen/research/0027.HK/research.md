@@ -1,6 +1,6 @@
 # Galaxy Entertainment Group Limited (0027.HK) — Research memo
 
-_Version 1 · Updated 2026-12-21T08:17:34.149611+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-25T18:05:49.122125+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,5 +10,12 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: inline
-Rationale: FY2025 filings show net OCF HK$14.3bn and PPE spend HK$3.4bn (~HK$10.8bn FCF, in line with Yahoo screen cash flow, not filing-verified TTM); cash dividends ~HK$5.2bn imply ~2× cover, while 1H2026 NPAS +1% moderates the buy case.
+Rationale: Refreshed sources add no new disclosures; filing-backed FY2025 OCF and ~2× dividend cover support the buy screen, while flat 1H2026 EPS and unverified TTM cashflow moderate conviction.
 RiskTags: regulatory, cyclical, competitive, key_person
+
+## Weekly updates
+
+### 2026-12-25T18:05:49.122125+00:00
+No material company news since 21 Dec; the news batch is third-party market-data or irrelevant hits only.  
+Sources re-fetched 25 Dec; FY2025 operating cash flow and 1H2026 basic EPS (120.6 vs 119.8 HK cents) are unchanged versus the prior memo.  
+Yahoo `quarterly_cashflow` remains empty, so screen TTM free cash flow is still unverified against filings.

@@ -1,6 +1,6 @@
 # Alphabet Inc. (GOOG) — Research memo
 
-_Version 34 · Updated 2026-12-25T02:47:26.451732+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-25T19:05:08.863613+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.59
+Confidence: 0.60
 Call63: outperform
-Rationale: An empty news batch is neutral on the buy case; unchanged ~$19.7bn TTM FCF and no Alphabet SEC filing after 24 Nov leave AI capex returns unresolved.
+Rationale: Holiday commentary mildly supports the buy case on AI and stake optionality, but unchanged ~$19.7bn TTM FCF and no Alphabet SEC filing after 24 Nov leave capex returns unresolved.
 RiskTags: regulatory, competitive, litigation, accounting
 
 ## Weekly updates
@@ -179,3 +179,8 @@ No material change to the accumulate view.
 No incremental headlines since the 00:45 UTC pass; the news batch is empty.  
 Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).  
 No material change.
+
+### 2026-12-25T19:05:08.863613+00:00
+Since 02:47 UTC, Christmas headlines repeat Anthropic’s record valuation (Alphabet ~13.3% stake), NIQ’s Google agentic-commerce partnership, and 2027 Alphabet-versus-Amazon sell-side pieces—not SEC disclosures.  
+Yahoo also frames large SpaceX/Anthropic mark-to-market value inside GOOG and possible earnings distortion; chip-supplier and Berkshire listicles are indirect opinion only.  
+Screening snapshot and filings index are unchanged (TTM FCF ~$19.7bn; FY2025 SEC FCF ~$73bn; latest 8-K 24 Nov).

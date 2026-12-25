@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 24 · Updated 2026-12-25T02:26:51.423936+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-25T18:47:32.113686+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.62
 Call63: inline
-Rationale: Thin GuruFocus commentary does not change fundamentals; milvexian and LOE or IRA risks still weaken full alignment with the screen’s strong buy.
+Rationale: Future Opdivo competition from a rival melanoma filing is incremental; milvexian miss and LOE/IRA risks still weaken full alignment with the screen’s strong buy.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -109,4 +109,9 @@ No new issuer SEC filings in supplied sources; FY2025 operating and free cash fl
 
 ### 2026-12-25T02:26:51.423936+00:00
 Since 00:26 UTC, the 02:25 batch adds only a 25 Dec GuruFocus piece on a 0.8% move and GF Score 80/100; milvexian and Eliquis-cliff overhang is unchanged.  
+No new issuer SEC filings in supplied sources; FY2025 operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-25T18:47:32.113686+00:00
+Since 02:26 UTC, one 25 Dec Yahoo item reports FDA priority review for Merck/Moderna’s adjuvant melanoma vaccine, which press says could compete with Opdivo if approved by June 2027.
+Milvexian LIBREXIA Stroke miss and Eliquis patent-cliff overhang are unchanged.
 No new issuer SEC filings in supplied sources; FY2025 operating and free cash flow remain $14.2bn and $12.8bn.

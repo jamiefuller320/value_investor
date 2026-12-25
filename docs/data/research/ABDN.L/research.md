@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 53 · Updated 2026-12-25T01:48:39.077316+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-25T18:09:36.861046+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -265,4 +265,9 @@ News batch since then is empty; the 23:48 UTC filings index pull adds no substan
 ### 2026-12-25T01:48:39.077316+00:00
 No material change since the 24 December structured verdict refresh.  
 News batch since 23:49 UTC on 24 December is empty; the 25 December filings pull adds no substantive company RNS beyond the 22 December Form 8.3 (Rotork) already noted.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-25T18:09:36.861046+00:00
+No material change since the 25 December 01:48 UTC structured verdict refresh.  
+News batch since then is empty; the 25 December afternoon filings pull adds no substantive company RNS beyond the routine 22 December Form 8.3 (Rotork) already noted.  
 £210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.

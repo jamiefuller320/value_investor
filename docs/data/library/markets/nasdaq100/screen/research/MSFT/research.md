@@ -1,6 +1,6 @@
 # Microsoft Corporation (MSFT) — Research memo
 
-_Version 32 · Updated 2026-12-19T13:39:39.942001+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-25T19:24:37.350222+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
+Confidence: 0.68
 Call63: outperform
-Rationale: Post-dip Buy-rated analyst notes mildly support the screen, but a cited Copilot slowdown and unchanged capex-funding worries leave research neutral-to-confirmatory without new filings.
+Rationale: Holiday rebound and Azure-bullish commentary mildly support the buy screen, but cited OpenAI capability slowdown and Teams litigation reinforce backlog and regulatory overhangs without new filings.
 RiskTags: regulatory, competitive, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -162,4 +162,9 @@ The September filing-based picture is unchanged; JPMorgan focus-list, Copilot-us
 ### 2026-12-19T13:39:39.942001+00:00
 Citi cut its price target to $650 but kept Buy; Morgan Stanley names MSFT top large-cap software for 2027, alongside post-dip upgrade pieces and a week-end AI-trade rebound.
 Seeking Alpha cites slower September-quarter Copilot growth; recurring coverage flags AI capex funding and leverage pressures.
+No new SEC filings or sourced interim financials; the September filing-based picture is unchanged.
+
+### 2026-12-25T19:24:37.350222+00:00
+Since 19 Dec, a cited ~11% rebound, Bosch in-car AI partnership and Azure-acceleration fund letters sit against fresh Altman coverage on slowed OpenAI gains and ~45% commercial-backlog exposure.  
+Italian regulatory scrutiny, a Teams patent suit and .NET worm-exploit headlines extend prior litigation and security themes; macro AI-capex-crest opinion is peripheral.  
 No new SEC filings or sourced interim financials; the September filing-based picture is unchanged.
