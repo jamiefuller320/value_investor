@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T07:59:37.639192Z",
+  "generated_at": "2026-12-26T03:04:14.229723Z",
   "timezone": "Europe/London",
-  "overall": "warn",
-  "surface_freshness": "lagging",
+  "overall": "ok",
+  "surface_freshness": "fresh",
   "checks": [
     {
       "id": "progress_report_vs_email_overlay",
@@ -47,10 +47,10 @@
       "status": "ok",
       "drift_class": null,
       "ui_path": "docs/data/lifecycle_board.json",
-      "ui_generated_at": "2026-12-25T02:37:55.344506+00:00",
+      "ui_generated_at": "2026-12-26T02:55:19.172416+00:00",
       "authority_path": null,
       "authority_generated_at": null,
-      "detail": "board age 5.4h (limit 30h)",
+      "detail": "board age 0.1h (limit 30h)",
       "runbook": "docs/ops/position-lifecycle.md"
     },
     {
@@ -59,44 +59,36 @@
       "status": "ok",
       "drift_class": null,
       "ui_path": "docs/data/daily_focus.json",
-      "ui_generated_at": "2026-12-25T02:41:51.959569Z",
+      "ui_generated_at": "2026-12-25T07:59:37.898775Z",
       "authority_path": null,
       "authority_generated_at": null,
-      "detail": "hub local_date=2026-12-25 matches Europe/London today",
+      "detail": "hub local_date=2026-12-25 ≠ today 2026-12-26; before 04:00 Europe/London refresh deadline",
       "runbook": "docs/ops/ops-monitor.md#daily-hub"
     },
     {
       "id": "dashboard_v2_stores_present_and_fresh",
       "title": "Strategy dashboard v2 present and fresh",
-      "status": "warn",
-      "drift_class": "publish_lag",
+      "status": "ok",
+      "drift_class": null,
       "ui_path": "docs/v2/index.html",
       "ui_generated_at": null,
       "authority_path": null,
       "authority_generated_at": null,
-      "detail": "stale or unreadable stores (1)",
+      "detail": "v2 page + Today stores look fresh",
       "runbook": "docs/ops/ops-monitor.md#daily-hub--ui-reconciliation",
       "details": {
         "v2_path": "docs/v2/",
         "missing_page_assets": [],
         "missing_stores": [],
-        "stale_stores": [
-          {
-            "store": "strategy_book_memo_job.json",
-            "reason": "stale",
-            "field": "generated_at",
-            "age_hours": 96.16,
-            "timestamp": "2026-12-21T07:50:16.153765Z"
-          }
-        ],
+        "stale_stores": [],
         "freshness_threshold_hours": 36.0,
         "freshness_rule": "freshnessDailyStore in docs/v2/v2.js (warn past 36h fresh band)"
       }
     }
   ],
   "summary": {
-    "ok": 5,
-    "warn": 1,
+    "ok": 6,
+    "warn": 0,
     "fail": 0
   },
   "observe_only": true,

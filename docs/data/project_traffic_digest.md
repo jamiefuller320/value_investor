@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-25T22:11:25.328963+00:00`
+Generated: `2026-12-26T03:04:14.543164+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,11 +33,10 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- `data_self_heal`/verified PR #1731 `eng-20261225-02` — Root cause 5fb2c7a3f7da0571: FTSE decision-input utilization gap
-- `data_self_heal`/verified PR #1730 `eng-20261225-01` — Root cause ec5ef90c826457a0: Data pillar stalled name trace
+- _(none merged today)_
 
 ## PR fix occasions — common failure reasons
-- Occasion count: 499
+- Occasion count: 500
 - `validate failed` — 12×
 - `validate check failed` — 7×
 - `merge_conflict:dirty` — 6×
@@ -46,6 +45,17 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `validate job failed` — 3×
 - `deferred-ideas.json conflict after L516 merge` — 3×
 - `merge conflict with main` — 3×
+
+## Ops-monitor email handoff
+- Email subject: `FTSE Ops Monitor — FAIL`
+- Findings: 7 (open=7, resolved=0)
+- [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate price chart coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN GHA failure needs Daily-hub triage — planned: `cancel_recovered_workflow_failure` (PM v1: cancel open workflow_failure eng tasks when the workflow has succeeded after the minting failure; else rerun/dispatch / eng draft; no recovered workflow_failure rows to cancel — keep rerun/eng path)
+- [open] WARN Recent workflow failure: FTSE Ingest Loop — planned: `cancel_recovered_workflow_failure` (PM v1: cancel open workflow_failure eng tasks when the workflow has succeeded after the minting failure; else rerun/dispatch / eng draft; no recovered workflow_failure rows to cancel — keep rerun/eng path)
+- [open] WARN Recent workflow failure: CI main nightly — planned: `cancel_recovered_workflow_failure` (PM v1: cancel open workflow_failure eng tasks when the workflow has succeeded after the minting failure; else rerun/dispatch / eng draft; no recovered workflow_failure rows to cancel — keep rerun/eng path)
+- [open] WARN Parked engineering tasks need manual review — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] FAIL Overnight auto-review — planned: `draft_ops_engineering_task` (Draft supervised ops engineering task (ops-monitor draft path))
 
 ## Merge authority
 - Status: **scoped_auto_merge**
