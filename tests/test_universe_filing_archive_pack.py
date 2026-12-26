@@ -42,15 +42,17 @@ def test_resolve_pack_assemble_wall_clock_applies_headroom_and_fallback(
 ) -> None:
     monkeypatch.delenv("ARCHIVE_PACK_WALL_CLOCK_SECONDS", raising=False)
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("CI", raising=False)
     assert resolve_pack_assemble_wall_clock_seconds(dry_run=True) is None
     assert resolve_pack_assemble_wall_clock_seconds(dry_run=False) == max(
         60.0,
         float(DEFAULT_ARCHIVE_PACK_WALL_CLOCK_SECONDS) - ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS,
     )
     monkeypatch.setenv("ARCHIVE_PACK_WALL_CLOCK_SECONDS", "1260")
-    assert (
-        resolve_pack_assemble_wall_clock_seconds()
-        == 1260.0 - ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS
+    # Workflow sets wall-clock env even when GITHUB_ACTIONS is not visible to child checks.
+    assert resolve_pack_assemble_wall_clock_seconds(dry_run=False) == max(
+        60.0,
+        1260.0 - ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS - ARCHIVE_PACK_JOB_TAIL_HEADROOM_SECONDS,
     )
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     assert resolve_pack_assemble_wall_clock_seconds(dry_run=False) == max(
@@ -60,6 +62,18 @@ def test_resolve_pack_assemble_wall_clock_applies_headroom_and_fallback(
     reserved = 1260.0 - float(resolve_pack_assemble_wall_clock_seconds(dry_run=False))
     assert reserved >= ARCHIVE_PACK_GHA_MIN_RESERVED_SECONDS
     assert resolve_pack_assemble_wall_clock_seconds(explicit=0.05) == 0.05
+
+
+def test_job_tail_reserve_follows_wall_clock_env_without_github_actions_flag(
+    monkeypatch,
+) -> None:
+    """Regression eng-20261226-12: tail headroom must not depend on GITHUB_ACTIONS alone."""
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("CI", raising=False)
+    monkeypatch.setenv("ARCHIVE_PACK_WALL_CLOCK_SECONDS", "1260")
+    budget = resolve_pack_assemble_wall_clock_seconds(dry_run=False)
+    assert budget is not None
+    assert budget <= 660.0
 
 
 def test_gha_assemble_budget_leaves_room_for_persist_and_commit() -> None:
