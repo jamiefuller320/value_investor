@@ -68,9 +68,9 @@ jobs:
           set -o pipefail
           FILES=$(python3 -m value_investor.pytest_shard --shard "${{ matrix.shard }}" --shards 4)
           echo "Running: $FILES"
-          # Nightly keeps live_network (IR/SEC/ASX body fetches). PR/push CI
-          # excludes them via -m "not live_network" — see ci.yml + conftest.
-          pytest -q --durations=0 $FILES 2>&1 | tee "${RUNNER_TEMP}/pytest-durations.log"
+          # Code-only nightly: live IR body fetches run via ops-monitor
+          # check_source_allowlist_reachability (docs/ops/source-allowlist-reachability.md).
+          pytest -q -m "not live_network" --durations=0 $FILES 2>&1 | tee "${RUNNER_TEMP}/pytest-durations.log"
 
       - name: Upload pytest durations log
         if: always()
@@ -105,7 +105,7 @@ jobs:
           cat pytest-duration-logs/*.log > /tmp/merged-pytest-durations.log
           python3 scripts/refresh_ci_pytest_durations.py /tmp/merged-pytest-durations.log \
             --merge-existing \
-            --marker "nightly full suite (live_network included)"
+            --marker "nightly code suite (not live_network)"
 
       # gha_commit_artifacts.sh rebases and retries pushes while catalogue /
       # ingest jobs advance main (git-auto-commit lost the race on refresh).
