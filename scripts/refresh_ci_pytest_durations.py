@@ -49,13 +49,44 @@ def main(argv: list[str] | None = None) -> int:
         default="not live_network",
         help="Recorded in metadata (how the timings were collected)",
     )
+    parser.add_argument(
+        "--merge-existing",
+        action="store_true",
+        help=(
+            "Keep per-module timings from the output file when absent from the log "
+            "(nightly shard merge; avoids shrinking the store on missing shards)"
+        ),
+    )
     args = parser.parse_args(argv)
 
     text = args.log.read_text(encoding="utf-8") if args.log != Path("-") else sys.stdin.read()
-    durations = aggregate_durations(text.splitlines())
+    parsed = aggregate_durations(text.splitlines())
+    existing: dict[str, float] = {}
+    if args.merge_existing and args.out.is_file():
+        try:
+            payload_old = json.loads(args.out.read_text(encoding="utf-8"))
+            raw = payload_old.get("durations")
+            if isinstance(raw, dict):
+                existing = {str(k): float(v) for k, v in raw.items()}
+        except (json.JSONDecodeError, TypeError, ValueError):
+            existing = {}
+
+    if args.merge_existing and existing:
+        durations = dict(sorted({**existing, **parsed}.items()))
+    else:
+        durations = parsed
+
     if not durations:
         print("no duration lines parsed", file=sys.stderr)
         return 1
+
+    if args.merge_existing and parsed:
+        kept = len(durations) - len(parsed)
+        if kept:
+            print(
+                f"merge-existing: kept {kept} module(s) not present in log",
+                file=sys.stderr,
+            )
 
     payload = {
         "generated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),

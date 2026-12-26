@@ -129,6 +129,18 @@ def test_ci_main_nightly_test_jobs_use_full_checkout() -> None:
         assert (checkout.get("with") or {}).get("sparse-checkout") is None, job_name
 
 
+def test_ci_main_nightly_refreshes_durations_after_shard_runs() -> None:
+    data = _parse(WF / "ci-main-nightly.yml")
+    refresh = data["jobs"]["refresh-ci-pytest-durations"]
+    assert refresh["if"] == "${{ always() && needs.test.result != 'skipped' }}"
+    upload = next(
+        s
+        for s in data["jobs"]["test"]["steps"]
+        if s.get("uses", "").startswith("actions/upload-artifact")
+    )
+    assert upload.get("if") == "always()"
+
+
 def test_bulk_exclude_workflows() -> None:
     for name in sorted(
         {
