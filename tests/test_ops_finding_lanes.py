@@ -21,7 +21,7 @@ from value_investor.ops_finding_lanes import (
 )
 from value_investor.ops_monitor import OpsFinding, _overall_status, collect_ops_findings
 
-# 2026-12-25 classification report: expected lane for each warn/fail title snapshot.
+# Committed ops_status snapshot: expected lane for each warn/fail title (refresh when titles change).
 REPORT_WARN_FAIL_LANES: dict[str, str] = {
     "CI pytest shard load imbalanced": LANE_OPS_WARNING,
     "Committed dashboard data invariants failed": LANE_OPS_WARNING,
