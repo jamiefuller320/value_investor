@@ -50,6 +50,7 @@ from value_investor.universe_filing_archive_wall_clock import (
     BUDGET_REACHED_LOG_LINE,
     BUDGET_REACHED_OUTCOME,
     DEFAULT_ARCHIVE_PACK_WALL_CLOCK_SECONDS,
+    ENV_ARCHIVE_PACK_WALL_CLOCK_SECONDS,
     archive_http_connect_read_timeout,
     resolve_archive_pack_wall_clock_seconds,
     wall_clock_budget_exhausted,
@@ -86,9 +87,19 @@ ARCHIVE_PACK_JOB_TAIL_HEADROOM_SECONDS = 420.0
 ARCHIVE_PACK_GHA_MIN_RESERVED_SECONDS = 600.0
 
 
+def _archive_pack_job_tail_reserve_active(*, dry_run: bool) -> bool:
+    """True when apply runs need assemble to stop early for persist + commit steps."""
+    if dry_run:
+        return False
+    # Nightly workflow always sets ARCHIVE_PACK_WALL_CLOCK_SECONDS on the pack step.
+    if os.environ.get(ENV_ARCHIVE_PACK_WALL_CLOCK_SECONDS):
+        return True
+    return os.environ.get("GITHUB_ACTIONS") == "true"
+
+
 def _pack_wall_clock_headroom_seconds(*, dry_run: bool = False) -> float:
     headroom = float(ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS)
-    if not dry_run and os.environ.get("GITHUB_ACTIONS") == "true":
+    if _archive_pack_job_tail_reserve_active(dry_run=dry_run):
         headroom += float(ARCHIVE_PACK_JOB_TAIL_HEADROOM_SECONDS)
     return headroom
 
