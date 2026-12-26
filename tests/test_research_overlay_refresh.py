@@ -1429,6 +1429,72 @@ def test_gap_fill_ftse_committed_hydrate_materializes_bodies(
     assert (gap_filings / "bodies" / f"{row_id}.txt").read_text(encoding="utf-8") == payload
 
 
+def test_gap_fill_universe_archive_hydrate_materializes_bodies_from_cold_pack(
+    tmp_path: Path,
+) -> None:
+    """eng-20261226-07 / 1c855b1331d7883f: gap-fill copies universe archive pack bodies by URL."""
+    from value_investor.research.overlay_refresh import (
+        _gap_fill_hydrate_universe_archive_filing_bodies,
+    )
+    from value_investor.universe_filing_archive_isolation import ARCHIVE_LANE_BUDGET_ID
+    from value_investor.universe_filing_archive_writer import write_cold_objects
+
+    cold = tmp_path / "cold"
+    ticker = "ARCH.US"
+    market = "sp500"
+    row_id = "archive_pack_gap_fill"
+    filing_url = "https://example.test/archive/10-k"
+    body_text = (
+        "Archive Pack Corp annual report and financial statements for the fiscal year. "
+        "Revenue increased and operating income reflects statutory disclosure under "
+        "exchange rules. Management discussion of results and liquidity appears below. "
+        "Consolidated balance sheet and cash flow from operations are included herein. "
+        "Archive pack cold object after universe filing archive workflow timed out while "
+        "ingest-improvement gap-closure runs in an isolated tmp dir without rememo spray."
+    )
+    write_cold_objects(
+        market_id=market,
+        ticker=ticker,
+        unit_id="2026-W52:sp500",
+        filings=[{"url": filing_url, "source": "sec", "title": "10-K"}],
+        bodies={filing_url: body_text},
+        cold_root=cold,
+        budget_ids=[f"{ARCHIVE_LANE_BUDGET_ID}:sec"],
+    )
+
+    gap_sources = tmp_path / "gap_archive" / "sources"
+    gap_filings = gap_sources / "filings"
+    gap_filings.mkdir(parents=True)
+    write_json(
+        gap_filings / "filings_index.json",
+        {
+            "filings": [
+                {
+                    "id": row_id,
+                    "has_body": False,
+                    "headline": "10-K",
+                    "url": filing_url,
+                }
+            ],
+            "summary": {"with_body": 0},
+        },
+        compact=True,
+    )
+
+    out = _gap_fill_hydrate_universe_archive_filing_bodies(
+        sources_dir=gap_sources,
+        ticker=ticker,
+        company_name="Archive Pack Corp",
+        market=market,
+        archive_cold_root=cold,
+    )
+    assert out.get("skipped") is False
+    assert out["materialized"] == 1
+    assert (gap_filings / "bodies" / f"{row_id}.txt").read_text(encoding="utf-8") == body_text
+    index_after = json.loads((gap_filings / "filings_index.json").read_text(encoding="utf-8"))
+    assert index_after["summary"]["with_body"] == 1
+
+
 def test_install_gap_fill_peer_guard_wires_ch_parse_quality_hook() -> None:
     """eng-20261226-04 / e18a564f8c5d2b8c: overlay install must restore CH parse_quality wrapper."""
     import importlib
