@@ -1,61 +1,60 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2026-12-25T09:32:09.478406Z",
-  "local_date": "2026-12-25",
+  "generated_at": "2026-12-26T02:48:32.093550Z",
+  "local_date": "2026-12-26",
   "timezone": "Europe/London",
-  "window_start_utc": "2026-12-24T18:00:00Z",
-  "headline": "5 failed GHA run(s); 25 open ops warn/fail; 5 eng task(s) open/parked/pr_open",
+  "window_start_utc": "2026-12-25T18:00:00Z",
+  "headline": "14 failed GHA run(s); 13 open ops_warning warn/fail; 5 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
       "runs_in_window": 200,
-      "scheduled_runs": 12,
-      "failure_runs": 5,
+      "scheduled_runs": 18,
+      "failure_runs": 14,
       "failures_by_lane": {
-        "meta": 3,
-        "data": 1,
-        "strategy": 1
+        "data": 8,
+        "meta": 6
       },
       "failures_by_suggested_tier": {
-        "T3": 5
+        "T3": 14
       },
       "failures": [
         {
-          "run_id": 51757801516,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51757801516",
-          "workflow_file": "engineering-auto-merge.yml",
-          "workflow_name": "Engineering Auto Merge",
-          "event": "workflow_run",
-          "conclusion": "failure",
-          "created_at": "2026-12-25T08:47:34Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "daily_hub",
-          "suggested_reason": "Hard failure (failure) on `engineering-auto-merge.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 51754723818,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51754723818",
-          "workflow_file": "engineering-agent.yml",
-          "workflow_name": "FTSE Engineering Agent",
+          "run_id": 51872240549,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51872240549",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
           "event": "workflow_dispatch",
           "conclusion": "failure",
-          "created_at": "2026-12-25T08:23:40Z",
-          "lane": "meta",
+          "created_at": "2026-12-26T00:40:23Z",
+          "lane": "data",
           "suggested_tier": "T3",
           "suggested_action": "daily_hub",
-          "suggested_reason": "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
           "log_excerpt": ""
         },
         {
-          "run_id": 51747851866,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51747851866",
+          "run_id": 51871324807,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51871324807",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-26T00:32:09Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51870459651,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51870459651",
           "workflow_file": "ci-main-nightly.yml",
           "workflow_name": "CI Main Nightly",
           "event": "workflow_dispatch",
           "conclusion": "failure",
-          "created_at": "2026-12-25T07:30:56Z",
+          "created_at": "2026-12-26T00:24:28Z",
           "lane": "meta",
           "suggested_tier": "T3",
           "suggested_action": "daily_hub",
@@ -63,119 +62,213 @@
           "log_excerpt": ""
         },
         {
-          "run_id": 51743055490,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51743055490",
-          "workflow_file": "library-grow.yml",
-          "workflow_name": "FTSE Library Ladder",
-          "event": "workflow_dispatch",
-          "conclusion": "failure",
-          "created_at": "2026-12-25T06:54:19Z",
-          "lane": "data",
+          "run_id": 51870400745,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51870400745",
+          "workflow_file": "pages.yml",
+          "workflow_name": "Deploy GitHub Pages",
+          "event": "push",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-26T00:23:55Z",
+          "lane": "meta",
           "suggested_tier": "T3",
-          "suggested_action": "daily_hub",
-          "suggested_reason": "Hard failure (failure) on `library-grow.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
           "log_excerpt": ""
         },
         {
-          "run_id": 51733600870,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51733600870",
-          "workflow_file": "strategy-book-demo-near-close.yml",
-          "workflow_name": "Strategy book demo near-close",
-          "event": "workflow_dispatch",
+          "run_id": 51870400763,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51870400763",
+          "workflow_file": "ci.yml",
+          "workflow_name": "CI",
+          "event": "push",
           "conclusion": "cancelled",
-          "created_at": "2026-12-25T05:40:39Z",
-          "lane": "strategy",
+          "created_at": "2026-12-26T00:23:55Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51870369407,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51870369407",
+          "workflow_file": "ci.yml",
+          "workflow_name": "CI",
+          "event": "push",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-26T00:23:37Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51865011143,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51865011143",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-25T23:34:46Z",
+          "lane": "data",
           "suggested_tier": "T3",
           "suggested_action": "daily_hub",
-          "suggested_reason": "strategy-book-demo-near-close.yml: job `near-close` cancelled at ~20m (cap 20m); step: Run actions/checkout@v5",
-          "log_excerpt": "",
-          "cancelled_timeout": {
-            "kind": "job_timeout",
-            "job_name": "near-close",
-            "duration_seconds": 1201,
-            "timeout_minutes": 20,
-            "step_name": "Run actions/checkout@v5"
-          }
+          "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51863787717,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51863787717",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-25T23:23:50Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51858733049,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51858733049",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-25T22:39:10Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51857001490,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51857001490",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-25T22:23:48Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51852027090,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51852027090",
+          "workflow_file": "dashboard-bridge.yml",
+          "workflow_name": "Dashboard bridge worker",
+          "event": "workflow_dispatch",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-25T21:40:39Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51850439685,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51850439685",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-25T21:26:59Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
         }
       ]
     },
     "ops_warns": {
-      "open_count": 25,
+      "open_count": 13,
       "top": [
         {
           "severity": "warn",
           "title": "CI pytest shard load imbalanced",
-          "category": "ops"
+          "category": "ops",
+          "lane": "ops_warning"
         },
         {
           "severity": "warn",
           "title": "Committed dashboard data invariants failed",
-          "category": "artifacts"
-        },
-        {
-          "severity": "warn",
-          "title": "FTSE decision-input utilization gap",
-          "category": "ingest"
-        },
-        {
-          "severity": "warn",
-          "title": "Longer holds beat live exit buffer in replay",
-          "category": "paper"
-        },
-        {
-          "severity": "warn",
-          "title": "Vendor per-share rows on latest fiscal year (observe)",
-          "category": "research"
-        },
-        {
-          "severity": "warn",
-          "title": "Gate fields missing on newly reported fiscal year (holdings / buy tier)",
-          "category": "research"
-        },
-        {
-          "severity": "warn",
-          "title": "Annual EPS missing on latest fiscal year (holdings / buy tier)",
-          "category": "research"
+          "category": "artifacts",
+          "lane": "ops_warning"
         },
         {
           "severity": "warn",
           "title": "Source hosts blocking cloud fetches",
-          "category": "ingest"
+          "category": "ingest",
+          "lane": "ops_warning"
         },
         {
           "severity": "warn",
           "title": "Sector headwind gate price chart coverage gap",
-          "category": "research"
-        },
-        {
-          "severity": "warn",
-          "title": "Sector headwind gate coverage gap",
-          "category": "research"
+          "category": "research",
+          "lane": "ops_warning"
         },
         {
           "severity": "warn",
           "title": "Ops monitor check crashed",
-          "category": "ops"
-        },
-        {
-          "severity": "warn",
-          "title": "Data pillar stalled name trace",
-          "category": "research"
+          "category": "ops",
+          "lane": "ops_warning"
         },
         {
           "severity": "warn",
           "title": "Strategy book memo-ranking shadow stale",
-          "category": "research"
+          "category": "research",
+          "lane": "ops_warning"
         },
         {
           "severity": "warn",
-          "title": "Two-lot retention beats full exit in replay",
-          "category": "paper"
+          "title": "UI state reconciliation drift",
+          "category": "dashboard_health",
+          "lane": "ops_warning"
         },
         {
           "severity": "warn",
-          "title": "SEC filed FCF diverges from Yahoo basis on US buy-tier",
-          "category": "research"
+          "title": "GHA failure needs Daily-hub triage",
+          "category": "workflows",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "Data self-heal needs a human",
+          "category": "ops",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "Scheduled run lost to push race",
+          "category": "workflows",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "Recent workflow failure: CI main nightly",
+          "category": "workflows",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "Parked engineering tasks need manual review",
+          "category": "engineering",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "fail",
+          "title": "Overnight auto-review",
+          "category": "ops",
+          "lane": "ops_warning"
         }
       ]
     },
@@ -210,24 +303,27 @@
       ]
     },
     "hub_escalations": {
-      "local_date": "2026-12-25",
+      "local_date": "2026-12-26",
       "failure_kinds": [
         "finding_family:86d6f952f350e2c5",
         "finding_family:33bbf47ce71b0368",
         "finding_family:3b8f4418aa90d631",
-        "finding_family:eeee48b8d9c08879",
-        "finding_family:270028474ac22aae"
+        "finding_family:270028474ac22aae",
+        "finding_family:eeee48b8d9c08879"
       ]
     },
     "self_heal": {
-      "open_entries": 371
+      "open_entries": 383
     }
   },
   "owner_decisions_pending": [
-    "Hard failure (failure) on `engineering-auto-merge.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-    "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-    "Hard failure (failure) on `library-grow.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-    "strategy-book-demo-near-close.yml: job `near-close` cancelled at ~20m (cap 20m); step: Run actions/checkout@v5"
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake."
   ]
 }
