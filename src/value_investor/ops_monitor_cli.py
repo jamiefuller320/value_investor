@@ -102,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
     probe_ir_p.add_argument(
         "--apply",
         action="store_true",
-        help="Apply canonical / validated alternate heals to research/filings.py",
+        help="Queue hunter_url_repair tasks for validated alternates (writes engineering_tasks.json)",
     )
     probe_ir_p.add_argument("--library-root", type=Path, default=Path("docs/data/library"))
     probe_ir_p.set_defaults(func=_cmd_probe_ir_sources)
@@ -191,22 +191,32 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
 
 def _cmd_probe_ir_sources(args: argparse.Namespace) -> int:
+    from value_investor.engineering_tasks import COMMITTED_TASKS_PATH
     from value_investor.source_allowlist_reachability import (
-        apply_pending_heals,
         check_source_allowlist_reachability,
+        load_probe_store,
         ops_finding_summary,
+        queue_validated_repairs,
+        write_probe_store,
+        DEFAULT_STORE_PATH,
     )
 
-    findings, report = check_source_allowlist_reachability(
-        library_root=args.library_root,
-        apply_heals=bool(args.apply),
-    )
+    findings, report = check_source_allowlist_reachability(library_root=args.library_root)
+    queued: list[dict] = []
     if args.apply and not args.no_apply:
-        apply_pending_heals(report, apply=True)
+        queued = queue_validated_repairs(
+            report,
+            tasks_path=COMMITTED_TASKS_PATH,
+            apply=True,
+        )
+        prior = load_probe_store(DEFAULT_STORE_PATH)
+        report.rotation_cursor = int(prior.get("rotation_cursor") or report.rotation_cursor)
+        write_probe_store(report, DEFAULT_STORE_PATH)
     summary, healable = ops_finding_summary(report)
     payload = {
         "finding_count": len(findings),
         "healable": healable,
+        "repairs_queued": len(queued),
         "summary": summary,
         "report": report.to_dict(),
         "findings": findings,
@@ -217,8 +227,8 @@ def _cmd_probe_ir_sources(args: argparse.Namespace) -> int:
         print(f"IR allowlist probe: {len(report.rows)} URL(s)")
         if summary:
             print(summary)
-        if report.heals_applied:
-            print(f"  heals applied: {len(report.heals_applied)}")
+        if queued:
+            print(f"  repairs queued: {len(queued)} hunter_url_repair task(s)")
     return 0
 
 

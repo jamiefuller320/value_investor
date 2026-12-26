@@ -11,12 +11,12 @@ surface in `ops_status.json` without turning nightly red.
 
 | Class | Typical signal | Auto-heal |
 | --- | --- | --- |
-| `canonical_known` | Dead URL with an entry in `_IR_ALLOWLIST_URL_CANONICAL` | Yes — `apply_known_canonical_allowlist_repair` (swap fetch target; primary list entry can stay) |
-| `promote_alternate` | Host block or URL gone; another URL on a different host passes `live_fetch_hunter_urls` for the same ticker/period | Yes — append alternate to `_BUILTIN_IR_URLS` (original URLs kept) |
-| `host_block` | HTTP 401/403/451 | Warn — also feeds `source_host_health.json`; heal only when a validated alternate exists |
-| `url_gone` | HTTP 404/410 | Warn — heal when canonical or alternate validates |
-| `validation` | Body too short / title gate | Warn — heal only when an alternate validates |
-| `transport` | Timeout, TLS flake | Omitted from the daily finding (not actionable host outages) |
+| `canonical_map` | Dead URL with a known canonical replacement that passes live fetch | Queue `hunter_url_repair` with `heal_action=canonical_map` |
+| `promote_alternate` | Host block or URL gone; another URL on a different host passes `live_fetch_hunter_urls` for the same ticker/period | Queue `hunter_url_repair` with `heal_action=promote_alternate` (original URLs kept when the PR lands) |
+| `host_block` | HTTP 401/403/451 | Warn — also feeds `source_host_health.json`; queue only when a validated alternate exists |
+| `url_gone` | HTTP 404/410 | Warn — queue when canonical or alternate validates |
+| `validation` | Body too short / title gate | Warn — queue only when an alternate validates |
+| `transport` | Timeout, TLS flake | Omitted until **3+ consecutive daily** failures on the same URL, then listed as chronic transport |
 | `publisher_reject` | `_is_non_filing_publisher_url` | Warn — needs a new source route (hunter), not a silent swap |
 
 **Not auto-healed:** bot walls with no alternate PDF on another host (for example
@@ -30,34 +30,43 @@ blocked issuer-mirror hunt**.
 | --- | --- | --- |
 | `check_source_allowlist_reachability` | **IR allowlist sources unreachable** (warn) | `ops_warning` |
 | | **IR allowlist source probe failed** (warn on crash) | `ops_warning` |
-| | **IR allowlist source heals applied** (info after auto-fix) | `ops_warning` |
+| | **IR allowlist source repairs queued** (info after task queue) | `ops_warning` |
 
-One summary lists failure classes, unreachable **hosts** and **tickers**, and
-pending swaps. `auto_fixable=True` only when a safe heal path is queued in the
-store (`healable` rows). `apply_auto_fixes` runs those heals once; swaps are
-recorded in the finding action and in `docs/data/source_allowlist_reachability.json`.
+One summary lists failure classes, unreachable **hosts** and **tickers**, chronic
+transport streaks, and pending validated swaps. `auto_fixable=True` when a safe
+heal path is ready (`healable` rows). `apply_auto_fixes` **queues**
+`hunter_url_repair` tasks (via `draft_validated_allowlist_repair_task`) — it does
+**not** edit `research/filings.py` on the ops-monitor runner. Mark the finding
+**fixed** only after the reviewed repair is present in `filings.py` (landed PR).
 
 Companion: `check_source_host_health` (host-level block registry).
 
 ## Store
 
-`docs/data/source_allowlist_reachability.json` — last probe rows, unreachable
-hosts, and any heals applied. Committed with ops-monitor
+`docs/data/source_allowlist_reachability.json` — last probe rows, transport
+streaks, rotation cursor, and queued repair metadata. Committed with ops-monitor
 (`scripts/gha_commit_ops_monitor.sh`).
 
 ## CLI (drill-down)
 
 ```bash
-# Same probe as the daily check (no ops_status write)
+# Same probe as the daily check (dry-run; no ops_status write)
 ftse-ops-monitor probe-ir-sources --json
 
-# Apply canonical / validated alternates to filings.py
+# Queue hunter_url_repair tasks for validated alternates
 ftse-ops-monitor probe-ir-sources --apply
 ```
 
 ## Probe scope
 
-Default tickers: those referenced in `test_*_has_fetchable_ir` in
-`tests/test_research_filings.py`, plus the nine sti SGX live regressions and
-`ASY.L` / `PEBB.L`. All allowlist URLs per ticker are probed with
-`live_fetch_hunter_urls` (same bar as the hunter merge gate).
+Priority (allowlist names only), in order:
+
+1. Strategy-book primary holdings
+2. Recent strategy-book signal-day names (memo log)
+3. Strategy-book observe open positions
+4. Paper holdings
+5. Library buy tier (`library_decision_input_inventory.json`)
+6. FTSE feeder buy tier (`latest.json` buy / strong_buy)
+
+Then a **bounded rotating slice** of the remaining allowlist (request and time
+budgets apply). No regex over test files and no hard-coded ticker sets.

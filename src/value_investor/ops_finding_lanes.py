@@ -61,7 +61,7 @@ OPS_FINDING_LANE_REGISTRY: dict[str, Lane] = {
     "Source hosts blocking cloud fetches": LANE_OPS_WARNING,
     "IR allowlist sources unreachable": LANE_OPS_WARNING,
     "IR allowlist source probe failed": LANE_OPS_WARNING,
-    "IR allowlist source heals applied": LANE_OPS_WARNING,
+    "IR allowlist source repairs queued": LANE_OPS_WARNING,
     "Ingest occupancy mismatch": LANE_OPS_WARNING,
     "Library cold dual-write drift": LANE_OPS_WARNING,
     "Universe filing archive miss rate high": LANE_OPS_WARNING,

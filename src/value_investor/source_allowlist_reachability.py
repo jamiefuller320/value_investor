@@ -1,17 +1,16 @@
 """Daily IR allowlist reachability probe (replaces gating live_network CI fetches).
 
-Classifies fetch failures, surfaces them via ops-monitor, and applies safe heals:
-known canonical URL swaps and validated alternate hosts (original URLs kept).
+Surfaces failures via ops-monitor. Validated heals queue ``hunter_url_repair`` tasks;
+filings.py is not edited on the ops-monitor runner.
 """
 
 from __future__ import annotations
 
 import json
-import re
-import urllib.error
+import time
 import urllib.parse
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from enum import Enum
 from pathlib import Path
 from typing import Any, Callable
@@ -21,24 +20,11 @@ from value_investor.storage import read_json, write_json
 DEFAULT_STORE_PATH = Path("docs/data/source_allowlist_reachability.json")
 TITLE = "IR allowlist sources unreachable"
 TITLE_FAILED = "IR allowlist source probe failed"
-SCHEMA_VERSION = 1
-
-# Nine sti live ``has_fetchable_ir`` regressions from CI nightly shard 1 (2026-12-26).
-SGX_STI_LIVE_PROBE_TICKERS: frozenset[str] = frozenset(
-    {
-        "J36.SI",
-        "BS6.SI",
-        "Y92.SI",
-        "N2IU.SI",
-        "ME8U.SI",
-        "U14.SI",
-        "C6L.SI",
-        "G13.SI",
-        "5E2.SI",
-    }
-)
-
-BLOCKED_HOST_EXAMPLE_TICKERS: frozenset[str] = frozenset({"ASY.L", "PEBB.L"})
+TITLE_REPAIRS_QUEUED = "IR allowlist source repairs queued"
+SCHEMA_VERSION = 2
+TRANSPORT_STREAK_WARN_DAYS = 3
+DEFAULT_MAX_PROBE_REQUESTS = 120
+DEFAULT_MAX_PROBE_SECONDS = 900.0
 
 
 class FailureClass(str, Enum):
@@ -62,6 +48,7 @@ class ProbeRow:
     healable: bool = False
     heal_action: str | None = None
     alternate_url: str | None = None
+    transport_streak_days: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -75,6 +62,7 @@ class ProbeRow:
             "healable": self.healable,
             "heal_action": self.heal_action,
             "alternate_url": self.alternate_url,
+            "transport_streak_days": self.transport_streak_days,
         }
 
 
@@ -82,21 +70,38 @@ class ProbeRow:
 class ProbeReport:
     probed_at: str
     rows: list[ProbeRow] = field(default_factory=list)
-    heals_applied: list[dict[str, Any]] = field(default_factory=list)
+    repairs_queued: list[dict[str, Any]] = field(default_factory=list)
+    rotation_cursor: int = 0
+    transport_streaks: dict[str, dict[str, Any]] = field(default_factory=dict)
+    probe_budget: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        bad = [r for r in self.rows if not r.ok and r.failure_class != FailureClass.TRANSPORT]
+        chronic_transport = [
+            r
+            for r in self.rows
+            if r.failure_class == FailureClass.TRANSPORT and r.transport_streak_days >= TRANSPORT_STREAK_WARN_DAYS
+        ]
         return {
             "schema_version": SCHEMA_VERSION,
             "probed_at": self.probed_at,
             "rows": [r.to_dict() for r in self.rows],
-            "heals_applied": self.heals_applied,
-            "unreachable_hosts": sorted({r.host for r in self.rows if not r.ok and r.host}),
-            "unreachable_tickers": sorted({r.ticker for r in self.rows if not r.ok}),
+            "repairs_queued": self.repairs_queued,
+            "rotation_cursor": self.rotation_cursor,
+            "transport_streaks": self.transport_streaks,
+            "probe_budget": self.probe_budget,
+            "unreachable_hosts": sorted({r.host for r in bad if r.host}),
+            "unreachable_tickers": sorted({r.ticker for r in bad}),
+            "chronic_transport_urls": [r.to_dict() for r in chronic_transport],
         }
 
 
 def _host(url: str) -> str:
     return (urllib.parse.urlsplit(str(url or "").strip()).hostname or "").lower()
+
+
+def _streak_key(ticker: str, url: str) -> str:
+    return f"{ticker.upper()}|{url}"
 
 
 def classify_http_status(code: int | None) -> FailureClass:
@@ -138,29 +143,157 @@ def classify_live_fetch_failure(
     return FailureClass.UNKNOWN
 
 
-def discover_live_ir_probe_tickers(*, tests_path: Path | None = None) -> frozenset[str]:
-    """Tickers exercised by ``test_*_has_fetchable_ir`` in test_research_filings."""
-    path = tests_path or Path("tests/test_research_filings.py")
-    if not path.exists():
-        return frozenset()
-    text = path.read_text(encoding="utf-8")
-    tickers: set[str] = set()
-    for match in re.finditer(
-        r"def (test_\w+_has_fetchable_ir\w*)\([^)]*\):(.*?)(?=\ndef test_|\Z)",
-        text,
-        flags=re.DOTALL,
-    ):
-        body = match.group(2)
-        for ticker_match in re.finditer(
-            r'fetch_filings_ir_allowlist\(\s*"([A-Z0-9.]+)"', body
-        ):
-            tickers.add(ticker_match.group(1).upper())
-    return frozenset(tickers)
+def _signal_day_tickers_from_memo_log(memo_log_path: Path, *, lookback_days: int = 14) -> list[str]:
+    if not memo_log_path.exists():
+        return []
+    cutoff = (datetime.now(UTC) - timedelta(days=lookback_days)).date()
+    out: list[str] = []
+    seen: set[str] = set()
+    try:
+        lines = memo_log_path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    for line in reversed(lines[-4000:]):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if str(row.get("kind") or "") != "signal_day":
+            continue
+        session = str(row.get("session") or row.get("signal_session") or "")[:10]
+        try:
+            day = date.fromisoformat(session)
+        except ValueError:
+            continue
+        if day < cutoff:
+            break
+        ticker = str(row.get("ticker") or "").strip().upper()
+        if ticker and ticker not in seen:
+            seen.add(ticker)
+            out.append(ticker)
+    return out
 
 
-def default_probe_tickers() -> frozenset[str]:
-    discovered = discover_live_ir_probe_tickers()
-    return discovered | SGX_STI_LIVE_PROBE_TICKERS | BLOCKED_HOST_EXAMPLE_TICKERS
+def _library_buy_tier_tickers(store_path: Path) -> list[str]:
+    if not store_path.exists():
+        return []
+    try:
+        payload = read_json(store_path)
+    except (OSError, ValueError, TypeError):
+        return []
+    rows = payload.get("rows") or []
+    out: list[str] = []
+    seen: set[str] = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        ticker = str(row.get("ticker") or "").strip().upper()
+        if ticker and ticker not in seen:
+            seen.add(ticker)
+            out.append(ticker)
+    return out
+
+
+def _ftse_buy_tier_tickers(latest_path: Path) -> list[str]:
+    from value_investor.paper_fund import BUY_SIGNALS
+
+    if not latest_path.exists():
+        return []
+    try:
+        payload = read_json(latest_path)
+    except (OSError, ValueError, TypeError):
+        return []
+    out: list[str] = []
+    for row in payload.get("reports") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("signal") or "") not in BUY_SIGNALS:
+            continue
+        ticker = str(row.get("ticker") or "").strip().upper()
+        if ticker:
+            out.append(ticker)
+    return out
+
+
+def priority_probe_tickers(
+    *,
+    data_dir: Path | None = None,
+    repo_root: Path | None = None,
+) -> list[str]:
+    """Strategy holdings ∪ signal-day ∪ feeder buy-tier (allowlist names only)."""
+    from value_investor.decision_input_inventory import load_paper_holdings, load_strategy_book_open_tickers
+    from value_investor.research.filings import fetch_filings_ir_allowlist
+    from value_investor.strategy_book_memo_job import open_primary_holdings
+    from value_investor.strategy_book_signals import repo_paths
+
+    root = Path(repo_root) if repo_root is not None else Path(".")
+    data = Path(data_dir) if data_dir is not None else Path("docs/data")
+    paths = repo_paths(root)
+    ordered: list[str] = []
+    seen: set[str] = set()
+
+    def add(ticker: str) -> None:
+        token = str(ticker or "").strip().upper()
+        if not token or token in seen:
+            return
+        if not fetch_filings_ir_allowlist(token):
+            return
+        seen.add(token)
+        ordered.append(token)
+
+    for _market, ticker in sorted(open_primary_holdings(paths)):
+        add(ticker)
+    for ticker in _signal_day_tickers_from_memo_log(paths.memo_log):
+        add(ticker)
+    for ticker in load_strategy_book_open_tickers(data / "strategy_book_observe.json"):
+        add(ticker)
+    for ticker in load_paper_holdings():
+        add(ticker)
+    for ticker in _library_buy_tier_tickers(data / "library_decision_input_inventory.json"):
+        add(ticker)
+    for ticker in _ftse_buy_tier_tickers(data / "latest.json"):
+        add(ticker)
+    return ordered
+
+
+def rotating_allowlist_tickers(
+    *,
+    priority: list[str],
+    cursor: int,
+    limit: int,
+) -> tuple[list[str], int]:
+    """Bounded rotating slice of remaining allowlist tickers."""
+    from value_investor.research.filings import load_ir_url_allowlist
+
+    allowlist = load_ir_url_allowlist()
+    priority_set = set(priority)
+    rest = sorted(t for t in allowlist if t not in priority_set and allowlist.get(t))
+    if not rest:
+        return [], cursor
+    start = cursor % len(rest)
+    picked: list[str] = []
+    idx = start
+    while len(picked) < limit and len(picked) < len(rest):
+        picked.append(rest[idx % len(rest)])
+        idx += 1
+    next_cursor = (start + len(picked)) % len(rest) if rest else 0
+    return picked, next_cursor
+
+
+def build_probe_ticker_order(
+    *,
+    data_dir: Path | None = None,
+    repo_root: Path | None = None,
+    store_payload: dict[str, Any] | None = None,
+    rotate_limit: int = 40,
+) -> tuple[list[str], int]:
+    priority = priority_probe_tickers(data_dir=data_dir, repo_root=repo_root)
+    cursor = int((store_payload or {}).get("rotation_cursor") or 0)
+    rotated, next_cursor = rotating_allowlist_tickers(priority=priority, cursor=cursor, limit=rotate_limit)
+    return priority + rotated, next_cursor
 
 
 def _library_filings_index_path(ticker: str, library_root: Path) -> Path | None:
@@ -169,11 +302,11 @@ def _library_filings_index_path(ticker: str, library_root: Path) -> Path | None:
     market = "sti" if ticker.endswith(".SI") else None
     if market is None:
         return None
-    regime = resolve_filings_regime(market, ticker)
-    if regime != "asia_filings":
+    if resolve_filings_regime(market, ticker) != "asia_filings":
         return None
-    rel = (
-        Path("markets")
+    path = (
+        library_root
+        / "markets"
         / market
         / "screen"
         / "research"
@@ -182,7 +315,6 @@ def _library_filings_index_path(ticker: str, library_root: Path) -> Path | None:
         / "filings"
         / "filings_index.json"
     )
-    path = library_root / rel
     return path if path.exists() else None
 
 
@@ -194,7 +326,6 @@ def alternate_candidates_for_row(
     blocked_hosts: frozenset[str],
     library_root: Path | None = None,
 ) -> list[str]:
-    """Other fetchable-looking URLs for the same ticker and period on non-blocked hosts."""
     from value_investor.hunter_url_monitor import canonical_replacement_url
     from value_investor.research.filings import (
         _BUILTIN_IR_URLS,
@@ -220,10 +351,8 @@ def alternate_candidates_for_row(
         seen.add(cleaned)
         out.append(cleaned)
 
-    replacement = canonical_replacement_url(url, ticker=ticker)
-    add(replacement)
+    add(canonical_replacement_url(url, ticker=ticker))
     add(sgx_mirror_candidate(url))
-
     for allow_url in load_ir_url_allowlist().get(ticker.upper()) or []:
         add(allow_url)
     for allow_url in _BUILTIN_IR_URLS.get(ticker.upper()) or []:
@@ -250,7 +379,6 @@ def alternate_candidates_for_row(
 
 
 def sgx_mirror_candidate(url: str) -> str | None:
-    """Best-effort non-sgx host mirror (listedcompany shares announcement paths)."""
     cleaned = str(url or "").strip()
     if "links.sgx.com" not in cleaned:
         return None
@@ -262,76 +390,129 @@ def sgx_mirror_candidate(url: str) -> str | None:
 def probe_ticker_urls(
     ticker: str,
     *,
-    live_fetch: Callable[[list[str], str], tuple[bool, str]] | None = None,
-    blocked_hosts: frozenset[str] | None = None,
+    live_fetch: Callable[[list[str], str], tuple[bool, str]],
+    blocked_hosts: frozenset[str],
     library_root: Path | None = None,
 ) -> list[ProbeRow]:
-    from value_investor.hunter_auto_merge import live_fetch_hunter_urls
+    """Probe every allowlist URL for one ticker."""
     from value_investor.research.filings import fetch_filings_ir_allowlist, _ir_allowlist_period_from_url
 
-    fetch = live_fetch or live_fetch_hunter_urls
-    blocked = blocked_hosts or frozenset()
     rows: list[ProbeRow] = []
-    allowlist_rows = fetch_filings_ir_allowlist(ticker)
-    if not allowlist_rows:
-        return rows
-    for entry in allowlist_rows:
+    for entry in fetch_filings_ir_allowlist(ticker):
         url = str(entry.get("url") or "").strip()
         period = str(entry.get("period") or _ir_allowlist_period_from_url(url))
-        host = _host(url)
-        ok, reason = fetch([url], ticker)
-        failure = classify_live_fetch_failure(url=url, ok=ok, reason=reason)
-        probe = ProbeRow(
+        rows.append(
+            probe_one_url(
+                ticker,
+                url,
+                period=period,
+                live_fetch=live_fetch,
+                blocked_hosts=blocked_hosts,
+                library_root=library_root,
+            )
+        )
+    return rows
+
+
+def probe_one_url(
+    ticker: str,
+    url: str,
+    *,
+    period: str,
+    live_fetch: Callable[[list[str], str], tuple[bool, str]],
+    blocked_hosts: frozenset[str],
+    library_root: Path | None,
+) -> ProbeRow:
+    from value_investor.hunter_url_monitor import canonical_replacement_url
+
+    host = _host(url)
+    ok, reason = live_fetch([url], ticker)
+    failure = classify_live_fetch_failure(url=url, ok=ok, reason=reason)
+    probe = ProbeRow(
+        ticker=ticker,
+        url=url,
+        ok=ok,
+        failure_class=failure,
+        detail=reason if not ok else "",
+        host=host,
+        period=period,
+    )
+    if failure == FailureClass.TRANSPORT:
+        return probe
+    if not ok and failure in {FailureClass.URL_GONE, FailureClass.HOST_BLOCK, FailureClass.VALIDATION}:
+        for alt in alternate_candidates_for_row(
             ticker=ticker,
             url=url,
-            ok=ok,
-            failure_class=failure,
-            detail=reason if not ok else "",
-            host=host,
             period=period,
-        )
-        if failure in {FailureClass.TRANSPORT}:
-            rows.append(probe)
-            continue
-        if not ok and failure in {
-            FailureClass.URL_GONE,
-            FailureClass.HOST_BLOCK,
-            FailureClass.VALIDATION,
-        }:
-            for alt in alternate_candidates_for_row(
-                ticker=ticker,
-                url=url,
-                period=period,
-                blocked_hosts=blocked | {host},
-                library_root=library_root,
-            ):
-                alt_ok, alt_reason = fetch([alt], ticker)
-                if alt_ok:
-                    probe.healable = True
-                    probe.heal_action = "promote_alternate"
-                    probe.alternate_url = alt
-                    probe.detail = f"{reason}; validated alternate {alt} ({alt_reason})"
-                    break
-                from value_investor.hunter_url_monitor import canonical_replacement_url
+            blocked_hosts=blocked_hosts | {host},
+            library_root=library_root,
+        ):
+            alt_ok, alt_reason = live_fetch([alt], ticker)
+            if not alt_ok:
+                continue
+            probe.healable = True
+            probe.alternate_url = alt
+            if canonical_replacement_url(url, ticker=ticker) == alt:
+                probe.heal_action = "canonical_map"
+            else:
+                probe.heal_action = "promote_alternate"
+            probe.detail = f"{reason}; validated alternate {alt} ({alt_reason})"
+            break
+    return probe
 
-                if canonical_replacement_url(url, ticker=ticker) == alt:
-                    probe.healable = True
-                    probe.heal_action = "canonical_map"
-                    probe.alternate_url = alt
-        rows.append(probe)
-    return rows
+
+def update_transport_streaks(
+    streaks: dict[str, dict[str, Any]],
+    rows: list[ProbeRow],
+    *,
+    today: date,
+) -> dict[str, dict[str, Any]]:
+    today_s = today.isoformat()
+    yesterday_s = (today - timedelta(days=1)).isoformat()
+    touched: set[str] = set()
+    for row in rows:
+        key = _streak_key(row.ticker, row.url)
+        touched.add(key)
+        if row.ok:
+            streaks.pop(key, None)
+            row.transport_streak_days = 0
+            continue
+        if row.failure_class != FailureClass.TRANSPORT:
+            streaks.pop(key, None)
+            row.transport_streak_days = 0
+            continue
+        prev = streaks.get(key) or {}
+        if str(prev.get("last_fail_date") or "") == yesterday_s:
+            days = int(prev.get("days") or 0) + 1
+        elif str(prev.get("last_fail_date") or "") == today_s:
+            days = int(prev.get("days") or 1)
+        else:
+            days = 1
+        streaks[key] = {"days": days, "last_fail_date": today_s}
+        row.transport_streak_days = days
+    for key in list(streaks):
+        if key not in touched:
+            pass
+    return streaks
 
 
 def run_probe(
     *,
-    tickers: frozenset[str] | None = None,
+    ticker_order: list[str] | None = None,
     library_root: Path | None = None,
     blocked_hosts: frozenset[str] | None = None,
     live_fetch: Callable[[list[str], str], tuple[bool, str]] | None = None,
     now: datetime | None = None,
+    max_requests: int = DEFAULT_MAX_PROBE_REQUESTS,
+    max_seconds: float = DEFAULT_MAX_PROBE_SECONDS,
+    store_payload: dict[str, Any] | None = None,
+    rotation_cursor: int = 0,
 ) -> ProbeReport:
-    moment = (now or datetime.now(UTC)).isoformat()
-    targets = tickers or default_probe_tickers()
+    from value_investor.hunter_auto_merge import live_fetch_hunter_urls
+    from value_investor.research.filings import fetch_filings_ir_allowlist, _ir_allowlist_period_from_url
+
+    moment = now or datetime.now(UTC)
+    fetch = live_fetch or live_fetch_hunter_urls
     if blocked_hosts is None:
         from value_investor.research import source_host_health as shh
 
@@ -340,23 +521,55 @@ def run_probe(
             for key, entry in (shh.load_registry().get("hosts") or {}).items()
             if isinstance(entry, dict) and entry.get("status") == shh.STATUS_BLOCKED
         )
-    report = ProbeReport(probed_at=moment)
-    for ticker in sorted(targets):
-        report.rows.extend(
-            probe_ticker_urls(
-                ticker,
-                live_fetch=live_fetch,
-                blocked_hosts=blocked_hosts,
-                library_root=library_root,
+    streaks = dict((store_payload or {}).get("transport_streaks") or {})
+    report = ProbeReport(
+        probed_at=moment.isoformat(),
+        rotation_cursor=rotation_cursor,
+        transport_streaks=streaks,
+    )
+    targets = ticker_order or build_probe_ticker_order(store_payload=store_payload)[0]
+    started = time.monotonic()
+    requests = 0
+    for ticker in targets:
+        for entry in fetch_filings_ir_allowlist(ticker):
+            if requests >= max_requests:
+                break
+            if time.monotonic() - started > max_seconds:
+                break
+            url = str(entry.get("url") or "").strip()
+            period = str(entry.get("period") or _ir_allowlist_period_from_url(url))
+            report.rows.append(
+                probe_one_url(
+                    ticker,
+                    url,
+                    period=period,
+                    live_fetch=fetch,
+                    blocked_hosts=blocked_hosts,
+                    library_root=library_root,
+                )
             )
-        )
+            requests += 1
+        if requests >= max_requests or time.monotonic() - started > max_seconds:
+            break
+    report.transport_streaks = update_transport_streaks(streaks, report.rows, today=moment.date())
+    report.probe_budget = {
+        "requests": requests,
+        "max_requests": max_requests,
+        "elapsed_seconds": round(time.monotonic() - started, 2),
+        "max_seconds": max_seconds,
+        "tickers_scheduled": len(targets),
+    }
     return report
 
 
 def ops_finding_summary(report: ProbeReport) -> tuple[str, bool]:
-    """Summary text and whether any healable failures remain."""
     bad = [r for r in report.rows if not r.ok and r.failure_class != FailureClass.TRANSPORT]
-    if not bad:
+    chronic = [
+        r
+        for r in report.rows
+        if r.failure_class == FailureClass.TRANSPORT and r.transport_streak_days >= TRANSPORT_STREAK_WARN_DAYS
+    ]
+    if not bad and not chronic:
         return "", False
     healable = [r for r in bad if r.healable and r.alternate_url]
     by_host: dict[str, list[str]] = {}
@@ -375,17 +588,22 @@ def ops_finding_summary(report: ProbeReport) -> tuple[str, bool]:
         f"{r.ticker} {r.url} → {r.alternate_url} ({r.heal_action})"
         for r in healable[:8]
     ]
+    transport_line = ""
+    if chronic:
+        transport_line = " chronic transport (≥3d): " + "; ".join(
+            f"{r.ticker} {r.host} streak={r.transport_streak_days}d" for r in chronic[:6]
+        )
     summary = (
         f"classes: {class_line}. Hosts/tickers: {'; '.join(host_lines[:12])}"
-        + (f" pending heals ({len(healable)}): " + "; ".join(swaps) if swaps else "")
+        + transport_line
+        + (f" pending repairs ({len(healable)}): " + "; ".join(swaps) if swaps else "")
     )
     return summary[:1200], bool(healable)
 
 
 def write_probe_store(report: ProbeReport, path: Path | None = None) -> Path:
     target = Path(path) if path is not None else DEFAULT_STORE_PATH
-    payload = report.to_dict()
-    write_json(target, payload, compact=False)
+    write_json(target, report.to_dict(), compact=False)
     return target
 
 
@@ -396,7 +614,7 @@ def promote_ir_allowlist_alternate(
     filings_path: Path,
     apply: bool = True,
 ) -> dict[str, Any]:
-    """Append a validated alternate URL to the builtin allowlist (primary URLs kept)."""
+    """Append a validated alternate URL to the builtin allowlist (used by hunter repair PRs)."""
     from value_investor.hunter_auto_merge import default_filings_path
 
     filings_path = Path(filings_path) if filings_path else default_filings_path()
@@ -424,58 +642,61 @@ def promote_ir_allowlist_alternate(
     return {"applied": True, "ticker": ticker, "alternate_url": alternate_url}
 
 
-def apply_pending_heals(
+def queue_validated_repairs(
     report: ProbeReport,
     *,
-    filings_path: Path | None = None,
+    tasks_path: Path | None = None,
     apply: bool = True,
 ) -> list[dict[str, Any]]:
-    from value_investor.hunter_auto_merge import default_filings_path
-    from value_investor.hunter_url_monitor import apply_known_canonical_allowlist_repair
+    from value_investor.engineering_tasks import COMMITTED_TASKS_PATH
+    from value_investor.hunter_url_monitor import draft_validated_allowlist_repair_task
 
-    filings_path = filings_path or default_filings_path()
-    applied: list[dict[str, Any]] = []
+    tasks_path = tasks_path or COMMITTED_TASKS_PATH
+    queued: list[dict[str, Any]] = []
     for row in report.rows:
-        if not row.healable or not row.alternate_url:
+        if not row.healable or not row.alternate_url or not row.heal_action:
             continue
-        if row.heal_action == "canonical_map":
-            result = apply_known_canonical_allowlist_repair(
-                ticker=row.ticker,
-                old_url=row.url,
-                new_url=row.alternate_url,
-                filings_path=filings_path,
-                apply=apply,
-            )
-            if result.get("applied"):
-                applied.append({**result, "heal_action": row.heal_action, "probe_url": row.url})
-        elif row.heal_action == "promote_alternate":
-            result = promote_ir_allowlist_alternate(
-                ticker=row.ticker,
-                alternate_url=row.alternate_url,
-                filings_path=filings_path,
-                apply=apply,
-            )
-            if result.get("applied"):
-                applied.append({**result, "heal_action": row.heal_action, "probe_url": row.url})
-    report.heals_applied = applied
-    return applied
+        result = draft_validated_allowlist_repair_task(
+            ticker=row.ticker,
+            failed_url=row.url,
+            alternate_url=row.alternate_url,
+            heal_action=row.heal_action,
+            failure_reason=row.detail,
+            tasks_path=tasks_path,
+            committed_path=tasks_path,
+            apply=apply,
+        )
+        if result.get("drafted"):
+            queued.append({**result, "probe_url": row.url})
+    report.repairs_queued = queued
+    return queued
 
 
 def check_source_allowlist_reachability(
     *,
     library_root: Path | None = None,
     store_path: Path | None = None,
+    data_dir: Path | None = None,
     live_fetch: Callable[[list[str], str], tuple[bool, str]] | None = None,
     now: datetime | None = None,
-    apply_heals: bool = False,
 ) -> tuple[list[dict[str, Any]], ProbeReport]:
-    """Run probe, optionally apply heals, return ops finding dicts + report."""
     from value_investor.ops_finding_lanes import LANE_OPS_WARNING
 
+    store_path = Path(store_path) if store_path is not None else DEFAULT_STORE_PATH
+    prior = load_probe_store(store_path)
     try:
-        report = run_probe(library_root=library_root, live_fetch=live_fetch, now=now)
-        if apply_heals:
-            apply_pending_heals(report, apply=True)
+        ticker_order, next_cursor = build_probe_ticker_order(
+            data_dir=data_dir,
+            store_payload=prior,
+        )
+        report = run_probe(
+            ticker_order=ticker_order,
+            library_root=library_root,
+            live_fetch=live_fetch,
+            now=now,
+            store_payload=prior,
+            rotation_cursor=next_cursor,
+        )
         write_probe_store(report, store_path)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         return (
@@ -492,9 +713,14 @@ def check_source_allowlist_reachability(
             ProbeReport(probed_at=(now or datetime.now(UTC)).isoformat()),
         )
 
-    summary, has_heals = ops_finding_summary(report)
+    summary, has_repairs = ops_finding_summary(report)
     bad = [r for r in report.rows if not r.ok and r.failure_class != FailureClass.TRANSPORT]
-    if not bad:
+    chronic = [
+        r
+        for r in report.rows
+        if r.failure_class == FailureClass.TRANSPORT and r.transport_streak_days >= TRANSPORT_STREAK_WARN_DAYS
+    ]
+    if not bad and not chronic:
         return [], report
 
     findings: list[dict[str, Any]] = [
@@ -503,26 +729,10 @@ def check_source_allowlist_reachability(
             "category": "ingest",
             "title": TITLE,
             "summary": summary,
-            "auto_fixable": has_heals,
+            "auto_fixable": has_repairs,
             "lane": LANE_OPS_WARNING,
         }
     ]
-    if report.heals_applied:
-        heal_line = "; ".join(
-            f"{h.get('ticker')}: {h.get('probe_url')} → "
-            f"{h.get('new_url') or h.get('alternate_url')} ({h.get('heal_action')})"
-            for h in report.heals_applied[:10]
-        )
-        findings.append(
-            {
-                "severity": "info",
-                "category": "ingest",
-                "title": "IR allowlist source heals applied",
-                "summary": heal_line[:1200],
-                "auto_fixable": False,
-                "lane": LANE_OPS_WARNING,
-            }
-        )
     return findings, report
 
 
@@ -535,7 +745,13 @@ def load_probe_store(path: Path | None = None) -> dict[str, Any]:
 
 
 def report_from_store(payload: dict[str, Any]) -> ProbeReport:
-    report = ProbeReport(probed_at=str(payload.get("probed_at") or ""))
+    report = ProbeReport(
+        probed_at=str(payload.get("probed_at") or ""),
+        rotation_cursor=int(payload.get("rotation_cursor") or 0),
+        transport_streaks=dict(payload.get("transport_streaks") or {}),
+        repairs_queued=list(payload.get("repairs_queued") or []),
+        probe_budget=dict(payload.get("probe_budget") or {}),
+    )
     for raw in payload.get("rows") or []:
         if not isinstance(raw, dict):
             continue
@@ -552,33 +768,84 @@ def report_from_store(payload: dict[str, Any]) -> ProbeReport:
                 healable=bool(raw.get("healable")),
                 heal_action=raw.get("heal_action"),
                 alternate_url=raw.get("alternate_url"),
+                transport_streak_days=int(raw.get("transport_streak_days") or 0),
             )
         )
-    for raw in payload.get("heals_applied") or []:
-        if isinstance(raw, dict):
-            report.heals_applied.append(raw)
     return report
 
 
+def apply_probe_validated_repair(
+    *,
+    ticker: str,
+    failed_url: str,
+    alternate_url: str,
+    heal_action: str,
+    filings_path: Path,
+    apply: bool = True,
+) -> dict[str, Any]:
+    """Apply a probe-validated repair to filings.py (reviewed hunter PR path)."""
+    from value_investor.hunter_url_monitor import apply_known_canonical_allowlist_repair
+
+    if heal_action == "canonical_map":
+        return apply_known_canonical_allowlist_repair(
+            ticker=ticker,
+            old_url=failed_url,
+            new_url=alternate_url,
+            filings_path=filings_path,
+            apply=apply,
+        )
+    if heal_action == "promote_alternate":
+        return promote_ir_allowlist_alternate(
+            ticker=ticker,
+            alternate_url=alternate_url,
+            filings_path=filings_path,
+            apply=apply,
+        )
+    return {"applied": False, "reason": f"unknown_heal_action:{heal_action}"}
+
+
+def repair_landed_in_filings(
+    row: ProbeRow,
+    *,
+    filings_text: str,
+) -> bool:
+    """True when the validated alternate repair is present in committed filings."""
+    alt = str(row.alternate_url or "").strip()
+    if not alt or not row.healable:
+        return False
+    if f'"{alt}"' not in filings_text:
+        return False
+    if row.heal_action == "canonical_map":
+        return f'"{row.url}":' in filings_text or f'"{alt}"' in filings_text
+    return True
+
+
 __all__ = [
-    "BLOCKED_HOST_EXAMPLE_TICKERS",
     "DEFAULT_STORE_PATH",
+    "DEFAULT_MAX_PROBE_REQUESTS",
+    "DEFAULT_MAX_PROBE_SECONDS",
     "FailureClass",
     "ProbeReport",
     "ProbeRow",
-    "SGX_STI_LIVE_PROBE_TICKERS",
     "TITLE",
     "TITLE_FAILED",
+    "TITLE_REPAIRS_QUEUED",
+    "TRANSPORT_STREAK_WARN_DAYS",
     "alternate_candidates_for_row",
-    "apply_pending_heals",
+    "apply_probe_validated_repair",
+    "build_probe_ticker_order",
     "check_source_allowlist_reachability",
     "classify_live_fetch_failure",
-    "default_probe_tickers",
-    "discover_live_ir_probe_tickers",
     "ops_finding_summary",
+    "priority_probe_tickers",
     "promote_ir_allowlist_alternate",
+    "probe_one_url",
     "probe_ticker_urls",
+    "queue_validated_repairs",
+    "repair_landed_in_filings",
+    "report_from_store",
     "run_probe",
     "sgx_mirror_candidate",
+    "update_transport_streaks",
     "write_probe_store",
 ]

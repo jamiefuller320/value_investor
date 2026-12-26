@@ -5029,7 +5029,6 @@ def check_source_allowlist_reachability(
     library_root: Path | None = None,
     store_path: Path | None = None,
     now: datetime | None = None,
-    apply_heals: bool = False,
 ) -> list[OpsFinding]:
     """Daily body-level probe for hunter IR allowlist URLs (replaces live_network CI).
 
@@ -5039,12 +5038,7 @@ def check_source_allowlist_reachability(
     """
     from value_investor.source_allowlist_reachability import check_source_allowlist_reachability as _check
 
-    rows, _report = _check(
-        library_root=library_root,
-        store_path=store_path,
-        now=now,
-        apply_heals=apply_heals,
-    )
+    rows, _report = _check(library_root=library_root, store_path=store_path, now=now)
     return [
         OpsFinding(
             severity=str(row["severity"]),
@@ -6427,34 +6421,45 @@ def apply_auto_fixes(
                     finding.fixed = True
                     finding.action_taken = detail
 
+    from value_investor.hunter_auto_merge import default_filings_path
     from value_investor.source_allowlist_reachability import (
         DEFAULT_STORE_PATH as IR_REACH_STORE,
         TITLE as IR_REACH_TITLE,
-        apply_pending_heals,
         load_probe_store,
+        queue_validated_repairs,
+        repair_landed_in_filings,
         report_from_store,
+        write_probe_store,
     )
 
-    ir_heal_pending = any(
-        row.title == IR_REACH_TITLE and row.auto_fixable and not row.fixed for row in findings
-    )
-    if ir_heal_pending and apply:
+    ir_rows = [row for row in findings if row.title == IR_REACH_TITLE and not row.fixed]
+    if ir_rows and apply:
         report = report_from_store(load_probe_store(IR_REACH_STORE))
-        applied = apply_pending_heals(report, apply=True)
-        if applied:
+        filings_path = default_filings_path()
+        filings_text = filings_path.read_text(encoding="utf-8") if filings_path.exists() else ""
+        healable = [r for r in report.rows if r.healable and r.alternate_url]
+        if healable and all(repair_landed_in_filings(r, filings_text=filings_text) for r in healable):
             detail = "; ".join(
-                f"{row.get('ticker')}: {row.get('probe_url')} → "
-                f"{row.get('new_url') or row.get('alternate_url')} ({row.get('heal_action')})"
-                for row in applied[:6]
+                f"{r.ticker}: landed {r.heal_action} {r.alternate_url}" for r in healable[:6]
             )
-            results.append({"action": "ir_allowlist_source_heal", "detail": detail})
-            from value_investor.source_allowlist_reachability import write_probe_store
-
-            write_probe_store(report, IR_REACH_STORE)
+            results.append({"action": "ir_allowlist_repair_landed", "detail": detail})
             for finding in findings:
                 if finding.title == IR_REACH_TITLE:
                     finding.fixed = True
                     finding.action_taken = detail
+        elif any(row.auto_fixable for row in ir_rows):
+            queued = queue_validated_repairs(report, tasks_path=tasks_path, apply=True)
+            if queued:
+                detail = "; ".join(
+                    f"{row.get('hunter_ticker')}: queued {row.get('task_id')} "
+                    f"({row.get('heal_action')})"
+                    for row in queued[:6]
+                )
+                results.append({"action": "ir_allowlist_repair_queued", "detail": detail})
+                write_probe_store(report, IR_REACH_STORE)
+                for finding in findings:
+                    if finding.title == IR_REACH_TITLE:
+                        finding.action_taken = detail
 
     backtest_fixable = any(
         row.category == "backtest" and row.auto_fixable and not row.fixed for row in findings

@@ -211,6 +211,104 @@ def _open_url_repair_exists(
     return False
 
 
+def draft_validated_allowlist_repair_task(
+    *,
+    ticker: str,
+    failed_url: str,
+    alternate_url: str,
+    heal_action: str,
+    failure_reason: str,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+    committed_path: Path = COMMITTED_TASKS_PATH,
+    apply: bool = True,
+) -> dict[str, Any]:
+    """Queue a hunter_url_repair task with a probe-validated alternate (no local filings edit)."""
+    ticker = str(ticker or "").strip().upper()
+    failed_url = str(failed_url or "").strip()
+    alternate_url = str(alternate_url or "").strip()
+    heal_action = str(heal_action or "").strip()
+    if not ticker or not failed_url or not alternate_url:
+        return {"drafted": False, "reason": "missing_ticker_or_urls"}
+
+    payload = load_engineering_tasks(committed_path)
+    rows = list(payload.get("tasks") or [])
+    if _open_url_repair_exists(rows, ticker=ticker, failed_url=failed_url):
+        return {"drafted": False, "reason": "open_repair_already_queued", "hunter_ticker": ticker}
+
+    run_stamp = datetime.now(UTC).strftime("%Y%m%d")
+    seq = _next_engineering_seq_from_rows(rows, run_stamp)
+    action_label = "canonical map" if heal_action == "canonical_map" else "promote alternate"
+    title = f"Apply validated IR allowlist {action_label} for {ticker}"[:160]
+    summary = (
+        f"Reachability probe validated {alternate_url} as a filing body for {ticker} "
+        f"replacing dead/blocked {failed_url} ({action_label}). "
+        "Land the change via reviewed hunter_url_repair PR — do not invent other URLs."
+    )[:500]
+    task = EngineeringTask(
+        id=f"eng-{run_stamp}-{seq:02d}",
+        area="ingest",
+        title=title,
+        summary=summary,
+        priority="low",
+        priority_score=PARKED_SOURCE_HUNTER_PRIORITY_SCORE,
+        source=HUNTER_URL_REPAIR_SOURCE,
+        auto_merge=False,
+        evidence={
+            "hunter_ticker": ticker,
+            "failed_url": failed_url,
+            "validated_alternate_url": alternate_url,
+            "heal_action": heal_action,
+            "monitor_reason": failure_reason[:500],
+            "probe_source": "source_allowlist_reachability",
+            "universe": "library",
+            "doc": "docs/ops/source-allowlist-reachability.md",
+        },
+        acceptance_criteria=[
+            f"Apply the validated URL change for {ticker} only",
+            "Keep the original allowlist URL in filings.py when promoting an alternate",
+            "Add/adjust regression coverage in tests/test_research_filings.py",
+            "No change to live FTSE 350 ingest path, blocked_paths, or paper-fund",
+        ],
+        allowed_paths=_allowed_paths_for_area("ingest"),
+        blocked_paths=list(BLOCKED_PATHS),
+    )
+    merged_rows = _merge_task_rows(rows, [task])
+    if not apply:
+        return {
+            "drafted": True,
+            "dry_run": True,
+            "task_id": task.id,
+            "hunter_ticker": ticker,
+            "failed_url": failed_url,
+            "validated_alternate_url": alternate_url,
+        }
+
+    payload = {
+        **payload,
+        "compiled_at": datetime.now(UTC).isoformat(),
+        "task_count": len(merged_rows),
+        "tasks": merged_rows,
+        "micro_compile_source": HUNTER_URL_REPAIR_SOURCE,
+        "hunter_ticker": ticker,
+        "failed_url": failed_url,
+        "validated_alternate_url": alternate_url,
+    }
+    committed_path = Path(committed_path)
+    tasks_path = Path(tasks_path)
+    committed_path.parent.mkdir(parents=True, exist_ok=True)
+    write_json(committed_path, payload, compact=False)
+    if tasks_path != committed_path:
+        write_json(tasks_path, payload, compact=False)
+    return {
+        "drafted": True,
+        "task_id": task.id,
+        "hunter_ticker": ticker,
+        "failed_url": failed_url,
+        "validated_alternate_url": alternate_url,
+        "heal_action": heal_action,
+    }
+
+
 def draft_hunter_url_repair_task(
     *,
     parent_task: dict[str, Any],
