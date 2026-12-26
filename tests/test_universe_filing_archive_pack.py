@@ -16,6 +16,8 @@ from value_investor.universe_filing_archive_pack_order import (
 )
 from value_investor.universe_filing_archive_pack_run import (
     ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS,
+    ARCHIVE_PACK_GHA_MIN_RESERVED_SECONDS,
+    ARCHIVE_PACK_JOB_TAIL_HEADROOM_SECONDS,
     FINDING_TITLE_STALE,
     archive_lane_http_get_factory,
     archive_lane_scalar_http_timeout,
@@ -39,6 +41,7 @@ def test_resolve_pack_assemble_wall_clock_applies_headroom_and_fallback(
     monkeypatch,
 ) -> None:
     monkeypatch.delenv("ARCHIVE_PACK_WALL_CLOCK_SECONDS", raising=False)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     assert resolve_pack_assemble_wall_clock_seconds(dry_run=True) is None
     assert resolve_pack_assemble_wall_clock_seconds(dry_run=False) == max(
         60.0,
@@ -49,7 +52,45 @@ def test_resolve_pack_assemble_wall_clock_applies_headroom_and_fallback(
         resolve_pack_assemble_wall_clock_seconds()
         == 1260.0 - ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS
     )
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    assert resolve_pack_assemble_wall_clock_seconds(dry_run=False) == max(
+        60.0,
+        1260.0 - ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS - ARCHIVE_PACK_JOB_TAIL_HEADROOM_SECONDS,
+    )
+    reserved = 1260.0 - float(resolve_pack_assemble_wall_clock_seconds(dry_run=False))
+    assert reserved >= ARCHIVE_PACK_GHA_MIN_RESERVED_SECONDS
     assert resolve_pack_assemble_wall_clock_seconds(explicit=0.05) == 0.05
+
+
+def test_gha_assemble_budget_leaves_room_for_persist_and_commit() -> None:
+    """Regression for GHA run 51963570399 (commit step timed out after full pack)."""
+    import yaml
+
+    data = yaml.safe_load(
+        Path(".github/workflows/universe-filing-archive-pack.yml").read_text(encoding="utf-8")
+    )
+    job = data["jobs"]["archive-pack"]
+    steps = {step.get("name"): step for step in job["steps"]}
+    pack_timeout_m = int(
+        steps["Run gated archive pack (thin apply / suspend fail-open)"]["timeout-minutes"]
+    )
+    commit_timeout_m = int(
+        steps["Commit pack run + bottleneck review + status panel"]["timeout-minutes"]
+    )
+    job_timeout_s = int(job["timeout-minutes"]) * 60
+    # Pack step env wall clock (1260s) minus GHA headroom is the assemble budget ceiling.
+    nominal_wall_s = 1260.0
+    assemble_ceiling_s = nominal_wall_s - (
+        ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS + ARCHIVE_PACK_JOB_TAIL_HEADROOM_SECONDS
+    )
+    # Worst case: pack step runs to assemble stop + ~3m gate/plan/write; then persist
+    # (900s aws subprocess timeout) and commit (step timeout).
+    persist_timeout_s = 900.0
+    pack_step_overhead_s = 180.0
+    worst_pack_step_s = assemble_ceiling_s + pack_step_overhead_s
+    assert worst_pack_step_s <= pack_timeout_m * 60
+    tail_s = persist_timeout_s + commit_timeout_m * 60
+    assert worst_pack_step_s + tail_s <= job_timeout_s + 60
 
 
 def test_select_archive_tickers_stops_hydrate_scan_at_deadline(tmp_path: Path) -> None:
