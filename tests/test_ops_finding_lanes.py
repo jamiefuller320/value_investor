@@ -47,8 +47,14 @@ REPORT_WARN_FAIL_LANES: dict[str, str] = {
     "Deferred idea triggers met": LANE_STRATEGY_FINDING,
     "Deferred idea triggers name frozen books": LANE_STRATEGY_FINDING,
     "Recent workflow failure: CI main nightly": LANE_OPS_WARNING,
+    "Recent workflow failure: FTSE Ingest Loop": LANE_OPS_WARNING,
+    "Recent workflow failure: FTSE Ops Monitor": LANE_OPS_WARNING,
+    "Recent workflow failure: Universe filing archive pack": LANE_OPS_WARNING,
+    "Workflow overdue: CI committed data invariants": LANE_OPS_WARNING,
+    "Workflow overdue: CI main nightly": LANE_OPS_WARNING,
     "Parked engineering tasks need manual review": LANE_OPS_WARNING,
     "Overnight auto-review": LANE_OPS_WARNING,
+    "Strategy book closes stale": LANE_OPS_WARNING,
 }
 
 
