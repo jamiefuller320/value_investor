@@ -151,8 +151,7 @@ if [ ! -s "$DIRTY_LIST" ]; then
 fi
 # Stash only paths this job dirtied. A whole docs/data stash can take minutes
 # per overlay while main keeps moving (runs 50307476081 / 50334640215).
-mapfile -t _STASH_PATHS < "$DIRTY_LIST"
-git stash push -u -m "$STASH_LABEL" -- "${_STASH_PATHS[@]}"
+stash_push_path_list "$STASH_LABEL" "$DIRTY_LIST"
 register_catalogue_merge_drivers
 
 overlay_and_commit() {

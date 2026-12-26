@@ -824,6 +824,74 @@ def test_workflow_stale_only_failures_false_when_other_failures_present():
     assert workflow_stale_only_failures(findings) is False
 
 
+def test_workflow_stale_only_failures_ignores_strategy_lane_fail():
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, LANE_STRATEGY_FINDING
+
+    findings = [
+        OpsFinding(
+            severity="fail",
+            category="workflows",
+            title="Workflow overdue: FTSE Ops Monitor",
+            summary="stale",
+            lane=LANE_OPS_WARNING,
+        ),
+        OpsFinding(
+            severity="fail",
+            category="paper",
+            title="Longer holds beat live exit buffer in replay",
+            summary="observe",
+            lane=LANE_STRATEGY_FINDING,
+        ),
+    ]
+    assert workflow_stale_only_failures(findings) is True
+
+
+def test_resolve_run_exit_code_warn_ops_warning_stays_zero():
+    import argparse
+
+    from value_investor.ops_monitor_cli import _resolve_run_exit_code
+
+    args = argparse.Namespace(allow_workflow_stale_exit_zero=False)
+    report = OpsMonitorReport(
+        run_at="2026-12-26T07:45:00+00:00",
+        overall="warn",
+        findings=[
+            OpsFinding(
+                severity="warn",
+                category="ops",
+                title="Overnight auto-review",
+                summary="rollup",
+                lane="ops_warning",
+            )
+        ],
+        email_deferred=False,
+    )
+    assert _resolve_run_exit_code(report, args) == 0
+
+
+def test_resolve_run_exit_code_ops_warning_fail_is_one():
+    import argparse
+
+    from value_investor.ops_monitor_cli import _resolve_run_exit_code
+
+    args = argparse.Namespace(allow_workflow_stale_exit_zero=False)
+    report = OpsMonitorReport(
+        run_at="2026-12-26T07:45:00+00:00",
+        overall="fail",
+        findings=[
+            OpsFinding(
+                severity="fail",
+                category="workflows",
+                title="Recent workflow failure: CI main nightly",
+                summary="failed",
+                lane="ops_warning",
+            )
+        ],
+        email_deferred=False,
+    )
+    assert _resolve_run_exit_code(report, args) == 1
+
+
 def test_ops_monitor_cli_exit_zero_when_only_workflow_stale_fail():
     from value_investor.ops_monitor_cli import main
 

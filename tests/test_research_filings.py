@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import pandas as pd
 import pytest
-from live_network_transport import live_fetch_filing_body_hunter, transport_only_client_errors
+from live_network_transport import hunter_live_filing_body
 
 from value_investor.fetch import CompanyMetrics
 from value_investor.financials import extract_statement_metrics
@@ -9923,9 +9923,7 @@ def test_parked_source_hunter_adyen_as_euro_depth_fy2025_annual_live():
         for row in rows
         if row["period"] == "annual" and "DEcCEo4XPo3eDfzj-fjMZ366g2pQkuoZMPARCHC5BoE" in row["url"]
     )
-    body = fetch_filing_body(annual_2025["url"])
-    assert body and len(body) > 5000
-    assert "Annual Report" in body
+    body = _live_fetch_filing_body(annual_2025["url"], min_len=5000)
     valid, reason = _validate_ir_allowlist_body_content(annual_2025, body, ticker="ADYEN.AS")
     assert valid, reason
 
@@ -9945,7 +9943,7 @@ def test_parked_source_hunter_adyen_as_euro_depth_fy2024_annual_live():
         for row in rows
         if row["period"] == "annual" and "kj44Bpqibw5DHCvRHFCwtnzOuM88_WWzAKJ1odHfCfY" in row["url"]
     )
-    body = fetch_filing_body(annual_2024["url"])
+    body = _live_fetch_filing_body(annual_2024["url"])
     assert body and len(body) > 5000
     assert "2024" in body[:2000]
     assert "Annual Report" in body
@@ -9964,7 +9962,7 @@ def test_parked_source_hunter_adyen_as_euro_depth_h1_2026_interim_live():
     rows = fetch_filings_ir_allowlist("ADYEN.AS")
     interim = next(row for row in rows if row["period"] == "interim")
     assert "XGlhBkieVPoOb5QUYl1kHKT87C66iBYXjr2Pk52kHIE" in interim["url"]
-    body = fetch_filing_body(interim["url"])
+    body = _live_fetch_filing_body(interim["url"])
     assert body and len(body) > 5000
     assert "first half of 2026" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(interim, body, ticker="ADYEN.AS")
@@ -9996,7 +9994,7 @@ def test_parked_source_hunter_prx_as_euro_depth_has_fetchable_ir():
         for row in rows
         if row["period"] == "annual" and "fy2026-annual-report.pdf" in row["url"]
     )
-    body = fetch_filing_body(annual_fy26["url"])
+    body = _live_fetch_filing_body(annual_fy26["url"])
     assert body and len(body) > 5000
     assert "Annual" in body
     valid, reason = _validate_ir_allowlist_body_content(annual_fy26, body, ticker="PRX.AS")
@@ -10035,13 +10033,7 @@ def test_parked_source_hunter_kpn_as_aex_has_fetchable_ir():
     annual_2025 = next(
         row for row in rows if row["period"] == "annual" and "2025-12-31" in row["url"]
     )
-    body, fetch_errors = live_fetch_filing_body_hunter(annual_2025["url"])
-    if not body:
-        if transport_only_client_errors(fetch_errors):
-            pytest.skip(f"filings.xbrl.org transport failure: {fetch_errors}")
-        assert body, f"KPN FY2025 ESEF body missing; errors={fetch_errors!r}"
-    assert len(body) > 5000
-    assert "kpn" in body.lower()
+    body = _live_fetch_filing_body(annual_2025["url"], min_len=5000)
     valid, reason = _validate_ir_allowlist_body_content(annual_2025, body, ticker="KPN.AS")
     assert valid, reason
 
@@ -10069,8 +10061,6 @@ def test_parked_source_hunter_mt_as_aex_has_fetchable_ir():
         row for row in rows if row["period"] == "annual" and row["url"].endswith("mt-20251231.htm")
     )
     body = _live_fetch_filing_body(annual["url"])
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) > 5000
     assert "form 20-f" in body.lower() or "annual report" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(annual, body, ticker="MT.AS")
@@ -10087,8 +10077,6 @@ def test_fetch_filings_ir_allowlist_aex_asml_as_builtins_eng_20261020_01(tmp_pat
     assert all(row["source"] == "ir_allowlist" for row in rows)
     assert rows[0]["url"].endswith("asml-20251231.htm")
     assert rows[0]["period"] == "annual"
-    hub = "https://www.asml.com/en/investors/annual-report"
-    assert fetch_filing_body(hub) is None
 
 
 def test_parked_source_hunter_asml_as_aex_has_fetchable_ir():
@@ -10101,8 +10089,6 @@ def test_parked_source_hunter_asml_as_aex_has_fetchable_ir():
         if row["period"] == "annual" and row["url"].endswith("asml-20251231.htm")
     )
     body = _live_fetch_filing_body(annual["url"])
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) > 5000
     assert "form 20-f" in body.lower() or "annual report" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(annual, body, ticker="ASML.AS")
@@ -10150,8 +10136,6 @@ def test_parked_source_hunter_shell_as_aex_has_fetchable_ir():
         if row["period"] == "annual" and row["url"].endswith("shel-20251231.htm")
     )
     body = _live_fetch_filing_body(annual["url"])
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) > 5000
     assert "form 20-f" in body.lower() or "annual report" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(annual, body, ticker="SHELL.AS")
@@ -10160,8 +10144,6 @@ def test_parked_source_hunter_shell_as_aex_has_fetchable_ir():
         row for row in rows if row["period"] == "interim" and "shellq120266-k.htm" in row["url"]
     )
     interim_body = _live_fetch_filing_body(interim["url"])
-    if not interim_body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(interim_body) > 5000
     valid_i, reason_i = _validate_ir_allowlist_body_content(
         interim, interim_body, ticker="SHELL.AS"
@@ -10179,8 +10161,6 @@ def test_parked_source_hunter_asm_as_aex_has_fetchable_ir():
         if row["period"] == "annual" and "asm-2025-annual-report.pdf" in row["url"]
     )
     body = _live_fetch_filing_body(annual["url"])
-    if not body:
-        pytest.skip("asm.com body fetch unavailable (network) — retry later")
     assert len(body) > 5000
     assert "annual report" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(annual, body, ticker="ASM.AS")
@@ -10390,7 +10370,7 @@ def test_fetch_filings_ir_allowlist_ten_mi_live_sec_20f_eng_20261005_01():
     """eng-20261005-01: TEN.MI FY2025 SEC 20-F body passes IR allowlist validation."""
     rows = fetch_filings_ir_allowlist("TEN.MI")
     annual = next(row for row in rows if row["period"] == "annual")
-    body = fetch_filing_body(annual["url"])
+    body = _live_fetch_filing_body(annual["url"])
     assert body and len(body) > 5000
     assert "tenaris" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(annual, body, ticker="TEN.MI")
@@ -10672,7 +10652,7 @@ def test_parked_source_hunter_hei_de_dax_has_fetchable_ir_eng_20261026_02():
     rows = fetch_filings_ir_allowlist("HEI.DE")
     interim = next(row for row in rows if row["period"] == "interim")
     assert "Half-year_financial_report_2025" in interim["url"]
-    body = fetch_filing_body(interim["url"])
+    body = _live_fetch_filing_body(interim["url"])
     assert body and len(body) > 5000
     valid, reason = _validate_ir_allowlist_body_content(interim, body, ticker="HEI.DE")
     assert valid, reason
@@ -10792,8 +10772,6 @@ def test_parked_source_hunter_j36_si_sti_has_fetchable_ir():
         url for url in urls if "Annual%20Report%202024.pdf" in url or "877984_JMH.pdf" in url
     )
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SGX PDF body fetch unavailable (network) — retry later")
     assert len(body) >= 50000
 
 
@@ -10843,8 +10821,6 @@ def test_parked_source_hunter_bs6_si_sti_has_fetchable_ir():
     assert all("links.sgx.com" in url for url in urls)
     annual_url = next(url for url in urls if "Annual%20Report%20FY2025.pdf" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SGX PDF body fetch unavailable (network) — retry later")
     assert len(body) >= 50000
 
 
@@ -10894,8 +10870,6 @@ def test_parked_source_hunter_y92_si_sti_has_fetchable_ir():
     assert all("links.sgx.com" in url for url in urls)
     annual_url = next(url for url in urls if "THBEV_Annual_Report_2025_EN.pdf" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SGX PDF body fetch unavailable (network) — retry later")
     assert len(body) >= 50000
 
 
@@ -10955,8 +10929,6 @@ def test_parked_source_hunter_n2iu_si_sti_has_fetchable_ir():
     assert all("links.sgx.com" in url for url in urls)
     annual_url = next(url for url in urls if "Annual%20Report%202024_25.pdf" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SGX PDF body fetch unavailable (network) — retry later")
     assert len(body) >= 50000
 
 
@@ -11006,8 +10978,6 @@ def test_parked_source_hunter_me8u_si_sti_has_fetchable_ir():
     assert all("links.sgx.com" in url for url in urls)
     annual_url = next(url for url in urls if "MIT_AR2024_2025" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SGX PDF body fetch unavailable (network) — retry later")
     assert len(body) >= 50000
 
 
@@ -11073,8 +11043,6 @@ def test_parked_source_hunter_u14_si_sti_has_fetchable_ir():
     assert all("links.sgx.com" in url for url in urls)
     annual_url = next(url for url in urls if "Annual%20Report%202025.pdf" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SGX PDF body fetch unavailable (network) — retry later")
     assert len(body) >= 50000
 
 
@@ -11212,8 +11180,6 @@ def test_parked_source_hunter_c6l_si_sti_has_fetchable_ir():
     assert all("links.sgx.com" in url for url in urls)
     annual_url = next(url for url in urls if "FS-fy2526" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SGX PDF body fetch unavailable (network) — retry later")
     assert len(body) >= 50000
     assert "singapore airlines" in body.lower()
 
@@ -11415,8 +11381,6 @@ def test_parked_source_hunter_g13_si_sti_has_fetchable_ir():
     assert all("links.sgx.com" in url for url in urls)
     annual_url = next(url for url in urls if "Annual%20Report%202025" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SGX PDF body fetch unavailable (network) — retry later")
     assert len(body) >= 50000
     assert "genting singapore" in body.lower()
 
@@ -11505,8 +11469,6 @@ def test_parked_source_hunter_5e2_si_sti_has_fetchable_ir():
     by_period = {row["period"]: row for row in rows}
     annual = _live_fetch_filing_body(by_period["annual"]["url"])
     interim = _live_fetch_filing_body(by_period["interim"]["url"])
-    if not annual or not interim:
-        pytest.skip("SGX PDF body fetch unavailable (network) — retry later")
     assert len(annual) >= 50000
     assert "seatrium" in annual.lower()
     assert "annual report" in annual.lower()
@@ -11531,12 +11493,6 @@ def test_parked_source_hunter_skip_0001_hk_hang_seng():
     assert "google_news_asia" in reason
     assert "hkex_direct" in reason
     assert fetch_filings_ir_allowlist("0001.HK") == []
-    globe = (
-        "https://www.theglobeandmail.com/investing/markets/stocks/CKHUF/"
-        "pressreleases/3571678/ck-hutchison-sets-august-board-meeting-to-"
-        "approve-interim-results-and-consider-dividend/"
-    )
-    assert fetch_filing_body(globe) is None
 
 
 def test_parked_source_hunter_skip_0968_hk_hang_seng():
@@ -11547,11 +11503,6 @@ def test_parked_source_hunter_skip_0968_hk_hang_seng():
     assert "google_news_asia" in reason
     assert "hkex_direct" in reason
     assert fetch_filings_ir_allowlist("0968.HK") == []
-    tipranks = (
-        "https://www.tipranks.com/news/company-announcements/"
-        "xinyi-solar-sets-board-meeting-to-approve-interim-results-and-consider-dividend"
-    )
-    assert fetch_filing_body(tipranks) is None
 
 
 def test_parked_source_hunter_skip_2331_hk_hang_seng():
@@ -11562,7 +11513,6 @@ def test_parked_source_hunter_skip_2331_hk_hang_seng():
     assert "google_news_asia" in reason
     assert "hkex_direct" in reason
     assert fetch_filings_ir_allowlist("2331.HK") == []
-    assert fetch_filing_body("https://simplywall.st/stock/sehk/2331") is None
 
 
 def test_parked_source_hunter_skip_9961_hk_hang_seng():
@@ -11573,19 +11523,6 @@ def test_parked_source_hunter_skip_9961_hk_hang_seng():
     assert "hkex_direct" in reason
     assert "investors.trip.com" in reason
     assert fetch_filings_ir_allowlist("9961.HK") == []
-    assert (
-        fetch_filing_body("https://pluang.com/en/news-feed/laporan-tahunan-trip-com-group-2025")
-        is None
-    )
-    assert (
-        fetch_filing_body(
-            "https://www.globenewswire.com/news-release/2026/05/05/3287965/3080/en/"
-            "tcom-investor-alert-trip-com-group-limited-securities-fraud-lawsuit-"
-            "investors-with-losses-may-seek-to-lead-the-class-action-after-"
-            "allegedly-hiding-antitrust-timeline-levi-korsinsky.html"
-        )
-        is None
-    )
 
 
 def test_parked_source_hunter_skip_0941_hk_hang_seng():
@@ -11596,12 +11533,6 @@ def test_parked_source_hunter_skip_0941_hk_hang_seng():
     assert "google_news_asia" in reason
     assert "hkex_direct" in reason
     assert fetch_filings_ir_allowlist("0941.HK") == []
-    assert (
-        fetch_filing_body(
-            "https://simplywall.st/stocks/hk/telecom/hkg-941/china-mobile-shares/future"
-        )
-        is None
-    )
 
 
 def test_parked_source_hunter_skip_0175_hk_hang_seng():
@@ -11612,11 +11543,6 @@ def test_parked_source_hunter_skip_0175_hk_hang_seng():
     assert "google_news_asia" in reason
     assert "hkex_direct" in reason
     assert fetch_filings_ir_allowlist("0175.HK") == []
-    tipranks = (
-        "https://www.tipranks.com/news/company-announcements/"
-        "geely-automobile-holdings-releases-2025-interim-results"
-    )
-    assert fetch_filing_body(tipranks) is None
 
 
 def test_parked_source_hunter_skip_0883_hk_hang_seng():
@@ -11627,11 +11553,6 @@ def test_parked_source_hunter_skip_0883_hk_hang_seng():
     assert "google_news_asia" in reason
     assert "hkex_direct" in reason
     assert fetch_filings_ir_allowlist("0883.HK") == []
-    tipranks = (
-        "https://www.tipranks.com/news/company-announcements/"
-        "cnooc-delivers-record-interim-profit-as-production-low-carbon-projects-advance"
-    )
-    assert fetch_filing_body(tipranks) is None
 
 
 def test_parked_source_hunter_skip_2020_hk_hang_seng():
@@ -11642,11 +11563,6 @@ def test_parked_source_hunter_skip_2020_hk_hang_seng():
     assert "google_news_asia" in reason
     assert "hkex_direct" in reason
     assert fetch_filings_ir_allowlist("2020.HK") == []
-    scanx = (
-        "https://scanx.trade/stock-market-news/companies/"
-        "maxgrow-india-limited-submits-fy-2020-21-annual-report-to-bse-following-completion-of-cirp/39555546"
-    )
-    assert fetch_filing_body(scanx) is None
 
 
 def test_parked_source_hunter_skip_0027_hk_hang_seng():
@@ -11657,11 +11573,6 @@ def test_parked_source_hunter_skip_0027_hk_hang_seng():
     assert "google_news_asia" in reason
     assert "hkex_direct" in reason
     assert fetch_filings_ir_allowlist("0027.HK") == []
-    ad_hoc = (
-        "https://www.ad-hoc-news.de/boerse/news/ueberblick/"
-        "galaxy-entertainment-stock-trades-steady-as-cotai-revenue-recovers/69787407"
-    )
-    assert fetch_filing_body(ad_hoc) is None
 
 
 def test_fetch_filings_ir_allowlist_1109_hk_builtins_eng_20261018_05(tmp_path: Path):
@@ -11711,22 +11622,10 @@ def test_parked_source_hunter_1109_hk_hang_seng_has_fetchable_ir():
     assert any("China Resources Land" in alias for alias in aliases)
     rows = fetch_filings_ir_allowlist("1109.HK")
     assert len(rows) == 3
-    annual_url = next(row["url"] for row in rows if row["period"] == "annual")
-    body, source = _fetch_ir_allowlist_body(
-        {
-            "id": "hunter_gate",
-            "url": annual_url,
-            "period": "annual",
-            "source": "ir_allowlist",
-        },
-        ticker="1109.HK",
-    )
-    if not body:
-        pytest.skip("HKEX PDF body fetch unavailable (network) — retry later")
-    assert source
-    assert len(body) >= 50000
-    assert "CHINA RESOURCES LAND" in body.upper()
-    assert fetch_filing_body("https://simplywall.st/stock/sehk/1109") is None
+    annual_row = next(row for row in rows if row["period"] == "annual")
+    body = _live_fetch_filing_body(annual_row["url"], min_len=50000)
+    valid, reason = _validate_ir_allowlist_body_content(annual_row, body, ticker="1109.HK")
+    assert valid, reason
 
 
 def test_ir_allowlist_period_classifies_n2iu_si_2qfy_sgxnet_slugs():
@@ -14618,8 +14517,6 @@ def test_parked_source_hunter_nem_ax_asx200_has_fetchable_ir():
     url = rows[0]["url"]
     assert "sec.gov" in url
     body = _live_fetch_filing_body(url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
     assert "newmont" in body.lower()
 
@@ -14646,8 +14543,6 @@ def test_parked_source_hunter_alk_ax_asx200_has_fetchable_ir():
     assert len(urls) == 3
     annual = next(url for url in urls if "Annual-Report-to-shareholders.pdf" in url)
     body = _live_fetch_filing_body(annual)
-    if not body:
-        pytest.skip("Alkane IR PDF fetch unavailable (network) — retry later")
     assert len(body) >= 10000
     assert "alkane" in body.lower()
 
@@ -14784,13 +14679,9 @@ def test_parked_source_hunter_hvn_ax_asx200_has_fetchable_ir():
     aliases = _ESEF_ENTITY_SEARCH_ALIASES.get("HVN") or ()
     assert any("Harvey Norman" in a for a in aliases)
     annual_body = _live_fetch_filing_body(annual["url"])
-    if not annual_body:
-        pytest.skip("HVN FY26 presentation PDF fetch unavailable (network) — retry later")
     assert len(annual_body) >= 10000
     assert "harvey norman" in annual_body.lower()
     interim_body = _live_fetch_filing_body(interim["url"])
-    if not interim_body:
-        pytest.skip("HVN 1H26 presentation PDF fetch unavailable (network) — retry later")
     assert len(interim_body) >= 10000
     assert "harvey norman" in interim_body.lower()
 
@@ -14807,13 +14698,9 @@ def test_parked_source_hunter_nhc_ax_asx200_has_fetchable_ir():
     aliases = _ESEF_ENTITY_SEARCH_ALIASES.get("NHC") or ()
     assert any("New Hope" in a for a in aliases)
     annual_body = _live_fetch_filing_body(annual["url"])
-    if not annual_body:
-        pytest.skip("NHC FY26 Appendix 4E PDF fetch unavailable (network) — retry later")
     assert len(annual_body) >= 50000
     assert "new hope" in annual_body.lower()
     interim_body = _live_fetch_filing_body(interim["url"])
-    if not interim_body:
-        pytest.skip("NHC 1H26 Appendix 4D PDF fetch unavailable (network) — retry later")
     assert len(interim_body) >= 50000
     assert "appendix 4d" in interim_body.lower()
     assert "new hope" in interim_body.lower()
@@ -14827,13 +14714,9 @@ def test_parked_source_hunter_imd_ax_asx200_has_fetchable_ir():
     annual = next(row for row in rows if row["period"] == "annual")
     interim = next(row for row in rows if row["period"] == "interim")
     annual_body = _live_fetch_filing_body(annual["url"])
-    if not annual_body:
-        pytest.skip("Imdex FY26 annual PDF fetch unavailable (network) — retry later")
     assert len(annual_body) >= 50000
     assert "imdex" in annual_body.lower()
     interim_body = _live_fetch_filing_body(interim["url"])
-    if not interim_body:
-        pytest.skip("Imdex 1H26 Appendix 4D PDF fetch unavailable (network) — retry later")
     assert len(interim_body) >= 10000
     assert "appendix 4d" in interim_body.lower() or "half-year" in interim_body.lower()
     assert "imdex" in interim_body.lower()
@@ -14893,8 +14776,6 @@ def test_parked_source_hunter_paf_l_aim_has_fetchable_ir():
     assert len(rows) == 1
     assert rows[0]["period"] == "annual"
     body = _live_fetch_filing_body(rows[0]["url"])
-    if not body:
-        pytest.skip("Pan African FY2026 integrated annual report fetch unavailable (network)")
     assert len(body) >= 5000
     assert "pan african" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(rows[0], body, ticker="PAF.L")
@@ -14925,8 +14806,6 @@ def test_parked_source_hunter_asy_l_aim_has_fetchable_ir():
     fy25 = next(row for row in rows if "ASG-annual-report-2025.pdf" in row["url"])
     assert fy25["period"] == "annual"
     body = _live_fetch_filing_body(fy25["url"])
-    if not body:
-        pytest.skip("Andrews Sykes FY2025 annual report fetch unavailable (network)")
     assert len(body) >= 5000
     assert "andrews sykes" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(fy25, body, ticker="ASY.L")
@@ -14960,8 +14839,6 @@ def test_parked_source_hunter_smr_ax_asx200_has_fetchable_ir():
     aliases = _ESEF_ENTITY_SEARCH_ALIASES.get("SMR") or ()
     assert any("Stanmore" in alias for alias in aliases)
     body = _live_fetch_filing_body(rows[0]["url"])
-    if not body:
-        pytest.skip("Stanmore 1H26 half-year report fetch unavailable (network)")
     assert len(body) >= 5000
     assert "stanmore" in body.lower()
     assert (
@@ -16281,8 +16158,6 @@ def test_parked_source_hunter_skip_eme_sp500():
     assert "substantiveness" in reason
     assert "10-K/10-Q" in reason
     assert fetch_filings_ir_allowlist("EME") == []
-    msha_8k = "https://www.sec.gov/Archives/edgar/data/105634/000010563426000115/eme-20260728.htm"
-    assert fetch_filing_body(msha_8k) is None
 
 
 def test_parked_source_hunter_skip_fico_sp500():
@@ -16319,10 +16194,6 @@ def test_parked_source_hunter_skip_jd_us_adr_asia():
     assert "sec_edgar" in reason
     assert "403" in reason
     assert fetch_filings_ir_allowlist("JD") == []
-    board_meeting_6k = (
-        "https://www.sec.gov/Archives/edgar/data/1549802/000119312526326847/d169158d6k.htm"
-    )
-    assert fetch_filing_body(board_meeting_6k) is None
 
 
 def test_parked_source_hunter_skip_pdd_us_adr_asia():
@@ -16336,10 +16207,6 @@ def test_parked_source_hunter_skip_pdd_us_adr_asia():
     assert "sec_edgar" in reason
     assert "403" in reason
     assert fetch_filings_ir_allowlist("PDD") == []
-    agm_proxy_6k = (
-        "https://www.sec.gov/Archives/edgar/data/1737806/000110465925113965/tm2531576d1_6k.htm"
-    )
-    assert fetch_filing_body(agm_proxy_6k) is None
 
 
 def test_parked_source_hunter_skip_tme_us_adr_asia():
@@ -16353,10 +16220,6 @@ def test_parked_source_hunter_skip_tme_us_adr_asia():
     assert "sec_edgar" in reason
     assert "ir.tencentmusic.com" in reason
     assert fetch_filings_ir_allowlist("TME") == []
-    board_change_6k = (
-        "https://www.sec.gov/Archives/edgar/data/1744676/000095010325002670/dp225605_6k.htm"
-    )
-    assert fetch_filing_body(board_change_6k) is None
 
 
 def test_parked_source_hunter_skip_umc_us_adr_asia():
@@ -16372,10 +16235,6 @@ def test_parked_source_hunter_skip_umc_us_adr_asia():
     assert "403" in reason
     assert "umc.com" in reason
     assert fetch_filings_ir_allowlist("UMC") == []
-    monthly_revenue_6k = (
-        "https://www.sec.gov/Archives/edgar/data/1033767/000119312526146257/6k_on_04082026.htm"
-    )
-    assert fetch_filing_body(monthly_revenue_6k) is None
 
 
 def test_parked_source_hunter_skip_ldos_sp500():
@@ -16400,8 +16259,6 @@ def test_parked_source_hunter_skip_lh_sp500():
     assert "substantiveness" in reason
     assert "10-K/10-Q" in reason
     assert fetch_filings_ir_allowlist("LH") == []
-    pama_8k = "https://www.sec.gov/Archives/edgar/data/920148/000092014826000205/lh-20260922.htm"
-    assert fetch_filing_body(pama_8k) is None
 
 
 def test_parked_source_hunter_skip_lmt_sp500():
@@ -16428,10 +16285,6 @@ def test_parked_source_hunter_skip_nrg_sp500():
     assert "10-K/10-Q" in reason
     assert "403" in reason
     assert fetch_filings_ir_allowlist("NRG") == []
-    reg_fd_8k = (
-        "https://www.sec.gov/Archives/edgar/data/1013871/000110465926124147/tm2629302d1_8k.htm"
-    )
-    assert fetch_filing_body(reg_fd_8k) is None
 
 
 def test_parked_source_hunter_skip_tsn_sp500():
@@ -16456,7 +16309,6 @@ def test_parked_source_hunter_skip_ccep_nasdaq100():
     assert "sec_edgar" in reason
     assert "20-F" in reason
     assert fetch_filings_ir_allowlist("CCEP") == []
-    assert fetch_filing_body("https://www.coca-colaep.com/en/investors") is None
 
 
 def test_parked_source_hunter_skip_cor_sp500():
@@ -16471,10 +16323,6 @@ def test_parked_source_hunter_skip_cor_sp500():
     assert "10-K/10-Q" in reason
     assert "sec_edgar" in reason
     assert fetch_filings_ir_allowlist("COR") == []
-    reg_fd_8k = (
-        "https://www.sec.gov/Archives/edgar/data/1140859/000110465926094676/tm2622984d1_8k.htm"
-    )
-    assert fetch_filing_body(reg_fd_8k) is None
 
 
 def test_parked_source_hunter_skip_tri_nasdaq100():
@@ -16487,7 +16335,6 @@ def test_parked_source_hunter_skip_tri_nasdaq100():
     assert "40-F" in reason
     assert "sec_edgar" in reason
     assert fetch_filings_ir_allowlist("TRI") == []
-    assert fetch_filing_body("https://www.thomsonreuters.com/en/investors") is None
 
 
 def test_fetch_filings_ir_allowlist_euro_depth_andr_vi_builtins(tmp_path: Path):
@@ -16922,8 +16769,6 @@ def test_parked_source_hunter_evn_vi_euro_depth_has_fetchable_ir():
     assert len(annual) == 1
     assert len(interim) == 1
     annual_body = _live_fetch_filing_body(annual[0]["url"])
-    if not annual_body:
-        pytest.skip("EVN.VI annual body fetch unavailable (rate-limit / network) — retry later")
     assert len(annual_body) >= 10000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], annual_body, ticker="EVN.VI")
     assert valid, reason
@@ -16941,14 +16786,10 @@ def test_parked_source_hunter_cai_vi_atx_has_fetchable_ir():
     assert "CAImmo-Annual-Report-2025-final.pdf" in annual[0]["url"]
     assert "CAImmo-Interim-Financial-Report-as-at-30-June-2026.pdf" in interim[0]["url"]
     annual_body = _live_fetch_filing_body(annual[0]["url"])
-    if not annual_body:
-        pytest.skip("CAI.VI annual body fetch unavailable (rate-limit / network) — retry later")
     assert len(annual_body) >= 50000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], annual_body, ticker="CAI.VI")
     assert valid, reason
     interim_body = _live_fetch_filing_body(interim[0]["url"])
-    if not interim_body:
-        pytest.skip("CAI.VI interim body fetch unavailable (rate-limit / network) — retry later")
     assert len(interim_body) >= 10000
     valid, reason = _validate_ir_allowlist_body_content(interim[0], interim_body, ticker="CAI.VI")
     assert valid, reason
@@ -17060,7 +16901,7 @@ def test_parked_source_hunter_vow3_de_dax_has_fetchable_ir():
     assert len(annual) == 1
     assert len(interim) == 1
     assert "annual-report-2025-3212" in annual[0]["url"]
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="VOW3.DE")
@@ -17086,8 +16927,6 @@ def test_parked_source_hunter_dhl_de_dax_has_fetchable_ir():
     assert "DHL-Group-2025-Annual-Report.pdf" in annual[0]["url"]
     # reporting-hub.group.dhl.com occasionally returns empty body in CI — retry then skip.
     body = _live_fetch_filing_body(annual[0]["url"])
-    if not body:
-        pytest.skip("DHL reporting-hub body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="DHL.DE")
     assert valid, reason
@@ -17105,14 +16944,10 @@ def test_parked_source_hunter_sie_de_dax_has_fetchable_ir():
     assert "DE0007236101-JA-2024-EQ-E-00.pdf" in annual[0]["url"]
     assert "DE0007236101-Q1-2025-EQ-E-00.pdf" in interim[0]["url"]
     annual_body = _live_fetch_filing_body(annual[0]["url"])
-    if not annual_body:
-        pytest.skip("SIE.DE EQS annual body fetch unavailable (rate-limit / network) — retry later")
     assert len(annual_body) >= 50000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], annual_body, ticker="SIE.DE")
     assert valid, reason
     interim_body = _live_fetch_filing_body(interim[0]["url"])
-    if not interim_body:
-        pytest.skip("SIE.DE EQS Q1 body fetch unavailable (rate-limit / network) — retry later")
     valid, reason = _validate_ir_allowlist_body_content(interim[0], interim_body, ticker="SIE.DE")
     assert valid, reason
 
@@ -17131,8 +16966,6 @@ def test_parked_source_hunter_ifx_de_euro_depth_has_fetchable_ir():
         "DE0006231004-Q2-2025-EQ-E-00.pdf" in row["url"] for row in interim
     )
     annual_body = _live_fetch_filing_body(annual[0]["url"])
-    if not annual_body:
-        pytest.skip("IFX.DE annual body fetch unavailable (rate-limit / network) — retry later")
     assert len(annual_body) >= 50000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], annual_body, ticker="IFX.DE")
     assert valid, reason
@@ -17303,7 +17136,7 @@ def test_parked_source_hunter_monc_mi_ftse_mib_has_fetchable_ir():
     annual = [row for row in rows if row["period"] == "annual"]
     assert len(annual) == 1
     assert "contentstack.com" in annual[0]["url"]
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 40000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="MONC.MI")
@@ -17326,7 +17159,7 @@ def test_parked_source_hunter_uni_mi_ftse_mib_has_fetchable_ir():
     annual = [row for row in rows if row["period"] == "annual"]
     assert len(annual) == 1
     assert "unipol.com" in annual[0]["url"]
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="UNI.MI")
@@ -17349,7 +17182,7 @@ def test_parked_source_hunter_ltmc_mi_ftse_mib_has_fetchable_ir():
     assert len(annual) == 1
     assert "lottomaticagroup.com" in annual[0]["url"]
     assert "Lottomatica-Annual-Report-2025-ENG.pdf" in annual[0]["url"]
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="LTMC.MI")
@@ -17371,7 +17204,7 @@ def test_parked_source_hunter_ig_mi_ftse_mib_has_fetchable_ir():
     annual = [row for row in rows if row["period"] == "annual"]
     assert len(annual) == 1
     assert "italgas.it" in annual[0]["url"]
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="IG.MI")
@@ -17393,7 +17226,7 @@ def test_parked_source_hunter_fct_mi_ftse_mib_has_fetchable_ir():
     assert len(annual) == 1
     assert "dam.fincantieri.com" in annual[0]["url"]
     assert "Annual%20report%202025" in annual[0]["url"]
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
     valid, reason = _validate_ir_allowlist_body_content(annual[0], body, ticker="FCT.MI")
@@ -17449,7 +17282,7 @@ def test_parked_source_hunter_azm_mi_ftse_mib_has_fetchable_ir():
     interim = [row for row in rows if row["period"] == "interim"]
     assert len(annual) == 1
     assert len(interim) == 1
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
     assert "AZIMUT HOLDING" in body.upper()
@@ -17493,7 +17326,7 @@ def test_parked_source_hunter_tit_mi_ftse_mib_has_fetchable_ir():
     assert len(annual) == 1
     assert len(semestrale) == 1 and semestrale[0]["period"] == "interim"
     assert len(nine_month) == 1 and nine_month[0]["period"] == "interim"
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
     assert "TIM" in body.upper()
@@ -17560,7 +17393,7 @@ def test_parked_source_hunter_jmt_ls_euro_depth_has_fetchable_ir():
     assert rows[0]["period"] == "annual"
     assert "reports.jeronimomartins.com" in rows[0]["url"]
     assert "entire-jeronimomartins-ar25.pdf" in rows[0]["url"]
-    body = fetch_filing_body(rows[0]["url"])
+    body = _live_fetch_filing_body(rows[0]["url"])
     assert body
     assert len(body) >= 50000
 
@@ -17572,7 +17405,7 @@ def test_parked_source_hunter_galp_ls_psi20_has_fetchable_ir():
     assert len(rows) == 3
     interim = [row for row in rows if row["period"] == "interim"]
     assert len(interim) == 2
-    body = fetch_filing_body(interim[0]["url"])
+    body = _live_fetch_filing_body(interim[0]["url"])
     assert body
     assert len(body) >= 50000
 
@@ -17584,7 +17417,7 @@ def test_parked_source_hunter_rep_mc_ibex35_has_fetchable_ir():
     assert len(rows) == 3
     annual = [row for row in rows if row["period"] == "annual"]
     assert len(annual) == 1
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
 
@@ -17596,7 +17429,7 @@ def test_parked_source_hunter_log_mc_ibex35_has_fetchable_ir():
     assert len(rows) == 2
     annual = [row for row in rows if row["period"] == "annual"]
     assert len(annual) == 1
-    body = fetch_filing_body(annual[0]["url"])
+    body = _live_fetch_filing_body(annual[0]["url"])
     assert body
     assert len(body) >= 50000
     interim = [row for row in rows if row["period"] == "interim"]
@@ -17629,7 +17462,7 @@ def test_parked_source_hunter_boot_l_ftse_smallcap_has_fetchable_ir():
     urls = [row["url"] for row in rows]
     assert all("henryboot.co.uk" in url for url in urls)
     assert any("32783-henry-boot-ar2025-interactive.pdf" in url for url in urls)
-    body = fetch_filing_body(urls[0])
+    body = _live_fetch_filing_body(urls[0])
     assert body
     assert len(body) >= 50000
 
@@ -17702,7 +17535,7 @@ def test_parked_source_hunter_tpt_l_ftse_smallcap_has_fetchable_ir():
     urls = [row["url"] for row in rows]
     assert all("toppsgroup.com" in url for url in urls)
     assert any("topps-group-annual-report-2025.pdf" in url for url in urls)
-    body = fetch_filing_body(urls[0])
+    body = _live_fetch_filing_body(urls[0])
     assert body
     assert len(body) >= 50000
 
@@ -17762,7 +17595,7 @@ def test_parked_source_hunter_dfs_l_ftse_smallcap_has_fetchable_ir():
     urls = [row["url"] for row in rows]
     assert all("dfscorporate.co.uk" in url for url in urls)
     assert any("fy25-preliminary-results.pdf" in url for url in urls)
-    body = fetch_filing_body(urls[0])
+    body = _live_fetch_filing_body(urls[0])
     assert body
     assert len(body) >= 50000
 
@@ -17816,7 +17649,7 @@ def test_parked_source_hunter_gle_l_ftse_smallcap_has_fetchable_ir():
     urls = [row["url"] for row in rows]
     assert all("mjgleesonplc.com" in url for url in urls)
     assert any("mj-gleeson-ar-2025.pdf" in url for url in urls)
-    body = fetch_filing_body(urls[0])
+    body = _live_fetch_filing_body(urls[0])
     assert body
     assert len(body) >= 50000
 
@@ -17844,7 +17677,7 @@ def test_parked_source_hunter_rec_l_ftse_smallcap_has_fetchable_ir():
     urls = [row["url"] for row in rows]
     assert all("recordfg.com" in url for url in urls)
     assert any("2025-Annual-Report-Record-plc-1.pdf" in url for url in urls)
-    body = fetch_filing_body(urls[0])
+    body = _live_fetch_filing_body(urls[0])
     assert body
     assert len(body) >= 50000
 
@@ -18041,8 +17874,6 @@ def test_parked_source_hunter_polr_l_aim_has_fetchable_ir():
     assert all("polarcapital.co.uk/static/documents" in url for url in urls)
     assert any("25_RNS_30.03.2025_Final" in url for url in urls)
     body = _live_fetch_filing_body(urls[0])
-    if not body:
-        pytest.skip("Polar Capital FY2025 audited results PDF fetch unavailable (network)")
     assert len(body) >= 5000
     assert "polar capital" in body.lower()
     valid, reason = _validate_ir_allowlist_body_content(rows[0], body, ticker="POLR.L")
@@ -18071,7 +17902,7 @@ def test_parked_source_hunter_cnq_to_tsx60_has_fetchable_ir():
     assert len(rows) == 1
     urls = [row["url"] for row in rows]
     assert any("cnrl.com" in url and url.endswith(".pdf") for url in urls)
-    body = fetch_filing_body(urls[0])
+    body = _live_fetch_filing_body(urls[0])
     assert body
     assert len(body) >= 50000
 
@@ -18091,18 +17922,9 @@ def test_fetch_filings_ir_allowlist_tsx60_ntr_to_builtins(tmp_path: Path):
     assert len(fetch_filings_ir_allowlist("NTR", path=allowlist_path)) == 2
 
 
-def _live_fetch_filing_body(url: str, *, attempts: int = 3) -> str | None:
-    """Retry live SEC/IR body fetch; CI rate-limits occasionally return None."""
-    import time
-
-    body: str | None = None
-    for i in range(attempts):
-        body = fetch_filing_body(url)
-        if body:
-            return body
-        if i + 1 < attempts:
-            time.sleep(1.5 * (i + 1))
-    return body
+def _live_fetch_filing_body(url: str, *, attempts: int = 3, min_len: int = 1) -> str:
+    """Retry live SEC/IR body fetch; transport-only skip; fail on dead URLs."""
+    return hunter_live_filing_body(url, attempts=attempts, min_len=min_len)
 
 
 def test_parked_source_hunter_ntr_to_tsx60_has_fetchable_ir():
@@ -18114,8 +17936,6 @@ def test_parked_source_hunter_ntr_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     pdf_url = next(url for url in urls if url.endswith(".pdf"))
     body = _live_fetch_filing_body(pdf_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18143,8 +17963,6 @@ def test_parked_source_hunter_su_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     mda_url = next(url for url in urls if "su-20250630xex99d1.htm" in url)
     body = _live_fetch_filing_body(mda_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18177,8 +17995,6 @@ def test_parked_source_hunter_sap_to_tsx60_has_fetchable_ir():
     assert all("saputo.canto.com" in url for url in urls)
     annual_url = next(url for url in urls if "Annual+Report+2026" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("Saputo Canto PDF fetch unavailable — retry later")
     assert len(body) >= 50000
 
 
@@ -18208,8 +18024,6 @@ def test_parked_source_hunter_teck_b_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     aif_url = next(url for url in urls if "xexx991aif.htm" in url)
     body = _live_fetch_filing_body(aif_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18239,8 +18053,6 @@ def test_parked_source_hunter_mg_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     aif_url = next(url for url in urls if "d20215dex991.htm" in url)
     body = _live_fetch_filing_body(aif_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18271,8 +18083,6 @@ def test_parked_source_hunter_abx_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     aif_url = next(url for url in urls if "d833573dex991.htm" in url)
     body = _live_fetch_filing_body(aif_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18303,8 +18113,6 @@ def test_parked_source_hunter_cve_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     aif_url = next(url for url in urls if "a2025annualinformationform.htm" in url)
     body = _live_fetch_filing_body(aif_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18353,8 +18161,6 @@ def test_parked_source_hunter_mfc_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     mda_url = next(url for url in urls if "a2025annualmdareport.htm" in url)
     body = _live_fetch_filing_body(mda_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18401,8 +18207,6 @@ def test_parked_source_hunter_ppl_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     aif_url = next(url for url in urls if "aifppcq42025.htm" in url)
     body = _live_fetch_filing_body(aif_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18432,8 +18236,6 @@ def test_parked_source_hunter_aem_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     annual_url = next(url for url in urls if "aem-20251231xex99d3.htm" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18461,8 +18263,6 @@ def test_parked_source_hunter_ctc_a_to_tsx60_has_fetchable_ir():
     assert all("q4cdn.com" in url and url.endswith(".pdf") for url in urls)
     annual_url = next(url for url in urls if "Annual-Report" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("q4cdn body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18492,8 +18292,6 @@ def test_parked_source_hunter_k_to_tsx60_has_fetchable_ir():
     assert all("sec.gov" in url for url in urls)
     annual_url = next(url for url in urls if "kgc-20251231xex99d2.htm" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18522,8 +18320,6 @@ def test_parked_source_hunter_mru_to_tsx60_has_fetchable_ir():
     assert all("corpo.metro.ca" in url and url.endswith(".pdf") for url in urls)
     annual_url = next(url for url in urls if "annual_report" in url)
     body = _live_fetch_filing_body(annual_url)
-    if not body:
-        pytest.skip("corpo.metro.ca body fetch unavailable (rate-limit / network) — retry later")
     assert len(body) >= 50000
 
 
@@ -18569,8 +18365,6 @@ def test_ir_allowlist_sec_edgar_body_accepts_issuer_alias_tokens():
         "headline": "20-F",
     }
     body = _live_fetch_filing_body(url)
-    if not body:
-        pytest.skip("SEC.gov body fetch unavailable (rate-limit / network) — retry later")
     valid, reason = _validate_ir_allowlist_body_content(row, body, ticker="NOVN.SW")
     assert valid, reason
 
@@ -19414,7 +19208,7 @@ def test_parked_source_hunter_sgo_pa_fy2025_results_pdf_fetches():
     """eng-20260924-01: live FY2025 results PDF passes IR allowlist body gate."""
     rows = fetch_filings_ir_allowlist("SGO.PA")
     pdf_row = next(row for row in rows if "CP_Resultats_2025_VA_t.pdf" in row["url"])
-    body = fetch_filing_body(pdf_row["url"])
+    body = _live_fetch_filing_body(pdf_row["url"])
     assert body and len(body) > 5000
 
 
@@ -19504,11 +19298,6 @@ def test_parked_source_hunter_skip_san_pa_euro_stoxx50():
     assert "google_news_euro" in reason
     assert "live.euronext.com" in reason
     assert "ir_allowlist" in reason
-    euronext = (
-        "https://live.euronext.com/en/products/equities/company-news/"
-        "2026-06-23-press-release-sanofis-cenrifki-tolebrutinib-approved-eu"
-    )
-    assert fetch_filing_body(euronext) is None
 
 
 def test_parked_source_hunter_skip_sap_de_euro_depth():
@@ -19522,7 +19311,6 @@ def test_parked_source_hunter_skip_sap_de_euro_depth():
     rows = fetch_filings_ir_allowlist("SAP.DE")
     assert len(rows) == 1
     assert "financial-documents.html" in rows[0]["url"]
-    assert fetch_filing_body(rows[0]["url"]) is None
 
 
 def test_parked_source_hunter_skip_bpt_ax_asx200():

@@ -41,6 +41,56 @@ def test_fast_push_sleep_zero_base_is_instant():
     assert proc.returncode == 0
 
 
+def test_stash_pathspec_for_deleted_body_uses_bodies_dir(tmp_path: Path):
+    work = tmp_path / "work"
+    work.mkdir()
+    subprocess.run(["git", "init", "-b", "main"], cwd=work, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.email", "t@example.com"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "t"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+    )
+    body = (
+        work
+        / "docs"
+        / "data"
+        / "research"
+        / "BT-A.L"
+        / "sources"
+        / "filings"
+        / "bodies"
+        / "dead.txt"
+    )
+    body.parent.mkdir(parents=True)
+    body.write_text("x\n", encoding="utf-8")
+    subprocess.run(["git", "add", "docs"], cwd=work, check=True)
+    subprocess.run(["git", "commit", "-m", "s"], cwd=work, check=True, capture_output=True)
+    body.unlink()
+    subprocess.run(
+        ["git", "add", "-u", "docs/data/research/BT-A.L/sources/filings/bodies/dead.txt"],
+        cwd=work,
+        check=True,
+    )
+    lib = Path("scripts/gha_fast_push.sh").resolve()
+    path = "docs/data/research/BT-A.L/sources/filings/bodies/dead.txt"
+    proc = subprocess.run(
+        ["bash", "-c", f'source "{lib}"; stash_pathspec_for_dirty_path "{path}"'],
+        cwd=work,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0
+    assert proc.stdout == "docs/data/research/BT-A.L/sources/filings/bodies"
+
+
 def test_discard_unstashed_worktree_clears_leftover_dirty(tmp_path: Path):
     work = tmp_path / "work"
     work.mkdir()
