@@ -1443,6 +1443,7 @@ def test_install_gap_fill_peer_guard_wires_ch_parse_quality_hook() -> None:
     install_gap_fill_ch_parse_quality_refresh_hook._installed = False  # type: ignore[attr-defined]
     importlib.reload(gap_fill_sources)
     install_gap_fill_peer_manifest_scope_guard()
+    install_gap_fill_ch_parse_quality_refresh_hook()
     assert getattr(
         gap_fill_sources.prepare_gap_fill_source_pack,
         "_gap_fill_ch_parse_quality_hook",

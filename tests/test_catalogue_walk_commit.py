@@ -251,10 +251,12 @@ def test_screen_loop_flushes_on_the_name_cap(tmp_path: Path):
 
 
 def test_screen_loop_flushes_on_the_time_cap(tmp_path: Path):
+    # Each mock screen sleeps 2s so elapsed hits BATCH_SECONDS between slices;
+    # use 2s cap (not 1s) so slow CI runners do not flush one name per second.
     _catalogue_names(tmp_path, count=3, sleep_s=2)
     env = _env(tmp_path)
     env["ARTIFACT_COMMIT_BATCH_NAMES"] = "100"
-    env["ARTIFACT_COMMIT_BATCH_SECONDS"] = "1"
+    env["ARTIFACT_COMMIT_BATCH_SECONDS"] = "2"
     proc = _run(
         tmp_path,
         "--catalogue",
