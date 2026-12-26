@@ -1606,16 +1606,15 @@ def install_gap_fill_ch_parse_quality_refresh_hook() -> None:
     Finding family ``e18a564f8c5d2b8c`` (Engineering agent sync failures): keep data-lane
     gap-fill hooks complete when the engineering queue redispatches ingest tasks.
     """
-    if getattr(install_gap_fill_ch_parse_quality_refresh_hook, "_installed", False):
-        return
-    install_gap_fill_ch_parse_quality_refresh_hook._installed = True  # type: ignore[attr-defined]
-
     from value_investor.engineering_sync import enrich_gap_fill_ch_refetch_parse_quality
     from value_investor.research import gap_fill_sources
 
-    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
-    if getattr(original_prepare, "_gap_fill_ch_parse_quality_hook", False):
+    prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(prepare, "_gap_fill_ch_parse_quality_hook", False):
+        install_gap_fill_ch_parse_quality_refresh_hook._installed = True  # type: ignore[attr-defined]
         return
+
+    original_prepare = prepare
 
     def _prepare_with_ch_parse_quality(**kwargs: Any) -> dict[str, Any]:
         payload = original_prepare(**kwargs)
@@ -1627,3 +1626,4 @@ def install_gap_fill_ch_parse_quality_refresh_hook() -> None:
 
     _prepare_with_ch_parse_quality._gap_fill_ch_parse_quality_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_ch_parse_quality
+    install_gap_fill_ch_parse_quality_refresh_hook._installed = True  # type: ignore[attr-defined]

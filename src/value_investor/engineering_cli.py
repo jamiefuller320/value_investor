@@ -1470,14 +1470,14 @@ def _cmd_hunter_fix_eligible(args: argparse.Namespace) -> int:
             _print_json(payload)
         else:
             print("hunter-fix-eligible: no (unknown task)")
-        return 0
+        return 1
     if not is_parked_source_hunter_task(task):
         payload = {"eligible": False, "reason": "not a hunter task"}
         if args.json:
             _print_json(payload)
         else:
             print("hunter-fix-eligible: no (not hunter task)")
-        return 0
+        return 1
 
     base_ref = str(args.base_ref or "origin/main")
     head_ref = str(args.head_ref or "HEAD")

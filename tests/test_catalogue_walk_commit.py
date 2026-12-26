@@ -22,6 +22,29 @@ def _bin(tmp_path: Path, body: str) -> Path:
     return path
 
 
+def _install_fake_epoch_clock(
+    env: dict[str, str], tmp_path: Path, *, start: int = 1_000_000
+) -> None:
+    """Deterministic unix clock for ingest_hunt_commit batching (``date +%s``)."""
+    epoch_file = tmp_path / "fake_epoch"
+    epoch_file.write_text(str(start), encoding="utf-8")
+    env["FAKE_EPOCH"] = str(epoch_file)
+    env["JOB_START_EPOCH"] = str(start)
+    date_bin = tmp_path / "bin" / "date"
+    date_bin.parent.mkdir(parents=True, exist_ok=True)
+    date_bin.write_text(
+        """#!/bin/bash
+if [ "${1:-}" = "+%s" ]; then
+  cat "$FAKE_EPOCH"
+  exit 0
+fi
+exec /bin/date "$@"
+""",
+        encoding="utf-8",
+    )
+    date_bin.chmod(date_bin.stat().st_mode | stat.S_IEXEC)
+
+
 def _env(tmp_path: Path) -> dict[str, str]:
     calls = tmp_path / "calls"
     pushes = tmp_path / "pushes"
@@ -185,6 +208,7 @@ printf '%s\\n' '{"action":"ran","t212_ticker":"AAA_US_EQ"}' > "$json"
 
 
 def _catalogue_names(tmp_path: Path, *, count: int, sleep_s: float = 0) -> None:
+    sleep_inc = int(sleep_s) if sleep_s else 0
     body = f"""#!/bin/bash
 printf '%s\\n' "$*" >> "$CALLS"
 n=$(wc -l < "$CALLS" | tr -d ' ')
@@ -196,6 +220,9 @@ for arg in "$@"; do
 done
 if [ "$n" -le {int(count)} ]; then
   sleep {sleep_s}
+  if [ -n "${{FAKE_EPOCH:-}}" ] && [ -f "$FAKE_EPOCH" ]; then
+    echo $(( $(cat "$FAKE_EPOCH") + {sleep_inc} )) > "$FAKE_EPOCH"
+  fi
   printf '{{"action":"ran","t212_ticker":"N%s_US_EQ"}}\\n' "$n" > "$json"
 else
   printf '%s\\n' '{{"action":"idle","reason":"done"}}' > "$json"
@@ -253,6 +280,7 @@ def test_screen_loop_flushes_on_the_name_cap(tmp_path: Path):
 def test_screen_loop_flushes_on_the_time_cap(tmp_path: Path):
     _catalogue_names(tmp_path, count=3, sleep_s=2)
     env = _env(tmp_path)
+    _install_fake_epoch_clock(env, tmp_path)
     env["ARTIFACT_COMMIT_BATCH_NAMES"] = "100"
     env["ARTIFACT_COMMIT_BATCH_SECONDS"] = "1"
     proc = _run(

@@ -22,7 +22,7 @@ from value_investor.ops_finding_lanes import (
 )
 from value_investor.ops_monitor import OpsFinding, _overall_status, collect_ops_findings
 
-# 2026-12-25 classification report: expected lane for each warn/fail title snapshot.
+# Committed ops_status snapshot: expected lane for each warn/fail title (refresh when titles change).
 REPORT_WARN_FAIL_LANES: dict[str, str] = {
     "CI pytest shard load imbalanced": LANE_OPS_WARNING,
     "Committed dashboard data invariants failed": LANE_OPS_WARNING,
@@ -49,6 +49,11 @@ REPORT_WARN_FAIL_LANES: dict[str, str] = {
     "Deferred idea triggers met": LANE_STRATEGY_FINDING,
     "Deferred idea triggers name frozen books": LANE_STRATEGY_FINDING,
     "Recent workflow failure: CI main nightly": LANE_OPS_WARNING,
+    "Recent workflow failure: FTSE Ingest Loop": LANE_OPS_WARNING,
+    "Recent workflow failure: FTSE Ops Monitor": LANE_OPS_WARNING,
+    "Recent workflow failure: Universe filing archive pack": LANE_OPS_WARNING,
+    "Workflow overdue: CI committed data invariants": LANE_OPS_WARNING,
+    "Workflow overdue: CI main nightly": LANE_OPS_WARNING,
     "Parked engineering tasks need manual review": LANE_OPS_WARNING,
     "Overnight auto-review": LANE_OPS_WARNING,
 }
