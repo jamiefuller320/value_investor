@@ -81,7 +81,8 @@ class ProbeReport:
         chronic_transport = [
             r
             for r in self.rows
-            if r.failure_class == FailureClass.TRANSPORT and r.transport_streak_days >= TRANSPORT_STREAK_WARN_DAYS
+            if r.failure_class == FailureClass.TRANSPORT
+            and r.transport_streak_days >= TRANSPORT_STREAK_WARN_DAYS
         ]
         return {
             "schema_version": SCHEMA_VERSION,
@@ -296,7 +297,9 @@ def build_probe_ticker_order(
 ) -> tuple[list[str], int]:
     priority = priority_probe_tickers(data_dir=data_dir, repo_root=repo_root)
     cursor = int((store_payload or {}).get("rotation_cursor") or 0)
-    rotated, next_cursor = rotating_allowlist_tickers(priority=priority, cursor=cursor, limit=rotate_limit)
+    rotated, next_cursor = rotating_allowlist_tickers(
+        priority=priority, cursor=cursor, limit=rotate_limit
+    )
     return priority + rotated, next_cursor
 
 
@@ -446,7 +449,11 @@ def probe_one_url(
     )
     if failure == FailureClass.TRANSPORT:
         return probe
-    if not ok and failure in {FailureClass.URL_GONE, FailureClass.HOST_BLOCK, FailureClass.VALIDATION}:
+    if not ok and failure in {
+        FailureClass.URL_GONE,
+        FailureClass.HOST_BLOCK,
+        FailureClass.VALIDATION,
+    }:
         for alt in alternate_candidates_for_row(
             ticker=ticker,
             url=url,
@@ -577,7 +584,8 @@ def ops_finding_summary(report: ProbeReport) -> tuple[str, bool]:
     chronic = [
         r
         for r in report.rows
-        if r.failure_class == FailureClass.TRANSPORT and r.transport_streak_days >= TRANSPORT_STREAK_WARN_DAYS
+        if r.failure_class == FailureClass.TRANSPORT
+        and r.transport_streak_days >= TRANSPORT_STREAK_WARN_DAYS
     ]
     if not bad and not chronic:
         return "", False
@@ -586,18 +594,14 @@ def ops_finding_summary(report: ProbeReport) -> tuple[str, bool]:
     for row in bad:
         by_host.setdefault(row.host or "unknown", []).append(row.ticker)
     host_lines = [
-        f"{host}: {', '.join(sorted(set(tickers)))}"
-        for host, tickers in sorted(by_host.items())
+        f"{host}: {', '.join(sorted(set(tickers)))}" for host, tickers in sorted(by_host.items())
     ]
     class_counts: dict[str, int] = {}
     for row in bad:
         key = row.failure_class.value if row.failure_class else "unknown"
         class_counts[key] = class_counts.get(key, 0) + 1
     class_line = ", ".join(f"{k}={v}" for k, v in sorted(class_counts.items()))
-    swaps = [
-        f"{r.ticker} {r.url} → {r.alternate_url} ({r.heal_action})"
-        for r in healable[:8]
-    ]
+    swaps = [f"{r.ticker} {r.url} → {r.alternate_url} ({r.heal_action})" for r in healable[:8]]
     transport_line = ""
     if chronic:
         transport_line = " chronic transport (≥3d): " + "; ".join(
@@ -728,7 +732,8 @@ def check_source_allowlist_reachability(
     chronic = [
         r
         for r in report.rows
-        if r.failure_class == FailureClass.TRANSPORT and r.transport_streak_days >= TRANSPORT_STREAK_WARN_DAYS
+        if r.failure_class == FailureClass.TRANSPORT
+        and r.transport_streak_days >= TRANSPORT_STREAK_WARN_DAYS
     ]
     if not bad and not chronic:
         return [], report

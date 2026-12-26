@@ -6440,7 +6440,9 @@ def apply_auto_fixes(
         filings_path = default_filings_path()
         filings_text = filings_path.read_text(encoding="utf-8") if filings_path.exists() else ""
         healable = [r for r in report.rows if r.healable and r.alternate_url]
-        if healable and all(repair_landed_in_filings(r, filings_text=filings_text) for r in healable):
+        if healable and all(
+            repair_landed_in_filings(r, filings_text=filings_text) for r in healable
+        ):
             detail = "; ".join(
                 f"{r.ticker}: landed {r.heal_action} {r.alternate_url}" for r in healable[:6]
             )

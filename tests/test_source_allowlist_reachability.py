@@ -33,15 +33,14 @@ def test_classify_host_block_and_transport() -> None:
     assert classify_live_fetch_failure(url="https://x/y", ok=False, reason="HTTP 403") == (
         FailureClass.HOST_BLOCK
     )
-    assert classify_live_fetch_failure(
-        url="https://x/y", ok=False, reason="TimeoutError"
-    ) == FailureClass.TRANSPORT
+    assert (
+        classify_live_fetch_failure(url="https://x/y", ok=False, reason="TimeoutError")
+        == FailureClass.TRANSPORT
+    )
 
 
 def test_sgx_mirror_candidate_rewrites_host() -> None:
-    url = (
-        "https://links.sgx.com/1.0.0/corporate-announcements/AB/839235_Annual.pdf"
-    )
+    url = "https://links.sgx.com/1.0.0/corporate-announcements/AB/839235_Annual.pdf"
     assert "listedcompany.com" in (sgx_mirror_candidate(url) or "")
 
 
@@ -76,7 +75,9 @@ def test_priority_probe_tickers_uses_strategy_paths(monkeypatch: pytest.MonkeyPa
 
     monkeypatch.setattr(
         "value_investor.research.filings.fetch_filings_ir_allowlist",
-        lambda ticker, path=None: [{"url": "https://example.com/x.pdf"}] if allowlist(ticker) else [],
+        lambda ticker, path=None: (
+            [{"url": "https://example.com/x.pdf"}] if allowlist(ticker) else []
+        ),
     )
     tickers = priority_probe_tickers(repo_root=Path("."))
     assert tickers[:2] == ["HOLD.SI", "SIG.L"]
@@ -334,4 +335,3 @@ def test_report_round_trip_store(tmp_path: Path) -> None:
     write_probe_store(report, path)
     loaded = report_from_store(json.loads(path.read_text(encoding="utf-8")))
     assert loaded.rows[0].healable and loaded.rows[0].alternate_url == "https://new/x.pdf"
-
