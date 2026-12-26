@@ -16,6 +16,7 @@ from value_investor.ops_finding_lanes import (
     OPS_FINDING_LANE_REGISTRY,
     apply_lane_to_finding,
     finalize_ops_findings,
+    github_actions_job_should_fail,
     resolve_lane,
     rollup_closes_short_findings,
 )
@@ -55,7 +56,6 @@ REPORT_WARN_FAIL_LANES: dict[str, str] = {
     "Workflow overdue: CI main nightly": LANE_OPS_WARNING,
     "Parked engineering tasks need manual review": LANE_OPS_WARNING,
     "Overnight auto-review": LANE_OPS_WARNING,
-    "Strategy book closes stale": LANE_OPS_WARNING,
 }
 
 
@@ -140,6 +140,35 @@ def test_rollup_closes_short_merges_per_market_rows() -> None:
     all_fixed = rollup_closes_short_findings([row("aim", fixed=True), row("dax", fixed=True)])
     short2 = [r for r in all_fixed if r.title == CLOSES_SHORT_TITLE]
     assert short2[0].fixed is True
+
+
+def test_github_actions_job_should_fail_ops_warning_only() -> None:
+    findings = [
+        OpsFinding(
+            severity="warn",
+            category="ops",
+            title="Data self-heal needs a human",
+            summary="human",
+            lane=LANE_OPS_WARNING,
+        ),
+        OpsFinding(
+            severity="fail",
+            category="paper",
+            title="Longer holds beat live exit buffer in replay",
+            summary="observe",
+            lane=LANE_STRATEGY_FINDING,
+        ),
+    ]
+    assert github_actions_job_should_fail(findings) is False
+
+    findings[0] = OpsFinding(
+        severity="fail",
+        category="workflows",
+        title="Recent workflow failure: FTSE Ops Monitor",
+        summary="run failed",
+        lane=LANE_OPS_WARNING,
+    )
+    assert github_actions_job_should_fail([findings[0]]) is True
 
 
 def test_overall_status_ignores_strategy_lane_warns() -> None:
