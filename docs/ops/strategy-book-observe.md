@@ -91,12 +91,36 @@ tier does not belong on a 7–10 minute job that then sends mail.
 17:45 UTC is after the London and continental closes (16:30 UTC in winter,
 15:30 UTC in summer). 21:30 UTC is after New York 16:00 in both EST (21:00 UTC)
 and EDT (20:00 UTC). Hong Kong 16:00 is 08:00 UTC, so that session is already
-closed at both slots. The per-run cap is 500 names, with a one-second pause between market
-batches. Those caps are ops limits, not registration thresholds. The cap serves
+closed at both slots. The per-run cap is **1000 names** (`NAMES_PER_RUN` in
+`strategy_book_prices.py`), with a one-second pause between market batches.
+Those caps are ops limits, not registration thresholds. The cap serves
 open-episode and immature held-primary due names first, then (when the sector
 headwind gate store reports a price-chart coverage gap) up to 64 names reserved
 for sector-pool refill, then the buy-tier backlog; sector-pool takes spend the
 remainder. Holdings are not cut to fund that reserve.
+
+Two weekday workflow dispatches already run close refresh inside
+`strategy-book-forward.yml` (17:45 and 21:30 UTC). A third prices-only cron
+was not added: measured fetch time leaves room to raise the cap instead.
+
+### Close-refresh throughput (weekday GHA, Dec 2025)
+
+| Metric | Value |
+| --- | --- |
+| `forward` job timeout | 135 minutes (`strategy-book-forward.yml`) |
+| `prices` job timeout (dispatch prices-only) | 45 minutes |
+| Close-step duration at cap 500 | ~2.0–4.0 minutes (six recent weekday runs) |
+| Wall time per name at cap 500 | ~0.36 s/name (mean of those runs) |
+| yfinance HTTP 429 / rate-limit errors | None observed in those run logs |
+| Projected duration at cap 1000 | ~6–7 minutes (~2× the 500-name runs) |
+
+**Cap choice (1000):** Dry-run planning on the current tree (~467 episode due,
+~67 buy-tier backlog, ~1200 sector-pool due) needs one slot to cover session
+due (~534) plus sector-pool progress. At 1000 with episode → 64 reserve → buy
+→ sector ordering, one slot can clear session due and fetch on the order of
+~400 sector-pool charts; two weekday slots therefore work through the sector
+backlog in a few days without exceeding ~2× of the historical close-step
+duration or adding another workflow.
 
 ## Close refresh
 
