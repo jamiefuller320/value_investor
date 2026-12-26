@@ -22,7 +22,9 @@ def _bin(tmp_path: Path, body: str) -> Path:
     return path
 
 
-def _install_fake_epoch_clock(env: dict[str, str], tmp_path: Path, *, start: int = 1_000_000) -> None:
+def _install_fake_epoch_clock(
+    env: dict[str, str], tmp_path: Path, *, start: int = 1_000_000
+) -> None:
     """Deterministic unix clock for ingest_hunt_commit batching (``date +%s``)."""
     epoch_file = tmp_path / "fake_epoch"
     epoch_file.write_text(str(start), encoding="utf-8")
