@@ -22,6 +22,7 @@ Artifacts:
 from __future__ import annotations
 
 import csv
+import os
 import time
 import uuid
 from collections.abc import Iterator
@@ -77,6 +78,19 @@ DEFAULT_DOMINANT_STAGE_SHARE = 0.6
 # Reserve time under the GHA pack step (24m) for in-flight HTTP, hydrate scans,
 # artifact write, and the post-pack summary script after assemble stops.
 ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS = 180.0
+# Under the 40m job, persist (aws s3 sync, up to 15m) and the owned-json commit
+# step (10m) run after the pack step — run 51963570399 timed out on commit when
+# assemble used the full nominal wall clock.
+ARCHIVE_PACK_JOB_TAIL_HEADROOM_SECONDS = 420.0
+# Minimum wall-clock reserve under ARCHIVE_PACK_WALL_CLOCK_SECONDS on GHA apply.
+ARCHIVE_PACK_GHA_MIN_RESERVED_SECONDS = 600.0
+
+
+def _pack_wall_clock_headroom_seconds(*, dry_run: bool = False) -> float:
+    headroom = float(ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS)
+    if not dry_run and os.environ.get("GITHUB_ACTIONS") == "true":
+        headroom += float(ARCHIVE_PACK_JOB_TAIL_HEADROOM_SECONDS)
+    return headroom
 
 
 def resolve_pack_assemble_wall_clock_seconds(
@@ -92,7 +106,7 @@ def resolve_pack_assemble_wall_clock_seconds(
         if dry_run:
             return None
         raw = float(DEFAULT_ARCHIVE_PACK_WALL_CLOCK_SECONDS)
-    return max(60.0, raw - ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS)
+    return max(60.0, raw - _pack_wall_clock_headroom_seconds(dry_run=dry_run))
 
 
 def select_archive_tickers_respecting_deadline(
@@ -1198,6 +1212,8 @@ def run_universe_filing_archive_pack(
 
 __all__ = [
     "ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS",
+    "ARCHIVE_PACK_GHA_MIN_RESERVED_SECONDS",
+    "ARCHIVE_PACK_JOB_TAIL_HEADROOM_SECONDS",
     "DEFAULT_BOTTLENECK_PATH",
     "DEFAULT_DOMINANT_STAGE_SHARE",
     "DEFAULT_LOOKBACK_WEEKS",
