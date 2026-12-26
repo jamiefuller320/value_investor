@@ -16953,31 +16953,22 @@ def test_parked_source_hunter_sie_de_dax_has_fetchable_ir():
 
 
 def test_parked_source_hunter_ifx_de_euro_depth_has_fetchable_ir():
-    """eng-20261201-01: IFX.DE FY2025 annual + H1 statutory PDFs fetch and validate."""
+    """eng-20261201-01: IFX.DE FY2025 annual + EQS half-year statutory PDF (text extracts)."""
     assert "IFX.DE" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("IFX.DE")
-    assert len(rows) == 3
+    assert len(rows) == 2
     annual = [row for row in rows if row["period"] == "annual"]
     interim = [row for row in rows if row["period"] == "interim"]
     assert len(annual) == 1
-    assert len(interim) == 2
+    assert len(interim) == 1
     assert "2025-annual-report-v01-00-en.pdf" in annual[0]["url"]
-    assert "DE0006231004-Q2-2025-EQ-E-00.pdf" in interim[0]["url"] or any(
-        "DE0006231004-Q2-2025-EQ-E-00.pdf" in row["url"] for row in interim
-    )
-    annual_body = _live_fetch_filing_body(annual[0]["url"])
-    assert len(annual_body) >= 50000
+    assert "DE0006231004-Q2-2025-EQ-E-00.pdf" in interim[0]["url"]
+    annual_body = _live_fetch_filing_body(annual[0]["url"], min_len=50000)
     valid, reason = _validate_ir_allowlist_body_content(annual[0], annual_body, ticker="IFX.DE")
     assert valid, reason
-    for row in interim:
-        body = _live_fetch_filing_body(row["url"])
-        if not body:
-            pytest.skip(
-                "IFX.DE interim body fetch unavailable (rate-limit / network) — retry later"
-            )
-        assert len(body) >= 20000
-        valid, reason = _validate_ir_allowlist_body_content(row, body, ticker="IFX.DE")
-        assert valid, reason
+    interim_body = _live_fetch_filing_body(interim[0]["url"], min_len=20000)
+    valid, reason = _validate_ir_allowlist_body_content(interim[0], interim_body, ticker="IFX.DE")
+    assert valid, reason
 
 
 @patch("value_investor.research.filings.fetch_filing_body")
@@ -17006,9 +16997,9 @@ def test_refetch_euro_filings_primary_bodies_ifx_de_merges_allowlist(mock_fetch,
         max_bodies=5,
     )
     payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
-    assert int(result["with_body_after"]) >= 3
-    assert int(payload["summary"]["with_body"]) >= 3
-    assert int(result["ir_allowlist"]["allowlist_count"]) == 3
+    assert int(result["with_body_after"]) >= 2
+    assert int(payload["summary"]["with_body"]) >= 2
+    assert int(result["ir_allowlist"]["allowlist_count"]) == 2
 
 
 @patch("value_investor.research.filings.fetch_filing_body")
@@ -17053,11 +17044,11 @@ def test_refetch_ir_allowlist_ifx_de_thin_pack_merges_h1_rows_eng_20261203_02(
         max_bodies=5,
     )
     payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
-    assert int(result["merge"]["added"]) >= 2
-    assert int(result["attempted"]) >= 2
-    assert int(result["fetched"]) >= 2
-    assert int(payload["summary"]["with_body"]) >= 3
-    assert int(payload["summary"]["interim"]) >= 2
+    assert int(result["merge"]["added"]) >= 1
+    assert int(result["attempted"]) >= 1
+    assert int(result["fetched"]) >= 1
+    assert int(payload["summary"]["with_body"]) >= 2
+    assert int(payload["summary"]["interim"]) >= 1
 
 
 def test_parked_source_hunter_bnr_de_dax_has_fetchable_ir_eng_20261113_04():

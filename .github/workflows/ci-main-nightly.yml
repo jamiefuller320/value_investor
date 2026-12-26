@@ -73,14 +73,17 @@ jobs:
           pytest -q --durations=0 $FILES 2>&1 | tee "${RUNNER_TEMP}/pytest-durations.log"
 
       - name: Upload pytest durations log
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pytest-durations-${{ matrix.shard }}
           path: ${{ runner.temp }}/pytest-durations.log
           retention-days: 7
+          if-no-files-found: ignore
 
   refresh-ci-pytest-durations:
     needs: test
+    if: ${{ always() && needs.test.result != 'skipped' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
