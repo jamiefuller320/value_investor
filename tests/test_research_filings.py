@@ -10781,15 +10781,16 @@ def test_fetch_filings_ir_allowlist_sti_bs6_si_builtins_eng_20261013_01(tmp_path
     allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
 
     rows = fetch_filings_ir_allowlist("BS6.SI", path=allowlist_path)
-    assert len(rows) == 3
+    assert len(rows) == 5
     assert all(row["source"] == "ir_allowlist" for row in rows)
-    assert sum(1 for row in rows if row["period"] == "annual") == 2
+    assert sum(1 for row in rows if row["period"] == "annual") == 4
     assert sum(1 for row in rows if row["period"] == "interim") == 1
     urls = [row["url"] for row in rows]
     assert any("Annual%20Report%20FY2024.pdf" in url for url in urls)
     assert any("Annual%20Report%20FY2025.pdf" in url for url in urls)
     assert any("1H2025_results" in url for url in urls)
-    assert all("links.sgx.com" in url for url in urls)
+    assert sum("links.sgx.com" in url for url in urls) == 3
+    assert sum("yzjship.com" in url for url in urls) == 2
 
 
 def test_merge_ir_allowlist_filings_bootstraps_empty_bs6_si_index(tmp_path: Path):
@@ -10805,22 +10806,27 @@ def test_merge_ir_allowlist_filings_bootstraps_empty_bs6_si_index(tmp_path: Path
 
     meta = merge_ir_allowlist_filings("BS6.SI", filings_dir)
     assert meta["added"] >= 1
-    assert meta["total_allowlist"] == 3
+    assert meta["total_allowlist"] == 5
 
     payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
-    assert int(payload["summary"]["total"]) == 3
+    assert int(payload["summary"]["total"]) == 5
     assert "ir_allowlist" in payload["sources_used"]
 
 
 def test_parked_source_hunter_bs6_si_sti_has_fetchable_ir():
-    """eng-20261013-01: BS6.SI has live-fetchable SGX statutory PDF filings."""
+    """eng-20261013-01 / L765: BS6.SI statutory PDFs fetchable (SGX or yzjship issuer mirror)."""
     assert "BS6.SI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("BS6.SI")
-    assert len(rows) == 3
+    assert len(rows) == 5
     urls = [row["url"] for row in rows]
-    assert all("links.sgx.com" in url for url in urls)
-    annual_url = next(url for url in urls if "Annual%20Report%20FY2025.pdf" in url)
-    body = _live_fetch_filing_body(annual_url)
+    assert sum("links.sgx.com" in url for url in urls) == 3
+    assert sum("yzjship.com" in url for url in urls) == 2
+    annual_candidates = [
+        url
+        for url in urls
+        if "Annual%20Report%20FY2025.pdf" in url or "ANNUALREPORT2025" in url
+    ]
+    body = _live_fetch_filing_body(annual_candidates[0])
     assert len(body) >= 50000
 
 
@@ -10830,15 +10836,16 @@ def test_fetch_filings_ir_allowlist_sti_y92_si_builtins_eng_20261013_09(tmp_path
     allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
 
     rows = fetch_filings_ir_allowlist("Y92.SI", path=allowlist_path)
-    assert len(rows) == 3
+    assert len(rows) == 4
     assert all(row["source"] == "ir_allowlist" for row in rows)
-    assert sum(1 for row in rows if row["period"] == "annual") == 2
+    assert sum(1 for row in rows if row["period"] == "annual") == 3
     assert sum(1 for row in rows if row["period"] == "interim") == 1
     urls = [row["url"] for row in rows]
     assert any("THBEV_Annual_Report_2025_EN.pdf" in url for url in urls)
     assert any("THBEV_Annual_Report_2024_EN.pdf" in url for url in urls)
     assert any("1HFY2025_SGX" in url for url in urls)
-    assert all("links.sgx.com" in url for url in urls)
+    assert sum("links.sgx.com" in url for url in urls) == 3
+    assert sum("thaibev.com" in url for url in urls) == 1
 
 
 def test_merge_ir_allowlist_filings_bootstraps_empty_y92_si_index(tmp_path: Path):
@@ -10854,22 +10861,27 @@ def test_merge_ir_allowlist_filings_bootstraps_empty_y92_si_index(tmp_path: Path
 
     meta = merge_ir_allowlist_filings("Y92.SI", filings_dir)
     assert meta["added"] >= 1
-    assert meta["total_allowlist"] == 3
+    assert meta["total_allowlist"] == 4
 
     payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
-    assert int(payload["summary"]["total"]) == 3
+    assert int(payload["summary"]["total"]) == 4
     assert "ir_allowlist" in payload["sources_used"]
 
 
 def test_parked_source_hunter_y92_si_sti_has_fetchable_ir():
-    """eng-20261013-09: Y92.SI (Thai Beverage) has live-fetchable SGX statutory PDF filings."""
+    """eng-20261013-09 / L765: Y92.SI statutory PDFs fetchable (SGX or thaibev investor mirror)."""
     assert "Y92.SI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("Y92.SI")
-    assert len(rows) == 3
+    assert len(rows) == 4
     urls = [row["url"] for row in rows]
-    assert all("links.sgx.com" in url for url in urls)
-    annual_url = next(url for url in urls if "THBEV_Annual_Report_2025_EN.pdf" in url)
-    body = _live_fetch_filing_body(annual_url)
+    assert sum("links.sgx.com" in url for url in urls) == 3
+    assert sum("thaibev.com" in url for url in urls) == 1
+    annual_candidates = [
+        url
+        for url in urls
+        if "THBEV_Annual_Report_2025_EN.pdf" in url or "thb-20251126-thaibev-fs-fy2025" in url
+    ]
+    body = _live_fetch_filing_body(annual_candidates[0])
     assert len(body) >= 50000
 
 
@@ -11003,15 +11015,16 @@ def test_fetch_filings_ir_allowlist_sti_u14_si_builtins_eng_20261028_05(tmp_path
     allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
 
     rows = fetch_filings_ir_allowlist("U14.SI", path=allowlist_path)
-    assert len(rows) == 3
+    assert len(rows) == 6
     assert all(row["source"] == "ir_allowlist" for row in rows)
-    assert sum(1 for row in rows if row["period"] == "annual") == 2
-    assert sum(1 for row in rows if row["period"] == "interim") == 1
+    assert sum(1 for row in rows if row["period"] == "annual") == 4
+    assert sum(1 for row in rows if row["period"] == "interim") == 2
     urls = [row["url"] for row in rows]
     assert any("Annual%20Report%202025.pdf" in url for url in urls)
     assert any("Annual%20Report%202024.pdf" in url for url in urls)
     assert any("1H2025_Final.pdf" in url for url in urls)
-    assert all("links.sgx.com" in url for url in urls)
+    assert sum("links.sgx.com" in url for url in urls) == 3
+    assert sum("uol.com.sg" in url for url in urls) == 3
 
 
 def test_merge_ir_allowlist_filings_bootstraps_empty_u14_si_index(tmp_path: Path):
@@ -11027,22 +11040,27 @@ def test_merge_ir_allowlist_filings_bootstraps_empty_u14_si_index(tmp_path: Path
 
     meta = merge_ir_allowlist_filings("U14.SI", filings_dir)
     assert meta["added"] >= 1
-    assert meta["total_allowlist"] == 3
+    assert meta["total_allowlist"] == 6
 
     payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
-    assert int(payload["summary"]["total"]) == 3
+    assert int(payload["summary"]["total"]) == 6
     assert "ir_allowlist" in payload["sources_used"]
 
 
 def test_parked_source_hunter_u14_si_sti_has_fetchable_ir():
-    """eng-20261028-05: U14.SI (UOL Group) has live-fetchable SGX statutory PDF filings."""
+    """eng-20261028-05 / L765: U14.SI statutory PDFs fetchable (SGX or uol.com.sg mirrors)."""
     assert "U14.SI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("U14.SI")
-    assert len(rows) == 3
+    assert len(rows) == 6
     urls = [row["url"] for row in rows]
-    assert all("links.sgx.com" in url for url in urls)
-    annual_url = next(url for url in urls if "Annual%20Report%202025.pdf" in url)
-    body = _live_fetch_filing_body(annual_url)
+    assert sum("links.sgx.com" in url for url in urls) == 3
+    assert sum("uol.com.sg" in url for url in urls) == 3
+    annual_candidates = [
+        url
+        for url in urls
+        if "Annual%20Report%202025.pdf" in url or "UOL-Annual-Report-2025.pdf" in url
+    ]
+    body = _live_fetch_filing_body(annual_candidates[0])
     assert len(body) >= 50000
 
 
@@ -11140,15 +11158,16 @@ def test_fetch_filings_ir_allowlist_sti_c6l_si_builtins_eng_20261114_02(tmp_path
     allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
 
     rows = fetch_filings_ir_allowlist("C6L.SI", path=allowlist_path)
-    assert len(rows) == 3
+    assert len(rows) == 6
     assert all(row["source"] == "ir_allowlist" for row in rows)
-    assert sum(1 for row in rows if row["period"] == "annual") == 1
-    assert sum(1 for row in rows if row["period"] == "interim") == 2
+    assert sum(1 for row in rows if row["period"] == "annual") == 2
+    assert sum(1 for row in rows if row["period"] == "interim") == 4
     urls = [row["url"] for row in rows]
     assert any("FS-fy2526" in url for url in urls)
     assert any("nr-q2fy2627" in url for url in urls)
     assert any("slide-q2fy2526" in url for url in urls)
-    assert all("links.sgx.com" in url for url in urls)
+    assert sum("links.sgx.com" in url for url in urls) == 3
+    assert sum("singaporeair.com" in url for url in urls) == 3
 
 
 def test_merge_ir_allowlist_filings_bootstraps_empty_c6l_si_index(tmp_path: Path):
@@ -11164,22 +11183,23 @@ def test_merge_ir_allowlist_filings_bootstraps_empty_c6l_si_index(tmp_path: Path
 
     meta = merge_ir_allowlist_filings("C6L.SI", filings_dir)
     assert meta["added"] >= 1
-    assert meta["total_allowlist"] == 3
+    assert meta["total_allowlist"] == 6
 
     payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
-    assert int(payload["summary"]["total"]) == 3
+    assert int(payload["summary"]["total"]) == 6
     assert "ir_allowlist" in payload["sources_used"]
 
 
 def test_parked_source_hunter_c6l_si_sti_has_fetchable_ir():
-    """eng-20261114-02: C6L.SI (Singapore Airlines) has live-fetchable SGX statutory PDF filings."""
+    """eng-20261114-02 / L765: C6L.SI statutory PDFs fetchable (SGX or singaporeair CDN mirrors)."""
     assert "C6L.SI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("C6L.SI")
-    assert len(rows) == 3
+    assert len(rows) == 6
     urls = [row["url"] for row in rows]
-    assert all("links.sgx.com" in url for url in urls)
-    annual_url = next(url for url in urls if "FS-fy2526" in url)
-    body = _live_fetch_filing_body(annual_url)
+    assert sum("links.sgx.com" in url for url in urls) == 3
+    assert sum("singaporeair.com" in url for url in urls) == 3
+    annual_candidates = [url for url in urls if "FS-fy2526" in url]
+    body = _live_fetch_filing_body(annual_candidates[0])
     assert len(body) >= 50000
     assert "singapore airlines" in body.lower()
 
@@ -11257,10 +11277,10 @@ def test_ensure_ir_allowlist_direct_merges_before_refetch_c6l_si(
     )
 
     mock_refetch.return_value = {
-        "attempted": 3,
-        "fetched": 3,
-        "with_body_after": 3,
-        "allowlist_count": 3,
+        "attempted": 6,
+        "fetched": 6,
+        "with_body_after": 6,
+        "allowlist_count": 6,
     }
 
     result = ensure_ir_allowlist_direct_filings_ingested(
@@ -11272,9 +11292,9 @@ def test_ensure_ir_allowlist_direct_merges_before_refetch_c6l_si(
     )
 
     assert result["skipped"] is False
-    assert int(result["merge"]["total_allowlist"]) == 3
+    assert int(result["merge"]["total_allowlist"]) == 6
     assert int(result["merge"]["added"]) >= 1
-    assert result["attempted"] == 3
+    assert result["attempted"] == 6
     mock_refetch.assert_called_once()
     payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
     assert int(payload["summary"]["total"]) >= 3
@@ -11327,7 +11347,7 @@ def test_refetch_ir_allowlist_retries_c6l_si_sgx_unfetchable_eng_20261116_02(
         max_bodies=5,
     )
     assert int(result.get("retry_cleared") or 0) == 3
-    assert result["attempted"] == 3
+    assert result["attempted"] == 6
     assert int(result.get("skipped_unfetchable") or 0) == 0
     assert result["fetched"] >= 1
     saved = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))

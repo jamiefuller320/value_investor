@@ -1,0 +1,54 @@
+"""Offline tests for STI links.sgx.com → issuer IR fetch mirrors (L765)."""
+
+from __future__ import annotations
+
+from unittest.mock import patch
+
+from value_investor.research.filings import (
+    _resolve_ir_allowlist_fetch_url,
+    fetch_filings_ir_allowlist,
+    load_ir_url_allowlist,
+)
+from value_investor.research.sgx_issuer_mirror import (
+    issuer_mirror_for_sgx_url,
+    resolve_sgx_issuer_mirror_fetch_url,
+)
+
+
+def test_issuer_mirror_map_covers_c6l_sgx_fileopen_slugs():
+    annual = issuer_mirror_for_sgx_url(
+        "https://links.sgx.com/FileOpen/FS-fy2526.ashx?App=Announcement&FileID=888804"
+    )
+    assert annual and "singaporeair.com" in annual and "FS-fy2526.pdf" in annual
+
+
+@patch("value_investor.research.source_host_health.skip_reason", return_value="blocked host")
+def test_resolve_sgx_mirror_when_sgx_host_blocked(_mock_skip):
+    sgx = "https://links.sgx.com/1.0.0/corporate-announcements/U776Y0C8YROX8M8K/855378_1.%20UOL%201H2025_Final.pdf"
+    fetch_url = resolve_sgx_issuer_mirror_fetch_url(sgx)
+    assert "uol.com.sg" in fetch_url
+    assert fetch_url == _resolve_ir_allowlist_fetch_url(sgx)
+
+
+@patch("value_investor.research.source_host_health.skip_reason", return_value=None)
+def test_resolve_keeps_sgx_when_host_clear(_mock_skip):
+    sgx = "https://links.sgx.com/FileOpen/FS-fy2526.ashx?App=Announcement&FileID=888804"
+    assert resolve_sgx_issuer_mirror_fetch_url(sgx) == sgx
+
+
+def test_load_ir_allowlist_includes_issuer_mirrors_alongside_sgx():
+    mapping = load_ir_url_allowlist()
+    urls = mapping["C6L.SI"]
+    assert any("links.sgx.com" in u for u in urls)
+    assert any("singaporeair.com" in u for u in urls)
+    assert len(urls) == 6
+
+
+def test_fetch_filings_ir_allowlist_u14_si_has_dual_hosts(tmp_path):
+    allowlist_path = tmp_path / "ir.json"
+    allowlist_path.write_text('{"urls": {}}', encoding="utf-8")
+    rows = fetch_filings_ir_allowlist("U14.SI", path=allowlist_path)
+    urls = [row["url"] for row in rows]
+    assert len(rows) == 6
+    assert sum("links.sgx.com" in u for u in urls) == 3
+    assert sum("uol.com.sg" in u for u in urls) == 3

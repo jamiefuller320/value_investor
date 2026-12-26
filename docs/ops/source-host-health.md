@@ -32,6 +32,11 @@ normally.
 | `tickers` | Allowlist tickers whose URLs sit on the host |
 | `cleared_at` | When the probe last saw the host serve again |
 
+`links.sgx.com` is **blocked** from GitHub Actions / cloud egress (HTTP 403) for
+the nine STI IR allowlist regression tickers. Canonical allowlist URLs stay on
+SGX; fetch rewrites to validated issuer IR mirrors when the host is blocked —
+see `research/sgx_issuer_mirror.py` and L765.
+
 Seeded 2026-12-05 from a probe run on a cloud VM: `www.emarketstorage.it`
 (AZM.MI CONSOB PDFs; superseded by `backend.azimut.it` statutory PDFs in the IR
 allowlist), `s202.q4cdn.com/886546970` and `ir.kpn.com` (KPN.AS —

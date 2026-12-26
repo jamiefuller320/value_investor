@@ -1,6 +1,36 @@
 {
   "schema_version": 1,
   "hosts": {
+    "ar.jardines.com": {
+      "first_seen": "2026-12-26T18:55:52.450654+00:00",
+      "consecutive_blocks": 0,
+      "blocked_urls": [
+        "https://ar.jardines.com/2024/PDF/Financials/Financial-statements.pdf",
+        "https://ar.jardines.com/2024/PDF/Financials/Financial-statements-en.pdf",
+        "https://ar.jardines.com/2024/PDF/financial-statements-en.pdf",
+        "https://ar.jardines.com/2024/PDF/Financial%20statements.pdf",
+        "https://ar.jardines.com/2024/PDF/Overview/About-Jardines.pdf"
+      ],
+      "http_status": 403,
+      "last_blocked_at": "2026-12-26T18:59:56.974444+00:00",
+      "observed_by": [
+        "fetch"
+      ],
+      "status": "suspect"
+    },
+    "docs.londonstockexchange.com": {
+      "first_seen": "2026-12-26T18:54:31.305195+00:00",
+      "consecutive_blocks": 0,
+      "blocked_urls": [
+        "https://docs.londonstockexchange.com/sites/default/files/documents/Jardine%20Matheson%20Holdings%20plc%20Annual%20Report%202024.pdf"
+      ],
+      "http_status": 403,
+      "last_blocked_at": "2026-12-26T18:54:31.305195+00:00",
+      "observed_by": [
+        "fetch"
+      ],
+      "status": "suspect"
+    },
     "ir.kpn.com": {
       "status": "clear",
       "blocked_urls": [
@@ -72,6 +102,34 @@
         "status": 403
       },
       "tickers": []
+    },
+    "links.sgx.com": {
+      "status": "blocked",
+      "blocked_urls": [
+        "https://links.sgx.com/1.0.0/corporate-announcements/EXEMPATSYSZ0D0JI/882837_YZJ%20Shipbuilding%20-%20Annual%20Report%20FY2025.pdf",
+        "https://links.sgx.com/FileOpen/FS-fy2526.ashx?App=Announcement&FileID=888804"
+      ],
+      "first_seen": "2026-12-26T19:30:00+00:00",
+      "last_checked": "2026-12-26T19:30:00+00:00",
+      "http_status": 403,
+      "last_blocked_at": "2026-12-26T19:30:00+00:00",
+      "root_status": 403,
+      "observed_by": [
+        "probe"
+      ],
+      "consecutive_blocks": 1,
+      "tickers": [
+        "J36.SI",
+        "BS6.SI",
+        "Y92.SI",
+        "N2IU.SI",
+        "ME8U.SI",
+        "U14.SI",
+        "C6L.SI",
+        "G13.SI",
+        "5E2.SI"
+      ],
+      "note": "GitHub Actions / cloud runner egress often receives HTTP 403; STI IR allowlist uses issuer mirrors via sgx_issuer_mirror.py (L765)."
     },
     "www.emarketstorage.it": {
       "status": "blocked",

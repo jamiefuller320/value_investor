@@ -6424,11 +6424,15 @@ def _url_path_endswith(url: str, suffix: str) -> bool:
 
 def _resolve_ir_allowlist_fetch_url(url: str) -> str:
     """Rewrite fetch URLs when https is blocked but plain http serves the same IR PDF."""
-    parsed = urllib.parse.urlparse(str(url or ""))
+    from value_investor.research.sgx_issuer_mirror import resolve_sgx_issuer_mirror_fetch_url
+
+    cleaned = str(url or "").strip()
+    cleaned = resolve_sgx_issuer_mirror_fetch_url(cleaned)
+    parsed = urllib.parse.urlparse(cleaned)
     host = parsed.netloc.lower()
     if host.endswith("donegaligroup.com") and parsed.scheme == "https":
         return urllib.parse.urlunparse(parsed._replace(scheme="http"))
-    return str(url or "")
+    return cleaned
 
 
 def fetch_filing_body(
@@ -6889,6 +6893,9 @@ def load_ir_url_allowlist(path: Path | None = None) -> dict[str, list[str]]:
                     if cleaned:
                         file_urls[str(key).upper()] = cleaned
     merged = _merge_ir_url_lists(file_urls, _BUILTIN_IR_URLS)
+    from value_investor.research.sgx_issuer_mirror import ISSUER_MIRROR_ALLOWLIST_BY_TICKER
+
+    merged = _merge_ir_url_lists(merged, ISSUER_MIRROR_ALLOWLIST_BY_TICKER)
     return {
         ticker: _canonicalize_ir_url_list(urls, ticker=ticker) for ticker, urls in merged.items()
     }
@@ -6969,6 +6976,12 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     "https://links.sgx.com/FileOpen/FS-fy2526.ashx?App=Announcement&FileID=888804": "annual",
     "https://links.sgx.com/FileOpen/nr-q2fy2627.ashx?App=Announcement&FileID=911002": "interim",
     "https://links.sgx.com/FileOpen/slide-q2fy2526.ashx?App=Announcement&FileID=867072": "interim",
+    # L765: C6L.SI — singaporeair.com IR CDN mirrors (same periods as SGX FileOpen slugs).
+    "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/FS-fy2526.pdf": "annual",
+    "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/nr-q2fy2627.pdf": "interim",
+    "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/slide-q2fy2526.pdf": "interim",
+    # L765: U14.SI — uol.com.sg interim FS mirror (1H2025 slug has no half-year token).
+    "https://www.uol.com.sg/wp-content/uploads/uol-financial-results/1H2025_Financial_Results.pdf": "interim",
     # eng-20261115-03: G13.SI — 1H2025 Results Announcement slug has no half-year token.
     "https://links.sgx.com/1.0.0/corporate-announcements/ICQRGNBFANVDT4A4/854607_GENS%201H2025%20SGX%20Results%20Announcement.pdf": "interim",
     # 5E2.SI — Seatrium_AGM*_AR.pdf has no annual token (would classify other).
