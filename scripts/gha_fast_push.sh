@@ -122,6 +122,82 @@ discard_unstashed_worktree() {
   git clean -fd -- docs/data/ docs/research/ 2>/dev/null || true
 }
 
+_dedupe_bash_array() {
+  local -n _arr=$1
+  local -A _seen=()
+  local -a _out=()
+  local _item
+  for _item in "${_arr[@]}"; do
+    [ -n "${_seen[$_item]+x}" ] && continue
+    _seen["$_item"]=1
+    _out+=("$_item")
+  done
+  _arr=("${_out[@]}")
+}
+
+# Stash paths from a newline-separated list. Only existing paths are passed
+# individually; deletions make `git stash push` fail with "pathspec did not
+# match" after the stash (ingest-loop run 51872240549, Dec 2026). Bundle
+# docs/data/research when any listed research path is a deletion; stage other
+# deletions and stash the narrowest parent that still exists.
+stash_push_path_list() {
+  local label="$1"
+  local list_file="$2"
+  local -a stash_args=()
+  local research_use_tree=0
+  local path
+
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    case "$path" in
+      docs/data/research|docs/data/research/*|docs/research|docs/research/*)
+        if [ ! -e "$path" ] && [ ! -L "$path" ]; then
+          research_use_tree=1
+        elif [ "$research_use_tree" -eq 0 ]; then
+          stash_args+=("$path")
+        fi
+        ;;
+      *)
+        if [ -e "$path" ] || [ -L "$path" ]; then
+          stash_args+=("$path")
+        else
+          git add -u -- "$path" 2>/dev/null || true
+          if [ -e "$path" ] || [ -L "$path" ]; then
+            stash_args+=("$path")
+          elif [ -e "$(dirname "$path")" ]; then
+            stash_args+=("$(dirname "$path")")
+          else
+            echo "stash_push_path_list: cannot stash deleted path $path" >&2
+            return 1
+          fi
+        fi
+        ;;
+    esac
+  done <"$list_file"
+
+  if [ "$research_use_tree" -eq 1 ]; then
+    local -a merged=()
+    local p
+    for p in "${stash_args[@]}"; do
+      case "$p" in
+        docs/data/research|docs/data/research/*|docs/research|docs/research/*) continue ;;
+        *) merged+=("$p") ;;
+      esac
+    done
+    stash_args=("${merged[@]}" "docs/data/research")
+    if [ -f "$list_file" ] && grep -q '^docs/research' "$list_file"; then
+      stash_args+=("docs/research")
+    fi
+  fi
+
+  _dedupe_bash_array stash_args
+  if [ "${#stash_args[@]}" -eq 0 ]; then
+    echo "stash_push_path_list: empty stash set from $list_file" >&2
+    return 1
+  fi
+  git stash push -u -m "$label" -- "${stash_args[@]}"
+}
+
 # Replay HEAD onto <onto>. Prints ok, conflict, or empty on stdout.
 # --merge runs the catalogue union drivers. Rebase progress stays on stderr
 # so the caller can capture the token.

@@ -163,6 +163,60 @@ def test_narrow_stash_push_survives_leftover_dirty_ops_status(tmp_path: Path):
     assert "weekday ingest loop" in log
 
 
+def test_stash_push_handles_deleted_research_body_path(tmp_path: Path):
+    """Regression for ingest-loop run 51872240549 (narrow stash + deleted filing body)."""
+    remote = tmp_path / "remote.git"
+    work = tmp_path / "work"
+    _git(tmp_path, "init", "--bare", str(remote))
+    _git(tmp_path, "-C", str(remote), "symbolic-ref", "HEAD", "refs/heads/main")
+    _git(tmp_path, "clone", str(remote), str(work))
+    _git(work, "config", "user.email", "test@example.com")
+    _git(work, "config", "user.name", "test")
+
+    data = work / "docs" / "data"
+    body = data / "research" / "BT-A.L" / "sources" / "filings" / "bodies" / "53a58f03dbad7866.txt"
+    body.parent.mkdir(parents=True)
+    body.write_text("filing body\n", encoding="utf-8")
+    (data / "ingest_health_log.json").write_text('{"entries":[]}\n', encoding="utf-8")
+    (work / "scripts").mkdir()
+    for name in ("push_ingest_loop_artifacts.sh", "gha_fast_push.sh"):
+        script = work / "scripts" / name
+        script.write_text(Path("scripts", name).read_text(encoding="utf-8"), encoding="utf-8")
+        os.chmod(script, 0o755)
+
+    _git(work, "add", "docs/data", "scripts")
+    _git(work, "commit", "-m", "seed")
+    _git(work, "branch", "-M", "main")
+    _git(work, "push", "-u", "origin", "main")
+
+    body.unlink()
+    (data / "ingest_health_log.json").write_text(
+        '{"entries":[{"ok":true}]}\n',
+        encoding="utf-8",
+    )
+
+    result = subprocess.run(
+        ["bash", "scripts/push_ingest_loop_artifacts.sh", "chore: weekday ingest loop [skip ci]"],
+        cwd=work,
+        env={**os.environ, "MAX_ATTEMPTS": "2"},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, textwrap.dedent(
+        f"""
+        push script failed
+        stdout: {result.stdout}
+        stderr: {result.stderr}
+        """
+    )
+
+    assert "pathspec" not in (result.stdout + result.stderr).lower()
+    _git(work, "fetch", "origin")
+    health = _git(work, "show", "origin/main:docs/data/ingest_health_log.json").stdout
+    assert '"ok":true' in health.replace(" ", "") or '"ok": true' in health
+
+
 def test_push_preserves_untouched_engineering_tasks(tmp_path: Path):
     """
     Reproduce the 2026-09-11 hunter auto-merge break:
