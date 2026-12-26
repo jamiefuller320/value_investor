@@ -5036,7 +5036,9 @@ def check_source_allowlist_reachability(
     known canonical swap or a validated alternate host is ready. See
     ``docs/ops/source-allowlist-reachability.md``.
     """
-    from value_investor.source_allowlist_reachability import check_source_allowlist_reachability as _check
+    from value_investor.source_allowlist_reachability import (
+        check_source_allowlist_reachability as _check,
+    )
 
     rows, _report = _check(library_root=library_root, store_path=store_path, now=now)
     return [
@@ -6422,9 +6424,9 @@ def apply_auto_fixes(
                     finding.action_taken = detail
 
     from value_investor.hunter_auto_merge import default_filings_path
+    from value_investor.source_allowlist_reachability import DEFAULT_STORE_PATH as IR_REACH_STORE
+    from value_investor.source_allowlist_reachability import TITLE as IR_REACH_TITLE
     from value_investor.source_allowlist_reachability import (
-        DEFAULT_STORE_PATH as IR_REACH_STORE,
-        TITLE as IR_REACH_TITLE,
         load_probe_store,
         queue_validated_repairs,
         repair_landed_in_filings,
