@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T09:07:43.517230+00:00",
+  "generated_at": "2026-12-26T13:30:47.875429+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -40,11 +40,11 @@
       "approval_label": null,
       "analysis": {
         "headline": "6 attention-parked eng tasks",
-        "updated_at": "2026-12-26T09:07:32.826124+00:00",
+        "updated_at": "2026-12-26T13:30:28.796739+00:00",
         "fingerprint": "b3d1e2f52cfa09b4",
         "bullets": [
           "Parked tasks: 6 (attention ~6)",
-          "Queue-clearing pause active: False — evaluated 2026-12-26T09:01:00.749726+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-26T13:24:58.034347+00:00",
           "Traffic pause active: False",
           "eng-20261218-01: Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml",
           "eng-20261221-15: Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml",
@@ -85,7 +85,7 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-26T09:06:50.932881+00:00",
+        "updated_at": "2026-12-26T13:29:34.344053+00:00",
         "fingerprint": "c24f2288a1651c00",
         "bullets": [
           "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -118,44 +118,6 @@
       "ack_sufficient": false
     },
     {
-      "id": "adhoc-review-ingest-deviations",
-      "title": "Review open ingest deviations and reprocess if needed",
-      "summary": "When Automation → Ingest deviations shows open rows, follow observe-only signal_triage (leftover → dismiss, buy → park/hunter via dismiss, strong_buy → approve pin). Approve writes a 7-day intensive pin; dismiss closes 7 days. Do not auto-replace IR URLs.",
-      "automated": false,
-      "cadence": "ad_hoc",
-      "section_id": "ad_hoc",
-      "section_title": "Ad hoc (when triggered)",
-      "doc_path": "docs/ops/ingest-deviations.md",
-      "doc_anchor": "what-needs-a-human",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ingest-deviations.md#what-needs-a-human",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-26T07:39:17.965341+00:00",
-        "fingerprint": "b5d51361b433b28b",
-        "bullets": [
-          "Open deviations: 3",
-          "UNA.AS: ir_exhausted — UNA.AS IR allowlist refetch failed with 0 bodies fetched. Failed rows are marked unfetchable; replace the URL or pin intensive.",
-          "WIE.VI: blocker_no_improve — WIE.VI hit the weekday ticker cap with no coverage gain and 1 indexed-without-body row(s). Pin intensive or fix sources.",
-          "0288.HK: blocker_no_improve — 0288.HK hit the weekday ticker cap with no coverage gain and 4 indexed-without-body row(s). Pin intensive or fix sources."
-        ],
-        "source_keys": [
-          "ingest_deviations"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-10-09T15:43:43.166131+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "f765d60144146672"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
       "id": "monthly-horizon-scan",
       "title": "Horizon scan + deferred fragments",
       "summary": "Monthly bundle: run ftse-horizon-scan (open fragments, suggest promotes/drops) and triage deferred ideas via ftse-defer status (done/drop/promote) — replaces the quarterly-only deferred pass. Same sitting: run ftse-project-traffic common-issues (or read docs/data/pr_fix_occasions.json) and fix recurring CI/merge-conflict root causes; calibrate budget.token_usage_weekly_warning_raw_usd after 2–3 weeks of measuring (compare docs/data/agent_usage_weekly.json with the Cursor usage page; leave null until then; estimated-USD weekly_ops_cap_usd gate stays).",
@@ -170,7 +132,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Horizon scan + monthly ops hygiene",
-        "updated_at": "2026-12-25T20:20:28.771147+00:00",
+        "updated_at": "2026-12-26T11:48:38.366640+00:00",
         "fingerprint": "9aae04b4473d8bf5",
         "bullets": [
           "Open fragments: —",
@@ -191,6 +153,44 @@
         "acked_at": "2026-09-28T22:53:23.330573+00:00",
         "decision": "ack_observe",
         "finding_fingerprint": "ca9f46e01370fc99"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
+      "id": "adhoc-review-ingest-deviations",
+      "title": "Review open ingest deviations and reprocess if needed",
+      "summary": "When Automation → Ingest deviations shows open rows, follow observe-only signal_triage (leftover → dismiss, buy → park/hunter via dismiss, strong_buy → approve pin). Approve writes a 7-day intensive pin; dismiss closes 7 days. Do not auto-replace IR URLs.",
+      "automated": false,
+      "cadence": "ad_hoc",
+      "section_id": "ad_hoc",
+      "section_title": "Ad hoc (when triggered)",
+      "doc_path": "docs/ops/ingest-deviations.md",
+      "doc_anchor": "what-needs-a-human",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/ingest-deviations.md#what-needs-a-human",
+      "approval_gate": false,
+      "approval_label": null,
+      "analysis": {
+        "headline": "Ingest deviations · 3 open",
+        "updated_at": "2026-12-26T10:41:10.563374+00:00",
+        "fingerprint": "b5d51361b433b28b",
+        "bullets": [
+          "Open deviations: 3",
+          "UNA.AS: ir_exhausted — UNA.AS IR allowlist refetch failed with 0 bodies fetched. Failed rows are marked unfetchable; replace the URL or pin intensive.",
+          "WIE.VI: blocker_no_improve — WIE.VI hit the weekday ticker cap with no coverage gain and 1 indexed-without-body row(s). Pin intensive or fix sources.",
+          "0288.HK: blocker_no_improve — 0288.HK hit the weekday ticker cap with no coverage gain and 4 indexed-without-body row(s). Pin intensive or fix sources."
+        ],
+        "source_keys": [
+          "ingest_deviations"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-10-09T15:43:43.166131+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "f765d60144146672"
       },
       "sort_bucket": "new_info",
       "auto_ackable": false,
@@ -251,7 +251,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-26T09:01:53.948455+00:00",
+        "updated_at": "2026-12-26T13:25:43.378805+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -294,7 +294,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-26T09:01:53.941796+00:00",
+        "updated_at": "2026-12-26T13:25:43.367105+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -337,7 +337,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 48 active",
-        "updated_at": "2026-12-26T09:01:53.738598+00:00",
+        "updated_at": "2026-12-26T13:25:43.181924+00:00",
         "fingerprint": "f45dc7a8ede470d4",
         "bullets": [
           "Active uncommented cards: 48",
