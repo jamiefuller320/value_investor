@@ -112,14 +112,7 @@ def _gap_fill_library_sources_candidate_dirs(
     root = Path(library_root or _DEFAULT_LIBRARY_ROOT)
     mid = str(market or "").strip()
     if mid and is_ftse_market(mid):
-        from value_investor.research.market_store import DEFAULT_DATA_DIR
-
-        ftse_committed: list[Path] = []
-        ftse_root = committed_research_dir(mid, data_dir=DEFAULT_DATA_DIR)
-        ticker_dir = library_ticker_dir(ftse_root, ticker)
-        if ticker_dir is not None:
-            ftse_committed.append(ticker_dir / "sources")
-        return ftse_committed
+        return []
 
     ordered: list[Path] = []
 
@@ -171,14 +164,6 @@ def _gap_fill_library_sources_dir(
     except ValueError:
         pass
 
-    ftse_research_root = (Path("docs/data") / "research").resolve()
-    try:
-        resolved.relative_to(ftse_research_root)
-        if resolved.name == "sources":
-            return resolved
-    except ValueError:
-        pass
-
     for candidate in _gap_fill_library_sources_candidate_dirs(ticker=ticker, market=market):
         filings_index = candidate / "filings" / "filings_index.json"
         if filings_index.is_file() or library_path_available(filings_index):
@@ -202,8 +187,6 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
     regional refetch ladders hit the network.
     Finding family ``3640c156c660adda`` (library cold dual-write workflow overdue).
     Finding family ``b19065ad1a3c35bb`` (library cold dual-write workflow failure).
-    Finding family ``88469199871c41df`` (FTSE ingest loop workflow failure): isolated
-    gap-closure must read committed ``docs/data/research`` bodies before UK refetch.
     """
     from value_investor.library_remote import (
         LibraryDataMissError,
@@ -646,7 +629,6 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
             install_gap_fill_euro_filing_bodies_refresh_hook()
             install_gap_fill_asx_filing_bodies_refresh_hook()
             install_gap_fill_us_filing_bodies_refresh_hook()
-            install_gap_fill_ch_parse_quality_refresh_hook()
 
         ensure_gap_fill_peer_table_hooks_with_sec._sec_after_peer_installed = True  # type: ignore[attr-defined]
         ppt.ensure_gap_fill_peer_table_hooks = ensure_gap_fill_peer_table_hooks_with_sec
@@ -658,7 +640,6 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
     install_gap_fill_euro_filing_bodies_refresh_hook()
     install_gap_fill_asx_filing_bodies_refresh_hook()
     install_gap_fill_us_filing_bodies_refresh_hook()
-    install_gap_fill_ch_parse_quality_refresh_hook()
 
 
 def _backfill_gate_fields_from_xbrl_extract(
@@ -1594,36 +1575,3 @@ def install_gap_fill_us_filing_bodies_refresh_hook() -> None:
 
     _prepare_with_us_filing_bodies._gap_fill_us_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_us_filing_bodies
-
-
-def install_gap_fill_ch_parse_quality_refresh_hook() -> None:
-    """Outermost gap-fill wrapper: stamp Companies House ``body_parse_quality`` on packs.
-
-      ``engineering_sync`` may install this at import, but the overlay hook chain replaces
-      ``prepare_gap_fill_source_pack`` when ``install_gap_fill_peer_manifest_scope_guard``
-      runs (library inventory / ingest-improvement). Re-apply here so FTSE gap-closure
-      batching still exports parse_quality without loading ops modules first.
-    Finding family ``e18a564f8c5d2b8c`` (Engineering agent sync failures): keep data-lane
-    gap-fill hooks complete when the engineering queue redispatches ingest tasks.
-    """
-    if getattr(install_gap_fill_ch_parse_quality_refresh_hook, "_installed", False):
-        return
-    install_gap_fill_ch_parse_quality_refresh_hook._installed = True  # type: ignore[attr-defined]
-
-    from value_investor.engineering_sync import enrich_gap_fill_ch_refetch_parse_quality
-    from value_investor.research import gap_fill_sources
-
-    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
-    if getattr(original_prepare, "_gap_fill_ch_parse_quality_hook", False):
-        return
-
-    def _prepare_with_ch_parse_quality(**kwargs: Any) -> dict[str, Any]:
-        payload = original_prepare(**kwargs)
-        try:
-            return enrich_gap_fill_ch_refetch_parse_quality(Path(kwargs["sources_dir"]), payload)
-        except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
-            logger.debug("CH parse_quality enrichment skipped: %s", exc)
-            return payload
-
-    _prepare_with_ch_parse_quality._gap_fill_ch_parse_quality_hook = True  # type: ignore[attr-defined]
-    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_ch_parse_quality
