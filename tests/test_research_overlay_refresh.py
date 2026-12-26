@@ -449,6 +449,15 @@ def test_gap_fill_retry_uk_primary_body_refresh_when_prepare_thin() -> None:
         _gap_fill_retry_uk_primary_body_refresh({"ch_refetch": {}, "body_refetch": {"fetched": 2}})
         is False
     )
+    assert _gap_fill_retry_uk_primary_body_refresh(
+        {
+            "ch_refetch": {},
+            "body_refetch": {
+                "fetched": 2,
+                "note": "library_cold_filing_bodies_hydrate",
+            },
+        }
+    )
     assert _gap_fill_retry_uk_primary_body_refresh({}) is True
 
 
@@ -1377,6 +1386,44 @@ def test_gap_fill_library_sources_candidate_dirs_includes_ftse_committed(
 
     candidates = _gap_fill_library_sources_candidate_dirs(ticker=ticker, market="ftse350")
     assert [path.resolve() for path in candidates] == [ftse_sources.resolve()]
+
+
+def test_gap_fill_library_sources_candidate_dirs_uk_ticker_without_market(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """eng-20261226-01 / 88469199871c41df: .L handoffs still resolve committed FTSE sources."""
+    from value_investor.research.overlay_refresh import _gap_fill_library_sources_candidate_dirs
+
+    monkeypatch.chdir(tmp_path)
+    ticker = "BTRW.L"
+    ftse_sources = tmp_path / "docs" / "data" / "research" / ticker / "sources"
+    ftse_sources.mkdir(parents=True)
+
+    candidates = _gap_fill_library_sources_candidate_dirs(ticker=ticker, market=None)
+    assert ftse_sources.resolve() in [path.resolve() for path in candidates]
+
+
+def test_gap_fill_library_sources_dir_resolves_warm_bodies_without_index(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """eng-20261226-01: committed FTSE bodies count even when filings_index is only on the gap pack."""
+    from value_investor.research.overlay_refresh import _gap_fill_library_sources_dir
+
+    monkeypatch.chdir(tmp_path)
+    ticker = "KIE.L"
+    committed = tmp_path / "docs" / "data" / "research" / ticker / "sources"
+    bodies = committed / "filings" / "bodies"
+    bodies.mkdir(parents=True)
+    (bodies / "warm_only.txt").write_text("warm committed body", encoding="utf-8")
+
+    gap_sources = tmp_path / "gap_kie" / "sources"
+    gap_sources.mkdir(parents=True)
+
+    resolved = _gap_fill_library_sources_dir(gap_sources, ticker=ticker, market="ftse350")
+    assert resolved is not None
+    assert resolved.resolve() == committed.resolve()
 
 
 def test_gap_fill_ftse_committed_hydrate_materializes_bodies(
