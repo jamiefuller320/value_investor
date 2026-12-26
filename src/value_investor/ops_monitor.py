@@ -6776,8 +6776,16 @@ def evaluate_email_deferral(
 
 
 def workflow_stale_only_failures(findings: list[OpsFinding]) -> bool:
-    """True when every unfixed fail finding is a workflow-overdue stale check."""
-    unfixed_fails = [row for row in findings if row.severity == "fail" and not row.fixed]
+    """True when every unfixed ops_warning fail is a workflow-overdue stale check."""
+    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+
+    unfixed_fails = [
+        row
+        for row in findings
+        if row.severity == "fail"
+        and not row.fixed
+        and finding_lane(row) == LANE_OPS_WARNING
+    ]
     if not unfixed_fails:
         return False
     return all(
