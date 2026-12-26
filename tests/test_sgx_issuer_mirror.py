@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from unittest.mock import patch
 
+from value_investor.research import source_host_health
 from value_investor.research.filings import (
     _resolve_ir_allowlist_fetch_url,
+    fetch_filing_body,
     fetch_filings_ir_allowlist,
     load_ir_url_allowlist,
 )
@@ -67,3 +70,39 @@ def test_fetch_allowlist_rows_unchanged_periods_when_sgx_blocked(_mock_skip, tmp
     fetch_url = _resolve_ir_allowlist_fetch_url(annual_sgx["url"])
     assert annual_sgx["url"] != fetch_url
     assert "uol.com.sg" in fetch_url
+
+
+def test_fetch_filing_body_http_gets_mirror_when_sgx_registered_blocked(monkeypatch, tmp_path):
+    """Production fetch_filing_body resolves before skip_reason; mirror host is fetched."""
+    sgx = "https://links.sgx.com/FileOpen/FS-fy2526.ashx?App=Announcement&FileID=888804"
+    mirror = issuer_mirror_for_sgx_url(sgx)
+    assert mirror and "singaporeair.com" in mirror
+
+    registry = tmp_path / "source_host_health.json"
+    registry.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "hosts": {
+                    "links.sgx.com": {
+                        "status": "blocked",
+                        "http_status": 403,
+                        "first_seen": "2026-12-26T00:00:00+00:00",
+                        "last_checked": "2026-12-26T00:00:00+00:00",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv(source_host_health.ENV_PATH, str(registry))
+    source_host_health._cache.clear()
+
+    fetched: list[str] = []
+
+    def stub_http_get(url, **kwargs):
+        fetched.append(str(url))
+        return b""
+
+    fetch_filing_body(sgx, http_get=stub_http_get)
+    assert fetched == [mirror]
