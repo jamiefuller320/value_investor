@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T23:09:13.116783+00:00",
-  "updated_at": "2026-12-26T23:09:13.116783+00:00",
+  "generated_at": "2026-12-26T23:09:19.653564+00:00",
+  "updated_at": "2026-12-26T23:09:19.653564+00:00",
   "entries": [
     {
       "id": "ff-de987dd083ae4499-194715",
@@ -9979,7 +9979,7 @@
       "reason": "engineering task on composer-2.5",
       "at": "2026-12-26T23:09:13.023051+00:00",
       "counts_as_failed_attempt": false,
-      "agent_dispatched": false,
+      "agent_dispatched": true,
       "cooloff_until": null,
       "cooloff_retried": false,
       "signature_opened_at": "2026-12-26T23:09:13.023051+00:00"
@@ -10099,8 +10099,8 @@
       "playbook": "",
       "task_id": "eng-20261226-13",
       "model": "composer-2.5",
-      "status": "dispatched",
-      "reason": "no safe playbook; composer-2.5 data task",
+      "status": "dispatch_failed",
+      "reason": "engineering task eng-20261226-13 is not on origin/main",
       "at": "2026-12-26T23:09:13.116783+00:00",
       "family_opened_at": "2026-12-26T09:14:05.722978+00:00",
       "workflow_file": "",
@@ -10108,7 +10108,9 @@
       "owner_label": null,
       "due_by": null,
       "pin_ticker": null,
-      "agent_dispatched": false
+      "agent_dispatched": false,
+      "counts_as_failed_attempt": true,
+      "failed_at": "2026-12-26T23:09:18.011206+00:00"
     },
     {
       "id": "ff-eeee48b8d9c08879-230913",
@@ -10226,8 +10228,8 @@
         "playbook": "",
         "task_id": "eng-20261226-13",
         "model": "composer-2.5",
-        "status": "dispatched",
-        "reason": "no safe playbook; composer-2.5 data task",
+        "status": "dispatch_failed",
+        "reason": "engineering task eng-20261226-13 is not on origin/main",
         "at": "2026-12-26T23:09:13.116783+00:00",
         "family_opened_at": "2026-12-26T09:14:05.722978+00:00",
         "workflow_file": "",
@@ -10235,7 +10237,9 @@
         "owner_label": null,
         "due_by": null,
         "pin_ticker": null,
-        "agent_dispatched": false
+        "agent_dispatched": false,
+        "counts_as_failed_attempt": true,
+        "failed_at": "2026-12-26T23:09:18.011206+00:00"
       },
       {
         "id": "ff-3b8f4418aa90d631-230913",
@@ -10364,7 +10368,7 @@
         "reason": "engineering task on composer-2.5",
         "at": "2026-12-26T23:09:13.023051+00:00",
         "counts_as_failed_attempt": false,
-        "agent_dispatched": false,
+        "agent_dispatched": true,
         "cooloff_until": null,
         "cooloff_retried": false,
         "signature_opened_at": "2026-12-26T23:09:13.023051+00:00"
@@ -10941,34 +10945,10 @@
         "reason": "engineering task on composer-2.5",
         "at": "2026-12-26T23:09:13.023051+00:00",
         "counts_as_failed_attempt": false,
-        "agent_dispatched": false,
+        "agent_dispatched": true,
         "cooloff_until": null,
         "cooloff_retried": false,
         "signature_opened_at": "2026-12-26T23:09:13.023051+00:00"
-      },
-      {
-        "id": "ff-1c855b1331d7883f-230913",
-        "kind": "finding",
-        "signature": "1c855b1331d7883f",
-        "title": "Recent workflow failure: Universe filing archive pack",
-        "classification": "data_input",
-        "markets": [],
-        "names": [],
-        "count": 1,
-        "action": "dispatch",
-        "playbook": "",
-        "task_id": "eng-20261226-13",
-        "model": "composer-2.5",
-        "status": "dispatched",
-        "reason": "no safe playbook; composer-2.5 data task",
-        "at": "2026-12-26T23:09:13.116783+00:00",
-        "family_opened_at": "2026-12-26T09:14:05.722978+00:00",
-        "workflow_file": "",
-        "owner_job": null,
-        "owner_label": null,
-        "due_by": null,
-        "pin_ticker": null,
-        "agent_dispatched": false
       }
     ],
     "success_rate": 1.0,
@@ -10982,10 +10962,10 @@
       "max_dispatches_per_day": 12,
       "max_family_dispatches_per_sweep": 3,
       "workflow_dispatch_reserve": 4,
-      "family_dispatches_today": 3,
+      "family_dispatches_today": 2,
       "max_merges_per_day": 6,
       "max_playbook_actions_per_signature_per_day": 2,
-      "dispatches_today": 7,
+      "dispatches_today": 6,
       "merges_today": 4,
       "dispatch_cap_reached": false,
       "merge_cap_reached": false
