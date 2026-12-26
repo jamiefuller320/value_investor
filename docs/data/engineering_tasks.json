@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-26T18:21:59.947151+00:00",
+  "compiled_at": "2026-12-26T20:38:44.839410+00:00",
   "run_at": null,
   "task_count": 423,
   "tasks": [
@@ -7802,6 +7802,49 @@
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
     },
     {
+      "id": "eng-20261226-07",
+      "area": "ingest",
+      "title": "Finding family 1c855b1331d7883f: Recent workflow failure: Universe filing archive pack",
+      "summary": "data defect for Recent workflow failure: Universe filing archive pack. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "1c855b1331d7883f",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "merged",
+      "result_path": "output/engineering_result_eng-20261226-07.md",
+      "branch_name": "cursor/eng-20261226-07-1de3",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1755",
+      "pr_number": 1755,
+      "completed_at": "2026-12-26T15:28:15.223339+00:00",
+      "merged_at": "2026-12-26T15:45:08.558145+00:00",
+      "no_diff_count": 0
+    },
+    {
       "id": "eng-20261221-08",
       "area": "ingest",
       "title": "Finding family b1066e93dab98831: Workflow overdue: Euro library ingest loop",
@@ -7843,68 +7886,6 @@
       "completed_at": "2026-12-21T11:59:35.382829+00:00",
       "merged_at": "2026-12-21T13:25:53.243107+00:00",
       "no_diff_count": 0
-    },
-    {
-      "id": "eng-20261226-07",
-      "area": "ingest",
-      "title": "Finding family 1c855b1331d7883f: Recent workflow failure: Universe filing archive pack",
-      "summary": "data defect for Recent workflow failure: Universe filing archive pack. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "1c855b1331d7883f",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "merged",
-      "preflight_failures": [
-        {
-          "at": "2026-12-26T14:19:47.400200+00:00",
-          "run_id": "51959189193",
-          "checks": [
-            "clash"
-          ],
-          "clash_prs": [
-            1753
-          ],
-          "clash_kinds": [
-            "file_overlap"
-          ],
-          "stale_prs": [
-            1749
-          ]
-        }
-      ],
-      "result_path": "output/engineering_result_eng-20261226-07.md",
-      "branch_name": "cursor/eng-20261226-07-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-26T15:28:15.223339+00:00",
-      "merge_class": "data_self_heal",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1755",
-      "pr_number": 1755,
-      "merged_at": "2026-12-26T15:45:08.558145+00:00"
     },
     {
       "id": "eng-20261226-04",
@@ -26932,7 +26913,7 @@
     "last_sent_at": "2026-12-26T14:29:31.046816+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-26T18:21:59.947151+00:00",
+  "generated_at": "2026-12-26T20:38:44.839410+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-04",
