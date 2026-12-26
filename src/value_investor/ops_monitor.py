@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from collections.abc import Iterable
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -6212,7 +6212,6 @@ def draft_ops_engineering_tasks(
         and not row.fixed
         and not row.auto_fixable
         and finding_lane(row) == LANE_OPS_WARNING
-        and row.title not in _OPS_SUPERVISED_DRAFT_SKIP_TITLES
     ]
     if not actionable:
         return []
@@ -7177,27 +7176,10 @@ def check_scheduled_push_race_exhaustion(
     ]
 
 
-# Rollup findings with their own remediation loops — not generic ops-monitor drafts.
-_OPS_SUPERVISED_DRAFT_SKIP_TITLES: frozenset[str] = frozenset({"Overnight auto-review"})
-
-
-def _adjust_overnight_ops_finding(finding: OpsFinding) -> OpsFinding:
-    """Observe-only overnight digest is informational; T1/T2 drafts run from the 02:45 pass."""
-    from value_investor.overnight_auto_review import FINDING_TITLE, MODE_OBSERVE_ONLY
-
-    if finding.title != FINDING_TITLE or finding.severity != "fail":
-        return finding
-    if f"Mode={MODE_OBSERVE_ONLY}" not in finding.summary:
-        return finding
-    return replace(finding, severity="warn")
-
-
 def check_overnight_auto_review(data_dir: Path | None = None) -> list[OpsFinding]:
     from value_investor.overnight_auto_review import check_overnight_auto_review as _check
 
-    return [
-        _adjust_overnight_ops_finding(row) for row in _check(data_dir=Path(data_dir or "docs/data"))
-    ]
+    return _check(data_dir=Path(data_dir or "docs/data"))
 
 
 def check_data_self_heal() -> list[OpsFinding]:
@@ -7764,7 +7746,7 @@ def run_ops_monitor(
             apply_actions=False,
         )
         findings = [row for row in findings if row.title != FINDING_TITLE]
-        findings.append(_adjust_overnight_ops_finding(overnight_finding))
+        findings.append(overnight_finding)
     except Exception:  # noqa: BLE001 — digest must not fail the monitor
         logger.exception("overnight auto-review refresh failed")
 

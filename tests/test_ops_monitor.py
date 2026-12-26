@@ -15,7 +15,6 @@ from value_investor.ops_monitor import (
     MONITORED_WORKFLOWS,
     OpsFinding,
     OpsMonitorReport,
-    _adjust_overnight_ops_finding,
     _is_orphaned_pr_open_task,
     _overall_status,
     apply_auto_fixes,
@@ -24,7 +23,6 @@ from value_investor.ops_monitor import (
     check_engineering_queue,
     check_ingest_health_log,
     check_latest_bundle,
-    check_overnight_auto_review,
     check_paper_learning_tracks,
     check_phase_b_producer_progress,
     check_workflow_freshness,
@@ -1124,68 +1122,6 @@ def test_draft_ops_engineering_tasks_appends_open_ops_task(tmp_path: Path):
     payload = load_engineering_tasks(tasks_path)
     assert payload["tasks"][0]["area"] == "ops"
     assert payload["tasks"][0]["source"] == "ops_monitor"
-
-
-def test_draft_ops_engineering_tasks_skips_overnight_rollup(tmp_path: Path):
-    tasks_path = tmp_path / "engineering_tasks.json"
-    tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
-    findings = [
-        OpsFinding(
-            severity="fail",
-            category="ops",
-            title="Overnight auto-review",
-            summary="15 failed GHA run(s). Mode=observe_only.",
-        )
-    ]
-    assert draft_ops_engineering_tasks(findings, tasks_path=tasks_path) == []
-
-
-def test_adjust_overnight_observe_only_caps_fail_to_warn():
-    finding = OpsFinding(
-        severity="fail",
-        category="ops",
-        title="Overnight auto-review",
-        summary=(
-            "15 failed GHA run(s); 8 open ops_warning warn/fail. "
-            "Window from 2026-12-25T18:00:00Z. Mode=observe_only."
-        ),
-    )
-    adjusted = _adjust_overnight_ops_finding(finding)
-    assert adjusted.severity == "warn"
-
-
-def test_adjust_overnight_keeps_fail_when_t0_rectify_enabled():
-    finding = OpsFinding(
-        severity="fail",
-        category="ops",
-        title="Overnight auto-review",
-        summary="3 failed GHA run(s). Window from 2026-12-25T18:00:00Z. Mode=t0_rectify.",
-    )
-    assert _adjust_overnight_ops_finding(finding).severity == "fail"
-
-
-def test_check_overnight_auto_review_caps_observe_only_fail(tmp_path: Path, monkeypatch):
-    from value_investor.overnight_auto_review import FINDING_TITLE, MODE_OBSERVE_ONLY
-
-    digest = {
-        "local_date": "2026-12-26",
-        "mode": MODE_OBSERVE_ONLY,
-        "window_start_utc": "2026-12-25T18:00:00Z",
-        "headline": "6 failed GHA run(s)",
-        "sections": {
-            "actions_overnight": {"failure_runs": 6},
-            "ops_warns": {"open_count": 0},
-        },
-    }
-    write_json(tmp_path / "morning_digest.json", digest)
-    monkeypatch.setattr(
-        "value_investor.ui_state_reconciliation.local_date_for_timezone",
-        lambda **_: "2026-12-26",
-    )
-    rows = check_overnight_auto_review(data_dir=tmp_path)
-    assert len(rows) == 1
-    assert rows[0].title == FINDING_TITLE
-    assert rows[0].severity == "warn"
 
 
 def test_format_ops_monitor_text_includes_findings():
