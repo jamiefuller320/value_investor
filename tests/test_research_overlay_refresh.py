@@ -1360,3 +1360,128 @@ def test_gap_fill_library_cold_hydrate_catalogue_handoff_without_market(
     )
     assert out.get("skipped") is False
     assert out["materialized"] == 1
+
+
+def test_gap_fill_library_sources_candidate_dirs_includes_ftse_committed(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """eng-20261226-04 / 88469199871c41df: FTSE gap-closure reads docs/data/research sources."""
+    from value_investor.research.overlay_refresh import _gap_fill_library_sources_candidate_dirs
+
+    monkeypatch.chdir(tmp_path)
+    ticker = "FGP.L"
+    ftse_sources = tmp_path / "docs" / "data" / "research" / ticker / "sources"
+    ftse_sources.mkdir(parents=True)
+    (ftse_sources / "filings").mkdir()
+
+    candidates = _gap_fill_library_sources_candidate_dirs(ticker=ticker, market="ftse350")
+    assert [path.resolve() for path in candidates] == [ftse_sources.resolve()]
+
+
+def test_gap_fill_ftse_committed_hydrate_materializes_bodies(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """eng-20261226-04: FTSE ingest-improvement gap-fill copies committed filing bodies."""
+    from value_investor.research.overlay_refresh import _gap_fill_hydrate_library_cold_filing_bodies
+
+    monkeypatch.chdir(tmp_path)
+    ticker = "IAG.L"
+    row_id = "ftse_ingest_gap_fill_body"
+    committed = tmp_path / "docs" / "data" / "research" / ticker / "sources"
+    bodies = committed / "filings" / "bodies"
+    bodies.mkdir(parents=True)
+    payload = (
+        "International Airlines Group annual report statutory accounts narrative. "
+        "Revenue passenger kilometres and operating profit under IFRS disclosure rules. "
+    )
+    (bodies / f"{row_id}.txt").write_text(payload, encoding="utf-8")
+    write_json(
+        committed / "filings" / "filings_index.json",
+        {
+            "filings": [{"id": row_id, "has_body": True, "headline": "Annual report"}],
+            "summary": {"with_body": 1},
+        },
+        compact=True,
+    )
+
+    gap_sources = tmp_path / "gap_ftse" / "sources"
+    gap_filings = gap_sources / "filings"
+    gap_filings.mkdir(parents=True)
+    write_json(
+        gap_filings / "filings_index.json",
+        {
+            "filings": [{"id": row_id, "has_body": False, "headline": "Annual report"}],
+            "summary": {"with_body": 0},
+        },
+        compact=True,
+    )
+
+    out = _gap_fill_hydrate_library_cold_filing_bodies(
+        sources_dir=gap_sources,
+        ticker=ticker,
+        company_name="IAG",
+        market="ftse350",
+    )
+    assert out.get("skipped") is False
+    assert out["materialized"] == 1
+    assert (gap_filings / "bodies" / f"{row_id}.txt").read_text(encoding="utf-8") == payload
+
+
+def test_install_gap_fill_peer_guard_wires_ch_parse_quality_hook() -> None:
+    """eng-20261226-04 / e18a564f8c5d2b8c: overlay install must restore CH parse_quality wrapper."""
+    import importlib
+
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_ch_parse_quality_refresh_hook,
+        install_gap_fill_peer_manifest_scope_guard,
+    )
+
+    install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
+    install_gap_fill_ch_parse_quality_refresh_hook._installed = False  # type: ignore[attr-defined]
+    importlib.reload(gap_fill_sources)
+    install_gap_fill_peer_manifest_scope_guard()
+    assert getattr(
+        gap_fill_sources.prepare_gap_fill_source_pack,
+        "_gap_fill_ch_parse_quality_hook",
+        False,
+    )
+
+
+def test_gap_fill_ch_parse_quality_hook_enriches_after_overlay_wrap(tmp_path: Path) -> None:
+    """eng-20261226-04: outermost overlay wrapper still calls CH parse_quality enrich."""
+    from value_investor.engineering_sync import enrich_gap_fill_ch_refetch_parse_quality
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_ch_parse_quality_refresh_hook,
+    )
+
+    install_gap_fill_ch_parse_quality_refresh_hook._installed = False  # type: ignore[attr-defined]
+    install_gap_fill_ch_parse_quality_refresh_hook()
+
+    sources_dir = tmp_path / "sources"
+    filings_dir = sources_dir / "filings"
+    bodies_dir = filings_dir / "bodies"
+    bodies_dir.mkdir(parents=True)
+    row_id = "ch_enrich_wrap"
+    ocr_body = "Strategic highlights " + ("fontsymbol garbled " * 40)
+    (bodies_dir / f"{row_id}.txt").write_text(ocr_body, encoding="utf-8")
+    write_json(
+        filings_dir / "filings_index.json",
+        {
+            "summary": {"with_body": 1},
+            "filings": [
+                {
+                    "id": row_id,
+                    "source": "companies_house",
+                    "has_body": True,
+                    "body_path": str(bodies_dir / f"{row_id}.txt"),
+                }
+            ],
+        },
+        compact=True,
+    )
+    payload = {"ch_refetch": {"fetched": 1}, "instructions": "evidence_ladder"}
+    enriched = enrich_gap_fill_ch_refetch_parse_quality(sources_dir, payload)
+    assert enriched["ch_refetch"]["body_parse_quality"][0]["parse_quality"] == "ocr"
