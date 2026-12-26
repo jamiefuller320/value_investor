@@ -463,7 +463,9 @@ snapshot. Shared `gha_commit_artifacts.sh` also skips owned `*.json` overlay whe
 foreign-owned dashboard JSON), and skips a price-chart overlay when origin's
 last date is newer than the job snapshot. The workflow commits those
 artifacts even when `ftse-ops-monitor` exits non-zero, then fails the job afterward
-so a red finding cannot leave `ops_status.json` stale.
+so an unfixed **`ops_warning` `fail`** cannot leave `ops_status.json` stale.
+Unfixed **`ops_warning` `warn`** rows still email and update the Daily hub but
+**do not** fail the GitHub Actions job.
 
 That only helps when the monitor gets as far as writing `ops_status.json`. A
 detection check that raises used to abort `run_ops_monitor` before the write
@@ -1161,6 +1163,25 @@ appear as a collapsed **Learning signals** count.
 `info` rows keep the category default. Checks may set `lane=` explicitly; registry
 application does not overwrite an explicit lane. **`overall`**, engineering drafting,
 and dispatch gates use **`ops_warning`** unfixed rows only.
+
+### GitHub Actions job exit
+
+`ftse-ops-monitor run` exit code drives the workflow step **Fail job if ops monitor
+exited non-zero** (`.github/workflows/ops-monitor.yml`). The gate is
+`github_actions_job_should_fail` in `ops_finding_lanes.py`:
+
+| Unfixed finding | Actions job |
+|-----------------|-------------|
+| `ops_warning` + `fail` | **Fail** (exit 1), except `--allow-workflow-stale-exit-zero` when every ops fail is workflow-overdue only, or `email_deferred` defers the catch-up pass |
+| `ops_warning` + `warn` | **Green** (exit 0) — still emails / PM handoff / hub when not deferred |
+| `strategy_finding` (any severity) | **Green** — Sunday digest only for daily SMTP |
+
+This is intentionally narrower than “any warn/fail”: strategy and observe
+instrument rows must not block artifact commit or Pages deploy. **Recent workflow failure:** and **Workflow overdue: FTSE Ops Monitor** are `ops_warning`; a
+`fail` there still fails the job (workflow-stale escape excepted). Data self-heal
+and workflow-failure responders are not tied to the ops-monitor exit code — they
+react to GHA `workflow_run` events and committed findings, not whether the
+daily monitor job stayed green on warn-only days.
 
 **Maintain the registry** when adding a check with a new stable `title`:
 
