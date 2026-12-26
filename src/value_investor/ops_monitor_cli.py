@@ -94,6 +94,19 @@ def main(argv: list[str] | None = None) -> int:
     review_p.add_argument("--store-path", type=Path, default=None)
     review_p.set_defaults(func=_cmd_ingest_post_run_review)
 
+    probe_ir_p = sub.add_parser(
+        "probe-ir-sources",
+        parents=[common],
+        help="Live-fetch IR allowlist URLs (daily probe drill-down)",
+    )
+    probe_ir_p.add_argument(
+        "--apply",
+        action="store_true",
+        help="Apply canonical / validated alternate heals to research/filings.py",
+    )
+    probe_ir_p.add_argument("--library-root", type=Path, default=Path("docs/data/library"))
+    probe_ir_p.set_defaults(func=_cmd_probe_ir_sources)
+
     overnight_p = sub.add_parser(
         "overnight-review",
         parents=[common],
@@ -175,6 +188,38 @@ def _cmd_run(args: argparse.Namespace) -> int:
         if report.should_dispatch_engineering:
             print("  engineering queue ready to dispatch")
     return exit_rc
+
+
+def _cmd_probe_ir_sources(args: argparse.Namespace) -> int:
+    from value_investor.source_allowlist_reachability import (
+        apply_pending_heals,
+        check_source_allowlist_reachability,
+        ops_finding_summary,
+    )
+
+    findings, report = check_source_allowlist_reachability(
+        library_root=args.library_root,
+        apply_heals=bool(args.apply),
+    )
+    if args.apply and not args.no_apply:
+        apply_pending_heals(report, apply=True)
+    summary, healable = ops_finding_summary(report)
+    payload = {
+        "finding_count": len(findings),
+        "healable": healable,
+        "summary": summary,
+        "report": report.to_dict(),
+        "findings": findings,
+    }
+    if args.json:
+        print(json.dumps(payload, indent=2))
+    else:
+        print(f"IR allowlist probe: {len(report.rows)} URL(s)")
+        if summary:
+            print(summary)
+        if report.heals_applied:
+            print(f"  heals applied: {len(report.heals_applied)}")
+    return 0
 
 
 def _cmd_ingest_post_run_review(args: argparse.Namespace) -> int:

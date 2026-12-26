@@ -5024,6 +5024,40 @@ def check_sec_companyfacts_coverage(
     ]
 
 
+def check_source_allowlist_reachability(
+    *,
+    library_root: Path | None = None,
+    store_path: Path | None = None,
+    now: datetime | None = None,
+    apply_heals: bool = False,
+) -> list[OpsFinding]:
+    """Daily body-level probe for hunter IR allowlist URLs (replaces live_network CI).
+
+    Warn-only listing of unreachable hosts/tickers; ``auto_fixable=True`` when a
+    known canonical swap or a validated alternate host is ready. See
+    ``docs/ops/source-allowlist-reachability.md``.
+    """
+    from value_investor.source_allowlist_reachability import check_source_allowlist_reachability as _check
+
+    rows, _report = _check(
+        library_root=library_root,
+        store_path=store_path,
+        now=now,
+        apply_heals=apply_heals,
+    )
+    return [
+        OpsFinding(
+            severity=str(row["severity"]),
+            category=str(row["category"]),
+            title=str(row["title"]),
+            summary=str(row["summary"]),
+            auto_fixable=bool(row.get("auto_fixable")),
+            lane=row.get("lane"),
+        )
+        for row in rows
+    ]
+
+
 def check_source_host_health(
     *,
     data_dir: Path | None = None,
@@ -6393,6 +6427,35 @@ def apply_auto_fixes(
                     finding.fixed = True
                     finding.action_taken = detail
 
+    from value_investor.source_allowlist_reachability import (
+        DEFAULT_STORE_PATH as IR_REACH_STORE,
+        TITLE as IR_REACH_TITLE,
+        apply_pending_heals,
+        load_probe_store,
+        report_from_store,
+    )
+
+    ir_heal_pending = any(
+        row.title == IR_REACH_TITLE and row.auto_fixable and not row.fixed for row in findings
+    )
+    if ir_heal_pending and apply:
+        report = report_from_store(load_probe_store(IR_REACH_STORE))
+        applied = apply_pending_heals(report, apply=True)
+        if applied:
+            detail = "; ".join(
+                f"{row.get('ticker')}: {row.get('probe_url')} → "
+                f"{row.get('new_url') or row.get('alternate_url')} ({row.get('heal_action')})"
+                for row in applied[:6]
+            )
+            results.append({"action": "ir_allowlist_source_heal", "detail": detail})
+            from value_investor.source_allowlist_reachability import write_probe_store
+
+            write_probe_store(report, IR_REACH_STORE)
+            for finding in findings:
+                if finding.title == IR_REACH_TITLE:
+                    finding.fixed = True
+                    finding.action_taken = detail
+
     backtest_fixable = any(
         row.category == "backtest" and row.auto_fixable and not row.fixed for row in findings
     )
@@ -7270,6 +7333,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_vendor_per_share_rows))
     findings.extend(_guarded_check(check_annual_eps_sources))
     findings.extend(_guarded_check(check_source_host_health))
+    findings.extend(_guarded_check(check_source_allowlist_reachability))
     findings.extend(_guarded_check(check_operating_decline_gate))
     findings.extend(_guarded_check(check_sector_headwind_gate))
     findings.extend(_guarded_check(check_strategy_book_memo_job))
