@@ -225,9 +225,12 @@ Refresh after a full `pytest -m "not live_network" --durations=0` run:
 `python3 scripts/refresh_ci_pytest_durations.py /path/to/pytest.log`
 
 **Nightly automation:** `ci-main-nightly.yml` uploads each shard's
-`--durations=0` log and, when all four shards pass, job
-`refresh-ci-pytest-durations` merges them and commits
-`tests/ci_pytest_durations.json` to `main` (`[skip ci]`). Ops-monitor
+`--durations=0` log (even when pytest fails) and job
+`refresh-ci-pytest-durations` always merges available shard logs and commits
+`tests/ci_pytest_durations.json` to `main` (`[skip ci]`), using
+`refresh_ci_pytest_durations.py --merge-existing` so missing or partial
+shard logs do not drop modules from the store (new timings override; retained
+elsewhere until the next full coverage refresh). Ops-monitor
 `check_ci_pytest_durations` warns when the store is stale or shard spread drifts.
 Manual merge from a local full run is still fine via the same refresh script.
 

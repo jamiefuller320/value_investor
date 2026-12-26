@@ -73,14 +73,17 @@ jobs:
           pytest -q --durations=0 $FILES 2>&1 | tee "${RUNNER_TEMP}/pytest-durations.log"
 
       - name: Upload pytest durations log
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pytest-durations-${{ matrix.shard }}
           path: ${{ runner.temp }}/pytest-durations.log
           retention-days: 7
+          if-no-files-found: ignore
 
   refresh-ci-pytest-durations:
     needs: test
+    if: ${{ always() && needs.test.result != 'skipped' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -101,6 +104,7 @@ jobs:
           set -euo pipefail
           cat pytest-duration-logs/*.log > /tmp/merged-pytest-durations.log
           python3 scripts/refresh_ci_pytest_durations.py /tmp/merged-pytest-durations.log \
+            --merge-existing \
             --marker "nightly full suite (live_network included)"
 
       # gha_commit_artifacts.sh rebases and retries pushes while catalogue /
