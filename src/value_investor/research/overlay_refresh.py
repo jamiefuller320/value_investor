@@ -288,6 +288,201 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
     }
 
 
+def _gap_fill_archive_market_ids(
+    *,
+    market: str | None,
+    ticker: str,
+    library_root: Path | None = None,
+) -> list[str]:
+    """Market shards to probe for universe filing archive ``pack_index.json`` hits."""
+    from value_investor.library_dedupe import research_home_market
+
+    root = Path(library_root or _DEFAULT_LIBRARY_ROOT)
+    ordered: list[str] = []
+    seen: set[str] = set()
+    mid = str(market or "").strip()
+    if mid and mid not in seen:
+        ordered.append(mid)
+        seen.add(mid)
+    home = research_home_market(root, ticker)
+    if home and home not in seen:
+        ordered.append(home)
+        seen.add(home)
+    return ordered
+
+
+def _gap_fill_archive_url_key(url: str) -> str:
+    return str(url or "").strip().rstrip("/")
+
+
+def _gap_fill_read_archive_object_text(obj: dict[str, Any]) -> str | None:
+    """Decode one cold-pack object (raw utf-8 or zstd-normalized). Fail-open per object."""
+    raw = str(obj.get("raw_path") or "").strip()
+    if raw:
+        path = Path(raw)
+        if path.is_file():
+            try:
+                text = path.read_text(encoding="utf-8")
+            except OSError:
+                text = ""
+            if str(text or "").strip():
+                return text
+
+    norm = str(obj.get("normalized_path") or "").strip()
+    if not norm:
+        return None
+    path = Path(norm)
+    if not path.is_file():
+        return None
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    codec = str(obj.get("normalized_codec") or "utf-8").strip().lower()
+    if codec == "zstd":
+        try:
+            import zstandard as zstd  # type: ignore[import-not-found]
+
+            data = zstd.ZstdDecompressor().decompress(data)
+        except Exception:  # noqa: BLE001 — optional dep / corrupt object
+            return None
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    return text if str(text or "").strip() else None
+
+
+def _gap_fill_hydrate_universe_archive_filing_bodies(
+    *,
+    sources_dir: Path,
+    ticker: str,
+    company_name: str,
+    market: str | None,
+    max_bodies: int = 20,
+    archive_cold_root: Path | None = None,
+) -> dict[str, Any]:
+    """Materialize gap-fill bodies from universe filing archive cold packs (fail-open).
+
+    When the nightly archive pack workflow times out, bodies may already sit under
+    ``docs/data/archive/universe_filings`` while ingest-improvement gap-closure runs in
+    isolated tmp dirs. Match pack URLs to the local filing index and copy text into
+    ``filings/bodies`` before regional refetch ladders hit the network.
+    Finding family ``1c855b1331d7883f`` (Universe filing archive pack workflow failure).
+    """
+    from value_investor.research.filings import reconcile_filings_index_body_flags
+    from value_investor.universe_filing_archive_hydrate import (
+        DEFAULT_COLD_ROOT,
+        try_hydrate_pack,
+    )
+
+    sources_dir = Path(sources_dir)
+    filings_dir = sources_dir / "filings"
+    index_path = filings_dir / "filings_index.json"
+    bodies_dir = filings_dir / "bodies"
+    cold_root = Path(archive_cold_root or DEFAULT_COLD_ROOT)
+
+    if not index_path.is_file():
+        return {"skipped": True, "note": "no_local_filings_index", "ticker": ticker}
+
+    try:
+        payload = read_json(index_path)
+    except (OSError, ValueError, TypeError) as exc:
+        return {"skipped": True, "note": str(exc), "ticker": ticker}
+
+    filings = list(payload.get("filings") or [])
+    before = sum(1 for row in filings if row.get("has_body"))
+
+    pack_hit: dict[str, Any] | None = None
+    pack_market: str | None = None
+    url_to_text: dict[str, str] = {}
+    for market_id in _gap_fill_archive_market_ids(market=market, ticker=ticker):
+        result = try_hydrate_pack(market_id, ticker, cold_root=cold_root)
+        if result.status != "hit" or not result.objects:
+            continue
+        pack_hit = {
+            "status": result.status,
+            "market_id": result.market_id,
+            "pack_path": result.pack_path,
+            "object_count": result.object_count,
+        }
+        pack_market = market_id
+        for obj in result.objects:
+            if not isinstance(obj, dict):
+                continue
+            url = _gap_fill_archive_url_key(str(obj.get("url") or ""))
+            if not url or url in url_to_text:
+                continue
+            text = _gap_fill_read_archive_object_text(obj)
+            if text:
+                url_to_text[url] = text
+        break
+
+    if pack_hit is None:
+        return {
+            "skipped": True,
+            "note": "no_universe_archive_pack",
+            "ticker": ticker,
+            "market": market,
+        }
+
+    if not url_to_text:
+        return {
+            "skipped": True,
+            "note": "universe_archive_pack_empty",
+            "ticker": ticker,
+            "market": pack_market,
+            "pack": pack_hit,
+        }
+
+    bodies_dir.mkdir(parents=True, exist_ok=True)
+    materialized = 0
+    attempted = 0
+    for row in filings:
+        if materialized >= max_bodies:
+            break
+        if not isinstance(row, dict):
+            continue
+        row_id = str(row.get("id") or "").strip()
+        url = _gap_fill_archive_url_key(str(row.get("url") or ""))
+        if not row_id or not url:
+            continue
+        local_path = bodies_dir / f"{row_id}.txt"
+        if local_path.is_file():
+            continue
+        text = url_to_text.get(url)
+        if not text:
+            continue
+        attempted += 1
+        local_path.write_text(text, encoding="utf-8")
+        materialized += 1
+
+    reconcile: dict[str, Any] = {
+        "restored": 0,
+        "with_body_before": before,
+        "with_body_after": before,
+    }
+    if materialized > 0:
+        reconcile = reconcile_filings_index_body_flags(
+            filings_dir,
+            company_name=company_name,
+            ticker=ticker,
+        )
+
+    return {
+        "skipped": False,
+        "ticker": ticker,
+        "market": pack_market,
+        "pack": pack_hit,
+        "attempted": attempted,
+        "materialized": materialized,
+        "with_body_before": before,
+        "with_body_after": int(reconcile.get("with_body_after") or before),
+        "reconcile": reconcile,
+        "note": "gap_fill_universe_archive_filing_bodies_hydrate",
+    }
+
+
 def _gap_fill_retry_us_exchange_body_refresh(payload: dict[str, Any]) -> bool:
     """True when gap-closure should run the US EDGAR ladder after ``prepare``.
 
@@ -884,6 +1079,7 @@ def install_gap_fill_library_cold_filing_bodies_hydrate_hook() -> None:
     batching can thicken bodies when dual-write uploads fail or lag behind library ingest.
     Finding family ``3640c156c660adda`` (library cold dual-write workflow overdue).
     Finding family ``b19065ad1a3c35bb`` (library cold dual-write workflow failure).
+    Finding family ``1c855b1331d7883f`` (Universe filing archive pack workflow failure).
     """
     if getattr(install_gap_fill_library_cold_filing_bodies_hydrate_hook, "_installed", False):
         return
@@ -902,20 +1098,46 @@ def install_gap_fill_library_cold_filing_bodies_hydrate_hook() -> None:
         sources_dir = Path(kwargs["sources_dir"])
         company_name = str(kwargs.get("company_name") or "")
 
-        hydrate = _gap_fill_hydrate_library_cold_filing_bodies(
+        library_hydrate = _gap_fill_hydrate_library_cold_filing_bodies(
             sources_dir=sources_dir,
             ticker=ticker,
             company_name=company_name,
             market=market,
         )
-        if hydrate.get("skipped"):
+        archive_hydrate = _gap_fill_hydrate_universe_archive_filing_bodies(
+            sources_dir=sources_dir,
+            ticker=ticker,
+            company_name=company_name,
+            market=market,
+        )
+        if library_hydrate.get("skipped") and archive_hydrate.get("skipped"):
             return payload
 
         payload = dict(payload)
-        payload["library_cold_body_hydrate"] = hydrate
-        materialized = int(hydrate.get("materialized") or 0)
+        if not library_hydrate.get("skipped"):
+            payload["library_cold_body_hydrate"] = library_hydrate
+        if not archive_hydrate.get("skipped"):
+            payload["universe_archive_body_hydrate"] = archive_hydrate
+
+        lib_materialized = int(library_hydrate.get("materialized") or 0)
+        archive_materialized = int(archive_hydrate.get("materialized") or 0)
+        materialized = lib_materialized + archive_materialized
         if materialized <= 0:
             return payload
+
+        with_body_before = library_hydrate.get("with_body_before")
+        if with_body_before is None:
+            with_body_before = archive_hydrate.get("with_body_before")
+        with_body_after = archive_hydrate.get("with_body_after")
+        if with_body_after is None:
+            with_body_after = library_hydrate.get("with_body_after")
+
+        if archive_materialized > 0 and lib_materialized > 0:
+            hydrate_note = "library_cold_and_universe_archive_body_hydrate"
+        elif archive_materialized > 0:
+            hydrate_note = "universe_archive_filing_bodies_hydrate"
+        else:
+            hydrate_note = "library_cold_filing_bodies_hydrate"
 
         payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
         body = dict(payload.get("body_refetch") or {})
@@ -923,9 +1145,9 @@ def install_gap_fill_library_cold_filing_bodies_hydrate_hook() -> None:
             payload["body_refetch"] = {
                 **body,
                 "fetched": materialized,
-                "with_body_before": hydrate.get("with_body_before"),
-                "with_body_after": hydrate.get("with_body_after"),
-                "note": "library_cold_filing_bodies_hydrate",
+                "with_body_before": with_body_before,
+                "with_body_after": with_body_after,
+                "note": hydrate_note,
             }
 
         map_path = sources_dir / "gap_fill_source_map.json"
@@ -937,17 +1159,27 @@ def install_gap_fill_library_cold_filing_bodies_hydrate_hook() -> None:
                 source_map = dict(payload)
             else:
                 source_map = dict(source_map)
-            source_map["library_cold_body_hydrate"] = hydrate
+            if not library_hydrate.get("skipped"):
+                source_map["library_cold_body_hydrate"] = library_hydrate
+            if not archive_hydrate.get("skipped"):
+                source_map["universe_archive_body_hydrate"] = archive_hydrate
             source_map["inventory"] = payload["inventory"]
             if int((payload.get("body_refetch") or {}).get("fetched") or 0) == materialized:
                 source_map["body_refetch"] = payload["body_refetch"]
             instructions = str(source_map.get("instructions") or "")
+            extra = ""
             if "library_cold_body_hydrate" not in instructions:
-                source_map["instructions"] = (
-                    instructions.rstrip()
-                    + " Compare library_cold_body_hydrate vs body_refetch when dual-write "
+                extra += (
+                    " Compare library_cold_body_hydrate vs body_refetch when dual-write "
                     "lag leaves filing bodies only in cold S3 (observe-only)."
                 )
+            if "universe_archive_body_hydrate" not in instructions:
+                extra += (
+                    " Compare universe_archive_body_hydrate when archive-pack cold objects "
+                    "exist but the nightly workflow timed out (observe-only)."
+                )
+            if extra:
+                source_map["instructions"] = instructions.rstrip() + extra
             write_json(map_path, source_map, compact=False, compress=False)
 
         return payload
