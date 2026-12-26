@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-26T20:38:44.839410+00:00",
+  "compiled_at": "2026-12-26T23:09:13.116783+00:00",
   "run_at": null,
-  "task_count": 423,
+  "task_count": 424,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7406,6 +7406,43 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/674",
       "pr_number": 674,
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
+    },
+    {
+      "id": "eng-20261226-12",
+      "area": "ops",
+      "title": "Data self-heal 941f0ccddf1746af: universe-filing-archive-pack.yml",
+      "summary": "Data workflow universe-filing-archive-pack.yml failed step unknown. Error: recent workflow failure: universe filing archive pack. unresolved run(s) since last success (failure; runs: ).",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "universe-filing-archive-pack.yml",
+        "signature": "941f0ccddf1746af",
+        "step": "unknown",
+        "normalized_error": "recent workflow failure: universe filing archive pack. unresolved run(s) since last success (failure; runs: ).",
+        "run_id": null,
+        "run_url": null,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/universe_filing_archive_pack_run.py",
+        "src/value_investor/universe_filing_archive_pack_order.py",
+        "tests/test_universe_filing_archive_pack.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261226-08",
@@ -26913,7 +26950,7 @@
     "last_sent_at": "2026-12-26T14:29:31.046816+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-26T20:38:44.839410+00:00",
+  "generated_at": "2026-12-26T23:09:13.116783+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-04",
