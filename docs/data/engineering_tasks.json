@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-26T08:00:28.213986+00:00",
+  "compiled_at": "2026-12-26T08:59:27.278143+00:00",
   "run_at": null,
-  "task_count": 420,
+  "task_count": 421,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7406,6 +7406,43 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/674",
       "pr_number": 674,
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
+    },
+    {
+      "id": "eng-20261226-05",
+      "area": "ops",
+      "title": "Data self-heal 488ce35999851f6c: universe-filing-archive-pack.yml",
+      "summary": "Data workflow universe-filing-archive-pack.yml failed step set -euo pipefail. Error: archive-pack run gated archive pack (thin apply / suspend fail-open) ##[error]the action 'run gated archive pack (thin apply / suspend fail-open)' has timed out after minutes. Run: https://github.com/jamiefuller320/value_investor/actions/runs/51921005569",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "universe-filing-archive-pack.yml",
+        "signature": "488ce35999851f6c",
+        "step": "set -euo pipefail",
+        "normalized_error": "archive-pack run gated archive pack (thin apply / suspend fail-open) ##[error]the action 'run gated archive pack (thin apply / suspend fail-open)' has timed out after minutes.",
+        "run_id": "51921005569",
+        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51921005569",
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/universe_filing_archive_pack_run.py",
+        "src/value_investor/universe_filing_archive_pack_order.py",
+        "tests/test_universe_filing_archive_pack.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261226-02",
@@ -26739,7 +26776,7 @@
     "last_sent_at": "2026-12-26T08:32:31.361575+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-26T08:00:28.213986+00:00",
+  "generated_at": "2026-12-26T08:59:27.278143+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-04",
