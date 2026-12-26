@@ -9,11 +9,12 @@ from __future__ import annotations
 import json
 import time
 import urllib.parse
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from value_investor.storage import read_json, write_json
 
@@ -27,7 +28,7 @@ DEFAULT_MAX_PROBE_REQUESTS = 120
 DEFAULT_MAX_PROBE_SECONDS = 900.0
 
 
-class FailureClass(str, Enum):
+class FailureClass(StrEnum):
     TRANSPORT = "transport"
     URL_GONE = "url_gone"
     HOST_BLOCK = "host_block"
@@ -224,7 +225,10 @@ def priority_probe_tickers(
     repo_root: Path | None = None,
 ) -> list[str]:
     """Strategy holdings ∪ signal-day ∪ feeder buy-tier (allowlist names only)."""
-    from value_investor.decision_input_inventory import load_paper_holdings, load_strategy_book_open_tickers
+    from value_investor.decision_input_inventory import (
+        load_paper_holdings,
+        load_strategy_book_open_tickers,
+    )
     from value_investor.research.filings import fetch_filings_ir_allowlist
     from value_investor.strategy_book_memo_job import open_primary_holdings
     from value_investor.strategy_book_signals import repo_paths
@@ -329,8 +333,8 @@ def alternate_candidates_for_row(
     from value_investor.hunter_url_monitor import canonical_replacement_url
     from value_investor.research.filings import (
         _BUILTIN_IR_URLS,
-        _is_non_filing_publisher_url,
         _ir_allowlist_period_from_url,
+        _is_non_filing_publisher_url,
         load_ir_url_allowlist,
     )
 
@@ -395,7 +399,10 @@ def probe_ticker_urls(
     library_root: Path | None = None,
 ) -> list[ProbeRow]:
     """Probe every allowlist URL for one ticker."""
-    from value_investor.research.filings import fetch_filings_ir_allowlist, _ir_allowlist_period_from_url
+    from value_investor.research.filings import (
+        _ir_allowlist_period_from_url,
+        fetch_filings_ir_allowlist,
+    )
 
     rows: list[ProbeRow] = []
     for entry in fetch_filings_ir_allowlist(ticker):
@@ -509,7 +516,10 @@ def run_probe(
     rotation_cursor: int = 0,
 ) -> ProbeReport:
     from value_investor.hunter_auto_merge import live_fetch_hunter_urls
-    from value_investor.research.filings import fetch_filings_ir_allowlist, _ir_allowlist_period_from_url
+    from value_investor.research.filings import (
+        _ir_allowlist_period_from_url,
+        fetch_filings_ir_allowlist,
+    )
 
     moment = now or datetime.now(UTC)
     fetch = live_fetch or live_fetch_hunter_urls

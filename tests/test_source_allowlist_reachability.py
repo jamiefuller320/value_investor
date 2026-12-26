@@ -9,16 +9,15 @@ from pathlib import Path
 import pytest
 
 from value_investor.source_allowlist_reachability import (
-    FailureClass,
     TITLE,
     TRANSPORT_STREAK_WARN_DAYS,
+    FailureClass,
     apply_probe_validated_repair,
     classify_live_fetch_failure,
     ops_finding_summary,
     priority_probe_tickers,
-    promote_ir_allowlist_alternate,
     probe_one_url,
-    probe_ticker_urls,
+    promote_ir_allowlist_alternate,
     queue_validated_repairs,
     repair_landed_in_filings,
     report_from_store,

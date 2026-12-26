@@ -193,12 +193,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
 def _cmd_probe_ir_sources(args: argparse.Namespace) -> int:
     from value_investor.engineering_tasks import COMMITTED_TASKS_PATH
     from value_investor.source_allowlist_reachability import (
+        DEFAULT_STORE_PATH,
         check_source_allowlist_reachability,
         load_probe_store,
         ops_finding_summary,
         queue_validated_repairs,
         write_probe_store,
-        DEFAULT_STORE_PATH,
     )
 
     findings, report = check_source_allowlist_reachability(library_root=args.library_root)
