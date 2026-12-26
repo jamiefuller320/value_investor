@@ -6782,9 +6782,7 @@ def workflow_stale_only_failures(findings: list[OpsFinding]) -> bool:
     unfixed_fails = [
         row
         for row in findings
-        if row.severity == "fail"
-        and not row.fixed
-        and finding_lane(row) == LANE_OPS_WARNING
+        if row.severity == "fail" and not row.fixed and finding_lane(row) == LANE_OPS_WARNING
     ]
     if not unfixed_fails:
         return False
