@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-26T03:04:00.182678+00:00",
+  "compiled_at": "2026-12-26T06:09:58.622344+00:00",
   "run_at": null,
-  "task_count": 417,
+  "task_count": 418,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7406,6 +7406,45 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/674",
       "pr_number": 674,
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
+    },
+    {
+      "id": "eng-20261226-02",
+      "area": "ingest",
+      "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
+      "summary": "Data workflow ingest-loop.yml failed step unknown. Error: recent workflow failure: ftse ingest loop. unresolved run(s) since last success (failure; runs: , , ).",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "ingest-loop.yml",
+        "signature": "96e1b5db1b7a39c0",
+        "step": "unknown",
+        "normalized_error": "recent workflow failure: ftse ingest loop. unresolved run(s) since last success (failure; runs: , , ).",
+        "run_id": null,
+        "run_url": null,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for .github/workflows/ingest-loop.yml",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        ".github/workflows/ingest-loop.yml",
+        "src/value_investor/ingest_loop.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "tests/test_ingest_loop.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261223-07",
@@ -26607,7 +26646,7 @@
     "last_sent_at": "2026-12-23T08:25:03.048349+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-26T03:04:00.182678+00:00",
+  "generated_at": "2026-12-26T06:09:58.622344+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-04",
