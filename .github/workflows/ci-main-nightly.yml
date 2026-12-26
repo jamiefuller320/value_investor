@@ -104,6 +104,7 @@ jobs:
           set -euo pipefail
           cat pytest-duration-logs/*.log > /tmp/merged-pytest-durations.log
           python3 scripts/refresh_ci_pytest_durations.py /tmp/merged-pytest-durations.log \
+            --merge-existing \
             --marker "nightly full suite (live_network included)"
 
       # gha_commit_artifacts.sh rebases and retries pushes while catalogue /
