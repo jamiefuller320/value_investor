@@ -76,6 +76,9 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     fetch overwrites ``body_refetch`` and must not skip the gap-closure UK ladder.
     Finding family ``5fb2c7a3f7da0571`` (FTSE decision-input utilization: BTRW.L, FGP.L,
     IAG.L, KIE.L, LRE.L).
+    Finding family ``88469199871c41df`` (FTSE ingest loop workflow failure): committed
+    ``docs/data/research`` hydrate may raise ``body_refetch.fetched`` without running the
+    UK primary ladder — still refetch after ``library_cold_filing_bodies_hydrate``.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -88,7 +91,9 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
         return True
     if int(body.get("fetched") or 0) <= 0:
         return True
-    return note == "refetch_ir_allowlist_filing_bodies"
+    return (
+        note == "refetch_ir_allowlist_filing_bodies" or note == "library_cold_filing_bodies_hydrate"
+    )
 
 
 _DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
@@ -136,6 +141,13 @@ def _gap_fill_library_sources_candidate_dirs(
         if home and home != mid:
             _append_research_market(home)
     else:
+        if _gap_fill_market_bucket(market, ticker) == "uk":
+            from value_investor.research.market_store import DEFAULT_DATA_DIR
+
+            ftse_root = committed_research_dir("ftse350", data_dir=DEFAULT_DATA_DIR)
+            ticker_dir = library_ticker_dir(ftse_root, ticker)
+            if ticker_dir is not None:
+                ordered.append(ticker_dir / "sources")
         ordered.append(catalogue_sources_dir(root, ticker))
         home = research_home_market(root, ticker)
         if home:
@@ -182,6 +194,9 @@ def _gap_fill_library_sources_dir(
     for candidate in _gap_fill_library_sources_candidate_dirs(ticker=ticker, market=market):
         filings_index = candidate / "filings" / "filings_index.json"
         if filings_index.is_file() or library_path_available(filings_index):
+            return candidate
+        bodies_dir = candidate / "filings" / "bodies"
+        if bodies_dir.is_dir() and any(bodies_dir.glob("*.txt")):
             return candidate
     return None
 
