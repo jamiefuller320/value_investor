@@ -15,7 +15,6 @@ from value_investor.universe_filing_archive_pack_order import (
     summarize_plan_by_week,
 )
 from value_investor.universe_filing_archive_pack_run import (
-    ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS,
     FINDING_TITLE_STALE,
     archive_lane_http_get_factory,
     archive_lane_scalar_http_timeout,
@@ -24,64 +23,9 @@ from value_investor.universe_filing_archive_pack_run import (
     merge_unit_results_into_by_market,
     ops_finding_from_bottleneck_review,
     resolve_archive_market_roster,
-    resolve_pack_assemble_wall_clock_seconds,
     run_universe_filing_archive_pack,
-    select_archive_tickers_respecting_deadline,
     unit_status_counts,
 )
-from value_investor.universe_filing_archive_wall_clock import (
-    DEFAULT_ARCHIVE_PACK_WALL_CLOCK_SECONDS,
-    wall_clock_deadline,
-)
-
-
-def test_resolve_pack_assemble_wall_clock_applies_headroom_and_fallback(
-    monkeypatch,
-) -> None:
-    monkeypatch.delenv("ARCHIVE_PACK_WALL_CLOCK_SECONDS", raising=False)
-    assert resolve_pack_assemble_wall_clock_seconds(dry_run=True) is None
-    assert resolve_pack_assemble_wall_clock_seconds(dry_run=False) == max(
-        60.0,
-        float(DEFAULT_ARCHIVE_PACK_WALL_CLOCK_SECONDS) - ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS,
-    )
-    monkeypatch.setenv("ARCHIVE_PACK_WALL_CLOCK_SECONDS", "1260")
-    assert (
-        resolve_pack_assemble_wall_clock_seconds()
-        == 1260.0 - ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS
-    )
-    assert resolve_pack_assemble_wall_clock_seconds(explicit=0.05) == 0.05
-
-
-def test_select_archive_tickers_stops_hydrate_scan_at_deadline(tmp_path: Path) -> None:
-    import time
-
-    library = tmp_path / "library"
-    cold = tmp_path / "cold"
-    screen = library / "markets" / "sp500" / "screen"
-    screen.mkdir(parents=True)
-    rows = ["ticker,name"] + [f"T{i:03d},Co {i}" for i in range(80)]
-    (screen / "latest_universe.csv").write_text("\n".join(rows), encoding="utf-8")
-    started = time.monotonic()
-    deadline = wall_clock_deadline(0.12, now=started)
-
-    def slow_hydrated(_mid: str, _tick: str, *, cold_root: Path) -> bool:
-        _ = cold_root
-        time.sleep(0.02)
-        return True
-
-    with mock.patch(
-        "value_investor.universe_filing_archive_writer.pack_is_hydrated",
-        side_effect=slow_hydrated,
-    ):
-        result = select_archive_tickers_respecting_deadline(
-            "sp500",
-            max_tickers=2,
-            library_root=library,
-            cold_root=cold,
-            wall_clock_deadline=deadline,
-        )
-    assert result["tickers"] == []
-    assert int(result["scanned"]) < 80
 
 
 def test_archive_lane_scalar_http_timeout_avoids_connect_read_tuple() -> None:

@@ -21,7 +21,6 @@ Artifacts:
 
 from __future__ import annotations
 
-import csv
 import time
 import uuid
 from collections.abc import Iterator
@@ -48,10 +47,8 @@ from value_investor.universe_filing_archive_stage import resolve_apply_caps
 from value_investor.universe_filing_archive_wall_clock import (
     BUDGET_REACHED_LOG_LINE,
     BUDGET_REACHED_OUTCOME,
-    DEFAULT_ARCHIVE_PACK_WALL_CLOCK_SECONDS,
     archive_http_connect_read_timeout,
     resolve_archive_pack_wall_clock_seconds,
-    wall_clock_budget_exhausted,
     wall_clock_deadline,
 )
 from value_investor.universe_filing_archive_writer import (
@@ -74,95 +71,6 @@ FINDING_TITLE_BOTTLENECK = "Universe archive pack processing bottleneck"
 DEFAULT_STALE_AFTER_HOURS = 36.0
 # Observe-only warn when one stage dominates wall time on an allowed dry pass.
 DEFAULT_DOMINANT_STAGE_SHARE = 0.6
-# Reserve time under the GHA pack step (24m) for in-flight HTTP, hydrate scans,
-# artifact write, and the post-pack summary script after assemble stops.
-ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS = 180.0
-
-
-def resolve_pack_assemble_wall_clock_seconds(
-    *,
-    explicit: float | None = None,
-    dry_run: bool = False,
-) -> float | None:
-    """Assemble-phase wall clock budget (env/default minus safety headroom)."""
-    if explicit is not None:
-        return max(0.01, float(explicit))
-    raw = resolve_archive_pack_wall_clock_seconds()
-    if raw is None:
-        if dry_run:
-            return None
-        raw = float(DEFAULT_ARCHIVE_PACK_WALL_CLOCK_SECONDS)
-    return max(60.0, raw - ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS)
-
-
-def select_archive_tickers_respecting_deadline(
-    market_id: str,
-    *,
-    max_tickers: int = 2,
-    library_root: Path | None = None,
-    universe_csv: Path | None = None,
-    cold_root: Path | None = None,
-    skip_hydrated: bool = True,
-    wall_clock_deadline: float | None = None,
-) -> dict[str, Any]:
-    """Like the writer ticker cap walk, but yields when the assemble deadline passes."""
-    from value_investor.universe_filing_archive_writer import (
-        DEFAULT_LIBRARY_ROOT,
-        pack_is_hydrated,
-    )
-
-    mid = str(market_id or "").strip()
-    cap = max(0, int(max_tickers))
-    root_lib = Path(library_root or DEFAULT_LIBRARY_ROOT)
-    empty: dict[str, Any] = {
-        "tickers": [],
-        "skipped_hydrated": 0,
-        "scanned": 0,
-        "skip_hydrated": False,
-    }
-    if not mid or cap <= 0:
-        return empty
-    path = (
-        Path(universe_csv)
-        if universe_csv is not None
-        else (root_lib / "markets" / mid / "screen" / "latest_universe.csv")
-    )
-    if not path.exists():
-        return empty
-    do_skip = bool(skip_hydrated) and cold_root is not None
-    root = Path(cold_root) if cold_root is not None else None
-    out: list[dict[str, str]] = []
-    skipped = 0
-    scanned = 0
-    seen: set[str] = set()
-    try:
-        with path.open(encoding="utf-8", newline="") as fh:
-            reader = csv.DictReader(fh)
-            for row in reader:
-                if wall_clock_deadline is not None and wall_clock_budget_exhausted(
-                    wall_clock_deadline
-                ):
-                    break
-                tick = str(row.get("ticker") or "").strip().upper()
-                if not tick or tick in seen:
-                    continue
-                seen.add(tick)
-                scanned += 1
-                if do_skip and root is not None and pack_is_hydrated(mid, tick, cold_root=root):
-                    skipped += 1
-                    continue
-                name = str(row.get("name") or row.get("company_name") or tick).strip()
-                out.append({"ticker": tick, "name": name, "market_id": mid})
-                if len(out) >= cap:
-                    break
-    except OSError:
-        return empty
-    return {
-        "tickers": out,
-        "skipped_hydrated": skipped,
-        "scanned": scanned,
-        "skip_hydrated": do_skip,
-    }
 
 
 def archive_lane_scalar_http_timeout() -> float:
@@ -200,29 +108,6 @@ def _patch_archive_writer_scalar_http() -> Iterator[None]:
         yield
     finally:
         archive_writer._archive_http_get_factory = prior
-
-
-@contextmanager
-def _patch_deadline_aware_ticker_select(
-    wall_clock_deadline: float | None,
-) -> Iterator[None]:
-    """Hydrate scans can dominate assemble; stop the CSV walk when the deadline hits."""
-    from value_investor import universe_filing_archive_writer as archive_writer
-
-    prior = archive_writer.select_archive_tickers
-
-    def bound_select(*args: Any, **kwargs: Any) -> dict[str, Any]:
-        return select_archive_tickers_respecting_deadline(
-            *args,
-            wall_clock_deadline=wall_clock_deadline,
-            **kwargs,
-        )
-
-    archive_writer.select_archive_tickers = bound_select  # type: ignore[method-assign]
-    try:
-        yield
-    finally:
-        archive_writer.select_archive_tickers = prior
 
 
 def _now() -> datetime:
@@ -948,19 +833,15 @@ def run_universe_filing_archive_pack(
         else int(resolved_caps["max_bodies_per_ticker"])
     )
 
-    resolved_wall_budget = resolve_pack_assemble_wall_clock_seconds(
-        explicit=(
-            float(wall_clock_budget_seconds) if wall_clock_budget_seconds is not None else None
-        ),
-        dry_run=dry_run,
-    )
-    nominal_wall_budget = (
+    resolved_wall_budget = (
         float(wall_clock_budget_seconds)
         if wall_clock_budget_seconds is not None
         else resolve_archive_pack_wall_clock_seconds()
     )
-    if nominal_wall_budget is None and not dry_run:
-        nominal_wall_budget = float(DEFAULT_ARCHIVE_PACK_WALL_CLOCK_SECONDS)
+    pack_deadline = wall_clock_deadline(
+        resolved_wall_budget,
+        now=wall_clock_started_monotonic,
+    )
 
     run_id = f"uap-{clock.strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
     stages: list[dict[str, Any]] = []
@@ -1076,12 +957,6 @@ def run_universe_filing_archive_pack(
     stage_name = "assemble_dry" if dry_run else "assemble"
     assemble_timer = _StageTimer(stage_name)
     assemble_timer.start()
-    pack_deadline = wall_clock_deadline(
-        resolved_wall_budget,
-        now=wall_clock_started_monotonic
-        if wall_clock_started_monotonic is not None
-        else time.monotonic(),
-    )
     try:
         if dry_run:
             assemble = {
@@ -1115,12 +990,7 @@ def run_universe_filing_archive_pack(
                 if discover_fn is None or body_fetch_fn is None
                 else nullcontext()
             )
-            ticker_patch = (
-                _patch_deadline_aware_ticker_select(pack_deadline)
-                if pack_deadline is not None
-                else nullcontext()
-            )
-            with writer_http_patch, ticker_patch:
+            with writer_http_patch:
                 assemble = assemble_archive_pack_units(
                     plan,
                     cold_root=Path(cold_root),
@@ -1151,7 +1021,7 @@ def run_universe_filing_archive_pack(
                         (assemble.get("capacity_isolation") or {}).get("isolation_ok")
                     ),
                     wall_clock_budget_reached=bool(assemble.get("wall_clock_budget_reached")),
-                    wall_clock_budget_seconds=nominal_wall_budget,
+                    wall_clock_budget_seconds=resolved_wall_budget,
                     note=str(assemble.get("note") or "Thin quiet cold-store assemble"),
                 )
             )
@@ -1160,7 +1030,7 @@ def run_universe_filing_archive_pack(
         errors.append(f"assemble: {exc}")
 
     budget_reached = bool(assemble.get("wall_clock_budget_reached"))
-    assemble["wall_clock_budget_seconds"] = nominal_wall_budget
+    assemble["wall_clock_budget_seconds"] = resolved_wall_budget
     if budget_reached:
         outcome = BUDGET_REACHED_OUTCOME
         assemble["budget_message"] = BUDGET_REACHED_LOG_LINE
@@ -1197,7 +1067,6 @@ def run_universe_filing_archive_pack(
 
 
 __all__ = [
-    "ARCHIVE_PACK_ASSEMBLE_HEADROOM_SECONDS",
     "DEFAULT_BOTTLENECK_PATH",
     "DEFAULT_DOMINANT_STAGE_SHARE",
     "DEFAULT_LOOKBACK_WEEKS",
@@ -1211,8 +1080,6 @@ __all__ = [
     "SCHEMA_VERSION",
     "archive_lane_http_get_factory",
     "archive_lane_scalar_http_timeout",
-    "resolve_pack_assemble_wall_clock_seconds",
-    "select_archive_tickers_respecting_deadline",
     "build_bottleneck_review",
     "capped_unit_results",
     "format_bottleneck_review_summary",
