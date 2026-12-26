@@ -72,6 +72,32 @@ def user_agent_for_url(url: str | None) -> str:
     return USER_AGENT
 
 
+# Third-party news / quote shells indexed via Google News — never statutory filings.
+_NON_FILING_PUBLISHER_HOST_SUFFIXES = (
+    "ad-hoc-news.de",
+    "pluang.com",
+    "scanx.trade",
+    "simplywall.st",
+    "theglobeandmail.com",
+    "tipranks.com",
+)
+
+
+def _is_non_filing_publisher_url(url: str | None) -> bool:
+    """True for known news-aggregator hosts and GNW press-release HTML (not PDF)."""
+    text = str(url or "").strip()
+    if not text:
+        return False
+    lower = text.lower()
+    if "globenewswire.com/news-release/" in lower:
+        return True
+    parsed = urllib.parse.urlparse(lower)
+    host = (parsed.hostname or "").lower()
+    if not host:
+        return False
+    return any(host == suffix or host.endswith(f".{suffix}") for suffix in _NON_FILING_PUBLISHER_HOST_SUFFIXES)
+
+
 def fetch_shell_blocks_body(raw: bytes, url: str | None) -> bool:
     """True when a 2xx body is an HTML WAF/login shell rather than a filing."""
     if not raw or raw[:4] == b"%PDF":
@@ -2646,6 +2672,8 @@ def _is_index_noise_row(row: dict[str, Any]) -> bool:
     url = str(row.get("url") or "").lower()
     headline = str(row.get("headline") or "").lower()
     source = str(row.get("source") or "")
+    if _is_non_filing_publisher_url(url):
+        return True
     if "news.google.com" in url:
         # UK RNS ingest rows keep Google News wrappers until unified fetch decodes them;
         # still drop share-price / chart shells (eng-20261206-01).
@@ -6409,6 +6437,9 @@ def fetch_filing_body(
 ) -> str | None:
     """Download and extract plain text from a direct announcement URL."""
     if not url or not url.startswith("http"):
+        return None
+    if _is_non_filing_publisher_url(url):
+        logger.debug("Filing body fetch skipped non-filing publisher URL: %s", url)
         return None
     url = _sanitize_http_url(url)
     url = _resolve_ir_allowlist_fetch_url(url)

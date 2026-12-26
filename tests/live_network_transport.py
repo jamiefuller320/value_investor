@@ -5,6 +5,8 @@ from __future__ import annotations
 import time
 import urllib.error
 
+import pytest
+
 from value_investor.research.filings import _http_get, fetch_filing_body
 
 
@@ -55,3 +57,15 @@ def live_fetch_filing_body_hunter(url: str, *, attempts: int = 3) -> tuple[str |
         if i + 1 < attempts:
             time.sleep(1.5 * (i + 1))
     return body, last_errors
+
+
+def hunter_live_filing_body(url: str, *, attempts: int = 3, min_len: int = 1) -> str:
+    """Live hunter fetch: skip transport flakes, fail on dead URLs or empty bodies."""
+    body, fetch_errors = live_fetch_filing_body_hunter(url, attempts=attempts)
+    if body and len(body) >= min_len:
+        return body
+    if not body and transport_only_client_errors(fetch_errors):
+        pytest.skip(f"live fetch transport failure: {fetch_errors}")
+    if body and len(body) < min_len:
+        pytest.fail(f"filing body too short ({len(body)} < {min_len}) for {url}")
+    pytest.fail(f"filing body missing for {url}; errors={fetch_errors!r}")
