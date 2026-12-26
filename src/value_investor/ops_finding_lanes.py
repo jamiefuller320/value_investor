@@ -166,6 +166,19 @@ def apply_lane_to_finding(finding: _LaneFinding) -> None:
     )
 
 
+def _open_ops_warning_fail(row: _LaneFinding | dict[str, Any]) -> bool:
+    if finding_lane(row) != LANE_OPS_WARNING:
+        return False
+    if isinstance(row, dict):
+        return str(row.get("severity") or "") == "fail" and not bool(row.get("fixed"))
+    return row.severity == "fail" and not row.fixed
+
+
+def github_actions_job_should_fail(findings: list[_LaneFinding | dict[str, Any]]) -> bool:
+    """True when the FTSE Ops Monitor workflow should exit non-zero (Actions failure gate)."""
+    return any(_open_ops_warning_fail(row) for row in findings)
+
+
 def rollup_closes_short_findings(findings: list[Any]) -> list[Any]:
     """One row per family: list markets affected instead of per-market duplicates."""
     short_rows = [row for row in findings if row.title == CLOSES_SHORT_TITLE]
@@ -256,6 +269,7 @@ __all__ = [
     "check_ops_status_findings_have_lane",
     "finalize_ops_findings",
     "finding_lane",
+    "github_actions_job_should_fail",
     "lane_registry_for_status",
     "legacy_infer_lane",
     "resolve_lane",

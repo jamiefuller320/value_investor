@@ -1,24 +1,52 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2026-12-26T08:00:28.296512Z",
+  "generated_at": "2026-12-26T09:05:57.520804Z",
   "local_date": "2026-12-26",
   "timezone": "Europe/London",
   "window_start_utc": "2026-12-25T18:00:00Z",
-  "headline": "15 failed GHA run(s); 8 open ops_warning warn/fail; 9 eng task(s) open/parked/pr_open",
+  "headline": "16 failed GHA run(s); 8 open ops_warning warn/fail; 10 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
       "runs_in_window": 200,
-      "scheduled_runs": 17,
-      "failure_runs": 15,
+      "scheduled_runs": 16,
+      "failure_runs": 16,
       "failures_by_lane": {
-        "meta": 8,
-        "data": 7
+        "data": 7,
+        "meta": 9
       },
       "failures_by_suggested_tier": {
-        "T3": 15
+        "T3": 16
       },
       "failures": [
+        {
+          "run_id": 51921005569,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51921005569",
+          "workflow_file": "universe-filing-archive-pack.yml",
+          "workflow_name": "Universe filing archive pack",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-26T08:20:28Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `universe-filing-archive-pack.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 51917359124,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51917359124",
+          "workflow_file": "ops-monitor.yml",
+          "workflow_name": "FTSE Ops Monitor",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-26T07:45:41Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `ops-monitor.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
         {
           "run_id": 51915833146,
           "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51915833146",
@@ -158,34 +186,6 @@
           "suggested_action": "daily_hub",
           "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
           "log_excerpt": ""
-        },
-        {
-          "run_id": 51863787717,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51863787717",
-          "workflow_file": "ingest-loop.yml",
-          "workflow_name": "FTSE Ingest Loop",
-          "event": "workflow_dispatch",
-          "conclusion": "failure",
-          "created_at": "2026-12-25T23:23:50Z",
-          "lane": "data",
-          "suggested_tier": "T3",
-          "suggested_action": "daily_hub",
-          "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 51858733049,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51858733049",
-          "workflow_file": "ingest-loop.yml",
-          "workflow_name": "FTSE Ingest Loop",
-          "event": "workflow_dispatch",
-          "conclusion": "failure",
-          "created_at": "2026-12-25T22:39:10Z",
-          "lane": "data",
-          "suggested_tier": "T3",
-          "suggested_action": "daily_hub",
-          "suggested_reason": "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-          "log_excerpt": ""
         }
       ]
     },
@@ -211,12 +211,6 @@
           "lane": "ops_warning"
         },
         {
-          "severity": "fail",
-          "title": "Overnight auto-review",
-          "category": "ops",
-          "lane": "ops_warning"
-        },
-        {
           "severity": "warn",
           "title": "Recent workflow failure: FTSE Ingest Loop",
           "category": "workflows",
@@ -239,12 +233,23 @@
           "title": "Engineering agent sync failures",
           "category": "engineering",
           "lane": "ops_warning"
+        },
+        {
+          "severity": "fail",
+          "title": "Overnight auto-review",
+          "category": "ops",
+          "lane": "ops_warning"
         }
       ]
     },
     "engineering_queue": {
-      "open_count": 9,
+      "open_count": 10,
       "head": [
+        {
+          "id": "eng-20261226-05",
+          "status": "open",
+          "title": "Data self-heal 488ce35999851f6c: universe-filing-archive-pack.yml"
+        },
         {
           "id": "eng-20261226-02",
           "status": "parked",
@@ -269,11 +274,6 @@
           "id": "eng-20261221-15",
           "status": "parked",
           "title": "Data self-heal 1cf52583e99ff3be: t212-catalogue-refresh.yml"
-        },
-        {
-          "id": "eng-20261218-01",
-          "status": "parked",
-          "title": "Data self-heal f219315bbb0be19a: library-ingest-sprint-2.yml"
         }
       ]
     },
@@ -292,13 +292,13 @@
     }
   },
   "owner_decisions_pending": [
+    "Hard failure (failure) on `universe-filing-archive-pack.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Hard failure (failure) on `ops-monitor.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "Hard failure (failure) on `ops-monitor.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "Hard failure (failure) on `ingest-loop.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-    "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-    "Run cancelled (superseded or manual); overnight pass skips log fetch."
+    "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake."
   ]
 }

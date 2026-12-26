@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-26T08:00:28.213986+00:00",
+  "compiled_at": "2026-12-26T09:14:05.722978+00:00",
   "run_at": null,
-  "task_count": 420,
+  "task_count": 422,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7446,8 +7446,49 @@
       "auto_merge": true,
       "status": "parked",
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
-      "parked_policy": "workflow_permission",
-      "parked_at": "2026-12-26T06:24:06.605315+00:00"
+      "parked_at": "2026-12-26T06:24:06.605315+00:00",
+      "parked_policy": "workflow_permission"
+    },
+    {
+      "id": "eng-20261226-05",
+      "area": "ops",
+      "title": "Data self-heal 488ce35999851f6c: universe-filing-archive-pack.yml",
+      "summary": "Data workflow universe-filing-archive-pack.yml failed step set -euo pipefail. Error: archive-pack run gated archive pack (thin apply / suspend fail-open) ##[error]the action 'run gated archive pack (thin apply / suspend fail-open)' has timed out after minutes. Run: https://github.com/jamiefuller320/value_investor/actions/runs/51921005569",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "universe-filing-archive-pack.yml",
+        "signature": "488ce35999851f6c",
+        "step": "set -euo pipefail",
+        "normalized_error": "archive-pack run gated archive pack (thin apply / suspend fail-open) ##[error]the action 'run gated archive pack (thin apply / suspend fail-open)' has timed out after minutes.",
+        "run_id": "51921005569",
+        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/51921005569",
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/universe_filing_archive_pack_run.py",
+        "src/value_investor/universe_filing_archive_pack_order.py",
+        "tests/test_universe_filing_archive_pack.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "pr_open",
+      "result_path": "output/engineering_result_eng-20261226-05.md",
+      "branch_name": "cursor/eng-20261226-05-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-26T09:09:18.811832+00:00"
     },
     {
       "id": "eng-20261223-07",
@@ -7699,6 +7740,42 @@
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
     },
     {
+      "id": "eng-20261226-07",
+      "area": "ingest",
+      "title": "Finding family 1c855b1331d7883f: Recent workflow failure: Universe filing archive pack",
+      "summary": "data defect for Recent workflow failure: Universe filing archive pack. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "1c855b1331d7883f",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261226-04",
       "area": "ingest",
       "title": "Finding family e18a564f8c5d2b8c: Engineering agent sync failures",
@@ -7732,7 +7809,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": true,
-      "status": "open"
+      "status": "pr_open",
+      "result_path": "output/engineering_result_eng-20261226-04.md",
+      "branch_name": "cursor/eng-20261226-04-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-26T08:27:51.807861+00:00"
     },
     {
       "id": "eng-20261226-01",
@@ -17418,7 +17499,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "open"
+      "status": "pr_open",
+      "result_path": "output/engineering_result_eng-20261226-03.md",
+      "branch_name": "cursor/eng-20261226-03-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-26T08:21:46.492284+00:00"
     },
     {
       "id": "eng-20261221-09",
@@ -26718,7 +26803,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 6,
-    "evaluated_at": "2026-12-26T08:09:15.533437+00:00",
+    "evaluated_at": "2026-12-26T12:45:07.063015+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -26727,11 +26812,11 @@
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
   "queue_block_notify": {
-    "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
-    "last_sent_at": "2026-12-23T08:25:03.048349+00:00",
+    "last_fingerprint": "parallel_cap|parallel cap reached — 3 pr_open, 0 agent run(s) (max_parallel=2)",
+    "last_sent_at": "2026-12-26T09:21:01.959696+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-26T08:00:28.213986+00:00",
+  "generated_at": "2026-12-26T09:14:05.722978+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-04",
