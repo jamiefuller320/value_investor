@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-26T08:59:27.278143+00:00",
+  "compiled_at": "2026-12-26T09:14:05.722978+00:00",
   "run_at": null,
-  "task_count": 421,
+  "task_count": 422,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7408,6 +7408,48 @@
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
     },
     {
+      "id": "eng-20261226-02",
+      "area": "ingest",
+      "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
+      "summary": "Data workflow ingest-loop.yml failed step unknown. Error: recent workflow failure: ftse ingest loop. unresolved run(s) since last success (failure; runs: , , ).",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "ingest-loop.yml",
+        "signature": "96e1b5db1b7a39c0",
+        "step": "unknown",
+        "normalized_error": "recent workflow failure: ftse ingest loop. unresolved run(s) since last success (failure; runs: , , ).",
+        "run_id": null,
+        "run_url": null,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for .github/workflows/ingest-loop.yml",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        ".github/workflows/ingest-loop.yml",
+        "src/value_investor/ingest_loop.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "tests/test_ingest_loop.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "parked",
+      "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
+      "parked_at": "2026-12-26T06:24:06.605315+00:00",
+      "parked_policy": "workflow_permission"
+    },
+    {
       "id": "eng-20261226-05",
       "area": "ops",
       "title": "Data self-heal 488ce35999851f6c: universe-filing-archive-pack.yml",
@@ -7447,48 +7489,6 @@
       "branch_name": "cursor/eng-20261226-05-1de3",
       "no_diff_count": 0,
       "completed_at": "2026-12-26T09:09:18.811832+00:00"
-    },
-    {
-      "id": "eng-20261226-02",
-      "area": "ingest",
-      "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
-      "summary": "Data workflow ingest-loop.yml failed step unknown. Error: recent workflow failure: ftse ingest loop. unresolved run(s) since last success (failure; runs: , , ).",
-      "priority": "high",
-      "priority_score": 91.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "workflow": "ingest-loop.yml",
-        "signature": "96e1b5db1b7a39c0",
-        "step": "unknown",
-        "normalized_error": "recent workflow failure: ftse ingest loop. unresolved run(s) since last success (failure; runs: , , ).",
-        "run_id": null,
-        "run_url": null,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal"
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for .github/workflows/ingest-loop.yml",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        ".github/workflows/ingest-loop.yml",
-        "src/value_investor/ingest_loop.py",
-        "src/value_investor/research/ingest_improvement.py",
-        "tests/test_ingest_loop.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "parked",
-      "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
-      "parked_policy": "workflow_permission",
-      "parked_at": "2026-12-26T06:24:06.605315+00:00"
     },
     {
       "id": "eng-20261223-07",
@@ -7738,6 +7738,42 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261226-07",
+      "area": "ingest",
+      "title": "Finding family 1c855b1331d7883f: Recent workflow failure: Universe filing archive pack",
+      "summary": "data defect for Recent workflow failure: Universe filing archive pack. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "1c855b1331d7883f",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261226-04",
@@ -26780,7 +26816,7 @@
     "last_sent_at": "2026-12-26T08:32:31.361575+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-26T08:59:27.278143+00:00",
+  "generated_at": "2026-12-26T09:14:05.722978+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-04",
