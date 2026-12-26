@@ -240,7 +240,12 @@ def drop_pinned_screens(repo_root: Path, paths: list[str]) -> None:
         raise ValueError("refusing to restore a path that is not a pinned screen snapshot")
     if not safe:
         return
-    _git(repo_root, ["restore", "--source=HEAD", "--staged", "--worktree", "--", *safe])
+    # Best-effort cleanup after budget-skip replay; must not abort the memo job.
+    _git(
+        repo_root,
+        ["restore", "--source=HEAD", "--staged", "--worktree", "--", *safe],
+        check=False,
+    )
 
 
 def _read_log(path: Path) -> list[dict[str, Any]]:
