@@ -135,60 +135,49 @@ _dedupe_bash_array() {
   _arr=("${_out[@]}")
 }
 
-# Stash paths from a newline-separated list. Only existing paths are passed
-# individually; deletions make `git stash push` fail with "pathspec did not
-# match" after the stash (ingest-loop run 51872240549, Dec 2026). Bundle
-# docs/data/research when any listed research path is a deletion; stage other
-# deletions and stash the narrowest parent that still exists.
+# Narrowest pathspec safe for `git stash push`: the file/symlink itself, or the
+# deepest directory that still exists for a deletion (staged or not). Passing a
+# missing file path fails after the stash (ingest-loop run 51872240549).
+stash_pathspec_for_dirty_path() {
+  local path="$1"
+  local parent spec
+
+  if [ -z "$path" ]; then
+    return 1
+  fi
+  if [ -e "$path" ] || [ -L "$path" ]; then
+    printf '%s' "$path"
+    return 0
+  fi
+  git add -u -- "$path" 2>/dev/null || true
+  if [ -e "$path" ] || [ -L "$path" ]; then
+    printf '%s' "$path"
+    return 0
+  fi
+  parent="$path"
+  while [ "$parent" != "." ]; do
+    parent="$(dirname "$parent")"
+    if [ -d "$parent" ]; then
+      printf '%s' "$parent"
+      return 0
+    fi
+  done
+  echo "stash_push_path_list: no existing parent for deleted path $path" >&2
+  return 1
+}
+
+# Stash paths from a newline-separated dirty list (one spec per line).
 stash_push_path_list() {
   local label="$1"
   local list_file="$2"
   local -a stash_args=()
-  local research_use_tree=0
-  local path
+  local path spec
 
   while IFS= read -r path; do
     [ -n "$path" ] || continue
-    case "$path" in
-      docs/data/research|docs/data/research/*|docs/research|docs/research/*)
-        if [ ! -e "$path" ] && [ ! -L "$path" ]; then
-          research_use_tree=1
-        elif [ "$research_use_tree" -eq 0 ]; then
-          stash_args+=("$path")
-        fi
-        ;;
-      *)
-        if [ -e "$path" ] || [ -L "$path" ]; then
-          stash_args+=("$path")
-        else
-          git add -u -- "$path" 2>/dev/null || true
-          if [ -e "$path" ] || [ -L "$path" ]; then
-            stash_args+=("$path")
-          elif [ -e "$(dirname "$path")" ]; then
-            stash_args+=("$(dirname "$path")")
-          else
-            echo "stash_push_path_list: cannot stash deleted path $path" >&2
-            return 1
-          fi
-        fi
-        ;;
-    esac
+    spec="$(stash_pathspec_for_dirty_path "$path")" || return 1
+    stash_args+=("$spec")
   done <"$list_file"
-
-  if [ "$research_use_tree" -eq 1 ]; then
-    local -a merged=()
-    local p
-    for p in "${stash_args[@]}"; do
-      case "$p" in
-        docs/data/research|docs/data/research/*|docs/research|docs/research/*) continue ;;
-        *) merged+=("$p") ;;
-      esac
-    done
-    stash_args=("${merged[@]}" "docs/data/research")
-    if [ -f "$list_file" ] && grep -q '^docs/research' "$list_file"; then
-      stash_args+=("docs/research")
-    fi
-  fi
 
   _dedupe_bash_array stash_args
   if [ "${#stash_args[@]}" -eq 0 ]; then
