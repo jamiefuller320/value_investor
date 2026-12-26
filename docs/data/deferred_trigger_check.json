@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T09:06:50.964065+00:00",
+  "generated_at": "2026-12-26T13:29:34.366951+00:00",
   "observe_only": true,
   "open_ideas": 732,
   "with_trigger": 57,
@@ -94,6 +94,24 @@
           "actual": "awaiting_judge"
         }
       ]
+    },
+    {
+      "id": "N309",
+      "title": "Propose next L760 step after library cold S3 sync completes",
+      "status": "open",
+      "first_met_at": "2026-12-26T13:24:10.055879+00:00",
+      "conditions": [
+        {
+          "condition": {
+            "file": "docs/data/library_cold_dual_write.json",
+            "path": "sync.complete",
+            "op": "==",
+            "value": true
+          },
+          "state": "met",
+          "actual": true
+        }
+      ]
     }
   ],
   "unknown": [],
@@ -148,8 +166,7 @@
     "N306",
     "N308",
     "L762",
-    "L763",
-    "N309"
+    "L763"
   ],
   "frozen_mentions": [
     {
