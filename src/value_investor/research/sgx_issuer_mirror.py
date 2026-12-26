@@ -46,27 +46,6 @@ _SGX_URL_TO_ISSUER_MIRROR: dict[str, str] = {
     ),
 }
 
-# Extra allowlist rows (issuer hosts) keyed by Yahoo ticker; SGX seeds stay in filings.py.
-ISSUER_MIRROR_ALLOWLIST_BY_TICKER: dict[str, list[str]] = {
-    "BS6.SI": [
-        "https://www.yzjship.com/Upload/ueditor/files/2026-04-16/ANNUALREPORT2025-800a197145c944b6b1f93e7185339d06.pdf",
-        "https://www.yzjship.com/Upload/ueditor/files/2025-04-08/YZJAnnualReportFY2024-d47ef5ebb07f48738ccc32b7624b0ad4.pdf",
-    ],
-    "Y92.SI": [
-        "https://investor.thaibev.com/storage/download/FS/20251126-thaibev-fs-fy2025-sgx.pdf",
-    ],
-    "U14.SI": [
-        "https://www.uol.com.sg/wp-content/uploads/uol-reports/files/UOL-Annual-Report-2025.pdf",
-        "https://www.uol.com.sg/wp-content/uploads/uol-reports/files/UOL_Annual_Report_2024.pdf",
-        "https://www.uol.com.sg/wp-content/uploads/uol-financial-results/1H2025_Financial_Results.pdf",
-    ],
-    "C6L.SI": [
-        "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/FS-fy2526.pdf",
-        "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/nr-q2fy2627.pdf",
-        "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/about-us/information-for-investors/financial-results/slide-q2fy2526.pdf",
-    ],
-}
-
 
 def _is_sgx_allowlist_url(url: str) -> bool:
     host = urllib.parse.urlparse(str(url or "").strip()).netloc.lower()
@@ -100,13 +79,7 @@ def sgx_mirror_candidate(url: str) -> str | None:
     return issuer_mirror_for_sgx_url(url)
 
 
-def extra_allowlist_urls_for_ticker(ticker: str) -> list[str]:
-    return list(ISSUER_MIRROR_ALLOWLIST_BY_TICKER.get(str(ticker or "").strip().upper()) or [])
-
-
 __all__ = [
-    "ISSUER_MIRROR_ALLOWLIST_BY_TICKER",
-    "extra_allowlist_urls_for_ticker",
     "issuer_mirror_for_sgx_url",
     "resolve_sgx_issuer_mirror_fetch_url",
     "sgx_mirror_candidate",
