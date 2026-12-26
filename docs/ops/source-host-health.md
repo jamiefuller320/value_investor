@@ -8,8 +8,10 @@ URLs work from a home connection. Retries do not help. A few hosts return HTTP
 `research/filings.py`). `www.emarketstorage.it` also answers 403 to the ingest
 `User-Agent`; `user_agent_for_url` upgrades to a browser UA where that alone
 helps. Without a record of a true host-wide block, ingest burns retries on those
-hosts, the allowlist rows get marked unfetchable, and the live-source nightly
-(`ci-main-nightly.yml`, the `live_network` tests) stays red.
+hosts, the allowlist rows get marked unfetchable, and CI would stay red without
+the registry. Main nightly no longer runs `live_network` tests; host blocks are
+reported here and IR body probes run under
+[source-allowlist-reachability.md](source-allowlist-reachability.md).
 
 Serves P1 input quality: a blocked host on a holding or buy-tier name is named
 in ops-monitor with the alternative source that can still carry it.

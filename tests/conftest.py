@@ -16,8 +16,8 @@ _DOCS_STATUS_KEY = pytest.StashKey[set[str] | None]()
 
 # Name tokens for tests in test_research_filings.py that hit live IR/SEC/ASX
 # endpoints. Eng preflight and PR/push CI (ci.yml) exclude ``live_network`` so
-# the suite does not burn budget / hang a shard on CDN stalls. Nightly
-# (ci-main-nightly.yml) still runs them.
+# the suite does not burn budget / hang a shard on CDN stalls. Nightly also
+# excludes them; daily ops-monitor probes allowlist reachability instead.
 _LIVE_NETWORK_NAME_TOKENS = (
     "live_fetch",
     "has_fetchable_ir",

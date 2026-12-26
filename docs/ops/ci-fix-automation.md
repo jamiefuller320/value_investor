@@ -237,12 +237,13 @@ Manual merge from a local full run is still fine via the same refresh script.
 Preflight on engineering PRs is unchanged (scoped pytest before open). See
 `src/value_investor/pytest_shard.py`.
 
-**`live_network` mark:** PR/push CI runs `pytest -m "not live_network"` so live
+**`live_network` mark:** PR/push, eng preflight, and **main nightly** run
+`pytest -m "not live_network"` so live
 IR/SEC/ASX body fetches in `test_research_filings.py` cannot stall a shard
 (adding any earlier test module round-robins that file onto a different shard —
 #1183 moved it to shard 1 and hung ~20–35m+). Eng preflight already skipped the
-same mark. **`ci-main-nightly.yml`** still runs the full suite including
-`live_network`.
+same mark. **`ci-main-nightly.yml`** also excludes `live_network`; IR reachability
+is probed daily via ops-monitor (`check_source_allowlist_reachability`).
 
 **`ci-main-nightly.yml`** runs full pytest on `main` daily (07:30 UTC via
 cron-job.org; GitHub `schedule` backup). Failures enter the same ci-fix-responder
