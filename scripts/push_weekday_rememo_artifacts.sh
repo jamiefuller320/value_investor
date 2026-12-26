@@ -103,8 +103,7 @@ if [ ! -s "$DIRTY_LIST" ]; then
   exit 0
 fi
 
-mapfile -t _STASH_PATHS <"$DIRTY_LIST"
-git stash push -u -m "$STASH_LABEL" -- "${_STASH_PATHS[@]}"
+stash_push_path_list "$STASH_LABEL" "$DIRTY_LIST"
 register_catalogue_merge_drivers
 
 overlay_and_commit() {

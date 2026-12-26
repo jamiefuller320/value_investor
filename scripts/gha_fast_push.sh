@@ -122,6 +122,71 @@ discard_unstashed_worktree() {
   git clean -fd -- docs/data/ docs/research/ 2>/dev/null || true
 }
 
+_dedupe_bash_array() {
+  local -n _arr=$1
+  local -A _seen=()
+  local -a _out=()
+  local _item
+  for _item in "${_arr[@]}"; do
+    [ -n "${_seen[$_item]+x}" ] && continue
+    _seen["$_item"]=1
+    _out+=("$_item")
+  done
+  _arr=("${_out[@]}")
+}
+
+# Narrowest pathspec safe for `git stash push`: the file/symlink itself, or the
+# deepest directory that still exists for a deletion (staged or not). Passing a
+# missing file path fails after the stash (ingest-loop run 51872240549).
+stash_pathspec_for_dirty_path() {
+  local path="$1"
+  local parent spec
+
+  if [ -z "$path" ]; then
+    return 1
+  fi
+  if [ -e "$path" ] || [ -L "$path" ]; then
+    printf '%s' "$path"
+    return 0
+  fi
+  git add -u -- "$path" 2>/dev/null || true
+  if [ -e "$path" ] || [ -L "$path" ]; then
+    printf '%s' "$path"
+    return 0
+  fi
+  parent="$path"
+  while [ "$parent" != "." ]; do
+    parent="$(dirname "$parent")"
+    if [ -d "$parent" ]; then
+      printf '%s' "$parent"
+      return 0
+    fi
+  done
+  echo "stash_push_path_list: no existing parent for deleted path $path" >&2
+  return 1
+}
+
+# Stash paths from a newline-separated dirty list (one spec per line).
+stash_push_path_list() {
+  local label="$1"
+  local list_file="$2"
+  local -a stash_args=()
+  local path spec
+
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    spec="$(stash_pathspec_for_dirty_path "$path")" || return 1
+    stash_args+=("$spec")
+  done <"$list_file"
+
+  _dedupe_bash_array stash_args
+  if [ "${#stash_args[@]}" -eq 0 ]; then
+    echo "stash_push_path_list: empty stash set from $list_file" >&2
+    return 1
+  fi
+  git stash push -u -m "$label" -- "${stash_args[@]}"
+}
+
 # Replay HEAD onto <onto>. Prints ok, conflict, or empty on stdout.
 # --merge runs the catalogue union drivers. Rebase progress stays on stderr
 # so the caller can capture the token.
