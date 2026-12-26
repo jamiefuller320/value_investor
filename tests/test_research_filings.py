@@ -10078,6 +10078,7 @@ def test_fetch_filings_ir_allowlist_aex_asml_as_builtins_eng_20261020_01(tmp_pat
     assert rows[0]["url"].endswith("asml-20251231.htm")
     assert rows[0]["period"] == "annual"
 
+
 def test_parked_source_hunter_asml_as_aex_has_fetchable_ir():
     """eng-20261020-01: ASML.AS has live SEC FY2025 20-F body via canonicalized IR allowlist."""
     assert "ASML.AS" not in PARKED_SOURCE_HUNTER_SKIP

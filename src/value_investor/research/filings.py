@@ -95,7 +95,10 @@ def _is_non_filing_publisher_url(url: str | None) -> bool:
     host = (parsed.hostname or "").lower()
     if not host:
         return False
-    return any(host == suffix or host.endswith(f".{suffix}") for suffix in _NON_FILING_PUBLISHER_HOST_SUFFIXES)
+    return any(
+        host == suffix or host.endswith(f".{suffix}")
+        for suffix in _NON_FILING_PUBLISHER_HOST_SUFFIXES
+    )
 
 
 def fetch_shell_blocks_body(raw: bytes, url: str | None) -> bool:
