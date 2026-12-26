@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T09:02:53.139557+00:00",
+  "generated_at": "2026-12-26T13:26:31.333288+00:00",
   "as_of": "2026-12-26",
   "observe_only": true,
   "influences_live": false,
@@ -9,9 +9,141 @@
   "complete_names_as_of": "2026-12-26",
   "traces": [
     {
-      "key": "tsx60:MFC.TO",
-      "market": "tsx60",
-      "ticker": "MFC.TO",
+      "key": "aim:RWS.L",
+      "market": "aim",
+      "ticker": "RWS.L",
+      "p1_tier": 2,
+      "complete": false,
+      "gaps": [
+        "sector_verdict"
+      ],
+      "gaps_fingerprint": "sector_verdict",
+      "blockers": [
+        "sector_verdict"
+      ],
+      "primary_blocker": "sector_verdict",
+      "loop_hint_target_id": "sector_verdict",
+      "blocking_inputs": [
+        {
+          "input_id": "sector_verdict",
+          "usable": false,
+          "blocking": true,
+          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+          "source": "docs/data/sector_headwind_gate.json",
+          "detail": {
+            "sector_verdict": "insufficient_data",
+            "sector_basis": "own_market",
+            "earnings_fallback_used": true
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "input_id": "bind_inventory_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Inventory row present",
+          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
+          "detail": {
+            "market": "aim",
+            "ticker": "RWS.L"
+          }
+        },
+        {
+          "input_id": "screen_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Fresh screen row with signal",
+          "source": "inventory screen_run_at / signal_as_of and bind signal",
+          "detail": {
+            "signal": "buy",
+            "screen_at": "2026-12-20"
+          }
+        },
+        {
+          "input_id": "decline_verdict",
+          "usable": true,
+          "blocking": false,
+          "step": "verdict=declining",
+          "source": "docs/data/operating_decline_gate.json",
+          "detail": {
+            "verdict": "declining"
+          }
+        },
+        {
+          "input_id": "sector_verdict",
+          "usable": false,
+          "blocking": true,
+          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+          "source": "docs/data/sector_headwind_gate.json",
+          "detail": {
+            "sector_verdict": "insufficient_data",
+            "sector_basis": "own_market",
+            "earnings_fallback_used": true
+          }
+        },
+        {
+          "input_id": "price_chart",
+          "usable": true,
+          "blocking": false,
+          "step": "chart usable (>= 30 sessions, last close within 5d)",
+          "source": "docs/data/charts/RWS.L.json",
+          "detail": {
+            "path": "docs/data/charts/RWS.L.json"
+          }
+        },
+        {
+          "input_id": "filing_bodies",
+          "usable": true,
+          "blocking": false,
+          "step": "key_filing_bodies=true",
+          "source": "decision-input inventory bind row (key_filing_bodies)",
+          "detail": {
+            "key_filing_bodies": true
+          }
+        },
+        {
+          "input_id": "fcf_basis",
+          "usable": true,
+          "blocking": false,
+          "step": "fcf_basis_bound=true",
+          "source": "decision-input inventory bind row (fcf_basis_bound)",
+          "detail": {
+            "fcf_basis_bound": true
+          }
+        },
+        {
+          "input_id": "research_overlay",
+          "usable": true,
+          "blocking": false,
+          "step": "overlay_bound=true",
+          "source": "decision-input inventory bind row (overlay_bound)",
+          "detail": {
+            "overlay_bound": true
+          }
+        },
+        {
+          "input_id": "memo_recent",
+          "usable": true,
+          "blocking": false,
+          "step": "memo_recent on bind row",
+          "source": "decision-input inventory bind row (memo_recent)",
+          "detail": {
+            "memo_recent": true
+          }
+        }
+      ],
+      "differentiation_flags": [
+        "sector_earnings_fallback"
+      ],
+      "traced_on": "2026-12-26",
+      "days_stuck": 16,
+      "skipped_rotation_same_gaps": false
+    },
+    {
+      "key": "aim:TFW.L",
+      "market": "aim",
+      "ticker": "TFW.L",
       "p1_tier": 2,
       "complete": false,
       "gaps": [
@@ -43,8 +175,8 @@
           "step": "Inventory row present",
           "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
           "detail": {
-            "market": "tsx60",
-            "ticker": "MFC.TO"
+            "market": "aim",
+            "ticker": "TFW.L"
           }
         },
         {
@@ -54,7 +186,7 @@
           "step": "Fresh screen row with signal",
           "source": "inventory screen_run_at / signal_as_of and bind signal",
           "detail": {
-            "signal": "buy",
+            "signal": "strong_buy",
             "screen_at": "2026-12-20"
           }
         },
@@ -72,10 +204,10 @@
           "input_id": "sector_verdict",
           "usable": true,
           "blocking": false,
-          "step": "sector_verdict=sound",
+          "step": "sector_verdict=headwind",
           "source": "docs/data/sector_headwind_gate.json",
           "detail": {
-            "sector_verdict": "sound",
+            "sector_verdict": "headwind",
             "sector_basis": "own_market",
             "earnings_fallback_used": true
           }
@@ -85,9 +217,9 @@
           "usable": true,
           "blocking": false,
           "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/MFC.TO.json",
+          "source": "docs/data/charts/TFW.L.json",
           "detail": {
-            "path": "docs/data/charts/MFC.TO.json"
+            "path": "docs/data/charts/TFW.L.json"
           }
         },
         {
@@ -140,29 +272,29 @@
       "skipped_rotation_same_gaps": false
     },
     {
-      "key": "tsx60:MRU.TO",
-      "market": "tsx60",
-      "ticker": "MRU.TO",
+      "key": "asx200:ALK.AX",
+      "market": "asx200",
+      "ticker": "ALK.AX",
       "p1_tier": 2,
       "complete": false,
       "gaps": [
-        "filing_bodies"
+        "decline_verdict"
       ],
-      "gaps_fingerprint": "filing_bodies",
+      "gaps_fingerprint": "decline_verdict",
       "blockers": [
-        "filing_bodies"
+        "decline_verdict"
       ],
-      "primary_blocker": "filing_bodies",
-      "loop_hint_target_id": "filing_bodies",
+      "primary_blocker": "decline_verdict",
+      "loop_hint_target_id": "decline_verdict",
       "blocking_inputs": [
         {
-          "input_id": "filing_bodies",
+          "input_id": "decline_verdict",
           "usable": false,
           "blocking": true,
-          "step": "key_filing_bodies=false",
-          "source": "decision-input inventory bind row (key_filing_bodies)",
+          "step": "verdict='insufficient_data' (need clear or declining)",
+          "source": "docs/data/operating_decline_gate.json",
           "detail": {
-            "key_filing_bodies": false
+            "verdict": "insufficient_data"
           }
         }
       ],
@@ -174,8 +306,8 @@
           "step": "Inventory row present",
           "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
           "detail": {
-            "market": "tsx60",
-            "ticker": "MRU.TO"
+            "market": "asx200",
+            "ticker": "ALK.AX"
           }
         },
         {
@@ -191,12 +323,12 @@
         },
         {
           "input_id": "decline_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "verdict=clear",
+          "usable": false,
+          "blocking": true,
+          "step": "verdict='insufficient_data' (need clear or declining)",
           "source": "docs/data/operating_decline_gate.json",
           "detail": {
-            "verdict": "clear"
+            "verdict": "insufficient_data"
           }
         },
         {
@@ -216,141 +348,9 @@
           "usable": true,
           "blocking": false,
           "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/MRU.TO.json",
+          "source": "docs/data/charts/ALK.AX.json",
           "detail": {
-            "path": "docs/data/charts/MRU.TO.json"
-          }
-        },
-        {
-          "input_id": "filing_bodies",
-          "usable": false,
-          "blocking": true,
-          "step": "key_filing_bodies=false",
-          "source": "decision-input inventory bind row (key_filing_bodies)",
-          "detail": {
-            "key_filing_bodies": false
-          }
-        },
-        {
-          "input_id": "fcf_basis",
-          "usable": true,
-          "blocking": false,
-          "step": "fcf_basis_bound=true",
-          "source": "decision-input inventory bind row (fcf_basis_bound)",
-          "detail": {
-            "fcf_basis_bound": true
-          }
-        },
-        {
-          "input_id": "research_overlay",
-          "usable": true,
-          "blocking": false,
-          "step": "overlay_bound=true",
-          "source": "decision-input inventory bind row (overlay_bound)",
-          "detail": {
-            "overlay_bound": true
-          }
-        },
-        {
-          "input_id": "memo_recent",
-          "usable": true,
-          "blocking": false,
-          "step": "memo_recent on bind row",
-          "source": "decision-input inventory bind row (memo_recent)",
-          "detail": {
-            "memo_recent": true
-          }
-        }
-      ],
-      "differentiation_flags": [
-        "sector_earnings_fallback"
-      ],
-      "traced_on": "2026-12-26",
-      "days_stuck": 16,
-      "skipped_rotation_same_gaps": false
-    },
-    {
-      "key": "iseq20:MIO.IR",
-      "market": "iseq20",
-      "ticker": "MIO.IR",
-      "p1_tier": 2,
-      "complete": false,
-      "gaps": [
-        "sector_verdict"
-      ],
-      "gaps_fingerprint": "sector_verdict",
-      "blockers": [
-        "sector_verdict"
-      ],
-      "primary_blocker": "sector_verdict",
-      "loop_hint_target_id": "sector_verdict",
-      "blocking_inputs": [
-        {
-          "input_id": "sector_verdict",
-          "usable": false,
-          "blocking": true,
-          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
-          "source": "docs/data/sector_headwind_gate.json",
-          "detail": {
-            "sector_verdict": "insufficient_data",
-            "sector_basis": "own_market",
-            "earnings_fallback_used": true
-          }
-        }
-      ],
-      "inputs": [
-        {
-          "input_id": "bind_inventory_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Inventory row present",
-          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
-          "detail": {
-            "market": "iseq20",
-            "ticker": "MIO.IR"
-          }
-        },
-        {
-          "input_id": "screen_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Fresh screen row with signal",
-          "source": "inventory screen_run_at / signal_as_of and bind signal",
-          "detail": {
-            "signal": "buy",
-            "screen_at": "2026-12-20"
-          }
-        },
-        {
-          "input_id": "decline_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "verdict=clear",
-          "source": "docs/data/operating_decline_gate.json",
-          "detail": {
-            "verdict": "clear"
-          }
-        },
-        {
-          "input_id": "sector_verdict",
-          "usable": false,
-          "blocking": true,
-          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
-          "source": "docs/data/sector_headwind_gate.json",
-          "detail": {
-            "sector_verdict": "insufficient_data",
-            "sector_basis": "own_market",
-            "earnings_fallback_used": true
-          }
-        },
-        {
-          "input_id": "price_chart",
-          "usable": true,
-          "blocking": false,
-          "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/MIO.IR.json",
-          "detail": {
-            "path": "docs/data/charts/MIO.IR.json"
+            "path": "docs/data/charts/ALK.AX.json"
           }
         },
         {
@@ -385,12 +385,12 @@
         },
         {
           "input_id": "memo_recent",
-          "usable": true,
+          "usable": false,
           "blocking": false,
-          "step": "memo_recent on bind row",
+          "step": "memo not marked recent on bind (complete names do not require it)",
           "source": "decision-input inventory bind row (memo_recent)",
           "detail": {
-            "memo_recent": true
+            "memo_recent": false
           }
         }
       ],
@@ -399,39 +399,40 @@
         "decline_annual_only"
       ],
       "traced_on": "2026-12-26",
-      "days_stuck": 15,
+      "days_stuck": 16,
       "skipped_rotation_same_gaps": false
     }
   ],
   "loop_hint_target_ids": [
-    "decline_verdict",
-    "filing_bodies",
-    "sector_verdict"
+    "sector_verdict",
+    "decline_verdict"
   ],
   "current": {
-    "key": "tsx60:MFC.TO",
-    "market": "tsx60",
-    "ticker": "MFC.TO",
+    "key": "aim:RWS.L",
+    "market": "aim",
+    "ticker": "RWS.L",
     "p1_tier": 2,
     "complete": false,
     "gaps": [
-      "decline_verdict"
+      "sector_verdict"
     ],
-    "gaps_fingerprint": "decline_verdict",
+    "gaps_fingerprint": "sector_verdict",
     "blockers": [
-      "decline_verdict"
+      "sector_verdict"
     ],
-    "primary_blocker": "decline_verdict",
-    "loop_hint_target_id": "decline_verdict",
+    "primary_blocker": "sector_verdict",
+    "loop_hint_target_id": "sector_verdict",
     "blocking_inputs": [
       {
-        "input_id": "decline_verdict",
+        "input_id": "sector_verdict",
         "usable": false,
         "blocking": true,
-        "step": "verdict='insufficient_data' (need clear or declining)",
-        "source": "docs/data/operating_decline_gate.json",
+        "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+        "source": "docs/data/sector_headwind_gate.json",
         "detail": {
-          "verdict": "insufficient_data"
+          "sector_verdict": "insufficient_data",
+          "sector_basis": "own_market",
+          "earnings_fallback_used": true
         }
       }
     ],
@@ -443,8 +444,8 @@
         "step": "Inventory row present",
         "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
         "detail": {
-          "market": "tsx60",
-          "ticker": "MFC.TO"
+          "market": "aim",
+          "ticker": "RWS.L"
         }
       },
       {
@@ -460,22 +461,22 @@
       },
       {
         "input_id": "decline_verdict",
-        "usable": false,
-        "blocking": true,
-        "step": "verdict='insufficient_data' (need clear or declining)",
+        "usable": true,
+        "blocking": false,
+        "step": "verdict=declining",
         "source": "docs/data/operating_decline_gate.json",
         "detail": {
-          "verdict": "insufficient_data"
+          "verdict": "declining"
         }
       },
       {
         "input_id": "sector_verdict",
-        "usable": true,
-        "blocking": false,
-        "step": "sector_verdict=sound",
+        "usable": false,
+        "blocking": true,
+        "step": "sector_verdict='insufficient_data' (need sound or headwind)",
         "source": "docs/data/sector_headwind_gate.json",
         "detail": {
-          "sector_verdict": "sound",
+          "sector_verdict": "insufficient_data",
           "sector_basis": "own_market",
           "earnings_fallback_used": true
         }
@@ -485,9 +486,9 @@
         "usable": true,
         "blocking": false,
         "step": "chart usable (>= 30 sessions, last close within 5d)",
-        "source": "docs/data/charts/MFC.TO.json",
+        "source": "docs/data/charts/RWS.L.json",
         "detail": {
-          "path": "docs/data/charts/MFC.TO.json"
+          "path": "docs/data/charts/RWS.L.json"
         }
       },
       {
@@ -522,18 +523,17 @@
       },
       {
         "input_id": "memo_recent",
-        "usable": false,
+        "usable": true,
         "blocking": false,
-        "step": "memo not marked recent on bind (complete names do not require it)",
+        "step": "memo_recent on bind row",
         "source": "decision-input inventory bind row (memo_recent)",
         "detail": {
-          "memo_recent": false
+          "memo_recent": true
         }
       }
     ],
     "differentiation_flags": [
-      "sector_earnings_fallback",
-      "decline_annual_only"
+      "sector_earnings_fallback"
     ],
     "traced_on": "2026-12-26",
     "days_stuck": 16,
@@ -820,6 +820,57 @@
         "decline_verdict",
         "filing_bodies",
         "sector_verdict"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "keys": [
+        "aim:KETL.L",
+        "atx:EVN.VI",
+        "aim:JHD.L"
+      ],
+      "blockers": [
+        [
+          "decline_verdict",
+          "sector_verdict",
+          "fcf_basis"
+        ],
+        [
+          "sector_verdict",
+          "filing_bodies"
+        ],
+        [
+          "decline_verdict"
+        ]
+      ],
+      "loop_hint_target_ids": [
+        "decline_verdict",
+        "sector_verdict",
+        "fcf_basis",
+        "filing_bodies"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "keys": [
+        "aim:RWS.L",
+        "aim:TFW.L",
+        "asx200:ALK.AX"
+      ],
+      "blockers": [
+        [
+          "sector_verdict"
+        ],
+        [
+          "decline_verdict"
+        ],
+        [
+          "decline_verdict"
+        ]
+      ],
+      "loop_hint_target_ids": [
+        "sector_verdict",
+        "decline_verdict"
       ]
     }
   ]
