@@ -127,22 +127,36 @@ jobs:
           set -euo pipefail
           git fetch origin main
           git diff --name-only origin/main...HEAD > /tmp/changed_files.txt
-          if ftse-engineering hunter-fix-eligible \
+          set +e
+          ftse-engineering hunter-fix-eligible \
             --branch "$BRANCH" \
             --base-ref origin/main \
             --head-ref HEAD \
             --changed-files /tmp/changed_files.txt \
             --ci-log /tmp/ci_failed.log \
             --require-ci-log \
-            --json > /tmp/hunter_fix_eligible.json; then
-            echo "eligible=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "eligible=false" >> "$GITHUB_OUTPUT"
-          fi
+            --json > /tmp/hunter_fix_eligible.json
+          eligible_ec=$?
+          set -e
+          export HUNTER_FIX_ELIGIBLE_EC="$eligible_ec"
           python3 - <<'PY'
           import json
+          import os
+          import sys
           from pathlib import Path
+
           data = json.loads(Path("/tmp/hunter_fix_eligible.json").read_text())
+          json_eligible = bool(data.get("eligible"))
+          exit_eligible = os.environ.get("HUNTER_FIX_ELIGIBLE_EC") == "0"
+          if json_eligible != exit_eligible:
+              print(
+                  "::warning::hunter-fix-eligible JSON eligible and exit code disagree "
+                  f"(json={json_eligible}, exit_implied_eligible={exit_eligible})",
+                  file=sys.stderr,
+              )
+          eligible = json_eligible
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"eligible={'true' if eligible else 'false'}\n")
           print(f"hunter-fix-eligible: {data.get('eligible')} — {data.get('reason')}")
           PY
 
@@ -197,16 +211,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 - <<'PY'
-          import subprocess
-          from pathlib import Path
-          from value_investor.hunter_auto_merge import (
-              HUNTER_AUTO_MERGE_ALLOWED_FILES,
-              strip_unexpected_hunter_files,
-          )
-          strip_unexpected_hunter_files(base_ref="origin/main")
-          for path in sorted(HUNTER_AUTO_MERGE_ALLOWED_FILES):
-              if Path(path).exists():
-                  subprocess.run(["git", "add", "--", path], check=False)
+          from value_investor.hunter_auto_merge import stage_hunter_fix_commit_index
+
+          stage_hunter_fix_commit_index(base_ref="origin/main")
           PY
           if git diff --cached --quiet; then
             echo "pushed=false" >> "$GITHUB_OUTPUT"

@@ -302,6 +302,56 @@ def strip_unexpected_hunter_files(
     return stripped
 
 
+def stage_hunter_fix_commit_index(
+    *,
+    base_ref: str,
+    cwd: Path | None = None,
+) -> tuple[list[str], list[str]]:
+    """Strip scope pollution, unstage reversions, and stage allowlisted paths only."""
+    workdir = Path(cwd or Path.cwd())
+    stripped = strip_unexpected_hunter_files(base_ref=base_ref, cwd=workdir)
+    if stripped:
+        subprocess.run(
+            ["git", "restore", "--staged", "--", *stripped],
+            check=False,
+            capture_output=True,
+            text=True,
+            cwd=workdir,
+        )
+    cached = subprocess.run(
+        ["git", "diff", "--cached", "--name-only"],
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=workdir,
+    )
+    extra_staged = [
+        line.strip()
+        for line in cached.stdout.splitlines()
+        if line.strip() and line.strip() not in HUNTER_AUTO_MERGE_ALLOWED_FILES
+    ]
+    if extra_staged:
+        subprocess.run(
+            ["git", "restore", "--staged", "--", *extra_staged],
+            check=False,
+            capture_output=True,
+            text=True,
+            cwd=workdir,
+        )
+    staged_allowlist: list[str] = []
+    for path in sorted(HUNTER_AUTO_MERGE_ALLOWED_FILES):
+        if Path(workdir, path).exists():
+            subprocess.run(
+                ["git", "add", "--", path],
+                check=False,
+                capture_output=True,
+                text=True,
+                cwd=workdir,
+            )
+            staged_allowlist.append(path)
+    return stripped, staged_allowlist
+
+
 def _git_show(ref: str, path: str, *, cwd: Path | None = None) -> str | None:
     result = subprocess.run(
         ["git", "show", f"{ref}:{path}"],
