@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T02:57:44.511940+00:00",
+  "generated_at": "2026-12-26T07:56:44.364641+00:00",
   "as_of": "2026-12-26",
   "observe_only": true,
   "influences_live": false,
@@ -9,9 +9,271 @@
   "complete_names_as_of": "2026-12-26",
   "traces": [
     {
-      "key": "ftse_smallcap:APTD.L",
-      "market": "ftse_smallcap",
-      "ticker": "APTD.L",
+      "key": "hang_seng:2618.HK",
+      "market": "hang_seng",
+      "ticker": "2618.HK",
+      "p1_tier": 2,
+      "complete": false,
+      "gaps": [
+        "fcf_basis"
+      ],
+      "gaps_fingerprint": "fcf_basis",
+      "blockers": [
+        "fcf_basis"
+      ],
+      "primary_blocker": "fcf_basis",
+      "loop_hint_target_id": "fcf_basis",
+      "blocking_inputs": [
+        {
+          "input_id": "fcf_basis",
+          "usable": false,
+          "blocking": true,
+          "step": "fcf_basis_bound=false",
+          "source": "decision-input inventory bind row (fcf_basis_bound)",
+          "detail": {
+            "fcf_basis_bound": false
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "input_id": "bind_inventory_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Inventory row present",
+          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
+          "detail": {
+            "market": "hang_seng",
+            "ticker": "2618.HK"
+          }
+        },
+        {
+          "input_id": "screen_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Fresh screen row with signal",
+          "source": "inventory screen_run_at / signal_as_of and bind signal",
+          "detail": {
+            "signal": "buy",
+            "screen_at": "2026-12-23"
+          }
+        },
+        {
+          "input_id": "decline_verdict",
+          "usable": true,
+          "blocking": false,
+          "step": "verdict=clear",
+          "source": "docs/data/operating_decline_gate.json",
+          "detail": {
+            "verdict": "clear"
+          }
+        },
+        {
+          "input_id": "sector_verdict",
+          "usable": true,
+          "blocking": false,
+          "step": "sector_verdict=sound",
+          "source": "docs/data/sector_headwind_gate.json",
+          "detail": {
+            "sector_verdict": "sound",
+            "sector_basis": "own_market",
+            "earnings_fallback_used": true
+          }
+        },
+        {
+          "input_id": "price_chart",
+          "usable": true,
+          "blocking": false,
+          "step": "chart usable (>= 30 sessions, last close within 5d)",
+          "source": "docs/data/charts/2618.HK.json",
+          "detail": {
+            "path": "docs/data/charts/2618.HK.json"
+          }
+        },
+        {
+          "input_id": "filing_bodies",
+          "usable": true,
+          "blocking": false,
+          "step": "key_filing_bodies=true",
+          "source": "decision-input inventory bind row (key_filing_bodies)",
+          "detail": {
+            "key_filing_bodies": true
+          }
+        },
+        {
+          "input_id": "fcf_basis",
+          "usable": false,
+          "blocking": true,
+          "step": "fcf_basis_bound=false",
+          "source": "decision-input inventory bind row (fcf_basis_bound)",
+          "detail": {
+            "fcf_basis_bound": false
+          }
+        },
+        {
+          "input_id": "research_overlay",
+          "usable": true,
+          "blocking": false,
+          "step": "overlay_bound=true",
+          "source": "decision-input inventory bind row (overlay_bound)",
+          "detail": {
+            "overlay_bound": true
+          }
+        },
+        {
+          "input_id": "memo_recent",
+          "usable": false,
+          "blocking": false,
+          "step": "memo not marked recent on bind (complete names do not require it)",
+          "source": "decision-input inventory bind row (memo_recent)",
+          "detail": {
+            "memo_recent": false
+          }
+        }
+      ],
+      "differentiation_flags": [
+        "sector_earnings_fallback"
+      ],
+      "traced_on": "2026-12-26",
+      "days_stuck": 16,
+      "skipped_rotation_same_gaps": false
+    },
+    {
+      "key": "iseq20:OIZ.IR",
+      "market": "iseq20",
+      "ticker": "OIZ.IR",
+      "p1_tier": 2,
+      "complete": false,
+      "gaps": [
+        "decline_verdict"
+      ],
+      "gaps_fingerprint": "decline_verdict",
+      "blockers": [
+        "decline_verdict"
+      ],
+      "primary_blocker": "decline_verdict",
+      "loop_hint_target_id": "decline_verdict",
+      "blocking_inputs": [
+        {
+          "input_id": "decline_verdict",
+          "usable": false,
+          "blocking": true,
+          "step": "verdict='insufficient_data' (need clear or declining)",
+          "source": "docs/data/operating_decline_gate.json",
+          "detail": {
+            "verdict": "insufficient_data"
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "input_id": "bind_inventory_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Inventory row present",
+          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
+          "detail": {
+            "market": "iseq20",
+            "ticker": "OIZ.IR"
+          }
+        },
+        {
+          "input_id": "screen_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Fresh screen row with signal",
+          "source": "inventory screen_run_at / signal_as_of and bind signal",
+          "detail": {
+            "signal": "buy",
+            "screen_at": "2026-12-20"
+          }
+        },
+        {
+          "input_id": "decline_verdict",
+          "usable": false,
+          "blocking": true,
+          "step": "verdict='insufficient_data' (need clear or declining)",
+          "source": "docs/data/operating_decline_gate.json",
+          "detail": {
+            "verdict": "insufficient_data"
+          }
+        },
+        {
+          "input_id": "sector_verdict",
+          "usable": true,
+          "blocking": false,
+          "step": "sector_verdict=headwind",
+          "source": "docs/data/sector_headwind_gate.json",
+          "detail": {
+            "sector_verdict": "headwind",
+            "sector_basis": "regional",
+            "earnings_fallback_used": true
+          }
+        },
+        {
+          "input_id": "price_chart",
+          "usable": true,
+          "blocking": false,
+          "step": "chart usable (>= 30 sessions, last close within 5d)",
+          "source": "docs/data/charts/OIZ.IR.json",
+          "detail": {
+            "path": "docs/data/charts/OIZ.IR.json"
+          }
+        },
+        {
+          "input_id": "filing_bodies",
+          "usable": true,
+          "blocking": false,
+          "step": "key_filing_bodies=true",
+          "source": "decision-input inventory bind row (key_filing_bodies)",
+          "detail": {
+            "key_filing_bodies": true
+          }
+        },
+        {
+          "input_id": "fcf_basis",
+          "usable": true,
+          "blocking": false,
+          "step": "fcf_basis_bound=true",
+          "source": "decision-input inventory bind row (fcf_basis_bound)",
+          "detail": {
+            "fcf_basis_bound": true
+          }
+        },
+        {
+          "input_id": "research_overlay",
+          "usable": true,
+          "blocking": false,
+          "step": "overlay_bound=true",
+          "source": "decision-input inventory bind row (overlay_bound)",
+          "detail": {
+            "overlay_bound": true
+          }
+        },
+        {
+          "input_id": "memo_recent",
+          "usable": true,
+          "blocking": false,
+          "step": "memo_recent on bind row",
+          "source": "decision-input inventory bind row (memo_recent)",
+          "detail": {
+            "memo_recent": true
+          }
+        }
+      ],
+      "differentiation_flags": [
+        "sector_earnings_fallback",
+        "sector_regional_basis",
+        "decline_annual_only"
+      ],
+      "traced_on": "2026-12-26",
+      "days_stuck": 16,
+      "skipped_rotation_same_gaps": false
+    },
+    {
+      "key": "psi20:COR.LS",
+      "market": "psi20",
+      "ticker": "COR.LS",
       "p1_tier": 2,
       "complete": false,
       "gaps": [
@@ -45,8 +307,8 @@
           "step": "Inventory row present",
           "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
           "detail": {
-            "market": "ftse_smallcap",
-            "ticker": "APTD.L"
+            "market": "psi20",
+            "ticker": "COR.LS"
           }
         },
         {
@@ -87,9 +349,9 @@
           "usable": true,
           "blocking": false,
           "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/APTD.L.json",
+          "source": "docs/data/charts/COR.LS.json",
           "detail": {
-            "path": "docs/data/charts/APTD.L.json"
+            "path": "docs/data/charts/COR.LS.json"
           }
         },
         {
@@ -133,270 +395,8 @@
           }
         }
       ],
-      "differentiation_flags": [],
-      "traced_on": "2026-12-26",
-      "days_stuck": 16,
-      "skipped_rotation_same_gaps": false
-    },
-    {
-      "key": "ftse_smallcap:CAPD.L",
-      "market": "ftse_smallcap",
-      "ticker": "CAPD.L",
-      "p1_tier": 2,
-      "complete": false,
-      "gaps": [
-        "sector_verdict"
-      ],
-      "gaps_fingerprint": "sector_verdict",
-      "blockers": [
-        "sector_verdict"
-      ],
-      "primary_blocker": "sector_verdict",
-      "loop_hint_target_id": "sector_verdict",
-      "blocking_inputs": [
-        {
-          "input_id": "sector_verdict",
-          "usable": false,
-          "blocking": true,
-          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
-          "source": "docs/data/sector_headwind_gate.json",
-          "detail": {
-            "sector_verdict": "insufficient_data",
-            "sector_basis": "own_market",
-            "earnings_fallback_used": false
-          }
-        }
-      ],
-      "inputs": [
-        {
-          "input_id": "bind_inventory_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Inventory row present",
-          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
-          "detail": {
-            "market": "ftse_smallcap",
-            "ticker": "CAPD.L"
-          }
-        },
-        {
-          "input_id": "screen_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Fresh screen row with signal",
-          "source": "inventory screen_run_at / signal_as_of and bind signal",
-          "detail": {
-            "signal": "strong_buy",
-            "screen_at": "2026-12-20"
-          }
-        },
-        {
-          "input_id": "decline_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "verdict=clear",
-          "source": "docs/data/operating_decline_gate.json",
-          "detail": {
-            "verdict": "clear"
-          }
-        },
-        {
-          "input_id": "sector_verdict",
-          "usable": false,
-          "blocking": true,
-          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
-          "source": "docs/data/sector_headwind_gate.json",
-          "detail": {
-            "sector_verdict": "insufficient_data",
-            "sector_basis": "own_market",
-            "earnings_fallback_used": false
-          }
-        },
-        {
-          "input_id": "price_chart",
-          "usable": true,
-          "blocking": false,
-          "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/CAPD.L.json",
-          "detail": {
-            "path": "docs/data/charts/CAPD.L.json"
-          }
-        },
-        {
-          "input_id": "filing_bodies",
-          "usable": true,
-          "blocking": false,
-          "step": "key_filing_bodies=true",
-          "source": "decision-input inventory bind row (key_filing_bodies)",
-          "detail": {
-            "key_filing_bodies": true
-          }
-        },
-        {
-          "input_id": "fcf_basis",
-          "usable": true,
-          "blocking": false,
-          "step": "fcf_basis_bound=true",
-          "source": "decision-input inventory bind row (fcf_basis_bound)",
-          "detail": {
-            "fcf_basis_bound": true
-          }
-        },
-        {
-          "input_id": "research_overlay",
-          "usable": true,
-          "blocking": false,
-          "step": "overlay_bound=true",
-          "source": "decision-input inventory bind row (overlay_bound)",
-          "detail": {
-            "overlay_bound": true
-          }
-        },
-        {
-          "input_id": "memo_recent",
-          "usable": true,
-          "blocking": false,
-          "step": "memo_recent on bind row",
-          "source": "decision-input inventory bind row (memo_recent)",
-          "detail": {
-            "memo_recent": true
-          }
-        }
-      ],
       "differentiation_flags": [
         "decline_annual_only"
-      ],
-      "traced_on": "2026-12-26",
-      "days_stuck": 16,
-      "skipped_rotation_same_gaps": false
-    },
-    {
-      "key": "ftse_smallcap:TRI.L",
-      "market": "ftse_smallcap",
-      "ticker": "TRI.L",
-      "p1_tier": 2,
-      "complete": false,
-      "gaps": [
-        "sector_verdict"
-      ],
-      "gaps_fingerprint": "sector_verdict",
-      "blockers": [
-        "sector_verdict"
-      ],
-      "primary_blocker": "sector_verdict",
-      "loop_hint_target_id": "sector_verdict",
-      "blocking_inputs": [
-        {
-          "input_id": "sector_verdict",
-          "usable": false,
-          "blocking": true,
-          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
-          "source": "docs/data/sector_headwind_gate.json",
-          "detail": {
-            "sector_verdict": "insufficient_data",
-            "sector_basis": "own_market",
-            "earnings_fallback_used": true
-          }
-        }
-      ],
-      "inputs": [
-        {
-          "input_id": "bind_inventory_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Inventory row present",
-          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
-          "detail": {
-            "market": "ftse_smallcap",
-            "ticker": "TRI.L"
-          }
-        },
-        {
-          "input_id": "screen_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Fresh screen row with signal",
-          "source": "inventory screen_run_at / signal_as_of and bind signal",
-          "detail": {
-            "signal": "buy",
-            "screen_at": "2026-12-20"
-          }
-        },
-        {
-          "input_id": "decline_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "verdict=declining",
-          "source": "docs/data/operating_decline_gate.json",
-          "detail": {
-            "verdict": "declining"
-          }
-        },
-        {
-          "input_id": "sector_verdict",
-          "usable": false,
-          "blocking": true,
-          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
-          "source": "docs/data/sector_headwind_gate.json",
-          "detail": {
-            "sector_verdict": "insufficient_data",
-            "sector_basis": "own_market",
-            "earnings_fallback_used": true
-          }
-        },
-        {
-          "input_id": "price_chart",
-          "usable": true,
-          "blocking": false,
-          "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/TRI.L.json",
-          "detail": {
-            "path": "docs/data/charts/TRI.L.json"
-          }
-        },
-        {
-          "input_id": "filing_bodies",
-          "usable": true,
-          "blocking": false,
-          "step": "key_filing_bodies=true",
-          "source": "decision-input inventory bind row (key_filing_bodies)",
-          "detail": {
-            "key_filing_bodies": true
-          }
-        },
-        {
-          "input_id": "fcf_basis",
-          "usable": true,
-          "blocking": false,
-          "step": "fcf_basis_bound=true",
-          "source": "decision-input inventory bind row (fcf_basis_bound)",
-          "detail": {
-            "fcf_basis_bound": true
-          }
-        },
-        {
-          "input_id": "research_overlay",
-          "usable": true,
-          "blocking": false,
-          "step": "overlay_bound=true",
-          "source": "decision-input inventory bind row (overlay_bound)",
-          "detail": {
-            "overlay_bound": true
-          }
-        },
-        {
-          "input_id": "memo_recent",
-          "usable": true,
-          "blocking": false,
-          "step": "memo_recent on bind row",
-          "source": "decision-input inventory bind row (memo_recent)",
-          "detail": {
-            "memo_recent": true
-          }
-        }
-      ],
-      "differentiation_flags": [
-        "sector_earnings_fallback"
       ],
       "traced_on": "2026-12-26",
       "days_stuck": 16,
@@ -404,34 +404,34 @@
     }
   ],
   "loop_hint_target_ids": [
+    "fcf_basis",
+    "decline_verdict",
     "sector_verdict"
   ],
   "current": {
-    "key": "ftse_smallcap:APTD.L",
-    "market": "ftse_smallcap",
-    "ticker": "APTD.L",
+    "key": "hang_seng:2618.HK",
+    "market": "hang_seng",
+    "ticker": "2618.HK",
     "p1_tier": 2,
     "complete": false,
     "gaps": [
-      "sector_verdict"
+      "fcf_basis"
     ],
-    "gaps_fingerprint": "sector_verdict",
+    "gaps_fingerprint": "fcf_basis",
     "blockers": [
-      "sector_verdict"
+      "fcf_basis"
     ],
-    "primary_blocker": "sector_verdict",
-    "loop_hint_target_id": "sector_verdict",
+    "primary_blocker": "fcf_basis",
+    "loop_hint_target_id": "fcf_basis",
     "blocking_inputs": [
       {
-        "input_id": "sector_verdict",
+        "input_id": "fcf_basis",
         "usable": false,
         "blocking": true,
-        "step": "sector_verdict='insufficient_data' (need sound or headwind)",
-        "source": "docs/data/sector_headwind_gate.json",
+        "step": "fcf_basis_bound=false",
+        "source": "decision-input inventory bind row (fcf_basis_bound)",
         "detail": {
-          "sector_verdict": "insufficient_data",
-          "sector_basis": "own_market",
-          "earnings_fallback_used": false
+          "fcf_basis_bound": false
         }
       }
     ],
@@ -443,8 +443,8 @@
         "step": "Inventory row present",
         "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
         "detail": {
-          "market": "ftse_smallcap",
-          "ticker": "APTD.L"
+          "market": "hang_seng",
+          "ticker": "2618.HK"
         }
       },
       {
@@ -455,29 +455,29 @@
         "source": "inventory screen_run_at / signal_as_of and bind signal",
         "detail": {
           "signal": "buy",
-          "screen_at": "2026-12-20"
+          "screen_at": "2026-12-23"
         }
       },
       {
         "input_id": "decline_verdict",
         "usable": true,
         "blocking": false,
-        "step": "verdict=declining",
+        "step": "verdict=clear",
         "source": "docs/data/operating_decline_gate.json",
         "detail": {
-          "verdict": "declining"
+          "verdict": "clear"
         }
       },
       {
         "input_id": "sector_verdict",
-        "usable": false,
-        "blocking": true,
-        "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+        "usable": true,
+        "blocking": false,
+        "step": "sector_verdict=sound",
         "source": "docs/data/sector_headwind_gate.json",
         "detail": {
-          "sector_verdict": "insufficient_data",
+          "sector_verdict": "sound",
           "sector_basis": "own_market",
-          "earnings_fallback_used": false
+          "earnings_fallback_used": true
         }
       },
       {
@@ -485,9 +485,9 @@
         "usable": true,
         "blocking": false,
         "step": "chart usable (>= 30 sessions, last close within 5d)",
-        "source": "docs/data/charts/APTD.L.json",
+        "source": "docs/data/charts/2618.HK.json",
         "detail": {
-          "path": "docs/data/charts/APTD.L.json"
+          "path": "docs/data/charts/2618.HK.json"
         }
       },
       {
@@ -502,12 +502,12 @@
       },
       {
         "input_id": "fcf_basis",
-        "usable": true,
-        "blocking": false,
-        "step": "fcf_basis_bound=true",
+        "usable": false,
+        "blocking": true,
+        "step": "fcf_basis_bound=false",
         "source": "decision-input inventory bind row (fcf_basis_bound)",
         "detail": {
-          "fcf_basis_bound": true
+          "fcf_basis_bound": false
         }
       },
       {
@@ -531,7 +531,9 @@
         }
       }
     ],
-    "differentiation_flags": [],
+    "differentiation_flags": [
+      "sector_earnings_fallback"
+    ],
     "traced_on": "2026-12-26",
     "days_stuck": 16,
     "skipped_rotation_same_gaps": false
@@ -721,6 +723,54 @@
         ]
       ],
       "loop_hint_target_ids": [
+        "sector_verdict"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "keys": [
+        "ftse_smallcap:ULTP.L",
+        "hang_seng:1093.HK",
+        "hang_seng:1109.HK"
+      ],
+      "blockers": [
+        [
+          "decline_verdict"
+        ],
+        [
+          "fcf_basis"
+        ],
+        [
+          "filing_bodies"
+        ]
+      ],
+      "loop_hint_target_ids": [
+        "decline_verdict",
+        "fcf_basis",
+        "filing_bodies"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "keys": [
+        "hang_seng:2618.HK",
+        "iseq20:OIZ.IR",
+        "psi20:COR.LS"
+      ],
+      "blockers": [
+        [
+          "fcf_basis"
+        ],
+        [
+          "decline_verdict"
+        ],
+        [
+          "sector_verdict"
+        ]
+      ],
+      "loop_hint_target_ids": [
+        "fcf_basis",
+        "decline_verdict",
         "sector_verdict"
       ]
     }

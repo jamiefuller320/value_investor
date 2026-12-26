@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-26T06:09:58.622344+00:00",
+  "compiled_at": "2026-12-26T08:00:28.213986+00:00",
   "run_at": null,
-  "task_count": 418,
+  "task_count": 420,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7697,6 +7697,42 @@
       "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
       "parked_policy": "workflow_permission",
       "parked_at": "2026-12-18T20:24:46.236114+00:00"
+    },
+    {
+      "id": "eng-20261226-04",
+      "area": "ingest",
+      "title": "Finding family e18a564f8c5d2b8c: Engineering agent sync failures",
+      "summary": "data defect for Engineering agent sync failures. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "e18a564f8c5d2b8c",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261226-01",
@@ -17339,6 +17375,52 @@
       "merged_at": "2026-12-21T12:38:26.719428+00:00"
     },
     {
+      "id": "eng-20261226-03",
+      "area": "ops",
+      "title": "Overnight auto-review",
+      "summary": "14 failed GHA run(s); 13 open ops_warning warn/fail; 5 eng task(s) open/parked/pr_open. Window from 2026-12-25T18:00:00Z. Mode=observe_only. (category: ops)",
+      "priority": "medium",
+      "priority_score": 45.0,
+      "source": "ops_monitor",
+      "evidence": {
+        "category": "ops",
+        "severity": "fail"
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/automation_status.py",
+        "src/value_investor/email_agent.py",
+        "src/value_investor/ops_monitor.py",
+        "src/value_investor/backtest_health.py",
+        "src/value_investor/engineering_recovery.py",
+        "src/value_investor/engineering_sync.py",
+        "src/value_investor/engineering_pr_notify.py",
+        "src/value_investor/engineering_preflight.py",
+        "src/value_investor/engineering_queue.py",
+        ".github/workflows/ops-monitor.yml",
+        ".github/workflows/engineering-agent.yml",
+        ".github/workflows/engineering-queue.yml",
+        "tests/test_automation_status.py",
+        "tests/test_ops_monitor.py",
+        "tests/test_backtest_health.py",
+        "tests/test_engineering_sync.py",
+        "tests/test_engineering_pr_notify.py",
+        "tests/test_engineering_preflight.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
+    },
+    {
       "id": "eng-20261221-09",
       "area": "ops",
       "title": "Workflow overdue: CI committed data invariants",
@@ -26572,7 +26654,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-26T03:01:27.907790+00:00",
+    "evaluated_at": "2026-12-26T08:00:27.402052+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -26635,8 +26717,8 @@
     "resumed_at": "2026-12-10T04:12:34.861864+00:00"
   },
   "queue_clearing": {
-    "attention_parked_count": 5,
-    "evaluated_at": "2026-12-26T02:56:21.699331+00:00",
+    "attention_parked_count": 6,
+    "evaluated_at": "2026-12-26T07:55:23.702261+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -26649,10 +26731,11 @@
     "last_sent_at": "2026-12-23T08:25:03.048349+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-26T06:09:58.622344+00:00",
+  "generated_at": "2026-12-26T08:00:28.213986+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-04",
   "source_trial_id": "igc-20261126-04",
-  "source_chain_root_id": "igc-20261126-04"
+  "source_chain_root_id": "igc-20261126-04",
+  "ops_monitor_compiled": true
 }
