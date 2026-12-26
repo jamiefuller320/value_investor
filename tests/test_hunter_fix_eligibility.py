@@ -90,9 +90,9 @@ def test_hunter_fix_workflow_eligibility_uses_json_not_exit_code_only():
     text = WORKFLOW.read_text(encoding="utf-8")
     block_start = text.index("name: Check hunter-fix eligibility")
     block = text[block_start : block_start + 2500]
-    assert "json_eligible = bool(data.get(\"eligible\"))" in block
-    assert 'eligible={\'true\' if eligible else \'false\'}' in block
-    assert "then\n            echo \"eligible=true\"" not in block
+    assert 'json_eligible = bool(data.get("eligible"))' in block
+    assert "eligible={'true' if eligible else 'false'}" in block
+    assert 'then\n            echo "eligible=true"' not in block
 
 
 def test_hunter_fix_workflow_commit_step_uses_stage_hunter_fix_commit_index():
