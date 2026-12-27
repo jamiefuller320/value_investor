@@ -1324,7 +1324,9 @@ def check_cron_job_org_import_job_id_gaps(
     job_ids_path: Path | None = None,
 ) -> list[OpsFinding]:
     """Warn when committed cron jobIds are incomplete (import may need GET /jobs)."""
-    path = Path(job_ids_path or (Path(__file__).resolve().parents[2] / "docs/ops/cron_job_org_job_ids.json"))
+    path = Path(
+        job_ids_path or (Path(__file__).resolve().parents[2] / "docs/ops/cron_job_org_job_ids.json")
+    )
     if not path.is_file():
         return []
     data = json.loads(path.read_text(encoding="utf-8"))
