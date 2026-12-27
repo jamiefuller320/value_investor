@@ -1,23 +1,52 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2026-12-27T02:46:52.412706Z",
+  "generated_at": "2026-12-27T08:02:13.064819Z",
   "local_date": "2026-12-27",
   "timezone": "Europe/London",
   "window_start_utc": "2026-12-26T18:00:00Z",
-  "headline": "3 failed GHA run(s); 6 open ops_warning warn/fail; 2 eng task(s) open/parked/pr_open",
+  "headline": "5 failed GHA run(s); 7 open ops_warning warn/fail; 2 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
-      "runs_in_window": 165,
-      "scheduled_runs": 21,
-      "failure_runs": 3,
+      "runs_in_window": 200,
+      "scheduled_runs": 18,
+      "failure_runs": 5,
       "failures_by_lane": {
+        "meta": 2,
         "data": 3
       },
       "failures_by_suggested_tier": {
-        "T3": 3
+        "T3": 5
       },
       "failures": [
+        {
+          "run_id": 52075413542,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52075413542",
+          "workflow_file": "ci-main-nightly.yml",
+          "workflow_name": "CI Main Nightly",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-27T07:30:56Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 52046419294,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52046419294",
+          "workflow_file": "pages.yml",
+          "workflow_name": "Deploy GitHub Pages",
+          "event": "workflow_dispatch",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-27T02:47:07Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
         {
           "run_id": 52027380259,
           "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52027380259",
@@ -63,7 +92,7 @@
       ]
     },
     "ops_warns": {
-      "open_count": 6,
+      "open_count": 7,
       "top": [
         {
           "severity": "warn",
@@ -97,6 +126,12 @@
         },
         {
           "severity": "warn",
+          "title": "Recent workflow failure: CI main nightly",
+          "category": "workflows",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
           "title": "Parked engineering tasks need manual review",
           "category": "engineering",
           "lane": "ops_warning"
@@ -124,7 +159,8 @@
         "finding_family:86d6f952f350e2c5",
         "finding_family:33bbf47ce71b0368",
         "finding_family:3b8f4418aa90d631",
-        "finding_family:eeee48b8d9c08879"
+        "finding_family:eeee48b8d9c08879",
+        "finding_family:270028474ac22aae"
       ]
     },
     "self_heal": {
@@ -132,6 +168,8 @@
     }
   },
   "owner_decisions_pending": [
+    "Hard failure (failure) on `ci-main-nightly.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
     "Run cancelled (superseded or manual); overnight pass skips log fetch.",
     "Run cancelled (superseded or manual); overnight pass skips log fetch.",
     "Run cancelled (superseded or manual); overnight pass skips log fetch."
