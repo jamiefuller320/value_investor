@@ -712,6 +712,77 @@ def test_import_patches_when_stale_last_applied_fingerprint(monkeypatch):
     assert result["applied_payload_sha256"] == mod._committed_fingerprint_placeholder(spec)
 
 
+def test_partial_run_saves_fingerprint_before_429_and_rerun_skips(monkeypatch, tmp_path):
+    mod = _load_import_cron_jobs_module("import_cron_jobs_partial_429_test")
+    state_path = tmp_path / "cron_job_import_state.json"
+    state_path.write_text(
+        '{"schema_version":2,"pat_fingerprint_mode":"placeholder","payload_sha256":{}}\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(mod, "_IMPORT_STATE_JSON", state_path)
+    monkeypatch.setenv("CRONJOB_API_KEY", "cron-key")
+    monkeypatch.setenv("WORKFLOW_DISPATCH_PAT", "github_pat_test")
+
+    second_id = mod.KNOWN_JOB_IDS["ops-monitor-early"]
+    calls: list[str] = []
+
+    def fake_request(method, path, *, api_key, payload=None):  # noqa: ARG001
+        calls.append(f"{method} {path}")
+        if method == "PATCH" and path == f"/jobs/{second_id}":
+            raise mod.CronJobRateLimitedError("PATCH", path, detail="bare 429")
+        return {}
+
+    monkeypatch.setattr(mod, "_cronjob_request", fake_request)
+    mod.CronApiCallCounter.count = 0
+
+    rc = mod.main(
+        [
+            "--job",
+            "dashboard-bridge",
+            "--job",
+            "ops-monitor-early",
+            "--job",
+            "overnight-auto-review",
+        ]
+    )
+    assert rc == mod.EXIT_RATE_LIMITED
+    after_abort = json.loads(state_path.read_text(encoding="utf-8"))
+    first_fp = mod._committed_fingerprint_placeholder(
+        next(s for s in mod._job_specs() if s.key == "dashboard-bridge")
+    )
+    assert after_abort["payload_sha256"]["dashboard-bridge"] == first_fp
+    assert "ops-monitor-early" not in after_abort["payload_sha256"]
+
+    calls.clear()
+    mod.CronApiCallCounter.count = 0
+
+    def fake_request_rerun(method, path, *, api_key, payload=None):  # noqa: ARG001
+        calls.append(f"{method} {path}")
+        if path.endswith(f"/{mod.KNOWN_JOB_IDS['dashboard-bridge']}"):
+            raise AssertionError("dashboard-bridge must be skipped via last-applied hash")
+        if method == "PATCH" and path == f"/jobs/{second_id}":
+            return {}
+        return {}
+
+    monkeypatch.setattr(mod, "_cronjob_request", fake_request_rerun)
+    rc2 = mod.main(
+        [
+            "--job",
+            "dashboard-bridge",
+            "--job",
+            "ops-monitor-early",
+            "--job",
+            "overnight-auto-review",
+        ]
+    )
+    assert rc2 == 0
+    assert not any(
+        "dashboard-bridge" in c or c.endswith(str(mod.KNOWN_JOB_IDS["dashboard-bridge"]))
+        for c in calls
+    )
+    assert f"PATCH /jobs/{second_id}" in calls
+
+
 def test_main_writes_last_applied_state_after_successful_patch(monkeypatch, tmp_path):
     mod = _load_import_cron_jobs_module("import_cron_jobs_state_write_test")
     state_path = tmp_path / "cron_job_import_state.json"
