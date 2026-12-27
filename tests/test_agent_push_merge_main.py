@@ -6,6 +6,12 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
+from value_investor.agent_push_json_merge import (
+    JsonMergeConflictError,
+    merge_engineering_tasks,
+)
 from value_investor.agent_push_merge_main import (
     BOT_DATA_TAKE_MAIN,
     FINDING_TITLE,
@@ -13,7 +19,6 @@ from value_investor.agent_push_merge_main import (
     merge_origin_main_before_push,
     scan_workflow_merge_guard_bypasses,
     skip_merge_enabled,
-    union_engineering_tasks,
 )
 from value_investor.deferred_ideas import DEFAULT_STORE
 
@@ -106,7 +111,41 @@ def test_eng_task_branch_edit_survives_merge(tmp_path: Path, monkeypatch):
     data = json.loads(tasks.read_text(encoding="utf-8"))
     by_id = {row["id"]: row for row in data["tasks"]}
     assert by_id["eng-20261227-01-1de3"]["allowed_paths"] == ["src/a.py", "tests/test_a.py"]
+    assert by_id["eng-20261227-01-1de3"]["status"] == "merged"
     assert "eng-main-only" in by_id
+
+
+def test_eng_task_merge_aborts_when_both_edit_same_field(tmp_path: Path, monkeypatch):
+    monkeypatch.delenv(SKIP_ENV, raising=False)
+    repo = tmp_path / "repo"
+    tasks = repo / "docs/data/engineering_tasks.json"
+    tasks.parent.mkdir(parents=True)
+    shared = {
+        "id": "eng-20261227-01-1de3",
+        "status": "open",
+        "allowed_paths": ["src/a.py"],
+    }
+    tasks.write_text(json.dumps({"tasks": [shared]}), encoding="utf-8")
+    _init_repo(repo)
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=repo, check=True)
+    subprocess.run(["git", "branch", "-M", "main"], cwd=repo, check=True)
+    subprocess.run(["git", "checkout", "-b", "feature"], cwd=repo, check=True)
+    branch_task = {**shared, "status": "parked", "allowed_paths": ["src/a.py"]}
+    tasks.write_text(json.dumps({"tasks": [branch_task]}), encoding="utf-8")
+    subprocess.run(["git", "add", tasks], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-m", "branch status"], cwd=repo, check=True)
+    subprocess.run(["git", "checkout", "main"], cwd=repo, check=True)
+    main_task = {**shared, "status": "merged", "allowed_paths": ["src/a.py"]}
+    tasks.write_text(json.dumps({"tasks": [main_task]}), encoding="utf-8")
+    subprocess.run(["git", "add", tasks], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-m", "main status"], cwd=repo, check=True)
+    subprocess.run(["git", "checkout", "feature"], cwd=repo, check=True)
+
+    result = merge_origin_main_before_push(base_ref="main", repo_root=repo)
+    assert result.exit_code != 0
+    assert any("aborted" in line.lower() for line in result.logs)
+    assert any("three-way" in line for line in result.logs)
 
 
 def test_deferred_branch_entry_survives_with_renumber(tmp_path: Path, monkeypatch):
@@ -144,11 +183,34 @@ def test_deferred_branch_entry_survives_with_renumber(tmp_path: Path, monkeypatc
     assert ("L3", "Branch idea") in titles
 
 
-def test_union_engineering_tasks_branch_wins_same_id():
-    ours = {"tasks": [{"id": "t1", "allowed_paths": ["branch"]}]}
-    theirs = {"tasks": [{"id": "t1", "allowed_paths": ["main"]}]}
-    merged = union_engineering_tasks(ours, theirs)
-    assert merged["tasks"][0]["allowed_paths"] == ["branch"]
+def test_three_way_engineering_tasks_status_and_allowlist_both_survive():
+    base = {
+        "tasks": [
+            {"id": "x", "status": "open", "allowed_paths": ["src/a.py"]},
+        ]
+    }
+    ours = {
+        "tasks": [
+            {"id": "x", "status": "open", "allowed_paths": ["src/a.py", "tests/test_a.py"]},
+        ]
+    }
+    theirs = {
+        "tasks": [
+            {"id": "x", "status": "merged", "allowed_paths": ["src/a.py"]},
+        ]
+    }
+    merged = merge_engineering_tasks(base, ours, theirs)
+    row = merged["tasks"][0]
+    assert row["status"] == "merged"
+    assert row["allowed_paths"] == ["src/a.py", "tests/test_a.py"]
+
+
+def test_three_way_engineering_tasks_aborts_when_both_change_same_field():
+    base = {"tasks": [{"id": "x", "status": "open", "allowed_paths": ["a"]}]}
+    ours = {"tasks": [{"id": "x", "status": "parked", "allowed_paths": ["a"]}]}
+    theirs = {"tasks": [{"id": "x", "status": "merged", "allowed_paths": ["a"]}]}
+    with pytest.raises(JsonMergeConflictError):
+        merge_engineering_tasks(base, ours, theirs)
 
 
 def test_merge_aborts_on_non_json_conflict(tmp_path: Path, monkeypatch):

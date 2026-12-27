@@ -12,8 +12,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from value_investor.agent_push_json_merge import (
+    JsonMergeConflictError,
+    merge_engineering_tasks,
+    merge_human_tasks_checklist,
+    merge_ops_status,
+    merge_pr_fix_occasions,
+)
 from value_investor.deferred_ideas import DEFAULT_MARKDOWN, DEFAULT_STORE, write_markdown
-from value_investor.pr_fix_occasions import summarize_common_failure_reasons
 
 SKIP_ENV = "AGENT_PUSH_SKIP_MERGE_MAIN"
 FINDING_TITLE = "Agent push merge-main guard bypass in workflow"
@@ -42,7 +48,7 @@ BOT_DATA_TAKE_MAIN: frozenset[str] = frozenset(
 
 DEFAULT_WORKFLOWS_DIR = Path(".github/workflows")
 
-MergeJsonFn = Callable[[dict[str, Any], dict[str, Any]], dict[str, Any]]
+MergeJsonFn = Callable[[dict[str, Any], dict[str, Any], dict[str, Any]], dict[str, Any]]
 
 
 def skip_merge_enabled() -> bool:
@@ -117,117 +123,11 @@ def _write_json_file(repo_root: Path, path: str, payload: dict[str, Any]) -> Non
     target.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
-def union_engineering_tasks(
-    ours: dict[str, Any],
-    theirs: dict[str, Any],
-) -> dict[str, Any]:
-    """Union task rows by id; branch (ours) wins on the same id."""
-    by_id: dict[str, dict[str, Any]] = {}
-    for row in theirs.get("tasks") or []:
-        if isinstance(row, dict) and row.get("id"):
-            by_id[str(row["id"])] = dict(row)
-    for row in ours.get("tasks") or []:
-        if isinstance(row, dict) and row.get("id"):
-            by_id[str(row["id"])] = dict(row)
-    out = dict(theirs)
-    for key, value in ours.items():
-        if key != "tasks":
-            out[key] = value
-    out["tasks"] = list(by_id.values())
-    return out
-
-
-def union_pr_fix_occasions(
-    ours: dict[str, Any],
-    theirs: dict[str, Any],
-) -> dict[str, Any]:
-    """Union occasions by id; branch rows override main on collision."""
-    by_id: dict[str, dict[str, Any]] = {}
-    for row in theirs.get("occasions") or []:
-        if isinstance(row, dict) and row.get("id"):
-            by_id[str(row["id"])] = dict(row)
-    for row in ours.get("occasions") or []:
-        if isinstance(row, dict) and row.get("id"):
-            by_id[str(row["id"])] = dict(row)
-    occasions = list(by_id.values())
-    summary = summarize_common_failure_reasons(occasions)
-    out = dict(theirs)
-    for key, value in ours.items():
-        if key not in {"occasions", "occasion_count", "common_issues"}:
-            out[key] = value
-    out["occasions"] = occasions
-    out["occasion_count"] = len(occasions)
-    out["common_issues"] = {
-        "by_reason": summary["by_reason"],
-        "by_kind": summary["by_kind"],
-        "by_source": summary["by_source"],
-    }
-    return out
-
-
-def union_ops_status_findings(
-    ours: dict[str, Any],
-    theirs: dict[str, Any],
-) -> dict[str, Any]:
-    """Union findings by title; branch finding wins on duplicate title."""
-    by_title: dict[str, dict[str, Any]] = {}
-    for row in theirs.get("findings") or []:
-        if isinstance(row, dict) and row.get("title"):
-            by_title[str(row["title"])] = dict(row)
-    for row in ours.get("findings") or []:
-        if isinstance(row, dict) and row.get("title"):
-            by_title[str(row["title"])] = dict(row)
-    out = dict(theirs)
-    for key, value in ours.items():
-        if key != "findings":
-            out[key] = value
-    out["findings"] = list(by_title.values())
-    return out
-
-
-def union_human_tasks_checklist(
-    ours: dict[str, Any],
-    theirs: dict[str, Any],
-) -> dict[str, Any]:
-    """Union sections and tasks by id; branch rows win on collision."""
-
-    def _index_sections(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
-        sections: dict[str, dict[str, Any]] = {}
-        for section in payload.get("sections") or []:
-            if not isinstance(section, dict) or not section.get("id"):
-                continue
-            sid = str(section["id"])
-            tasks: dict[str, dict[str, Any]] = {}
-            for task in section.get("tasks") or []:
-                if isinstance(task, dict) and task.get("id"):
-                    tasks[str(task["id"])] = dict(task)
-            sections[sid] = {**section, "tasks": tasks}
-        return sections
-
-    merged_sections = _index_sections(theirs)
-    for sid, section in _index_sections(ours).items():
-        if sid not in merged_sections:
-            merged_sections[sid] = section
-            continue
-        for tid, task in section["tasks"].items():
-            merged_sections[sid]["tasks"][tid] = task
-    out = dict(theirs)
-    for key, value in ours.items():
-        if key != "sections":
-            out[key] = value
-    out["sections"] = []
-    for section in merged_sections.values():
-        row = dict(section)
-        row["tasks"] = list(section["tasks"].values())
-        out["sections"].append(row)
-    return out
-
-
 UNION_JSON_MERGE: dict[str, MergeJsonFn] = {
-    "docs/data/engineering_tasks.json": union_engineering_tasks,
-    "docs/data/pr_fix_occasions.json": union_pr_fix_occasions,
-    "docs/data/ops_status.json": union_ops_status_findings,
-    "docs/human_tasks_checklist.json": union_human_tasks_checklist,
+    "docs/data/engineering_tasks.json": merge_engineering_tasks,
+    "docs/data/pr_fix_occasions.json": merge_pr_fix_occasions,
+    "docs/data/ops_status.json": merge_ops_status,
+    "docs/human_tasks_checklist.json": merge_human_tasks_checklist,
 }
 
 
@@ -331,6 +231,7 @@ def _resolve_merge_conflicts(
                 file=sys.stderr,
             )
             return 1, logs
+        base = _read_index_stage_json(repo_root, path, 1)
         ours = _read_index_stage_json(repo_root, path, 2)
         theirs = _read_index_stage_json(repo_root, path, 3)
         if ours is None or theirs is None:
@@ -341,14 +242,23 @@ def _resolve_merge_conflicts(
                 file=sys.stderr,
             )
             return 1, logs
+        base_payload = base if base is not None else {}
         try:
-            merged = merge_fn(ours, theirs)
+            merged = merge_fn(base_payload, ours, theirs)
+        except JsonMergeConflictError as exc:
+            logs.append(f"three-way merge conflict in {path}: {exc}")
+            print(
+                f"agent_push_merge_main: three-way merge conflict in {path}: {exc}\n"
+                f"{MANUAL_RESOLVE_HINT}",
+                file=sys.stderr,
+            )
+            return 1, logs
         except (TypeError, ValueError, KeyError) as exc:
             logs.append(f"semantic merge failed for {path}: {exc}")
             return 1, logs
         _write_json_file(repo_root, path, merged)
         _run_git(["add", "--", path], repo_root=repo_root, check=False)
-        logs.append(f"union-merged conflict: {path}")
+        logs.append(f"three-way merged conflict: {path}")
 
     if deferred_conflict:
         code, logs = _resolve_deferred_conflict(base_ref=base_ref, repo_root=repo_root, logs=logs)
