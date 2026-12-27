@@ -386,12 +386,9 @@ def alternate_candidates_for_row(
 
 
 def sgx_mirror_candidate(url: str) -> str | None:
-    cleaned = str(url or "").strip()
-    if "links.sgx.com" not in cleaned:
-        return None
-    if "/corporate-announcements/" in cleaned:
-        return cleaned.replace("links.sgx.com", "www.listedcompany.com", 1)
-    return None
+    from value_investor.research.sgx_issuer_mirror import issuer_mirror_for_sgx_url
+
+    return issuer_mirror_for_sgx_url(url)
 
 
 def probe_ticker_urls(

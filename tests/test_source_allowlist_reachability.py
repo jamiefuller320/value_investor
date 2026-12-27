@@ -39,9 +39,9 @@ def test_classify_host_block_and_transport() -> None:
     )
 
 
-def test_sgx_mirror_candidate_rewrites_host() -> None:
-    url = "https://links.sgx.com/1.0.0/corporate-announcements/AB/839235_Annual.pdf"
-    assert "listedcompany.com" in (sgx_mirror_candidate(url) or "")
+def test_sgx_mirror_candidate_returns_validated_issuer_mirror() -> None:
+    url = "https://links.sgx.com/FileOpen/FS-fy2526.ashx?App=Announcement&FileID=888804"
+    assert "singaporeair.com" in (sgx_mirror_candidate(url) or "")
 
 
 def test_priority_probe_tickers_uses_strategy_paths(monkeypatch: pytest.MonkeyPatch) -> None:

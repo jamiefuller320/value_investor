@@ -204,7 +204,8 @@ def _isolated_source_host_health(request, monkeypatch, tmp_path_factory):
     original = filings.fetch_filing_body
 
     def guarded(url, *args, **kwargs):
-        reason = source_host_health.skip_reason(url, path=COMMITTED_SOURCE_HOST_HEALTH)
+        effective = filings._resolve_ir_allowlist_fetch_url(str(url or ""))
+        reason = source_host_health.skip_reason(effective, path=COMMITTED_SOURCE_HOST_HEALTH)
         if reason:
             pytest.skip(f"source host blocked: {reason}")
         return original(url, *args, **kwargs)

@@ -6424,11 +6424,15 @@ def _url_path_endswith(url: str, suffix: str) -> bool:
 
 def _resolve_ir_allowlist_fetch_url(url: str) -> str:
     """Rewrite fetch URLs when https is blocked but plain http serves the same IR PDF."""
-    parsed = urllib.parse.urlparse(str(url or ""))
+    from value_investor.research.sgx_issuer_mirror import resolve_sgx_issuer_mirror_fetch_url
+
+    cleaned = str(url or "").strip()
+    cleaned = resolve_sgx_issuer_mirror_fetch_url(cleaned)
+    parsed = urllib.parse.urlparse(cleaned)
     host = parsed.netloc.lower()
     if host.endswith("donegaligroup.com") and parsed.scheme == "https":
         return urllib.parse.urlunparse(parsed._replace(scheme="http"))
-    return str(url or "")
+    return cleaned
 
 
 def fetch_filing_body(

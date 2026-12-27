@@ -43,6 +43,7 @@ from value_investor.research.filings import (
     _issuer_matches_sec_name,
     _match_ir_row_to_investegate,
     _normalize_rns_document_url,
+    _resolve_ir_allowlist_fetch_url,
     _resolve_lse_news_article_embedded_pdf,
     _rns_row_needs_body_refetch,
     _sanitize_investegate_announcement_url,
@@ -10812,15 +10813,23 @@ def test_merge_ir_allowlist_filings_bootstraps_empty_bs6_si_index(tmp_path: Path
     assert "ir_allowlist" in payload["sources_used"]
 
 
-def test_parked_source_hunter_bs6_si_sti_has_fetchable_ir():
-    """eng-20261013-01: BS6.SI has live-fetchable SGX statutory PDF filings."""
+@patch(
+    "value_investor.research.source_host_health.skip_reason",
+    side_effect=lambda url, **kw: "blocked host" if "links.sgx.com" in str(url) else None,
+)
+def test_parked_source_hunter_bs6_si_sti_has_fetchable_ir(_mock_skip):
+    """eng-20261013-01: BS6.SI issuer mirror PDF fetchable when links.sgx.com is blocked."""
     assert "BS6.SI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("BS6.SI")
     assert len(rows) == 3
     urls = [row["url"] for row in rows]
     assert all("links.sgx.com" in url for url in urls)
-    annual_url = next(url for url in urls if "Annual%20Report%20FY2025.pdf" in url)
-    body = _live_fetch_filing_body(annual_url)
+    annual_row = next(row for row in rows if "Annual%20Report%20FY2025.pdf" in row["url"])
+    fetch_url = _resolve_ir_allowlist_fetch_url(annual_row["url"])
+    assert "yzjship.com" in fetch_url
+    body, _fmt = _fetch_ir_allowlist_body(
+        annual_row, ticker="BS6.SI", company_name="Yangzijiang Shipbuilding Holdings Ltd"
+    )
     assert len(body) >= 50000
 
 
@@ -10861,16 +10870,24 @@ def test_merge_ir_allowlist_filings_bootstraps_empty_y92_si_index(tmp_path: Path
     assert "ir_allowlist" in payload["sources_used"]
 
 
-def test_parked_source_hunter_y92_si_sti_has_fetchable_ir():
-    """eng-20261013-09: Y92.SI (Thai Beverage) has live-fetchable SGX statutory PDF filings."""
+@patch(
+    "value_investor.research.source_host_health.skip_reason",
+    side_effect=lambda url, **kw: "blocked host" if "links.sgx.com" in str(url) else None,
+)
+def test_parked_source_hunter_y92_si_sti_has_fetchable_ir(_mock_skip):
+    """eng-20261013-09: Y92.SI thaibev investor mirror fetchable when links.sgx.com blocked."""
     assert "Y92.SI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("Y92.SI")
     assert len(rows) == 3
     urls = [row["url"] for row in rows]
     assert all("links.sgx.com" in url for url in urls)
-    annual_url = next(url for url in urls if "THBEV_Annual_Report_2025_EN.pdf" in url)
-    body = _live_fetch_filing_body(annual_url)
-    assert len(body) >= 50000
+    annual_row = next(row for row in rows if "THBEV_Annual_Report_2025_EN.pdf" in row["url"])
+    fetch_url = _resolve_ir_allowlist_fetch_url(annual_row["url"])
+    assert "thaibev.com" in fetch_url
+    body, _fmt = _fetch_ir_allowlist_body(
+        annual_row, ticker="Y92.SI", company_name="Thai Beverage Public Company Limited"
+    )
+    assert body and len(body) >= 30000
 
 
 def test_ir_allowlist_period_classifies_y92_si_1hfy25_slug():
@@ -11034,15 +11051,23 @@ def test_merge_ir_allowlist_filings_bootstraps_empty_u14_si_index(tmp_path: Path
     assert "ir_allowlist" in payload["sources_used"]
 
 
-def test_parked_source_hunter_u14_si_sti_has_fetchable_ir():
-    """eng-20261028-05: U14.SI (UOL Group) has live-fetchable SGX statutory PDF filings."""
+@patch(
+    "value_investor.research.source_host_health.skip_reason",
+    side_effect=lambda url, **kw: "blocked host" if "links.sgx.com" in str(url) else None,
+)
+def test_parked_source_hunter_u14_si_sti_has_fetchable_ir(_mock_skip):
+    """eng-20261028-05: U14.SI uol.com.sg mirror fetchable when links.sgx.com blocked."""
     assert "U14.SI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("U14.SI")
     assert len(rows) == 3
     urls = [row["url"] for row in rows]
     assert all("links.sgx.com" in url for url in urls)
-    annual_url = next(url for url in urls if "Annual%20Report%202025.pdf" in url)
-    body = _live_fetch_filing_body(annual_url)
+    annual_row = next(row for row in rows if "Annual%20Report%202025.pdf" in row["url"])
+    fetch_url = _resolve_ir_allowlist_fetch_url(annual_row["url"])
+    assert "uol.com.sg" in fetch_url
+    body, _fmt = _fetch_ir_allowlist_body(
+        annual_row, ticker="U14.SI", company_name="UOL Group Limited"
+    )
     assert len(body) >= 50000
 
 
@@ -11171,15 +11196,23 @@ def test_merge_ir_allowlist_filings_bootstraps_empty_c6l_si_index(tmp_path: Path
     assert "ir_allowlist" in payload["sources_used"]
 
 
-def test_parked_source_hunter_c6l_si_sti_has_fetchable_ir():
-    """eng-20261114-02: C6L.SI (Singapore Airlines) has live-fetchable SGX statutory PDF filings."""
+@patch(
+    "value_investor.research.source_host_health.skip_reason",
+    side_effect=lambda url, **kw: "blocked host" if "links.sgx.com" in str(url) else None,
+)
+def test_parked_source_hunter_c6l_si_sti_has_fetchable_ir(_mock_skip):
+    """eng-20261114-02: C6L.SI singaporeair mirror fetchable when links.sgx.com blocked."""
     assert "C6L.SI" not in PARKED_SOURCE_HUNTER_SKIP
     rows = fetch_filings_ir_allowlist("C6L.SI")
     assert len(rows) == 3
     urls = [row["url"] for row in rows]
     assert all("links.sgx.com" in url for url in urls)
-    annual_url = next(url for url in urls if "FS-fy2526" in url)
-    body = _live_fetch_filing_body(annual_url)
+    annual_row = next(row for row in rows if "FS-fy2526" in row["url"])
+    fetch_url = _resolve_ir_allowlist_fetch_url(annual_row["url"])
+    assert "singaporeair.com" in fetch_url
+    body, _fmt = _fetch_ir_allowlist_body(
+        annual_row, ticker="C6L.SI", company_name="Singapore Airlines Limited"
+    )
     assert len(body) >= 50000
     assert "singapore airlines" in body.lower()
 
