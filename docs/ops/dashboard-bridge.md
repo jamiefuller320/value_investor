@@ -38,7 +38,7 @@ Register / re-import:
 WORKFLOW_DISPATCH_PAT=… CRONJOB_API_KEY=… ./scripts/import_cron_jobs.py --job dashboard-bridge
 ```
 
-Known `jobId` **8513740** is in `KNOWN_JOB_IDS` inside `scripts/import_cron_jobs.py`, so a single-job re-import PATCHes by id and **skips** `GET /jobs`. If the cron-job.org job is deleted/recreated, update that map.
+Committed jobIds live in `docs/ops/cron_job_org_job_ids.json` (loaded as `KNOWN_JOB_IDS` in `scripts/import_cron_jobs.py`). A single-job re-import PATCHes by id and **skips** `GET /jobs` when every selected key is mapped. If a cron-job.org job is deleted/recreated, update that JSON (harvest ids from GHA logs — never call the live API to discover them).
 
 ### cron-job.org 429 cool-off
 
@@ -48,7 +48,9 @@ cron-job.org often returns a **bare 429** (empty body, no `Retry-After`) under a
 
 **Daily quota:** cron-job.org allows **100 API requests per day** by default ([REST API limits](https://docs.cron-job.org/rest-api.html)). Until 2026-11-10 the `--sync-cron` step after every library-maintenance, euro-ingest and sprint-2 run made one `GET /jobs` plus nine euro-toggle PATCHes and another `GET /jobs` plus a PATCH per epoch-0 slot, whether or not anything changed. That is about 15 requests a run, so the quota was gone early each day and `import-ingest-crons.yml` (which adds the strategy-book forward slots) kept hitting 429. Now `refresh_euro_ingest_dispatch` lists jobs once, `sync_euro_ingest_cron_jobs` PATCHes only jobs whose `enabled` differs, and the epoch-0 step only creates missing slots (`update_existing=False`). Schedule changes still reach existing slots through `import-ingest-crons.yml`, which runs when those modules change. If the list call fails, the epoch-0 step skips that run rather than listing again.
 
-`import_cron_jobs.py` now aborts after at most **two** consecutive 429s (exit code **3**) with an operator cool-off message. `import-ingest-crons.yml` surfaces that as a workflow error and does not loop.
+**Merge import call budget (N156, Dec 2026):** push-triggered `import-ingest-crons.yml` re-imports ~35 ingest/strategy/ops slots. Committed jobIds (`docs/ops/cron_job_org_job_ids.json`) let the importer **skip `GET /jobs`** when every selected key is mapped. Payload fingerprints in `docs/ops/cron_job_import_state.json` record the **last payload successfully applied** on cron-job.org (SHA-256 with a stable PAT placeholder); only `import-ingest-crons` updates that file, after each 2xx PATCH/PUT, via `gha_commit_cron_import_state.sh` (`[skip ci]`, merge-union push retry). Do **not** regenerate fingerprints by hand (`compute_cron_import_state.py` prints intended hashes for debug only). When mapped jobIds and last-applied hashes match the intended spec, **no PATCH**; when a schedule or dispatch body changes, expect **one PATCH per changed job** (and a follow-up state commit). With an empty or stale state file, the next import PATCHes anything the live remote still lacks (including URL repoints that never landed after a 429). If `GET /jobs` runs and the live job already matches, import skips without PATCH (live-list match) but does not advance fingerprints until a PATCH succeeds. Any selected key in `pending_keys` (or missing from `job_ids`) forces **one** `GET /jobs` for that run. Legacy ingest disable is **not** on every push — use `workflow_dispatch` with **disable_legacy_ingest** for a one-shot cleanup. The script logs `cron-job.org API calls this run: N` on stderr. Ops-monitor warns when `pending_keys` is non-empty (`check_cron_job_org_import_job_id_gaps`).
+
+`import_cron_jobs.py` aborts after at most **two** consecutive 429s (exit code **3**) with an operator cool-off message. `import-ingest-crons.yml` surfaces that as a workflow error and does not loop.
 
 `process-pending` is safe to double-fire (empty queue → no-op). Ops-monitor flags the workflow stale if no successful run within **1 hour** on any day (`MONITORED_WORKFLOWS.dashboard_bridge`).
 
