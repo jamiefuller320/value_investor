@@ -1411,7 +1411,9 @@ def patch_ops_status_with_overnight_finding(
     apply_lane_to_finding(finding)
     findings.append(finding.to_dict())
     payload["findings"] = findings
-    write_json(status_path, payload, compact=False)
+    from value_investor.ops_status_store import write_ops_status_json
+
+    write_ops_status_json(status_path, payload, compact=False)
 
 
 def run_overnight_review_pass(
