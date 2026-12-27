@@ -14,6 +14,9 @@ on:
     branches: [main]
     paths:
       - "scripts/import_cron_jobs.py"
+      - "src/value_investor/workflow_dispatch_coalesce.py"
+      - ".github/workflows/serial-workflow-coalesce-dispatch.yml"
+      - ".github/workflows/ingest-loop.yml"
       - "src/value_investor/epoch0_weekday_cron.py"
       - "src/value_investor/euro_ingest_cron_sync.py"
       - "src/value_investor/euro_depth_ingest_dispatch.py"
@@ -75,6 +78,10 @@ jobs:
           # Fail-fast on 429 (script exit 3): no GHA retry loops; cool off hours.
           set +e
           python3 scripts/import_cron_jobs.py \
+            --job ingest-loop-morning \
+            --job ingest-loop-afternoon \
+            --job ingest-loop-saturday-evening \
+            --job ingest-loop-saturday-late \
             --job euro-ingest-loop-morning \
             --job euro-ingest-loop-afternoon \
             --job euro-ingest-loop-midafternoon \

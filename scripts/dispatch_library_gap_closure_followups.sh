@@ -59,14 +59,21 @@ for row in "${ROWS[@]}"; do
     echo "DRY_RUN euro-ingest-loop.yml market=$MARKET pin_ticker=$PIN_TICKER trigger=$GAP_CLOSURE_TRIGGER"
     continue
   fi
-  gh workflow run euro-ingest-loop.yml \
-    -f market="$MARKET" \
-    -f max_targets=1 \
-    -f max_bodies=40 \
-    -f max_runtime_seconds=2100 \
-    -f force=true \
-    -f record_gap_closure=true \
-    -f pin_ticker="$PIN_TICKER" \
-    -f gap_closure_trigger="$GAP_CLOSURE_TRIGGER"
-  echo "Dispatched euro-ingest-loop gap-closure follow-up for $MARKET $PIN_TICKER"
+  ftse-workflow-dispatch run --workflow euro-ingest-loop.yml \
+    --input "market=$MARKET" \
+    --input max_targets=1 \
+    --input max_bodies=40 \
+    --input max_runtime_seconds=2100 \
+    --input force=true \
+    --input record_gap_closure=true \
+    --input "pin_ticker=$PIN_TICKER" \
+    --input "gap_closure_trigger=$GAP_CLOSURE_TRIGGER" \
+    --source library-gap-closure-followup \
+    --json
+  echo "Coalesced euro-ingest-loop gap-closure follow-up for $MARKET $PIN_TICKER"
 done
+
+if [ "${SKIP_PENDING_PUSH:-}" != "1" ]; then
+  bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/push_workflow_dispatch_pending.sh" \
+    euro-ingest-loop.yml || true
+fi

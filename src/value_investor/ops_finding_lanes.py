@@ -56,6 +56,7 @@ OPS_FINDING_LANE_REGISTRY: dict[str, Lane] = {
     "Ingest health log has thin history": LANE_OPS_WARNING,
     "Buy-tier filing ingest stalled": LANE_OPS_WARNING,
     "Ingest loop hit runtime cutoff": LANE_OPS_WARNING,
+    "Workflow dispatch queue stuck": LANE_OPS_WARNING,
     "Missing-IR allowlist stall check failed": LANE_OPS_WARNING,
     "Unmeasured/zero-body stall needs IR allowlist seed": LANE_OPS_WARNING,
     "Source hosts blocking cloud fetches": LANE_OPS_WARNING,

@@ -395,3 +395,18 @@ jobs:
         run: |
           bash scripts/push_library_ingest_artifacts.sh \
             'chore: euro_depth ingest loop [skip ci]'
+
+      - name: Flush coalesced euro-ingest-loop dispatch queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ftse-workflow-dispatch flush --workflow euro-ingest-loop.yml \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --source euro-ingest-loop-flush \
+            --json || true
+
+      - name: Commit workflow dispatch pending queue
+        if: always()
+        env:
+          FLUSH_SOURCE: euro-ingest-loop-pending-push
+        run: bash scripts/push_workflow_dispatch_pending.sh || true

@@ -195,10 +195,12 @@ def test_import_cron_jobs_dry_run_ingest_loop_morning():
     assert payload["schedule"]["minutes"] == [5]
     assert payload["schedule"]["wdays"] == [1, 2, 3, 4, 5]
     body = json.loads(payload["extendedData"]["body"])
-    assert body["inputs"]["max_targets"] == "62"
-    assert body["inputs"]["max_bodies"] == "40"
-    assert body["inputs"]["max_runtime_seconds"] == "3600"
-    assert "ingest-loop.yml" in payload["url"]
+    assert body["inputs"]["target_workflow"] == "ingest-loop.yml"
+    inner = json.loads(body["inputs"]["inputs_json"])
+    assert inner["max_targets"] == "62"
+    assert inner["max_bodies"] == "40"
+    assert inner["max_runtime_seconds"] == "3600"
+    assert "serial-workflow-coalesce-dispatch.yml" in payload["url"]
 
 
 def test_import_cron_jobs_dry_run_ingest_loop_afternoon():
@@ -216,8 +218,9 @@ def test_import_cron_jobs_dry_run_ingest_loop_afternoon():
     assert payload["schedule"]["hours"] == [10]
     assert payload["schedule"]["minutes"] == [5]
     body = json.loads(payload["extendedData"]["body"])
-    assert body["inputs"]["max_targets"] == "62"
-    assert body["inputs"]["max_bodies"] == "40"
+    inner = json.loads(body["inputs"]["inputs_json"])
+    assert inner["max_targets"] == "62"
+    assert inner["max_bodies"] == "40"
 
 
 def test_import_cron_jobs_dry_run_ingest_loop_saturday_pre_sunday():
@@ -240,9 +243,10 @@ def test_import_cron_jobs_dry_run_ingest_loop_saturday_pre_sunday():
         assert payload["schedule"]["minutes"] == [5]
         assert payload["schedule"]["wdays"] == [6]
         body = json.loads(payload["extendedData"]["body"])
-        assert body["inputs"]["max_targets"] == "62"
-        assert body["inputs"]["max_drain_generations"] == "6"
-        assert "ingest-loop.yml" in payload["url"]
+        inner = json.loads(body["inputs"]["inputs_json"])
+        assert inner["max_targets"] == "62"
+        assert inner["max_drain_generations"] == "6"
+        assert "serial-workflow-coalesce-dispatch.yml" in payload["url"]
 
 
 def test_import_cron_jobs_dry_run_disable_legacy_ingest():
@@ -322,7 +326,10 @@ def test_import_cron_jobs_library_ingest_7day_peak_and_offpeak():
     assert maint["schedule"]["hours"] == [13]
     assert maint["schedule"]["minutes"] == [30]
     assert maint["schedule"]["wdays"] == offpeak_wdays
-    assert "library-ingest-maintenance.yml" in maint["url"]
+    assert "serial-workflow-coalesce-dispatch.yml" in maint["url"]
+    body = json.loads(maint["extendedData"]["body"])
+    assert body["inputs"]["target_workflow"] == "library-ingest-maintenance.yml"
+    assert body["ref"] == "main"
 
 
 def test_import_cron_jobs_epoch0_weekday_local_open_slots():

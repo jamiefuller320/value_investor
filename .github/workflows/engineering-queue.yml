@@ -155,28 +155,38 @@ jobs:
             if [ -z "$MARKET" ]; then
               MARKET="euro_depth"
             fi
-            gh workflow run euro-ingest-loop.yml \
-              -f market="$MARKET" \
-              -f max_targets=1 \
-              -f max_bodies=40 \
-              -f max_runtime_seconds=2100 \
-              -f force=true \
-              -f record_gap_closure=true \
-              -f pin_ticker="$PIN_TICKER" \
-              -f gap_closure_parent_id="$GAP_PARENT"
-            echo "Dispatched euro-ingest-loop gap-closure verification for $PIN_TICKER ($MARKET)"
+            ftse-workflow-dispatch run --workflow euro-ingest-loop.yml \
+              --input "market=$MARKET" \
+              --input max_targets=1 \
+              --input max_bodies=40 \
+              --input max_runtime_seconds=2100 \
+              --input force=true \
+              --input record_gap_closure=true \
+              --input "pin_ticker=$PIN_TICKER" \
+              --input "gap_closure_parent_id=$GAP_PARENT" \
+              --source engineering-queue-gap-verification \
+              --exclude-run-id "${GITHUB_RUN_ID}" \
+              --json
+            echo "Coalesced euro-ingest-loop gap-closure verification for $PIN_TICKER ($MARKET)"
           else
-            gh workflow run ingest-loop.yml \
-              -f max_targets=1 \
-              -f max_bodies=40 \
-              -f bootstrap_seed_cap=0 \
-              -f max_runtime_seconds=2100 \
-              -f force=true \
-              -f record_gap_closure=true \
-              -f pin_ticker="$PIN_TICKER" \
-              -f gap_closure_parent_id="$GAP_PARENT"
-            echo "Dispatched ingest-loop gap-closure verification for $PIN_TICKER"
+            ftse-workflow-dispatch run --workflow ingest-loop.yml \
+              --input max_targets=1 \
+              --input max_bodies=40 \
+              --input bootstrap_seed_cap=0 \
+              --input max_runtime_seconds=2100 \
+              --input force=true \
+              --input record_gap_closure=true \
+              --input "pin_ticker=$PIN_TICKER" \
+              --input "gap_closure_parent_id=$GAP_PARENT" \
+              --source engineering-queue-gap-verification \
+              --exclude-run-id "${GITHUB_RUN_ID}" \
+              --json
+            echo "Coalesced ingest-loop gap-closure verification for $PIN_TICKER"
           fi
+
+      - name: Commit workflow dispatch pending queue after gap verification
+        if: steps.gap_rerun.outputs.should_rerun_gap_closure == 'true'
+        run: bash scripts/push_workflow_dispatch_pending.sh || true
 
       # L161: generic post-merge acceptance proof + capped rework (skips gap-closure tasks).
       - name: Post-merge acceptance verify (pytest) + capped rework
@@ -666,16 +676,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow run ingest-loop.yml \
-            -f max_targets=1 \
-            -f max_bodies=40 \
-            -f bootstrap_seed_cap=0 \
-            -f max_runtime_seconds=2100 \
-            -f force=true \
-            -f record_gap_closure=true \
-            -f pin_ticker="${{ steps.eng_idle_gap.outputs.pin_ticker }}" \
-            -f gap_closure_trigger="${{ steps.eng_idle_gap.outputs.gap_closure_trigger }}"
-          echo "Dispatched eng-idle gap-closure for ${{ steps.eng_idle_gap.outputs.pin_ticker }}"
+          ftse-workflow-dispatch run --workflow ingest-loop.yml \
+            --input max_targets=1 \
+            --input max_bodies=40 \
+            --input bootstrap_seed_cap=0 \
+            --input max_runtime_seconds=2100 \
+            --input force=true \
+            --input record_gap_closure=true \
+            --input "pin_ticker=${{ steps.eng_idle_gap.outputs.pin_ticker }}" \
+            --input "gap_closure_trigger=${{ steps.eng_idle_gap.outputs.gap_closure_trigger }}" \
+            --source engineering-queue-eng-idle-gap \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --json
+          echo "Coalesced eng-idle gap-closure for ${{ steps.eng_idle_gap.outputs.pin_ticker }}"
+
+      - name: Commit workflow dispatch pending queue after eng-idle gap
+        if: steps.eng_idle_gap.outputs.should_dispatch == 'true'
+        run: bash scripts/push_workflow_dispatch_pending.sh || true
 
       - name: Evaluate eng-idle offline ladder dispatch
         if: >-

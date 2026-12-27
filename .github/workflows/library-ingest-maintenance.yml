@@ -311,3 +311,19 @@ jobs:
         run: |
           bash scripts/push_library_ingest_artifacts.sh \
             'chore: library ingest maintenance [skip ci]'
+
+      - name: Flush coalesced library ingest maintenance dispatch queue
+        if: steps.wait_head.outputs.idle == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ftse-workflow-dispatch flush --workflow library-ingest-maintenance.yml \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --source library-ingest-maintenance-flush \
+            --json || true
+
+      - name: Commit workflow dispatch pending queue
+        if: always()
+        env:
+          FLUSH_SOURCE: library-ingest-maintenance-pending-push
+        run: bash scripts/push_workflow_dispatch_pending.sh || true

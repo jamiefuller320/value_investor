@@ -383,7 +383,17 @@ def test_missed_slot_redispatches(tmp_path: Path):
     )
     assert results[0]["action"] == "playbook"
     assert results[0]["playbook"] == "redispatch_missed_slot"
-    assert results[0]["commands"] == [["gh", "workflow", "run", "ingest-loop.yml"]]
+    assert results[0]["commands"] == [
+        [
+            "ftse-workflow-dispatch",
+            "run",
+            "--workflow",
+            "ingest-loop.yml",
+            "--source",
+            "data-self-heal-missed-slot",
+            "--json",
+        ]
+    ]
 
 
 def test_lookback_push_race_finding_does_not_dispatch(tmp_path: Path, monkeypatch):
@@ -745,6 +755,34 @@ def test_cron_429_is_cooloff_not_a_code_task(tmp_path: Path):
         now=datetime(2026, 12, 19, 1, 0, tzinfo=UTC),
     )
     assert again["commands"] == []
+
+
+def test_cooloff_retry_ingest_loop_argv_shape(tmp_path: Path):
+    from value_investor.data_self_heal import cooloff_retry_commands
+
+    log = {
+        "entries": [
+            {
+                "playbook": "wait_cooloff",
+                "status": "playbook",
+                "workflow_file": "ingest-loop.yml",
+                "cooloff_until": "2026-12-18T16:00:00+00:00",
+                "cooloff_retried": False,
+            }
+        ]
+    }
+    commands = cooloff_retry_commands(log, now=datetime(2026, 12, 18, 17, 0, tzinfo=UTC))
+    assert commands == [
+        [
+            "ftse-workflow-dispatch",
+            "run",
+            "--workflow",
+            "ingest-loop.yml",
+            "--source",
+            "data-self-heal-cooloff",
+            "--json",
+        ]
+    ]
 
 
 def test_task_id_allocation_uses_log_ids(tmp_path: Path):

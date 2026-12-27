@@ -519,14 +519,17 @@ jobs:
             echo "Drain generation $NEXT_GEN exceeds cap $MAX_DRAIN_GENERATIONS — stop"
             exit 0
           fi
-          gh workflow run ingest-loop.yml \
-            -f max_targets="$CHUNK" \
-            -f max_bodies=40 \
-            -f max_runtime_seconds=3600 \
-            -f force=true \
-            -f drain_generation="$NEXT_GEN" \
-            -f max_drain_generations="$MAX_DRAIN_GENERATIONS"
-          echo "Dispatched ingest-loop chunk (max_targets=$CHUNK, drain_generation=$NEXT_GEN)"
+          ftse-workflow-dispatch run --workflow ingest-loop.yml \
+            --input "max_targets=$CHUNK" \
+            --input max_bodies=40 \
+            --input max_runtime_seconds=3600 \
+            --input force=true \
+            --input "drain_generation=$NEXT_GEN" \
+            --input "max_drain_generations=$MAX_DRAIN_GENERATIONS" \
+            --source ingest-loop-chain-chunk \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --json
+          echo "Coalesced ingest-loop chunk dispatch (max_targets=$CHUNK, drain_generation=$NEXT_GEN)"
 
       - name: Chain body-gap drain until caught up
         if: >-
@@ -559,14 +562,17 @@ jobs:
             exit 0
           fi
           echo "Buy-tier still has indexed_without_body=$GAPS — chaining drain generation $NEXT_GEN"
-          gh workflow run ingest-loop.yml \
-            -f max_targets=62 \
-            -f max_bodies=40 \
-            -f max_runtime_seconds=3600 \
-            -f force=true \
-            -f drain_generation="$NEXT_GEN" \
-            -f max_drain_generations="$MAX_DRAIN_GENERATIONS"
-          echo "Dispatched learning-phase body-gap drain generation $NEXT_GEN"
+          ftse-workflow-dispatch run --workflow ingest-loop.yml \
+            --input max_targets=62 \
+            --input max_bodies=40 \
+            --input max_runtime_seconds=3600 \
+            --input force=true \
+            --input "drain_generation=$NEXT_GEN" \
+            --input "max_drain_generations=$MAX_DRAIN_GENERATIONS" \
+            --source ingest-loop-body-gap-chain \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --json
+          echo "Coalesced body-gap drain generation $NEXT_GEN"
 
       - name: Evaluate weekly gap-closure follow-up
         id: gap_followup
@@ -605,16 +611,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow run ingest-loop.yml \
-            -f max_targets=1 \
-            -f max_bodies=40 \
-            -f bootstrap_seed_cap=0 \
-            -f max_runtime_seconds=2100 \
-            -f force=true \
-            -f record_gap_closure=true \
-            -f pin_ticker="${{ steps.gap_followup.outputs.pin_ticker }}" \
-            -f gap_closure_trigger="${{ steps.gap_followup.outputs.gap_closure_trigger }}"
-          echo "Dispatched ingest-loop gap-closure follow-up for ${{ steps.gap_followup.outputs.pin_ticker }}"
+          ftse-workflow-dispatch run --workflow ingest-loop.yml \
+            --input max_targets=1 \
+            --input max_bodies=40 \
+            --input bootstrap_seed_cap=0 \
+            --input max_runtime_seconds=2100 \
+            --input force=true \
+            --input record_gap_closure=true \
+            --input "pin_ticker=${{ steps.gap_followup.outputs.pin_ticker }}" \
+            --input "gap_closure_trigger=${{ steps.gap_followup.outputs.gap_closure_trigger }}" \
+            --source ingest-loop-gap-followup \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --json
+          echo "Coalesced gap-closure follow-up for ${{ steps.gap_followup.outputs.pin_ticker }}"
+
+      - name: Flush coalesced ingest-loop dispatch queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ftse-workflow-dispatch flush --workflow ingest-loop.yml \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --source ingest-loop-flush \
+            --json
+
+      - name: Commit workflow dispatch pending queue
+        if: always()
+        env:
+          FLUSH_SOURCE: ingest-loop-pending-push
+        run: bash scripts/push_workflow_dispatch_pending.sh || true
 
       - name: Dispatch engineering queue when tasks were added
         if: >-

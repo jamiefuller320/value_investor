@@ -278,3 +278,19 @@ jobs:
         run: |
           bash scripts/push_library_ingest_artifacts.sh \
             'chore: library ingest sprint 2 (parallel) [skip ci]'
+
+      - name: Flush coalesced library ingest sprint 2 dispatch queue
+        if: steps.wait_head.outputs.idle == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ftse-workflow-dispatch flush --workflow library-ingest-sprint-2.yml \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --source library-ingest-sprint-2-flush \
+            --json || true
+
+      - name: Commit workflow dispatch pending queue
+        if: always()
+        env:
+          FLUSH_SOURCE: library-ingest-sprint-2-pending-push
+        run: bash scripts/push_workflow_dispatch_pending.sh || true

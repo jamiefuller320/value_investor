@@ -183,7 +183,7 @@ LANE_WORKFLOW_HEALS: dict[str, str] = {
     "Trading 212 catalogue stale": "t212-catalogue-refresh.yml",
     "Universe archive pack bottleneck review stale": "universe-filing-archive-pack.yml",
 }
-ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting")
+ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting", "pending")
 # Conclusions counted as workflow health failures in workflow_checks (recent / unresolved).
 # Cancelled runs are excluded from these failure counts (superseded concurrency,
 # workflow_run trigger drops). A cancel with no later success does not inflate
@@ -365,8 +365,31 @@ def dispatch_workflow(
     inputs: dict[str, Any] | None = None,
     repo: str | None = None,
     token: str | None = None,
-) -> None:
-    """Trigger workflow_dispatch for a workflow file (204 on success)."""
+    source: str = "",
+    exclude_run_id: int | None = None,
+    coalesce: bool = True,
+) -> dict[str, Any] | None:
+    """Trigger workflow_dispatch for a workflow file (204 on success).
+
+    Serial ingest lanes use :func:`value_investor.workflow_dispatch_coalesce`
+    when ``coalesce`` is true (default).
+    """
+    from value_investor.workflow_dispatch_coalesce import (
+        coalesced_dispatch_workflow,
+        uses_dispatch_coalesce,
+    )
+
+    if coalesce and uses_dispatch_coalesce(workflow_file):
+        return coalesced_dispatch_workflow(
+            workflow_file,
+            inputs,
+            source=source or "ops_monitor",
+            ref=ref,
+            repo=repo,
+            token=token,
+            exclude_run_id=exclude_run_id,
+        )
+
     repo = repo or _github_repo() or "jamiefuller320/value_investor"
     token = resolve_workflow_dispatch_pat() or token or _github_token()
     if not token:
@@ -379,6 +402,7 @@ def dispatch_workflow(
         body={"ref": ref, "inputs": inputs or {}},
         token=token,
     )
+    return {"action": "dispatched", "workflow": workflow_file, "coalesced": False}
 
 
 def _workflow_file_for_overdue_title(title: str) -> str | None:
@@ -1293,6 +1317,41 @@ def _check_schedule_derived_workflows(
                     ),
                 )
             )
+
+
+def check_workflow_dispatch_queue(
+    *,
+    pending_path: Path | None = None,
+) -> list[OpsFinding]:
+    from value_investor.workflow_dispatch_coalesce import (
+        DEFAULT_PENDING_PATH,
+        WORKFLOW_DISPATCH_QUEUE_STUCK_HOURS,
+        WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE,
+        pending_queue_stuck_rows,
+    )
+
+    path = Path(pending_path or DEFAULT_PENDING_PATH)
+    stuck = pending_queue_stuck_rows(path=path)
+    if not stuck:
+        return []
+    samples: list[str] = []
+    for row in stuck[:5]:
+        wf = str(row.get("workflow") or "")
+        pin = str((row.get("inputs") or {}).get("pin_ticker") or "")
+        samples.append(f"{wf} pin={pin or '-'} since {row.get('enqueued_at')}")
+    return [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title=WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE,
+            summary=(
+                f"{len(stuck)} pending workflow_dispatch row(s) older than "
+                f"{WORKFLOW_DISPATCH_QUEUE_STUCK_HOURS}h (lane idle flush may not have run). "
+                f"Samples: {'; '.join(samples)}"
+            ),
+            auto_fixable=True,
+        )
+    ]
 
 
 def check_workflow_freshness(
@@ -6684,6 +6743,33 @@ def apply_auto_fixes(
                 finding.fixed = True
                 finding.action_taken = action
 
+    if apply:
+        from value_investor.workflow_dispatch_coalesce import (
+            WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE,
+            flush_idle_serial_workflow_dispatches,
+        )
+
+        flush_results = flush_idle_serial_workflow_dispatches(
+            source="ops_monitor",
+            repo=repo,
+            token=token,
+        )
+        dispatched = [row for row in flush_results if row.get("action") == "dispatched"]
+        if flush_results:
+            results.append(
+                {
+                    "action": "flush_workflow_dispatch_queue",
+                    "detail": f"flush_attempts={len(flush_results)} dispatched={len(dispatched)}",
+                    "results": flush_results,
+                }
+            )
+        if dispatched:
+            action = f"ops-monitor flushed {len(dispatched)} idle workflow_dispatch queue head(s)"
+            for finding in findings:
+                if finding.title == WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE and not finding.fixed:
+                    finding.fixed = True
+                    finding.action_taken = action
+
     return results
 
 
@@ -7388,6 +7474,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_gha_failure_triage))
     findings.extend(_guarded_check(check_overnight_auto_review))
     findings.extend(_guarded_check(check_data_self_heal))
+    findings.extend(_guarded_check(check_workflow_dispatch_queue))
     findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
     findings.extend(_guarded_check(check_scheduled_push_race_exhaustion, repo=repo, token=token))
     findings.extend(_guarded_check(check_thin_memo_learning_gap))

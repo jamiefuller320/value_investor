@@ -174,6 +174,7 @@ META_WORKFLOW_FILES = frozenset(
         "pages.yml",
         "progress-report.yml",
         "project-traffic.yml",
+        "serial-workflow-coalesce-dispatch.yml",
         "workflow-failure-responder.yml",
     }
 )
@@ -1295,6 +1296,22 @@ def _entry_from_plan(
     }
 
 
+def _workflow_redispatch_argv(workflow_file: str, *, source: str) -> list[str]:
+    from value_investor.workflow_dispatch_coalesce import uses_dispatch_coalesce
+
+    if uses_dispatch_coalesce(workflow_file):
+        return [
+            "ftse-workflow-dispatch",
+            "run",
+            "--workflow",
+            workflow_file,
+            "--source",
+            source,
+            "--json",
+        ]
+    return ["gh", "workflow", "run", workflow_file]
+
+
 def commands_for(entry: dict[str, Any]) -> list[list[str]]:
     """Argv lists for --apply. Empty when the action is log-only."""
     action = str(entry.get("action") or "")
@@ -1310,7 +1327,7 @@ def commands_for(entry: dict[str, Any]) -> list[list[str]]:
         return []
     if action == "playbook" and entry.get("playbook") == "redispatch_missed_slot":
         if workflow_file in DATA_WORKFLOW_FILES:
-            return [["gh", "workflow", "run", workflow_file]]
+            return [_workflow_redispatch_argv(workflow_file, source="data-self-heal-missed-slot")]
         return []
     if (
         action in {"dispatch", "supervised_draft"}
@@ -1919,7 +1936,7 @@ def cooloff_retry_commands(
         row["cooloff_retried"] = True
         row["cooloff_retried_at"] = _iso(now)
         row["reason"] = "cron-job.org cool-off elapsed; one workflow retry"
-        commands.append(["gh", "workflow", "run", workflow_file])
+        commands.append(_workflow_redispatch_argv(workflow_file, source="data-self-heal-cooloff"))
     return commands
 
 
