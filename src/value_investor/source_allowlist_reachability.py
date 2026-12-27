@@ -394,7 +394,7 @@ def sgx_mirror_candidate(url: str) -> str | None:
 def probe_ticker_urls(
     ticker: str,
     *,
-    live_fetch: Callable[[list[str], str], tuple[bool, str]],
+    live_fetch: Callable[..., tuple[bool, str]],
     blocked_hosts: frozenset[str],
     library_root: Path | None = None,
 ) -> list[ProbeRow]:
@@ -426,14 +426,14 @@ def probe_one_url(
     url: str,
     *,
     period: str,
-    live_fetch: Callable[[list[str], str], tuple[bool, str]],
+    live_fetch: Callable[..., tuple[bool, str]],
     blocked_hosts: frozenset[str],
     library_root: Path | None,
 ) -> ProbeRow:
     from value_investor.hunter_url_monitor import canonical_replacement_url
 
     host = _host(url)
-    ok, reason = live_fetch([url], ticker)
+    ok, reason = live_fetch([url], ticker=ticker)
     failure = classify_live_fetch_failure(url=url, ok=ok, reason=reason)
     probe = ProbeRow(
         ticker=ticker,
@@ -458,7 +458,7 @@ def probe_one_url(
             blocked_hosts=blocked_hosts | {host},
             library_root=library_root,
         ):
-            alt_ok, alt_reason = live_fetch([alt], ticker)
+            alt_ok, alt_reason = live_fetch([alt], ticker=ticker)
             if not alt_ok:
                 continue
             probe.healable = True
@@ -512,7 +512,7 @@ def run_probe(
     ticker_order: list[str] | None = None,
     library_root: Path | None = None,
     blocked_hosts: frozenset[str] | None = None,
-    live_fetch: Callable[[list[str], str], tuple[bool, str]] | None = None,
+    live_fetch: Callable[..., tuple[bool, str]] | None = None,
     now: datetime | None = None,
     max_requests: int = DEFAULT_MAX_PROBE_REQUESTS,
     max_seconds: float = DEFAULT_MAX_PROBE_SECONDS,
@@ -688,7 +688,7 @@ def check_source_allowlist_reachability(
     library_root: Path | None = None,
     store_path: Path | None = None,
     data_dir: Path | None = None,
-    live_fetch: Callable[[list[str], str], tuple[bool, str]] | None = None,
+    live_fetch: Callable[..., tuple[bool, str]] | None = None,
     now: datetime | None = None,
 ) -> tuple[list[dict[str, Any]], ProbeReport]:
     from value_investor.ops_finding_lanes import LANE_OPS_WARNING

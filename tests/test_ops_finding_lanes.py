@@ -263,6 +263,17 @@ def test_committed_ops_status_warn_fail_match_classification_report() -> None:
         assert row.get("lane") == resolved, title
 
 
+def test_stable_emitter_titles_registered_in_lane_registry() -> None:
+    """Warn/fail titles committed without ``lane`` must resolve via registry before patch."""
+    from value_investor.overnight_auto_review import FINDING_TITLE as OVERNIGHT_TITLE
+    from value_investor.source_allowlist_reachability import TITLE as IR_UNREACHABLE
+    from value_investor.source_allowlist_reachability import TITLE_FAILED as IR_PROBE_FAILED
+    from value_investor.source_allowlist_reachability import TITLE_REPAIRS_QUEUED as IR_REPAIRS
+
+    for title in (OVERNIGHT_TITLE, IR_UNREACHABLE, IR_PROBE_FAILED, IR_REPAIRS):
+        assert title in OPS_FINDING_LANE_REGISTRY, title
+
+
 def test_finalize_ops_findings_idempotent_lane() -> None:
     rows = [
         OpsFinding(

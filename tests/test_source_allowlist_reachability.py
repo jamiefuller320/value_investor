@@ -306,6 +306,31 @@ def test_apply_auto_fixes_does_not_mark_fixed_when_only_queued(
     assert finding.action_taken
 
 
+def test_probe_one_url_accepts_live_fetch_hunter_urls(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Regression: default fetch uses keyword-only ``ticker=`` (positional call broke ops-monitor)."""
+    from value_investor.hunter_auto_merge import live_fetch_hunter_urls
+
+    monkeypatch.setattr(
+        "value_investor.research.filings._fetch_ir_allowlist_body",
+        lambda row, ticker: ("x" * 250, "ok"),
+    )
+    monkeypatch.setattr(
+        "value_investor.hunter_auto_merge.hunter_live_fetch_retry_config",
+        lambda: (1, (0.0,)),
+    )
+    with pytest.raises(TypeError, match="positional argument"):
+        live_fetch_hunter_urls(["https://issuer.example/a.pdf"], "FOO.L")
+    row = probe_one_url(
+        "FOO.L",
+        "https://issuer.example/a.pdf",
+        period="FY2024",
+        live_fetch=live_fetch_hunter_urls,
+        blocked_hosts=frozenset(),
+        library_root=None,
+    )
+    assert row.ok is True
+
+
 def test_ops_monitor_check_wired() -> None:
     import inspect
 
