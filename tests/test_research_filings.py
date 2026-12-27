@@ -8016,6 +8016,10 @@ def test_ingest_research_sources_keeps_filings_separate_from_yahoo(tmp_path: Pat
             return_value=[],
         ),
         patch("value_investor.research.filings.fetch_filings_ir_allowlist", return_value=[]),
+        patch(
+            "value_investor.research.filings.queue_buy_tier_ch_investegate_body_refetch",
+            return_value={"skipped": True, "queued": False},
+        ),
     ):
         meta = ingest_research_sources(
             ticker="EXAM.L",
@@ -12990,6 +12994,7 @@ def test_issuer_matches_sec_name_exact():
 
 
 @patch("value_investor.research.filings.fetch_filings_amf_direct", return_value=[])
+@patch("value_investor.research.filings.fetch_filings_esef_direct", return_value=[])
 @patch("value_investor.research.filings.fetch_filings_ir_allowlist", return_value=[])
 @patch("value_investor.research.filings._write_bodies")
 @patch("value_investor.research.filings.enrich_filing_rows")
@@ -13001,6 +13006,8 @@ def test_ingest_filings_euro_includes_investegate(
     mock_enrich,
     mock_write_bodies,
     _mock_ir,
+    _mock_esef,
+    _mock_amf,
     tmp_path: Path,
 ):
     mock_euro_news.return_value = [
