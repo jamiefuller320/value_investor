@@ -19,45 +19,6 @@ def _fresh_gap_fill_prepare():
     return gap_fill_sources.prepare_gap_fill_source_pack
 
 
-@pytest.fixture(autouse=True)
-def _reset_gap_fill_prepare_hooks() -> None:
-    """Drop stacked monkeypatches so hook-install tests stay idempotent."""
-    from value_investor.scoring import peer_model_pass_table
-
-    importlib.reload(peer_model_pass_table)
-    _fresh_gap_fill_prepare()
-    from value_investor.research.overlay_refresh import (
-        install_gap_fill_asx_filing_bodies_refresh_hook,
-        install_gap_fill_euro_filing_bodies_refresh_hook,
-        install_gap_fill_ir_allowlist_filing_bodies_refresh_hook,
-        install_gap_fill_library_cold_filing_bodies_hydrate_hook,
-        install_gap_fill_peer_manifest_scope_guard,
-        install_gap_fill_sec_companyfacts_refresh_hook,
-        install_gap_fill_uk_filing_bodies_refresh_hook,
-        install_gap_fill_us_filing_bodies_refresh_hook,
-    )
-
-    install_gap_fill_library_cold_filing_bodies_hydrate_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_euro_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_asx_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_us_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
-    yield
-    importlib.reload(peer_model_pass_table)
-    _fresh_gap_fill_prepare()
-    install_gap_fill_library_cold_filing_bodies_hydrate_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_sec_companyfacts_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_euro_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_asx_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_us_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
-    install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
-
-
 def _stub_gap_fill_refetches(*, include_uk_primary: bool = True) -> tuple:
     """Patch noisy gap-fill refetch helpers for isolated gap-fill hook tests."""
     patches = (

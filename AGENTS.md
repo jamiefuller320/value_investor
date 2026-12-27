@@ -199,7 +199,7 @@ Prefer a **new agent session** for a new major workstream after a long multi-top
 
 ## Git push (agents)
 
-Before every `git push`, run `bash scripts/agent_push_prep.sh --fetch` so the branch merges `origin/main` (bot JSON takes main on conflict; `ftse-defer rebase-ids` for deferred IDs) and stays current for CI.
+Before every `git push`, run `bash scripts/agent_push_prep.sh --fetch` (merge `origin/main`, bot JSON takes main on conflict, `ftse-defer rebase-ids`, scoped ruff) or install `scripts/install_agent_git_hooks.sh` for ruff-only local hooks.
 
 ## PR fix occasion log (required)
 
