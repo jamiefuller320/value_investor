@@ -41,6 +41,7 @@ def test_sequential_trace_crossing_positive_blocks() -> None:
     assert seq["final_promotion_e_value"] >= e_value_threshold("large")
 
 
+@pytest.mark.timeout(300)
 def test_simulation_false_crossing_rate_under_null_104_blocks() -> None:
     suite = simulate_false_promotion_suite(n_streams=3500, max_blocks=SIM_MAX_BLOCKS_DEFAULT)
     for tier_name, alpha in (("large", ALPHA_LARGE), ("gentle", ALPHA_GENTLE)):
