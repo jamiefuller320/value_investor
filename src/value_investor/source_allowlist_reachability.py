@@ -7,11 +7,11 @@ filings.py is not edited on the ops-monitor runner.
 from __future__ import annotations
 
 import json
+import multiprocessing as mp
+import threading
 import time
 import urllib.parse
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
-from concurrent.futures import TimeoutError as FuturesTimeoutError
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from enum import StrEnum
@@ -29,6 +29,13 @@ TRANSPORT_STREAK_WARN_DAYS = 3
 DEFAULT_MAX_PROBE_REQUESTS = 120
 DEFAULT_MAX_PROBE_SECONDS = 900.0
 DEFAULT_PER_FETCH_TIMEOUT_SECONDS = 120.0
+PROBE_RUN_MAX_FETCH_TIMEOUTS = 2
+_CHILD_JOIN_GRACE_SECONDS = 5.0
+_TEST_BLOCK_HUNTER_LIVE_FETCH_ENV = "FTSE_TEST_BLOCK_HUNTER_LIVE_FETCH"
+
+
+class LiveFetchBlockedError(RuntimeError):
+    """Offline guard: ``live_fetch_hunter_urls`` without ``live_network`` or an explicit mock."""
 
 
 class FailureClass(StrEnum):
@@ -148,6 +155,119 @@ def classify_live_fetch_failure(
     return FailureClass.UNKNOWN
 
 
+def _import_path_for_callable(fn: Callable[..., Any]) -> tuple[str, str] | None:
+    """Return ``(module, name)`` when ``fn`` is spawn-picklable via import."""
+    module = getattr(fn, "__module__", "") or ""
+    qualname = getattr(fn, "__qualname__", "") or ""
+    name = getattr(fn, "__name__", "") or ""
+    if (
+        not module
+        or not name
+        or module == "__main__"
+        or "<locals>" in qualname
+        or "<lambda>" in qualname
+    ):
+        return None
+    return module, name
+
+
+def _child_live_fetch_worker(
+    result_queue: mp.Queue,
+    module_name: str,
+    function_name: str,
+    urls: list[str],
+    ticker: str,
+) -> None:
+    import os
+
+    try:
+        if os.environ.get(_TEST_BLOCK_HUNTER_LIVE_FETCH_ENV) == "1" and (
+            module_name,
+            function_name,
+        ) == ("value_investor.hunter_auto_merge", "live_fetch_hunter_urls"):
+            result_queue.put(
+                (
+                    "blocked",
+                    "live_fetch_hunter_urls ran without @pytest.mark.live_network or an explicit "
+                    "live_fetch mock (see source_allowlist_reachability / ops_monitor tests)",
+                )
+            )
+            return
+        import importlib
+
+        fn = getattr(importlib.import_module(module_name), function_name)
+        result_queue.put(("ok", fn(urls, ticker=ticker)))
+    except Exception as exc:  # noqa: BLE001
+        result_queue.put(("err", str(exc)))
+
+
+def _bounded_live_fetch_daemon_thread(
+    live_fetch: Callable[..., tuple[bool, str]],
+    urls: list[str],
+    *,
+    ticker: str,
+    limit: float,
+) -> tuple[bool, str]:
+    """Fallback when ``live_fetch`` is not importable (tests only); thread is daemon."""
+    box: list[tuple[bool, str] | BaseException] = []
+
+    def _run() -> None:
+        try:
+            box.append(live_fetch(urls, ticker=ticker))
+        except BaseException as exc:  # noqa: BLE001
+            box.append(exc)
+
+    thread = threading.Thread(target=_run, name="ir-probe-fetch", daemon=True)
+    thread.start()
+    thread.join(timeout=limit)
+    if thread.is_alive():
+        return False, f"probe fetch timeout after {limit:.1f}s"
+    if not box:
+        return False, "probe fetch error: worker returned no result"
+    outcome = box[0]
+    if isinstance(outcome, LiveFetchBlockedError):
+        raise outcome
+    if isinstance(outcome, BaseException):
+        return False, f"probe fetch error: {outcome}"
+    return outcome
+
+
+def _bounded_live_fetch_process(
+    module_name: str,
+    function_name: str,
+    urls: list[str],
+    *,
+    ticker: str,
+    limit: float,
+) -> tuple[bool, str]:
+    ctx = mp.get_context("spawn")
+    result_queue: mp.Queue = ctx.Queue()
+    proc = ctx.Process(
+        target=_child_live_fetch_worker,
+        args=(result_queue, module_name, function_name, urls, ticker),
+        name="ir-probe-fetch",
+    )
+    proc.start()
+    proc.join(timeout=limit)
+    if proc.is_alive():
+        proc.terminate()
+        proc.join(timeout=_CHILD_JOIN_GRACE_SECONDS)
+        if proc.is_alive():
+            proc.kill()
+            proc.join()
+        return False, f"probe fetch timeout after {limit:.1f}s"
+    try:
+        kind, payload = result_queue.get_nowait()
+    except Exception:  # noqa: BLE001
+        exit_code = proc.exitcode
+        return False, f"probe fetch error: child exited without result (code={exit_code})"
+    if kind == "blocked":
+        raise LiveFetchBlockedError(str(payload))
+    if kind == "err":
+        return False, f"probe fetch error: {payload}"
+    return payload
+
+
 def bounded_live_fetch(
     live_fetch: Callable[..., tuple[bool, str]],
     urls: list[str],
@@ -155,24 +275,44 @@ def bounded_live_fetch(
     ticker: str,
     timeout_seconds: float,
 ) -> tuple[bool, str]:
-    """Run ``live_fetch`` with a hard wall-clock cap (survives stalled PDF parse)."""
+    """Run ``live_fetch`` with a hard wall-clock cap; kills stalled work in a child process."""
+    import os
+
     if timeout_seconds <= 0:
         return False, "probe fetch timed out (no budget remaining)"
     limit = max(0.1, float(timeout_seconds))
+    import_path = _import_path_for_callable(live_fetch)
+    if import_path is None:
+        return _bounded_live_fetch_daemon_thread(live_fetch, urls, ticker=ticker, limit=limit)
+    module_name, function_name = import_path
+    if os.environ.get("PYTEST_CURRENT_TEST") and (
+        module_name,
+        function_name,
+    ) == ("value_investor.hunter_auto_merge", "live_fetch_hunter_urls"):
+        return _bounded_live_fetch_daemon_thread(live_fetch, urls, ticker=ticker, limit=limit)
+    return _bounded_live_fetch_process(module_name, function_name, urls, ticker=ticker, limit=limit)
 
-    def _call() -> tuple[bool, str]:
-        return live_fetch(urls, ticker=ticker)
 
-    pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ir-probe-fetch")
-    future = pool.submit(_call)
-    try:
-        return future.result(timeout=limit)
-    except FuturesTimeoutError:
-        return False, f"probe fetch timeout after {limit:.1f}s"
-    except Exception as exc:  # noqa: BLE001 — surface as probe failure, not crash
-        return False, f"probe fetch error: {exc}"
-    finally:
-        pool.shutdown(wait=False, cancel_futures=True)
+def _is_probe_fetch_timeout(reason: str) -> bool:
+    return "probe fetch timeout" in (reason or "").lower()
+
+
+def _skipped_probe_row(
+    ticker: str,
+    url: str,
+    *,
+    period: str,
+    detail: str,
+) -> ProbeRow:
+    return ProbeRow(
+        ticker=ticker,
+        url=url,
+        ok=False,
+        failure_class=FailureClass.TRANSPORT,
+        detail=detail,
+        host=_host(url),
+        period=period,
+    )
 
 
 def _signal_day_tickers_from_memo_log(memo_log_path: Path, *, lookback_days: int = 14) -> list[str]:
@@ -549,6 +689,7 @@ def run_probe(
     now: datetime | None = None,
     max_requests: int = DEFAULT_MAX_PROBE_REQUESTS,
     max_seconds: float = DEFAULT_MAX_PROBE_SECONDS,
+    per_fetch_timeout_seconds: float | None = None,
     store_payload: dict[str, Any] | None = None,
     rotation_cursor: int = 0,
 ) -> ProbeReport:
@@ -575,33 +716,55 @@ def run_probe(
         transport_streaks=streaks,
     )
     targets = ticker_order or build_probe_ticker_order(store_payload=store_payload)[0]
-    started = time.monotonic()
-    requests = 0
+    scheduled: list[tuple[str, str, str]] = []
     for ticker in targets:
         for entry in fetch_filings_ir_allowlist(ticker):
-            if requests >= max_requests:
-                break
-            elapsed = time.monotonic() - started
-            if elapsed > max_seconds:
-                break
-            remaining = max_seconds - elapsed
-            per_fetch = min(DEFAULT_PER_FETCH_TIMEOUT_SECONDS, remaining)
             url = str(entry.get("url") or "").strip()
             period = str(entry.get("period") or _ir_allowlist_period_from_url(url))
-            report.rows.append(
-                probe_one_url(
-                    ticker,
-                    url,
-                    period=period,
-                    live_fetch=fetch,
-                    blocked_hosts=blocked_hosts,
-                    library_root=library_root,
-                    fetch_timeout=per_fetch,
-                )
-            )
-            requests += 1
-        if requests >= max_requests or time.monotonic() - started > max_seconds:
+            scheduled.append((ticker, url, period))
+    started = time.monotonic()
+    requests = 0
+    fetch_timeouts = 0
+    abort_probe_run = False
+    skip_detail = (
+        f"skipped: probe run aborted after {PROBE_RUN_MAX_FETCH_TIMEOUTS} repeated fetch timeouts"
+    )
+    for ticker, url, period in scheduled:
+        if requests >= max_requests:
             break
+        elapsed = time.monotonic() - started
+        if elapsed > max_seconds:
+            break
+        if abort_probe_run:
+            report.rows.append(_skipped_probe_row(ticker, url, period=period, detail=skip_detail))
+            requests += 1
+            continue
+        remaining = max_seconds - elapsed
+        fetch_cap = (
+            DEFAULT_PER_FETCH_TIMEOUT_SECONDS
+            if per_fetch_timeout_seconds is None
+            else per_fetch_timeout_seconds
+        )
+        per_fetch = min(fetch_cap, remaining)
+        row = probe_one_url(
+            ticker,
+            url,
+            period=period,
+            live_fetch=fetch,
+            blocked_hosts=blocked_hosts,
+            library_root=library_root,
+            fetch_timeout=per_fetch,
+        )
+        report.rows.append(row)
+        requests += 1
+        if (
+            not row.ok
+            and row.failure_class == FailureClass.TRANSPORT
+            and _is_probe_fetch_timeout(row.detail)
+        ):
+            fetch_timeouts += 1
+            if fetch_timeouts >= PROBE_RUN_MAX_FETCH_TIMEOUTS:
+                abort_probe_run = True
     report.transport_streaks = update_transport_streaks(streaks, report.rows, today=moment.date())
     report.probe_budget = {
         "requests": requests,
@@ -609,6 +772,8 @@ def run_probe(
         "elapsed_seconds": round(time.monotonic() - started, 2),
         "max_seconds": max_seconds,
         "tickers_scheduled": len(targets),
+        "fetch_timeouts": fetch_timeouts,
+        "probe_run_aborted": abort_probe_run,
     }
     return report
 
@@ -874,6 +1039,7 @@ __all__ = [
     "DEFAULT_MAX_PROBE_REQUESTS",
     "DEFAULT_MAX_PROBE_SECONDS",
     "DEFAULT_PER_FETCH_TIMEOUT_SECONDS",
+    "LiveFetchBlockedError",
     "bounded_live_fetch",
     "FailureClass",
     "ProbeReport",

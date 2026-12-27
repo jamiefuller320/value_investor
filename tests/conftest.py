@@ -222,12 +222,15 @@ def _guard_live_fetch_hunter_urls_without_live_network(request, monkeypatch):
     if request.node.get_closest_marker("live_network") is not None:
         return
 
+    from value_investor.source_allowlist_reachability import LiveFetchBlockedError
+
     def _blocked(*_args, **_kwargs):
-        pytest.fail(
+        raise LiveFetchBlockedError(
             "live_fetch_hunter_urls ran without @pytest.mark.live_network or an explicit "
             "live_fetch mock (see source_allowlist_reachability / ops_monitor tests)"
         )
 
+    monkeypatch.setenv("FTSE_TEST_BLOCK_HUNTER_LIVE_FETCH", "1")
     monkeypatch.setattr(
         "value_investor.hunter_auto_merge.live_fetch_hunter_urls",
         _blocked,

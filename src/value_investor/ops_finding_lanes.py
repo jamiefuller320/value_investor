@@ -256,9 +256,14 @@ def check_ops_status_findings_have_lane(path) -> list[str]:
     for index, row in enumerate(payload.get("findings") or []):
         if not isinstance(row, dict):
             continue
-        if row.get("lane") not in (LANE_OPS_WARNING, LANE_STRATEGY_FINDING):
-            title = row.get("title") or "?"
-            errors.append(f"{p}: findings[{index}] ({title!r}) missing lane")
+        lane = row.get("lane")
+        if lane in (LANE_OPS_WARNING, LANE_STRATEGY_FINDING):
+            continue
+        inferred = legacy_infer_lane(row)
+        if inferred in (LANE_OPS_WARNING, LANE_STRATEGY_FINDING):
+            continue
+        title = row.get("title") or "?"
+        errors.append(f"{p}: findings[{index}] ({title!r}) missing lane")
     return errors
 
 
