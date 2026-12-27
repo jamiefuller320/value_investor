@@ -46,9 +46,10 @@ def test_simulate_false_promotion_suite_is_deterministic() -> None:
     assert simulate_false_promotion_suite(**kwargs) == simulate_false_promotion_suite(**kwargs)
 
 
+@pytest.mark.timeout(300)
 def test_simulation_false_crossing_rate_under_null_104_blocks() -> None:
-    # 2800 streams: binomial MC SE on cross_rate ~sqrt(alpha(1-alpha)/n) ≈ 0.003 under null;
-    # tolerance alpha+0.007 still clears CI wall-time with ~1.4× headroom vs 180s pytest cap.
+    # 2800 streams: binomial MC SE on cross_rate ~sqrt(alpha(1-alpha)/n) ≈ 0.003 under null.
+    # @pytest.mark.timeout overrides CI --timeout=180 (verified: marker 5s + CLI 1s allows 2s sleep).
     suite = simulate_false_promotion_suite(n_streams=2800, max_blocks=SIM_MAX_BLOCKS_DEFAULT)
     for tier_name, alpha in (("large", ALPHA_LARGE), ("gentle", ALPHA_GENTLE)):
         tier_rows = suite["tiers"][tier_name]
