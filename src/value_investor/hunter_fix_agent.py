@@ -198,7 +198,7 @@ Allowed edits ONLY under:
 Rules:
 1. One ticker only — do not touch other tickers.
 2. Keep the diff minimal; no drive-by refactors.
-3. Run `ruff check --fix` and `ruff format` on edited Python files.
+3. Before push, run `bash scripts/agent_push_ruff.sh --fetch` on changed `src/` / `tests/` Python (scoped CI ruff).
 4. Do not merge, open PRs, or edit workflows.
 5. Do not change unrelated hunter entries.
 
