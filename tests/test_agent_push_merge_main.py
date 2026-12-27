@@ -1,4 +1,4 @@
-"""Tests for merge-main-before-push automation."""
+"""Tests for merge-origin/main-before-push automation."""
 
 from __future__ import annotations
 
