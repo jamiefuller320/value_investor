@@ -179,9 +179,7 @@ def sort_memo_requests(
     """Holdings first, signal-day P1 names next, then soonest fill close, then ticker."""
 
     def _key(request: MemoRequest) -> tuple[int, float, str, str]:
-        tier = _memo_request_p1_tier(
-            request.market, request.ticker, holdings=holdings, now=now
-        )
+        tier = _memo_request_p1_tier(request.market, request.ticker, holdings=holdings, now=now)
         deadline = fill_close_for_signal_session(
             request.market, request.session, paths=paths, ticker=request.ticker
         )
