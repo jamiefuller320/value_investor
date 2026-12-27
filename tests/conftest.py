@@ -219,7 +219,7 @@ def _isolated_source_host_health(request, monkeypatch, tmp_path_factory):
 @pytest.fixture(autouse=True)
 def _isolate_gap_fill_and_publish_hook_globals():
     """Reset gap-fill prepare wrappers and publish settrace so shard order is irrelevant."""
-    from tests.gap_fill_hook_isolation import reset_test_hook_globals
+    from gap_fill_hook_isolation import reset_test_hook_globals
 
     reset_test_hook_globals()
     yield
