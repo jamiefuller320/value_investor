@@ -128,7 +128,9 @@ jobs:
           echo "Running: $FILES"
           # Skip live_network (hang class) and committed_data (bulk docs/data; nightly +
           # ci-data-invariants). See docs/ops/ci-sparse-checkout.md.
-          pytest -q -m "not live_network and not committed_data" --timeout=120 --durations=20 $FILES
+          # Per-test wall-clock backstop (unmocked live_fetch / PDF parse hangs). IR probe
+          # production bound is 120s/fetch; allow ~2m CPU-heavy tests on slower runners.
+          pytest -q -m "not live_network and not committed_data" --timeout=180 --durations=20 $FILES
 
   engineering-path-guard:
     if: github.event_name == 'pull_request'
