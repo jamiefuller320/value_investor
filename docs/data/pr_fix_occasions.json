@@ -1,27 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T20:30:52.208185+00:00",
+  "updated_at": "2026-12-27T08:54:16.410044+00:00",
   "occasion_count": 500,
   "occasions": [
-    {
-      "id": "prf-20260924-004",
-      "recorded_at": "2026-09-24T07:58:07.012638+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "validate check failed on merge commit",
-      "pr_number": 833,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "validate"
-      ],
-      "notes": "Investigating after merge of main into flip-lag branch",
-      "details": {}
-    },
     {
       "id": "prf-20260924-005",
       "recorded_at": "2026-09-24T08:27:01.167134+00:00",
@@ -9137,6 +9118,23 @@
       "failed_check_names": [],
       "notes": null,
       "details": {}
+    },
+    {
+      "id": "prf-20261227-001",
+      "recorded_at": "2026-12-27T08:54:16.410044+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "docs/data/engineering_tasks.json diverged (hand cancel vs main merged eng-20261227-04 from #1761)",
+      "pr_number": 1762,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": "Kept origin/main engineering_tasks; cancel-task no-op (already merged terminal).",
+      "details": {}
     }
   ],
   "common_issues": {
@@ -9343,16 +9341,6 @@
         ]
       },
       {
-        "failure_reason": "validate check failed on merge commit",
-        "count": 1,
-        "sources": {
-          "human_request": 1
-        },
-        "recent_prs": [
-          833
-        ]
-      },
-      {
         "failure_reason": "merge conflict after #833 landed on main (L458 ID clash)",
         "count": 1,
         "sources": {
@@ -9371,16 +9359,26 @@
         "recent_prs": [
           835
         ]
+      },
+      {
+        "failure_reason": "CI test (0) failed after rebase",
+        "count": 1,
+        "sources": {
+          "human_request": 1
+        },
+        "recent_prs": [
+          834
+        ]
       }
     ],
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 284
+        "count": 283
       },
       {
         "kind": "merge_conflict",
-        "count": 215
+        "count": 216
       },
       {
         "kind": "ci_and_merge",
