@@ -771,9 +771,7 @@ def test_cooloff_retry_ingest_loop_argv_shape(tmp_path: Path):
             }
         ]
     }
-    commands = cooloff_retry_commands(
-        log, now=datetime(2026, 12, 18, 17, 0, tzinfo=UTC)
-    )
+    commands = cooloff_retry_commands(log, now=datetime(2026, 12, 18, 17, 0, tzinfo=UTC))
     assert commands == [
         [
             "ftse-workflow-dispatch",

@@ -6764,9 +6764,7 @@ def apply_auto_fixes(
                 }
             )
         if dispatched:
-            action = (
-                f"ops-monitor flushed {len(dispatched)} idle workflow_dispatch queue head(s)"
-            )
+            action = f"ops-monitor flushed {len(dispatched)} idle workflow_dispatch queue head(s)"
             for finding in findings:
                 if finding.title == WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE and not finding.fixed:
                     finding.fixed = True

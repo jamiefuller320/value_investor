@@ -175,7 +175,9 @@ def _row_superseded_by_signature_tombstone(
     return False
 
 
-def _prune_dispatched_tombstones(rows: list[dict[str, Any]], *, now: datetime | None = None) -> list[dict[str, Any]]:
+def _prune_dispatched_tombstones(
+    rows: list[dict[str, Any]], *, now: datetime | None = None
+) -> list[dict[str, Any]]:
     now = now or datetime.now(UTC)
     cutoff = now - timedelta(days=DISPATCHED_TOMBSTONE_DAYS)
     kept: list[dict[str, Any]] = []
@@ -198,7 +200,9 @@ def _prune_dispatched_tombstones(rows: list[dict[str, Any]], *, now: datetime | 
     return kept
 
 
-def _merge_dispatched_tombstones(left: dict[str, Any], right: dict[str, Any]) -> list[dict[str, Any]]:
+def _merge_dispatched_tombstones(
+    left: dict[str, Any], right: dict[str, Any]
+) -> list[dict[str, Any]]:
     combined: dict[str, dict[str, Any]] = {}
     for row in _dispatched_tombstones(left) + _dispatched_tombstones(right):
         row_id = str(row.get("id") or "")
@@ -218,12 +222,16 @@ def _merge_dispatched_tombstones(left: dict[str, Any], right: dict[str, Any]) ->
             combined[row_id] = {
                 "id": row_id,
                 "signature": str(row.get("signature") or existing.get("signature") or ""),
-                "dispatched_at": str(row.get("dispatched_at") or existing.get("dispatched_at") or ""),
+                "dispatched_at": str(
+                    row.get("dispatched_at") or existing.get("dispatched_at") or ""
+                ),
             }
     return _prune_dispatched_tombstones(list(combined.values()))
 
 
-def _record_dispatched_tombstone(store: dict[str, Any], row: dict[str, Any], *, now: datetime | None = None) -> None:
+def _record_dispatched_tombstone(
+    store: dict[str, Any], row: dict[str, Any], *, now: datetime | None = None
+) -> None:
     now = now or datetime.now(UTC)
     row = _ensure_row_id(row)
     dispatched = _dispatched_tombstones(store)
@@ -310,9 +318,10 @@ def merge_pending_stores(
                 row = _ensure_row_id(row)
                 if str(row.get("id") or "") in tombstoned:
                     continue
-                sig = str(row.get("signature") or pending_request_signature(
-                    str(workflow_file), dict(row.get("inputs") or {})
-                ))
+                sig = str(
+                    row.get("signature")
+                    or pending_request_signature(str(workflow_file), dict(row.get("inputs") or {}))
+                )
                 if _row_superseded_by_signature_tombstone(
                     row, signature=sig, dispatched_tombstones=dispatched
                 ):
@@ -485,7 +494,9 @@ def workflow_dispatch_busy(
     token: str | None = None,
     exclude_run_id: int | None = None,
 ) -> bool:
-    return bool(active_or_queued_runs(workflow_file, repo=repo, token=token, exclude_run_id=exclude_run_id))
+    return bool(
+        active_or_queued_runs(workflow_file, repo=repo, token=token, exclude_run_id=exclude_run_id)
+    )
 
 
 def _raw_dispatch_workflow(
@@ -574,9 +585,7 @@ def flush_pending_workflow_dispatch(
 ) -> dict[str, Any]:
     """Dispatch the queue head when the lane is idle; remaining rows stay queued."""
     workflow_file = workflow_file.strip()
-    if workflow_dispatch_busy(
-        workflow_file, repo=repo, token=token, exclude_run_id=exclude_run_id
-    ):
+    if workflow_dispatch_busy(workflow_file, repo=repo, token=token, exclude_run_id=exclude_run_id):
         queue = list_pending_queue(workflow_file, path=pending_path)
         active = active_or_queued_runs(
             workflow_file, repo=repo, token=token, exclude_run_id=exclude_run_id

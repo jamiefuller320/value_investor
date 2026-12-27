@@ -1935,9 +1935,7 @@ def cooloff_retry_commands(
         row["cooloff_retried"] = True
         row["cooloff_retried_at"] = _iso(now)
         row["reason"] = "cron-job.org cool-off elapsed; one workflow retry"
-        commands.append(
-            _workflow_redispatch_argv(workflow_file, source="data-self-heal-cooloff")
-        )
+        commands.append(_workflow_redispatch_argv(workflow_file, source="data-self-heal-cooloff"))
     return commands
 
 

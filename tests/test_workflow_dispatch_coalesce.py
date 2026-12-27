@@ -74,7 +74,9 @@ def test_upsert_same_signature_keeps_existing_id(tmp_path: Path):
         source="second",
         path=path,
     )
-    second_id = json.loads(path.read_text(encoding="utf-8"))["workflows"]["ingest-loop.yml"][0]["id"]
+    second_id = json.loads(path.read_text(encoding="utf-8"))["workflows"]["ingest-loop.yml"][0][
+        "id"
+    ]
     assert first_id == second_id
 
 
@@ -102,7 +104,11 @@ def test_merge_drops_remote_row_when_signature_dispatched_under_other_id():
                 {
                     "id": "remote-stale-id",
                     "signature": signature,
-                    "inputs": {"pin_ticker": "MEGP.L", "record_gap_closure": "true", "force": "true"},
+                    "inputs": {
+                        "pin_ticker": "MEGP.L",
+                        "record_gap_closure": "true",
+                        "force": "true",
+                    },
                     "enqueued_at": enqueued_at,
                     "priority": 90,
                 }
@@ -152,7 +158,10 @@ def test_pop_then_reconcile_drops_row_still_on_remote(tmp_path: Path):
     remote.write_text(json.dumps(remote_payload), encoding="utf-8")
     popped = pop_pending_request("ingest-loop.yml", path=local)
     assert popped is not None
-    assert json.loads(local.read_text(encoding="utf-8")).get("workflows", {}).get("ingest-loop.yml") is None
+    assert (
+        json.loads(local.read_text(encoding="utf-8")).get("workflows", {}).get("ingest-loop.yml")
+        is None
+    )
     reconcile_pending_with_remote(local_path=local, remote_path=remote)
     store = json.loads(local.read_text(encoding="utf-8"))
     queue = store.get("workflows", {}).get("ingest-loop.yml", [])

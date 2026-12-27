@@ -69,9 +69,7 @@ class CronJobSpec:
     @property
     def url(self) -> str:
         dispatch_file = (
-            COALESCE_PROXY_WORKFLOW
-            if self.workflow in SERIAL_COALESCE_WORKFLOWS
-            else self.workflow
+            COALESCE_PROXY_WORKFLOW if self.workflow in SERIAL_COALESCE_WORKFLOWS else self.workflow
         )
         return f"https://api.github.com/repos/{REPO}/actions/workflows/{dispatch_file}/dispatches"
 
