@@ -7,8 +7,6 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-import pytest
-
 from value_investor.workflow_dispatch_coalesce import (
     coalesced_dispatch_workflow,
     dispatch_priority,
@@ -18,7 +16,6 @@ from value_investor.workflow_dispatch_coalesce import (
     normalize_workflow_inputs,
     pending_queue_stuck_rows,
     pending_request_signature,
-    pop_pending_request,
 )
 
 
@@ -83,8 +80,7 @@ def test_same_pin_updates_not_duplicates(tmp_path: Path):
     assert queue[0]["inputs"]["max_targets"] == "2"
 
 
-def test_generic_force_requests_collapse(tmp_path: Path):
-    path = tmp_path / "pending.json"
+def test_generic_force_requests_collapse():
     sig_a = pending_request_signature("ingest-loop.yml", {"force": "true", "max_targets": "8"})
     sig_b = pending_request_signature("ingest-loop.yml", {"force": "true", "max_targets": "62"})
     assert sig_a == sig_b == "generic_serial_continue"

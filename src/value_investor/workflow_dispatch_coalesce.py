@@ -499,7 +499,7 @@ def flush_idle_serial_workflow_dispatches(
 ) -> list[dict[str, Any]]:
     """Flush each serial lane whose queue is non-empty and GitHub shows idle."""
     results: list[dict[str, Any]] = []
-    store = _load_pending(path)
+    store = _load_pending(pending_path)
     for workflow_file in sorted((store.get("workflows") or {}).keys()):
         if workflow_file not in SERIAL_COALESCE_WORKFLOWS:
             continue
