@@ -34,6 +34,7 @@ from value_investor.strategy_book_memo_ranking_shadow import (
     compare_outcomes,
     estimate_cost,
     findings_from_store,
+    load_facts,
     plan_observe_memos,
     rank_input_gaps,
     read_rule_text,
@@ -109,6 +110,25 @@ def test_complete_evidence_scores_and_fail_closes_live_influence() -> None:
     assert card["observe_only"] is True
     assert card["live_influence_authorized"] is False
     assert card["stake_units"] == 100
+
+
+def test_load_facts_joins_adjusted_signal_for_overlay(monkeypatch) -> None:
+    store = json.loads(
+        (ROOT / "docs/data/strategy_book_memo_ranking_shadow.json").read_text(encoding="utf-8")
+    )
+    monkeypatch.setattr(
+        "value_investor.strategy_book_memo_ranking_shadow._screen_row_as_of",
+        lambda *_args, **_kwargs: {},
+    )
+    for candidate in store["candidates"]:
+        facts = load_facts(ROOT, candidate, None)
+        if not (facts.verdict and facts.memo_at):
+            continue
+        assert facts.adjusted_signal
+        card = score_candidate(candidate, facts)
+        assert "overlay_bound" not in card["gaps"]
+        return
+    raise AssertionError("expected at least one candidate with memo and joined overlay bind")
 
 
 def test_missing_or_stale_inputs_do_not_score() -> None:

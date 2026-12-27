@@ -42,7 +42,11 @@ from value_investor.decision_input_inventory import _memo_age_days, _overlay_bou
 from value_investor.filings_index_dating import bodies_at, key_bodies
 from value_investor.llm_agree_veto_shadow import _cite as cite_evidence
 from value_investor.llm_agree_veto_shadow import authorize_live_llm_influence
-from value_investor.research.verdict import ALLOWED_RISK_TAGS, coerce_research_verdict
+from value_investor.research.verdict import (
+    ALLOWED_RISK_TAGS,
+    coerce_research_verdict,
+    compute_adjusted_signal,
+)
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_forward import latest_forward_slot
 from value_investor.strategy_book_memo_job import (
@@ -1327,6 +1331,33 @@ def _relative(path: Path, root: Path) -> str:
         return str(path)
 
 
+def _clean_bind_text(value: Any) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    if text.lower() in {"", "none", "nan", "null"}:
+        return None
+    return text
+
+
+def _screen_row_as_of(
+    paths: RepoPaths,
+    market: str,
+    ticker: str,
+    session: date,
+) -> dict[str, Any]:
+    """Screen CSV row in force on the candidate session (same boundary as F9 binds)."""
+    try:
+        _path, payload, _day = newest_screen_run(
+            history_dir_for(paths, market),
+            session + timedelta(days=1),
+        )
+    except (OSError, ValueError, TypeError):
+        return {}
+    row = screen_rows(payload).get(str(ticker).upper())
+    return dict(row) if isinstance(row, dict) else {}
+
+
 def load_facts(
     repo_root: Path,
     candidate: dict[str, Any],
@@ -1366,6 +1397,7 @@ def load_facts(
     research_path = root / ticker / "research.json"
     file_verdict = None
     file_memo_at = None
+    file_signal: str | None = None
     if research_path.is_file():
         try:
             document = read_json(research_path)
@@ -1374,6 +1406,7 @@ def load_facts(
         if isinstance(document, dict):
             file_memo_at = document.get("updated_at") or document.get("created_at")
             file_verdict = document.get("research_verdict")
+            file_signal = _clean_bind_text(document.get("signal"))
             facts.risk_level = document.get("research_risk_level")
             facts.risk_tags = [str(tag) for tag in (document.get("risk_tags") or [])]
             raw_confidence = document.get("research_confidence")
@@ -1410,6 +1443,27 @@ def load_facts(
                 facts.fcf_bound = True
                 facts.fcf_as_of = stamp.date().isoformat()
                 facts.fcf_source = "strategy_book_gate_log"
+
+    screen_row = _screen_row_as_of(paths, market, ticker, session) if session is not None else {}
+    screen_adj = _clean_bind_text(screen_row.get("adjusted_signal"))
+    screen_verdict = _clean_bind_text(screen_row.get("research_verdict"))
+    signal = (
+        _clean_bind_text(screen_row.get("signal"))
+        or file_signal
+        or _clean_bind_text(candidate.get("signal"))
+        or "buy"
+    )
+    adjusted = _clean_bind_text(facts.adjusted_signal) or screen_adj
+    verdict_for_overlay = (
+        coerce_research_verdict(facts.verdict)
+        or coerce_research_verdict(screen_verdict)
+        or coerce_research_verdict(None if file_verdict is None else str(file_verdict))
+    )
+    if not adjusted and verdict_for_overlay is not None:
+        adjusted = compute_adjusted_signal(signal, verdict_for_overlay)
+    if adjusted:
+        facts.adjusted_signal = adjusted
+
     return facts
 
 
