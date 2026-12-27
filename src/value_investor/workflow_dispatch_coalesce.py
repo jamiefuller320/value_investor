@@ -6,8 +6,8 @@ still **cancels pending siblings** when a newer run enters the same group (see
 runs that are cancelled before any job starts.
 
 Callers check for in-flight or queued runs before dispatching; when busy they
-persist the highest-priority request in ``docs/data/workflow_dispatch_pending.json``
-for a later ``flush`` (typically at the end of an ingest-loop job).
+append to ``docs/data/workflow_dispatch_pending.json`` (per-workflow priority
+queues). ``flush`` dispatches the queue head when the lane is idle.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 import logging
 import os
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +24,8 @@ from value_investor.storage import read_json, write_json
 logger = logging.getLogger(__name__)
 
 DEFAULT_PENDING_PATH = Path("docs/data/workflow_dispatch_pending.json")
+WORKFLOW_DISPATCH_QUEUE_STUCK_HOURS = 6
+WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE = "Workflow dispatch queue stuck"
 
 # Workflows that use a single serial concurrency group (see test_schedule_backup_guard).
 SERIAL_COALESCE_WORKFLOWS = frozenset(
@@ -59,7 +61,7 @@ def normalize_workflow_inputs(inputs: dict[str, Any] | None) -> dict[str, str]:
 
 
 def dispatch_priority(workflow_file: str, inputs: dict[str, Any]) -> int:
-    """Higher wins when coalescing pending rows for the same workflow."""
+    """Higher runs first in the per-workflow queue."""
     _ = workflow_file
     pin = str(inputs.get("pin_ticker") or "").strip()
     record = str(inputs.get("record_gap_closure") or "").lower() in {"true", "1", "yes"}
@@ -81,21 +83,69 @@ def dispatch_priority(workflow_file: str, inputs: dict[str, Any]) -> int:
     return 10
 
 
+def pending_request_signature(workflow_file: str, inputs: dict[str, str]) -> str:
+    """Dedup key within a workflow queue."""
+    _ = workflow_file
+    pin = str(inputs.get("pin_ticker") or "").strip().upper()
+    if pin:
+        return "|".join(
+            [
+                "pin",
+                pin,
+                str(inputs.get("gap_closure_parent_id") or "").strip(),
+                str(inputs.get("gap_closure_trigger") or "").strip(),
+                str(inputs.get("record_gap_closure") or "").strip().lower(),
+            ]
+        )
+    if str(inputs.get("force") or "").lower() in {"true", "1", "yes"}:
+        return "generic_serial_continue"
+    return "inputs:" + json.dumps(inputs, sort_keys=True)
+
+
+def _empty_store() -> dict[str, Any]:
+    return {"updated_at": None, "workflows": {}}
+
+
 def _load_pending(path: Path) -> dict[str, Any]:
     path = Path(path)
     if not path.exists():
-        return {"updated_at": None, "workflows": {}}
+        return _empty_store()
     try:
         payload = read_json(path)
     except (OSError, ValueError, TypeError):
         logger.warning("Could not read workflow dispatch pending at %s", path)
-        return {"updated_at": None, "workflows": {}}
+        return _empty_store()
     if not isinstance(payload, dict):
-        return {"updated_at": None, "workflows": {}}
+        return _empty_store()
     workflows = payload.get("workflows")
     if not isinstance(workflows, dict):
         payload["workflows"] = {}
     return payload
+
+
+def _migrate_workflow_queue(raw: Any) -> list[dict[str, Any]]:
+    if raw is None:
+        return []
+    if isinstance(raw, dict) and "inputs" in raw:
+        return [raw]
+    if isinstance(raw, list):
+        return [row for row in raw if isinstance(row, dict)]
+    return []
+
+
+def _queue_for_workflow(store: dict[str, Any], workflow_file: str) -> list[dict[str, Any]]:
+    workflows: dict[str, Any] = store.setdefault("workflows", {})
+    return _migrate_workflow_queue(workflows.get(workflow_file))
+
+
+def _sort_queue(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return sorted(
+        rows,
+        key=lambda row: (
+            -int(row.get("priority") or 0),
+            str(row.get("enqueued_at") or ""),
+        ),
+    )
 
 
 def save_pending_store(payload: dict[str, Any], path: Path = DEFAULT_PENDING_PATH) -> None:
@@ -106,6 +156,77 @@ def save_pending_store(payload: dict[str, Any], path: Path = DEFAULT_PENDING_PAT
     write_json(path, payload, compact=False)
 
 
+def _upsert_queue_row(
+    queue: list[dict[str, Any]],
+    row: dict[str, Any],
+    *,
+    signature: str,
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    replaced = False
+    for existing in queue:
+        if str(existing.get("signature") or "") != signature:
+            out.append(existing)
+            continue
+        merged_inputs = dict(existing.get("inputs") or {})
+        for key, value in (row.get("inputs") or {}).items():
+            if value or key not in merged_inputs:
+                merged_inputs[key] = value
+        row = {
+            **existing,
+            **row,
+            "inputs": merged_inputs,
+            "priority": max(int(existing.get("priority") or 0), int(row.get("priority") or 0)),
+            "enqueued_at": row.get("enqueued_at") or existing.get("enqueued_at"),
+        }
+        out.append(row)
+        replaced = True
+    if not replaced:
+        out.append(row)
+    return _sort_queue(out)
+
+
+def merge_pending_stores(
+    left: dict[str, Any],
+    right: dict[str, Any],
+) -> dict[str, Any]:
+    """Union two pending stores without dropping distinct signatures."""
+    merged = _empty_store()
+    workflows: dict[str, Any] = merged.setdefault("workflows", {})
+    keys = set((left.get("workflows") or {}).keys()) | set((right.get("workflows") or {}).keys())
+    for workflow_file in keys:
+        queue: list[dict[str, Any]] = []
+        for store in (left, right):
+            for row in _queue_for_workflow(store, str(workflow_file)):
+                sig = str(row.get("signature") or pending_request_signature(
+                    str(workflow_file), dict(row.get("inputs") or {})
+                ))
+                queue = _upsert_queue_row(queue, {**row, "signature": sig}, signature=sig)
+        if queue:
+            workflows[str(workflow_file)] = queue
+    merged["updated_at"] = datetime.now(UTC).isoformat()
+    return merged
+
+
+def reconcile_pending_with_remote(
+    local_path: Path = DEFAULT_PENDING_PATH,
+    remote_path: Path | None = None,
+) -> dict[str, Any]:
+    """Merge origin/main pending rows into the working-tree file (push prep)."""
+    local_path = Path(local_path)
+    local = _load_pending(local_path)
+    if remote_path is None or not Path(remote_path).exists():
+        save_pending_store(local, local_path)
+        return {"merged": False, "workflows": list((local.get("workflows") or {}).keys())}
+    remote = _load_pending(remote_path)
+    merged = merge_pending_stores(local, remote)
+    save_pending_store(merged, local_path)
+    return {
+        "merged": True,
+        "workflows": list((merged.get("workflows") or {}).keys()),
+    }
+
+
 def merge_pending_request(
     workflow_file: str,
     inputs: dict[str, Any],
@@ -113,40 +234,32 @@ def merge_pending_request(
     source: str,
     path: Path = DEFAULT_PENDING_PATH,
 ) -> dict[str, Any]:
-    """Keep the highest-priority pending dispatch per workflow file."""
+    """Append or refresh one pending dispatch in the per-workflow queue."""
     workflow_file = workflow_file.strip()
     normalized = normalize_workflow_inputs(inputs)
     priority = dispatch_priority(workflow_file, normalized)
+    signature = pending_request_signature(workflow_file, normalized)
     now = datetime.now(UTC).isoformat()
     store = _load_pending(path)
-    workflows: dict[str, Any] = store.setdefault("workflows", {})
-    current = workflows.get(workflow_file)
+    queue = _queue_for_workflow(store, workflow_file)
     row = {
         "workflow": workflow_file,
+        "signature": signature,
         "inputs": normalized,
         "priority": priority,
         "source": source,
         "enqueued_at": now,
     }
-    if not isinstance(current, dict):
-        workflows[workflow_file] = row
-    else:
-        cur_priority = int(current.get("priority") or 0)
-        if priority > cur_priority:
-            workflows[workflow_file] = row
-        elif priority == cur_priority:
-            merged = dict(current.get("inputs") or {})
-            for key, value in normalized.items():
-                if value or key not in merged:
-                    merged[key] = value
-            current["inputs"] = merged
-            current["source"] = source or current.get("source") or ""
-            current["enqueued_at"] = now
-            workflows[workflow_file] = current
-        else:
-            row = current
+    queue = _upsert_queue_row(queue, row, signature=signature)
+    store.setdefault("workflows", {})[workflow_file] = queue
     save_pending_store(store, path)
-    return {"action": "queued", "workflow": workflow_file, "pending": row, "priority": priority}
+    return {
+        "action": "queued",
+        "workflow": workflow_file,
+        "pending": row,
+        "priority": priority,
+        "queue_depth": len(queue),
+    }
 
 
 def pop_pending_request(
@@ -154,13 +267,29 @@ def pop_pending_request(
     *,
     path: Path = DEFAULT_PENDING_PATH,
 ) -> dict[str, Any] | None:
+    """Remove and return the highest-priority head of the queue."""
     workflow_file = workflow_file.strip()
     store = _load_pending(path)
-    workflows: dict[str, Any] = store.get("workflows") or {}
-    row = workflows.pop(workflow_file, None)
-    if row is not None:
-        save_pending_store(store, path)
-    return row if isinstance(row, dict) else None
+    queue = _sort_queue(_queue_for_workflow(store, workflow_file))
+    if not queue:
+        return None
+    head = queue.pop(0)
+    workflows: dict[str, Any] = store.setdefault("workflows", {})
+    if queue:
+        workflows[workflow_file] = queue
+    else:
+        workflows.pop(workflow_file, None)
+    save_pending_store(store, path)
+    return head
+
+
+def list_pending_queue(
+    workflow_file: str,
+    *,
+    path: Path = DEFAULT_PENDING_PATH,
+) -> list[dict[str, Any]]:
+    store = _load_pending(path)
+    return _sort_queue(_queue_for_workflow(store, workflow_file.strip()))
 
 
 def list_pending_request(
@@ -168,9 +297,36 @@ def list_pending_request(
     *,
     path: Path = DEFAULT_PENDING_PATH,
 ) -> dict[str, Any] | None:
+    queue = list_pending_queue(workflow_file, path=path)
+    return queue[0] if queue else None
+
+
+def pending_queue_stuck_rows(
+    *,
+    path: Path = DEFAULT_PENDING_PATH,
+    now: datetime | None = None,
+    max_age_hours: float = WORKFLOW_DISPATCH_QUEUE_STUCK_HOURS,
+) -> list[dict[str, Any]]:
+    now = now or datetime.now(UTC)
+    cutoff = now - timedelta(hours=max_age_hours)
+    stuck: list[dict[str, Any]] = []
     store = _load_pending(path)
-    row = (store.get("workflows") or {}).get(workflow_file.strip())
-    return row if isinstance(row, dict) else None
+    for workflow_file, raw in (store.get("workflows") or {}).items():
+        for row in _migrate_workflow_queue(raw):
+            at = _parse_iso(str(row.get("enqueued_at") or ""))
+            if at is None or at > cutoff:
+                continue
+            stuck.append({**row, "workflow": workflow_file})
+    return stuck
+
+
+def _parse_iso(value: str) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
 
 
 def _exclude_run_id() -> int | None:
@@ -194,13 +350,13 @@ def active_or_queued_runs(
 
     exclude = exclude_run_id if exclude_run_id is not None else _exclude_run_id()
     runs = active_workflow_runs(workflow_file, repo=repo, token=token)
-    pending_rows: list[dict[str, Any]] = []
+    active: list[dict[str, Any]] = []
     for row in runs:
         run_id = row.get("id")
         if exclude is not None and run_id is not None and int(run_id) == int(exclude):
             continue
-        pending_rows.append(row)
-    return pending_rows
+        active.append(row)
+    return active
 
 
 def workflow_dispatch_busy(
@@ -211,6 +367,26 @@ def workflow_dispatch_busy(
     exclude_run_id: int | None = None,
 ) -> bool:
     return bool(active_or_queued_runs(workflow_file, repo=repo, token=token, exclude_run_id=exclude_run_id))
+
+
+def _raw_dispatch_workflow(
+    workflow_file: str,
+    inputs: dict[str, str],
+    *,
+    ref: str,
+    repo: str | None,
+    token: str | None,
+) -> None:
+    from value_investor.ops_monitor import dispatch_workflow
+
+    dispatch_workflow(
+        workflow_file,
+        ref=ref,
+        inputs=inputs,
+        repo=repo,
+        token=token,
+        coalesce=False,
+    )
 
 
 def coalesced_dispatch_workflow(
@@ -228,9 +404,7 @@ def coalesced_dispatch_workflow(
     workflow_file = workflow_file.strip()
     normalized = normalize_workflow_inputs(inputs)
     if not uses_dispatch_coalesce(workflow_file):
-        from value_investor.ops_monitor import dispatch_workflow
-
-        dispatch_workflow(workflow_file, ref=ref, inputs=normalized, repo=repo, token=token)
+        _raw_dispatch_workflow(workflow_file, normalized, ref=ref, repo=repo, token=token)
         return {
             "action": "dispatched",
             "workflow": workflow_file,
@@ -256,11 +430,10 @@ def coalesced_dispatch_workflow(
             "active_run_id": active_id,
             "source": source,
             "pending": queued.get("pending"),
+            "queue_depth": queued.get("queue_depth"),
         }
 
-    from value_investor.ops_monitor import dispatch_workflow
-
-    dispatch_workflow(workflow_file, ref=ref, inputs=normalized, repo=repo, token=token)
+    _raw_dispatch_workflow(workflow_file, normalized, ref=ref, repo=repo, token=token)
     return {
         "action": "dispatched",
         "workflow": workflow_file,
@@ -280,12 +453,12 @@ def flush_pending_workflow_dispatch(
     exclude_run_id: int | None = None,
     pending_path: Path = DEFAULT_PENDING_PATH,
 ) -> dict[str, Any]:
-    """Dispatch the queued request when the lane is idle."""
+    """Dispatch the queue head when the lane is idle; remaining rows stay queued."""
     workflow_file = workflow_file.strip()
     if workflow_dispatch_busy(
         workflow_file, repo=repo, token=token, exclude_run_id=exclude_run_id
     ):
-        pending = list_pending_request(workflow_file, path=pending_path)
+        queue = list_pending_queue(workflow_file, path=pending_path)
         active = active_or_queued_runs(
             workflow_file, repo=repo, token=token, exclude_run_id=exclude_run_id
         )
@@ -294,7 +467,8 @@ def flush_pending_workflow_dispatch(
             "workflow": workflow_file,
             "reason": "lane_busy",
             "active_run_id": (active[0].get("id") if active else None),
-            "pending": pending,
+            "pending": queue[0] if queue else None,
+            "queue_depth": len(queue),
         }
 
     pending = pop_pending_request(workflow_file, path=pending_path)
@@ -302,9 +476,8 @@ def flush_pending_workflow_dispatch(
         return {"action": "none", "workflow": workflow_file, "reason": "no_pending"}
 
     inputs = dict(pending.get("inputs") or {})
-    from value_investor.ops_monitor import dispatch_workflow
-
-    dispatch_workflow(workflow_file, ref=ref, inputs=inputs, repo=repo, token=token)
+    _raw_dispatch_workflow(workflow_file, inputs, ref=ref, repo=repo, token=token)
+    remaining = list_pending_queue(workflow_file, path=pending_path)
     return {
         "action": "dispatched",
         "workflow": workflow_file,
@@ -312,21 +485,59 @@ def flush_pending_workflow_dispatch(
         "inputs": inputs,
         "source": source,
         "flushed_from": pending,
+        "queue_depth": len(remaining),
     }
+
+
+def flush_idle_serial_workflow_dispatches(
+    *,
+    source: str = "ops_monitor_flush",
+    ref: str = "main",
+    repo: str | None = None,
+    token: str | None = None,
+    pending_path: Path = DEFAULT_PENDING_PATH,
+) -> list[dict[str, Any]]:
+    """Flush each serial lane whose queue is non-empty and GitHub shows idle."""
+    results: list[dict[str, Any]] = []
+    store = _load_pending(path)
+    for workflow_file in sorted((store.get("workflows") or {}).keys()):
+        if workflow_file not in SERIAL_COALESCE_WORKFLOWS:
+            continue
+        if not list_pending_queue(workflow_file, path=pending_path):
+            continue
+        results.append(
+            flush_pending_workflow_dispatch(
+                workflow_file,
+                source=source,
+                ref=ref,
+                repo=repo,
+                token=token,
+                pending_path=pending_path,
+            )
+        )
+    return results
 
 
 __all__ = [
     "COALESCE_PROXY_WORKFLOW",
     "DEFAULT_PENDING_PATH",
     "SERIAL_COALESCE_WORKFLOWS",
+    "WORKFLOW_DISPATCH_QUEUE_STUCK_HOURS",
+    "WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE",
     "active_or_queued_runs",
     "coalesced_dispatch_workflow",
     "dispatch_priority",
+    "flush_idle_serial_workflow_dispatches",
     "flush_pending_workflow_dispatch",
+    "list_pending_queue",
     "list_pending_request",
     "merge_pending_request",
+    "merge_pending_stores",
     "normalize_workflow_inputs",
+    "pending_queue_stuck_rows",
+    "pending_request_signature",
     "pop_pending_request",
+    "reconcile_pending_with_remote",
     "uses_dispatch_coalesce",
     "workflow_dispatch_busy",
 ]

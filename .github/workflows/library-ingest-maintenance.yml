@@ -299,6 +299,16 @@ jobs:
           print(json.dumps(data, indent=2)[:2000])
           PY
 
+      - name: Flush coalesced library ingest maintenance dispatch queue
+        if: steps.wait_head.outputs.idle == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ftse-workflow-dispatch flush --workflow library-ingest-maintenance.yml \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --source library-ingest-maintenance-flush \
+            --json || true
+
       - name: Commit and push library ingest artifacts
         if: steps.wait_head.outputs.idle == 'true'
         timeout-minutes: 90

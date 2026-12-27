@@ -334,6 +334,8 @@ Also pinned in root [`AGENTS.md`](../../AGENTS.md#full-automation-wiring-require
 - Suppress “recent workflow failure” alerts while a recovery run for that workflow is already in flight
 - Suppress workflow-overdue findings while a run is in flight, or before that workflow’s `WORKFLOW_EMAIL_READY_UTC` slot (Monday morning cliff / pending primary cron). Freshness itself is schedule-aware: `stale` is false until that wall-clock slot, so Sunday weekly jobs (~7d since last success) and weekday post-weekend ages do not create overdue rows or STALE colours before the first expected fire
 - `workflow_dispatch` overdue **ingest-loop** / **paper-auto** after email-ready when no run is active
+- **Serial ingest `workflow_dispatch` coalesce** — when a lane is busy, dispatchers queue rows in `docs/data/workflow_dispatch_pending.json` instead of starting a GitHub run that cancels queued siblings. Each ops-monitor apply pass calls `flush_idle_serial_workflow_dispatches` for idle lanes.
+- Warn **Workflow dispatch queue stuck** (`ops_warning`) when a pending row is older than ~6 hours (for example after a cancelled ingest-loop run skipped flush). The finding is `auto_fixable`: apply attempts another idle-lane flush.
 
 **Supervised follow-ons** (not automatic code changes):
 

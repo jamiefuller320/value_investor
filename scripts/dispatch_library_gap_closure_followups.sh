@@ -72,3 +72,8 @@ for row in "${ROWS[@]}"; do
     --json
   echo "Coalesced euro-ingest-loop gap-closure follow-up for $MARKET $PIN_TICKER"
 done
+
+if [ "${SKIP_PENDING_PUSH:-}" != "1" ]; then
+  bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/push_workflow_dispatch_pending.sh" \
+    euro-ingest-loop.yml || true
+fi

@@ -413,14 +413,6 @@ jobs:
             fi
           fi
 
-      - name: Commit and push ingest loop artifacts
-        timeout-minutes: 90
-        env:
-          RACE_MAX_ATTEMPTS: "60"
-          RACE_RETRY_SLEEP: "0.5"
-          RACE_RETRY_SLEEP_CAP: "8"
-        run: "bash scripts/push_ingest_loop_artifacts.sh 'chore: weekday ingest loop [skip ci]'"
-
       # Skip while drain/chunk chains continue so rememo sees the thickened corpus
       # and does not burn weekly_ops mid-queue.
       - name: Weekday rememo when memo bodies improved or grades lag
@@ -633,6 +625,14 @@ jobs:
             --exclude-run-id "${GITHUB_RUN_ID}" \
             --source ingest-loop-flush \
             --json
+
+      - name: Commit and push ingest loop artifacts
+        timeout-minutes: 90
+        env:
+          RACE_MAX_ATTEMPTS: "60"
+          RACE_RETRY_SLEEP: "0.5"
+          RACE_RETRY_SLEEP_CAP: "8"
+        run: "bash scripts/push_ingest_loop_artifacts.sh 'chore: weekday ingest loop [skip ci]'"
 
       - name: Dispatch engineering queue when tasks were added
         if: >-

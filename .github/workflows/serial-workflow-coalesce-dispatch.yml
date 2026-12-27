@@ -73,8 +73,6 @@ jobs:
 
       - name: Commit pending dispatch queue
         if: steps.dispatch.outputs.action == 'queued'
-        uses: stefanzweifel/git-auto-commit-action@v6
-        with:
-          commit_message: "chore: queue coalesced workflow dispatch [skip ci]"
-          file_pattern: docs/data/workflow_dispatch_pending.json
-          skip_fetch: false
+        env:
+          RACE_MAX_ATTEMPTS: "40"
+        run: bash scripts/push_workflow_dispatch_pending.sh

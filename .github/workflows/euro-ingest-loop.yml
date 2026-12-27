@@ -384,6 +384,15 @@ jobs:
         run: |
           ftse-library euro-ingest-dispatch --refresh --sync-cron --json --json-path /tmp/euro_dispatch_refresh.json
 
+      - name: Flush coalesced euro-ingest-loop dispatch queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ftse-workflow-dispatch flush --workflow euro-ingest-loop.yml \
+            --exclude-run-id "${GITHUB_RUN_ID}" \
+            --source euro-ingest-loop-flush \
+            --json || true
+
       - name: Commit and push library ingest artifacts
         timeout-minutes: 90
         env:

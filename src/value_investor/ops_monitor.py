@@ -1319,6 +1319,41 @@ def _check_schedule_derived_workflows(
             )
 
 
+def check_workflow_dispatch_queue(
+    *,
+    pending_path: Path | None = None,
+) -> list[OpsFinding]:
+    from value_investor.workflow_dispatch_coalesce import (
+        DEFAULT_PENDING_PATH,
+        WORKFLOW_DISPATCH_QUEUE_STUCK_HOURS,
+        WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE,
+        pending_queue_stuck_rows,
+    )
+
+    path = Path(pending_path or DEFAULT_PENDING_PATH)
+    stuck = pending_queue_stuck_rows(path=path)
+    if not stuck:
+        return []
+    samples: list[str] = []
+    for row in stuck[:5]:
+        wf = str(row.get("workflow") or "")
+        pin = str((row.get("inputs") or {}).get("pin_ticker") or "")
+        samples.append(f"{wf} pin={pin or '-'} since {row.get('enqueued_at')}")
+    return [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title=WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE,
+            summary=(
+                f"{len(stuck)} pending workflow_dispatch row(s) older than "
+                f"{WORKFLOW_DISPATCH_QUEUE_STUCK_HOURS}h (lane idle flush may not have run). "
+                f"Samples: {'; '.join(samples)}"
+            ),
+            auto_fixable=True,
+        )
+    ]
+
+
 def check_workflow_freshness(
     *,
     repo: str | None = None,
@@ -6708,6 +6743,35 @@ def apply_auto_fixes(
                 finding.fixed = True
                 finding.action_taken = action
 
+    if apply:
+        from value_investor.workflow_dispatch_coalesce import (
+            WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE,
+            flush_idle_serial_workflow_dispatches,
+        )
+
+        flush_results = flush_idle_serial_workflow_dispatches(
+            source="ops_monitor",
+            repo=repo,
+            token=token,
+        )
+        dispatched = [row for row in flush_results if row.get("action") == "dispatched"]
+        if flush_results:
+            results.append(
+                {
+                    "action": "flush_workflow_dispatch_queue",
+                    "detail": f"flush_attempts={len(flush_results)} dispatched={len(dispatched)}",
+                    "results": flush_results,
+                }
+            )
+        if dispatched:
+            action = (
+                f"ops-monitor flushed {len(dispatched)} idle workflow_dispatch queue head(s)"
+            )
+            for finding in findings:
+                if finding.title == WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE and not finding.fixed:
+                    finding.fixed = True
+                    finding.action_taken = action
+
     return results
 
 
@@ -7412,6 +7476,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_gha_failure_triage))
     findings.extend(_guarded_check(check_overnight_auto_review))
     findings.extend(_guarded_check(check_data_self_heal))
+    findings.extend(_guarded_check(check_workflow_dispatch_queue))
     findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
     findings.extend(_guarded_check(check_scheduled_push_race_exhaustion, repo=repo, token=token))
     findings.extend(_guarded_check(check_thin_memo_learning_gap))

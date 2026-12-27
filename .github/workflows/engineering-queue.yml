@@ -184,6 +184,10 @@ jobs:
             echo "Coalesced ingest-loop gap-closure verification for $PIN_TICKER"
           fi
 
+      - name: Commit workflow dispatch pending queue after gap verification
+        if: steps.gap_rerun.outputs.should_rerun_gap_closure == 'true'
+        run: bash scripts/push_workflow_dispatch_pending.sh || true
+
       # L161: generic post-merge acceptance proof + capped rework (skips gap-closure tasks).
       - name: Post-merge acceptance verify (pytest) + capped rework
         if: >-
@@ -685,6 +689,10 @@ jobs:
             --exclude-run-id "${GITHUB_RUN_ID}" \
             --json
           echo "Coalesced eng-idle gap-closure for ${{ steps.eng_idle_gap.outputs.pin_ticker }}"
+
+      - name: Commit workflow dispatch pending queue after eng-idle gap
+        if: steps.eng_idle_gap.outputs.should_dispatch == 'true'
+        run: bash scripts/push_workflow_dispatch_pending.sh || true
 
       - name: Evaluate eng-idle offline ladder dispatch
         if: >-

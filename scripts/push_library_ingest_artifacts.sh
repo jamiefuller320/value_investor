@@ -27,6 +27,7 @@ RACE_MAX_ATTEMPTS="${RACE_MAX_ATTEMPTS:-60}"
 # Only these paths may be restored from the stash and committed.
 LIBRARY_INGEST_ARTIFACT_PATHS=(
   docs/data/library
+  docs/data/workflow_dispatch_pending.json
   docs/data/engineering_tasks.json
   docs/data/ingest_gap_closure_runs.json
   docs/data/ingest_deviations.json
