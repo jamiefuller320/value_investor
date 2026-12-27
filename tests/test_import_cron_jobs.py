@@ -776,7 +776,10 @@ def test_partial_run_saves_fingerprint_before_429_and_rerun_skips(monkeypatch, t
         ]
     )
     assert rc2 == 0
-    assert not any("dashboard-bridge" in c or c.endswith(str(mod.KNOWN_JOB_IDS["dashboard-bridge"])) for c in calls)
+    assert not any(
+        "dashboard-bridge" in c or c.endswith(str(mod.KNOWN_JOB_IDS["dashboard-bridge"]))
+        for c in calls
+    )
     assert f"PATCH /jobs/{second_id}" in calls
 
 
