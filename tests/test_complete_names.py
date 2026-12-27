@@ -609,6 +609,9 @@ def test_check_runs_after_its_input_checks() -> None:
         "check_strategy_book_observe",
     ):
         assert source.index(upstream) < position, upstream
+    pins_pos = source.index("check_complete_names_p1_ingest_pins")
+    assert position < pins_pos
+    assert pins_pos < source.index("check_complete_names_stalled_trace")
 
 
 def _run(
@@ -745,7 +748,12 @@ def test_schedule_target_loop_waits_when_unmeasured_then_improves(tmp_path: Path
 
     day += timedelta(days=cn.MEASURE_DAYS)
     world.run(day)
-    assert world.loop(day)["reason"] == "target not measured today"
+    waiting = [
+        event
+        for event in world.loop(day).get("actions", [])
+        if event.get("reason") == "target not measured today"
+    ]
+    assert waiting
 
     world.run(day, workflow_runs=_schedule_runs(day, lost=1))
     assert world.loop(day)["action"] == "improved"

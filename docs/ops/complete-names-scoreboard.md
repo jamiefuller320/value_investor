@@ -13,7 +13,8 @@ Code: `src/value_investor/complete_names.py`. Store:
 | Step | When | Writes |
 |---|---|---|
 | `check_complete_names` | Every ops-monitor run, after the decision-input, decline, sector, memo-job and strategy-book checks it reads | The store, plus findings in `docs/data/ops_status.json` |
-| `check_complete_names_stalled_trace` | Every ops-monitor run, immediately after `check_complete_names` | `docs/data/complete_names_stalled_trace.json` and the **Data pillar stalled name trace** finding in `docs/data/ops_status.json` |
+| `check_complete_names_p1_ingest_pins` | Every ops-monitor run, after `check_complete_names` | `docs/data/complete_names_p1_ingest_pins.json` and the **Data pillar P1 complete-names ingest pins** finding in `docs/data/ops_status.json` (pins prepended on library ingest and gap-closure paths) |
+| `check_complete_names_stalled_trace` | Every ops-monitor run, after P1 ingest pins | `docs/data/complete_names_stalled_trace.json` and the **Data pillar stalled name trace** finding in `docs/data/ops_status.json` |
 | `draft_complete_names_improvement_task` | The ops-monitor apply pass only (`run_ops_monitor` with fixes and task drafting on), after the ops task drafts | The store's `improvement` block (`active` is a list of up to `IMPROVEMENT_MAX_CONCURRENT_TASKS` slots) and, when due, rows in `docs/data/engineering_tasks.json`. Non-overlapping `allowed_paths` only; trace `loop_hint_target_ids` reorder stalled picks (owner, 2026-12-21) |
 
 Neither step fetches, rememos, ingests or edits a gate. The engineering queue
@@ -151,7 +152,9 @@ names:
    Every task states that it may add or correct inputs only, with no change to
    gate thresholds, verdict rules, memo age limits or registration parameters.
 3. **Wait.** Each slot waits independently while its task is open or has a PR
-   open. A second non-overlapping stalled target may draft while the first waits.
+   open. Post-merge **measure** windows (step 4) do not count toward the two
+   concurrent slots, so another stalled target may still draft. A second
+   non-overlapping stalled target may draft while the first waits on CI.
 4. **Measure.** Per slot: once the task is merged, cancelled, parked or failed,
    compare that target's count with its count at draft. A fall of at least a
    quarter logs `improved` immediately (**fast path**); otherwise wait 7 days and

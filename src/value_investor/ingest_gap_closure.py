@@ -186,8 +186,11 @@ def library_gap_closure_fetch_priority_tickers(
     gate_store_path: Path | None = None,
     data_dir: Path | None = None,
     library_root: Path | None = None,
+    complete_names_store_path: Path | None = None,
 ) -> list[str]:
-    """Gate-field gaps first, then sector-headwind insufficient_data buy-tier members."""
+    """P1 complete-names binds, then gate-field gaps, then sector-headwind members."""
+    from value_investor.complete_names_p1_ingest_pins import list_p1_ingest_pin_tickers
+
     market = str(market_id or "").strip()
     sector: list[str] = []
     if is_sector_headwind_coverage_gap_market(market):
@@ -195,7 +198,10 @@ def library_gap_closure_fetch_priority_tickers(
             market,
             gate_store_path=gate_store_path,
         )
+    store = Path(complete_names_store_path) if complete_names_store_path is not None else None
+    p1_pins = list_p1_ingest_pin_tickers(market, store_path=store) if market else []
     return _merge_priority_tickers(
+        p1_pins,
         gate_fields_gap_priority_tickers(
             market,
             data_dir=data_dir,
@@ -1104,11 +1110,15 @@ def select_gap_closure_candidate(
             sticky_rank=sticky_rank,
         ),
     )
+    from value_investor.complete_names_p1_ingest_pins import list_p1_ingest_pin_tickers
     from value_investor.research.xbrl_annual_eps import FTSE_MARKET
 
     viable = _apply_coverage_gap_priority_sort(
         viable,
-        priority_tickers=gate_fields_gap_priority_tickers(FTSE_MARKET, data_dir=data_dir),
+        priority_tickers=_merge_priority_tickers(
+            list_p1_ingest_pin_tickers(FTSE_MARKET),
+            gate_fields_gap_priority_tickers(FTSE_MARKET, data_dir=data_dir),
+        ),
         sticky_rank=sticky_rank,
     )
     top = viable[0]
@@ -1927,9 +1937,13 @@ def evaluate_gate_fields_ftse_gap_closure_followup(
     runs_path: Path | None = None,
 ) -> dict[str, Any]:
     """Intensive FTSE gap closure when gate-read fields are missing on a new fiscal year."""
+    from value_investor.complete_names_p1_ingest_pins import list_p1_ingest_pin_tickers
     from value_investor.research.xbrl_annual_eps import FTSE_MARKET
 
-    priority = gate_fields_gap_priority_tickers(FTSE_MARKET, data_dir=data_dir)
+    priority = _merge_priority_tickers(
+        list_p1_ingest_pin_tickers(FTSE_MARKET),
+        gate_fields_gap_priority_tickers(FTSE_MARKET, data_dir=data_dir),
+    )
     if not priority:
         return {"should_dispatch": False, "reason": "no FTSE gate-field gaps on P1 targets"}
     if has_recent_intensive_gap_closure_run(runs_path=runs_path, within_hours=6.0):
