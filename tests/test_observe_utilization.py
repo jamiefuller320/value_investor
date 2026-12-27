@@ -44,6 +44,41 @@ def _quiet_mft(now: datetime) -> dict:
     }
 
 
+def _quiet_memo_ranking_shadow(now: datetime) -> dict:
+    return {
+        "generated_at": (now - timedelta(hours=1)).isoformat(),
+        "influences_live": False,
+        "observe_only": True,
+        "counts": {
+            "candidates": 12,
+            "filled": 4,
+            "skipped_no_slot": 1,
+            "gate_rejected": 7,
+            "scored": 3,
+            "no_score": 9,
+        },
+        "input_gaps": {
+            "no_score_by_reason": {"missing_evidence": 9},
+            "ranked_sources": [{"source": "overlay_bound", "blocked": 9, "rank": 1}],
+        },
+        "readout": {
+            "status": "awaiting_closed_outcomes",
+            "closed_in_window": 1,
+            "half_a_closed": 1,
+            "half_b_closed": 0,
+            "minimum_closed": 48,
+            "minimum_per_half": 12,
+            "counts_as_evidence": False,
+            "comparison": None,
+            "rank_vs_fair_cost": {
+                "n_scored_closed": 1,
+                "spearman_rho": None,
+                "claim_allowed": False,
+            },
+        },
+    }
+
+
 def _quiet_parallel_timing_lenses(now: datetime) -> dict:
     return {
         "generated_at": (now - timedelta(hours=1)).isoformat(),
@@ -274,6 +309,8 @@ def test_observe_utilization_fresh_warn_and_trajectory(tmp_path: Path):
     _write(mft_path, _quiet_mft(now))
     lenses_path = tmp_path / "parallel_timing_lenses.json"
     _write(lenses_path, _quiet_parallel_timing_lenses(now))
+    memo_shadow_path = tmp_path / "strategy_book_memo_ranking_shadow.json"
+    _write(memo_shadow_path, _quiet_memo_ranking_shadow(now))
     _write(
         ops_path,
         {
@@ -351,6 +388,7 @@ def test_observe_utilization_fresh_warn_and_trajectory(tmp_path: Path):
         combined_tagged_path=combined_path,
         cue_consumer_mft_path=mft_path,
         parallel_timing_lenses_path=lenses_path,
+        memo_ranking_shadow_path=memo_shadow_path,
         ops_status_path=ops_path,
         now=now,
     )
@@ -365,6 +403,11 @@ def test_observe_utilization_fresh_warn_and_trajectory(tmp_path: Path):
     assert "cue_consumer_mft" in by_id
     assert "parallel_timing_lenses" in by_id
     assert "lab_learning_progress" in by_id
+    assert "strategy_book_memo_ranking_shadow" in by_id
+    l694 = by_id["strategy_book_memo_ranking_shadow"]
+    assert l694["primary_value"] == 1
+    assert l694["metrics"]["scored"] == 3
+    assert l694["influences_live"] is False
     mft = by_id["cue_consumer_mft"]
     assert mft["warn_active"] is False
     assert mft["primary_value"] == 30
@@ -423,6 +466,7 @@ def test_observe_utilization_stale_and_missing(tmp_path: Path):
         combined_tagged_path=tmp_path / "missing_combined.json",
         cue_consumer_mft_path=tmp_path / "missing_mft.json",
         parallel_timing_lenses_path=tmp_path / "missing_lenses.json",
+        memo_ranking_shadow_path=tmp_path / "missing_memo_shadow.json",
         ops_status_path=ops_path,
         prior_path=tmp_path / "missing.json",
         now=now,
@@ -436,6 +480,7 @@ def test_observe_utilization_stale_and_missing(tmp_path: Path):
     assert by_id["cue_consumer_mft"]["freshness"]["state"] == "missing"
     assert by_id["parallel_timing_lenses"]["freshness"]["state"] == "missing"
     assert by_id["lab_learning_progress"]["freshness"]["state"] == "missing"
+    assert by_id["strategy_book_memo_ranking_shadow"]["freshness"]["state"] == "missing"
     assert snap["surface_freshness"] == "degraded"
     assert snap["warn_instrument_count"] >= 1
 
@@ -506,6 +551,10 @@ def test_observe_utilization_store_lag_vs_ops(tmp_path: Path):
     lenses = _quiet_parallel_timing_lenses(now - timedelta(hours=19))
     lenses["generated_at"] = (now - timedelta(hours=20)).isoformat()
     _write(lenses_path, lenses)
+    memo_shadow_path = tmp_path / "memo_shadow.json"
+    memo = _quiet_memo_ranking_shadow(now - timedelta(hours=19))
+    memo["generated_at"] = (now - timedelta(hours=20)).isoformat()
+    _write(memo_shadow_path, memo)
     _write(ops_path, {"run_at": (now - timedelta(hours=1)).isoformat(), "findings": []})
 
     snap = build_observe_utilization_snapshot(
@@ -516,6 +565,7 @@ def test_observe_utilization_store_lag_vs_ops(tmp_path: Path):
         combined_tagged_path=combined_path,
         cue_consumer_mft_path=mft_path,
         parallel_timing_lenses_path=lenses_path,
+        memo_ranking_shadow_path=memo_shadow_path,
         ops_status_path=ops_path,
         prior_path=tmp_path / "prior.json",
         now=now,
@@ -599,6 +649,10 @@ def test_observe_utilization_co_committed_stores_are_fresh(tmp_path: Path):
     lenses = _quiet_parallel_timing_lenses(as_of)
     lenses["generated_at"] = as_of.isoformat()
     _write(lenses_path, lenses)
+    memo_shadow_path = tmp_path / "memo_shadow.json"
+    memo = _quiet_memo_ranking_shadow(as_of)
+    memo["generated_at"] = as_of.isoformat()
+    _write(memo_shadow_path, memo)
     # ops_status run_at a few minutes after store refresh (same job) — not lagging.
     _write(ops_path, {"run_at": (now - timedelta(minutes=2)).isoformat(), "findings": []})
 
@@ -610,6 +664,7 @@ def test_observe_utilization_co_committed_stores_are_fresh(tmp_path: Path):
         combined_tagged_path=combined_path,
         cue_consumer_mft_path=mft_path,
         parallel_timing_lenses_path=lenses_path,
+        memo_ranking_shadow_path=memo_shadow_path,
         ops_status_path=ops_path,
         prior_path=tmp_path / "prior.json",
         now=now,
@@ -623,6 +678,7 @@ def test_observe_utilization_co_committed_stores_are_fresh(tmp_path: Path):
     assert any(row["id"] == "cue_consumer_mft" for row in snap["instruments"])
     assert any(row["id"] == "parallel_timing_lenses" for row in snap["instruments"])
     assert any(row["id"] == "lab_learning_progress" for row in snap["instruments"])
+    assert any(row["id"] == "strategy_book_memo_ranking_shadow" for row in snap["instruments"])
 
 
 def test_lab_learning_progress_companions_and_finding(tmp_path: Path):

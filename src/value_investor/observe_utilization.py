@@ -29,6 +29,7 @@ DEFAULT_ARCHIVE_MISS_PATH = Path("docs/data/universe_filing_archive_miss_rate.js
 DEFAULT_COMBINED_TAGGED_PATH = Path("docs/data/combined_tagged_learning.json")
 DEFAULT_CUE_CONSUMER_MFT_PATH = Path("docs/data/cue_consumer_mft_observe.json")
 DEFAULT_PARALLEL_TIMING_LENSES_PATH = Path("docs/data/parallel_timing_lenses.json")
+DEFAULT_MEMO_RANKING_SHADOW_PATH = Path("docs/data/strategy_book_memo_ranking_shadow.json")
 
 SCHEMA_VERSION = 1
 # Ops-monitor runs ~2×/day; past this the surface is obviously stale.
@@ -48,6 +49,7 @@ CUE_CONSUMER_MFT_FINDING_TITLE = "Cue-consumer MFT episode walker (lab paper fil
 CUE_CONSUMER_MFT_ARMED_TITLE = "Cue-consumer MFT lab armed (observe)"
 PARALLEL_TIMING_LENSES_FINDING_TITLE = "Parallel timing lenses (observe)"
 LAB_LEARNING_PROGRESS_FINDING_TITLE = "Lab learning progress (observe)"
+MEMO_RANKING_SHADOW_FINDING_TITLE = "Strategy book memo-ranking readout (observe)"
 
 _WARN_COUNT_RE = re.compile(r"^(\d+)\s+recent buy-tier flip", re.I)
 _GAP_COUNT_RE = re.compile(r"(\d+)\s+of\s+\d+\s+names", re.I)
@@ -909,6 +911,112 @@ def _parallel_timing_lenses_instrument(
     }
 
 
+def _strategy_book_memo_ranking_shadow_instrument(
+    *,
+    store: dict[str, Any] | None,
+    finding: dict[str, Any] | None,
+    stale_finding: dict[str, Any] | None,
+    now: datetime,
+    ops_run_at: datetime | None,
+    stale_after_hours: float,
+    store_lag_warn_hours: float,
+) -> dict[str, Any]:
+    """L694 memo-led ranking shadow — scored pool, input gaps, readout gate (observe-only)."""
+    from value_investor.strategy_book_memo_ranking_shadow import MIN_CLOSED, TITLE_READOUT
+
+    as_of = _parse_dt((store or {}).get("generated_at"))
+    freshness = _freshness_block(
+        as_of=as_of,
+        now=now,
+        ops_run_at=ops_run_at,
+        stale_after_hours=stale_after_hours,
+        store_lag_warn_hours=store_lag_warn_hours,
+        present=store is not None,
+    )
+    warn_active = stale_finding is not None and str(stale_finding.get("severity") or "") in {
+        "warn",
+        "fail",
+        "error",
+    }
+    counts = (
+        store.get("counts")
+        if isinstance(store, dict) and isinstance(store.get("counts"), dict)
+        else {}
+    )
+    gaps = (
+        store.get("input_gaps")
+        if isinstance(store, dict) and isinstance(store.get("input_gaps"), dict)
+        else {}
+    )
+    readout = (
+        store.get("readout")
+        if isinstance(store, dict) and isinstance(store.get("readout"), dict)
+        else {}
+    )
+    rank_block = (
+        readout.get("rank_vs_fair_cost")
+        if isinstance(readout.get("rank_vs_fair_cost"), dict)
+        else {}
+    )
+    minimum = readout.get("minimum_closed") or MIN_CLOSED
+    closed = readout.get("closed_in_window")
+    try:
+        primary_i = int(closed) if closed is not None else 0
+    except (TypeError, ValueError):
+        primary_i = 0
+    ranked = gaps.get("ranked_sources") or []
+    top_gap = ranked[0] if ranked else {}
+    return {
+        "id": "strategy_book_memo_ranking_shadow",
+        "title": "Strategy book memo-ranking shadow (L694)",
+        "finding_title": TITLE_READOUT,
+        "observe_only": True,
+        "influences_live": False,
+        "warn_active": bool(warn_active),
+        "severity": (
+            stale_finding.get("severity")
+            if stale_finding
+            else ("ok" if store is not None else "warn")
+        ),
+        "finding_summary": (finding or {}).get("summary"),
+        "metrics": {
+            "candidates": counts.get("candidates"),
+            "scored": counts.get("scored"),
+            "no_score": counts.get("no_score"),
+            "no_score_by_reason": gaps.get("no_score_by_reason") or {},
+            "by_disposition": gaps.get("by_disposition") or {},
+            "top_input_gap": top_gap.get("source"),
+            "top_input_gap_blocked": top_gap.get("blocked"),
+            "readout_status": readout.get("status"),
+            "closed_in_window": closed,
+            "minimum_closed": minimum,
+            "half_a_closed": readout.get("half_a_closed"),
+            "half_b_closed": readout.get("half_b_closed"),
+            "minimum_per_half": readout.get("minimum_per_half"),
+            "counts_as_evidence": readout.get("counts_as_evidence"),
+            "rank_vs_fair_cost_n": rank_block.get("n_scored_closed"),
+            "rank_vs_fair_cost_rho": rank_block.get("spearman_rho"),
+            "rank_claim_allowed": rank_block.get("claim_allowed"),
+            "beats_registered_and_random": (
+                (readout.get("comparison") or {}).get("beats_registered_and_random")
+                if readout.get("counts_as_evidence")
+                else None
+            ),
+        },
+        "primary_metric": "closed_in_window",
+        "primary_value": primary_i,
+        "primary_label": (
+            f"Closed scored offered {closed or 0}/{minimum} "
+            f"(scored {counts.get('scored', '—')}/{counts.get('candidates', '—')})"
+        ),
+        "freshness": freshness,
+        "trajectory_note": (
+            "Rising closed pool is expected as episodes mature; cite gaps are P1 on "
+            "strategy-book candidates only — never a live rank bind."
+        ),
+    }
+
+
 def _lab_learning_progress_instrument(
     *,
     mft_store: dict[str, Any] | None,
@@ -1072,6 +1180,7 @@ def build_observe_utilization_snapshot(
     combined_tagged_path: Path = DEFAULT_COMBINED_TAGGED_PATH,
     cue_consumer_mft_path: Path = DEFAULT_CUE_CONSUMER_MFT_PATH,
     parallel_timing_lenses_path: Path = DEFAULT_PARALLEL_TIMING_LENSES_PATH,
+    memo_ranking_shadow_path: Path = DEFAULT_MEMO_RANKING_SHADOW_PATH,
     ops_status_path: Path = DEFAULT_OPS_STATUS_PATH,
     prior_path: Path = DEFAULT_STORE_PATH,
     now: datetime | None = None,
@@ -1090,7 +1199,14 @@ def build_observe_utilization_snapshot(
     combined_store = _safe_read(Path(combined_tagged_path))
     mft_store = _safe_read(Path(cue_consumer_mft_path))
     lenses_store = _safe_read(Path(parallel_timing_lenses_path))
+    memo_ranking_store = _safe_read(Path(memo_ranking_shadow_path))
     prior = _safe_read(Path(prior_path))
+    from value_investor.strategy_book_memo_ranking_shadow import (
+        TITLE_MISSING,
+        TITLE_STALE,
+    )
+
+    memo_stale_finding = findings.get(TITLE_STALE) or findings.get(TITLE_MISSING)
 
     instruments = [
         _flip_lag_instrument(
@@ -1154,6 +1270,15 @@ def build_observe_utilization_snapshot(
             mft_store=mft_store,
             lenses_store=lenses_store,
             finding=findings.get(LAB_LEARNING_PROGRESS_FINDING_TITLE),
+            now=clock,
+            ops_run_at=ops_run_at,
+            stale_after_hours=stale_after_hours,
+            store_lag_warn_hours=store_lag_warn_hours,
+        ),
+        _strategy_book_memo_ranking_shadow_instrument(
+            store=memo_ranking_store,
+            finding=findings.get(MEMO_RANKING_SHADOW_FINDING_TITLE),
+            stale_finding=memo_stale_finding,
             now=clock,
             ops_run_at=ops_run_at,
             stale_after_hours=stale_after_hours,
@@ -1244,6 +1369,7 @@ def refresh_observe_utilization(
     combined_tagged_path: Path = DEFAULT_COMBINED_TAGGED_PATH,
     cue_consumer_mft_path: Path = DEFAULT_CUE_CONSUMER_MFT_PATH,
     parallel_timing_lenses_path: Path = DEFAULT_PARALLEL_TIMING_LENSES_PATH,
+    memo_ranking_shadow_path: Path = DEFAULT_MEMO_RANKING_SHADOW_PATH,
     ops_status_path: Path = DEFAULT_OPS_STATUS_PATH,
     now: datetime | None = None,
 ) -> dict[str, Any]:
@@ -1257,6 +1383,7 @@ def refresh_observe_utilization(
         combined_tagged_path=combined_tagged_path,
         cue_consumer_mft_path=cue_consumer_mft_path,
         parallel_timing_lenses_path=parallel_timing_lenses_path,
+        memo_ranking_shadow_path=memo_ranking_shadow_path,
         ops_status_path=ops_status_path,
         prior_path=store_path,
         now=now,
@@ -1329,7 +1456,9 @@ __all__ = [
     "DEFAULT_STORE_LAG_WARN_HOURS",
     "DEFAULT_STORE_PATH",
     "FLIP_LAG_FINDING_TITLE",
+    "DEFAULT_MEMO_RANKING_SHADOW_PATH",
     "LAB_LEARNING_PROGRESS_FINDING_TITLE",
+    "MEMO_RANKING_SHADOW_FINDING_TITLE",
     "PARALLEL_TIMING_LENSES_FINDING_TITLE",
     "SCHEMA_VERSION",
     "SHARD_NAV_FX_FINDING_TITLE",

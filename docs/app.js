@@ -7435,6 +7435,44 @@ function renderObserveInstrumentCard(inst, history) {
           : esc(missBits || "—")
       )}
       <p class="small muted">Weekly learning strip · Package M · fair-cost primary · influences_live=false · N241 not_now · never Package L</p>`;
+  } else if (inst.id === "strategy_book_memo_ranking_shadow") {
+    const rho = metrics.rank_vs_fair_cost_rho;
+    const rhoBit =
+      typeof rho === "number" && Number.isFinite(rho) ? rho.toFixed(3) : "—";
+    const reasons = metrics.no_score_by_reason || {};
+    const reasonBits = Object.keys(reasons)
+      .sort()
+      .map((key) => `${key}=${reasons[key]}`)
+      .join(" · ");
+    const gateNote = metrics.counts_as_evidence
+      ? `beats registered+random=${metrics.beats_registered_and_random ?? "—"}`
+      : "no promotion claim until 48 closed scored offered (12 per half)";
+    metricRows = `
+      ${settingRow(
+        "Candidates",
+        esc(
+          `scored ${metrics.scored ?? "—"} / ${metrics.candidates ?? "—"} · no_score ${metrics.no_score ?? "—"}`
+        )
+      )}
+      ${settingRow("No-score reasons", esc(reasonBits || "—"))}
+      ${settingRow(
+        "P1 gap head",
+        esc(
+          `${metrics.top_input_gap || "—"} blocks ${metrics.top_input_gap_blocked ?? "—"}`
+        )
+      )}
+      ${settingRow(
+        "Readout pool",
+        esc(
+          `closed ${metrics.closed_in_window ?? 0}/${metrics.minimum_closed ?? 48} ` +
+            `(A ${metrics.half_a_closed ?? 0}, B ${metrics.half_b_closed ?? 0}) · ${metrics.readout_status || "—"}`
+        )
+      )}
+      ${settingRow(
+        "Rank vs fair-cost",
+        esc(`n=${metrics.rank_vs_fair_cost_n ?? 0} · Spearman ${rhoBit} · ${gateNote}`)
+      )}
+      <p class="small muted">L694 observe-only · memo score never binds live fills · rank companion only before gate</p>`;
   } else {
     metricRows = `
       ${settingRow("Dominant gap", esc(`${metrics.dominant_gap_field || "—"} · ${metrics.dominant_gap_count ?? "—"}`))}

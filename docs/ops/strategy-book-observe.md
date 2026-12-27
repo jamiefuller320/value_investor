@@ -469,7 +469,8 @@ The check does not walk and it does not spend.
 | Strategy book memo-ranking shadow stale | warn | Store is older than that slot |
 | Strategy book memo-ranking shadow unreadable | warn | File is not valid JSON |
 | Strategy book memo-ranking cost | info | Store is fresh. Names the full-width estimate and, when the week is above the $640 safety ceiling, sampling proposal `l694-memo-sample-v1`. `auto_fixable` false. `influences_live` stays false |
-| Strategy book memo-ranking input gaps | info | Store is fresh. Names the P1 cite rank on these candidates. `auto_fixable` false. No ingest |
+| Strategy book memo-ranking input gaps | info | Store is fresh. Names the P1 cite rank on these candidates plus scored vs `no_score_by_reason` counts. `auto_fixable` false. No ingest |
+| Strategy book memo-ranking readout (observe) | info | Store is fresh. States closed-pool sample sizes vs the 48 / 12-per-half gate, companion rank-vs-fair-cost Spearman, and explicit **no promotion claim** until `counts_as_evidence`. Lane `strategy_finding`. `auto_fixable` false. Dashboard: Automation → Observe utilization |
 | Strategy book memo-ranking memo pass cut short | info or warn | Store is fresh but the observe memo pass stopped on the time budget (primary) or the safety per-run cap. **Info** for a routine long-tail stop with no P1 left unmemoed. **Warn** when a holding or imminent signal-day fill was left unmemoed, or the backlog grew vs the prior pass. Lane `strategy_finding` unless warn (then `ops_warning`). No rememo or ingest |
 
 ### Out of scope

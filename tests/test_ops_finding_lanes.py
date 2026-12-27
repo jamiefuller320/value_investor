@@ -40,6 +40,7 @@ REPORT_WARN_FAIL_LANES: dict[str, str] = {
     "Strategy book memo-ranking shadow stale": LANE_OPS_WARNING,
     "Strategy book closes stale": LANE_OPS_WARNING,
     "Strategy book memo-ranking memo pass cut short": LANE_STRATEGY_FINDING,
+    "Strategy book memo-ranking readout (observe)": LANE_STRATEGY_FINDING,
     "Two-lot retention beats full exit in replay": LANE_STRATEGY_FINDING,
     "SEC filed FCF diverges from Yahoo basis on US buy-tier": LANE_STRATEGY_FINDING,
     "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier": LANE_STRATEGY_FINDING,

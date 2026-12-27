@@ -23,6 +23,7 @@ from value_investor.strategy_book_memo_ranking_shadow import (
     RULE_ID,
     TITLE_COST,
     TITLE_GAPS,
+    TITLE_READOUT,
     TITLE_MEMO_PASS_CUT_SHORT,
     TITLE_MISSING,
     TITLE_REFRESHED,
@@ -205,6 +206,35 @@ def test_candidates_cover_fills_slot_skips_and_other_markets() -> None:
     markets = {row["market"] for row in rows if row["disposition"] == "filled"}
     signal_only = {row["market"] for row in rows} - markets
     assert "aim" in signal_only and "asx200" in signal_only
+
+
+def test_input_gaps_count_no_score_reasons_and_dispositions() -> None:
+    cards = [
+        {"gaps": ["overlay_bound"], "no_score_reason": "missing_evidence", "disposition": "filled"},
+        {"gaps": [], "no_score_reason": "", "score": 2.0, "disposition": "filled"},
+        {
+            "gaps": ["key_filing_bodies"],
+            "no_score_reason": "missing_evidence",
+            "disposition": "gate_rejected",
+        },
+    ]
+    ranked = rank_input_gaps(cards)
+    assert ranked["scored"] == 1
+    assert ranked["no_score"] == 2
+    assert ranked["no_score_by_reason"]["missing_evidence"] == 2
+    assert ranked["by_disposition"]["filled"]["scored"] == 1
+
+
+def test_rank_vs_fair_cost_reports_rho_without_claim_before_gate() -> None:
+    cards = _closed_pool()[:6]
+    readout = compare_outcomes(cards, rule_text=read_rule_text(ROOT))
+    block = readout["rank_vs_fair_cost"]
+    assert block["n_scored_closed"] == 6
+    assert block["spearman_rho"] is not None
+    assert block["counts_as_evidence"] is False
+    assert block["claim_allowed"] is False
+    assert readout["status"] == "awaiting_closed_outcomes"
+    assert readout["comparison"] is None
 
 
 def test_input_gaps_rank_the_cite_that_unlocks_the_most() -> None:
@@ -461,7 +491,7 @@ def test_ops_monitor_is_observe_only(tmp_path: Path) -> None:
     }
     rows = findings_from_store(fresh, now=datetime(2026, 11, 16, 22, tzinfo=UTC))
     titles = [row["title"] for row in rows]
-    assert titles == [TITLE_REFRESHED, TITLE_COST, TITLE_GAPS]
+    assert titles == [TITLE_REFRESHED, TITLE_COST, TITLE_GAPS, TITLE_READOUT]
     assert all(row["auto_fixable"] is False for row in rows)
     assert all(row["severity"] == "info" for row in rows)
     assert "does not turn on live capital" in rows[1]["summary"]

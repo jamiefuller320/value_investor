@@ -60,6 +60,7 @@ from value_investor.strategy_book_rules import (
     UnknownMarketClose,
     session_close,
 )
+from value_investor.strategy_book_score_lab import spearman
 from value_investor.strategy_book_signals import (
     RepoPaths,
     history_dir_for,
@@ -72,6 +73,7 @@ from value_investor.strategy_book_signals import (
 )
 
 STORE_NAME = "strategy_book_memo_ranking_shadow.json"
+STORE_REL_PATH = f"docs/data/{STORE_NAME}"
 MEMO_LOG_NAME = "strategy_book_memo_ranking_shadow_memos.jsonl"
 JOB_LOG_NAME = "strategy_book_memo_log.jsonl"
 RULE_ID = "l694-memo-ranking-readout-v1"
@@ -96,6 +98,7 @@ MEMO_PASS_TIME_BUDGET = "time_budget"
 MEMO_PASS_PER_RUN_CAP = "per_run_cap"
 TITLE_COST = "Strategy book memo-ranking cost"
 TITLE_GAPS = "Strategy book memo-ranking input gaps"
+TITLE_READOUT = "Strategy book memo-ranking readout (observe)"
 
 # Readout dates. Fixed in the ops doc before any forward score is read.
 RULE_FIXED_ON = date(2026, 11, 16)
@@ -602,7 +605,19 @@ def rank_input_gaps(cards: list[dict[str, Any]]) -> dict[str, Any]:
     sole: Counter[str] = Counter()
     blocked: Counter[str] = Counter()
     unstructured = 0
+    no_score_reasons: Counter[str] = Counter()
+    scored = 0
+    by_disposition: Counter[str] = Counter()
+    scored_by_disposition: Counter[str] = Counter()
     for card in cards:
+        disposition = str(card.get("disposition") or "unknown")
+        by_disposition[disposition] += 1
+        if card.get("score") is not None:
+            scored += 1
+            scored_by_disposition[disposition] += 1
+            continue
+        reason = str(card.get("no_score_reason") or "unknown")
+        no_score_reasons[reason] += 1
         gaps = [source for source in (card.get("gaps") or []) if source in P1_SOURCES]
         for source in gaps:
             blocked[source] += 1
@@ -624,6 +639,19 @@ def rank_input_gaps(cards: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "p1_only": True,
         "universe": "strategy_book_candidates",
+        "candidates": len(cards),
+        "scored": scored,
+        "no_score": len(cards) - scored,
+        "no_score_by_reason": dict(sorted(no_score_reasons.items())),
+        "by_disposition": {
+            disposition: {
+                "candidates": int(by_disposition[disposition]),
+                "scored": int(scored_by_disposition[disposition]),
+                "no_score": int(by_disposition[disposition])
+                - int(scored_by_disposition[disposition]),
+            }
+            for disposition in sorted(by_disposition)
+        },
         "ranked_sources": ranked,
         "unstructured_memo": unstructured,
         "auto_fixable": False,
@@ -1114,6 +1142,53 @@ def _pool_row(card: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def _rank_vs_fair_cost_pairs(cards: list[dict[str, Any]]) -> list[tuple[float, float, str]]:
+    """Memo score vs closed fair-cost episode % inside the evidence window."""
+    pairs: list[tuple[float, float, str]] = []
+    for card in cards:
+        if card.get("score") is None or card.get("fair_cost_return") is None:
+            continue
+        signal = parse_day(card.get("session"))
+        half = _half(signal) if signal is not None else None
+        if half is None:
+            continue
+        pairs.append((float(card["score"]), float(card["fair_cost_return"]), half))
+    return pairs
+
+
+def _rank_vs_fair_cost_block(
+    pairs: list[tuple[float, float, str]],
+    *,
+    gate_met: bool,
+) -> dict[str, Any]:
+    half_a = [pair for pair in pairs if pair[2] == "a"]
+    half_b = [pair for pair in pairs if pair[2] == "b"]
+    scores = [pair[0] for pair in pairs]
+    fairs = [pair[1] for pair in pairs]
+    rho = spearman(scores, fairs) if len(pairs) >= 3 else None
+    rho_a = spearman([p[0] for p in half_a], [p[1] for p in half_a]) if len(half_a) >= 3 else None
+    rho_b = spearman([p[0] for p in half_b], [p[1] for p in half_b]) if len(half_b) >= 3 else None
+    return {
+        "metric": "fair_cost_episode_pct",
+        "n_scored_closed": len(pairs),
+        "half_a_n": len(half_a),
+        "half_b_n": len(half_b),
+        "minimum_closed": MIN_CLOSED,
+        "minimum_per_half": MIN_PER_HALF,
+        "spearman_rho": rho,
+        "half_a_spearman_rho": rho_a,
+        "half_b_spearman_rho": rho_b,
+        "counts_as_evidence": bool(gate_met),
+        "claim_allowed": bool(gate_met),
+        "note": (
+            "Memo score vs fair-cost episode % (Spearman). Arm medians are the sealed readout; "
+            "correlation is companion only. No promotion claim until the closed-count gate is met."
+            if not gate_met
+            else "Gate met; companion Spearman on the scored closed pool (arms are primary evidence)."
+        ),
+    }
+
+
 def compare_outcomes(
     cards: list[dict[str, Any]],
     *,
@@ -1145,16 +1220,21 @@ def compare_outcomes(
     }
     if not readout["rule_in_force"]:
         readout["status"] = "rule_not_in_force"
+        rank_pairs = _rank_vs_fair_cost_pairs(cards)
+        readout["rank_vs_fair_cost"] = _rank_vs_fair_cost_block(rank_pairs, gate_met=False)
         return readout
     pool = [row for card in cards if (row := _pool_row(card)) is not None]
     readout["closed_in_window"] = len(pool)
     readout["half_a_closed"] = sum(1 for row in pool if row["half"] == "a")
     readout["half_b_closed"] = sum(1 for row in pool if row["half"] == "b")
-    if (
-        len(pool) < MIN_CLOSED
-        or readout["half_a_closed"] < MIN_PER_HALF
-        or readout["half_b_closed"] < MIN_PER_HALF
-    ):
+    rank_pairs = _rank_vs_fair_cost_pairs(cards)
+    gate_met = (
+        len(pool) >= MIN_CLOSED
+        and readout["half_a_closed"] >= MIN_PER_HALF
+        and readout["half_b_closed"] >= MIN_PER_HALF
+    )
+    readout["rank_vs_fair_cost"] = _rank_vs_fair_cost_block(rank_pairs, gate_met=gate_met)
+    if not gate_met:
         readout["status"] = "awaiting_closed_outcomes"
         return readout
 
@@ -1418,6 +1498,12 @@ def public_summary(store: dict[str, Any]) -> dict[str, Any]:
     counts = store.get("counts") if isinstance(store.get("counts"), dict) else {}
     cost = store.get("cost") if isinstance(store.get("cost"), dict) else {}
     readout = store.get("readout") if isinstance(store.get("readout"), dict) else {}
+    gaps = store.get("input_gaps") if isinstance(store.get("input_gaps"), dict) else {}
+    rank_block = (
+        readout.get("rank_vs_fair_cost")
+        if isinstance(readout.get("rank_vs_fair_cost"), dict)
+        else {}
+    )
     markets = store.get("markets") if isinstance(store.get("markets"), dict) else {}
     return {
         "instrument": store.get("instrument"),
@@ -1429,17 +1515,81 @@ def public_summary(store: dict[str, Any]) -> dict[str, Any]:
         "skipped_no_slot": counts.get("skipped_no_slot"),
         "gate_rejected": counts.get("gate_rejected"),
         "scored": counts.get("scored"),
+        "no_score": counts.get("no_score"),
         "signal_markets_without_buys": list(markets.get("signal_markets_without_buys") or []),
         "weekday_week_usd": cost.get("weekday_week_usd"),
         "over_budget": cost.get("over_budget"),
         "sampling": bool(cost.get("sampling")),
         "readout_status": readout.get("status"),
         "counts_as_evidence": readout.get("counts_as_evidence"),
+        "closed_in_window": readout.get("closed_in_window"),
+        "minimum_closed": readout.get("minimum_closed"),
+        "rank_vs_fair_cost_n": rank_block.get("n_scored_closed"),
+        "rank_vs_fair_cost_rho": rank_block.get("spearman_rho"),
+        "rank_claim_allowed": rank_block.get("claim_allowed"),
+        "no_score_by_reason": gaps.get("no_score_by_reason"),
         "observe_memo_spend_usd": (
             (store.get("memo_run") or {}).get("estimated_spend_usd")
             if isinstance(store.get("memo_run"), dict)
             else 0.0
         ),
+    }
+
+
+def readout_finding_summary(store: dict[str, Any]) -> str:
+    """Observe-lane readout row: sample sizes and explicit no-claim before the gate."""
+    readout = store.get("readout") if isinstance(store.get("readout"), dict) else {}
+    counts = store.get("counts") if isinstance(store.get("counts"), dict) else {}
+    rank_block = (
+        readout.get("rank_vs_fair_cost")
+        if isinstance(readout.get("rank_vs_fair_cost"), dict)
+        else {}
+    )
+    minimum = readout.get("minimum_closed") or MIN_CLOSED
+    per_half = readout.get("minimum_per_half") or MIN_PER_HALF
+    closed = readout.get("closed_in_window")
+    half_a = readout.get("half_a_closed")
+    half_b = readout.get("half_b_closed")
+    scored = counts.get("scored")
+    rho = rank_block.get("spearman_rho")
+    rho_bit = f"{rho:.3f}" if isinstance(rho, (int, float)) else "—"
+    gate = bool(readout.get("counts_as_evidence"))
+    comparison = readout.get("comparison") if isinstance(readout.get("comparison"), dict) else None
+    beat = (
+        comparison.get("beats_registered_and_random") if gate and comparison is not None else None
+    )
+    claim = (
+        f"Gate met ({closed} closed scored offered, halves {half_a}/{half_b}); "
+        f"arm readout counts_as_evidence=true"
+        + (f"; beats_registered_and_random={beat}." if beat is not None else ".")
+        if gate
+        else (
+            f"No promotion claim: pool {closed or 0}/{minimum} closed scored offered "
+            f"(half A {half_a or 0}/{per_half}, half B {half_b or 0}/{per_half}); "
+            f"scored candidates {scored}; rank-vs-fair-cost n="
+            f"{rank_block.get('n_scored_closed', 0)} rho={rho_bit} (companion only). "
+            f"influences_live=false."
+        )
+    )
+    return claim
+
+
+def build_readout_finding(store: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not store:
+        return None
+    readout = store.get("readout") if isinstance(store.get("readout"), dict) else {}
+    status = str(readout.get("status") or "unknown")
+    return {
+        "severity": "info",
+        "category": "research",
+        "title": TITLE_READOUT,
+        "summary": (
+            f"L694 memo-ranking readout status={status}; "
+            f"{readout_finding_summary(store)} "
+            f"Dashboard: Automation → Observe utilization · store {STORE_REL_PATH}."
+        ),
+        "auto_fixable": False,
+        "lane": "strategy_finding",
     }
 
 
@@ -1702,9 +1852,14 @@ def findings_from_store(
             "info",
             TITLE_GAPS,
             f"P1 cite rank on strategy-book candidates, top {top}. {rank_text}. "
+            f"Scored {summary.get('scored')}/{summary.get('candidates')}; "
+            f"no_score reasons {gaps.get('no_score_by_reason') or {}}. "
             "No ingest. Names outside this candidate set are not counted.",
         ),
     ]
+    readout_row = build_readout_finding(store)
+    if readout_row:
+        findings.append(readout_row)
     memo_run = store.get("memo_run") if isinstance(store.get("memo_run"), dict) else {}
     pass_status = str(memo_run.get("memo_pass_status") or "")
     if pass_status and pass_status != MEMO_PASS_COMPLETE:
