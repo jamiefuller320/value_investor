@@ -11704,6 +11704,43 @@ def test_fetch_filings_ir_allowlist_smi_unmeasured_builtins_eng_20261003_02(tmp_
     assert any("hy25e.pdf" in url for url in ro_urls)
 
 
+def test_fetch_filings_ir_allowlist_cfr_sw_empty_discovery_eng_20261227_05(tmp_path: Path):
+    """eng-20261227-05: smi CFR.SW unmeasured — richemont.com IR seeds when allowlist file is empty."""
+    allowlist_path = tmp_path / "ir.json"
+    allowlist_path.write_text(json.dumps({"urls": {}}), encoding="utf-8")
+
+    rows = fetch_filings_ir_allowlist("CFR.SW", path=allowlist_path)
+    assert len(rows) == 3
+    assert all(row["source"] == "ir_allowlist" for row in rows)
+    assert sum(1 for row in rows if row["period"] == "annual") >= 2
+    assert any(row["period"] == "interim" for row in rows)
+
+    urls = [row["url"] for row in rows]
+    assert any("richemont-fy26-annual-report.pdf" in url for url in urls)
+    assert any("richemont-fy27-interim-report-en.pdf" in url for url in urls)
+    assert any("richemont-fy26-annual-results-presentation-en.pdf" in url for url in urls)
+
+
+def test_merge_ir_allowlist_filings_bootstraps_empty_cfr_sw_index_eng_20261227_05(tmp_path: Path):
+    """eng-20261227-05: empty CFR.SW filings_index must gain IR rows for library smi gap-closure refetch."""
+    from value_investor.research.filings import merge_ir_allowlist_filings
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"filings": [], "summary": {"total": 0, "with_body": 0}}),
+        encoding="utf-8",
+    )
+
+    meta = merge_ir_allowlist_filings("CFR.SW", filings_dir)
+    assert meta["added"] >= 1
+    assert meta["total_allowlist"] >= 3
+
+    payload = json.loads((filings_dir / "filings_index.json").read_text(encoding="utf-8"))
+    assert int(payload["summary"]["total"]) >= 3
+    assert "ir_allowlist" in payload["sources_used"]
+
+
 def test_ir_allowlist_period_classifies_roche_hy25_slug():
     """eng-20261003-02: opaque Roche CDN half-year slug maps to interim."""
     assert (
