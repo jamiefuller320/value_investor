@@ -17,7 +17,6 @@ from value_investor.ops_finding_lanes import (
     apply_lane_to_finding,
     finalize_ops_findings,
     github_actions_job_should_fail,
-    legacy_infer_lane,
     resolve_lane,
     rollup_closes_short_findings,
 )
@@ -261,8 +260,7 @@ def test_committed_ops_status_warn_fail_match_classification_report() -> None:
         resolved = resolve_lane(title=title, category=category, severity=severity)
         if title in REPORT_WARN_FAIL_LANES:
             assert resolved == REPORT_WARN_FAIL_LANES[title], title
-        effective_lane = row.get("lane") or legacy_infer_lane(row)
-        assert effective_lane == resolved, title
+        assert row.get("lane") == resolved, title
 
 
 def test_stable_emitter_titles_registered_in_lane_registry() -> None:
