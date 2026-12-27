@@ -185,8 +185,10 @@ merges until a module is touched.
 python3 scripts/check_changed_python.py --base origin/main --head HEAD
 ```
 
-Engineering agent prompt asks for `ruff check --fix` and `ruff format` on edited Python
-files. `ci` tasks may edit `pyproject.toml` ruff config and the check script itself.
+Engineering agent, hunter-fix, conflict-resolve, and `ci-pr-autofix` call
+`scripts/agent_push_ruff.sh` before `git push`. Cloud agents should install
+`scripts/install_agent_git_hooks.sh` or run the same script manually. `ci` tasks may
+edit `pyproject.toml` ruff config and the check script itself.
 
 ### Local pre-commit (optional)
 
