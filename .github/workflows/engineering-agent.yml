@@ -291,6 +291,7 @@ jobs:
               exit 1
             fi
           else
+            bash scripts/agent_push_prep.sh --fetch
             set +e
             PUSH_OUTPUT=$(git push -u origin "$BRANCH" 2>&1)
             PUSH_RC=$?

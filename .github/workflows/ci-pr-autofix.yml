@@ -194,6 +194,7 @@ jobs:
             COMMIT_MSG="chore(ci): autofix on changed files"
           fi
           git commit -m "$COMMIT_MSG"
+          bash scripts/agent_push_prep.sh --fetch
 
           push_autofix() {
             git push origin "HEAD:${BRANCH}"

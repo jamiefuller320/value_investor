@@ -197,6 +197,10 @@ Indexing: those bulk paths are listed in [`.cursorindexingignore`](.cursorindexi
 
 Prefer a **new agent session** for a new major workstream after a long multi-topic chat (roughly 20–30 user turns), so context tax does not compound across unrelated PRs.
 
+## Git push (agents)
+
+Before every `git push`, run `bash scripts/agent_push_prep.sh --fetch` so the branch merges `origin/main` (bot JSON takes main on conflict; `ftse-defer rebase-ids` for deferred IDs) and stays current for CI.
+
 ## PR fix occasion log (required)
 
 When a human asks you to **fix failing PR checks** or a **blocked merge**, record the

@@ -222,6 +222,7 @@ jobs:
           fi
           FIX_KIND=$(python3 -c "import json; print(json.load(open('/tmp/hunter_fix_result.json')).get('fix_kind') or 'gate')")
           git commit -m "chore(hunter-fix): address hunter-merge-gate ${FIX_KIND}"
+          bash scripts/agent_push_prep.sh --fetch
           # The PR branch can move while hunter-fix runs. Rebase onto its tip.
           # A conflict skips the push instead of failing the job on non-fast-forward.
           push_result="$(bash scripts/push_branch_rebase.sh "$BRANCH")"
