@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-27T01:46:29.074290+00:00",
+  "compiled_at": "2026-12-27T02:46:52.342969+00:00",
   "run_at": null,
-  "task_count": 424,
+  "task_count": 425,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7844,6 +7844,42 @@
       "cancelled_reason": "Owner superseded: library-ingest-sprint-2 success runs 51920473001, 51939798867 (26 Dec 2026) post-#1738; transient checkout failure 50365087816.",
       "cancelled_policy": "superseded_owner",
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
+    },
+    {
+      "id": "eng-20261227-04",
+      "area": "ingest",
+      "title": "Finding family 5bc8b3ea9d39a874: IR allowlist source probe failed",
+      "summary": "data defect for IR allowlist source probe failed. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "5bc8b3ea9d39a874",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261226-07",
@@ -26880,7 +26916,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-26T08:00:27.402052+00:00",
+    "evaluated_at": "2026-12-27T02:44:22.083932+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -26944,7 +26980,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-27T01:18:22.821526+00:00",
+    "evaluated_at": "2026-12-27T02:39:17.593933+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -26957,7 +26993,7 @@
     "last_sent_at": "2026-12-26T14:29:31.046816+00:00",
     "cooldown_hours": 12.0
   },
-  "generated_at": "2026-12-27T01:46:29.074290+00:00",
+  "generated_at": "2026-12-27T02:46:52.342969+00:00",
   "data_self_heal_compiled": true,
   "micro_compile_source": "ingest_gap_closure",
   "source_gap_closure_run_id": "igc-20261126-04",

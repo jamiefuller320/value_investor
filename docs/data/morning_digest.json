@@ -1,19 +1,66 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2026-12-26T18:22:16.947762Z",
-  "local_date": "2026-12-26",
+  "generated_at": "2026-12-27T02:46:52.412706Z",
+  "local_date": "2026-12-27",
   "timezone": "Europe/London",
   "window_start_utc": "2026-12-26T18:00:00Z",
-  "headline": "0 failed GHA run(s); 6 open ops_warning warn/fail; 1 eng task(s) open/parked/pr_open",
+  "headline": "3 failed GHA run(s); 6 open ops_warning warn/fail; 2 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
-      "runs_in_window": 13,
-      "scheduled_runs": 4,
-      "failure_runs": 0,
-      "failures_by_lane": {},
-      "failures_by_suggested_tier": {},
-      "failures": []
+      "runs_in_window": 165,
+      "scheduled_runs": 21,
+      "failure_runs": 3,
+      "failures_by_lane": {
+        "data": 3
+      },
+      "failures_by_suggested_tier": {
+        "T3": 3
+      },
+      "failures": [
+        {
+          "run_id": 52027380259,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52027380259",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
+          "event": "workflow_dispatch",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-26T23:50:08Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 52022332819,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52022332819",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
+          "event": "workflow_dispatch",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-26T23:05:12Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 52005684256,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52005684256",
+          "workflow_file": "ingest-loop.yml",
+          "workflow_name": "FTSE Ingest Loop",
+          "event": "workflow_dispatch",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-26T20:40:41Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        }
+      ]
     },
     "ops_warns": {
       "open_count": 6,
@@ -21,6 +68,12 @@
         {
           "severity": "warn",
           "title": "Source hosts blocking cloud fetches",
+          "category": "ingest",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "IR allowlist source probe failed",
           "category": "ingest",
           "lane": "ops_warning"
         },
@@ -44,12 +97,6 @@
         },
         {
           "severity": "warn",
-          "title": "Recent workflow failure: Universe filing archive pack",
-          "category": "workflows",
-          "lane": "ops_warning"
-        },
-        {
-          "severity": "warn",
           "title": "Parked engineering tasks need manual review",
           "category": "engineering",
           "lane": "ops_warning"
@@ -57,28 +104,36 @@
       ]
     },
     "engineering_queue": {
-      "open_count": 1,
+      "open_count": 2,
       "head": [
         {
           "id": "eng-20261226-02",
           "status": "parked",
           "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml"
+        },
+        {
+          "id": "eng-20261227-04",
+          "status": "open",
+          "title": "Finding family 5bc8b3ea9d39a874: IR allowlist source probe failed"
         }
       ]
     },
     "hub_escalations": {
-      "local_date": "2026-12-26",
+      "local_date": "2026-12-27",
       "failure_kinds": [
         "finding_family:86d6f952f350e2c5",
         "finding_family:33bbf47ce71b0368",
         "finding_family:3b8f4418aa90d631",
-        "finding_family:270028474ac22aae",
         "finding_family:eeee48b8d9c08879"
       ]
     },
     "self_heal": {
-      "open_entries": 383
+      "open_entries": 380
     }
   },
-  "owner_decisions_pending": []
+  "owner_decisions_pending": [
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch."
+  ]
 }
