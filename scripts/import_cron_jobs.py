@@ -78,11 +78,29 @@ KNOWN_JOB_IDS, KNOWN_LEGACY_JOB_IDS, LEGACY_ALL_DISABLED, PENDING_JOB_ID_KEYS = 
 
 
 def _load_committed_payload_hashes() -> dict[str, str]:
+    """SHA-256 of last payload successfully applied to cron-job.org (not current specs)."""
     if not _IMPORT_STATE_JSON.is_file():
         return {}
     data = json.loads(_IMPORT_STATE_JSON.read_text(encoding="utf-8"))
     raw = data.get("payload_sha256") or {}
     return {str(k): str(v) for k, v in raw.items()}
+
+
+def _write_committed_payload_hashes(hashes: dict[str, str]) -> bool:
+    """Persist last-applied fingerprints; True when the file changed."""
+    state = {
+        "schema_version": 2,
+        "pat_fingerprint_mode": "placeholder",
+        "payload_sha256": dict(sorted(hashes.items())),
+    }
+    text = json.dumps(state, indent=2) + "\n"
+    if _IMPORT_STATE_JSON.is_file():
+        existing = _IMPORT_STATE_JSON.read_text(encoding="utf-8")
+        if existing == text:
+            return False
+    _IMPORT_STATE_JSON.parent.mkdir(parents=True, exist_ok=True)
+    _IMPORT_STATE_JSON.write_text(text, encoding="utf-8")
+    return True
 
 
 @dataclass(frozen=True)
@@ -905,8 +923,9 @@ def import_job(
             "enabled": bool(payload["job"]["enabled"]),
         }
 
-    placeholder_hash = hashes.get(spec.key)
-    if placeholder_hash and placeholder_hash == _committed_fingerprint_placeholder(spec):
+    last_applied_hash = hashes.get(spec.key)
+    intended_hash = _committed_fingerprint_placeholder(spec)
+    if last_applied_hash and last_applied_hash == intended_hash:
         return {
             "action": "skipped",
             "title": spec.title,
@@ -926,6 +945,7 @@ def import_job(
             "title": spec.title,
             "jobId": current["jobId"],
             "enabled": bool(payload["job"]["enabled"]),
+            "applied_payload_sha256": intended_hash,
         }
 
     created = _cronjob_request("PUT", "/jobs", api_key=api_key, payload=payload)
@@ -937,6 +957,7 @@ def import_job(
         "title": spec.title,
         "jobId": job_id,
         "enabled": bool(payload["job"]["enabled"]),
+        "applied_payload_sha256": intended_hash,
     }
 
 
@@ -1102,6 +1123,21 @@ def main(argv: list[str] | None = None) -> int:
     except CronJobRateLimitedError as exc:
         print(str(exc), file=sys.stderr)
         return EXIT_RATE_LIMITED
+
+    if selected and not args.dry_run:
+        state_dirty = False
+        for spec, row in zip(selected, results, strict=True):
+            applied = row.get("applied_payload_sha256")
+            if applied:
+                if committed_hashes.get(spec.key) != applied:
+                    committed_hashes[spec.key] = applied
+                    state_dirty = True
+        if state_dirty and _write_committed_payload_hashes(committed_hashes):
+            try:
+                label = str(_IMPORT_STATE_JSON.relative_to(_REPO_ROOT))
+            except ValueError:
+                label = str(_IMPORT_STATE_JSON)
+            print(f"Updated last-applied fingerprints in {label}", file=sys.stderr)
 
     if args.dry_run:
         print(json.dumps(results, indent=2))

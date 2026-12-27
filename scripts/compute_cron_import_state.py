@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
-"""Regenerate docs/ops/cron_job_import_state.json payload fingerprints.
+"""Inspect cron import payload fingerprints (debug / tests only).
 
-Uses a stable PAT placeholder so committed hashes do not rotate when secrets
-change. Run after schedule or dispatch-body edits to import_cron_jobs.py specs:
+Committed last-applied hashes live in docs/ops/cron_job_import_state.json and are
+written only by import-ingest-crons after a successful PATCH/PUT — not by hand.
 
-  python3 scripts/compute_cron_import_state.py --write
+  python3 scripts/compute_cron_import_state.py --json
+  python3 scripts/compute_cron_import_state.py --key dashboard-bridge
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import importlib.util
 import json
 import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-STATE_PATH = REPO_ROOT / "docs/ops/cron_job_import_state.json"
 _PLACEHOLDER_PAT = "__WORKFLOW_DISPATCH_PAT_PLACEHOLDER__"
 
 
@@ -33,48 +32,47 @@ def _load_import_module():
 
 
 def payload_fingerprint(spec, mod) -> str:
-    payload = mod._build_job_payload(spec, _PLACEHOLDER_PAT)["job"]
-    canonical = {
-        "title": payload["title"],
-        "url": payload["url"],
-        "enabled": payload["enabled"],
-        "requestMethod": payload["requestMethod"],
-        "saveResponses": payload["saveResponses"],
-        "schedule": payload["schedule"],
-        "dispatch_body": json.loads(payload["extendedData"]["body"]),
-    }
-    blob = json.dumps(canonical, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+    return mod._committed_fingerprint_placeholder(spec)
 
 
-def build_state(mod) -> dict[str, object]:
-    return {
-        "schema_version": 1,
-        "pat_fingerprint_mode": "placeholder",
-        "payload_sha256": {
-            spec.key: payload_fingerprint(spec, mod) for spec in mod._job_specs()
-        },
-    }
+def intended_hashes(mod) -> dict[str, str]:
+    return {spec.key: payload_fingerprint(spec, mod) for spec in mod._job_specs()}
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compute cron import payload fingerprints")
+    parser = argparse.ArgumentParser(
+        description="Print intended import payload fingerprints (does not update committed state)"
+    )
+    parser.add_argument("--key", help="Single spec key to print")
+    parser.add_argument("--json", action="store_true", help="Print JSON map to stdout")
     parser.add_argument(
         "--write",
         action="store_true",
-        help=f"Write {STATE_PATH.relative_to(REPO_ROOT)}",
+        help=argparse.SUPPRESS,
     )
-    parser.add_argument("--json", action="store_true", help="Print JSON to stdout")
     args = parser.parse_args(argv)
 
-    mod = _load_import_module()
-    state = build_state(mod)
-    text = json.dumps(state, indent=2) + "\n"
     if args.write:
-        STATE_PATH.write_text(text, encoding="utf-8")
-        print(f"Wrote {STATE_PATH}", file=sys.stderr)
-    if args.json or not args.write:
-        print(text, end="")
+        print(
+            "Refusing --write: docs/ops/cron_job_import_state.json is updated only by "
+            "import-ingest-crons after a successful cron-job.org PATCH/PUT.",
+            file=sys.stderr,
+        )
+        return 2
+
+    mod = _load_import_module()
+    hashes = intended_hashes(mod)
+    if args.key:
+        if args.key not in hashes:
+            print(f"Unknown key: {args.key}", file=sys.stderr)
+            return 1
+        print(hashes[args.key])
+        return 0
+    if args.json:
+        print(json.dumps(hashes, indent=2, sort_keys=True))
+        return 0
+    for key in sorted(hashes):
+        print(f"{key}\t{hashes[key]}")
     return 0
 
 

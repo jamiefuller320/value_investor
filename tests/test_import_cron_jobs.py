@@ -685,6 +685,60 @@ def test_cron_job_org_job_ids_cover_all_import_specs():
     assert not uncovered, f"spec keys missing from job_ids and pending_keys: {uncovered}"
 
 
+def test_import_patches_when_stale_last_applied_fingerprint(monkeypatch):
+    mod = _load_import_cron_jobs_module("import_cron_jobs_stale_fp_test")
+    specs = {s.key: s for s in mod._job_specs()}
+    spec = specs["dashboard-bridge"]
+    stale = "0" * 64
+    assert stale != mod._committed_fingerprint_placeholder(spec)
+    monkeypatch.setattr(mod, "_load_committed_payload_hashes", lambda: {spec.key: stale})
+
+    patched: list[str] = []
+
+    def fake_request(method, path, *, api_key, payload=None):  # noqa: ARG001
+        patched.append(f"{method} {path}")
+        return {}
+
+    monkeypatch.setattr(mod, "_cronjob_request", fake_request)
+    existing = mod._seed_known_jobs([spec])
+    result = mod.import_job(
+        spec,
+        api_key="k",
+        gh_pat="github_pat_test",
+        existing_by_title=existing,
+    )
+    assert result["action"] == "updated"
+    assert patched == ["PATCH /jobs/8513740"]
+    assert result["applied_payload_sha256"] == mod._committed_fingerprint_placeholder(spec)
+
+
+def test_main_writes_last_applied_state_after_successful_patch(monkeypatch, tmp_path):
+    mod = _load_import_cron_jobs_module("import_cron_jobs_state_write_test")
+    state_path = tmp_path / "cron_job_import_state.json"
+    state_path.write_text(
+        '{"schema_version":2,"pat_fingerprint_mode":"placeholder","payload_sha256":{}}\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(mod, "_IMPORT_STATE_JSON", state_path)
+    monkeypatch.setenv("CRONJOB_API_KEY", "cron-key")
+    monkeypatch.setenv("WORKFLOW_DISPATCH_PAT", "github_pat_test")
+
+    def fake_request(method, path, *, api_key, payload=None):  # noqa: ARG001
+        assert method == "PATCH"
+        return {}
+
+    monkeypatch.setattr(mod, "_cronjob_request", fake_request)
+    monkeypatch.setattr(mod, "_list_jobs", lambda api_key: [])  # noqa: ARG001
+
+    specs = {s.key: s for s in mod._job_specs()}
+    spec = specs["dashboard-bridge"]
+    expected = mod._committed_fingerprint_placeholder(spec)
+    rc = mod.main(["--job", "dashboard-bridge"])
+    assert rc == 0
+    data = json.loads(state_path.read_text(encoding="utf-8"))
+    assert data["payload_sha256"]["dashboard-bridge"] == expected
+
+
 def test_import_skips_patch_when_committed_fingerprint_matches(monkeypatch):
     mod = _load_import_cron_jobs_module("import_cron_jobs_skip_fp_test")
     specs = {s.key: s for s in mod._job_specs()}

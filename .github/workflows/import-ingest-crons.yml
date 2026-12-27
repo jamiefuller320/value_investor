@@ -15,7 +15,6 @@ on:
     paths:
       - "scripts/import_cron_jobs.py"
       - "docs/ops/cron_job_org_job_ids.json"
-      - "docs/ops/cron_job_import_state.json"
       - "src/value_investor/workflow_dispatch_coalesce.py"
       - ".github/workflows/serial-workflow-coalesce-dispatch.yml"
       - ".github/workflows/ingest-loop.yml"
@@ -42,7 +41,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 concurrency:
@@ -55,7 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           sparse-checkout: |
             /*
             !/docs/data/library/
@@ -132,3 +131,17 @@ jobs:
             exit 3
           fi
           exit "$rc"
+
+      - name: Commit last-applied import fingerprints
+        if: success()
+        env:
+          CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
+          WORKFLOW_DISPATCH_PAT: ${{ secrets.WORKFLOW_DISPATCH_PAT }}
+          GHA_COMMIT_OWNED: docs/ops/cron_job_import_state.json
+          COMMIT_MESSAGE: "chore: cron import last-applied fingerprints [skip ci]"
+        run: |
+          set -euo pipefail
+          if [ -z "${CRONJOB_API_KEY:-}" ] || [ -z "${WORKFLOW_DISPATCH_PAT:-}" ]; then
+            exit 0
+          fi
+          bash scripts/gha_commit_cron_import_state.sh
