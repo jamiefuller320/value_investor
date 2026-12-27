@@ -1924,9 +1924,7 @@ def _slot_task_title(active: dict[str, Any]) -> str:
     return _norm_title(active.get("task_title"))
 
 
-def _task_row_belongs_to_slot(
-    active: dict[str, Any], task_row: dict[str, Any] | None
-) -> bool:
+def _task_row_belongs_to_slot(active: dict[str, Any], task_row: dict[str, Any] | None) -> bool:
     if task_row is None:
         return False
     if str(task_row.get("source") or "") == TASK_SOURCE:
@@ -1966,7 +1964,9 @@ def _slot_in_flight(active: dict[str, Any], task_rows: list[dict[str, Any]]) -> 
     return status in _OPEN_STATUSES
 
 
-def _in_flight_slot_count(active_slots: list[dict[str, Any]], task_rows: list[dict[str, Any]]) -> int:
+def _in_flight_slot_count(
+    active_slots: list[dict[str, Any]], task_rows: list[dict[str, Any]]
+) -> int:
     return sum(1 for slot in active_slots if _slot_in_flight(slot, task_rows))
 
 
@@ -1984,7 +1984,9 @@ def _advance_improvement_slot(
     status = str((task_row or {}).get("status") or ("missing" if task_row is None else "open"))
     target_id = str(active.get("target_id") or "")
     if task_row is None:
-        active = {key: value for key, value in active.items() if key not in {"closed_on", "closed_status"}}
+        active = {
+            key: value for key, value in active.items() if key not in {"closed_on", "closed_status"}
+        }
         round_no = int(active.get("round") or 1)
         return (
             None,

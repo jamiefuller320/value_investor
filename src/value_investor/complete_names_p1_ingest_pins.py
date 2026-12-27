@@ -92,9 +92,7 @@ def list_p1_ingest_pin_tickers(
         return []
     seen: set[str] = set()
     tickers: list[str] = []
-    for row in list_p1_ingest_pin_rows(
-        payload, market_id=market_id, max_p1_tier=max_p1_tier
-    ):
+    for row in list_p1_ingest_pin_rows(payload, market_id=market_id, max_p1_tier=max_p1_tier):
         token = str(row["ticker"])
         if token not in seen:
             seen.add(token)
@@ -146,7 +144,8 @@ def check_complete_names_p1_ingest_pins(
     ]
     if head:
         summary_bits.append(
-            "head: " + ", ".join(f"{r['market']}:{r['ticker']} ({'+'.join(r['gaps'])})" for r in head)
+            "head: "
+            + ", ".join(f"{r['market']}:{r['ticker']} ({'+'.join(r['gaps'])})" for r in head)
         )
     return {
         "title": FINDING_TITLE,
