@@ -606,6 +606,7 @@ def rank_input_gaps(cards: list[dict[str, Any]]) -> dict[str, Any]:
     blocked: Counter[str] = Counter()
     unstructured = 0
     no_score_reasons: Counter[str] = Counter()
+    bind_gap_counts: Counter[tuple[str, str]] = Counter()
     scored = 0
     by_disposition: Counter[str] = Counter()
     scored_by_disposition: Counter[str] = Counter()
@@ -619,8 +620,11 @@ def rank_input_gaps(cards: list[dict[str, Any]]) -> dict[str, Any]:
         reason = str(card.get("no_score_reason") or "unknown")
         no_score_reasons[reason] += 1
         gaps = [source for source in (card.get("gaps") or []) if source in P1_SOURCES]
+        gap_detail = card.get("gap_detail") if isinstance(card.get("gap_detail"), dict) else {}
         for source in gaps:
             blocked[source] += 1
+            kind = str(gap_detail.get(source) or "missing")
+            bind_gap_counts[(source, kind)] += 1
         if len(gaps) == 1:
             sole[gaps[0]] += 1
         if card.get("no_score_reason") == "unstructured_memo" and not gaps:
@@ -643,6 +647,10 @@ def rank_input_gaps(cards: list[dict[str, Any]]) -> dict[str, Any]:
         "scored": scored,
         "no_score": len(cards) - scored,
         "no_score_by_reason": dict(sorted(no_score_reasons.items())),
+        "bind_gap_counts": [
+            {"source": source, "kind": kind, "count": int(bind_gap_counts[(source, kind)])}
+            for source, kind in sorted(bind_gap_counts)
+        ],
         "by_disposition": {
             disposition: {
                 "candidates": int(by_disposition[disposition]),

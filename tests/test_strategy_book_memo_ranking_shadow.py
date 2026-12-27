@@ -223,6 +223,9 @@ def test_input_gaps_count_no_score_reasons_and_dispositions() -> None:
     assert ranked["no_score"] == 2
     assert ranked["no_score_by_reason"]["missing_evidence"] == 2
     assert ranked["by_disposition"]["filled"]["scored"] == 1
+    binds = {(row["source"], row["kind"]): row["count"] for row in ranked["bind_gap_counts"]}
+    assert binds[("overlay_bound", "missing")] == 1
+    assert binds[("key_filing_bodies", "missing")] == 1
 
 
 def test_rank_vs_fair_cost_reports_rho_without_claim_before_gate() -> None:
