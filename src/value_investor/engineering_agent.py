@@ -71,7 +71,7 @@ Implement ONLY that one task. Rules:
 3. Keep the diff minimal and focused — no drive-by refactors.
 4. Add or update tests that prove the behaviour described in `acceptance_criteria`.
 5. Run the most relevant pytest subset before finishing (e.g. tests covering changed modules).
-6. Before `git push`, run `bash scripts/agent_push_ruff.sh --fetch` (or rely on `scripts/install_agent_git_hooks.sh`) so scoped CI ruff passes on changed `src/` / `tests/` Python.
+6. Before `git push`, run `bash scripts/agent_push_prep.sh --fetch` (merge `origin/main`, bot data takes main on conflict, deferred IDs rebased, scoped ruff).
 7. Do NOT merge branches, open pull requests, or change GitHub workflows unless the task explicitly requires it.
 8. Do NOT change paper-fund, simulator, or live signal thresholds unless the task explicitly requires it.
 9. When `auto_merge` is true on the task, keep the diff minimal and within `allowed_paths` so CI and the path guard can merge automatically.

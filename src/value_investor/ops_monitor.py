@@ -5618,6 +5618,25 @@ def check_agent_push_ruff_guard() -> list[OpsFinding]:
     return out
 
 
+def check_agent_push_merge_main_guard() -> list[OpsFinding]:
+    """Warn-only when agent push workflows bypass merge-main before push."""
+    from value_investor.agent_push_merge_main import FINDING_TITLE
+    from value_investor.agent_push_merge_main import check_agent_push_merge_main_guard as scan
+
+    out: list[OpsFinding] = []
+    for row in scan():
+        out.append(
+            OpsFinding(
+                severity=str(row.get("severity") or "warn"),
+                category=str(row.get("category") or "ops"),
+                title=str(row.get("title") or FINDING_TITLE),
+                summary=str(row.get("summary") or ""),
+                auto_fixable=False,
+            )
+        )
+    return out
+
+
 def check_memo_rememo_backlog() -> list[OpsFinding]:
     """Flag when body-lag rememo backlog exceeds in-week maintenance capacity."""
     from value_investor.research.weekday_rememo import assess_rememo_backlog
@@ -7524,6 +7543,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_ui_state_reconciliation))
     findings.extend(_guarded_check(check_gha_failure_triage))
     findings.extend(_guarded_check(check_agent_push_ruff_guard))
+    findings.extend(_guarded_check(check_agent_push_merge_main_guard))
     findings.extend(_guarded_check(check_overnight_auto_review))
     findings.extend(_guarded_check(check_data_self_heal))
     findings.extend(_guarded_check(check_workflow_dispatch_queue))

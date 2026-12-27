@@ -291,7 +291,7 @@ jobs:
               exit 1
             fi
           else
-            AGENT_PUSH_AUTO_COMMIT_RUFF=1 bash scripts/agent_push_ruff.sh --fetch
+            bash scripts/agent_push_prep.sh --fetch
             set +e
             PUSH_OUTPUT=$(git push -u origin "$BRANCH" 2>&1)
             PUSH_RC=$?
