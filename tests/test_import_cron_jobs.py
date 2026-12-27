@@ -671,11 +671,7 @@ def test_cron_job_org_job_ids_cover_import_workflow_jobs():
 
     wf = Path(".github/workflows/import-ingest-crons.yml").read_text(encoding="utf-8")
     keys = re.findall(r"--job\s+(\S+)", wf)
-    missing = [
-        k
-        for k in keys
-        if k not in mod.KNOWN_JOB_IDS and k not in mod.PENDING_JOB_ID_KEYS
-    ]
+    missing = [k for k in keys if k not in mod.KNOWN_JOB_IDS and k not in mod.PENDING_JOB_ID_KEYS]
     assert not missing, f"missing committed jobIds for import workflow keys: {missing}"
 
 
@@ -684,9 +680,7 @@ def test_cron_job_org_job_ids_cover_all_import_specs():
 
     specs = [s.key for s in mod._job_specs()]
     uncovered = [
-        k
-        for k in specs
-        if k not in mod.KNOWN_JOB_IDS and k not in mod.PENDING_JOB_ID_KEYS
+        k for k in specs if k not in mod.KNOWN_JOB_IDS and k not in mod.PENDING_JOB_ID_KEYS
     ]
     assert not uncovered, f"spec keys missing from job_ids and pending_keys: {uncovered}"
 
