@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import logging
 import re
 from dataclasses import dataclass, field, replace
@@ -15,10 +16,7 @@ from value_investor.research.agent import (
     run_gap_fill_research_agent,
 )
 from value_investor.research.document import ResearchDocument
-from value_investor.research.gap_fill_sources import (
-    execute_planned_alternate_sources,
-    prepare_gap_fill_source_pack,
-)
+from value_investor.research.gap_fill_sources import execute_planned_alternate_sources
 from value_investor.research.ingest import ingest_research_sources
 from value_investor.research.source_quality import attach_memo_quality
 from value_investor.research.store import ResearchStore
@@ -31,6 +29,12 @@ from value_investor.research.verdict import effective_screen_signal
 from value_investor.summary import CompanyReport
 
 logger = logging.getLogger(__name__)
+
+
+def _active_gap_fill_sources():
+    """Return the live ``gap_fill_sources`` module (hook installs replace ``prepare`` on reload)."""
+    return importlib.import_module("value_investor.research.gap_fill_sources")
+
 
 DEFAULT_GAP_FILL_CAP = 3
 DEFAULT_GAP_FILL_ATTEMPTS = 3
@@ -502,7 +506,7 @@ def run_red_flag_gap_fill(
                 market=market,
                 deepen_history=True,
             )
-            source_pack = prepare_gap_fill_source_pack(
+            source_pack = _active_gap_fill_sources().prepare_gap_fill_source_pack(
                 ticker=target.ticker,
                 company_name=target.name,
                 sources_dir=sources_dir,
@@ -651,3 +655,10 @@ def run_red_flag_gap_fill(
         )
 
     return summary
+
+
+def __getattr__(name: str) -> Any:
+    """Re-export hook-wrapped ``prepare_gap_fill_source_pack`` from ``gap_fill_sources``."""
+    if name == "prepare_gap_fill_source_pack":
+        return _active_gap_fill_sources().prepare_gap_fill_source_pack
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
