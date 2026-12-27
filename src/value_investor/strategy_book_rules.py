@@ -204,7 +204,8 @@ MARKET_BOARD_MIN_MATURE = 10
 # Section 8. Interim paired read. Not the thickness gate.
 INTERIM_WEEKS = 26
 
-# Section 8. Bench. Up to four columns. 2.5 standard errors, 48 counted mature
+# Section 8. Bench. Up to five columns (owner, 2026-12-27 version review). 2.5
+# standard errors, 48 counted mature
 # episodes, both halves. Provenance-missing episodes are excluded.
 BENCH_SLOTS = 5
 BENCH_STANDARD_ERRORS = 2.5

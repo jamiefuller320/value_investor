@@ -17,6 +17,7 @@ import argparse
 import bisect
 import hashlib
 import json
+import logging
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -43,9 +44,11 @@ SKIP_STALE_FIFTH = 0.2
 STALE_MIN_PRIOR = 5
 
 LEARNING_QUESTION = (
-    "When the 20-slot book is full, do fills ordered by screen quality and a "
-    "weeks_at_signal staleness skip beat (fill_session, ticker) on matched excess "
-    "at 48+ mature episodes?"
+    "Among primary episodes the book actually filled, does counterfactual slot order "
+    "(skip the bottom fifth by weeks_at_signal among prior signals, then rank by "
+    "composite_score within each fill day) identify a kept subset with higher "
+    "matched excess at 48+ mature episodes than the full primary set? Names the "
+    "primary skipped for lack of a slot are not opened and cannot be credited here."
 )
 
 SEAL_RULE = (
@@ -69,6 +72,8 @@ TITLE_REFRESHED = "Strategy book slot-ranking bench refreshed"
 TITLE_MISSING = "Strategy book slot-ranking bench missing"
 TITLE_STALE = "Strategy book slot-ranking bench stale"
 TITLE_UNREADABLE = "Strategy book slot-ranking bench unreadable"
+
+logger = logging.getLogger(__name__)
 
 
 def rule_sha256() -> str:
@@ -235,6 +240,30 @@ def refresh_store(
     return summary
 
 
+def record_refresh_failure(
+    *,
+    repo_root: Path | None = None,
+    generated_at: datetime | None = None,
+    error: str,
+    apply: bool = False,
+) -> None:
+    """Persist a failed refresh so ops-monitor can emit TITLE_UNREADABLE."""
+    moment = generated_at or datetime.now(UTC)
+    paths = repo_paths(repo_root)
+    payload = {
+        "registration_id": REGISTRATION_ID,
+        "instrument": "strategy_book_slot_ranking_bench",
+        "column": COLUMN,
+        "generated_at": moment.isoformat(),
+        "refresh_error": error,
+    }
+    if not apply:
+        return
+    dest = paths.data / STORE_NAME
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    write_json(dest, payload, compact=False)
+
+
 def load_store(repo_root: Path | None = None) -> tuple[dict[str, Any] | None, str | None]:
     path = repo_paths(repo_root).data / STORE_NAME
     if not path.is_file():
@@ -269,6 +298,15 @@ def findings_from_store(
 
     if unreadable:
         return [_finding("warn", TITLE_UNREADABLE, unreadable)]
+    refresh_error = str(store.get("refresh_error") or "").strip() if store else ""
+    if refresh_error:
+        return [
+            _finding(
+                "warn",
+                TITLE_UNREADABLE,
+                f"Slot-ranking bench refresh failed: {refresh_error}",
+            )
+        ]
     if not store:
         return [
             _finding(

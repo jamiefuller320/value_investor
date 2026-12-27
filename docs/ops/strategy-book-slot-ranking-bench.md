@@ -13,7 +13,9 @@ Frozen seal text and learning question: [bench-slot-ranking review](strategy-boo
 | `docs/data/strategy_book_observe.json` | Primary episodes carry `bench.skip_stale_rank_composite`; bench board includes the column |
 | `docs/data/strategy_book_slot_ranking_bench.json` | Instrument summary (kept share, promotion row, stake, metric) |
 
-Fair-cost episode % uses the registration **fixed stake** (100 local units). Prior primary marks are not relabelled.
+Fair-cost episode % uses the registration **fixed stake** (100 local units). Prior primary marks are not relabelled. The column only marks **filled** primary episodes; slot-skipped candidates are out of scope (see the [seal review](strategy-book-bench-slot-ranking-review.md)).
+
+A failed instrument refresh after the forward walk is logged on forward status `errors` and written as `refresh_error` on this store; ops-monitor reports **unreadable** without failing the walk.
 
 ## CLI
 

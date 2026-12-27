@@ -11,8 +11,10 @@ from value_investor.strategy_book_rules import BENCH_COLUMNS, REVIEW_BENCH
 from value_investor.strategy_book_slot_ranking_bench import (
     COLUMN,
     SEAL_RULE,
+    TITLE_UNREADABLE,
     apply_bench_flags,
     challenger_order_key,
+    findings_from_store,
     kept_primary_ids,
     rule_sha256,
     stale_dropped_ids,
@@ -126,6 +128,15 @@ def test_apply_bench_flags_sets_column_on_primary_rows() -> None:
     ]
     apply_bench_flags(episodes)
     assert episodes[0]["bench"][COLUMN] is True
+
+
+def test_refresh_error_surfaces_as_unreadable() -> None:
+    rows = findings_from_store(
+        {"generated_at": "2026-12-27T22:00:00+00:00", "refresh_error": "boom"}
+    )
+    assert len(rows) == 1
+    assert rows[0]["title"] == TITLE_UNREADABLE
+    assert "boom" in rows[0]["summary"]
 
 
 def test_seal_matches_registration_json() -> None:
