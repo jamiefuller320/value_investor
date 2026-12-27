@@ -1721,7 +1721,9 @@ def _execute_ingest_improvement_pass(
     )
     try:
         from value_investor.research.ingest import (
+            overlay_cohesion_ci_violations,
             reconcile_committed_research_publish,
+            research_overlay_cohesion_metrics,
             research_publish_triangle_metrics,
         )
 
@@ -1745,6 +1747,10 @@ def _execute_ingest_improvement_pass(
         summary.research_publish_triangle = research_publish_triangle_metrics(
             data_dir=publish_data_dir,
         )
+        overlay_after = research_overlay_cohesion_metrics(data_dir=publish_data_dir)
+        cohesion_issues = overlay_cohesion_ci_violations(overlay_after)
+        if cohesion_issues:
+            summary.errors.extend(cohesion_issues)
     except Exception as exc:  # noqa: BLE001
         logger.warning("Research publish reconcile skipped: %s", exc)
     write_json(

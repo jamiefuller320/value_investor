@@ -393,14 +393,22 @@ def test_research_overlay_cohesion_wires_in_universe_committed_verdicts_in_repo(
     """CI: every in-universe committed verdict must bind to latest.json reports[] (eng-20261028-04)."""
     from pathlib import Path
 
-    from value_investor.research.ingest import research_overlay_cohesion_metrics
+    from value_investor.research.ingest import (
+        overlay_cohesion_ci_violations,
+        research_overlay_cohesion_metrics,
+    )
 
     metrics = research_overlay_cohesion_metrics(data_dir=Path("docs/data"))
     assert metrics["wired_missing_committed_verdicts_in_universe"] == 0
     assert metrics["report_verdict_drift_in_universe"] == []
     assert metrics["buy_tier_unwired_with_committed_verdict"] == []
+    assert metrics["strong_buy_unwired_with_committed_verdict"] == []
+    assert metrics["wired_missing_committed_verdicts_apply_layer"] == 0
+    assert metrics["wired_missing_committed_verdicts_unreconciled"] == []
+    assert overlay_cohesion_ci_violations(metrics) == []
     assert metrics["cohesive"] is True
-    assert metrics["buy_tier_wired_count"] <= metrics["buy_tier_count"]
+    assert metrics["buy_tier_wired_count"] == metrics["buy_tier_count"]
+    assert metrics["strong_buy_wired_count"] == metrics["strong_buy_count"]
 
 
 @pytest.mark.committed_data
@@ -923,6 +931,81 @@ def test_research_overlay_cohesion_apply_layer_wired_missing_reconciled_in_repo(
     assert metrics["wired_missing_committed_verdicts_apply_layer"] == 0
     assert set(metrics["committed_overlay_index_reconciled"]) >= {"PINE.L", "VTY.L"}
     assert metrics["wired_missing_committed_verdicts_on_reports"] == 2
+    trace = {row["ticker"]: row for row in metrics["committed_overlay_publish_trace"]}
+    assert trace["PINE.L"]["publish_path"] == "research_index_overlay"
+    assert trace["PINE.L"]["apply_layer_reconciled"] is True
+    assert trace["VTY.L"]["publish_path"] == "research_index_overlay"
+    assert trace["VTY.L"]["apply_layer_reconciled"] is True
+
+
+@pytest.mark.committed_data
+def test_eng_20261227_02_overlay_cohesion_ci_violations_clean_in_repo():
+    """eng-20261227-02: buy-tier / strong_buy committed rows must wire through publish reconcile."""
+    from pathlib import Path
+
+    from value_investor.research.ingest import (
+        overlay_cohesion_ci_violations,
+        research_overlay_cohesion_metrics,
+    )
+
+    metrics = research_overlay_cohesion_metrics(data_dir=Path("docs/data"))
+    assert overlay_cohesion_ci_violations(metrics) == []
+
+
+def test_trace_committed_overlay_publish_flags_buy_tier_unwired(tmp_path: Path):
+    """eng-20261227-02: in-universe buy-tier gaps trace to reports overlay refresh."""
+    from value_investor.research.ingest import (
+        load_committed_overlay_publish_inputs,
+        overlay_cohesion_ci_violations,
+        research_overlay_cohesion_metrics,
+        trace_committed_overlay_publish_gaps,
+    )
+    from value_investor.storage import write_json
+
+    data_dir = tmp_path / "data"
+    committed = data_dir / "research" / "RKT.L"
+    committed.mkdir(parents=True)
+    write_json(
+        committed / "research.json",
+        {"ticker": "RKT.L", "research_verdict": "caution", "version": 1},
+        compact=True,
+    )
+    latest_path = data_dir / "latest.json"
+    write_json(
+        latest_path,
+        {
+            "research": [],
+            "reports": [
+                {"ticker": "RKT.L", "name": "Reckitt", "signal": "strong_buy"},
+            ],
+        },
+        compact=True,
+    )
+    loaded = load_committed_overlay_publish_inputs(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed.parent,
+    )
+    trace = trace_committed_overlay_publish_gaps(
+        reports=loaded["reports"],
+        index_rows=loaded["index_rows"],
+        verdict_tickers=loaded["verdict_tickers"],
+        wired_tickers=loaded["wired_tickers"],
+        report_tickers=loaded["report_tickers"],
+        committed_verdicts=loaded["committed_verdicts"],
+    )
+    assert trace[0]["ticker"] == "RKT.L"
+    assert trace[0]["publish_path"] == "reports_overlay"
+    assert trace[0]["reconcile"] == "reconcile_committed_research_overlay"
+
+    metrics = research_overlay_cohesion_metrics(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed.parent,
+    )
+    assert metrics["strong_buy_unwired_with_committed_verdict"] == ["RKT.L"]
+    violations = overlay_cohesion_ci_violations(metrics)
+    assert any("strong_buy RKT.L" in row for row in violations)
 
 
 def test_reconcile_committed_overlay_index_merges_off_universe_missing_index(tmp_path: Path):
