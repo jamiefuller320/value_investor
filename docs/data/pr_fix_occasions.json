@@ -1,25 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T08:54:16.410044+00:00",
+  "updated_at": "2026-12-27T09:37:32.269704+00:00",
   "occasion_count": 500,
   "occasions": [
-    {
-      "id": "prf-20260924-005",
-      "recorded_at": "2026-09-24T08:27:01.167134+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "merge conflict after #833 landed on main (L458 ID clash)",
-      "pr_number": 834,
-      "branch": "cursor/sp500-sell-pnl-defer-3432",
-      "title": "Park SP500 sell-P&L follow-ups (FX epoch + trade realized %)",
-      "url": "https://github.com/jamiefuller320/value_investor/pull/834",
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "Rebased onto main; kept L458 market-agnostic done; parked FX as N153 and trade realized-% as L459",
-      "details": {}
-    },
     {
       "id": "prf-20260924-006",
       "recorded_at": "2026-09-24T08:36:47.431394+00:00",
@@ -9135,6 +9118,25 @@
       "failed_check_names": [],
       "notes": "Kept origin/main engineering_tasks; cancel-task no-op (already merged terminal).",
       "details": {}
+    },
+    {
+      "id": "prf-20261227-002",
+      "recorded_at": "2026-12-27T09:37:32.269704+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "probe_one_url ticker= fix enabled live IR alternate fetches in unmocked run_ops_monitor test; pypdf extract_text hung",
+      "pr_number": 1762,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (0)"
+      ],
+      "notes": null,
+      "details": {}
     }
   ],
   "common_issues": {
@@ -9341,16 +9343,6 @@
         ]
       },
       {
-        "failure_reason": "merge conflict after #833 landed on main (L458 ID clash)",
-        "count": 1,
-        "sources": {
-          "human_request": 1
-        },
-        "recent_prs": [
-          834
-        ]
-      },
-      {
         "failure_reason": "validate: ruff format on decision_input_inventory (+ cli/tests)",
         "count": 1,
         "sources": {
@@ -9369,16 +9361,26 @@
         "recent_prs": [
           834
         ]
+      },
+      {
+        "failure_reason": "test_library_stall_task_triage flake: live DAX gaps=0 auto-cancels reburn fixtures",
+        "count": 1,
+        "sources": {
+          "human_request": 1
+        },
+        "recent_prs": [
+          834
+        ]
       }
     ],
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 283
+        "count": 284
       },
       {
         "kind": "merge_conflict",
-        "count": 216
+        "count": 215
       },
       {
         "kind": "ci_and_merge",
