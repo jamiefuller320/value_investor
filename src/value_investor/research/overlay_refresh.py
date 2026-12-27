@@ -1367,12 +1367,12 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
     """
     if getattr(install_gap_fill_uk_filing_bodies_refresh_hook, "_installed", False):
         return
-    install_gap_fill_uk_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
 
     from value_investor.research import gap_fill_sources
 
     original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
     if getattr(original_prepare, "_gap_fill_uk_filing_bodies_hook", False):
+        install_gap_fill_uk_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
         return
 
     def _prepare_with_uk_filing_bodies(**kwargs: Any) -> dict[str, Any]:
@@ -1461,6 +1461,7 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
 
     _prepare_with_uk_filing_bodies._gap_fill_uk_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_uk_filing_bodies
+    install_gap_fill_uk_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
 
 
 def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
@@ -1892,12 +1893,12 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
     """
     if getattr(install_gap_fill_ir_allowlist_filing_bodies_refresh_hook, "_installed", False):
         return
-    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
 
     from value_investor.research import gap_fill_sources
 
     original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
     if getattr(original_prepare, "_gap_fill_ir_allowlist_filing_bodies_hook", False):
+        install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
         return
 
     def _prepare_with_ir_allowlist_filing_bodies(**kwargs: Any) -> dict[str, Any]:
@@ -1979,6 +1980,7 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
 
     _prepare_with_ir_allowlist_filing_bodies._gap_fill_ir_allowlist_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_ir_allowlist_filing_bodies
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
 
 
 def install_gap_fill_ch_parse_quality_refresh_hook() -> None:
