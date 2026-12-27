@@ -217,6 +217,16 @@ def _isolated_source_host_health(request, monkeypatch, tmp_path_factory):
 
 
 @pytest.fixture(autouse=True)
+def _isolate_gap_fill_and_publish_hook_globals():
+    """Reset gap-fill prepare wrappers and publish settrace so shard order is irrelevant."""
+    from tests.gap_fill_hook_isolation import reset_test_hook_globals
+
+    reset_test_hook_globals()
+    yield
+    reset_test_hook_globals()
+
+
+@pytest.fixture(autouse=True)
 def _guard_live_fetch_hunter_urls_without_live_network(request, monkeypatch):
     """Block ops-monitor-style IR probe fetches unless ``live_network`` or a mock."""
     if request.node.get_closest_marker("live_network") is not None:
