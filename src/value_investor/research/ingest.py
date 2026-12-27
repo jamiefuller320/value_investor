@@ -2114,10 +2114,10 @@ def wired_missing_committed_verdicts_apply_layer(
     committed_verdicts: dict[str, str],
 ) -> int:
     """
-    Apply-layer ``wired_missing_committed_verdicts`` aligned with ``system_gap_analysis``.
+    Apply-layer ``wired_missing_committed_verdicts`` for ingest CI and publish reconcile.
 
-    Off-universe committed verdicts count as wired when ``research[]`` carries the
-    same verdict (PINE.L / VTY.L-style names dropped from the screen universe).
+    Unlike ``system_gap_analysis`` reports-only wiring, off-universe committed verdicts
+    count as wired when ``research[]`` carries the same verdict (PINE.L / VTY.L-style).
     """
     effective = _effective_committed_wired_tickers(
         wired_tickers=wired_tickers,
@@ -2126,6 +2126,133 @@ def wired_missing_committed_verdicts_apply_layer(
         committed_verdicts=committed_verdicts,
     )
     return len(verdict_tickers - effective)
+
+
+def load_committed_overlay_publish_inputs(
+    *,
+    data_dir: Path,
+    latest_path: Path | None = None,
+    committed_root: Path | None = None,
+) -> dict[str, Any]:
+    """Read committed memos and publish layers for overlay cohesion (eng-20261227-02)."""
+    from value_investor.storage import read_json
+
+    data_dir = Path(data_dir)
+    latest_path = Path(latest_path or data_dir / "latest.json")
+    committed_root = Path(committed_root or data_dir / "research")
+
+    reports: list[dict[str, Any]] = []
+    index_rows: list[dict[str, Any]] = []
+    if latest_path.is_file():
+        payload = read_json(latest_path)
+        if isinstance(payload, dict):
+            reports = [row for row in (payload.get("reports") or []) if isinstance(row, dict)]
+            index_rows = [row for row in (payload.get("research") or []) if isinstance(row, dict)]
+
+    report_tickers = {
+        _research_ticker_key(row.get("ticker")) for row in reports if row.get("ticker")
+    }
+    wired_tickers = {
+        _research_ticker_key(row.get("ticker"))
+        for row in reports
+        if row.get("ticker") and str(row.get("research_verdict") or "").strip()
+    }
+    committed_verdicts = _committed_verdict_map(committed_root)
+    verdict_tickers = {ticker for ticker, verdict in committed_verdicts.items() if verdict}
+    return {
+        "reports": reports,
+        "index_rows": index_rows,
+        "report_tickers": report_tickers,
+        "wired_tickers": wired_tickers,
+        "committed_verdicts": committed_verdicts,
+        "verdict_tickers": verdict_tickers,
+    }
+
+
+def trace_committed_overlay_publish_gaps(
+    *,
+    reports: list[dict[str, Any]],
+    index_rows: list[dict[str, Any]],
+    verdict_tickers: set[str],
+    wired_tickers: set[str],
+    report_tickers: set[str],
+    committed_verdicts: dict[str, str],
+) -> list[dict[str, Any]]:
+    """
+    Trace committed memo verdicts missing on ``reports[]`` to their publish path.
+
+    Returns one row per ticker in ``verdict_tickers - wired_tickers`` with the reconcile
+    hook ingest-improvement uses (overlay refresh vs research[] index merge).
+    """
+    effective_wired = _effective_committed_wired_tickers(
+        wired_tickers=wired_tickers,
+        report_tickers=report_tickers,
+        index_rows=index_rows,
+        committed_verdicts=committed_verdicts,
+    )
+    index_by: dict[str, str] = {}
+    for row in index_rows:
+        ticker = _research_ticker_key(row.get("ticker"))
+        if not ticker:
+            continue
+        verdict = _normalized_research_verdict(row.get("research_verdict"))
+        if verdict:
+            index_by[ticker] = verdict
+    report_signal: dict[str, str] = {}
+    for row in reports:
+        ticker = _research_ticker_key(row.get("ticker"))
+        if ticker:
+            report_signal[ticker] = str(row.get("signal") or "").strip().lower()
+
+    traces: list[dict[str, Any]] = []
+    for ticker in sorted(verdict_tickers - wired_tickers):
+        committed = committed_verdicts.get(ticker, "")
+        in_universe = ticker in report_tickers
+        index_verdict = index_by.get(ticker, "")
+        apply_reconciled = ticker in effective_wired
+        if in_universe:
+            publish_path = "reports_overlay"
+            reconcile = "reconcile_committed_research_overlay"
+        elif index_verdict == committed and committed:
+            publish_path = "research_index_overlay"
+            reconcile = "none" if apply_reconciled else "reconcile_committed_overlay_index"
+        else:
+            publish_path = "missing"
+            reconcile = "reconcile_committed_research_publish"
+        traces.append(
+            {
+                "ticker": ticker,
+                "committed_verdict": committed,
+                "in_universe": in_universe,
+                "signal": report_signal.get(ticker, ""),
+                "index_verdict": index_verdict,
+                "publish_path": publish_path,
+                "apply_layer_reconciled": apply_reconciled,
+                "reconcile": reconcile,
+            }
+        )
+    return traces
+
+
+def overlay_cohesion_ci_violations(metrics: dict[str, Any]) -> list[str]:
+    """Human-readable failures for committed_data pytest (buy-tier / strong_buy wiring)."""
+    issues: list[str] = []
+    unreconciled = list(metrics.get("wired_missing_committed_verdicts_unreconciled") or [])
+    if unreconciled:
+        sample = ", ".join(unreconciled[:8])
+        suffix = f" (+{len(unreconciled) - 8} more)" if len(unreconciled) > 8 else ""
+        issues.append(
+            f"apply-layer still missing {len(unreconciled)} committed verdict(s): {sample}{suffix}"
+        )
+    for ticker in metrics.get("buy_tier_unwired_with_committed_verdict") or []:
+        issues.append(f"buy-tier {ticker} has committed verdict not wired on reports[]")
+    for ticker in metrics.get("strong_buy_unwired_with_committed_verdict") or []:
+        issues.append(f"strong_buy {ticker} has committed verdict not wired on reports[]")
+    drift = list(metrics.get("report_verdict_drift_in_universe") or [])
+    if drift:
+        sample = ", ".join(drift[:8])
+        issues.append(f"memo↔reports verdict drift in universe: {sample}")
+    return issues
 
 
 def research_index_cohesion_metrics(
@@ -2333,6 +2460,7 @@ def reconcile_committed_research_index(
 
 
 _BUY_TIER_SIGNALS = frozenset({"strong_buy", "buy"})
+_STRONG_BUY_SIGNAL = "strong_buy"
 
 
 def research_overlay_cohesion_metrics(
@@ -2348,49 +2476,40 @@ def research_overlay_cohesion_metrics(
     that dropped out of the current screen universe are tracked separately — they
     cannot receive ``research_verdict`` on ``reports[]`` until the name re-enters.
     """
-    from value_investor.storage import read_json
-
     data_dir = Path(data_dir)
     latest_path = Path(latest_path or data_dir / "latest.json")
     committed_root = Path(committed_root or data_dir / "research")
 
-    reports: list[dict[str, Any]] = []
-    index_rows: list[dict[str, Any]] = []
-    if latest_path.is_file():
-        payload = read_json(latest_path)
-        if isinstance(payload, dict):
-            reports = [row for row in (payload.get("reports") or []) if isinstance(row, dict)]
-            index_rows = [row for row in (payload.get("research") or []) if isinstance(row, dict)]
+    loaded = load_committed_overlay_publish_inputs(
+        data_dir=data_dir,
+        latest_path=latest_path,
+        committed_root=committed_root,
+    )
+    reports = loaded["reports"]
+    index_rows = loaded["index_rows"]
+    report_tickers = loaded["report_tickers"]
+    wired_tickers = loaded["wired_tickers"]
+    committed_verdicts = loaded["committed_verdicts"]
+    verdict_tickers = loaded["verdict_tickers"]
 
-    report_tickers = {
-        _research_ticker_key(row.get("ticker")) for row in reports if row.get("ticker")
-    }
-    wired_tickers = {
-        _research_ticker_key(row.get("ticker"))
-        for row in reports
-        if row.get("ticker") and str(row.get("research_verdict") or "").strip()
-    }
     buy_tier = [
         row for row in reports if str(row.get("signal") or "").strip().lower() in _BUY_TIER_SIGNALS
     ]
+    strong_buy = [
+        row for row in reports if str(row.get("signal") or "").strip().lower() == _STRONG_BUY_SIGNAL
+    ]
     buy_tier_wired = [row for row in buy_tier if str(row.get("research_verdict") or "").strip()]
+    strong_buy_wired = [row for row in strong_buy if str(row.get("research_verdict") or "").strip()]
     buy_tier_unwired = [
         _research_ticker_key(row.get("ticker"))
         for row in buy_tier
         if not str(row.get("research_verdict") or "").strip()
     ]
-
-    verdict_tickers: set[str] = set()
-    if committed_root.is_dir():
-        for path in sorted(committed_root.glob("*/research.json")):
-            meta = read_json(path)
-            if not isinstance(meta, dict):
-                continue
-            ticker = _research_ticker_key(meta.get("ticker") or path.parent.name)
-            if str(meta.get("research_verdict") or "").strip():
-                verdict_tickers.add(ticker)
-
-    committed_verdicts = _committed_verdict_map(committed_root)
+    strong_buy_unwired = [
+        _research_ticker_key(row.get("ticker"))
+        for row in strong_buy
+        if not str(row.get("research_verdict") or "").strip()
+    ]
     in_universe = verdict_tickers & report_tickers
     off_universe = sorted(verdict_tickers - report_tickers)
     committed_not_wired_in_universe = sorted(in_universe - wired_tickers)
@@ -2400,6 +2519,9 @@ def research_overlay_cohesion_metrics(
     )
     buy_unwired_with_committed = [
         ticker for ticker in buy_tier_unwired if ticker in verdict_tickers
+    ]
+    strong_buy_unwired_with_committed = [
+        ticker for ticker in strong_buy_unwired if ticker in verdict_tickers
     ]
     committed_overlay_index_reconciled = _committed_overlay_index_reconciled_tickers(
         off_universe=off_universe,
@@ -2414,10 +2536,27 @@ def research_overlay_cohesion_metrics(
         index_rows=index_rows,
         committed_verdicts=committed_verdicts,
     )
+    effective_wired = _effective_committed_wired_tickers(
+        wired_tickers=wired_tickers,
+        report_tickers=report_tickers,
+        index_rows=index_rows,
+        committed_verdicts=committed_verdicts,
+    )
+    wired_missing_unreconciled = sorted(verdict_tickers - effective_wired)
+    publish_trace = trace_committed_overlay_publish_gaps(
+        reports=reports,
+        index_rows=index_rows,
+        verdict_tickers=verdict_tickers,
+        wired_tickers=wired_tickers,
+        report_tickers=report_tickers,
+        committed_verdicts=committed_verdicts,
+    )
 
     return {
         "buy_tier_count": len(buy_tier),
         "buy_tier_wired_count": len(buy_tier_wired),
+        "strong_buy_count": len(strong_buy),
+        "strong_buy_wired_count": len(strong_buy_wired),
         "wired_verdict_count": len(wired_tickers),
         "committed_with_verdict": len(verdict_tickers),
         "committed_in_universe": len(in_universe),
@@ -2431,11 +2570,16 @@ def research_overlay_cohesion_metrics(
         "wired_missing_committed_verdicts_in_universe": len(committed_not_wired_in_universe),
         # In-universe names must bind on reports[]; off-universe uses research[] overlay index.
         "wired_missing_committed_verdicts": wired_missing_apply_layer,
+        "wired_missing_committed_verdicts_unreconciled": wired_missing_unreconciled,
+        "committed_overlay_publish_trace": publish_trace,
         "buy_tier_unwired_with_committed_verdict": buy_unwired_with_committed,
+        "strong_buy_unwired_with_committed_verdict": strong_buy_unwired_with_committed,
         "cohesive": (
             wired_missing_apply_layer == 0
+            and not wired_missing_unreconciled
             and not report_verdict_drift_in_universe
             and not buy_unwired_with_committed
+            and not strong_buy_unwired_with_committed
         ),
     }
 
