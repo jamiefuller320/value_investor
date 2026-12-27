@@ -227,6 +227,24 @@ def _isolate_gap_fill_and_publish_hook_globals():
 
 
 @pytest.fixture(autouse=True)
+def _block_filings_http_get_without_live_network(request, monkeypatch):
+    """Fail fast when offline tests reach filings._http_get (avoids 180s urlopen stalls)."""
+    if request.node.get_closest_marker("live_network") is not None:
+        return
+    import urllib.error
+
+    from value_investor.research import filings
+
+    def _blocked(url, *args, **kwargs):
+        raise urllib.error.URLError(
+            f"filings._http_get blocked in offline pytest ({url}); "
+            "mock _http_get or mark live_network"
+        )
+
+    monkeypatch.setattr(filings, "_http_get", _blocked)
+
+
+@pytest.fixture(autouse=True)
 def _guard_live_fetch_hunter_urls_without_live_network(request, monkeypatch):
     """Block ops-monitor-style IR probe fetches unless ``live_network`` or a mock."""
     if request.node.get_closest_marker("live_network") is not None:
