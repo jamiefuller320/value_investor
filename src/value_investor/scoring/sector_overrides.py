@@ -35,6 +35,39 @@ def classification_sector_for_row(
     return normalized or None
 
 
+def classification_source_sector_for_row(
+    ticker: object | None,
+    sector: object | None,
+    name: object | None = None,
+    source_sector: object | None = None,
+) -> str | None:
+    """Pre-remap Yahoo sector for exports when ``sector`` is already the scoring bucket."""
+    stored = _scoring_field_text(source_sector)
+    sector_norm = _scoring_field_text(sector)
+    name_text = _scoring_field_text(name) or None
+    scoring = resolve_scoring_sector(
+        str(ticker) if ticker is not None else None,
+        sector_norm or None,
+        name_text,
+    )
+    if stored and scoring and stored != scoring:
+        return stored
+    if sector_norm and scoring and scoring != sector_norm:
+        return sector_norm
+    if scoring == AGRICULTURE_COMMODITIES_SECTOR and sector_norm == AGRICULTURE_COMMODITIES_SECTOR:
+        ticker_key = str(ticker).upper() if ticker is not None else ""
+        if ticker_key in TICKER_SECTOR_OVERRIDES:
+            return "Consumer Defensive"
+        name_l = _scoring_field_text(name).lower()
+        if name_l and any(fragment in name_l for fragment in PLANTATION_NAME_FRAGMENTS):
+            if (
+                resolve_scoring_sector(ticker_key or None, "Consumer Defensive", name_text)
+                == AGRICULTURE_COMMODITIES_SECTOR
+            ):
+                return "Consumer Defensive"
+    return stored or sector_norm or None
+
+
 def _scoring_field_text(value: object | None) -> str:
     """Coerce pandas/NaN-safe text from screen rows (sector/name may be float)."""
     if value is None:

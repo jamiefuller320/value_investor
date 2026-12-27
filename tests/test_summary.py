@@ -396,6 +396,41 @@ def test_build_company_reports_exports_overridden_plantation_sector():
     assert "agriculture_commodities_plantation" in registry["active_hook_ids"]
 
 
+def test_eng_20261227_01_company_report_plantation_peer_override_without_source_sector():
+    """eng-20261227-01: company exports infer Consumer Defensive source for remapped AEP.L."""
+    signals = pd.DataFrame(
+        [
+            _signal_row(
+                ticker="AEP.L",
+                name="AEP Plantations Plc",
+                sector=AGRICULTURE_COMMODITIES_SECTOR,
+                sector_composite_score=0.76,
+            )
+        ]
+    )
+    model_results = pd.DataFrame(
+        [
+            {
+                "ticker": "AEP.L",
+                "model_id": "composite_value",
+                "model_name": "Composite Value",
+                "passed": True,
+                "score": 0.81,
+                "reasons": "[]",
+                "failed_criteria": "[]",
+            },
+        ]
+    )
+    exported = build_company_reports(signals, model_results)[0].to_dict()
+    plantation = next(
+        h
+        for h in exported["sector_cyclical_overlay_registry"]["hooks"]
+        if h["id"] == "agriculture_commodities_plantation"
+    )
+    assert plantation["peer_group_override"] is True
+    assert plantation["scoring_sector"] == AGRICULTURE_COMMODITIES_SECTOR
+
+
 def _healthcare_overlay_models(*, f_score: int = 3) -> pd.DataFrame:
     return pd.DataFrame(
         [
