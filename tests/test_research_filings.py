@@ -12994,6 +12994,7 @@ def test_issuer_matches_sec_name_exact():
 
 
 @patch("value_investor.research.filings.fetch_filings_amf_direct", return_value=[])
+@patch("value_investor.research.filings.fetch_filings_esef_direct", return_value=[])
 @patch("value_investor.research.filings.fetch_filings_ir_allowlist", return_value=[])
 @patch("value_investor.research.filings._write_bodies")
 @patch("value_investor.research.filings.enrich_filing_rows")
@@ -13005,6 +13006,7 @@ def test_ingest_filings_euro_includes_investegate(
     mock_enrich,
     mock_write_bodies,
     _mock_ir,
+    _mock_esef,
     _mock_amf,
     tmp_path: Path,
 ):
