@@ -10,6 +10,8 @@ import json
 import time
 import urllib.parse
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FuturesTimeoutError
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from enum import StrEnum
@@ -26,6 +28,7 @@ SCHEMA_VERSION = 2
 TRANSPORT_STREAK_WARN_DAYS = 3
 DEFAULT_MAX_PROBE_REQUESTS = 120
 DEFAULT_MAX_PROBE_SECONDS = 900.0
+DEFAULT_PER_FETCH_TIMEOUT_SECONDS = 120.0
 
 
 class FailureClass(StrEnum):
@@ -143,6 +146,33 @@ def classify_live_fetch_failure(
     if "body too short" in lower or "validation" in lower or "title_mismatch" in lower:
         return FailureClass.VALIDATION
     return FailureClass.UNKNOWN
+
+
+def bounded_live_fetch(
+    live_fetch: Callable[..., tuple[bool, str]],
+    urls: list[str],
+    *,
+    ticker: str,
+    timeout_seconds: float,
+) -> tuple[bool, str]:
+    """Run ``live_fetch`` with a hard wall-clock cap (survives stalled PDF parse)."""
+    if timeout_seconds <= 0:
+        return False, "probe fetch timed out (no budget remaining)"
+    limit = max(0.1, float(timeout_seconds))
+
+    def _call() -> tuple[bool, str]:
+        return live_fetch(urls, ticker=ticker)
+
+    pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ir-probe-fetch")
+    future = pool.submit(_call)
+    try:
+        return future.result(timeout=limit)
+    except FuturesTimeoutError:
+        return False, f"probe fetch timeout after {limit:.1f}s"
+    except Exception as exc:  # noqa: BLE001 — surface as probe failure, not crash
+        return False, f"probe fetch error: {exc}"
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
 
 def _signal_day_tickers_from_memo_log(memo_log_path: Path, *, lookback_days: int = 14) -> list[str]:
@@ -429,11 +459,12 @@ def probe_one_url(
     live_fetch: Callable[..., tuple[bool, str]],
     blocked_hosts: frozenset[str],
     library_root: Path | None,
+    fetch_timeout: float = DEFAULT_PER_FETCH_TIMEOUT_SECONDS,
 ) -> ProbeRow:
     from value_investor.hunter_url_monitor import canonical_replacement_url
 
     host = _host(url)
-    ok, reason = live_fetch([url], ticker=ticker)
+    ok, reason = bounded_live_fetch(live_fetch, [url], ticker=ticker, timeout_seconds=fetch_timeout)
     failure = classify_live_fetch_failure(url=url, ok=ok, reason=reason)
     probe = ProbeRow(
         ticker=ticker,
@@ -458,7 +489,9 @@ def probe_one_url(
             blocked_hosts=blocked_hosts | {host},
             library_root=library_root,
         ):
-            alt_ok, alt_reason = live_fetch([alt], ticker=ticker)
+            alt_ok, alt_reason = bounded_live_fetch(
+                live_fetch, [alt], ticker=ticker, timeout_seconds=fetch_timeout
+            )
             if not alt_ok:
                 continue
             probe.healable = True
@@ -548,8 +581,11 @@ def run_probe(
         for entry in fetch_filings_ir_allowlist(ticker):
             if requests >= max_requests:
                 break
-            if time.monotonic() - started > max_seconds:
+            elapsed = time.monotonic() - started
+            if elapsed > max_seconds:
                 break
+            remaining = max_seconds - elapsed
+            per_fetch = min(DEFAULT_PER_FETCH_TIMEOUT_SECONDS, remaining)
             url = str(entry.get("url") or "").strip()
             period = str(entry.get("period") or _ir_allowlist_period_from_url(url))
             report.rows.append(
@@ -560,6 +596,7 @@ def run_probe(
                     live_fetch=fetch,
                     blocked_hosts=blocked_hosts,
                     library_root=library_root,
+                    fetch_timeout=per_fetch,
                 )
             )
             requests += 1
@@ -836,6 +873,8 @@ __all__ = [
     "DEFAULT_STORE_PATH",
     "DEFAULT_MAX_PROBE_REQUESTS",
     "DEFAULT_MAX_PROBE_SECONDS",
+    "DEFAULT_PER_FETCH_TIMEOUT_SECONDS",
+    "bounded_live_fetch",
     "FailureClass",
     "ProbeReport",
     "ProbeRow",

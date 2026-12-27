@@ -128,7 +128,7 @@ jobs:
           echo "Running: $FILES"
           # Skip live_network (hang class) and committed_data (bulk docs/data; nightly +
           # ci-data-invariants). See docs/ops/ci-sparse-checkout.md.
-          pytest -q -m "not live_network and not committed_data" --durations=20 $FILES
+          pytest -q -m "not live_network and not committed_data" --timeout=120 --durations=20 $FILES
 
   engineering-path-guard:
     if: github.event_name == 'pull_request'

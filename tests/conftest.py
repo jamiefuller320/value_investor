@@ -217,6 +217,24 @@ def _isolated_source_host_health(request, monkeypatch, tmp_path_factory):
 
 
 @pytest.fixture(autouse=True)
+def _guard_live_fetch_hunter_urls_without_live_network(request, monkeypatch):
+    """Block ops-monitor-style IR probe fetches unless ``live_network`` or a mock."""
+    if request.node.get_closest_marker("live_network") is not None:
+        return
+
+    def _blocked(*_args, **_kwargs):
+        pytest.fail(
+            "live_fetch_hunter_urls ran without @pytest.mark.live_network or an explicit "
+            "live_fetch mock (see source_allowlist_reachability / ops_monitor tests)"
+        )
+
+    monkeypatch.setattr(
+        "value_investor.hunter_auto_merge.live_fetch_hunter_urls",
+        _blocked,
+    )
+
+
+@pytest.fixture(autouse=True)
 def _no_ambient_companies_house_key(request, monkeypatch):
     """Drop a real COMPANIES_HOUSE_API_KEY from the environment for offline tests.
 
