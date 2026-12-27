@@ -902,6 +902,13 @@ _BUILTIN_IR_URLS: dict[str, list[str]] = {
         "https://assets.roche.com/f/250698/x/840001eb3d/rocheannualreport2025.pdf",
         "https://assets.roche.com/f/176343/x/2d95c66259/hy25e.pdf",
     ],
+    # smi buy-tier deepen — eng-20261227-05: CFR.SW igc-20261227-01 — 0 refetch (empty IR allowlist);
+    # ESEF/news discovery empty; richemont.com statutory PDFs.
+    "CFR.SW": [
+        "https://www.richemont.com/media/ud3bety3/richemont-fy26-annual-report.pdf",
+        "https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf",
+        "https://www.richemont.com/media/ngtd2kgn/richemont-fy26-annual-results-presentation-en.pdf",
+    ],
     # euro_depth IWB blocker — Andritz CMS reshuffled blob IDs; annual report PDF.
     "ANDR.VI": [
         "https://www.andritz.com/resource/blob/689306/6ad9400073c46323b95b1be977870245/andritz-annual-report-2025-data.pdf",
@@ -1662,6 +1669,8 @@ _IR_ALLOWLIST_SKIP_BASE_SYMBOL: frozenset[str] = frozenset(
         "TEN.MI",
         # eng-20261108-02: PPL.TO Pembina vs US-listed PPL Corp on EDGAR.
         "PPL.TO",
+        # eng-20261227-05: CFR.SW Richemont vs catalogue CFR (different issuer) on base symbol.
+        "CFR.SW",
     }
 )
 
@@ -1716,6 +1725,11 @@ _ESEF_ENTITY_SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     "SHEL": ("Shell plc", "Shell"),
     "RO": ("Roche Holding AG", "Roche"),
     "PGHN": ("Partners Group", "Partners Group Holding AG"),
+    "CFR.SW": (
+        "Richemont",
+        "Compagnie Financière Richemont",
+        "Compagnie Financiere Richemont",
+    ),
     "NTR": ("Nutrien", "Nutrien Ltd."),
     "TRI": ("Thomson Reuters",),
     "SU": ("Suncor", "Suncor Energy"),
@@ -7067,6 +7081,8 @@ _IR_ALLOWLIST_URL_PERIOD: dict[str, str] = {
     "https://www.gruppotim.it/content/dam/gt/investitori/doc---report-finanziari/2025/Financial%20Information%20at%20September%2030%2c%202025.pdf": "interim",
     # eng-20261103-09: SMR.AX — "6.-Website-Report.pdf" has no half-year token (would classify other).
     "https://www.stanmore.au/wp-content/uploads/2026/08/6.-Website-Report.pdf": "interim",
+    # eng-20261227-05: CFR.SW — richemont-fy27-* slugs false-match fy annual token before interim.
+    "https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf": "interim",
     # eng-20261210-05: BNZL.L — financial-statements slug lacks annual token; FCA LEI embeds false q1 hit.
     "https://www.bunzl.com/media/lm2jwlft/financial-statements-2025.pdf": "annual",
     "https://data.fca.org.uk/artefacts/NSM/DirectUpload/NI-000140907/reports/213800Q1Q9DV4L78UM09-2025-12-31-T01.xhtml": "annual",
