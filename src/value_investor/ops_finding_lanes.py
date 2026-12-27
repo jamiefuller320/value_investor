@@ -50,6 +50,7 @@ OPS_FINDING_LANE_REGISTRY: dict[str, Lane] = {
     "Overnight auto-review": LANE_OPS_WARNING,
     "Ops monitor check crashed": LANE_OPS_WARNING,
     "Data self-heal needs a human": LANE_OPS_WARNING,
+    "Parked engineering tasks need manual review": LANE_OPS_WARNING,
     # --- ingest operational ---
     "Ingest health log missing": LANE_OPS_WARNING,
     "Ingest health log is corrupt": LANE_OPS_WARNING,
@@ -160,7 +161,25 @@ def finding_lane(row: _LaneFinding | dict[str, Any]) -> Lane:
     return resolve_lane(title=title, category=category, severity=severity)
 
 
-def apply_lane_to_finding(finding: _LaneFinding) -> None:
+def title_covered_by_lane_registry(title: str) -> bool:
+    """True when an exact title or prefix rule supplies a lane (for emitter registration tests)."""
+    if title in OPS_FINDING_LANE_REGISTRY:
+        return True
+    lowered = title.lower()
+    return any(lowered.startswith(prefix.lower()) for prefix, _lane in _TITLE_PREFIX_LANE)
+
+
+def apply_lane_to_finding(finding: _LaneFinding | dict[str, Any]) -> None:
+    if isinstance(finding, dict):
+        lane = finding.get("lane")
+        if lane in (LANE_OPS_WARNING, LANE_STRATEGY_FINDING):
+            return
+        finding["lane"] = resolve_lane(
+            title=str(finding.get("title") or ""),
+            category=str(finding.get("category") or ""),
+            severity=str(finding.get("severity") or "info"),
+        )
+        return
     if finding.lane in (LANE_OPS_WARNING, LANE_STRATEGY_FINDING):
         return
     finding.lane = resolve_lane(
@@ -278,4 +297,5 @@ __all__ = [
     "legacy_infer_lane",
     "resolve_lane",
     "rollup_closes_short_findings",
+    "title_covered_by_lane_registry",
 ]

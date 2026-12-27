@@ -7981,11 +7981,6 @@ def run_ops_monitor(
     except Exception:  # noqa: BLE001 — digest must not fail the monitor
         logger.exception("overnight auto-review refresh failed")
 
-    from value_investor.ops_finding_lanes import apply_lane_to_finding
-
-    for row in findings:
-        apply_lane_to_finding(row)
-
     report = OpsMonitorReport(
         run_at=run_at,
         overall=_overall_status(findings),
@@ -7999,9 +7994,9 @@ def run_ops_monitor(
         email_defer_reasons=email_defer_reasons,
     )
 
-    status_path = Path(status_path)
-    status_path.parent.mkdir(parents=True, exist_ok=True)
-    write_json(status_path, report.to_dict(), compact=False)
+    from value_investor.ops_status_store import write_ops_status_json
+
+    write_ops_status_json(status_path, report.to_dict(), compact=False)
 
     try:
         from value_investor.ops_weekly_digest import refresh_ops_weekly_digest

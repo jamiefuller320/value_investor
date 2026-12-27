@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 from pathlib import Path
 from unittest.mock import patch
@@ -263,15 +264,54 @@ def test_committed_ops_status_warn_fail_match_classification_report() -> None:
         assert row.get("lane") == resolved, title
 
 
-def test_stable_emitter_titles_registered_in_lane_registry() -> None:
-    """Warn/fail titles committed without ``lane`` must resolve via registry before patch."""
-    from value_investor.overnight_auto_review import FINDING_TITLE as OVERNIGHT_TITLE
-    from value_investor.source_allowlist_reachability import TITLE as IR_UNREACHABLE
-    from value_investor.source_allowlist_reachability import TITLE_FAILED as IR_PROBE_FAILED
-    from value_investor.source_allowlist_reachability import TITLE_REPAIRS_QUEUED as IR_REPAIRS
+def test_ops_status_emitter_constants_registered_in_lane_registry() -> None:
+    """New stable emitter titles must be listed in ops_status_emitters and lane registry."""
+    from value_investor.ops_finding_lanes import title_covered_by_lane_registry
+    from value_investor.ops_status_emitters import OPS_STATUS_EMITTER_CONSTANTS
 
-    for title in (OVERNIGHT_TITLE, IR_UNREACHABLE, IR_PROBE_FAILED, IR_REPAIRS):
-        assert title in OPS_FINDING_LANE_REGISTRY, title
+    missing: list[str] = []
+    for mod_name, attr in OPS_STATUS_EMITTER_CONSTANTS:
+        mod = importlib.import_module(mod_name)
+        title = getattr(mod, attr)
+        if not title_covered_by_lane_registry(title):
+            missing.append(f"{title!r} ({mod_name}.{attr})")
+    assert not missing, (
+        "Register each emitter title in OPS_FINDING_LANE_REGISTRY "
+        "(or a title_prefix rule) in src/value_investor/ops_finding_lanes.py: " + "; ".join(missing)
+    )
+
+
+def test_write_ops_status_json_stamps_lane_on_every_finding(tmp_path: Path) -> None:
+    from value_investor.ops_status_store import write_ops_status_json
+    from value_investor.storage import read_json
+
+    path = tmp_path / "ops_status.json"
+    write_ops_status_json(
+        path,
+        {
+            "run_at": "2026-12-27T00:00:00+00:00",
+            "overall": "warn",
+            "findings": [
+                {
+                    "severity": "warn",
+                    "category": "ops",
+                    "title": "Overnight auto-review",
+                    "summary": "x",
+                    "auto_fixable": False,
+                },
+                {
+                    "severity": "warn",
+                    "category": "research",
+                    "title": "Brand new ingest regression detector",
+                    "summary": "y",
+                    "auto_fixable": False,
+                },
+            ],
+        },
+    )
+    data = read_json(path)
+    for row in data["findings"]:
+        assert row.get("lane") in {LANE_OPS_WARNING, LANE_STRATEGY_FINDING}, row
 
 
 def test_finalize_ops_findings_idempotent_lane() -> None:
