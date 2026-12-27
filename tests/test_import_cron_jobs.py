@@ -667,9 +667,7 @@ def test_spare_sprint_crons_stay_enabled_when_backlog_is_empty(monkeypatch):
 def test_cron_job_org_job_ids_cover_import_workflow_jobs():
     import re
 
-    from scripts.import_cron_jobs import KNOWN_JOB_IDS
-
-    from scripts.import_cron_jobs import PENDING_JOB_ID_KEYS
+    from scripts.import_cron_jobs import KNOWN_JOB_IDS, PENDING_JOB_ID_KEYS
 
     wf = Path(".github/workflows/import-ingest-crons.yml").read_text(encoding="utf-8")
     keys = re.findall(r"--job\s+(\S+)", wf)

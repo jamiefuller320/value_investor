@@ -75,6 +75,7 @@ jobs:
         env:
           CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
           WORKFLOW_DISPATCH_PAT: ${{ secrets.WORKFLOW_DISPATCH_PAT }}
+          DISABLE_LEGACY_INGEST: ${{ github.event.inputs.disable_legacy_ingest || 'false' }}
         run: |
           set -euo pipefail
           if [ -z "${CRONJOB_API_KEY:-}" ] || [ -z "${WORKFLOW_DISPATCH_PAT:-}" ]; then
@@ -85,7 +86,7 @@ jobs:
           # Fail-fast on 429 (script exit 3): no GHA retry loops; cool off hours.
           set +e
           IMPORT_LEGACY_ARGS=()
-          if [ "${{ github.event.inputs.disable_legacy_ingest }}" = "true" ]; then
+          if [ "${DISABLE_LEGACY_INGEST}" = "true" ]; then
             IMPORT_LEGACY_ARGS+=(--disable-legacy-ingest)
           fi
           python3 scripts/import_cron_jobs.py \
