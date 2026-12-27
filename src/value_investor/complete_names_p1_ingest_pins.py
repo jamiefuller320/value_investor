@@ -84,10 +84,10 @@ def list_p1_ingest_pin_rows(
 def list_p1_ingest_pin_tickers(
     market_id: str,
     *,
-    store_path: Path = DEFAULT_STORE_PATH,
+    store_path: Path | None = None,
     max_p1_tier: int = P1_TIER_FEEDER_REST,
 ) -> list[str]:
-    payload = _read(store_path)
+    payload = _read(store_path or DEFAULT_STORE_PATH)
     if not payload:
         return []
     seen: set[str] = set()

@@ -198,8 +198,12 @@ def library_gap_closure_fetch_priority_tickers(
             market,
             gate_store_path=gate_store_path,
         )
-    store = Path(complete_names_store_path) if complete_names_store_path is not None else None
-    p1_pins = list_p1_ingest_pin_tickers(market, store_path=store) if market else []
+    p1_pins: list[str] = []
+    if market:
+        if complete_names_store_path is not None:
+            p1_pins = list_p1_ingest_pin_tickers(market, store_path=Path(complete_names_store_path))
+        else:
+            p1_pins = list_p1_ingest_pin_tickers(market)
     return _merge_priority_tickers(
         p1_pins,
         gate_fields_gap_priority_tickers(
