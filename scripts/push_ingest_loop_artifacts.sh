@@ -30,6 +30,7 @@ INGEST_ARTIFACT_PATHS=(
   docs/data/engineering_tasks.json
   docs/data/research
   docs/data/ingest_backlog.json
+  docs/data/workflow_dispatch_pending.json
   docs/data/xbrl_annual_eps.json
 )
 

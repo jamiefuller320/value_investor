@@ -383,7 +383,17 @@ def test_missed_slot_redispatches(tmp_path: Path):
     )
     assert results[0]["action"] == "playbook"
     assert results[0]["playbook"] == "redispatch_missed_slot"
-    assert results[0]["commands"] == [["gh", "workflow", "run", "ingest-loop.yml"]]
+    assert results[0]["commands"] == [
+        [
+            "ftse-workflow-dispatch",
+            "run",
+            "--workflow",
+            "ingest-loop.yml",
+            "--source",
+            "data-self-heal-missed-slot",
+            "--json",
+        ]
+    ]
 
 
 def test_lookback_push_race_finding_does_not_dispatch(tmp_path: Path, monkeypatch):

@@ -82,6 +82,10 @@ Manual `force=true` dispatches do **not** auto-chain (avoids runaway bursts).
 `force=true` bypasses the **daily success cap** only — another ingest-loop run
 that is already active or queued will still block dispatch (single-flight).
 
+Cron and in-repo dispatchers use ``ftse-workflow-dispatch`` / ``serial-workflow-coalesce-dispatch.yml``
+so a busy lane **queues** intent in ``docs/data/workflow_dispatch_pending.json`` instead of creating a
+GitHub run that cancels queued siblings (see ``workflow_dispatch_coalesce.py``).
+
 ## Tuning loop
 
 Health log entries now include `targets_planned`, `targets_completed`,

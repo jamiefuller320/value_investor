@@ -1,0 +1,80 @@
+name: Serial workflow coalesce dispatch
+
+# cron-job.org primary triggers POST here instead of ingest / library ingest
+# workflow files directly. This job checks lane occupancy before creating a
+# sibling run that would cancel queued ingest-loop dispatches.
+on:
+  workflow_dispatch:
+    inputs:
+      target_workflow:
+        description: "Serial workflow file to dispatch when idle (ingest-loop.yml, …)"
+        type: string
+        required: true
+      inputs_json:
+        description: "JSON object of workflow_dispatch inputs for the target"
+        type: string
+        default: "{}"
+      source:
+        description: "Provenance label (cron-job.org job key, manual, …)"
+        type: string
+        default: "cron"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: serial-workflow-coalesce-dispatch
+  cancel-in-progress: false
+
+jobs:
+  coalesce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Coalesced dispatch
+        id: dispatch
+        env:
+          TARGET_WORKFLOW: ${{ github.event.inputs.target_workflow }}
+          INPUTS_JSON: ${{ github.event.inputs.inputs_json }}
+          SOURCE: ${{ github.event.inputs.source }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$TARGET_WORKFLOW" in
+            ingest-loop.yml|euro-ingest-loop.yml|library-ingest-sprint.yml|library-ingest-sprint-2.yml|library-ingest-maintenance.yml) ;;
+            *) echo "Rejecting unexpected target_workflow: $TARGET_WORKFLOW" >&2; exit 1 ;;
+          esac
+          ftse-workflow-dispatch run \
+            --workflow "$TARGET_WORKFLOW" \
+            --inputs-json "${INPUTS_JSON:-{}}" \
+            --source "${SOURCE:-cron}" \
+            --json | tee /tmp/coalesce_dispatch.json
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          data = json.loads(Path("/tmp/coalesce_dispatch.json").read_text())
+          out = Path(os.environ["GITHUB_OUTPUT"])
+          out.write_text(
+              f"action={data.get('action', '')}\n"
+              f"coalesced={'true' if data.get('coalesced') else 'false'}\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Commit pending dispatch queue
+        if: steps.dispatch.outputs.action == 'queued'
+        uses: stefanzweifel/git-auto-commit-action@v6
+        with:
+          commit_message: "chore: queue coalesced workflow dispatch [skip ci]"
+          file_pattern: docs/data/workflow_dispatch_pending.json
+          skip_fetch: false

@@ -183,7 +183,7 @@ LANE_WORKFLOW_HEALS: dict[str, str] = {
     "Trading 212 catalogue stale": "t212-catalogue-refresh.yml",
     "Universe archive pack bottleneck review stale": "universe-filing-archive-pack.yml",
 }
-ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting")
+ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting", "pending")
 # Conclusions counted as workflow health failures in workflow_checks (recent / unresolved).
 # Cancelled runs are excluded from these failure counts (superseded concurrency,
 # workflow_run trigger drops). A cancel with no later success does not inflate
@@ -365,8 +365,31 @@ def dispatch_workflow(
     inputs: dict[str, Any] | None = None,
     repo: str | None = None,
     token: str | None = None,
-) -> None:
-    """Trigger workflow_dispatch for a workflow file (204 on success)."""
+    source: str = "",
+    exclude_run_id: int | None = None,
+    coalesce: bool = True,
+) -> dict[str, Any] | None:
+    """Trigger workflow_dispatch for a workflow file (204 on success).
+
+    Serial ingest lanes use :func:`value_investor.workflow_dispatch_coalesce`
+    when ``coalesce`` is true (default).
+    """
+    from value_investor.workflow_dispatch_coalesce import (
+        coalesced_dispatch_workflow,
+        uses_dispatch_coalesce,
+    )
+
+    if coalesce and uses_dispatch_coalesce(workflow_file):
+        return coalesced_dispatch_workflow(
+            workflow_file,
+            inputs,
+            source=source or "ops_monitor",
+            ref=ref,
+            repo=repo,
+            token=token,
+            exclude_run_id=exclude_run_id,
+        )
+
     repo = repo or _github_repo() or "jamiefuller320/value_investor"
     token = resolve_workflow_dispatch_pat() or token or _github_token()
     if not token:
@@ -379,6 +402,7 @@ def dispatch_workflow(
         body={"ref": ref, "inputs": inputs or {}},
         token=token,
     )
+    return {"action": "dispatched", "workflow": workflow_file, "coalesced": False}
 
 
 def _workflow_file_for_overdue_title(title: str) -> str | None:

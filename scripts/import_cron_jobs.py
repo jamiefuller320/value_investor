@@ -42,6 +42,10 @@ from value_investor.paper_auto_scheduling import (
     WEEKDAY_PAPER_UTC_HOUR,
     WEEKDAY_PAPER_UTC_MINUTE,
 )
+from value_investor.workflow_dispatch_coalesce import (
+    COALESCE_PROXY_WORKFLOW,
+    SERIAL_COALESCE_WORKFLOWS,
+)
 from value_investor.workflow_pat import require_workflow_dispatch_pat, resolve_workflow_dispatch_pat
 
 REPO = os.environ.get("REPO", "jamiefuller320/value_investor")
@@ -64,7 +68,26 @@ class CronJobSpec:
 
     @property
     def url(self) -> str:
-        return f"https://api.github.com/repos/{REPO}/actions/workflows/{self.workflow}/dispatches"
+        dispatch_file = (
+            COALESCE_PROXY_WORKFLOW
+            if self.workflow in SERIAL_COALESCE_WORKFLOWS
+            else self.workflow
+        )
+        return f"https://api.github.com/repos/{REPO}/actions/workflows/{dispatch_file}/dispatches"
+
+    @property
+    def dispatch_body(self) -> dict[str, Any]:
+        if self.workflow not in SERIAL_COALESCE_WORKFLOWS:
+            return dict(self.body)
+        inner = dict(self.body.get("inputs") or {})
+        return {
+            "ref": REF,
+            "inputs": {
+                "target_workflow": self.workflow,
+                "inputs_json": json.dumps(inner),
+                "source": f"cron-job.org:{self.key}",
+            },
+        }
 
 
 # Learning-phase FTSE live deepen: full buy-tier slot + higher body budget.
@@ -768,7 +791,7 @@ def _build_job_payload(spec: CronJobSpec, gh_pat: str) -> dict[str, Any]:
                     "Accept": "application/vnd.github+json",
                     "Authorization": f"Bearer {gh_pat}",
                 },
-                "body": json.dumps(spec.body),
+                "body": json.dumps(spec.dispatch_body),
             },
         }
     }
