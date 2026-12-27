@@ -264,6 +264,7 @@ def test_patch_ops_status_with_overnight_finding(tmp_path: Path):
     assert titles.count(FINDING_TITLE) == 1
     overnight = next(row for row in payload["findings"] if row["title"] == FINDING_TITLE)
     assert overnight["summary"] == "new digest"
+    assert overnight["lane"] == "ops_warning"
 
 
 def test_overnight_window_start_before_evening_same_day():

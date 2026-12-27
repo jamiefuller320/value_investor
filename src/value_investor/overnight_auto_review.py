@@ -1406,6 +1406,9 @@ def patch_ops_status_with_overnight_finding(
         for row in (payload.get("findings") or [])
         if isinstance(row, dict) and row.get("title") != FINDING_TITLE
     ]
+    from value_investor.ops_finding_lanes import apply_lane_to_finding
+
+    apply_lane_to_finding(finding)
     findings.append(finding.to_dict())
     payload["findings"] = findings
     write_json(status_path, payload, compact=False)

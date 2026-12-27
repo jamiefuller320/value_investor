@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
+import time
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
+from value_investor.hunter_auto_merge import live_fetch_hunter_urls as _REAL_LIVE_FETCH_HUNTER_URLS
 from value_investor.source_allowlist_reachability import (
     TITLE,
     TRANSPORT_STREAK_WARN_DAYS,
     FailureClass,
+    LiveFetchBlockedError,
     apply_probe_validated_repair,
     classify_live_fetch_failure,
     ops_finding_summary,
@@ -21,12 +27,30 @@ from value_investor.source_allowlist_reachability import (
     queue_validated_repairs,
     repair_landed_in_filings,
     report_from_store,
+    run_probe,
     sgx_mirror_candidate,
     update_transport_streaks,
     write_probe_store,
 )
 
 NOW = datetime(2026, 12, 26, 12, 0, tzinfo=UTC)
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _slow_probe_live_fetch(_urls: list[str], *, ticker: str) -> tuple[bool, str]:
+    time.sleep(2.0)
+    return True, "ok"
+
+
+def _stalling_run_probe_live_fetch(_urls: list[str], *, ticker: str) -> tuple[bool, str]:
+    time.sleep(5.0)
+    return True, "ok"
+
+
+def _infinite_probe_live_fetch(_urls: list[str], *, ticker: str) -> tuple[bool, str]:
+    while True:
+        time.sleep(3600)
+    return True, "unreachable"
 
 
 def test_classify_host_block_and_transport() -> None:
@@ -304,6 +328,156 @@ def test_apply_auto_fixes_does_not_mark_fixed_when_only_queued(
     apply_auto_fixes([finding], apply=True, tasks_path=tasks_path)
     assert not finding.fixed
     assert finding.action_taken
+
+
+def test_probe_one_url_classifies_stalled_live_fetch_as_transport() -> None:
+    started = time.monotonic()
+    row = probe_one_url(
+        "FOO.L",
+        "https://issuer.example/a.pdf",
+        period="FY2024",
+        live_fetch=_slow_probe_live_fetch,
+        blocked_hosts=frozenset(),
+        library_root=None,
+        fetch_timeout=0.25,
+    )
+    elapsed = time.monotonic() - started
+    assert elapsed < 1.5
+    assert not row.ok
+    assert row.failure_class == FailureClass.TRANSPORT
+    assert "timeout" in (row.detail or "").lower()
+
+
+def test_run_probe_respects_max_seconds_when_fetch_stalls(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filings_ir_allowlist",
+        lambda _ticker: [{"url": "https://issuer.example/a.pdf", "period": "FY2024"}],
+    )
+    started = time.monotonic()
+    report = run_probe(
+        ticker_order=["FOO.L", "BAR.L"],
+        live_fetch=_stalling_run_probe_live_fetch,
+        max_requests=50,
+        max_seconds=0.6,
+        now=NOW,
+    )
+    elapsed = time.monotonic() - started
+    assert elapsed < 4.0
+    assert len(report.rows) <= 2
+    if report.rows:
+        assert report.rows[0].failure_class == FailureClass.TRANSPORT
+
+
+def test_bounded_live_fetch_subprocess_kills_infinite_child_within_budget() -> None:
+    script = """
+import time
+from value_investor.source_allowlist_reachability import FailureClass, probe_one_url
+from tests.test_source_allowlist_reachability import _infinite_probe_live_fetch
+
+start = time.monotonic()
+row = probe_one_url(
+    "FOO.L",
+    "https://issuer.example/a.pdf",
+    period="FY2024",
+    live_fetch=_infinite_probe_live_fetch,
+    blocked_hosts=frozenset(),
+    library_root=None,
+    fetch_timeout=0.5,
+)
+elapsed = time.monotonic() - start
+assert elapsed < 4.0, elapsed
+assert not row.ok
+assert row.failure_class == FailureClass.TRANSPORT
+assert "timeout" in (row.detail or "").lower()
+print(f"elapsed={elapsed:.2f}")
+"""
+    child_env = os.environ.copy()
+    child_env.pop("FTSE_TEST_BLOCK_HUNTER_LIVE_FETCH", None)
+    child_env.pop("PYTEST_CURRENT_TEST", None)
+    completed = subprocess.run(
+        [sys.executable, "-c", script],
+        cwd=_REPO_ROOT,
+        env=child_env,
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    assert completed.returncode == 0, (completed.stdout, completed.stderr)
+    assert "elapsed=" in completed.stdout
+
+
+def test_run_probe_skips_remaining_urls_after_two_fetch_timeouts(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filings_ir_allowlist",
+        lambda _ticker: [
+            {"url": f"https://issuer.example/{_ticker}-a.pdf", "period": "FY2024"},
+            {"url": f"https://issuer.example/{_ticker}-b.pdf", "period": "FY2024"},
+        ],
+    )
+    started = time.monotonic()
+    report = run_probe(
+        ticker_order=["ONE.L", "TWO.L"],
+        live_fetch=_slow_probe_live_fetch,
+        max_requests=20,
+        max_seconds=120.0,
+        per_fetch_timeout_seconds=0.25,
+        now=NOW,
+    )
+    elapsed = time.monotonic() - started
+    assert elapsed < 10.0
+    assert len(report.rows) == 4
+    assert report.probe_budget.get("fetch_timeouts") == 2
+    assert report.probe_budget.get("probe_run_aborted") is True
+    skipped = [r for r in report.rows if (r.detail or "").startswith("skipped:")]
+    assert len(skipped) == 2
+
+
+def test_run_probe_default_live_fetch_guarded_in_tests(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    entries = [{"url": "https://issuer.example/a.pdf", "period": "FY2024"}]
+
+    def _allowlist(_ticker: str, path=None):
+        return entries
+
+    monkeypatch.setattr(
+        "value_investor.research.filings.fetch_filings_ir_allowlist",
+        _allowlist,
+    )
+    with pytest.raises(LiveFetchBlockedError, match="live_fetch_hunter_urls ran"):
+        run_probe(
+            ticker_order=["FOO.L"],
+            max_requests=1,
+            max_seconds=5.0,
+            per_fetch_timeout_seconds=5.0,
+            now=NOW,
+        )
+
+
+def test_probe_one_url_accepts_live_fetch_hunter_urls(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Regression: default fetch uses keyword-only ``ticker=`` (positional call broke ops-monitor)."""
+    monkeypatch.setattr(
+        "value_investor.research.filings._fetch_ir_allowlist_body",
+        lambda row, ticker: ("x" * 250, "ok"),
+    )
+    monkeypatch.setattr(
+        "value_investor.hunter_auto_merge.hunter_live_fetch_retry_config",
+        lambda: (1, (0.0,)),
+    )
+    with pytest.raises(TypeError, match="positional argument"):
+        _REAL_LIVE_FETCH_HUNTER_URLS(["https://issuer.example/a.pdf"], "FOO.L")
+    row = probe_one_url(
+        "FOO.L",
+        "https://issuer.example/a.pdf",
+        period="FY2024",
+        live_fetch=_REAL_LIVE_FETCH_HUNTER_URLS,
+        blocked_hosts=frozenset(),
+        library_root=None,
+    )
+    assert row.ok is True
 
 
 def test_ops_monitor_check_wired() -> None:
