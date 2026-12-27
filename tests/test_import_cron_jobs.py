@@ -326,7 +326,10 @@ def test_import_cron_jobs_library_ingest_7day_peak_and_offpeak():
     assert maint["schedule"]["hours"] == [13]
     assert maint["schedule"]["minutes"] == [30]
     assert maint["schedule"]["wdays"] == offpeak_wdays
-    assert "library-ingest-maintenance.yml" in maint["url"]
+    assert "serial-workflow-coalesce-dispatch.yml" in maint["url"]
+    body = json.loads(maint["extendedData"]["body"])
+    assert body["inputs"]["target_workflow"] == "library-ingest-maintenance.yml"
+    assert body["ref"] == "main"
 
 
 def test_import_cron_jobs_epoch0_weekday_local_open_slots():

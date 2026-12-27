@@ -174,6 +174,7 @@ META_WORKFLOW_FILES = frozenset(
         "pages.yml",
         "progress-report.yml",
         "project-traffic.yml",
+        "serial-workflow-coalesce-dispatch.yml",
         "workflow-failure-responder.yml",
     }
 )
