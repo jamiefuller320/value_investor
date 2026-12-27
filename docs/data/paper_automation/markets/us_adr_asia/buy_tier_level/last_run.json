@@ -1,15 +1,47 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-25T14:19:19.663966+00:00",
+    "local_time": "2026-12-27T07:43:58.130106+00:00",
     "trading_day": true,
-    "after_settle": true,
-    "market_open_at": "2026-12-25T08:00:00+00:00",
-    "settle_at": "2026-12-25T09:15:00+00:00",
-    "can_act": true,
-    "reason": "ok"
+    "after_settle": false,
+    "market_open_at": "2026-12-27T08:00:00+00:00",
+    "settle_at": "2026-12-27T09:15:00+00:00",
+    "can_act": false,
+    "reason": "before market open"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "a13133da-d089-4cb8-b686-a1c6399f8bf1",
+      "fund_id": "6274124b-736c-48d4-88ab-e53d3dc06cfd",
+      "acted_at": "2026-12-27T07:43:58.130106+00:00",
+      "ticker": "SONY",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 0.93672,
+      "price": 26.56,
+      "gross": 24.88,
+      "cost": 0.04,
+      "net_cash": 24.84,
+      "note": "Automated trim",
+      "name": "Sony Group Corporation",
+      "avg_cost_at_exit": 27.2776
+    },
+    {
+      "id": "ac99f02f-b64c-4437-81c4-aba56b1af348",
+      "fund_id": "6274124b-736c-48d4-88ab-e53d3dc06cfd",
+      "acted_at": "2026-12-27T07:43:58.130106+00:00",
+      "ticker": "WIT",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 12.0987,
+      "price": 2.05,
+      "gross": 24.8,
+      "cost": 0.04,
+      "net_cash": -24.85,
+      "note": "Automated buy",
+      "name": "Wipro Limited"
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -23,8 +55,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1207.09,
-    "cash": 0.01,
+    "nav": 1218.77,
+    "cash": 0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -36,21 +68,21 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 603.54,
+    "target_sleeve_value": 609.39,
     "targets": [
       {
         "ticker": "SONY",
         "name": "Sony Group Corporation",
         "signal": "buy",
         "conviction_score": 0.7042,
-        "price": 25.47
+        "price": 26.56
       },
       {
         "ticker": "WIT",
         "name": "Wipro Limited",
-        "signal": "buy",
-        "conviction_score": 0.4125,
-        "price": 2.1
+        "signal": "strong_buy",
+        "conviction_score": 0.3646,
+        "price": 2.05
       }
     ],
     "anticipated_exits": [],
@@ -63,8 +95,8 @@
         "ticker": "SONY",
         "name": "Sony Group Corporation",
         "reason": "Already near equal-weight target",
-        "value": 608.24,
-        "target_value": 603.54,
+        "value": 609.39,
+        "target_value": 609.39,
         "conviction_score": 0.7042,
         "signal": "buy"
       },
@@ -73,10 +105,10 @@
         "ticker": "WIT",
         "name": "Wipro Limited",
         "reason": "Already near equal-weight target",
-        "value": 598.84,
-        "target_value": 603.54,
-        "conviction_score": 0.4125,
-        "signal": "buy"
+        "value": 609.39,
+        "target_value": 609.39,
+        "conviction_score": 0.3646,
+        "signal": "strong_buy"
       }
     ],
     "skipped": [],
@@ -90,7 +122,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 2.1,
+      "mark": 2.05,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -100,8 +132,8 @@
       "name": "Sony Group Corporation",
       "source": "paper",
       "severity": "info",
-      "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still buy",
-      "mark": 25.47,
+      "message": "No stop/target breach; continue monitoring",
+      "mark": 26.56,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -122,14 +154,14 @@
       "id": "6274124b-736c-48d4-88ab-e53d3dc06cfd",
       "created_at": "2026-10-02T14:18:46.267801+00:00"
     },
-    "cash": 0.01,
+    "cash": 0.0,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
       "WIT": {
         "ticker": "WIT",
-        "shares": 285.163091,
-        "avg_cost": 2.02,
+        "shares": 297.261791,
+        "avg_cost": 2.0212,
         "name": "Wipro Limited",
         "sector": "Technology",
         "currency": "USD",
@@ -139,7 +171,7 @@
       },
       "SONY": {
         "ticker": "SONY",
-        "shares": 23.88049,
+        "shares": 22.94377,
         "avg_cost": 27.2776,
         "name": "Sony Group Corporation",
         "sector": "Technology",
@@ -899,6 +931,37 @@
         "net_cash": -18.24,
         "note": "Automated buy",
         "name": "Sony Group Corporation"
+      },
+      {
+        "id": "a13133da-d089-4cb8-b686-a1c6399f8bf1",
+        "fund_id": "6274124b-736c-48d4-88ab-e53d3dc06cfd",
+        "acted_at": "2026-12-27T07:43:58.130106+00:00",
+        "ticker": "SONY",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.93672,
+        "price": 26.56,
+        "gross": 24.88,
+        "cost": 0.04,
+        "net_cash": 24.84,
+        "note": "Automated trim",
+        "name": "Sony Group Corporation",
+        "avg_cost_at_exit": 27.2776
+      },
+      {
+        "id": "ac99f02f-b64c-4437-81c4-aba56b1af348",
+        "fund_id": "6274124b-736c-48d4-88ab-e53d3dc06cfd",
+        "acted_at": "2026-12-27T07:43:58.130106+00:00",
+        "ticker": "WIT",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 12.0987,
+        "price": 2.05,
+        "gross": 24.8,
+        "cost": 0.04,
+        "net_cash": -24.85,
+        "note": "Automated buy",
+        "name": "Wipro Limited"
       }
     ],
     "equity_curve": [
@@ -2200,9 +2263,26 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-27T07:43:58.130106+00:00",
+        "portfolio_value": 952.43,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 2,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "USD": 0.78147
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-25T14:19:19.663966+00:00",
+    "last_mark_at": "2026-12-27T07:43:58.130106+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -2210,12 +2290,12 @@
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (2 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "us_adr_asia",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-25T14:19:19.756050+00:00",
+    "generated_at": "2026-12-27T07:43:58.241634+00:00",
     "observe_only": true,
     "open_count": 7,
     "closed_count": 0,
@@ -2294,7 +2374,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-25T14:19:19.756934+00:00",
+    "generated_at": "2026-12-27T07:43:58.242704+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -2349,11 +2429,11 @@
     "readiness": {
       "ready_for_probability_analysis": false,
       "hold_closed_count": 7,
-      "swap_closed_count": 0,
+      "swap_closed_count": 1,
       "hold_with_data_quality_count": 4,
       "gaps": [
         "hold_recovery closed episodes=7 (target >=15)",
-        "swap_rotation closed rotations=0 (target >=10)"
+        "swap_rotation closed rotations=1 (target >=10)"
       ],
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
     },
@@ -2381,17 +2461,20 @@
         }
       },
       "closed": {
-        "count": 0
+        "count": 1,
+        "verdicts": {
+          "exit_outperformed": 1
+        }
       }
     },
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 3
     }
   },
   "hypothesis_integrity": {
@@ -2399,8 +2482,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-25T14:19:19.758190+00:00",
-    "as_of": "2026-12-25T14:19:19.663966+00:00",
+    "updated_at": "2026-12-27T07:43:58.244183+00:00",
+    "as_of": "2026-12-27T07:43:58.130106+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2413,7 +2496,7 @@
       "skip_underwater_urgency_when_intact": true
     },
     "holding_count": 2,
-    "underwater_count": 1,
+    "underwater_count": 0,
     "thesis_status_counts": {
       "intact": 1,
       "weakening": 1,
@@ -2422,13 +2505,13 @@
     },
     "portfolio_feedback": {
       "holding_count": 2,
-      "loser_count": 1,
-      "loser_share": 0.5,
-      "loser_nav_share": 0.5039,
+      "loser_count": 0,
+      "loser_share": 0.0,
+      "loser_nav_share": 0.0,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
-      "within_tolerance": false,
-      "intact_loser_count": 1,
+      "within_tolerance": true,
+      "intact_loser_count": 0,
       "weakening_loser_count": 0,
       "broken_loser_count": 0,
       "family_fail_rate_losers": {
@@ -2442,11 +2525,11 @@
         "cheapness": 0.0,
         "quality": 0.0,
         "dividend": 0.0,
-        "garp": 1.0,
+        "garp": 0.5,
         "risk": 0.0
       },
       "selection_feedback_flags": [],
-      "balancing_hint": "hold_intact_review_selection",
+      "balancing_hint": "maintain",
       "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
     },
     "holdings": [
@@ -2455,10 +2538,10 @@
         "name": "Sony Group Corporation",
         "thesis_status": "intact",
         "recommended_action": "hold_tolerate",
-        "underwater": true,
+        "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0663,
-        "mark": 25.47,
+        "unrealized_pct": -0.0263,
+        "mark": 26.56,
         "avg_cost": 27.2776,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2474,7 +2557,6 @@
         "failed_families": [],
         "research_verdict": "accumulate",
         "reasons": [
-          "price drawdown alone does not invalidate value thesis",
           "still buy",
           "research accumulate",
           "cheapness family still passes",
@@ -2498,12 +2580,12 @@
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0396,
-        "mark": 2.1,
-        "avg_cost": 2.02,
-        "signal": "buy",
+        "unrealized_pct": 0.0142,
+        "mark": 2.05,
+        "avg_cost": 2.0212,
+        "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.4125,
+        "conviction_score": 0.3646,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2517,14 +2599,14 @@
         "research_verdict": "neutral",
         "reasons": [
           "research verdict neutral",
-          "still buy",
+          "still strong_buy",
           "cheapness family still passes"
         ],
         "intact_reasons": [
-          "still buy",
+          "still strong_buy",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 41%"
+          "conviction 36%"
         ],
         "weaken_reasons": [
           "research verdict neutral"
@@ -2539,7 +2621,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-25T14:19:19.759652+00:00",
+    "generated_at": "2026-12-27T07:43:58.245966+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -2578,15 +2660,19 @@
       }
     },
     "swap_rotation_by_thesis": {
-      "closed_rotation_count": 0,
-      "sell_legs_total": 0,
+      "closed_rotation_count": 1,
+      "sell_legs_total": 1,
       "sell_legs_unknown_thesis": 0,
       "by_thesis_status": {
         "intact": {
           "leg_count": 0
         },
         "weakening": {
-          "leg_count": 0
+          "leg_count": 1,
+          "replacement_outperformed_rate": 0.0,
+          "verdicts": {
+            "exit_outperformed": 1
+          }
         },
         "broken": {
           "leg_count": 0
@@ -2599,10 +2685,10 @@
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
       "hold_closed_with_thesis": 7,
-      "swap_sell_legs_with_thesis": 0,
+      "swap_sell_legs_with_thesis": 1,
       "gaps": [
         "hold closed with thesis=7 (target >=8)",
-        "swap sell legs with thesis=0 (target >=5)"
+        "swap sell legs with thesis=1 (target >=5)"
       ],
       "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
     },
@@ -2613,7 +2699,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-25T14:19:19.762634+00:00",
+    "generated_at": "2026-12-27T07:43:58.249175+00:00",
     "open_count": 0,
     "closed_count": 9,
     "scored_count": 3,
@@ -2679,7 +2765,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-25T14:19:19.663966+00:00",
+    "generated_at": "2026-12-27T07:43:58.130106+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2736,42 +2822,155 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-25T14:19:19.663966+00:00",
+    "generated_at": "2026-12-27T07:43:58.130106+00:00",
     "observe_only": true,
     "influences_live": false,
-    "judge_backend": "evidence_heuristic",
-    "judge_spec_id": "heuristic.v1",
-    "parent_spec_id": null,
+    "judge_backend": "llm",
+    "judge_spec_id": "llm.v1",
+    "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 0,
-    "card_count": 0,
+    "proposal_count": 1,
+    "card_count": 1,
     "verdict_counts": {
-      "agree": 0,
+      "agree": 1,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {},
+    "by_algo_action": {
+      "buy": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      }
+    },
     "disagree_vs_heuristic_count": 0,
-    "cards": [],
-    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B.",
+    "cards": [
+      {
+        "ticker": "WIT",
+        "name": "Wipro Limited",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Screen signal is strong_buy and still_buyish remains true, supporting initiation or add within the buyish cohort.",
+          "Conviction rank 2 matches entry rank 2 with rank_drop 0, so no material rank deterioration versus sleeve entry.",
+          "Research verdict is neutral while overlay_bound is true; evidence does not support vetoing the automated buy on rank or signal grounds."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated buy"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "strong_buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 2
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 2
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "neutral"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-27T07:43:58.130106+00:00",
+        "proposal_id": "buy_tier_level:WIT:buy:2026-12-27T07:43:58.130106+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "neutral",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      }
+    ],
+    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
+    "llm_judge": {
+      "attempted": true,
+      "ok": true,
+      "fallback": null,
+      "llm_card_count": 1
+    },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-25T14:19:19.663966+00:00",
+      "generated_at": "2026-12-27T07:43:58.130106+00:00",
       "observe_only": true,
       "influences_live": false,
-      "judge_backend": "evidence_heuristic",
-      "judge_spec_id": "heuristic.v1",
-      "parent_spec_id": null,
+      "judge_backend": "llm",
+      "judge_spec_id": "llm.v1",
+      "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 0,
+      "card_count": 1,
       "verdict_counts": {
-        "agree": 0,
+        "agree": 1,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {},
+      "by_algo_action": {
+        "buy": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        }
+      },
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -2784,10 +2983,10 @@
         ],
         "note": "Hard veto stays parked (N173) until disagreement marks justify it. Shadow cards never change fills."
       },
-      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
+      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-25T14:19:19.767326+00:00",
+  "generated_at": "2026-12-27T07:44:05.613303+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

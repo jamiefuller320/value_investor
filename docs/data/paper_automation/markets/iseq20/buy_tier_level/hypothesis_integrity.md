@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-25T14:19:22.878783+00:00
+Track: `buy_tier_level` · updated 2026-12-27T07:45:37.599483+00:00
 
 ## Portfolio loser feedback
 
@@ -10,28 +10,28 @@ Track: `buy_tier_level` · updated 2026-12-25T14:19:22.878783+00:00
 
 ## Holding reviews
 
-### MIO.IR — weakening / watch_review (-4.8%)
-- research verdict caution
-- still buy
-- cheapness family still passes
-
-### GL9.IR — intact / hold_tolerate (-2.8%)
+### GL9.IR — intact / hold_tolerate (-2.5%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 73%
 
-### C5H.IR — intact / hold_tolerate (-1.3%)
+### C5H.IR — intact / hold_tolerate (-1.8%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 66%
+- conviction 68%
 
-### OIZ.IR — intact / hold_tolerate (+3.3%)
+### MIO.IR — weakening / watch_review (+0.0%)
+- research verdict caution
 - still buy
+- cheapness family still passes
+
+### OIZ.IR — intact / hold_tolerate (+2.6%)
+- still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 54%
+- conviction 41%

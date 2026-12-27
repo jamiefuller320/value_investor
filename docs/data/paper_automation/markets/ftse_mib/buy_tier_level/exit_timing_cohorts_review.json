@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-25T14:18:59.786076+00:00",
+  "generated_at": "2026-12-27T07:43:09.989772+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -56,17 +56,17 @@
   "readiness": {
     "ready_for_probability_analysis": false,
     "hold_closed_count": 16,
-    "swap_closed_count": 0,
+    "swap_closed_count": 1,
     "hold_with_data_quality_count": 15,
     "gaps": [
-      "swap_rotation closed rotations=0 (target >=10)"
+      "swap_rotation closed rotations=1 (target >=10)"
     ],
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
   },
   "hold_recovery": {
     "open": {
       "count": 3,
-      "recovered_to_breakeven": 2,
+      "recovered_to_breakeven": 3,
       "close_reasons": {
         "open": 3
       }
@@ -81,13 +81,16 @@
   },
   "swap_rotation": {
     "open": {
-      "count": 22,
+      "count": 21,
       "verdicts": {
-        "open": 22
+        "open": 21
       }
     },
     "closed": {
-      "count": 0
+      "count": 1,
+      "verdicts": {
+        "replacement_outperformed": 1
+      }
     }
   },
   "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
@@ -97,6 +100,6 @@
   },
   "checkpoints_added_this_pass": {
     "hold_episodes": 1,
-    "swap_rotations": 0
+    "swap_rotations": 3
   }
 }

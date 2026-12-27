@@ -1,15 +1,127 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-20T08:22:42.699018+00:00",
+    "local_time": "2026-12-27T07:43:33.105070+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-20T08:00:00+00:00",
-    "settle_at": "2026-12-20T09:15:00+00:00",
+    "market_open_at": "2026-12-27T08:00:00+00:00",
+    "settle_at": "2026-12-27T09:15:00+00:00",
     "can_act": false,
-    "reason": "waiting for open settle (75 min after 08:00 Europe/London)"
+    "reason": "before market open"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "b06c0a11-4927-45a6-8be7-7a7c7a13c55a",
+      "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+      "acted_at": "2026-12-27T07:43:33.105070+00:00",
+      "ticker": "AD.AS",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 0.490185,
+      "price": 36.52,
+      "gross": 17.9,
+      "cost": 0.0,
+      "net_cash": 17.9,
+      "note": "Automated trim",
+      "name": "Koninklijke Ahold Delhaize N.V.",
+      "avg_cost_at_exit": 35.9109
+    },
+    {
+      "id": "3fe06e45-e87f-44c6-96c5-f097c932d4a3",
+      "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+      "acted_at": "2026-12-27T07:43:33.105070+00:00",
+      "ticker": "PRX.AS",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 0.671831,
+      "price": 34.63,
+      "gross": 23.27,
+      "cost": 0.01,
+      "net_cash": 23.26,
+      "note": "Automated trim",
+      "name": "Prosus N.V.",
+      "avg_cost_at_exit": 34.9808
+    },
+    {
+      "id": "b001b8ae-eca0-47c7-8958-6dff53664931",
+      "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+      "acted_at": "2026-12-27T07:43:33.105070+00:00",
+      "ticker": "WKL.AS",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 0.19117,
+      "price": 97.88,
+      "gross": 18.71,
+      "cost": 0.0,
+      "net_cash": 18.71,
+      "note": "Automated trim",
+      "name": "Wolters Kluwer N.V.",
+      "avg_cost_at_exit": 90.4981
+    },
+    {
+      "id": "e372ffbb-ed13-4c9d-8085-cca99d87d4ec",
+      "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+      "acted_at": "2026-12-27T07:43:33.105070+00:00",
+      "ticker": "RAND.AS",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 0.341001,
+      "price": 43.04,
+      "gross": 14.68,
+      "cost": 0.0,
+      "net_cash": 14.67,
+      "note": "Automated trim",
+      "name": "Randstad N.V.",
+      "avg_cost_at_exit": 41.224
+    },
+    {
+      "id": "dce81eab-2e14-4740-aae3-a40cac7abc4b",
+      "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+      "acted_at": "2026-12-27T07:43:33.105070+00:00",
+      "ticker": "AKZA.AS",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 1.112876,
+      "price": 66.96,
+      "gross": 74.52,
+      "cost": 0.02,
+      "net_cash": -74.54,
+      "note": "Automated buy",
+      "name": "Akzo Nobel N.V."
+    },
+    {
+      "id": "caab7d07-0675-44ad-ba74-65275671c31a",
+      "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+      "acted_at": "2026-12-27T07:43:33.105070+00:00",
+      "ticker": "KPN.AS",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 3.691277,
+      "price": 4.837,
+      "gross": 17.85,
+      "cost": 0.0,
+      "net_cash": 17.85,
+      "note": "Automated trim",
+      "name": "Koninklijke KPN N.V.",
+      "avg_cost_at_exit": 4.3903
+    },
+    {
+      "id": "87dcbcc7-7fa0-44d3-9396-c2c2d3557155",
+      "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+      "acted_at": "2026-12-27T07:43:33.105070+00:00",
+      "ticker": "ADYEN.AS",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 0.02319,
+      "price": 846.4,
+      "gross": 19.63,
+      "cost": 0.0,
+      "net_cash": 19.62,
+      "note": "Automated trim",
+      "name": "Adyen N.V.",
+      "avg_cost_at_exit": 854.7937
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -23,8 +135,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1149.92,
-    "cash": 0.0,
+    "nav": 1163.28,
+    "cash": 37.47,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -36,200 +148,162 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 143.74,
+    "target_sleeve_value": 129.25,
     "targets": [
       {
         "ticker": "AD.AS",
         "name": "Koninklijke Ahold Delhaize N.V.",
         "signal": "strong_buy",
-        "conviction_score": 0.8917,
-        "price": 35.67
+        "conviction_score": 0.7233,
+        "price": 36.52
       },
       {
         "ticker": "PRX.AS",
         "name": "Prosus N.V.",
         "signal": "buy",
         "conviction_score": 0.7111000000000001,
-        "price": 32.635
+        "price": 34.63
       },
       {
         "ticker": "WKL.AS",
         "name": "Wolters Kluwer N.V.",
         "signal": "strong_buy",
         "conviction_score": 0.6367,
-        "price": 95.08
+        "price": 97.88
       },
       {
         "ticker": "RAND.AS",
         "name": "Randstad N.V.",
         "signal": "buy",
         "conviction_score": 0.6333,
-        "price": 42.98
+        "price": 43.04
       },
-      {
-        "ticker": "ASML.AS",
-        "name": "ASML Holding N.V.",
-        "signal": "buy",
-        "conviction_score": 0.5563,
-        "price": 1322.6
-      },
-      {
-        "ticker": "ASM.AS",
-        "name": "ASM International NV",
-        "signal": "buy",
-        "conviction_score": 0.515,
-        "price": 651.2
-      },
-      {
-        "ticker": "KPN.AS",
-        "name": "Koninklijke KPN N.V.",
-        "signal": "buy",
-        "conviction_score": 0.5105000000000001,
-        "price": 4.726
-      },
-      {
-        "ticker": "ADYEN.AS",
-        "name": "Adyen N.V.",
-        "signal": "buy",
-        "conviction_score": 0.39499999999999996,
-        "price": 817.1
-      }
-    ],
-    "anticipated_exits": [
-      {
-        "action": "sell",
-        "ticker": "AKZA.AS",
-        "name": "Akzo Nobel N.V.",
-        "reason": "No longer in the top conviction target set",
-        "shares": 1.954436,
-        "price": 66.0,
-        "value": 128.99
-      }
-    ],
-    "anticipated_grace_holds": [],
-    "anticipated_trims": [],
-    "anticipated_buys": [
-      {
-        "action": "buy",
-        "ticker": "AD.AS",
-        "name": "Koninklijke Ahold Delhaize N.V.",
-        "reason": "Top-up to equal weight",
-        "value": 20.2,
-        "price": 35.67,
-        "target_value": 143.74,
-        "conviction_score": 0.8917,
-        "signal": "strong_buy"
-      },
-      {
-        "action": "buy",
-        "ticker": "PRX.AS",
-        "name": "Prosus N.V.",
-        "reason": "Top-up to equal weight",
-        "value": 15.29,
-        "price": 32.635,
-        "target_value": 143.74,
-        "conviction_score": 0.7111000000000001,
-        "signal": "buy"
-      },
-      {
-        "action": "buy",
-        "ticker": "WKL.AS",
-        "name": "Wolters Kluwer N.V.",
-        "reason": "Top-up to equal weight",
-        "value": 11.52,
-        "price": 95.08,
-        "target_value": 143.74,
-        "conviction_score": 0.6367,
-        "signal": "strong_buy"
-      },
-      {
-        "action": "buy",
-        "ticker": "RAND.AS",
-        "name": "Randstad N.V.",
-        "reason": "Top-up to equal weight",
-        "value": 18.79,
-        "price": 42.98,
-        "target_value": 143.74,
-        "conviction_score": 0.6333,
-        "signal": "buy"
-      },
-      {
-        "action": "buy",
-        "ticker": "ASML.AS",
-        "name": "ASML Holding N.V.",
-        "reason": "Top-up to equal weight",
-        "value": 10.15,
-        "price": 1322.6,
-        "target_value": 143.74,
-        "conviction_score": 0.5563,
-        "signal": "buy"
-      },
-      {
-        "action": "buy",
-        "ticker": "ASM.AS",
-        "name": "ASM International NV",
-        "reason": "Top-up to equal weight",
-        "value": 12.51,
-        "price": 651.2,
-        "target_value": 143.74,
-        "conviction_score": 0.515,
-        "signal": "buy"
-      },
-      {
-        "action": "buy",
-        "ticker": "KPN.AS",
-        "name": "Koninklijke KPN N.V.",
-        "reason": "Top-up to equal weight",
-        "value": 10.89,
-        "price": 4.726,
-        "target_value": 143.74,
-        "conviction_score": 0.5105000000000001,
-        "signal": "buy"
-      },
-      {
-        "action": "buy",
-        "ticker": "ADYEN.AS",
-        "name": "Adyen N.V.",
-        "reason": "Top-up to equal weight",
-        "value": 29.6,
-        "price": 817.1,
-        "target_value": 143.74,
-        "conviction_score": 0.39499999999999996,
-        "signal": "buy"
-      }
-    ],
-    "anticipated_holds": [],
-    "skipped": [],
-    "waitlisted": [
       {
         "ticker": "AKZA.AS",
         "name": "Akzo Nobel N.V.",
         "signal": "buy",
         "conviction_score": 0.5850000000000001,
-        "reason": "timing_signal=wait \u2014 skipped until timing improves"
+        "price": 66.96
+      },
+      {
+        "ticker": "ASM.AS",
+        "name": "ASM International NV",
+        "signal": "buy",
+        "conviction_score": 0.5813,
+        "price": 623.2
+      },
+      {
+        "ticker": "KPN.AS",
+        "name": "Koninklijke KPN N.V.",
+        "signal": "buy",
+        "conviction_score": 0.5105000000000001,
+        "price": 4.837
+      },
+      {
+        "ticker": "ASML.AS",
+        "name": "ASML Holding N.V.",
+        "signal": "buy",
+        "conviction_score": 0.472855,
+        "price": 1271.8
+      },
+      {
+        "ticker": "ADYEN.AS",
+        "name": "Adyen N.V.",
+        "signal": "buy",
+        "conviction_score": 0.39499999999999996,
+        "price": 846.4
       }
     ],
-    "summary": "Next rebalance would target 8 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 8 buy(s)."
+    "anticipated_exits": [],
+    "anticipated_grace_holds": [],
+    "anticipated_trims": [],
+    "anticipated_buys": [
+      {
+        "action": "buy",
+        "ticker": "AKZA.AS",
+        "name": "Akzo Nobel N.V.",
+        "reason": "Top-up to equal weight",
+        "value": 37.47,
+        "price": 66.96,
+        "target_value": 129.25,
+        "conviction_score": 0.5850000000000001,
+        "signal": "buy"
+      }
+    ],
+    "anticipated_holds": [
+      {
+        "action": "hold",
+        "ticker": "AD.AS",
+        "name": "Koninklijke Ahold Delhaize N.V.",
+        "reason": "Already near equal-weight target",
+        "value": 129.25,
+        "target_value": 129.25,
+        "conviction_score": 0.7233,
+        "signal": "strong_buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "PRX.AS",
+        "name": "Prosus N.V.",
+        "reason": "Already near equal-weight target",
+        "value": 129.25,
+        "target_value": 129.25,
+        "conviction_score": 0.7111000000000001,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "WKL.AS",
+        "name": "Wolters Kluwer N.V.",
+        "reason": "Already near equal-weight target",
+        "value": 129.25,
+        "target_value": 129.25,
+        "conviction_score": 0.6367,
+        "signal": "strong_buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "RAND.AS",
+        "name": "Randstad N.V.",
+        "reason": "Already near equal-weight target",
+        "value": 129.25,
+        "target_value": 129.25,
+        "conviction_score": 0.6333,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "KPN.AS",
+        "name": "Koninklijke KPN N.V.",
+        "reason": "Already near equal-weight target",
+        "value": 129.25,
+        "target_value": 129.25,
+        "conviction_score": 0.5105000000000001,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "ADYEN.AS",
+        "name": "Adyen N.V.",
+        "reason": "Already near equal-weight target",
+        "value": 129.25,
+        "target_value": 129.25,
+        "conviction_score": 0.39499999999999996,
+        "signal": "buy"
+      }
+    ],
+    "skipped": [],
+    "waitlisted": [],
+    "summary": "Next rebalance would target 9 equal-weight sleeve(s); deploy cash into 1 buy(s); leave 6 near-target holding(s)."
   },
   "alerts": [
-    {
-      "ticker": "AKZA.AS",
-      "name": "Akzo Nobel N.V.",
-      "source": "paper",
-      "severity": "watch",
-      "message": "Technical timing is wait \u2014 avoid adding size",
-      "mark": 66.0,
-      "stop_loss": null,
-      "take_profit": null,
-      "timing_signal": "wait"
-    },
     {
       "ticker": "PRX.AS",
       "name": "Prosus N.V.",
       "source": "paper",
       "severity": "info",
-      "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still buy",
-      "mark": 32.635,
+      "message": "No stop/target breach; continue monitoring",
+      "mark": 34.63,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -240,7 +314,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 4.726,
+      "mark": 4.837,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -250,8 +324,8 @@
       "name": "Adyen N.V.",
       "source": "paper",
       "severity": "info",
-      "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still buy",
-      "mark": 817.1,
+      "message": "No stop/target breach; continue monitoring",
+      "mark": 846.4,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -262,7 +336,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 95.08,
+      "mark": 97.88,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -273,7 +347,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 1322.6,
+      "mark": 1271.8,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -282,9 +356,9 @@
       "ticker": "ASM.AS",
       "name": "ASM International NV",
       "source": "paper",
-      "severity": "info",
-      "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still buy",
-      "mark": 651.2,
+      "severity": "watch",
+      "message": "Underwater \u2014 re-check hypothesis: research verdict neutral; still buy",
+      "mark": 623.2,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -295,7 +369,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 42.98,
+      "mark": 43.04,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -306,7 +380,18 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 35.67,
+      "mark": 36.52,
+      "stop_loss": null,
+      "take_profit": null,
+      "timing_signal": "neutral"
+    },
+    {
+      "ticker": "AKZA.AS",
+      "name": "Akzo Nobel N.V.",
+      "source": "paper",
+      "severity": "info",
+      "message": "No stop/target breach; continue monitoring",
+      "mark": 66.96,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -327,25 +412,14 @@
       "id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
       "created_at": "2026-09-29T15:06:08.807522+00:00"
     },
-    "cash": 0.0,
+    "cash": 37.47,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
-      "AKZA.AS": {
-        "ticker": "AKZA.AS",
-        "shares": 1.954436,
-        "avg_cost": 60.2082,
-        "name": "Akzo Nobel N.V.",
-        "sector": "Basic Materials",
-        "currency": "EUR",
-        "stop_loss": null,
-        "take_profit": null,
-        "opened_at": "2026-09-29T16:06:08.807427+01:00"
-      },
       "PRX.AS": {
         "ticker": "PRX.AS",
-        "shares": 3.935752,
-        "avg_cost": 35.26,
+        "shares": 3.732393,
+        "avg_cost": 34.9808,
         "name": "Prosus N.V.",
         "sector": "Consumer Cyclical",
         "currency": "EUR",
@@ -355,8 +429,8 @@
       },
       "KPN.AS": {
         "ticker": "KPN.AS",
-        "shares": 28.108942,
-        "avg_cost": 4.3628,
+        "shares": 26.721961,
+        "avg_cost": 4.3903,
         "name": "Koninklijke KPN N.V.",
         "sector": "Communication Services",
         "currency": "EUR",
@@ -366,8 +440,8 @@
       },
       "ADYEN.AS": {
         "ticker": "ADYEN.AS",
-        "shares": 0.139683,
-        "avg_cost": 864.567,
+        "shares": 0.15271,
+        "avg_cost": 854.7937,
         "name": "Adyen N.V.",
         "sector": "Technology",
         "currency": "EUR",
@@ -377,8 +451,8 @@
       },
       "WKL.AS": {
         "ticker": "WKL.AS",
-        "shares": 1.390534,
-        "avg_cost": 90.0988,
+        "shares": 1.320534,
+        "avg_cost": 90.4981,
         "name": "Wolters Kluwer N.V.",
         "sector": "Industrials",
         "currency": "EUR",
@@ -388,8 +462,8 @@
       },
       "ASML.AS": {
         "ticker": "ASML.AS",
-        "shares": 0.101002,
-        "avg_cost": 1328.6678,
+        "shares": 0.108675,
+        "avg_cost": 1328.2394,
         "name": "ASML Holding N.V.",
         "sector": "Technology",
         "currency": "EUR",
@@ -399,8 +473,8 @@
       },
       "ASM.AS": {
         "ticker": "ASM.AS",
-        "shares": 0.201513,
-        "avg_cost": 694.4587,
+        "shares": 0.22072,
+        "avg_cost": 690.6944,
         "name": "ASM International NV",
         "sector": "Technology",
         "currency": "EUR",
@@ -410,8 +484,8 @@
       },
       "RAND.AS": {
         "ticker": "RAND.AS",
-        "shares": 2.907011,
-        "avg_cost": 40.96,
+        "shares": 3.003135,
+        "avg_cost": 41.224,
         "name": "Randstad N.V.",
         "sector": "Industrials",
         "currency": "EUR",
@@ -421,14 +495,25 @@
       },
       "AD.AS": {
         "ticker": "AD.AS",
-        "shares": 3.463359,
-        "avg_cost": 35.9503,
+        "shares": 3.539269,
+        "avg_cost": 35.9109,
         "name": "Koninklijke Ahold Delhaize N.V.",
         "sector": "Consumer Defensive",
         "currency": "EUR",
         "stop_loss": null,
         "take_profit": null,
         "opened_at": "2026-11-26T07:38:55.032949+00:00"
+      },
+      "AKZA.AS": {
+        "ticker": "AKZA.AS",
+        "shares": 1.112876,
+        "avg_cost": 66.96,
+        "name": "Akzo Nobel N.V.",
+        "sector": "Basic Materials",
+        "currency": "EUR",
+        "stop_loss": null,
+        "take_profit": null,
+        "opened_at": "2026-12-27T07:43:33.105070+00:00"
       }
     },
     "trades": [
@@ -2648,6 +2733,254 @@
         "net_cash": -12.01,
         "note": "Automated buy",
         "name": "Koninklijke Ahold Delhaize N.V."
+      },
+      {
+        "id": "41d5dcad-d8ad-445f-80d7-bc264bcdc756",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-21T14:18:34.149045+00:00",
+        "ticker": "AKZA.AS",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 1.954436,
+        "price": 66.0,
+        "gross": 128.99,
+        "cost": 0.03,
+        "net_cash": 128.96,
+        "note": "Automated exit \u2014 left target set",
+        "name": "Akzo Nobel N.V.",
+        "avg_cost_at_exit": 60.2082,
+        "position_closed": true
+      },
+      {
+        "id": "abc2fe15-d517-47f1-afde-003d57aa2477",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-21T14:18:34.149045+00:00",
+        "ticker": "AD.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.566095,
+        "price": 35.67,
+        "gross": 20.19,
+        "cost": 0.01,
+        "net_cash": -20.2,
+        "note": "Automated buy",
+        "name": "Koninklijke Ahold Delhaize N.V."
+      },
+      {
+        "id": "da66d92d-cf37-4a7b-b0dd-ab7b33721335",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-21T14:18:34.149045+00:00",
+        "ticker": "PRX.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.468472,
+        "price": 32.635,
+        "gross": 15.29,
+        "cost": 0.0,
+        "net_cash": -15.29,
+        "note": "Automated buy",
+        "name": "Prosus N.V."
+      },
+      {
+        "id": "f04fd49a-7010-4289-80e5-86e2ad256336",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-21T14:18:34.149045+00:00",
+        "ticker": "WKL.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.12117,
+        "price": 95.08,
+        "gross": 11.52,
+        "cost": 0.0,
+        "net_cash": -11.52,
+        "note": "Automated buy",
+        "name": "Wolters Kluwer N.V."
+      },
+      {
+        "id": "4faf37f2-3f48-466f-8f0d-049b380f8dbe",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-21T14:18:34.149045+00:00",
+        "ticker": "RAND.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.437125,
+        "price": 42.98,
+        "gross": 18.79,
+        "cost": 0.0,
+        "net_cash": -18.79,
+        "note": "Automated buy",
+        "name": "Randstad N.V."
+      },
+      {
+        "id": "d3272900-0629-4f3f-9a1f-151d49b9e61b",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-21T14:18:34.149045+00:00",
+        "ticker": "ASML.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.007673,
+        "price": 1322.6,
+        "gross": 10.15,
+        "cost": 0.0,
+        "net_cash": -10.15,
+        "note": "Automated buy",
+        "name": "ASML Holding N.V."
+      },
+      {
+        "id": "a8cbbeda-0669-4c3c-91bc-c68f8c912c72",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-21T14:18:34.149045+00:00",
+        "ticker": "ASM.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.019207,
+        "price": 651.2,
+        "gross": 12.51,
+        "cost": 0.0,
+        "net_cash": -12.51,
+        "note": "Automated buy",
+        "name": "ASM International NV"
+      },
+      {
+        "id": "55e8e420-db1b-4f99-80ea-27d9844432e2",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-21T14:18:34.149045+00:00",
+        "ticker": "KPN.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 2.304296,
+        "price": 4.726,
+        "gross": 10.89,
+        "cost": 0.0,
+        "net_cash": -10.89,
+        "note": "Automated buy",
+        "name": "Koninklijke KPN N.V."
+      },
+      {
+        "id": "82df1df7-fb8d-4f5b-92d3-37760e4764b5",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-21T14:18:34.149045+00:00",
+        "ticker": "ADYEN.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.036217,
+        "price": 817.1,
+        "gross": 29.59,
+        "cost": 0.01,
+        "net_cash": -29.6,
+        "note": "Automated buy",
+        "name": "Adyen N.V."
+      },
+      {
+        "id": "b06c0a11-4927-45a6-8be7-7a7c7a13c55a",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-27T07:43:33.105070+00:00",
+        "ticker": "AD.AS",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.490185,
+        "price": 36.52,
+        "gross": 17.9,
+        "cost": 0.0,
+        "net_cash": 17.9,
+        "note": "Automated trim",
+        "name": "Koninklijke Ahold Delhaize N.V.",
+        "avg_cost_at_exit": 35.9109
+      },
+      {
+        "id": "3fe06e45-e87f-44c6-96c5-f097c932d4a3",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-27T07:43:33.105070+00:00",
+        "ticker": "PRX.AS",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.671831,
+        "price": 34.63,
+        "gross": 23.27,
+        "cost": 0.01,
+        "net_cash": 23.26,
+        "note": "Automated trim",
+        "name": "Prosus N.V.",
+        "avg_cost_at_exit": 34.9808
+      },
+      {
+        "id": "b001b8ae-eca0-47c7-8958-6dff53664931",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-27T07:43:33.105070+00:00",
+        "ticker": "WKL.AS",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.19117,
+        "price": 97.88,
+        "gross": 18.71,
+        "cost": 0.0,
+        "net_cash": 18.71,
+        "note": "Automated trim",
+        "name": "Wolters Kluwer N.V.",
+        "avg_cost_at_exit": 90.4981
+      },
+      {
+        "id": "e372ffbb-ed13-4c9d-8085-cca99d87d4ec",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-27T07:43:33.105070+00:00",
+        "ticker": "RAND.AS",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.341001,
+        "price": 43.04,
+        "gross": 14.68,
+        "cost": 0.0,
+        "net_cash": 14.67,
+        "note": "Automated trim",
+        "name": "Randstad N.V.",
+        "avg_cost_at_exit": 41.224
+      },
+      {
+        "id": "dce81eab-2e14-4740-aae3-a40cac7abc4b",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-27T07:43:33.105070+00:00",
+        "ticker": "AKZA.AS",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 1.112876,
+        "price": 66.96,
+        "gross": 74.52,
+        "cost": 0.02,
+        "net_cash": -74.54,
+        "note": "Automated buy",
+        "name": "Akzo Nobel N.V."
+      },
+      {
+        "id": "caab7d07-0675-44ad-ba74-65275671c31a",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-27T07:43:33.105070+00:00",
+        "ticker": "KPN.AS",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 3.691277,
+        "price": 4.837,
+        "gross": 17.85,
+        "cost": 0.0,
+        "net_cash": 17.85,
+        "note": "Automated trim",
+        "name": "Koninklijke KPN N.V.",
+        "avg_cost_at_exit": 4.3903
+      },
+      {
+        "id": "87dcbcc7-7fa0-44d3-9396-c2c2d3557155",
+        "fund_id": "f7ff3880-4741-47e9-9b8c-d79003e1aaa1",
+        "acted_at": "2026-12-27T07:43:33.105070+00:00",
+        "ticker": "ADYEN.AS",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.02319,
+        "price": 846.4,
+        "gross": 19.63,
+        "cost": 0.0,
+        "net_cash": 19.62,
+        "note": "Automated trim",
+        "name": "Adyen N.V.",
+        "avg_cost_at_exit": 854.7937
       }
     ],
     "equity_curve": [
@@ -3842,26 +4175,120 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-21T14:18:34.149045+00:00",
+        "portfolio_value": 1149.85,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 8,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-22T14:18:32.130905+00:00",
+        "portfolio_value": 1149.85,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 8,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-23T14:18:30.554581+00:00",
+        "portfolio_value": 1149.85,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 8,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-24T14:18:43.539932+00:00",
+        "portfolio_value": 1149.85,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 8,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-25T14:19:00.503601+00:00",
+        "portfolio_value": 1149.85,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 8,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-27T07:43:33.105070+00:00",
+        "portfolio_value": 1163.28,
+        "cash": 37.47,
+        "contributed_capital": 1000.0,
+        "positions": 9,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-20T08:22:42.699018+00:00",
+    "last_mark_at": "2026-12-27T07:43:33.105070+00:00",
     "rebalance_state": {
-      "exit_streak": {
-        "AKZA.AS": 1
-      },
+      "exit_streak": {},
       "reentry_cooldown": {}
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (7 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "aex",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-20T08:22:42.707426+00:00",
+    "generated_at": "2026-12-27T07:43:33.113267+00:00",
     "observe_only": true,
-    "open_count": 19,
+    "open_count": 20,
     "closed_count": 0,
     "by_exit_kind": {
       "grace": {
@@ -3896,7 +4323,7 @@
       }
     },
     "first_episode": {
-      "open_count": 10,
+      "open_count": 11,
       "closed_count": 0,
       "by_exit_kind": {
         "grace": {
@@ -3932,13 +4359,13 @@
       }
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
-    "ingested_this_pass": 0,
-    "checkpoints_added_this_pass": 5
+    "ingested_this_pass": 1,
+    "checkpoints_added_this_pass": 2
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-20T08:22:42.708949+00:00",
+    "generated_at": "2026-12-27T07:43:33.115099+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -3993,10 +4420,10 @@
     "readiness": {
       "ready_for_probability_analysis": false,
       "hold_closed_count": 17,
-      "swap_closed_count": 0,
+      "swap_closed_count": 1,
       "hold_with_data_quality_count": 23,
       "gaps": [
-        "swap_rotation closed rotations=0 (target >=10)"
+        "swap_rotation closed rotations=1 (target >=10)"
       ],
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
     },
@@ -4025,16 +4452,19 @@
         }
       },
       "closed": {
-        "count": 0
+        "count": 1,
+        "verdicts": {
+          "replacement_outperformed": 1
+        }
       }
     },
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
-      "hold_episodes": 1,
-      "swap_rotations": 0
+      "hold_episodes": 0,
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 5,
+      "hold_episodes": 1,
       "swap_rotations": 3
     }
   },
@@ -4043,8 +4473,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-12-20T08:22:42.711105+00:00",
-    "as_of": "2026-12-20T08:22:42.699018+00:00",
+    "updated_at": "2026-12-27T07:43:33.117113+00:00",
+    "as_of": "2026-12-27T07:43:33.105070+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -4057,221 +4487,56 @@
       "skip_underwater_urgency_when_intact": true
     },
     "holding_count": 9,
-    "underwater_count": 3,
+    "underwater_count": 1,
     "thesis_status_counts": {
-      "intact": 7,
-      "weakening": 2,
+      "intact": 6,
+      "weakening": 3,
       "broken": 0,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
       "holding_count": 9,
-      "loser_count": 3,
-      "loser_share": 0.3333,
-      "loser_nav_share": 0.3251,
+      "loser_count": 1,
+      "loser_share": 0.1111,
+      "loser_nav_share": 0.1222,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
-      "intact_loser_count": 3,
-      "weakening_loser_count": 0,
+      "intact_loser_count": 0,
+      "weakening_loser_count": 1,
       "broken_loser_count": 0,
       "family_fail_rate_losers": {
         "cheapness": 0.0,
         "quality": 0.0,
-        "dividend": 0.3333,
-        "garp": 0.6667,
+        "dividend": 0.0,
+        "garp": 0.0,
         "risk": 0.0
       },
       "family_fail_rate_non_losers": {
         "cheapness": 0.0,
         "quality": 0.0,
-        "dividend": 0.0,
-        "garp": 0.5,
+        "dividend": 0.125,
+        "garp": 0.625,
         "risk": 0.0
       },
       "selection_feedback_flags": [],
-      "balancing_hint": "tolerate_intact_losers",
+      "balancing_hint": "maintain",
       "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
     },
     "holdings": [
       {
-        "ticker": "PRX.AS",
-        "name": "Prosus N.V.",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": true,
-        "deep_underwater": false,
-        "unrealized_pct": -0.0744,
-        "mark": 32.635,
-        "avg_cost": 35.26,
-        "signal": "buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.7111,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "price drawdown alone does not invalidate value thesis",
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 71%"
-        ],
-        "intact_reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 71%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
-      },
-      {
         "ticker": "ASM.AS",
         "name": "ASM International NV",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": true,
-        "deep_underwater": false,
-        "unrealized_pct": -0.0623,
-        "mark": 651.2,
-        "avg_cost": 694.4587,
-        "signal": "buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.515,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "risk"
-        ],
-        "failed_families": [
-          "garp"
-        ],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "price drawdown alone does not invalidate value thesis",
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 52%"
-        ],
-        "intact_reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 52%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
-      },
-      {
-        "ticker": "ADYEN.AS",
-        "name": "Adyen N.V.",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": true,
-        "deep_underwater": false,
-        "unrealized_pct": -0.0549,
-        "mark": 817.1,
-        "avg_cost": 864.567,
-        "signal": "buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.395,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "risk"
-        ],
-        "failed_families": [
-          "dividend",
-          "garp"
-        ],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "price drawdown alone does not invalidate value thesis",
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 39%"
-        ],
-        "intact_reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 39%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
-      },
-      {
-        "ticker": "AD.AS",
-        "name": "Koninklijke Ahold Delhaize N.V.",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": -0.0078,
-        "mark": 35.67,
-        "avg_cost": 35.9503,
-        "signal": "strong_buy",
-        "timing_signal": "neutral",
-        "conviction_score": 0.8917,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "garp",
-          "risk"
-        ],
-        "failed_families": [],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "still strong_buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 89%"
-        ],
-        "intact_reasons": [
-          "still strong_buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 89%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
-      },
-      {
-        "ticker": "ASML.AS",
-        "name": "ASML Holding N.V.",
         "thesis_status": "weakening",
         "recommended_action": "watch_review",
-        "underwater": false,
+        "underwater": true,
         "deep_underwater": false,
-        "unrealized_pct": -0.0046,
-        "mark": 1322.6,
-        "avg_cost": 1328.6678,
+        "unrealized_pct": -0.0977,
+        "mark": 623.2,
+        "avg_cost": 690.6944,
         "signal": "buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.5563,
+        "conviction_score": 0.5813,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -4291,11 +4556,213 @@
           "still buy",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 56%"
+          "conviction 58%"
         ],
         "weaken_reasons": [
           "research verdict neutral"
         ],
+        "broken_reasons": []
+      },
+      {
+        "ticker": "ASML.AS",
+        "name": "ASML Holding N.V.",
+        "thesis_status": "weakening",
+        "recommended_action": "watch_review",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": -0.0425,
+        "mark": 1271.8,
+        "avg_cost": 1328.2394,
+        "signal": "buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.4729,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "garp",
+          "risk"
+        ],
+        "failed_families": [],
+        "research_verdict": "caution",
+        "reasons": [
+          "research verdict caution",
+          "still buy",
+          "cheapness family still passes"
+        ],
+        "intact_reasons": [
+          "still buy",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 47%"
+        ],
+        "weaken_reasons": [
+          "research verdict caution"
+        ],
+        "broken_reasons": []
+      },
+      {
+        "ticker": "PRX.AS",
+        "name": "Prosus N.V.",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": -0.01,
+        "mark": 34.63,
+        "avg_cost": 34.9808,
+        "signal": "buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.7111,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "garp",
+          "risk"
+        ],
+        "failed_families": [],
+        "research_verdict": "accumulate",
+        "reasons": [
+          "still buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 71%"
+        ],
+        "intact_reasons": [
+          "still buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 71%"
+        ],
+        "weaken_reasons": [],
+        "broken_reasons": []
+      },
+      {
+        "ticker": "ADYEN.AS",
+        "name": "Adyen N.V.",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": -0.0098,
+        "mark": 846.4,
+        "avg_cost": 854.7937,
+        "signal": "buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.395,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "risk"
+        ],
+        "failed_families": [
+          "dividend",
+          "garp"
+        ],
+        "research_verdict": "accumulate",
+        "reasons": [
+          "still buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 39%"
+        ],
+        "intact_reasons": [
+          "still buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 39%"
+        ],
+        "weaken_reasons": [],
+        "broken_reasons": []
+      },
+      {
+        "ticker": "AKZA.AS",
+        "name": "Akzo Nobel N.V.",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": 0.0,
+        "mark": 66.96,
+        "avg_cost": 66.96,
+        "signal": "buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.585,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "risk"
+        ],
+        "failed_families": [
+          "garp"
+        ],
+        "research_verdict": "accumulate",
+        "reasons": [
+          "still buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 59%"
+        ],
+        "intact_reasons": [
+          "still buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 59%"
+        ],
+        "weaken_reasons": [],
+        "broken_reasons": []
+      },
+      {
+        "ticker": "AD.AS",
+        "name": "Koninklijke Ahold Delhaize N.V.",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": 0.017,
+        "mark": 36.52,
+        "avg_cost": 35.9109,
+        "signal": "strong_buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.7233,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "risk"
+        ],
+        "failed_families": [
+          "garp"
+        ],
+        "research_verdict": "accumulate",
+        "reasons": [
+          "still strong_buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 72%"
+        ],
+        "intact_reasons": [
+          "still strong_buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 72%"
+        ],
+        "weaken_reasons": [],
         "broken_reasons": []
       },
       {
@@ -4305,9 +4772,9 @@
         "recommended_action": "watch_review",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0493,
-        "mark": 42.98,
-        "avg_cost": 40.96,
+        "unrealized_pct": 0.0441,
+        "mark": 43.04,
+        "avg_cost": 41.224,
         "signal": "buy",
         "timing_signal": "neutral",
         "conviction_score": 0.6333,
@@ -4344,9 +4811,9 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0553,
-        "mark": 95.08,
-        "avg_cost": 90.0988,
+        "unrealized_pct": 0.0816,
+        "mark": 97.88,
+        "avg_cost": 90.4981,
         "signal": "strong_buy",
         "timing_signal": "neutral",
         "conviction_score": 0.6367,
@@ -4385,9 +4852,9 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0832,
-        "mark": 4.726,
-        "avg_cost": 4.3628,
+        "unrealized_pct": 0.1017,
+        "mark": 4.837,
+        "avg_cost": 4.3903,
         "signal": "buy",
         "timing_signal": "neutral",
         "conviction_score": 0.5105,
@@ -4418,47 +4885,6 @@
         ],
         "weaken_reasons": [],
         "broken_reasons": []
-      },
-      {
-        "ticker": "AKZA.AS",
-        "name": "Akzo Nobel N.V.",
-        "thesis_status": "intact",
-        "recommended_action": "hold_tolerate",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.0962,
-        "mark": 66.0,
-        "avg_cost": 60.2082,
-        "signal": "buy",
-        "timing_signal": "wait",
-        "conviction_score": 0.585,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "risk"
-        ],
-        "failed_families": [
-          "garp"
-        ],
-        "research_verdict": "accumulate",
-        "reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 59%"
-        ],
-        "intact_reasons": [
-          "still buy",
-          "research accumulate",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 59%"
-        ],
-        "weaken_reasons": [],
-        "broken_reasons": []
       }
     ],
     "note": "Hypothesis-first underwater review. Does not auto-sell. Feeds exit_urgency dampening/boost and portfolio balancing hints."
@@ -4468,7 +4894,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-20T08:22:42.713562+00:00",
+    "generated_at": "2026-12-27T07:43:33.119634+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -4508,15 +4934,19 @@
       }
     },
     "swap_rotation_by_thesis": {
-      "closed_rotation_count": 0,
-      "sell_legs_total": 0,
+      "closed_rotation_count": 1,
+      "sell_legs_total": 7,
       "sell_legs_unknown_thesis": 0,
       "by_thesis_status": {
         "intact": {
           "leg_count": 0
         },
         "weakening": {
-          "leg_count": 0
+          "leg_count": 7,
+          "replacement_outperformed_rate": 1.0,
+          "verdicts": {
+            "replacement_outperformed": 7
+          }
         },
         "broken": {
           "leg_count": 0
@@ -4527,13 +4957,11 @@
       }
     },
     "readiness": {
-      "ready_for_thesis_outcome_analysis": false,
+      "ready_for_thesis_outcome_analysis": true,
       "hold_closed_with_thesis": 17,
-      "swap_sell_legs_with_thesis": 0,
-      "gaps": [
-        "swap sell legs with thesis=0 (target >=5)"
-      ],
-      "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
+      "swap_sell_legs_with_thesis": 7,
+      "gaps": [],
+      "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
     },
     "learning_hints": [],
     "note": "Links thesis_status_at_start on exit_timing cohorts to hold-recovery and swap-rotation outcomes. Does not auto-apply exit policy."
@@ -4542,8 +4970,8 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-12-20T08:22:42.718866+00:00",
-    "open_count": 0,
+    "generated_at": "2026-12-27T07:43:33.124379+00:00",
+    "open_count": 1,
     "closed_count": 17,
     "scored_count": 4,
     "scored_count_all": 17,
@@ -4601,14 +5029,14 @@
       "recommit_scored": 13
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
-    "ingested_this_pass": 0,
-    "marked_this_pass": 1,
-    "closed_this_pass": 1
+    "ingested_this_pass": 1,
+    "marked_this_pass": 0,
+    "closed_this_pass": 0
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-20T08:22:42.699018+00:00",
+    "generated_at": "2026-12-27T07:43:33.105070+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -4665,7 +5093,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-20T08:22:42.699018+00:00",
+    "generated_at": "2026-12-27T07:43:33.105070+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -4673,39 +5101,148 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 0,
-    "card_count": 0,
+    "proposal_count": 1,
+    "card_count": 1,
     "verdict_counts": {
-      "agree": 0,
+      "agree": 1,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {},
+    "by_algo_action": {
+      "buy": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      }
+    },
     "disagree_vs_heuristic_count": 0,
-    "cards": [],
+    "cards": [
+      {
+        "ticker": "AKZA.AS",
+        "name": "Akzo Nobel N.V.",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Screen signal is buy and still_buyish remains true at decision time.",
+          "Conviction rank 5 matches entry rank 5 with rank_drop 0, below the hold gate threshold of 3.",
+          "Research overlay is bound with verdict accumulate; no FCF basis overlay flag."
+        ],
+        "evidence": [
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 5
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 5
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level_native",
+        "logged_at": "2026-12-27T07:43:33.105070+00:00",
+        "proposal_id": "buy_tier_level_native:AKZA.AS:buy:2026-12-27T07:43:33.105070+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      }
+    ],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null
+      "fallback": null,
+      "llm_card_count": 1
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-12-20T08:22:42.699018+00:00",
+      "generated_at": "2026-12-27T07:43:33.105070+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 0,
+      "card_count": 1,
       "verdict_counts": {
-        "agree": 0,
+        "agree": 1,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {},
+      "by_algo_action": {
+        "buy": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        }
+      },
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -4721,7 +5258,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-20T08:22:42.727228+00:00",
+  "generated_at": "2026-12-27T07:43:38.264844+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (EUR reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,

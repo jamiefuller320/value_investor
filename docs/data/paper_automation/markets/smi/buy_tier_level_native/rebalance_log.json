@@ -36462,5 +36462,658 @@
       },
       "cards": []
     }
+  },
+  {
+    "schema_version": 2,
+    "logged_at": "2026-12-27T07:45:25.722812+00:00",
+    "track_id": "buy_tier_level_native",
+    "track_label": "Buy-tier level native (CHF reporting, no FX friction, cold-start capital epoch)",
+    "strategy_mode": "automated",
+    "screen_source": {
+      "path": "docs/data/paper_automation/markets/smi/screen_latest.json",
+      "run_at": "2026-12-27T06:26:31.806309+00:00",
+      "generated_at": "2026-12-27T07:45:09.988152+00:00"
+    },
+    "knob_epoch_started_at": null,
+    "gate": {
+      "local_time": "2026-12-27T07:45:17.656399+00:00",
+      "trading_day": true,
+      "after_settle": false,
+      "market_open_at": "2026-12-27T08:00:00+00:00",
+      "settle_at": "2026-12-27T09:15:00+00:00",
+      "can_act": false,
+      "reason": "before market open"
+    },
+    "acted": true,
+    "note": "Rebalanced after open settle (5 trade(s)).",
+    "selection": {
+      "skip_timing_wait": true,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "use_adjusted_signal": false,
+      "require_research_accumulate": false,
+      "use_momentum_grace": false,
+      "use_graduated_allocation": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "min_rebalance_notional_gbp": 10.0,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false
+    },
+    "max_positions": 120,
+    "trade_cost_pct": 0.0003,
+    "candidates": [
+      {
+        "ticker": "AMRZ.SW",
+        "name": "Amrize AG",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.7350000000000001,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Basic Materials",
+        "price": 39.48,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "ALC.SW",
+        "name": "Alcon Inc.",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.3315,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Healthcare",
+        "price": 67.64,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "NOVN.SW",
+        "name": "Novartis AG",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.4275,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Healthcare",
+        "price": 130.76,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "LOGN.SW",
+        "name": "Logitech International S.A.",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.41409999999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Technology",
+        "price": 85.54,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "PGHN.SW",
+        "name": "Partners Group Holding AG",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.5177,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Financial Services",
+        "price": 590.0,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "CFR.SW",
+        "name": "Compagnie Financi\u00e8re Richemont SA",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.2063,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Consumer Cyclical",
+        "price": 167.0,
+        "research_verdict": "neutral",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "screen_buy_tier": [
+      {
+        "ticker": "AMRZ.SW",
+        "name": "Amrize AG",
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+        "conviction_score": 0.7350000000000001,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Basic Materials",
+        "price": 39.48,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "ALC.SW",
+        "name": "Alcon Inc.",
+        "signal": "buy",
+        "adjusted_signal": "hold",
+        "conviction_score": 0.3315,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Healthcare",
+        "price": 67.64,
+        "research_verdict": "caution",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "NOVN.SW",
+        "name": "Novartis AG",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.4275,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Healthcare",
+        "price": 130.76,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "LOGN.SW",
+        "name": "Logitech International S.A.",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.41409999999999997,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Technology",
+        "price": 85.54,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "PGHN.SW",
+        "name": "Partners Group Holding AG",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.5177,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Financial Services",
+        "price": 590.0,
+        "research_verdict": "accumulate",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      },
+      {
+        "ticker": "CFR.SW",
+        "name": "Compagnie Financi\u00e8re Richemont SA",
+        "signal": "buy",
+        "adjusted_signal": "buy",
+        "conviction_score": 0.2063,
+        "data_quality_score": 1.0,
+        "timing_signal": "neutral",
+        "sector": "Consumer Cyclical",
+        "price": 167.0,
+        "research_verdict": "neutral",
+        "fcf_basis_overlay": false,
+        "overlay_bound": true
+      }
+    ],
+    "gate_excluded": [],
+    "plan": {
+      "rules": [
+        "Universe: only strong_buy / buy names from the latest screen.",
+        "Timing filter: names with timing_signal=wait are excluded from new buys.",
+        "Conviction floor: min_conviction=0.00.",
+        "Sector cap: disabled.",
+        "Ranking: highest conviction_score first, keep at most 120 names.",
+        "Sizing: equal-weight sleeves of current NAV after exits; buys limited by remaining cash.",
+        "Costs: buy 0.03% / sell 0.03% (legacy symmetric slot 0.03%).",
+        "Hold buffer: full exit only after 2 consecutive rebalance(s) outside the target set.",
+        "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
+        "Dust guard: skip trim/top-up adjustments below \u00a310."
+      ],
+      "nav": 1108.57,
+      "cash": 184.79,
+      "max_positions": 120,
+      "min_conviction": 0.0,
+      "sector_cap": 1.0,
+      "skip_timing_wait": true,
+      "use_momentum_grace": false,
+      "exit_confirm_screens": 2,
+      "reentry_cooldown_screens": 1,
+      "still_in_buy_set_hold": false,
+      "rank_drop_exit_min": 3,
+      "block_rebuy_while_in_candidates": false,
+      "min_rebalance_notional_gbp": 10.0,
+      "target_sleeve_value": 184.76,
+      "targets": [
+        {
+          "ticker": "AMRZ.SW",
+          "name": "Amrize AG",
+          "signal": "strong_buy",
+          "conviction_score": 0.7350000000000001,
+          "price": 39.48
+        },
+        {
+          "ticker": "PGHN.SW",
+          "name": "Partners Group Holding AG",
+          "signal": "buy",
+          "conviction_score": 0.5177,
+          "price": 590.0
+        },
+        {
+          "ticker": "NOVN.SW",
+          "name": "Novartis AG",
+          "signal": "buy",
+          "conviction_score": 0.4275,
+          "price": 130.76
+        },
+        {
+          "ticker": "LOGN.SW",
+          "name": "Logitech International S.A.",
+          "signal": "buy",
+          "conviction_score": 0.41409999999999997,
+          "price": 85.54
+        },
+        {
+          "ticker": "ALC.SW",
+          "name": "Alcon Inc.",
+          "signal": "buy",
+          "conviction_score": 0.3315,
+          "price": 67.64
+        },
+        {
+          "ticker": "CFR.SW",
+          "name": "Compagnie Financi\u00e8re Richemont SA",
+          "signal": "buy",
+          "conviction_score": 0.2063,
+          "price": 167.0
+        }
+      ],
+      "anticipated_exits": [],
+      "anticipated_grace_holds": [],
+      "anticipated_trims": [],
+      "anticipated_buys": [
+        {
+          "action": "buy",
+          "ticker": "AMRZ.SW",
+          "name": "Amrize AG",
+          "reason": "New sleeve",
+          "value": 184.76,
+          "price": 39.48,
+          "target_value": 184.76,
+          "conviction_score": 0.7350000000000001,
+          "signal": "strong_buy"
+        }
+      ],
+      "anticipated_holds": [
+        {
+          "action": "hold",
+          "ticker": "PGHN.SW",
+          "name": "Partners Group Holding AG",
+          "reason": "Already near equal-weight target",
+          "value": 184.76,
+          "target_value": 184.76,
+          "conviction_score": 0.5177,
+          "signal": "buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "NOVN.SW",
+          "name": "Novartis AG",
+          "reason": "Already near equal-weight target",
+          "value": 184.76,
+          "target_value": 184.76,
+          "conviction_score": 0.4275,
+          "signal": "buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "LOGN.SW",
+          "name": "Logitech International S.A.",
+          "reason": "Already near equal-weight target",
+          "value": 184.76,
+          "target_value": 184.76,
+          "conviction_score": 0.41409999999999997,
+          "signal": "buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "ALC.SW",
+          "name": "Alcon Inc.",
+          "reason": "Already near equal-weight target",
+          "value": 184.76,
+          "target_value": 184.76,
+          "conviction_score": 0.3315,
+          "signal": "buy"
+        },
+        {
+          "action": "hold",
+          "ticker": "CFR.SW",
+          "name": "Compagnie Financi\u00e8re Richemont SA",
+          "reason": "Already near equal-weight target",
+          "value": 184.74,
+          "target_value": 184.76,
+          "conviction_score": 0.2063,
+          "signal": "buy"
+        }
+      ],
+      "skipped": [],
+      "waitlisted": [],
+      "summary": "Next rebalance would target 6 equal-weight sleeve(s); deploy cash into 1 buy(s); leave 5 near-target holding(s)."
+    },
+    "trades": [
+      {
+        "id": "b175028f-ec20-4920-8e56-9aba3115537a",
+        "fund_id": "e27da3c3-a0f6-40cb-9a73-a08e7cce46cd",
+        "acted_at": "2026-12-27T07:45:17.656399+00:00",
+        "ticker": "PGHN.SW",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.152736,
+        "price": 590.0,
+        "gross": 90.11,
+        "cost": 0.02,
+        "net_cash": 90.09,
+        "note": "Automated trim",
+        "name": "Partners Group Holding AG",
+        "avg_cost_at_exit": 621.9742
+      },
+      {
+        "id": "227aaab7-4570-4b1e-aaa6-8a23ab4f6fb2",
+        "fund_id": "e27da3c3-a0f6-40cb-9a73-a08e7cce46cd",
+        "acted_at": "2026-12-27T07:45:17.656399+00:00",
+        "ticker": "NOVN.SW",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.687218,
+        "price": 130.76,
+        "gross": 89.86,
+        "cost": 0.02,
+        "net_cash": 89.84,
+        "note": "Automated trim",
+        "name": "Novartis AG",
+        "avg_cost_at_exit": 124.2078
+      },
+      {
+        "id": "d9e8d182-ccec-49c6-926e-966ddece5aa1",
+        "fund_id": "e27da3c3-a0f6-40cb-9a73-a08e7cce46cd",
+        "acted_at": "2026-12-27T07:45:17.656399+00:00",
+        "ticker": "LOGN.SW",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 1.081354,
+        "price": 85.54,
+        "gross": 92.5,
+        "cost": 0.02,
+        "net_cash": 92.48,
+        "note": "Automated trim",
+        "name": "Logitech International S.A.",
+        "avg_cost_at_exit": 83.9845
+      },
+      {
+        "id": "12ea1eff-33be-410b-8887-6af339a37505",
+        "fund_id": "e27da3c3-a0f6-40cb-9a73-a08e7cce46cd",
+        "acted_at": "2026-12-27T07:45:17.656399+00:00",
+        "ticker": "ALC.SW",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 1.43686,
+        "price": 67.64,
+        "gross": 97.19,
+        "cost": 0.02,
+        "net_cash": 97.16,
+        "note": "Automated trim",
+        "name": "Alcon Inc.",
+        "avg_cost_at_exit": 63.2856
+      },
+      {
+        "id": "175e93d2-2791-4f4f-859e-f55819c9e7c9",
+        "fund_id": "e27da3c3-a0f6-40cb-9a73-a08e7cce46cd",
+        "acted_at": "2026-12-27T07:45:17.656399+00:00",
+        "ticker": "CFR.SW",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 1.106223,
+        "price": 167.0,
+        "gross": 184.74,
+        "cost": 0.05,
+        "net_cash": -184.79,
+        "note": "Automated buy",
+        "name": "Compagnie Financi\u00e8re Richemont SA"
+      }
+    ],
+    "nav_before": 1108.71,
+    "cash_before": 0.0,
+    "contributed_capital_before": 1000.0,
+    "holdings_before": [
+      {
+        "ticker": "NOVN.SW",
+        "shares": 2.100211,
+        "avg_cost": 124.2078,
+        "sector": "Healthcare",
+        "name": "Novartis AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "LOGN.SW",
+        "shares": 3.241306,
+        "avg_cost": 83.9845,
+        "sector": "Technology",
+        "name": "Logitech International S.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "PGHN.SW",
+        "shares": 0.465894,
+        "avg_cost": 621.9742,
+        "sector": "Financial Services",
+        "name": "Partners Group Holding AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "ALC.SW",
+        "shares": 4.168397,
+        "avg_cost": 63.2856,
+        "sector": "Healthcare",
+        "name": "Alcon Inc.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_before": {
+      "exit_streak": {},
+      "reentry_cooldown": {}
+    },
+    "nav_after": 1108.57,
+    "cash_after": 184.79,
+    "holdings_after": [
+      {
+        "ticker": "NOVN.SW",
+        "shares": 1.412993,
+        "avg_cost": 124.2078,
+        "sector": "Healthcare",
+        "name": "Novartis AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "LOGN.SW",
+        "shares": 2.159952,
+        "avg_cost": 83.9845,
+        "sector": "Technology",
+        "name": "Logitech International S.A.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "PGHN.SW",
+        "shares": 0.313158,
+        "avg_cost": 621.9742,
+        "sector": "Financial Services",
+        "name": "Partners Group Holding AG",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "ALC.SW",
+        "shares": 2.731537,
+        "avg_cost": 63.2856,
+        "sector": "Healthcare",
+        "name": "Alcon Inc.",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      },
+      {
+        "ticker": "CFR.SW",
+        "shares": 1.106223,
+        "avg_cost": 167.0,
+        "sector": "Consumer Cyclical",
+        "name": "Compagnie Financi\u00e8re Richemont SA",
+        "momentum_grace": false,
+        "stop_loss": null,
+        "take_profit": null
+      }
+    ],
+    "rebalance_state_after": {
+      "exit_streak": {},
+      "reentry_cooldown": {}
+    },
+    "llm_agree_veto_shadow": {
+      "observe_only": true,
+      "influences_live": false,
+      "judge_backend": "llm",
+      "judge_spec_id": "llm.v1",
+      "parent_spec_id": "heuristic.v1",
+      "verdict_counts": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      },
+      "cards": [
+        {
+          "ticker": "CFR.SW",
+          "name": "Compagnie Financi\u00e8re Richemont SA",
+          "algo_action": "buy",
+          "algo_reason": "Automated buy",
+          "shadow_verdict": "agree",
+          "reasons": [
+            "Screen signal is buy and still_buyish is true, so the name is in the buyish cohort at decision time.",
+            "Conviction_rank 6 equals entry_rank 6 with rank_drop 0, so there is no rank deterioration relative to sleeve entry.",
+            "Research verdict is neutral with overlay_bound true; that does not provide a decisive veto basis against an automated buy aligned with the screen."
+          ],
+          "evidence": [
+            {
+              "kind": "algo_reason",
+              "source": "plan_or_trade",
+              "detail": "Automated buy"
+            },
+            {
+              "kind": "screen_signal",
+              "source": "candidates",
+              "detail": "Effective signal at decision time",
+              "value": "buy"
+            },
+            {
+              "kind": "conviction_rank",
+              "source": "candidates",
+              "detail": "1-based conviction rank among buyish names",
+              "value": 6
+            },
+            {
+              "kind": "entry_rank",
+              "source": "rebalance_state",
+              "detail": "Conviction rank recorded at sleeve entry",
+              "value": 6
+            },
+            {
+              "kind": "rank_drop",
+              "source": "derived",
+              "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+              "value": 0
+            },
+            {
+              "kind": "research_verdict",
+              "source": "candidates",
+              "detail": "Research overlay verdict at decision time",
+              "value": "neutral"
+            },
+            {
+              "kind": "still_buyish",
+              "source": "derived",
+              "detail": "Name remains buy/strong_buy on the decision screen",
+              "value": true
+            },
+            {
+              "kind": "overlay_bound",
+              "source": "candidates",
+              "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+              "value": true
+            }
+          ],
+          "judge_backend": "llm",
+          "judge_spec_id": "llm.v1",
+          "influences_live": false,
+          "observe_only": true,
+          "track_id": "buy_tier_level_native",
+          "logged_at": "2026-12-27T07:45:17.656399+00:00",
+          "proposal_id": "buy_tier_level_native:CFR.SW:buy:2026-12-27T07:45:17.656399+00:00",
+          "meta": {
+            "still_buyish": true,
+            "rank_drop": 0,
+            "rank_drop_exit_min": 3,
+            "research_verdict": "neutral",
+            "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+            "judge_spec_id": "heuristic.v1",
+            "p1_live_inputs": {
+              "fcf_basis_overlay": false,
+              "key_filing_bodies": null,
+              "filings_with_body": null,
+              "overlay_bound": true,
+              "interim_eps_decline_pct": null,
+              "adjusted_eps_growth_pct": null
+            },
+            "heuristic_baseline": {
+              "shadow_verdict": "agree",
+              "reasons": [
+                "Buy into buyish target set \u2014 agree with algo selection."
+              ],
+              "judge_spec_id": "heuristic.v1"
+            },
+            "llm_merge": "ok"
+          },
+          "schema_version": 1,
+          "parent_spec_id": "heuristic.v1"
+        }
+      ]
+    }
   }
 ]

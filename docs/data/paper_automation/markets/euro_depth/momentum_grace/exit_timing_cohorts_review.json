@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "momentum_grace",
-  "generated_at": "2026-12-20T08:25:08.525196+00:00",
+  "generated_at": "2026-12-27T07:47:16.425935+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -55,42 +55,43 @@
   },
   "readiness": {
     "ready_for_probability_analysis": false,
-    "hold_closed_count": 34,
-    "swap_closed_count": 1,
-    "hold_with_data_quality_count": 37,
+    "hold_closed_count": 36,
+    "swap_closed_count": 3,
+    "hold_with_data_quality_count": 39,
     "gaps": [
-      "swap_rotation closed rotations=1 (target >=10)"
+      "swap_rotation closed rotations=3 (target >=10)"
     ],
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
   },
   "hold_recovery": {
     "open": {
       "count": 3,
-      "recovered_to_breakeven": 2,
+      "recovered_to_breakeven": 3,
       "close_reasons": {
         "open": 3
       }
     },
     "closed": {
-      "count": 34,
-      "recovered_to_breakeven": 22,
+      "count": 36,
+      "recovered_to_breakeven": 23,
       "close_reasons": {
-        "sold_while_recovered": 22,
-        "sold_while_underwater": 12
+        "sold_while_recovered": 23,
+        "sold_while_underwater": 13
       }
     }
   },
   "swap_rotation": {
     "open": {
-      "count": 24,
+      "count": 23,
       "verdicts": {
-        "open": 24
+        "open": 23
       }
     },
     "closed": {
-      "count": 1,
+      "count": 3,
       "verdicts": {
-        "replacement_outperformed": 1
+        "replacement_outperformed": 2,
+        "exit_outperformed": 1
       }
     }
   },

@@ -1,20 +1,20 @@
 # Hypothesis outcome link
 
-Track: `rules` · 2026-12-20T08:24:12.794523+00:00
+Track: `rules` · 2026-12-27T07:46:11.093248+00:00
 
 ## Readiness
 
 - Ready for thesis outcome analysis: **False**
-- Closed hold episodes with thesis: 35
-- Swap sell legs with thesis: 2
+- Closed hold episodes with thesis: 37
+- Swap sell legs with thesis: 4
 - Gap: hold thesis buckets thin (broken=1; target >=3 each)
-- Gap: swap sell legs with thesis=2 (target >=5)
+- Gap: swap sell legs with thesis=4 (target >=5)
 
 ## Hold recovery by thesis
 
-- **weakening** (n=34): recovery 71%, sold underwater 29%, mean peak +1.3%
+- **weakening** (n=36): recovery 69%, sold underwater 31%, mean peak +1.4%
 - **broken** (n=1): recovery 100%, sold underwater 0%, mean peak +22.5%
 
 ## Swap rotation by sell thesis
 
-- **weakening** (legs=2): replacement won 0%
+- **weakening** (legs=4): replacement won 25%

@@ -1,30 +1,28 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-25T14:18:59.049663+00:00
+Track: `buy_tier_level` · updated 2026-12-27T07:43:09.388595+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 3 (33% count, 34% NAV)
+- Losers: **0** / 3 (0% count, 0% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `maintain`
-- Selection feedback:
-  - quality fails more often among losers (100% vs 0%)
 
 ## Holding reviews
 
-### ACS.MC — weakening / watch_review (-6.1%)
+### ACS.MC — weakening / watch_review (-2.7%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
 
-### REP.MC — intact / hold_tolerate (-3.9%)
+### REP.MC — intact / hold_tolerate (-1.5%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 89%
+- conviction 90%
 
-### AENA.MC — intact / hold_tolerate (-1.4%)
+### AENA.MC — intact / hold_tolerate (+0.7%)
 - still buy
 - research accumulate
 - cheapness family still passes

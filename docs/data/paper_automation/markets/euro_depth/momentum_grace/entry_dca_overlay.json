@@ -7079,7 +7079,7 @@
       "track_id": "momentum_grace",
       "ticker": "DG.PA",
       "started_at": "2026-12-20T09:25:03.589574+01:00",
-      "status": "open",
+      "status": "closed",
       "lifecycle_stage": "recommit",
       "entry_kind": "recommit",
       "entry_price": 117.4,
@@ -7094,6 +7094,212 @@
         {
           "as_of": "2026-12-20T09:25:03.589574+01:00",
           "price": 117.4
+        },
+        {
+          "as_of": "2026-12-27T08:30:50.000154+01:00",
+          "price": 116.6
+        },
+        {
+          "as_of": "2026-12-27T08:47:10.592516+01:00",
+          "price": 116.6
+        }
+      ],
+      "cadence_scores": [
+        {
+          "id": "lump_sum",
+          "label": "100% at decision",
+          "scored": true,
+          "tranches_filled": 1,
+          "tranches_target": 1,
+          "avg_fill": 117.4,
+          "fill_advantage_pct": 0.0,
+          "extra_cost": 0.0,
+          "leftover_cash": 0.0,
+          "peak_loss_gbp": -1.46,
+          "peak_deployed_return": -0.0068,
+          "end_value": 212.26,
+          "end_value_delta": 0.0,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-20T09:25:03.589574+01:00",
+              "price": 117.4
+            }
+          ],
+          "de_risk_gbp": 0.0
+        },
+        {
+          "id": "dca_2x_weekly",
+          "label": "50/50 over 1 week",
+          "scored": true,
+          "tranches_filled": 2,
+          "tranches_target": 2,
+          "avg_fill": 116.9986,
+          "fill_advantage_pct": 0.0034,
+          "extra_cost": 0.2,
+          "leftover_cash": 0.0,
+          "peak_loss_gbp": -0.73,
+          "peak_deployed_return": -0.0034,
+          "end_value": 212.79,
+          "end_value_delta": 0.53,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-20T09:25:03.589574+01:00",
+              "price": 117.4
+            },
+            {
+              "tranche": 2,
+              "as_of": "2026-12-27T08:30:50.000154+01:00",
+              "price": 116.6
+            }
+          ],
+          "de_risk_gbp": 0.73
+        },
+        {
+          "id": "dca_4x_weekly",
+          "label": "25% weekly \u00d7 4",
+          "scored": true,
+          "tranches_filled": 2,
+          "tranches_target": 4,
+          "avg_fill": 116.9986,
+          "fill_advantage_pct": 0.0034,
+          "extra_cost": 0.1,
+          "leftover_cash": 106.86,
+          "peak_loss_gbp": -0.36,
+          "peak_deployed_return": -0.0034,
+          "end_value": 213.26,
+          "end_value_delta": 0.99,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-20T09:25:03.589574+01:00",
+              "price": 117.4
+            },
+            {
+              "tranche": 2,
+              "as_of": "2026-12-27T08:30:50.000154+01:00",
+              "price": 116.6
+            }
+          ],
+          "de_risk_gbp": 1.1
+        },
+        {
+          "id": "dca_2x_biweekly",
+          "label": "50/50 over 2 weeks",
+          "scored": true,
+          "tranches_filled": 1,
+          "tranches_target": 2,
+          "avg_fill": 117.4,
+          "fill_advantage_pct": 0.0,
+          "extra_cost": 0.0,
+          "leftover_cash": 106.86,
+          "peak_loss_gbp": -0.73,
+          "peak_deployed_return": -0.0068,
+          "end_value": 212.99,
+          "end_value_delta": 0.73,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-20T09:25:03.589574+01:00",
+              "price": 117.4
+            }
+          ],
+          "de_risk_gbp": 0.73
+        },
+        {
+          "id": "dca_5x_weekday",
+          "label": "20% over 5 weekday marks",
+          "scored": true,
+          "tranches_filled": 5,
+          "tranches_target": 5,
+          "avg_fill": 116.7591,
+          "fill_advantage_pct": 0.0055,
+          "extra_cost": 0.32,
+          "leftover_cash": 0.0,
+          "peak_loss_gbp": -0.29,
+          "peak_deployed_return": -0.0034,
+          "end_value": 213.11,
+          "end_value_delta": 0.85,
+          "fills": [
+            {
+              "tranche": 1,
+              "as_of": "2026-12-20T09:25:03.589574+01:00",
+              "price": 117.4
+            },
+            {
+              "tranche": 2,
+              "as_of": "2026-12-27T08:30:50.000154+01:00",
+              "price": 116.6
+            },
+            {
+              "tranche": 3,
+              "as_of": "2026-12-27T08:30:50.000154+01:00",
+              "price": 116.6
+            },
+            {
+              "tranche": 4,
+              "as_of": "2026-12-27T08:30:50.000154+01:00",
+              "price": 116.6
+            },
+            {
+              "tranche": 5,
+              "as_of": "2026-12-27T08:30:50.000154+01:00",
+              "price": 116.6
+            }
+          ],
+          "de_risk_gbp": 1.17
+        }
+      ],
+      "winning_cadence": "dca_4x_weekly",
+      "winning_end_value_delta": 0.99,
+      "any_de_risk": true,
+      "closed_at": "2026-12-27T08:47:10.592516+01:00",
+      "close_reason": "sold_before_window"
+    },
+    {
+      "id": "momentum_grace:UMI.BR:2026-12-27T08:47:10.592516+01:00",
+      "track_id": "momentum_grace",
+      "ticker": "UMI.BR",
+      "started_at": "2026-12-27T08:47:10.592516+01:00",
+      "status": "open",
+      "lifecycle_stage": "recommit",
+      "entry_kind": "recommit",
+      "entry_price": 18.09,
+      "notional": 219.62,
+      "shares": 12.140582,
+      "buy_cost_pct": 0.00185,
+      "screen_signal": "strong_buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.9106000000000001,
+      "data_quality_score": 1.0,
+      "marks": [
+        {
+          "as_of": "2026-12-27T08:47:10.592516+01:00",
+          "price": 18.09
+        }
+      ]
+    },
+    {
+      "id": "momentum_grace:TTE.PA:2026-12-27T08:47:10.592516+01:00",
+      "track_id": "momentum_grace",
+      "ticker": "TTE.PA",
+      "started_at": "2026-12-27T08:47:10.592516+01:00",
+      "status": "open",
+      "lifecycle_stage": "recommit",
+      "entry_kind": "recommit",
+      "entry_price": 78.89,
+      "notional": 219.62,
+      "shares": 2.783916,
+      "buy_cost_pct": 0.00185,
+      "screen_signal": "buy",
+      "timing_signal": "insufficient_data",
+      "conviction_score": 0.7083,
+      "data_quality_score": 1.0,
+      "marks": [
+        {
+          "as_of": "2026-12-27T08:47:10.592516+01:00",
+          "price": 78.89
         }
       ]
     }

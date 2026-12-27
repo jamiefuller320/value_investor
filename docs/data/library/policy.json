@@ -367,15 +367,15 @@
     "plan_monthly_usd": 20.0,
     "plan_refresh_day_of_month": 8,
     "surplus_day_before_refresh": true,
-    "estimated_spend_usd_this_cycle": 1566.54,
-    "estimated_spend_usd_this_week": 207.32,
+    "estimated_spend_usd_this_cycle": 1569.34,
+    "estimated_spend_usd_this_week": 210.12,
     "week_id": "2026-W52",
     "cycle_id": "2026-12-d8",
     "weekly_ops_cap_usd": 640.0,
     "weekly_ops_plan_credit_share_cap": 0.15,
     "token_usage_weekly_warning_raw_usd": null,
     "enforce_weekly_ops_cap": true,
-    "estimated_spend_weekly_ops_usd_this_week": 154.52,
+    "estimated_spend_weekly_ops_usd_this_week": 157.32,
     "note": "Cursor Ultra $200 included pool is surplus-math metadata. weekly_ops_cap_usd ring-fences orchestrator Sunday runs (email + ladder) and strategy-book memos. On 2026-11-22 the owner lifted the practical memo cap because Composer credit is spare. The safety ceiling is $640 a week, four times the busier of the previous $160 L694 observe ceiling and the $124.50 weekly_ops cap. Current memo volume cannot reach it. A cycle-surplus revert stays at this ceiling. Ad-hoc depth passes use ladder.spend_since_checkpoint_usd. Rememo daily cap stays at 3.",
     "cycle_surplus_provisional": {
       "status": "provisional",
@@ -581,7 +581,7 @@
       "note": "Re-live-fetch allowlist URLs from recently merged hunter tasks in the scoped library markets. Known canonical replacements are applied in filings.py; otherwise queue verify-rework or a low-priority hunter_url_repair engineering task."
     }
   },
-  "updated_at": "2026-12-26T23:20:53.649340+00:00",
+  "updated_at": "2026-12-27T07:51:07.337576+00:00",
   "ingest_parity_markets": [
     "aex",
     "aim",
@@ -593,8 +593,12 @@
     "omxs30",
     "psi20"
   ],
-  "ingest_parallel_sprint": [],
-  "ingest_parallel_sprint_2": [],
+  "ingest_parallel_sprint": [
+    "nasdaq100"
+  ],
+  "ingest_parallel_sprint_2": [
+    "smi"
+  ],
   "ladder": {
     "enabled": true,
     "layers": [
@@ -607,10 +611,10 @@
     "research_hard_cap": 100,
     "research_all_graduated": false,
     "last_run": {
-      "run_at": "2026-12-20T06:26:38.484083+00:00",
+      "run_at": "2026-12-27T06:26:31.806309+00:00",
       "focus_market": "euro_depth",
       "focus_market_after": "euro_depth",
-      "screen_shortlist": 40,
+      "screen_shortlist": 39,
       "research": {
         "model": "composer-2.5",
         "research_cap": 100,
@@ -645,11 +649,11 @@
         "spend_checkpoint_usd": 60.0,
         "spend_since_checkpoint_usd": 10.4,
         "weekly_ops_cap_usd": 640.0,
-        "estimated_spend_weekly_ops_usd_this_week": 199.18,
+        "estimated_spend_weekly_ops_usd_this_week": 157.32,
         "constraining": false,
         "near_limit": false,
         "budget_flag": "enforced",
-        "remaining_usd_before": 443.62,
+        "remaining_usd_before": 485.48,
         "dedupe": {
           "already_researched_count": 572,
           "fresh_skipped_count": 565,
@@ -661,11 +665,11 @@
             },
             {
               "ticker": "MELE.BR",
-              "reason": "overlay_stale_adjusted_buy_vs_verdict_caution"
+              "reason": "overlay_stale_adjusted_buy_vs_verdict_neutral"
             },
             {
               "ticker": "OMV.VI",
-              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_caution"
+              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_accumulate"
             },
             {
               "ticker": "STR.VI",
@@ -673,11 +677,11 @@
             },
             {
               "ticker": "TTE.PA",
-              "reason": "strong_grade_large_body_lag_43"
+              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_accumulate"
             },
             {
               "ticker": "UMI.BR",
-              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_caution"
+              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_accumulate"
             },
             {
               "ticker": "VOE.VI",
@@ -704,6 +708,11 @@
             {
               "market": "sp500",
               "ticker": "CTSH",
+              "reason": "fresh_memo"
+            },
+            {
+              "market": "sp500",
+              "ticker": "MU",
               "reason": "fresh_memo"
             },
             {
@@ -738,11 +747,6 @@
             },
             {
               "market": "sp500",
-              "ticker": "INTU",
-              "reason": "fresh_memo"
-            },
-            {
-              "market": "sp500",
               "ticker": "CF",
               "reason": "fresh_memo"
             },
@@ -758,17 +762,12 @@
             },
             {
               "market": "sp500",
-              "ticker": "FOX",
-              "reason": "fresh_memo"
-            },
-            {
-              "market": "sp500",
               "ticker": "GEHC",
               "reason": "fresh_memo"
             },
             {
               "market": "sp500",
-              "ticker": "VST",
+              "ticker": "FOX",
               "reason": "fresh_memo"
             },
             {
@@ -785,6 +784,11 @@
               "market": "sp500",
               "ticker": "CAH",
               "reason": "fresh_memo"
+            },
+            {
+              "market": "sp500",
+              "ticker": "LVS",
+              "reason": "fresh_memo"
             }
           ],
           "first_time_preferred": true,
@@ -796,7 +800,7 @@
             "ticker": "UMI.BR",
             "name": "Umicore SA",
             "signal": "strong_buy",
-            "conviction_score": 0.8698
+            "conviction_score": 0.8606
           },
           {
             "market": "euro_stoxx50",
@@ -806,45 +810,62 @@
             "conviction_score": 0.8095
           },
           {
+            "market": "nasdaq100",
+            "ticker": "KMB",
+            "name": "Kimberly-Clark Corporation",
+            "signal": "buy",
+            "conviction_score": 0.3731
+          },
+          {
             "market": "atx",
             "ticker": "OMV.VI",
             "name": "OMV Aktiengesellschaft",
             "signal": "strong_buy",
-            "conviction_score": 0.6466
+            "conviction_score": 0.6281
+          },
+          {
+            "market": "smi",
+            "ticker": "CFR.SW",
+            "name": "Compagnie Financière Richemont SA",
+            "signal": "buy",
+            "conviction_score": 0.2063
           },
           {
             "market": "euro_depth",
             "ticker": "STR.VI",
             "name": "Strabag SE",
             "signal": "strong_buy",
-            "conviction_score": 0.738
+            "conviction_score": 0.7473
           },
           {
             "market": "atx",
-            "ticker": "ANDR.VI",
-            "name": "Andritz AG",
-            "signal": "buy",
-            "conviction_score": 0.512
-          },
-          {
-            "market": "euro_depth",
             "ticker": "VOE.VI",
             "name": "Voestalpine AG",
             "signal": "buy",
-            "conviction_score": 0.555
+            "conviction_score": 0.4788
+          },
+          {
+            "market": "euro_depth",
+            "ticker": "ANDR.VI",
+            "name": "Andritz AG",
+            "signal": "strong_buy",
+            "conviction_score": 0.5671
           },
           {
             "market": "euro_depth",
             "ticker": "MELE.BR",
             "name": "Melexis NV",
             "signal": "buy",
-            "conviction_score": 0.4637
+            "conviction_score": 0.5267
           }
         ],
         "executed": 7,
         "created": 7,
         "updated": 0,
-        "errors": [],
+        "errors": [
+          "UMI.BR: Structured research for UMI.BR missing parseable research_verdict",
+          "ANDR.VI: Structured research for ANDR.VI missing parseable research_verdict"
+        ],
         "rememo_seeds": [
           {
             "ticker": "UMI.BR",
@@ -860,9 +881,9 @@
             "focus_market": "euro_stoxx50",
             "action": "home_ahead_or_same_store",
             "home_market": "euro_stoxx50",
-            "canonical_bodies": 166,
-            "home_bodies_before": 166,
-            "home_bodies_after": 166
+            "canonical_bodies": 169,
+            "home_bodies_before": 169,
+            "home_bodies_after": 169
           },
           {
             "ticker": "OMV.VI",
@@ -883,22 +904,22 @@
             "home_bodies_after": 4
           },
           {
-            "ticker": "ANDR.VI",
-            "focus_market": "atx",
-            "action": "home_ahead_or_same_store",
-            "home_market": "euro_depth",
-            "canonical_bodies": 3,
-            "home_bodies_before": 3,
-            "home_bodies_after": 3
-          },
-          {
             "ticker": "VOE.VI",
-            "focus_market": "euro_depth",
+            "focus_market": "atx",
             "action": "home_ahead_or_same_store",
             "home_market": "euro_depth",
             "canonical_bodies": 4,
             "home_bodies_before": 4,
             "home_bodies_after": 4
+          },
+          {
+            "ticker": "ANDR.VI",
+            "focus_market": "euro_depth",
+            "action": "home_ahead_or_same_store",
+            "home_market": "euro_depth",
+            "canonical_bodies": 3,
+            "home_bodies_before": 3,
+            "home_bodies_after": 3
           },
           {
             "ticker": "MELE.BR",
@@ -911,7 +932,7 @@
           }
         ],
         "estimated_spend_usd": 2.8,
-        "remaining_usd_after": 440.82
+        "remaining_usd_after": 482.68
       },
       "graduation": {
         "graduated": false,
@@ -1009,38 +1030,6 @@
   },
   "parallel_sprint_graduation": {
     "history": [
-      {
-        "reseeded": true,
-        "market_queue_appended": false,
-        "at": "2026-11-17T00:32:45.302127+00:00",
-        "parallel_stream": 1,
-        "from_market": null,
-        "to_market": "ftse_smallcap",
-        "stream_markets_after": [
-          "ftse_smallcap"
-        ],
-        "ingest_parity_recorded": false,
-        "screen_refresh": {
-          "refreshed": true,
-          "market_id": "ftse_smallcap",
-          "forced": true,
-          "prior_screen_at": "2026-11-16T06:52:35.888659+00:00",
-          "prior_age_days": 1,
-          "run_at": "2026-11-17T00:32:45.302139+00:00",
-          "shortlist_count": 10,
-          "ticker_count": 75
-        }
-      },
-      {
-        "at": "2026-11-17T07:34:56.179217+00:00",
-        "parallel_stream": 1,
-        "from_market": "ftse_smallcap",
-        "to_market": "aim",
-        "stream_markets_after": [
-          "aim"
-        ],
-        "ingest_parity_recorded": false
-      },
       {
         "at": "2026-11-17T10:50:48.550334+00:00",
         "parallel_stream": 1,
@@ -2720,6 +2709,96 @@
           "thin": 0,
           "indexed_without_body": 1,
           "filing_gaps": 0
+        }
+      },
+      {
+        "reseeded": true,
+        "market_queue_appended": false,
+        "at": "2026-12-27T07:49:24.734680+00:00",
+        "parallel_stream": 1,
+        "from_market": null,
+        "to_market": "nasdaq100",
+        "stream_markets_after": [
+          "nasdaq100"
+        ],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "nasdaq100",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 18,
+          "filing_gaps": 0
+        },
+        "gaps_after": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 18,
+          "filing_gaps": 0
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        },
+        "screen_refresh": {
+          "refreshed": true,
+          "market_id": "nasdaq100",
+          "forced": true,
+          "prior_screen_at": "2026-12-27T06:26:31.806309+00:00",
+          "prior_age_days": 0,
+          "run_at": "2026-12-27T07:49:24.735451+00:00",
+          "shortlist_count": 40,
+          "ticker_count": 101
+        }
+      },
+      {
+        "reseeded": true,
+        "market_queue_appended": false,
+        "at": "2026-12-27T07:49:41.014519+00:00",
+        "parallel_stream": 2,
+        "from_market": null,
+        "to_market": "smi",
+        "stream_markets_after": [
+          "smi"
+        ],
+        "ingest_parity_recorded": false,
+        "gap_market_id": "smi",
+        "window_days": 2,
+        "gaps_before": {
+          "unmeasured": 1,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 1
+        },
+        "gaps_after": {
+          "unmeasured": 1,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 1
+        },
+        "gap_delta": {
+          "unmeasured": 0,
+          "zero_body": 0,
+          "thin": 0,
+          "indexed_without_body": 0,
+          "filing_gaps": 0
+        },
+        "screen_refresh": {
+          "refreshed": true,
+          "market_id": "smi",
+          "forced": true,
+          "prior_screen_at": "2026-12-27T06:26:31.806309+00:00",
+          "prior_age_days": 0,
+          "run_at": "2026-12-27T07:49:41.015193+00:00",
+          "shortlist_count": 6,
+          "ticker_count": 20
         }
       }
     ]

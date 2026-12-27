@@ -3,7 +3,7 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level_native",
-  "generated_at": "2026-12-20T08:22:32.693449+00:00",
+  "generated_at": "2026-12-27T07:43:20.831611+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
@@ -42,15 +42,19 @@
     }
   },
   "swap_rotation_by_thesis": {
-    "closed_rotation_count": 0,
-    "sell_legs_total": 0,
+    "closed_rotation_count": 1,
+    "sell_legs_total": 3,
     "sell_legs_unknown_thesis": 0,
     "by_thesis_status": {
       "intact": {
         "leg_count": 0
       },
       "weakening": {
-        "leg_count": 0
+        "leg_count": 3,
+        "replacement_outperformed_rate": 1.0,
+        "verdicts": {
+          "replacement_outperformed": 3
+        }
       },
       "broken": {
         "leg_count": 0
@@ -63,9 +67,9 @@
   "readiness": {
     "ready_for_thesis_outcome_analysis": false,
     "hold_closed_with_thesis": 12,
-    "swap_sell_legs_with_thesis": 0,
+    "swap_sell_legs_with_thesis": 3,
     "gaps": [
-      "swap sell legs with thesis=0 (target >=5)"
+      "swap sell legs with thesis=3 (target >=5)"
     ],
     "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
   },
@@ -418,6 +422,14 @@
           "unrealized_pct": -0.0551,
           "peak_unrealized_pct": 0.0767,
           "trough_unrealized_pct": -0.0743
+        },
+        {
+          "scored_at": "2026-12-27T07:43:20.814575+00:00",
+          "days_after": 56,
+          "price": 35.9,
+          "unrealized_pct": -0.1585,
+          "peak_unrealized_pct": 0.0767,
+          "trough_unrealized_pct": -0.1653
         }
       ],
       "peak_unrealized_pct": 0.0767,
@@ -821,10 +833,19 @@
       "conviction_score": 0.4374,
       "exit_streak_at_start": 0,
       "momentum_grace": false,
-      "checkpoints": [],
-      "peak_unrealized_pct": -0.0175,
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-27T07:43:20.814575+00:00",
+          "days_after": 7,
+          "price": 44.61,
+          "unrealized_pct": 0.0136,
+          "peak_unrealized_pct": 0.0136,
+          "trough_unrealized_pct": -0.0175
+        }
+      ],
+      "peak_unrealized_pct": 0.0136,
       "trough_unrealized_pct": -0.0175,
-      "recovered_to_breakeven": null,
+      "recovered_to_breakeven": true,
       "close_reason": null,
       "closed_at": null,
       "linked_sell_trade_id": null
@@ -835,7 +856,7 @@
       "rotation_id": "buy_tier_level_native:2026-10-04T08:10:09.212898+01:00",
       "track_id": "buy_tier_level_native",
       "logged_at": "2026-10-04T08:10:09.212898+01:00",
-      "status": "open",
+      "status": "closed",
       "trade_cost_pct": 0.0003,
       "sells": [
         {
@@ -945,18 +966,25 @@
           "avg_sell_return": 0.0114,
           "avg_buy_return": 0.1918,
           "replacement_delta": 0.1804
+        },
+        {
+          "scored_at": "2026-12-27T07:43:20.814575+00:00",
+          "days_after": 84,
+          "avg_sell_return": 0.0493,
+          "avg_buy_return": 0.1783,
+          "replacement_delta": 0.129
         }
       ],
       "sell_returns_since_rotation": {
-        "ENI.MI": -0.0232,
+        "ENI.MI": 0.0116,
         "REC.MI": 0.0,
-        "AMP.MI": 0.109
+        "AMP.MI": 0.1363
       },
       "buy_returns_since_rotation": {
-        "BZU.MI": 0.1421
+        "BZU.MI": 0.1783
       },
-      "verdict": null,
-      "closed_at": null
+      "verdict": "replacement_outperformed",
+      "closed_at": "2026-12-27T07:43:20.814575+00:00"
     },
     {
       "rotation_id": "buy_tier_level_native:2026-10-05T08:38:11.605079+01:00",
@@ -1083,12 +1111,12 @@
       ],
       "sell_returns_since_rotation": {
         "REC.MI": 0.0038,
-        "ENI.MI": -0.0232,
-        "AMP.MI": 0.0934
+        "ENI.MI": 0.0116,
+        "AMP.MI": 0.1203
       },
       "buy_returns_since_rotation": {
-        "BZU.MI": 0.1454,
-        "TEN.MI": 0.1193
+        "BZU.MI": 0.1817,
+        "TEN.MI": 0.165
       },
       "verdict": null,
       "closed_at": null
@@ -1178,13 +1206,13 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "TEN.MI": 0.1193
+        "TEN.MI": 0.165
       },
       "buy_returns_since_rotation": {
-        "BZU.MI": 0.1668,
+        "BZU.MI": 0.2037,
         "REC.MI": -0.0075,
-        "ENI.MI": -0.025,
-        "AMP.MI": 0.0582
+        "ENI.MI": 0.0097,
+        "AMP.MI": 0.0842
       },
       "verdict": null,
       "closed_at": null
@@ -1331,13 +1359,13 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "BZU.MI": 0.1731,
+        "BZU.MI": 0.2103,
         "REC.MI": -0.0075,
-        "ENI.MI": -0.0627,
-        "AMP.MI": -0.0035
+        "ENI.MI": -0.0294,
+        "AMP.MI": 0.021
       },
       "buy_returns_since_rotation": {
-        "LTMC.MI": 0.1916
+        "LTMC.MI": 0.2006
       },
       "verdict": null,
       "closed_at": null
@@ -1413,11 +1441,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "LTMC.MI": 0.1916
+        "LTMC.MI": 0.2006
       },
       "buy_returns_since_rotation": {
         "REC.MI": -0.0075,
-        "ENI.MI": -0.0795
+        "ENI.MI": -0.0467
       },
       "verdict": null,
       "closed_at": null
@@ -1493,11 +1521,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "AMP.MI": 0.0419
+        "AMP.MI": 0.0675
       },
       "buy_returns_since_rotation": {
-        "ENI.MI": -0.0818,
-        "BZU.MI": 0.1814
+        "ENI.MI": -0.0492,
+        "BZU.MI": 0.2189
       },
       "verdict": null,
       "closed_at": null
@@ -1602,17 +1630,24 @@
           "avg_sell_return": -0.0258,
           "avg_buy_return": 0.0157,
           "replacement_delta": 0.0415
+        },
+        {
+          "scored_at": "2026-12-27T07:43:20.814575+00:00",
+          "days_after": 56,
+          "avg_sell_return": -0.0774,
+          "avg_buy_return": 0.1346,
+          "replacement_delta": 0.2119
         }
       ],
       "sell_returns_since_rotation": {
         "FCT.MI": 0.0,
-        "MONC.MI": -0.1615
+        "MONC.MI": -0.1547
       },
       "buy_returns_since_rotation": {
-        "UNI.MI": 0.0932,
-        "LTMC.MI": 0.1463,
-        "BZU.MI": 0.087,
-        "INW.MI": 0.0912
+        "UNI.MI": 0.1617,
+        "LTMC.MI": 0.1549,
+        "BZU.MI": 0.1214,
+        "INW.MI": 0.1003
       },
       "verdict": null,
       "closed_at": null
@@ -1671,13 +1706,20 @@
           "avg_sell_return": 0.0061,
           "avg_buy_return": 0.0273,
           "replacement_delta": 0.0212
+        },
+        {
+          "scored_at": "2026-12-27T07:43:20.814575+00:00",
+          "days_after": 56,
+          "avg_sell_return": 0.0741,
+          "avg_buy_return": 0.034,
+          "replacement_delta": -0.0401
         }
       ],
       "sell_returns_since_rotation": {
-        "INW.MI": 0.0653
+        "INW.MI": 0.0741
       },
       "buy_returns_since_rotation": {
-        "IG.MI": 0.0172
+        "IG.MI": 0.034
       },
       "verdict": null,
       "closed_at": null
@@ -1866,15 +1908,15 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "ENI.MI": -0.0567,
-        "MONC.MI": -0.2151,
-        "IG.MI": -0.0022,
-        "UNI.MI": 0.0863,
-        "LTMC.MI": 0.0602,
-        "BZU.MI": 0.0201
+        "ENI.MI": -0.0232,
+        "MONC.MI": -0.2087,
+        "IG.MI": 0.0143,
+        "UNI.MI": 0.1543,
+        "LTMC.MI": 0.0682,
+        "BZU.MI": 0.0524
       },
       "buy_returns_since_rotation": {
-        "AZM.MI": -0.0008
+        "AZM.MI": 0.0363
       },
       "verdict": null,
       "closed_at": null
@@ -1971,15 +2013,15 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "UNI.MI": 0.0457
+        "UNI.MI": 0.1112
       },
       "buy_returns_since_rotation": {
-        "ENI.MI": -0.0722,
-        "MONC.MI": -0.1877,
-        "AZM.MI": -0.0361,
-        "IG.MI": -0.0202,
-        "LTMC.MI": 0.0432,
-        "BZU.MI": -0.0252
+        "ENI.MI": -0.0393,
+        "MONC.MI": -0.1811,
+        "AZM.MI": -0.0003,
+        "IG.MI": -0.0041,
+        "LTMC.MI": 0.051,
+        "BZU.MI": 0.0056
       },
       "verdict": null,
       "closed_at": null
@@ -2092,15 +2134,15 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "LTMC.MI": 0.0507,
-        "AZM.MI": -0.034
+        "LTMC.MI": 0.0586,
+        "AZM.MI": 0.0019
       },
       "buy_returns_since_rotation": {
-        "ENI.MI": -0.0903,
-        "MONC.MI": -0.1972,
-        "IG.MI": -0.0305,
+        "ENI.MI": -0.0579,
+        "MONC.MI": -0.1907,
+        "IG.MI": -0.0145,
         "PST.MI": -0.0658,
-        "BZU.MI": -0.0363
+        "BZU.MI": -0.0058
       },
       "verdict": null,
       "closed_at": null
@@ -2239,13 +2281,13 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "ENI.MI": -0.0857,
-        "MONC.MI": -0.1816,
-        "IG.MI": -0.0217,
-        "BZU.MI": -0.0235
+        "ENI.MI": -0.0532,
+        "MONC.MI": -0.1749,
+        "IG.MI": -0.0056,
+        "BZU.MI": 0.0075
       },
       "buy_returns_since_rotation": {
-        "INW.MI": 0.0631
+        "INW.MI": 0.0719
       },
       "verdict": null,
       "closed_at": null
@@ -2399,14 +2441,21 @@
           "avg_sell_return": 0.0323,
           "avg_buy_return": 0.0,
           "replacement_delta": -0.0323
+        },
+        {
+          "scored_at": "2026-12-27T07:43:20.814575+00:00",
+          "days_after": 28,
+          "avg_sell_return": 0.0262,
+          "avg_buy_return": 0.0,
+          "replacement_delta": -0.0262
         }
       ],
       "sell_returns_since_rotation": {
-        "ENI.MI": -0.0046,
-        "MONC.MI": -0.1159,
-        "IG.MI": 0.014,
-        "LTMC.MI": 0.1356,
-        "BZU.MI": 0.0023
+        "ENI.MI": 0.0307,
+        "MONC.MI": -0.1087,
+        "IG.MI": 0.0307,
+        "LTMC.MI": 0.1441,
+        "BZU.MI": 0.0341
       },
       "buy_returns_since_rotation": {
         "TIT.MI": 0.0
@@ -2495,11 +2544,11 @@
         "TIT.MI": 0.0
       },
       "buy_returns_since_rotation": {
-        "ENI.MI": -0.0349,
-        "MONC.MI": -0.1179,
-        "IG.MI": -0.0098,
-        "LTMC.MI": 0.0923,
-        "BZU.MI": -0.0417
+        "ENI.MI": -0.0006,
+        "MONC.MI": -0.1107,
+        "IG.MI": 0.0065,
+        "LTMC.MI": 0.1005,
+        "BZU.MI": -0.0113
       },
       "verdict": null,
       "closed_at": null
@@ -2575,13 +2624,13 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "LTMC.MI": 0.0462
+        "LTMC.MI": 0.054
       },
       "buy_returns_since_rotation": {
-        "ENI.MI": -0.0468,
-        "MONC.MI": -0.0994,
-        "IG.MI": -0.0246,
-        "BZU.MI": -0.041
+        "ENI.MI": -0.0129,
+        "MONC.MI": -0.0921,
+        "IG.MI": -0.0086,
+        "BZU.MI": -0.0106
       },
       "verdict": null,
       "closed_at": null
@@ -2628,12 +2677,20 @@
           "cost": 0.09
         }
       ],
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-27T07:43:20.814575+00:00",
+          "days_after": 7,
+          "avg_sell_return": 0.005,
+          "avg_buy_return": 0.0136,
+          "replacement_delta": 0.0086
+        }
+      ],
       "sell_returns_since_rotation": {
-        "IG.MI": -0.0113
+        "IG.MI": 0.005
       },
       "buy_returns_since_rotation": {
-        "BZU.MI": -0.0175
+        "BZU.MI": 0.0136
       },
       "verdict": null,
       "closed_at": null
@@ -2731,14 +2788,22 @@
           "cost": 0.04
         }
       ],
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-27T07:43:20.814575+00:00",
+          "days_after": 7,
+          "avg_sell_return": 0.0251,
+          "avg_buy_return": 0.0165,
+          "replacement_delta": -0.0086
+        }
+      ],
       "sell_returns_since_rotation": {
-        "ENI.MI": 0.0,
-        "MONC.MI": 0.0,
-        "BZU.MI": 0.0
+        "ENI.MI": 0.0355,
+        "MONC.MI": 0.0081,
+        "BZU.MI": 0.0317
       },
       "buy_returns_since_rotation": {
-        "IG.MI": 0.0
+        "IG.MI": 0.0165
       },
       "verdict": null,
       "closed_at": null

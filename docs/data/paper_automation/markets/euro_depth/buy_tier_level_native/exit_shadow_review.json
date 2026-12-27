@@ -2,18 +2,25 @@
   "schema_version": 2,
   "market_id": "euro_depth",
   "track_id": "buy_tier_level_native",
-  "generated_at": "2026-12-20T08:20:52.417628+00:00",
+  "generated_at": "2026-12-27T07:41:19.351531+00:00",
   "observe_only": true,
-  "open_count": 71,
-  "closed_count": 0,
+  "open_count": 64,
+  "closed_count": 11,
   "by_exit_kind": {
     "grace": {
       "count": 0,
       "verdicts": {}
     },
     "screen_rotation": {
-      "count": 0,
-      "verdicts": {}
+      "count": 11,
+      "verdicts": {
+        "neutral": 5,
+        "early_exit": 2,
+        "good_exit": 4
+      },
+      "avg_peak_since_exit_pct": 0.0671,
+      "avg_trough_since_exit_pct": -0.0592,
+      "avg_final_return_since_exit_pct": 0.0282
     },
     "stop": {
       "count": 0,
@@ -34,21 +41,35 @@
       "verdicts": {}
     },
     "screen_rotation_closed": {
-      "count": 0,
-      "verdicts": {}
+      "count": 11,
+      "verdicts": {
+        "neutral": 5,
+        "early_exit": 2,
+        "good_exit": 4
+      },
+      "avg_peak_since_exit_pct": 0.0671,
+      "avg_trough_since_exit_pct": -0.0592,
+      "avg_final_return_since_exit_pct": 0.0282
     }
   },
   "first_episode": {
-    "open_count": 48,
-    "closed_count": 0,
+    "open_count": 39,
+    "closed_count": 11,
     "by_exit_kind": {
       "grace": {
         "count": 0,
         "verdicts": {}
       },
       "screen_rotation": {
-        "count": 0,
-        "verdicts": {}
+        "count": 11,
+        "verdicts": {
+          "neutral": 5,
+          "early_exit": 2,
+          "good_exit": 4
+        },
+        "avg_peak_since_exit_pct": 0.0671,
+        "avg_trough_since_exit_pct": -0.0592,
+        "avg_final_return_since_exit_pct": 0.0282
       },
       "stop": {
         "count": 0,
@@ -69,12 +90,19 @@
         "verdicts": {}
       },
       "screen_rotation_closed": {
-        "count": 0,
-        "verdicts": {}
+        "count": 11,
+        "verdicts": {
+          "neutral": 5,
+          "early_exit": 2,
+          "good_exit": 4
+        },
+        "avg_peak_since_exit_pct": 0.0671,
+        "avg_trough_since_exit_pct": -0.0592,
+        "avg_final_return_since_exit_pct": 0.0282
       }
     }
   },
-  "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 0 closed exit(s) so far; wait for a thicker cohort.",
-  "ingested_this_pass": 0,
-  "checkpoints_added_this_pass": 10
+  "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats.",
+  "ingested_this_pass": 4,
+  "checkpoints_added_this_pass": 22
 }

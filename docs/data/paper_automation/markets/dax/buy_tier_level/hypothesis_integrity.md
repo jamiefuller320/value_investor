@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-25T14:18:56.121524+00:00
+Track: `buy_tier_level` · updated 2026-12-27T07:42:47.034437+00:00
 
 ## Portfolio loser feedback
 
@@ -10,27 +10,27 @@ Track: `buy_tier_level` · updated 2026-12-25T14:18:56.121524+00:00
 
 ## Holding reviews
 
-### DHL.DE — intact / hold_tolerate (-3.3%)
+### DHL.DE — intact / hold_tolerate (-0.5%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 71%
 
-### HEI.DE — intact / hold_tolerate (+0.0%)
+### FME.DE — weakening / watch_review (+4.0%)
+- research verdict caution
+- still strong_buy
+- cheapness family still passes
+
+### HEI.DE — intact / hold_tolerate (+5.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 40%
+- conviction 47%
 
-### VOW3.DE — weakening / watch_review (+0.7%)
+### VOW3.DE — weakening / watch_review (+7.3%)
 - research verdict caution
 - conviction 32% below intact floor
 - still buy
-- cheapness family still passes
-
-### FME.DE — weakening / watch_review (+1.5%)
-- research verdict caution
-- still strong_buy
 - cheapness family still passes
