@@ -86,6 +86,16 @@ def _load_committed_payload_hashes() -> dict[str, str]:
     return {str(k): str(v) for k, v in raw.items()}
 
 
+def _record_last_applied_payload(
+    hashes: dict[str, str], spec_key: str, intended_hash: str
+) -> bool:
+    """Persist one key immediately after a successful PATCH/PUT; True when the file changed."""
+    if hashes.get(spec_key) == intended_hash:
+        return False
+    hashes[spec_key] = intended_hash
+    return _write_committed_payload_hashes(hashes)
+
+
 def _write_committed_payload_hashes(hashes: dict[str, str]) -> bool:
     """Persist last-applied fingerprints; True when the file changed."""
     state = {
@@ -730,7 +740,11 @@ def _committed_fingerprint_placeholder(spec: CronJobSpec) -> str:
 def _remote_job_matches_built_payload(
     remote: dict[str, Any], *, built: dict[str, Any], dispatch_body: dict[str, Any]
 ) -> bool:
-    """True when live cron-job.org job matches our intended upsert (incl. PAT header)."""
+    """True when live cron-job.org job matches our intended upsert (incl. dispatch body).
+
+    ``GET /jobs`` list entries omit ``extendedData`` (cron-job.org REST docs); without
+    ``extendedData.body`` this never matches in production — we do not add per-job GETs.
+    """
     job = built["job"]
     if remote.get("url") != job["url"]:
         return False
@@ -940,6 +954,8 @@ def import_job(
             api_key=api_key,
             payload=payload,
         )
+        if committed_hashes is not None:
+            _record_last_applied_payload(committed_hashes, spec.key, intended_hash)
         return {
             "action": "updated",
             "title": spec.title,
@@ -952,6 +968,8 @@ def import_job(
     job_id = created.get("jobId")
     if job_id is not None:
         existing[spec.title] = {"title": spec.title, "jobId": job_id}
+    if committed_hashes is not None:
+        _record_last_applied_payload(committed_hashes, spec.key, intended_hash)
     return {
         "action": "created",
         "title": spec.title,
@@ -1100,18 +1118,21 @@ def main(argv: list[str] | None = None) -> int:
             print(str(exc), file=sys.stderr)
             return EXIT_RATE_LIMITED
 
+    results: list[dict[str, Any]] = []
+    exit_code = 0
+    state_hashes = committed_hashes if not args.dry_run else None
     try:
-        results: list[dict[str, Any]] = [
-            import_job(
-                spec,
-                api_key=api_key,
-                gh_pat=gh_pat,
-                dry_run=args.dry_run,
-                existing_by_title=existing_by_title,
-                committed_hashes=committed_hashes,
+        for spec in selected:
+            results.append(
+                import_job(
+                    spec,
+                    api_key=api_key,
+                    gh_pat=gh_pat,
+                    dry_run=args.dry_run,
+                    existing_by_title=existing_by_title,
+                    committed_hashes=state_hashes,
+                )
             )
-            for spec in selected
-        ]
         if args.disable_legacy_ingest:
             results.extend(
                 disable_legacy_ingest_jobs(
@@ -1122,22 +1143,17 @@ def main(argv: list[str] | None = None) -> int:
             )
     except CronJobRateLimitedError as exc:
         print(str(exc), file=sys.stderr)
-        return EXIT_RATE_LIMITED
-
-    if selected and not args.dry_run:
-        state_dirty = False
-        for spec, row in zip(selected, results, strict=True):
-            applied = row.get("applied_payload_sha256")
-            if applied:
-                if committed_hashes.get(spec.key) != applied:
-                    committed_hashes[spec.key] = applied
-                    state_dirty = True
-        if state_dirty and _write_committed_payload_hashes(committed_hashes):
+        exit_code = EXIT_RATE_LIMITED
+    finally:
+        if state_hashes and _write_committed_payload_hashes(state_hashes):
             try:
                 label = str(_IMPORT_STATE_JSON.relative_to(_REPO_ROOT))
             except ValueError:
                 label = str(_IMPORT_STATE_JSON)
-            print(f"Updated last-applied fingerprints in {label}", file=sys.stderr)
+            print(f"Flushed last-applied fingerprints to {label}", file=sys.stderr)
+
+    if exit_code != 0:
+        return exit_code
 
     if args.dry_run:
         print(json.dumps(results, indent=2))
