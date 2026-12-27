@@ -14,6 +14,8 @@ on:
     branches: [main]
     paths:
       - "scripts/import_cron_jobs.py"
+      - "docs/ops/cron_job_org_job_ids.json"
+      - "docs/ops/cron_job_import_state.json"
       - "src/value_investor/workflow_dispatch_coalesce.py"
       - ".github/workflows/serial-workflow-coalesce-dispatch.yml"
       - ".github/workflows/ingest-loop.yml"
@@ -33,6 +35,11 @@ on:
       - ".github/workflows/overnight-auto-review.yml"
       - ".github/workflows/library-cold-dual-write.yml"
   workflow_dispatch:
+    inputs:
+      disable_legacy_ingest:
+        description: "Disable superseded legacy ingest cron titles (one-shot; usually not needed)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -77,6 +84,10 @@ jobs:
           # File is tracked as 100644 (not +x); invoke via python3 like other GHA scripts.
           # Fail-fast on 429 (script exit 3): no GHA retry loops; cool off hours.
           set +e
+          IMPORT_LEGACY_ARGS=()
+          if [ "${{ github.event.inputs.disable_legacy_ingest }}" = "true" ]; then
+            IMPORT_LEGACY_ARGS+=(--disable-legacy-ingest)
+          fi
           python3 scripts/import_cron_jobs.py \
             --job ingest-loop-morning \
             --job ingest-loop-afternoon \
@@ -112,7 +123,7 @@ jobs:
             --job overnight-auto-review \
             --job library-cold-dual-write \
             --job library-cold-dual-write-catchup \
-            --disable-legacy-ingest
+            "${IMPORT_LEGACY_ARGS[@]}"
           rc=$?
           set -e
           if [ "$rc" -eq 3 ]; then

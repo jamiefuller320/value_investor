@@ -580,6 +580,7 @@ def test_import_job_uses_known_job_id_without_list(monkeypatch):
     specs = {s.key: s for s in mod._job_specs()}
     spec = specs["dashboard-bridge"]
     assert mod.KNOWN_JOB_IDS["dashboard-bridge"] == 8513740
+    monkeypatch.setattr(mod, "_load_committed_payload_hashes", lambda: {})
     existing = mod._seed_known_jobs([spec])
     result = mod.import_job(
         spec,
@@ -610,6 +611,7 @@ def test_main_skips_list_for_dashboard_bridge_only(monkeypatch):
 
     monkeypatch.setattr(mod, "_list_jobs", boom_list)
     monkeypatch.setattr(mod, "_cronjob_request", fake_request)
+    monkeypatch.setattr(mod, "_load_committed_payload_hashes", lambda: {})
     rc = mod.main(["--job", "dashboard-bridge"])
     assert rc == 0
     assert list_calls["n"] == 0
@@ -625,7 +627,7 @@ def test_main_exits_3_on_rate_limited_list(monkeypatch):
         raise mod.CronJobRateLimitedError("GET", "/jobs", detail="")
 
     monkeypatch.setattr(mod, "_list_jobs", boom_list)
-    rc = mod.main(["--job", "ops-monitor"])
+    rc = mod.main(["--job", "orchestrator-sunday"])
     assert rc == mod.EXIT_RATE_LIMITED
 
 
@@ -660,6 +662,62 @@ def test_spare_sprint_crons_stay_enabled_when_backlog_is_empty(monkeypatch):
     assert mod._job_enabled(specs["euro-ingest-loop-morning"]) is False
     assert mod._job_enabled(specs["library-ingest-maintenance"]) is True
     assert mod._job_enabled(specs["library-ingest-maintenance-evening"]) is True
+
+
+def test_cron_job_org_job_ids_cover_import_workflow_jobs():
+    import re
+
+    from scripts.import_cron_jobs import KNOWN_JOB_IDS
+
+    from scripts.import_cron_jobs import PENDING_JOB_ID_KEYS
+
+    wf = Path(".github/workflows/import-ingest-crons.yml").read_text(encoding="utf-8")
+    keys = re.findall(r"--job\s+(\S+)", wf)
+    missing = [
+        k
+        for k in keys
+        if k not in KNOWN_JOB_IDS and k not in PENDING_JOB_ID_KEYS
+    ]
+    assert not missing, f"missing committed jobIds for import workflow keys: {missing}"
+
+
+def test_cron_job_org_job_ids_cover_all_import_specs():
+    from scripts.import_cron_jobs import KNOWN_JOB_IDS, PENDING_JOB_ID_KEYS, _job_specs
+
+    specs = [s.key for s in _job_specs()]
+    uncovered = [
+        k for k in specs if k not in KNOWN_JOB_IDS and k not in PENDING_JOB_ID_KEYS
+    ]
+    assert not uncovered, f"spec keys missing from job_ids and pending_keys: {uncovered}"
+
+
+def test_import_skips_patch_when_committed_fingerprint_matches(monkeypatch):
+    mod = _load_import_cron_jobs_module("import_cron_jobs_skip_fp_test")
+    specs = {s.key: s for s in mod._job_specs()}
+    spec = specs["dashboard-bridge"]
+    fp = mod._committed_fingerprint_placeholder(spec)
+    monkeypatch.setattr(mod, "_load_committed_payload_hashes", lambda: {spec.key: fp})
+
+    def boom_request(method, path, *, api_key, payload=None):  # noqa: ARG001
+        raise AssertionError(f"unexpected API call {method} {path}")
+
+    monkeypatch.setattr(mod, "_cronjob_request", boom_request)
+    existing = mod._seed_known_jobs([spec])
+    result = mod.import_job(
+        spec,
+        api_key="k",
+        gh_pat="github_pat_test",
+        existing_by_title=existing,
+    )
+    assert result["action"] == "skipped"
+    assert mod.CronApiCallCounter.count == 0
+
+
+def test_import_ingest_crons_workflow_has_no_push_legacy_flag():
+    wf = Path(".github/workflows/import-ingest-crons.yml").read_text(encoding="utf-8")
+    push_section = wf.split("workflow_dispatch:")[0]
+    assert "--disable-legacy-ingest" not in push_section
+    assert "disable_legacy_ingest" in wf
 
 
 def test_import_cron_jobs_dry_run_weekday_paper_catchup():

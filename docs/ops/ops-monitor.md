@@ -336,6 +336,7 @@ Also pinned in root [`AGENTS.md`](../../AGENTS.md#full-automation-wiring-require
 - `workflow_dispatch` overdue **ingest-loop** / **paper-auto** after email-ready when no run is active
 - **Serial ingest `workflow_dispatch` coalesce** — when a lane is busy, dispatchers queue rows in `docs/data/workflow_dispatch_pending.json` instead of starting a GitHub run that cancels queued siblings. Each ops-monitor apply pass calls `flush_idle_serial_workflow_dispatches` for idle lanes.
 - Warn **Workflow dispatch queue stuck** (`ops_warning`) when a pending row is older than ~6 hours (for example after a cancelled ingest-loop run skipped flush). The finding is `auto_fixable`: apply attempts another idle-lane flush.
+- Warn **cron-job.org import jobId map incomplete** when `docs/ops/cron_job_org_job_ids.json` → `pending_keys` is non-empty (`auto_fixable=False`). Harvest ids from import-ingest-crons GHA logs; see [dashboard-bridge.md#cron-joborg-429-cool-off](dashboard-bridge.md#cron-joborg-429-cool-off).
 
 **Supervised follow-ons** (not automatic code changes):
 
@@ -530,7 +531,7 @@ CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py \
 | `ops-monitor` | FTSE ops monitor (daily) | `45 7 * * *` | Morning detect / heal |
 | `ops-monitor-catchup` | FTSE ops monitor catch-up | `15 13 * * *` | Day-complete email if still red |
 
-`ops-monitor-early` is in `KNOWN_JOB_IDS` (jobId `8550657` as of 2026-10-01).
+`ops-monitor-early` jobId `8550657` lives in `docs/ops/cron_job_org_job_ids.json` (as `KNOWN_JOB_IDS`).
 Re-import only if deleted. GitHub `schedule` expressions are backup only.
 
 On merge of `scripts/import_cron_jobs.py`, `ops-monitor.yml`, `overnight-auto-review.yml`,

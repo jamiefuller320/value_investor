@@ -1319,6 +1319,36 @@ def _check_schedule_derived_workflows(
             )
 
 
+def check_cron_job_org_import_job_id_gaps(
+    *,
+    job_ids_path: Path | None = None,
+) -> list[OpsFinding]:
+    """Warn when committed cron jobIds are incomplete (import may need GET /jobs)."""
+    path = Path(job_ids_path or (Path(__file__).resolve().parents[2] / "docs/ops/cron_job_org_job_ids.json"))
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    pending = [str(k) for k in (data.get("pending_keys") or ())]
+    if not pending:
+        return []
+    sample = ", ".join(sorted(pending)[:8])
+    extra = f" (+{len(pending) - 8} more)" if len(pending) > 8 else ""
+    return [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title="cron-job.org import jobId map incomplete",
+            summary=(
+                f"{len(pending)} import spec key(s) in pending_keys lack committed jobIds "
+                f"({sample}{extra}). Push-triggered import-ingest-crons may call GET /jobs once "
+                "when any selected key is pending. Harvest ids from GHA logs and clear pending_keys; "
+                "see docs/ops/dashboard-bridge.md."
+            ),
+            auto_fixable=False,
+        )
+    ]
+
+
 def check_workflow_dispatch_queue(
     *,
     pending_path: Path | None = None,
@@ -7475,6 +7505,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_overnight_auto_review))
     findings.extend(_guarded_check(check_data_self_heal))
     findings.extend(_guarded_check(check_workflow_dispatch_queue))
+    findings.extend(_guarded_check(check_cron_job_org_import_job_id_gaps))
     findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
     findings.extend(_guarded_check(check_scheduled_push_race_exhaustion, repo=repo, token=token))
     findings.extend(_guarded_check(check_thin_memo_learning_gap))
