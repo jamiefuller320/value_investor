@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,8 @@ logger = logging.getLogger(__name__)
 DEFAULT_PENDING_PATH = Path("docs/data/workflow_dispatch_pending.json")
 WORKFLOW_DISPATCH_QUEUE_STUCK_HOURS = 6
 WORKFLOW_DISPATCH_QUEUE_STUCK_TITLE = "Workflow dispatch queue stuck"
+DISPATCHED_TOMBSTONE_MAX = 200
+DISPATCHED_TOMBSTONE_DAYS = 7
 
 # Workflows that use a single serial concurrency group (see test_schedule_backup_guard).
 SERIAL_COALESCE_WORKFLOWS = frozenset(
@@ -103,7 +106,7 @@ def pending_request_signature(workflow_file: str, inputs: dict[str, str]) -> str
 
 
 def _empty_store() -> dict[str, Any]:
-    return {"updated_at": None, "workflows": {}}
+    return {"updated_at": None, "workflows": {}, "dispatched": []}
 
 
 def _load_pending(path: Path) -> dict[str, Any]:
@@ -120,17 +123,99 @@ def _load_pending(path: Path) -> dict[str, Any]:
     workflows = payload.get("workflows")
     if not isinstance(workflows, dict):
         payload["workflows"] = {}
+    dispatched = payload.get("dispatched")
+    if not isinstance(dispatched, list):
+        payload["dispatched"] = []
     return payload
+
+
+def _ensure_row_id(row: dict[str, Any]) -> dict[str, Any]:
+    if not str(row.get("id") or "").strip():
+        row = {**row, "id": str(uuid.uuid4())}
+    return row
 
 
 def _migrate_workflow_queue(raw: Any) -> list[dict[str, Any]]:
     if raw is None:
         return []
     if isinstance(raw, dict) and "inputs" in raw:
-        return [raw]
+        return [_ensure_row_id(raw)]
     if isinstance(raw, list):
-        return [row for row in raw if isinstance(row, dict)]
+        return [_ensure_row_id(row) for row in raw if isinstance(row, dict)]
     return []
+
+
+def _dispatched_tombstones(store: dict[str, Any]) -> list[dict[str, Any]]:
+    raw = store.get("dispatched")
+    if not isinstance(raw, list):
+        return []
+    return [row for row in raw if isinstance(row, dict) and row.get("id")]
+
+
+def _tombstone_id_set(rows: list[dict[str, Any]]) -> set[str]:
+    return {str(row.get("id")) for row in rows if row.get("id")}
+
+
+def _prune_dispatched_tombstones(rows: list[dict[str, Any]], *, now: datetime | None = None) -> list[dict[str, Any]]:
+    now = now or datetime.now(UTC)
+    cutoff = now - timedelta(days=DISPATCHED_TOMBSTONE_DAYS)
+    kept: list[dict[str, Any]] = []
+    for row in rows:
+        if not row.get("id"):
+            continue
+        at = _parse_iso(str(row.get("dispatched_at") or ""))
+        if at is not None and at < cutoff:
+            continue
+        kept.append(
+            {
+                "id": str(row["id"]),
+                "signature": str(row.get("signature") or ""),
+                "dispatched_at": str(row.get("dispatched_at") or ""),
+            }
+        )
+    kept.sort(key=lambda item: str(item.get("dispatched_at") or ""))
+    if len(kept) > DISPATCHED_TOMBSTONE_MAX:
+        kept = kept[-DISPATCHED_TOMBSTONE_MAX:]
+    return kept
+
+
+def _merge_dispatched_tombstones(left: dict[str, Any], right: dict[str, Any]) -> list[dict[str, Any]]:
+    combined: dict[str, dict[str, Any]] = {}
+    for row in _dispatched_tombstones(left) + _dispatched_tombstones(right):
+        row_id = str(row.get("id") or "")
+        if not row_id:
+            continue
+        existing = combined.get(row_id)
+        if existing is None:
+            combined[row_id] = {
+                "id": row_id,
+                "signature": str(row.get("signature") or ""),
+                "dispatched_at": str(row.get("dispatched_at") or ""),
+            }
+            continue
+        existing_at = _parse_iso(str(existing.get("dispatched_at") or ""))
+        row_at = _parse_iso(str(row.get("dispatched_at") or ""))
+        if row_at is not None and (existing_at is None or row_at >= existing_at):
+            combined[row_id] = {
+                "id": row_id,
+                "signature": str(row.get("signature") or existing.get("signature") or ""),
+                "dispatched_at": str(row.get("dispatched_at") or existing.get("dispatched_at") or ""),
+            }
+    return _prune_dispatched_tombstones(list(combined.values()))
+
+
+def _record_dispatched_tombstone(store: dict[str, Any], row: dict[str, Any], *, now: datetime | None = None) -> None:
+    now = now or datetime.now(UTC)
+    row = _ensure_row_id(row)
+    dispatched = _dispatched_tombstones(store)
+    entry = {
+        "id": str(row["id"]),
+        "signature": str(row.get("signature") or ""),
+        "dispatched_at": now.isoformat(),
+    }
+    dispatched = [item for item in dispatched if str(item.get("id")) != entry["id"]]
+    dispatched.append(entry)
+    store["dispatched"] = _prune_dispatched_tombstones(dispatched, now=now)
 
 
 def _queue_for_workflow(store: dict[str, Any], workflow_file: str) -> list[dict[str, Any]]:
@@ -192,12 +277,17 @@ def merge_pending_stores(
 ) -> dict[str, Any]:
     """Union two pending stores without dropping distinct signatures."""
     merged = _empty_store()
+    merged["dispatched"] = _merge_dispatched_tombstones(left, right)
+    tombstoned = _tombstone_id_set(merged["dispatched"])
     workflows: dict[str, Any] = merged.setdefault("workflows", {})
     keys = set((left.get("workflows") or {}).keys()) | set((right.get("workflows") or {}).keys())
     for workflow_file in keys:
         queue: list[dict[str, Any]] = []
         for store in (left, right):
             for row in _queue_for_workflow(store, str(workflow_file)):
+                row = _ensure_row_id(row)
+                if str(row.get("id") or "") in tombstoned:
+                    continue
                 sig = str(row.get("signature") or pending_request_signature(
                     str(workflow_file), dict(row.get("inputs") or {})
                 ))
@@ -242,14 +332,16 @@ def merge_pending_request(
     now = datetime.now(UTC).isoformat()
     store = _load_pending(path)
     queue = _queue_for_workflow(store, workflow_file)
-    row = {
-        "workflow": workflow_file,
-        "signature": signature,
-        "inputs": normalized,
-        "priority": priority,
-        "source": source,
-        "enqueued_at": now,
-    }
+    row = _ensure_row_id(
+        {
+            "workflow": workflow_file,
+            "signature": signature,
+            "inputs": normalized,
+            "priority": priority,
+            "source": source,
+            "enqueued_at": now,
+        }
+    )
     queue = _upsert_queue_row(queue, row, signature=signature)
     store.setdefault("workflows", {})[workflow_file] = queue
     save_pending_store(store, path)
@@ -273,7 +365,8 @@ def pop_pending_request(
     queue = _sort_queue(_queue_for_workflow(store, workflow_file))
     if not queue:
         return None
-    head = queue.pop(0)
+    head = _ensure_row_id(queue.pop(0))
+    _record_dispatched_tombstone(store, head)
     workflows: dict[str, Any] = store.setdefault("workflows", {})
     if queue:
         workflows[workflow_file] = queue

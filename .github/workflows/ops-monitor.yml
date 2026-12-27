@@ -194,6 +194,12 @@ jobs:
               )
           PY
 
+      - name: Commit workflow dispatch pending queue
+        if: always()
+        env:
+          FLUSH_SOURCE: ops-monitor-pending-push
+        run: bash scripts/push_workflow_dispatch_pending.sh || true
+
       - name: Commit ops monitor artifacts
         id: commit_artifacts
         run: bash scripts/gha_commit_ops_monitor.sh

@@ -30,7 +30,6 @@ INGEST_ARTIFACT_PATHS=(
   docs/data/engineering_tasks.json
   docs/data/research
   docs/data/ingest_backlog.json
-  docs/data/workflow_dispatch_pending.json
   docs/data/xbrl_annual_eps.json
 )
 
@@ -138,22 +137,6 @@ stash_ref_for_label() {
 STASH_LABEL="ingest-loop-artifacts-$(date +%s)"
 DIRTY_LIST="$(mktemp)"
 trap 'rm -f "$DIRTY_LIST" "${push_log:-}"' EXIT
-
-REMOTE_PENDING="$(mktemp)"
-if git fetch origin main --depth=1 2>/dev/null || git fetch origin main 2>/dev/null; then
-  if git show "origin/main:docs/data/workflow_dispatch_pending.json" >"$REMOTE_PENDING" 2>/dev/null; then
-    REMOTE_SNAPSHOT="$REMOTE_PENDING" python3 - <<'PY' || true
-import os
-from pathlib import Path
-from value_investor.workflow_dispatch_coalesce import reconcile_pending_with_remote
-reconcile_pending_with_remote(
-    local_path=Path("docs/data/workflow_dispatch_pending.json"),
-    remote_path=Path(os.environ["REMOTE_SNAPSHOT"]),
-)
-PY
-  fi
-fi
-rm -f "$REMOTE_PENDING"
 
 stage_ingest_artifacts
 if git diff --cached --quiet && [ -z "$(git status --porcelain -- "${INGEST_ARTIFACT_PATHS[@]}" 2>/dev/null || true)" ]; then

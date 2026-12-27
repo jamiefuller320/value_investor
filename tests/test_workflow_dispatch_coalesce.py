@@ -16,6 +16,8 @@ from value_investor.workflow_dispatch_coalesce import (
     normalize_workflow_inputs,
     pending_queue_stuck_rows,
     pending_request_signature,
+    pop_pending_request,
+    reconcile_pending_with_remote,
 )
 
 
@@ -84,6 +86,28 @@ def test_generic_force_requests_collapse():
     sig_a = pending_request_signature("ingest-loop.yml", {"force": "true", "max_targets": "8"})
     sig_b = pending_request_signature("ingest-loop.yml", {"force": "true", "max_targets": "62"})
     assert sig_a == sig_b == "generic_serial_continue"
+
+
+def test_pop_then_reconcile_drops_row_still_on_remote(tmp_path: Path):
+    local = tmp_path / "local.json"
+    remote = tmp_path / "remote.json"
+    merge_pending_request(
+        "ingest-loop.yml",
+        {"pin_ticker": "MEGP.L", "record_gap_closure": "true", "force": "true"},
+        source="enqueue",
+        path=local,
+    )
+    remote_payload = json.loads(local.read_text(encoding="utf-8"))
+    remote.write_text(json.dumps(remote_payload), encoding="utf-8")
+    popped = pop_pending_request("ingest-loop.yml", path=local)
+    assert popped is not None
+    assert json.loads(local.read_text(encoding="utf-8")).get("workflows", {}).get("ingest-loop.yml") is None
+    reconcile_pending_with_remote(local_path=local, remote_path=remote)
+    store = json.loads(local.read_text(encoding="utf-8"))
+    queue = store.get("workflows", {}).get("ingest-loop.yml", [])
+    assert queue == []
+    tombstone_ids = {row["id"] for row in store.get("dispatched") or []}
+    assert popped["id"] in tombstone_ids
 
 
 def test_merge_pending_stores_unions_distinct_signatures():
