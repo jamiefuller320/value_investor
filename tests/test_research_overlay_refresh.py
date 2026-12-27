@@ -29,6 +29,7 @@ def _reset_gap_fill_prepare_hooks() -> None:
     from value_investor.research.overlay_refresh import (
         install_gap_fill_asx_filing_bodies_refresh_hook,
         install_gap_fill_euro_filing_bodies_refresh_hook,
+        install_gap_fill_ir_allowlist_filing_bodies_refresh_hook,
         install_gap_fill_library_cold_filing_bodies_hydrate_hook,
         install_gap_fill_peer_manifest_scope_guard,
         install_gap_fill_sec_companyfacts_refresh_hook,
@@ -42,6 +43,7 @@ def _reset_gap_fill_prepare_hooks() -> None:
     install_gap_fill_euro_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_asx_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_us_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
     yield
     importlib.reload(peer_model_pass_table)
@@ -52,6 +54,7 @@ def _reset_gap_fill_prepare_hooks() -> None:
     install_gap_fill_euro_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_asx_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_us_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
     install_gap_fill_peer_manifest_scope_guard._installed = False  # type: ignore[attr-defined]
 
 
@@ -930,6 +933,112 @@ def test_gap_fill_us_prepare_retries_edgar_after_partial_missing_fetch(
 
     mock_us.assert_called_once()  # type: ignore[attr-defined]
     assert pack["us_exchange_body_refresh"]["fetched"] == 2
+    assert pack["body_refetch"]["fetched"] == 2
+
+
+def test_gap_fill_retry_ir_allowlist_body_refresh_after_regional_ladder() -> None:
+    """eng-20261227-04 / 5bc8b3ea9d39a874: UK primary must not block IR allowlist retry."""
+    from value_investor.research.overlay_refresh import _gap_fill_retry_ir_allowlist_body_refresh
+
+    assert _gap_fill_retry_ir_allowlist_body_refresh(
+        {
+            "body_refetch": {
+                "fetched": 2,
+                "note": "refetch_uk_primary_filing_bodies",
+            },
+            "ir_refetch": {"fetched": 0, "allowlist_count": 3},
+        }
+    )
+    assert not _gap_fill_retry_ir_allowlist_body_refresh(
+        {
+            "body_refetch": {
+                "fetched": 2,
+                "note": "refetch_ir_allowlist_filing_bodies",
+            },
+            "ir_refetch": {"fetched": 2, "allowlist_count": 2},
+        }
+    )
+
+
+@patch("value_investor.research.filings.reconcile_filings_index_body_flags")
+@patch("value_investor.research.filings.refetch_ir_allowlist_filing_bodies")
+@patch("value_investor.research.filings.refetch_uk_primary_filing_bodies")
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+def test_gap_fill_ftse_prepare_retries_ir_allowlist_after_uk_primary(
+    mock_yahoo: object,
+    mock_uk_filings: object,
+    mock_ir_filings: object,
+    mock_reconcile: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261227-04: gap-closure re-fetches hunter IR URLs after UK overwrote body_refetch."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_ir_allowlist_filing_bodies_refresh_hook,
+        install_gap_fill_uk_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_uk_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
+    importlib.reload(gap_fill_sources)
+    install_gap_fill_uk_filing_bodies_refresh_hook()
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
+
+    mock_yahoo.return_value = {"updated": True, "ticker": "FGP.L"}  # type: ignore[attr-defined]
+    mock_reconcile.return_value = {"reconciled": 1}  # type: ignore[attr-defined]
+    mock_uk_filings.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 4,
+        "note": "refetch_uk_primary_filing_bodies",
+    }
+    mock_ir_filings.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 5,
+        "note": "refetch_ir_allowlist_filing_bodies",
+    }
+
+    patches = _stub_gap_fill_refetches() + (
+        patch(
+            "value_investor.research.gap_fill_sources.fetch_filings_ir_allowlist",
+            return_value=[
+                {"url": "https://www.firstgroupplc.com/investors/results/2025.pdf"},
+                {"url": "https://www.firstgroupplc.com/investors/results/2024.pdf"},
+            ],
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_ir_allowlist_filing_bodies",
+            return_value={
+                "fetched": 0,
+                "note": "refetch_ir_allowlist_filing_bodies",
+                "allowlist_count": 2,
+            },
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_uk_primary_filing_bodies",
+            return_value={
+                "fetched": 1,
+                "note": "refetch_ir_allowlist_filing_bodies",
+                "companies_house": {},
+            },
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="FGP.L",
+            company_name="FirstGroup plc",
+            sources_dir=tmp_path,
+            open_questions=["IR allowlist statutory PDFs"],
+            market="ftse350",
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    mock_ir_filings.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["ir_allowlist_body_refresh"]["fetched"] == 2
+    assert pack["body_refetch"]["note"] == "refetch_ir_allowlist_filing_bodies"
     assert pack["body_refetch"]["fetched"] == 2
 
 

@@ -537,6 +537,43 @@ def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
     return note == "refetch_ir_allowlist_filing_bodies"
 
 
+_REGIONAL_GAP_FILL_BODY_NOTES = frozenset(
+    {
+        "refetch_uk_primary_filing_bodies",
+        "refetch_euro_filings_primary_bodies",
+        "refetch_us_exchange_filing_bodies",
+        "refetch_asx_exchange_filing_bodies",
+        "library_cold_filing_bodies_hydrate",
+        "library_cold_and_universe_archive_body_hydrate",
+        "universe_archive_filing_bodies_hydrate",
+        "gap_fill_universe_archive_filing_bodies_hydrate",
+        "refetch_missing_filing_bodies",
+    }
+)
+
+
+def _gap_fill_retry_ir_allowlist_body_refresh(payload: dict[str, Any]) -> bool:
+    """True when gap-closure should re-run mandatory IR allowlist refetch after regional hooks.
+
+    ``prepare_gap_fill_source_pack`` runs IR allowlist first; UK/euro/US/ASX gap-fill wrappers
+    can overwrite ``body_refetch`` so unreachable hunter URLs never get a second fetch pass.
+    Finding family ``5bc8b3ea9d39a874`` (IR allowlist source probe failed).
+    """
+    body = dict(payload.get("body_refetch") or {})
+    note = str(body.get("note") or "")
+    fetched = int(body.get("fetched") or 0)
+    if note == "refetch_ir_allowlist_filing_bodies" and fetched > 0:
+        return False
+    ir = dict(payload.get("ir_refetch") or {})
+    allowlist_count = int(ir.get("allowlist_count") or 0)
+    ir_fetched = int(ir.get("fetched") or 0)
+    if fetched <= 0:
+        return True
+    if note in _REGIONAL_GAP_FILL_BODY_NOTES:
+        return True
+    return allowlist_count > 0 and ir_fetched < allowlist_count
+
+
 def _committed_dir_library_context(
     committed_dir: Path | None,
 ) -> tuple[Path | None, str | None]:
@@ -856,6 +893,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
             install_gap_fill_euro_filing_bodies_refresh_hook()
             install_gap_fill_asx_filing_bodies_refresh_hook()
             install_gap_fill_us_filing_bodies_refresh_hook()
+            install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
             install_gap_fill_ch_parse_quality_refresh_hook()
 
         ensure_gap_fill_peer_table_hooks_with_sec._sec_after_peer_installed = True  # type: ignore[attr-defined]
@@ -868,6 +906,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
     install_gap_fill_euro_filing_bodies_refresh_hook()
     install_gap_fill_asx_filing_bodies_refresh_hook()
     install_gap_fill_us_filing_bodies_refresh_hook()
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
     install_gap_fill_ch_parse_quality_refresh_hook()
 
 
@@ -1841,6 +1880,105 @@ def install_gap_fill_us_filing_bodies_refresh_hook() -> None:
 
     _prepare_with_us_filing_bodies._gap_fill_us_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_us_filing_bodies
+
+
+def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
+    """Mandatory IR allowlist body refetch after regional gap-fill wrappers on closure packs.
+
+    Hunter IR URLs probed daily can fail transport while UK/euro/US ladders still overwrite
+    ``body_refetch`` with a successful regional note. Re-run ``refetch_ir_allowlist_filing_bodies``
+    on ingest-improvement batching without rememo spray. Finding family
+    ``5bc8b3ea9d39a874`` (IR allowlist source probe failed).
+    """
+    if getattr(install_gap_fill_ir_allowlist_filing_bodies_refresh_hook, "_installed", False):
+        return
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
+
+    from value_investor.research import gap_fill_sources
+
+    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_ir_allowlist_filing_bodies_hook", False):
+        return
+
+    def _prepare_with_ir_allowlist_filing_bodies(**kwargs: Any) -> dict[str, Any]:
+        payload = original_prepare(**kwargs)
+        ticker = str(kwargs.get("ticker") or "")
+        ir_rows = gap_fill_sources.fetch_filings_ir_allowlist(ticker)
+        if not ir_rows:
+            return payload
+        if not _gap_fill_retry_ir_allowlist_body_refresh(payload):
+            return payload
+
+        sources_dir = Path(kwargs["sources_dir"])
+        company_name = str(kwargs.get("company_name") or "")
+        filings_dir = sources_dir / "filings"
+
+        ir_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.filings import (
+                reconcile_filings_index_body_flags,
+                refetch_ir_allowlist_filing_bodies,
+            )
+
+            ir_refresh = refetch_ir_allowlist_filing_bodies(
+                filings_dir,
+                ticker,
+                company_name=company_name,
+                max_bodies=20,
+                sources_dir=sources_dir,
+            )
+            ir_refresh["mandatory"] = True
+            ir_refresh["allowlist_count"] = len(ir_rows)
+            reconcile_filings_index_body_flags(
+                filings_dir,
+                company_name=company_name,
+                ticker=ticker,
+            )
+        except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
+            logger.warning("IR allowlist body gap-fill refresh failed for %s: %s", ticker, exc)
+            ir_refresh = {
+                "fetched": 0,
+                "ticker": ticker,
+                "note": str(exc),
+                "mandatory": True,
+                "allowlist_count": len(ir_rows),
+            }
+
+        payload = dict(payload)
+        payload["ir_allowlist_body_refresh"] = ir_refresh
+        if int((ir_refresh or {}).get("fetched") or 0) > 0:
+            payload["body_refetch"] = ir_refresh
+            payload["ir_refetch"] = ir_refresh
+        payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
+
+        map_path = sources_dir / "gap_fill_source_map.json"
+        resolved = resolve_json_path(map_path)
+        if resolved is not None:
+            try:
+                source_map = read_json(resolved)
+            except (OSError, ValueError, TypeError):
+                source_map = dict(payload)
+            else:
+                source_map = dict(source_map)
+            source_map["ir_allowlist_body_refresh"] = ir_refresh
+            source_map["inventory"] = payload["inventory"]
+            if int((ir_refresh or {}).get("fetched") or 0) > 0:
+                source_map["body_refetch"] = ir_refresh
+                source_map["ir_refetch"] = ir_refresh
+            instructions = str(source_map.get("instructions") or "")
+            if "ir_allowlist_body_refresh" not in instructions:
+                source_map["instructions"] = (
+                    instructions.rstrip()
+                    + " Compare ir_allowlist_body_refresh when daily source probes mark hunter "
+                    "IR URLs unreachable but gap-closure regional ladders overwrote body_refetch "
+                    "(observe-only)."
+                )
+            write_json(map_path, source_map, compact=False, compress=False)
+
+        return payload
+
+    _prepare_with_ir_allowlist_filing_bodies._gap_fill_ir_allowlist_filing_bodies_hook = True  # type: ignore[attr-defined]
+    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_ir_allowlist_filing_bodies
 
 
 def install_gap_fill_ch_parse_quality_refresh_hook() -> None:
