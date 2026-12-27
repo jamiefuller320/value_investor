@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-27T14:09:57.070048+00:00",
+  "compiled_at": "2026-12-27T14:29:29.323151+00:00",
   "run_at": null,
-  "task_count": 427,
+  "task_count": 428,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -1247,19 +1247,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "open",
-      "preflight_failures": [
-        {
-          "at": "2026-12-27T14:11:54.696433+00:00",
-          "run_id": "52118655437",
-          "checks": [
-            "pytest"
-          ],
-          "clash_prs": [],
-          "clash_kinds": [],
-          "stale_prs": []
-        }
-      ]
+      "status": "open"
     },
     {
       "id": "eng-20261222-01",
@@ -6584,14 +6572,11 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "merged",
+      "status": "pr_open",
       "result_path": "output/engineering_result_eng-20261227-02.md",
       "branch_name": "cursor/eng-20261227-02-1de3",
       "no_diff_count": 0,
-      "completed_at": "2026-12-27T14:04:40.731776+00:00",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1764",
-      "pr_number": 1764,
-      "merged_at": "2026-12-27T14:24:35.675536+00:00"
+      "completed_at": "2026-12-27T14:04:40.731776+00:00"
     },
     {
       "id": "eng-20261222-04",
@@ -7950,47 +7935,6 @@
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
     },
     {
-      "id": "eng-20261227-04",
-      "area": "ingest",
-      "title": "Finding family 5bc8b3ea9d39a874: IR allowlist source probe failed",
-      "summary": "data defect for IR allowlist source probe failed. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "5bc8b3ea9d39a874",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "merged",
-      "branch_name": "cursor/eng-20261227-04-1de3",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1761",
-      "pr_number": 1761,
-      "merged_at": "2026-12-27T13:53:45.776921+00:00",
-      "no_diff_count": 0
-    },
-    {
       "id": "eng-20261226-07",
       "area": "ingest",
       "title": "Finding family 1c855b1331d7883f: Recent workflow failure: Universe filing archive pack",
@@ -8032,6 +7976,47 @@
       "completed_at": "2026-12-26T15:28:15.223339+00:00",
       "merged_at": "2026-12-26T15:45:08.558145+00:00",
       "no_diff_count": 0
+    },
+    {
+      "id": "eng-20261227-04",
+      "area": "ingest",
+      "title": "Finding family 5bc8b3ea9d39a874: IR allowlist source probe failed",
+      "summary": "data defect for IR allowlist source probe failed. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "5bc8b3ea9d39a874",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "merged",
+      "branch_name": "cursor/eng-20261227-04-1de3",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1761",
+      "pr_number": 1761,
+      "no_diff_count": 0,
+      "merged_at": "2026-12-27T13:53:45.776921+00:00"
     },
     {
       "id": "eng-20261221-08",
@@ -9873,6 +9858,87 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/657",
       "pr_number": 657,
       "merged_at": "2026-09-15T17:28:46.479225+00:00"
+    },
+    {
+      "id": "eng-20261227-05",
+      "area": "ingest",
+      "title": "Seed IR allowlist for unmeasured/zero-body CFR.SW (smi) — empty allowlist after 0-improve pin (igc-20261227-01)",
+      "summary": "Gap-closure run igc-20261227-01 targeted CFR.SW with outstanding coverage holes but zero IR allowlist URLs (refetch never attempted). Seed `_BUILTIN_IR_URLS` / issuer PDFs or fix discovery; do not keep re-pinning empty intensify. Add a regression test; verify with a pinned library ingest gap-closure / ingest-loop pass.",
+      "priority": "high",
+      "priority_score": 88.0,
+      "source": "ingest_gap_closure",
+      "evidence": {
+        "gap_closure_run_id": "igc-20261227-01",
+        "trial_id": "igc-20261227-01",
+        "chain_root_id": "igc-20261227-01",
+        "chain_round": 1,
+        "tickers": [
+          "CFR.SW"
+        ],
+        "ticker": "CFR.SW",
+        "market_id": "smi",
+        "library_market": "smi",
+        "universe": "library",
+        "rerun_ingest_gap_closure": true,
+        "rerun_ingest_trial": true,
+        "rerun_library_ingest_loop": true,
+        "refetch_attempted": 0,
+        "refetch_fetched": 0,
+        "gap_closure_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "CFR.SW"
+          ],
+          "market_id": "smi",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "trial_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "CFR.SW"
+          ],
+          "market_id": "smi",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "compile_reason": "gaps_remain_without_allowlist"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for CFR.SW",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
     },
     {
       "id": "eng-20261130-02",
@@ -27089,7 +27155,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-27T14:39:53.127299+00:00",
+    "evaluated_at": "2026-12-27T13:53:46.909324+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -27097,6 +27163,8 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "generated_at": "2026-12-27T14:09:57.070048+00:00",
-  "data_self_heal_compiled": true
+  "micro_compile_source": "ingest_gap_closure",
+  "source_gap_closure_run_id": "igc-20261227-01",
+  "source_trial_id": "igc-20261227-01",
+  "source_chain_root_id": "igc-20261227-01"
 }
