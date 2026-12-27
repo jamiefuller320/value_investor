@@ -81,6 +81,7 @@ from value_investor.scoring.sector_overrides import (
     AGRICULTURE_COMMODITIES_SECTOR,
     TICKER_SECTOR_OVERRIDES,
     apply_sector_overrides,
+    classification_source_sector_for_row,
     resolve_scoring_sector,
 )
 from value_investor.scoring.snapshot import (
@@ -1105,6 +1106,43 @@ def test_eng_20261222_02_aep_sector_override_map_export_overlay():
     assert aep["source_sector"] == "Consumer Defensive"
     registry = build_sector_cyclical_overlay_registry(aep)
     assert HOOK_AGRICULTURE_COMMODITIES_PLANTATION in registry["active_hook_ids"]
+
+
+def test_eng_20261227_01_remapped_plantation_sector_export_overlay():
+    """eng-20261227-01: post-screen exports keep Yahoo source sector and peer override flags."""
+    assert (
+        classification_source_sector_for_row(
+            "AEP.L",
+            AGRICULTURE_COMMODITIES_SECTOR,
+            "AEP Plantations Plc",
+        )
+        == "Consumer Defensive"
+    )
+    row = pd.Series(
+        {
+            "ticker": "AEP.L",
+            "name": "AEP Plantations Plc",
+            "sector": AGRICULTURE_COMMODITIES_SECTOR,
+        }
+    )
+    registry = build_sector_cyclical_overlay_registry(row)
+    plantation = next(
+        h for h in registry["hooks"] if h["id"] == HOOK_AGRICULTURE_COMMODITIES_PLANTATION
+    )
+    assert plantation["peer_group_override"] is True
+    assert plantation["scoring_sector"] == AGRICULTURE_COMMODITIES_SECTOR
+
+    snapshot = {
+        "ticker": "AEP.L",
+        "name": "AEP Plantations Plc",
+        "sector": AGRICULTURE_COMMODITIES_SECTOR,
+        "signal": "strong_buy",
+        "adjusted_signal": "strong_buy",
+    }
+    enforced = enforce_fcf_basis_in_snapshot(snapshot)
+    assert enforced["source_sector"] == "Consumer Defensive"
+    assert enforced["scoring_sector"] == AGRICULTURE_COMMODITIES_SECTOR
+    assert enforced["peer_group_override"] is True
 
 
 def test_enrich_signals_with_sector_cyclical_overlay_registry_uk_contractor():

@@ -703,7 +703,7 @@ def persist_sector_override_and_contractor_snapshot_fields(
 ) -> dict[str, Any]:
     """Persist UK contractor taxonomy and sector override registry fields on export rows."""
     from value_investor.scoring.sector_overrides import (
-        classification_sector_for_row,
+        classification_source_sector_for_row,
         resolve_scoring_sector,
     )
 
@@ -715,9 +715,10 @@ def persist_sector_override_and_contractor_snapshot_fields(
     ticker = updated.get("ticker")
     sector = updated.get("sector")
     name = updated.get("name")
-    source_sector = classification_sector_for_row(sector, updated.get("source_sector"))
-    classify_sector = source_sector or _as_text(sector)
-    scoring_sector = resolve_scoring_sector(ticker, classify_sector or sector, name)
+    source_sector = classification_source_sector_for_row(
+        ticker, sector, name, updated.get("source_sector")
+    )
+    scoring_sector = resolve_scoring_sector(ticker, source_sector or sector, name)
     if scoring_sector is not None:
         updated["scoring_sector"] = scoring_sector
     if source_sector:
