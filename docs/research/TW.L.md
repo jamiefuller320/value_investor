@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 42 · Updated 2026-12-22T04:10:05.772229+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-25T03:28:37.867833+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Empty overnight news and annual-only filings leave H1 trading unverified; on-file cheapness and accumulate timing align with Strong Buy, so research stays neutral on the screen.
+Rationale: Empty 03:28 UTC news since 01:20; annual-only filings unchanged—Strong Buy and accumulate timing hold; H1 trading and distributions still unverified from primary sources.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -210,4 +210,64 @@ No filing-verified change to trading, completions or distributions.
 ### 2026-12-22T04:10:05.772229+00:00
 Since the 01:08 refresh, the 04:09 news batch is empty and the 04:09 filings reconcile remains annual-only (no interim or trading-update RNS).  
 Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~12% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-22T19:20:15.275674+00:00
+Since the 04:10 refresh, the 19:19 news batch is empty and the 19:19 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-22T23:09:24.585430+00:00
+Since the 19:20 refresh, the 23:08 news batch is empty and filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-23T00:57:06.002585+00:00
+Since the 22 Dec 23:09 refresh, the 23 Dec news batch is empty and filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; FCF filing vs screen TTM gap and ~0.38× statutory cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-23T03:16:26.260420+00:00
+Since the 22 Dec 23:09 refresh, the 03:15 news batch is empty and the 03:16 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-23T19:30:59.414415+00:00
+Since the 03:16 refresh, the 19:30 incremental news batch is empty and the evening filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-23T23:06:34.145874+00:00
+Since the 19:30 refresh, the 23:06 news batch is empty and the evening filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-24T01:15:16.812217+00:00
+Since the 23 Dec refresh, the 24 Dec news batch is empty and the 01:14 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-24T03:20:41.814704+00:00
+Since the 01:15 refresh, the 03:20 news batch is empty and the 03:20 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-24T19:37:22.705697+00:00
+Since the 03:20 refresh, the 19:36 news batch is empty and the filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-24T23:02:32.679425+00:00
+Since the 19:37 refresh, the 23:02 news batch is empty and the filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-25T01:20:49.036964+00:00
+Since the 24 Dec 23:02 refresh, the 25 Dec news batch is empty and the 01:20 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-25T03:28:37.867833+00:00
+Since the 01:20 refresh, the 03:28 news batch is empty and the filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
 No filing-verified change to trading, completions or distributions.

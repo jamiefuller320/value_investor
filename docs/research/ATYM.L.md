@@ -1,6 +1,6 @@
 # Atalaya Mining Copper, S.A. (ATYM.L) — Research memo
 
-_Version 58 · Updated 2026-12-22T03:02:20.068473+00:00 · Mode: structured_verdict_update_
+_Version 71 · Updated 2026-12-25T18:13:46.727891+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Q3/YTD strength and the 7 Dec favourable Touro DIA confirm the buy screen; with no disclosures after 17 Dec AGM remuneration dissent, timing stays accumulate not full conviction.
+Rationale: Research largely confirms the buy screen via Q3/YTD and 7 Dec Touro DIA, but 17 Dec AGM remuneration dissent and neutral timing keep the overlay at accumulate rather than full conviction.
 RiskTags: cyclical, regulatory, governance, leverage, other
 
 ## Weekly updates
@@ -290,4 +290,69 @@ Buy screen stable with accumulate timing; filing set unchanged.
 ### 2026-12-22T03:02:20.068473+00:00
 No material change since the 22 Dec 00:04 UTC refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
 The news batch since 00:04 UTC (to 22 Dec 03:01 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-22T18:04:42.936798+00:00
+No material change since the 22 Dec 03:02 UTC refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+The news batch since 03:02 UTC (to 22 Dec 18:03 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-22T21:46:03.035920+00:00
+No material change since the 22 Dec 18:04 UTC refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+News batch since 18:04 UTC (to 22 Dec 21:45 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-22T23:45:43.632057+00:00
+No material change since the 22 Dec 21:46 UTC refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+News batch since 21:46 UTC (to 22 Dec 23:45 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-23T01:49:23.748131+00:00
+No material change since the 22 Dec refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+The news batch since 21:46 UTC on 22 Dec (to 23 Dec 01:48 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-23T18:00:42.203004+00:00
+No material change since the 23 Dec early refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+The news batch since 01:49 UTC (to 23 Dec 17:59 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-23T21:48:03.582289+00:00
+No material change since the 23 Dec 18:00 UTC refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+The news batch since 18:00 UTC (to 23 Dec 21:47 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-23T23:43:39.561034+00:00
+No material change since the 23 Dec 21:48 UTC refresh: the 17 Dec shareholder-consultation RNS is still the latest company disclosure in the filing set.  
+The news batch since 18:00 UTC (to 23 Dec 23:42 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-24T01:57:07.958943+00:00
+No material change since the 23 Dec refresh: the 17 Dec shareholder-consultation RNS is still the latest company disclosure in the filing set.  
+The news batch since 23:43 UTC (to 24 Dec 01:56 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-24T18:03:00.796858+00:00
+No material change since the 24 Dec early refresh: the 17 Dec shareholder-consultation RNS is still the latest company disclosure in the filing set.  
+The news batch since 01:57 UTC (to 24 Dec 18:02 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-24T21:46:16.664648+00:00
+No material change since the 24 Dec 18:03 UTC refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+The news batch since 18:03 UTC (to 24 Dec 21:45 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-24T23:54:19.624037+00:00
+No material change since the 24 Dec 21:46 UTC refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+The news batch since 21:46 UTC (to 24 Dec 23:53 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-25T01:52:50.998155+00:00
+No material change since the 24 Dec refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+The news batch since 23:54 UTC (to 25 Dec 01:52 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-25T18:13:46.727891+00:00
+No material change since the 25 Dec early refresh: the 17 Dec shareholder-consultation RNS is still the latest company disclosure in the filing set.  
+The news batch since 01:52 UTC (to 25 Dec 18:13 UTC) returned no new articles.  
 Buy screen remains stable with neutral timing; filing set unchanged.

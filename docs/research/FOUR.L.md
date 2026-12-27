@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 63 · Updated 2026-12-22T03:39:58.072013+00:00 · Mode: structured_verdict_update_
+_Version 76 · Updated 2026-12-25T19:03:41.428275+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: Research stays neutral on the buy screen—no RNS since 10 November, statutory vs management FCF/dividend cover unresolved, and the 03:39 news batch adds no filing-grade evidence.
+Rationale: The buy screen persists, but filings still stop at 10 November guidance and dual FCF/dividend definitions are unresolved, so research neither confirms nor materially weakens the case.
 RiskTags: cyclical, competitive, accounting, key_person, regulatory
 
 ## Weekly updates
@@ -313,3 +313,68 @@ Quantitative **buy** unchanged (7 models, **17** weeks, stable trend; neutral ti
 No company-specific articles in the 22 December (03:39) news batch since the 00:38 refresh (`articles` empty).
 No new 4imprint RNS since the 10 November trading update.
 Quantitative **buy** unchanged (7 models, 17 weeks, stable trend; neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-22T18:49:23.704559+00:00
+No company-specific articles in the 22 December (18:48) news batch since the 03:39 refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, **18** weeks, stable trend; neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-22T22:34:21.764039+00:00
+No company-specific articles in the 22 December (22:33) news batch since the 18:49 refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend; neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-23T00:25:03.911694+00:00
+No company-specific articles in the 23 December news batch since the 22 December refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend; neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-23T02:39:16.813319+00:00
+No company-specific articles in the 23 December (02:38) news batch since the 00:25 refresh (`articles` empty).  
+22 December RNS TR-1: BlackRock total holding dropped below 7%—routine disclosure, not a trading update.  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend; neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-23T18:52:17.785365+00:00
+No company-specific articles in the 23 December (18:51) news batch since the 02:39 refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update; the 22 December BlackRock TR-1 (holding below 7%) was already captured.  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-23T22:32:09.915897+00:00
+No company-specific articles in the 23 December (22:31) news batch since the 18:52 refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-24T00:37:47.893104+00:00
+No company-specific articles in the 24 December news batch since the 23 December refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-24T02:44:11.562333+00:00
+No material change since the 00:37 refresh: the 02:43 news batch has no company-specific articles (`articles` empty).
+No new 4imprint RNS since the 10 November trading update.
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-24T18:57:34.215319+00:00
+No company-specific articles in the 24 December (18:56) news batch since the 02:44 refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-24T22:27:56.966803+00:00
+No company-specific articles in the 24 December (22:27) news batch since the 18:57 refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update (22 December BlackRock TR-1 already captured).  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-25T00:41:44.203363+00:00
+No company-specific articles in the 25 December news batch since the 24 December refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update.  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-25T02:45:13.301693+00:00
+No company-specific articles in the 25 December (02:44) news batch since the 00:41 refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update (22 December BlackRock TR-1 already captured).  
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-25T19:03:41.428275+00:00
+No material change since the 02:45 refresh: the 19:02 news batch has no company-specific articles (`articles` empty).
+No new 4imprint RNS since the 10 November trading update (22 December BlackRock TR-1 already captured).
+Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).

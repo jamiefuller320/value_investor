@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-27T09:06:06.238324+00:00",
+  "compiled_at": "2026-12-27T13:21:19.706844+00:00",
   "run_at": null,
-  "task_count": 425,
+  "task_count": 427,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -1209,6 +1209,45 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/876",
       "pr_number": 876,
       "merged_at": "2026-09-27T14:10:39.695497+00:00"
+    },
+    {
+      "id": "eng-20261227-01",
+      "area": "scoring",
+      "title": "Sector classification overrides for plantation/agriculture (and similar commodity producers) with peer-relative scoring routed to Agriculture/Commodities",
+      "summary": "Sector classification overrides for plantation/agriculture (and similar commodity producers) with peer-relative scoring routed to Agriculture/Commodities (narrow_cohesion_bypass: no topic map — cohesion bypass keeps full area allowlist)",
+      "priority": "high",
+      "priority_score": 98.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [],
+        "plan_index": 4,
+        "narrow_scope_mode": "cohesion_bypass",
+        "narrow_scope_reason": "no topic map — cohesion bypass keeps full area allowlist",
+        "narrow_parent_title": "Sector classification overrides for plantation/agriculture (and similar commodity producers) with peer-relative scoring routed to Agriculture/Commodities",
+        "narrow_cohesion_bypass": true
+      },
+      "acceptance_criteria": [
+        "Export or overlay behaviour is covered by a unit test",
+        "Strong-buy confirmation logic remains backward compatible unless task says otherwise",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/pipeline.py",
+        "src/value_investor/summary.py",
+        "src/value_investor/models/",
+        "src/value_investor/scoring/",
+        "tests/test_pipeline.py",
+        "tests/test_summary.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
     },
     {
       "id": "eng-20261222-01",
@@ -6490,6 +6529,52 @@
       "cancelled_at": "2026-09-19T20:41:16.826860+00:00"
     },
     {
+      "id": "eng-20261227-02",
+      "area": "ingest",
+      "title": "Reconcile the two `wired_missing_committed_verdicts` cases: trace committed memo verdict → overlay publish path and fail CI when buy-tier/strong_buy committed r",
+      "summary": "Reconcile the two `wired_missing_committed_verdicts` cases: trace committed memo verdict → overlay publish path and fail CI when buy-tier/strong_buy committed rows lack wired verdict (narrow_cohesion_bypass: no topic map — cohesion bypass keeps full area allowlist)",
+      "priority": "high",
+      "priority_score": 95.0,
+      "source": "post_run_review",
+      "evidence": {
+        "tickers": [
+          "CI"
+        ],
+        "plan_index": 5,
+        "narrow_scope_mode": "cohesion_bypass",
+        "narrow_scope_reason": "no topic map — cohesion bypass keeps full area allowlist",
+        "narrow_parent_title": "Reconcile the two `wired_missing_committed_verdicts` cases: trace committed memo verdict → overlay publish path and fail CI when buy-tier/strong_buy committed r",
+        "narrow_cohesion_bypass": true
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for CI",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
+    },
+    {
       "id": "eng-20261222-04",
       "area": "ingest",
       "title": "Reconcile the 2 `wired_missing_committed_verdicts` against committed overlay index",
@@ -7846,49 +7931,6 @@
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
     },
     {
-      "id": "eng-20261227-04",
-      "area": "ingest",
-      "title": "Finding family 5bc8b3ea9d39a874: IR allowlist source probe failed",
-      "summary": "data defect for IR allowlist source probe failed. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "5bc8b3ea9d39a874",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "merged",
-      "result_path": "output/engineering_result_eng-20261227-04.md",
-      "branch_name": "cursor/eng-20261227-04-1de3",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1761",
-      "pr_number": 1761,
-      "completed_at": "2026-12-27T08:23:57.159211+00:00",
-      "merged_at": "2026-12-27T08:49:06.544669+00:00",
-      "no_diff_count": 0
-    },
-    {
       "id": "eng-20261226-07",
       "area": "ingest",
       "title": "Finding family 1c855b1331d7883f: Recent workflow failure: Universe filing archive pack",
@@ -7930,6 +7972,42 @@
       "completed_at": "2026-12-26T15:28:15.223339+00:00",
       "merged_at": "2026-12-26T15:45:08.558145+00:00",
       "no_diff_count": 0
+    },
+    {
+      "id": "eng-20261227-04",
+      "area": "ingest",
+      "title": "Finding family 5bc8b3ea9d39a874: IR allowlist source probe failed",
+      "summary": "data defect for IR allowlist source probe failed. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "5bc8b3ea9d39a874",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261221-08",
@@ -26910,20 +26988,20 @@
     }
   ],
   "ingest_health": {
-    "snapshot_at": "2026-12-22T12:42:48.536816+00:00",
-    "buy_tier_count": 72,
-    "measured_tickers": 72,
+    "snapshot_at": "2026-12-27T13:21:19.679477+00:00",
+    "buy_tier_count": 68,
+    "measured_tickers": 68,
     "unmeasured_buy_tier": 0,
     "unmeasured_tickers": [],
     "zero_body_buy_tier": 0,
     "zero_body_tickers": [],
-    "indexed_without_body": 13,
-    "filings_with_body": 7531
+    "indexed_without_body": 3,
+    "filings_with_body": 7496
   },
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-27T08:02:12.244598+00:00",
+    "evaluated_at": "2026-12-27T02:44:22.083932+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -26987,24 +27065,12 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-27T12:58:11.920635+00:00",
+    "evaluated_at": "2026-12-27T02:39:17.593933+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
       "resumed": true
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
-  },
-  "queue_block_notify": {
-    "last_fingerprint": "parallel_cap|parallel cap reached — 1 pr_open, 1 agent run(s) (max_parallel=2)",
-    "last_sent_at": "2026-12-26T14:29:31.046816+00:00",
-    "cooldown_hours": 12.0
-  },
-  "generated_at": "2026-12-27T09:06:06.238324+00:00",
-  "data_self_heal_compiled": true,
-  "micro_compile_source": "ingest_gap_closure",
-  "source_gap_closure_run_id": "igc-20261126-04",
-  "source_trial_id": "igc-20261126-04",
-  "source_chain_root_id": "igc-20261126-04",
-  "ops_monitor_compiled": true
+  }
 }

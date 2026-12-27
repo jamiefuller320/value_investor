@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 50 · Updated 2026-12-22T03:49:26.666852+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-25T19:13:37.024493+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.69
 Call63: inline
-Rationale: News batch empty since prior refresh; filings still lack indexed Q3 RNS. Buy screen and statutory FCF support value, but narrowed £700–750m guidance, broker Holds and the FCF basis gap temper conviction.
+Rationale: Empty afternoon news and no new filings; cheap cash profile and accumulate timing modestly support the screen buy, but narrowed FY PBT guidance, broker Holds and FCF definitions cap conviction.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -251,3 +251,68 @@ Buy screen (5 weeks; accumulate timing; stable trend); FCF basis mismatch overla
 No material change since the 00:48 UTC refresh.  
 News batch since then returned no articles; filings refresh (03:48 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
 Buy screen (5 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-22T18:57:28.536111+00:00
+22 Dec press: 50th NYC-area store at Queens Center Mall—US expansion focus only; no figures or guidance.  
+Filings refresh (18:57 UTC) adds nothing; still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-22T22:45:33.133034+00:00
+No material change since the 18:57 UTC refresh (Queens Center Mall opening already noted).  
+Evening news batch returned no articles; filings refresh (22:45 UTC) adds nothing—still no indexed Q3 trading RNS.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-23T00:33:09.786927+00:00
+No material change since the 22 Dec refresh (Queens Center Mall opening already noted).  
+23 Dec news batch returned no articles; filings refresh (00:33 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-23T02:50:19.227657+00:00
+No material change since the 00:33 UTC refresh.  
+News batch since then (02:49 UTC) returned no articles; filings re-index (02:49 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-23T19:04:50.630841+00:00
+No material change since the 02:50 UTC refresh.  
+Afternoon news batch (since 02:50 UTC) returned no articles; filings re-index (19:04 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-23T22:41:59.678999+00:00
+No material change since the 19:04 UTC refresh.  
+Evening news batch (since 19:04 UTC) returned no articles; filings re-index (22:41 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-24T00:48:38.325371+00:00
+No material change since the 23 Dec 22:41 UTC refresh.  
+News batch since then returned no articles; filings re-index (00:48 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-24T02:54:58.047777+00:00
+No material change since the 00:48 UTC refresh.  
+News batch since then (02:54 UTC) returned no articles; filings re-index (02:54 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-24T19:07:24.113027+00:00
+24 Dec Yahoo piece recaps the Queens Center Mall 50th NYC-area store and recent share-price moves—no new guidance or trading figures beyond the 22 Dec opening story.  
+Filings re-index (19:07 UTC) adds nothing; still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-24T22:37:40.120509+00:00
+No material change since the 19:07 UTC refresh (24 Dec Yahoo Queens recap already noted).  
+Evening news batch (since 19:07 UTC) returned no articles; filings re-index (22:36 UTC) adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-25T00:53:54.116946+00:00
+No material change since the 24 Dec refresh.  
+25 Dec news batch is empty; filings re-index at 00:53 UTC adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-25T02:57:11.976907+00:00
+No material change since the 00:53 UTC refresh.  
+Overnight news batch (since 00:53 UTC) is empty; filings re-index at 02:56 UTC adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-25T19:13:37.024493+00:00
+No material change since the 02:57 UTC refresh.  
+News batch since then (19:13 UTC) is empty; filings re-index at 19:13 UTC adds nothing—still no indexed Q3 trading RNS on the allowlist.  
+Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.

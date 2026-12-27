@@ -1,6 +1,6 @@
 # Drax Group plc (DRX.L) — Research memo
 
-_Version 7 · Updated 2026-12-13T09:54:12.175968+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-27T12:21:47.162588+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: pass
 Risk: medium
 Confidence: 0.60
-Rationale: Research weakens hold: the screen moved to hold but liquidity, leverage and gross FCF/dividend-cover stress persist; the biomass audit closes Ofgem’s 2023/24 review yet Latvia misstatement keeps reporting risk live.
+Call63: underperform
+Rationale: Research weakens hold: stable hold screen but weak liquidity, leverage and negative gross FCF/dividend cover persist; no new filings beyond routine PDMR.
 RiskTags: regulatory, cyclical, leverage, competitive, accounting, liquidity
 
 ## Weekly updates
@@ -43,3 +44,8 @@ Quant screen still **avoid**; FCF/dividend-cover mismatch and weak liquidity unc
 Quant screen is **hold** (stable, since 6 Dec); prior memo still referenced **avoid** on the snapshot.  
 8 Dec RNS: £65m sale of 25% Lyceum Solar JV; 9 Dec RNS: Forvis Mazars biomass audit ends—Ofgem treats corrected Latvia misstatement as closed for 2023/24.  
 Otherwise routine Dec equity/voting rights and PDMR; news is third-party CMD/solar/data-centre commentary; weak liquidity and FCF/dividend-cover mismatch unchanged.
+
+### 2026-12-27T12:21:47.162588+00:00
+Quant screen remains **hold** (stable, eight weeks since 6 Dec); snapshot gaps—weak liquidity, leverage, gross FCF/dividend-cover stress—are unchanged.  
+No company RNS since 13 Dec except routine 18 Dec director/PDMR shareholding.  
+Coverage is third-party commentary on Lyceum, the biomass audit and solar/CMD themes already in the memo.

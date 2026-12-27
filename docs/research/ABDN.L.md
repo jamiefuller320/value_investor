@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 41 · Updated 2026-12-22T02:58:28.872657+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-25T18:09:36.861046+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
+Confidence: 0.67
 Call63: outperform
-Rationale: Routine buyback RNS mildly supports the screen buy, but unconfirmed AT1 redemption and absent post-Q3 flows or dividend-cover disclosure leave filings only partly validating the case.
+Rationale: Research partly confirms the buy case via the ongoing £200m buyback, but Q3 flows are still the latest update and Dec AT1 redemption completion is unknown in supplied filings.
 RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
@@ -206,3 +206,68 @@ News batch since 21:41 UTC is empty; the 22 December filings index pull adds no 
 No material change since the 22 December 00:00 UTC structured verdict refresh.  
 News batch since then is empty; the 02:58 UTC filings index adds no substantive company RNS beyond routine third-party notices.  
 £210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; £200m buyback continues and flows or dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-22T17:58:15.368417+00:00
+No material change since the 22 December 02:58 UTC structured verdict refresh.  
+News batch since then is empty; the filings index adds only a routine 22 December Form 8.3 (Rotork)—no trading update or accounts.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-22T21:43:33.506914+00:00
+No material change since the 22 December 17:58 UTC refresh.  
+News batch since then is empty; the 21:43 UTC filings index adds no substantive company RNS beyond the routine 22 December Form 8.3 (Rotork).  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-22T23:42:07.603951+00:00
+No material change since the 22 December 21:43 UTC structured verdict refresh.  
+News batch since then is empty; the 23:41 UTC filings index adds no substantive company RNS beyond the routine 22 December Form 8.3 (Rotork).  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-23T01:45:28.831875+00:00
+No material change since the 22 December structured verdict refresh.  
+News batch since 22 December 23:42 UTC is empty; the 23 December filings pull adds no substantive company RNS beyond the 22 December Form 8.3 (Rotork) already noted.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-23T17:57:02.145805+00:00
+No material change since the 23 December 01:45 UTC structured verdict refresh.  
+News batch since then is empty; the 23 December filings pull adds no substantive company RNS beyond the 22 December Form 8.3 (Rotork) already noted.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-23T21:43:52.182632+00:00
+No material change since the 23 December 17:57 UTC refresh.  
+News batch since then is empty; the 21:43 UTC filings pull adds no substantive company RNS beyond the 22 December Form 8.3 (Rotork) already noted.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-23T23:39:03.030701+00:00
+No material change since the 23 December 21:43 UTC structured verdict refresh.  
+News batch since then is empty; the 23:38 UTC filings index adds no substantive company RNS beyond the routine 22 December Form 8.3 (Rotork).  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-24T01:54:23.786345+00:00
+No material change since the 23 December structured verdict refresh.  
+News batch since 23:39 UTC is empty; the 24 December filings pull adds no substantive company RNS beyond the routine 22 December Form 8.3 (Rotork).  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-24T17:58:27.754572+00:00
+No material change since the 24 December 01:54 UTC structured verdict refresh.  
+News batch since then is empty; the 24 December afternoon filings index adds no substantive company RNS beyond the routine 22 December Form 8.3 (Rotork).  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-24T21:42:21.516185+00:00
+No material change since the 24 December 17:58 UTC structured verdict refresh.  
+News batch since then is empty; the 21:42 UTC filings index adds no substantive company RNS beyond the 22 December Form 8.3 (Rotork) already noted.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-24T23:49:48.572318+00:00
+No material change since the 24 December 21:42 UTC structured verdict refresh.  
+News batch since then is empty; the 23:48 UTC filings index pull adds no substantive company RNS beyond the 22 December Form 8.3 (Rotork) already noted.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-25T01:48:39.077316+00:00
+No material change since the 24 December structured verdict refresh.  
+News batch since 23:49 UTC on 24 December is empty; the 25 December filings pull adds no substantive company RNS beyond the 22 December Form 8.3 (Rotork) already noted.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-25T18:09:36.861046+00:00
+No material change since the 25 December 01:48 UTC structured verdict refresh.  
+News batch since then is empty; the 25 December afternoon filings pull adds no substantive company RNS beyond the routine 22 December Form 8.3 (Rotork) already noted.  
+£210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.

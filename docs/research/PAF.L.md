@@ -1,6 +1,6 @@
 # Pan African Resources PLC (PAF.L) — Research memo
 
-_Version 40 · Updated 2026-12-22T04:00:41.237318+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-25T19:29:03.391546+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Empty news since last refresh; nine-week stable strong-buy screen and filing-aligned FCF support the quantitative case, while Nov AGM governance dissent still moderates the overlay.
+Rationale: Empty batch to 19:28; ten-week strong buy and filing-aligned FCF support the screen, but unresolved Nov AGM dissent keeps research below full strong-buy alignment.
 RiskTags: regulatory, cyclical, governance, pension, competitive, leverage, accounting, key_person
 
 ## Weekly updates
@@ -200,4 +200,69 @@ Strong buy screen unchanged (16/22 models, nine weeks, stable timing); filing-al
 ### 2026-12-22T04:00:41.237318+00:00
 No company RNS or incremental news since the 22 Dec 00:59 refresh; the news batch to 22 Dec 04:00 is empty.  
 Strong buy screen unchanged (16/22 models, nine weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-22T19:07:48.182587+00:00
+No company RNS or incremental news since the 22 Dec 04:00 refresh; the news batch to 19:07 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-22T22:58:30.609719+00:00
+No company RNS or incremental news since the 22 Dec 19:07 refresh; the news batch to 22:57 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-23T00:43:49.138726+00:00
+No company RNS or incremental news since the 22 Dec refresh; the news batch to 23 Dec is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-23T03:03:22.182752+00:00
+No company RNS or incremental news since the 23 Dec 00:43 refresh; the news batch to 03:02 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-23T19:18:47.345931+00:00
+No company RNS or incremental news since the 23 Dec 03:03 refresh; the news batch to 19:17 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-23T22:52:59.941491+00:00
+No company RNS or incremental news since the 23 Dec evening refresh; the news batch to 22:52 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-24T01:02:01.827480+00:00
+No company RNS or incremental news since the 23 Dec refresh; the news batch to 24 Dec is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-24T03:07:53.321664+00:00
+No company RNS or incremental news since the 24 Dec 01:02 refresh; the news batch to 03:07 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-24T19:23:44.874681+00:00
+No company RNS or incremental news since the 24 Dec 03:07 refresh; the news batch to 19:22 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-24T22:50:19.106617+00:00
+No company RNS or incremental news since the 24 Dec 19:23 refresh; the news batch to 22:49 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-25T01:10:46.233710+00:00
+No company RNS or incremental news since the 24 Dec refresh; the news batch to 25 Dec is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-25T03:15:29.337935+00:00
+No company RNS or news since the 25 Dec 01:10 refresh; the batch to 03:14 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-25T19:29:03.391546+00:00
+No company RNS or news since the 25 Dec 03:15 refresh; the incremental news batch to 19:28 is empty.  
+Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
 19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.

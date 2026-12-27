@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 29 · Updated 2026-12-22T04:07:10.251055+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-25T19:37:51.736342+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Strong-buy screen and 13 model passes mildly confirm cheapness, but an empty batch leaves filings’ ~0.73× statutory FCF dividend cover and FCF-yield/earnings-quality fails as the binding research cap.
+Rationale: Strong-buy screen and 13 passes support cheapness; statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails still cap full alignment with the signal.
 RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
@@ -146,3 +146,68 @@ Filing view unchanged: statutory ~0.73× FCF dividend cover and prior screen FCF
 No articles or RNS in `news_batch_20261222_040501.json` since the 22 Dec early-morning verdict run.  
 Strong buy screen unchanged: 13 model passes, two weeks at signal, stable trend (`screening_snapshot.json`).  
 Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-22T19:17:13.947517+00:00
+22 Dec secondary press: Rio paid $228m to buy Stellantis’s Argentina copper stake, nearly doubling its McEwen Copper holding; no RNS in this batch.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-22T23:06:18.852922+00:00
+No articles or RNS in `news_batch_20261222_230408.json` since the 22 Dec evening verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-23T00:53:28.771597+00:00
+No articles or RNS in `news_batch_20261223_005143.json` since the 22 Dec evening verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-23T03:12:12.521118+00:00
+No articles or RNS in `news_batch_20261223_030932.json` since the 23 Dec 00:53 verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-23T19:27:02.072750+00:00
+23 Dec batch is secondary Yahoo only: Stellantis’s McEwen Copper exit lifts Rio’s stake to 35.4% (Los Azules copper context); no RNS in `news_batch_20261223_192458.json`.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-23T23:04:12.181531+00:00
+No articles or RNS in `news_batch_20261223_230216.json` since the 23 Dec 19:27 verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-24T01:11:36.560490+00:00
+No articles or RNS in `news_batch_20261224_010911.json` since the 23 Dec evening verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend.  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-24T03:17:23.173289+00:00
+No articles or RNS in `news_batch_20261224_031523.json` since the 24 Dec 01:11 verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-24T19:33:31.787462+00:00
+No articles or RNS in `news_batch_20261224_193051.json` since the 24 Dec 03:17 verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-24T22:59:13.962417+00:00
+No articles or RNS in `news_batch_20261224_225643.json` since the 24 Dec 19:33 verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-25T01:17:42.530312+00:00
+No articles or RNS in `news_batch_20261225_011600.json` since the 24 Dec 22:59 verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-25T03:24:27.902345+00:00
+No articles or RNS in `news_batch_20261225_032228.json` since the 25 Dec 01:17 verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-25T19:37:51.736342+00:00
+No articles or RNS in `news_batch_20261225_193553.json` since the 25 Dec 03:24 verdict run.  
+Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.

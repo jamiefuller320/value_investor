@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 40 · Updated 2026-12-22T04:15:06.114927+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-25T01:26:02.809311+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -200,4 +200,44 @@ The Oct ~£84m underlying profit guide on soft Heating is unchanged.
 ### 2026-12-22T04:15:06.114927+00:00
 No trading or results RNS since the 20 Oct update; the 22 Dec afternoon news batch since the morning refresh is empty and filings add only routine items already on file.  
 Screen remains **strong buy** (10/22, ~47% conviction, 17w stable); timing **neutral**; price ~8% below the 200-day MA.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-22T19:26:08.800942+00:00
+No trading or results RNS since the 20 Oct update; the 22 Dec evening news batch is a Boston Scientific “next-gen” false positive only, and the filings pull adds nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA in the latest snapshot.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-22T23:14:55.656212+00:00
+No trading or results RNS since the 20 Oct update; the 22 Dec late batch since the evening refresh is empty and filings add only routine items already on file.  
+Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-23T01:04:19.472749+00:00
+No trading or results RNS since the 20 Oct update; the 23 Dec news batch since the 22 Dec refresh is empty and filings add only routine items already on file.  
+Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA in the latest snapshot.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-23T03:24:32.888320+00:00
+No trading or results RNS since the 20 Oct update; the 23 Dec news batch since the 01:04 refresh is empty and filings add only routine items already on file.  
+Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA per the latest snapshot.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-23T23:13:09.262165+00:00
+No trading or results RNS since the 20 Oct update; the 23 Dec evening news batch since the 03:24 refresh is empty and the filings pull adds only routine items already on file.  
+Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA in the latest snapshot.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-24T03:27:08.042583+00:00
+No material change: the 24 Dec news batch is empty and there is still no trading or results RNS after the 20 Oct update.
+Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA per the latest snapshot.
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-24T23:08:12.255020+00:00
+No material change: the 24 Dec evening news batch since the morning refresh is empty and there is still no trading or results RNS after the 20 Oct update.  
+Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA per the latest snapshot.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-25T01:26:02.809311+00:00
+No material change: the 25 Dec news batch since the 24 Dec evening refresh is empty and there is still no trading or results RNS after the 20 Oct update.  
+Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA per the latest snapshot.  
 The Oct ~£84m underlying profit guide on soft Heating is unchanged.

@@ -1,6 +1,6 @@
 # PPHE Hotel Group Limited (PPH.L) — Research memo
 
-_Version 23 · Updated 2026-12-22T11:41:11.997045+00:00 · Mode: structured_verdict_update_
+_Version 24 · Updated 2026-12-27T11:19:50.232012+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: Persistent buy screen supports accumulation, while the Budapest RNS is only mildly supportive once new debt is included; AGM governance, leverage, liquidity and weak filing EPS growth still bind.
+Rationale: Persistent buy screen supports accumulation, but absent new filings governance, Budapest leverage, liquidity and weak filing EPS growth still cap conviction versus the screen.
 RiskTags: governance, leverage, cyclical, regulatory, accounting, competitive, liquidity, key_person
 
 ## Weekly updates
@@ -124,3 +124,8 @@ Buy screen is now 32 weeks persistent (7/22 models, stable); timing remains neut
 21 December RNS: agreed EUR 23.8m freehold of Park Plaza Budapest (EUR 18m ten-year fixed debt; completion expected Q1 2027).
 Buy screen is 34 weeks persistent (7/22 models, stable); timing neutral; headline metrics broadly unchanged.
 Remainder of the batch is third-party Kalkine commentary and US-ticker options noise.
+
+### 2026-12-27T11:19:50.232012+00:00
+No new RNS or company filings since the 22 December refresh; the 27 December batch is US-ticker options noise and third-party aggregator links only.  
+Buy screen is now 35 weeks persistent (7/22 models, stable); timing remains neutral; headline valuation metrics are broadly unchanged versus last week.  
+21 December Budapest acquisition, 29 October Q3 trading and 19 November AGM governance disclosures remain the filing anchor; leverage, liquidity and earnings-basis concerns are unchanged.

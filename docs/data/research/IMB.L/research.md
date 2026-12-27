@@ -1,13 +1,21 @@
 # Imperial Brands PLC (IMB.L) — Research memo
 
-_Version 1 · Updated 2026-12-17T20:24:22.276489+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-27T13:03:51.102954+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.70
-Rationale: FY26 filings support progressive dividends, buybacks and management FCF of £2.6bn (vs Yahoo statutory OCF−capEx £3.2bn FY25), but basic EPS fell, dividend screens fail on growth, leverage is elevated and bid uncertainty persists.
+Confidence: 0.68
+Call63: inline
+Rationale: Filings still support cash returns and buybacks, but the minded-to-recommend £40 bid is non-binding, leverage and FCF-definition gaps persist, and the screen’s hold fits extended momentum.
 RiskTags: regulatory, leverage, litigation, competitive, other
+
+## Weekly updates
+
+### 2026-12-27T13:03:51.102954+00:00
+Board signalled it would recommend Altria/Japan Tobacco’s £40 best-and-final cash proposal if a firm offer is made; PUSU extended to 15 January 2027.
+Still no Rule 2.7 firm offer—deal outcome remains unresolved.
+£750m buyback purchases continued through 22–24 December.

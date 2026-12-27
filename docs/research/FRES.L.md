@@ -1,6 +1,6 @@
 # Fresnillo plc (FRES.L) — Research memo
 
-_Version 37 · Updated 2026-12-22T04:14:28.967693+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-25T01:25:16.025216+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: inline
-Rationale: Research confirms the buy screen on quality and cash flow but stays neutral: adjusted vs normalised EPS growth still diverges, cyclical risks persist, and the Nov CFO handover still lacks confirmatory RNS.
+Rationale: Research confirms the buy screen on quality and cash but stays neutral: adjusted vs normalised EPS growth still diverges, cyclical risks persist, and the Nov CFO handover still lacks confirmatory RNS.
 RiskTags: cyclical, regulatory, governance, key_person, other
 
 ## Weekly updates
@@ -186,3 +186,43 @@ No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CF
 No material change since the 22 Dec 01:12 UTC refresh; the 22 Dec 04:13 news batch has no articles.  
 Buy signal persists (39 weeks, conviction ~0.48); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
 No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-22T19:25:28.787708+00:00
+No material change since the 04:14 UTC refresh; the 22 Dec 19:24 news batch adds one Kalkine COMEX silver/year-end commentary piece only.  
+Buy signal persists (40 weeks, conviction ~0.48); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-22T23:14:14.928726+00:00
+No material change since the 19:25 UTC refresh; the 22 Dec 23:13 news batch contains no articles.  
+Buy signal persists (40 weeks, conviction ~0.48); timing neutral; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-23T01:03:40.361017+00:00
+No material change since the 22 Dec 23:14 UTC refresh; the 23 Dec news batch contains no articles.  
+Buy signal persists (40 weeks, conviction ~0.48); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-23T03:23:38.820810+00:00
+No material change since the 01:03 UTC refresh; the 23 Dec 03:22 news batch has no articles.  
+Buy signal persists (40 weeks, conviction ~0.48); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-23T23:12:30.926257+00:00
+No material change since the 03:23 UTC refresh; the 23 Dec 23:11 news batch has no articles.  
+Buy signal persists (40 weeks, conviction ~0.48); timing neutral; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the planned 1 Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-24T03:26:24.800150+00:00
+No material change since the 23 Dec refresh; the 24 Dec news batch has no articles.  
+Buy signal persists (40 weeks, conviction ~0.48); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-24T23:07:32.812502+00:00
+No material change since the 03:26 UTC refresh; the 24 Dec 23:06 news batch has no articles.  
+Buy signal persists (40 weeks, conviction ~0.48); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.
+
+### 2026-12-25T01:25:16.025216+00:00
+No material change since the 24 Dec refresh; the 25 Dec news batch has no articles.  
+Buy signal persists (40 weeks, conviction ~0.48); timing neutral with price marginally below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
+No new indexed RNS since the 21 Oct 3Q26 production report; the Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 interim remains the latest accounts anchor.

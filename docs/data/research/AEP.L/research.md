@@ -1,6 +1,6 @@
 # AEP Plantations Plc (AEP.L) — Research memo
 
-_Version 11 · Updated 2026-12-22T11:10:27.097077+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-27T10:58:32.962533+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Strong Buy screen and filing-aligned FCF are unchanged, but with no new Indonesia disclosure since October the 2027 weather caveat keeps the research overlay at accumulate.
+Rationale: Strong Buy screen and filing-aligned FCF are unchanged; absent new Indonesia disclosure since October, the 2027 weather caveat still caps the overlay below the screen signal.
 RiskTags: cyclical, regulatory, customer_concentration, competitive, other
 
 ## Weekly updates
@@ -64,3 +64,8 @@ Strong Buy screen ~81% composite (18 weeks, stable); timing Accumulate (~17% bel
 No new group results or trading updates since the 12 October nine‑month RNS; late‑November–mid‑December RNS is routine buybacks and 1 December total voting rights only (latest buyback RNS 11 December).  
 20–21 December news is US “AEP” options‑page noise—no verified Indonesia operating or policy items.  
 Strong Buy screen ~82% composite (20 weeks, stable); timing neutral; filing–screen FCF basis remains aligned.
+
+### 2026-12-27T10:58:32.962533+00:00
+No new group results or trading updates since the 12 October nine‑month RNS; filings through 27 December are routine buybacks only (latest buyback RNS 11 December) plus 1 December voting rights.  
+22–27 December news is Yahoo quote comparisons and US “AEP” options pages—no verified Indonesia operating or policy items.  
+Strong Buy screen ~81% composite (21 weeks, stable); neutral timing (~12% below 200‑day MA); filing–screen FCF basis remains aligned.

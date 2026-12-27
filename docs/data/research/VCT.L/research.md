@@ -1,6 +1,6 @@
 # Victrex plc (VCT.L) — Research memo
 
-_Version 11 · Updated 2026-12-20T10:07:53.212951+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-27T13:19:17.043787+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.64
 Call63: inline
-Rationale: FY26 filing confirms revenue momentum and cash but the China impairment and dividend reset weaken the prior accumulate case and fit the screen’s shift to hold.
+Rationale: FY26 impairment and tight FCF dividend cover still weigh on the thesis; with no new trading disclosures, research neither reopens accumulate nor worsens the shift to hold.
 RiskTags: cyclical, competitive, accounting, governance, key_person, leverage, customer_concentration, other
 
 ## Weekly updates
@@ -64,3 +64,8 @@ Quantitative buy signal unchanged (fourteenth week, stable); FY26 underlying PBT
 1 Dec RNS: FY26 revenue £314.8m (+8%) and adjusted operating profit £48.3m (flat), but a £49.3m statutory operating loss after £97.6m adjusting items (including £73.7m Panjin impairment); dividend reset to 30p and up to £20m buyback from Dec 2026.  
 Screen signal dropped to **hold** (first week, deteriorating) after fourteen weeks at buy.  
 Since 25 Nov: buyback-related RNS and director share purchases; syndicated coverage of the loss and dividend reset.
+
+### 2026-12-27T13:19:17.043787+00:00
+No trading or results RNS since the 1 Dec FY26 preliminary results; 21 Dec RNS was publication of the 2026 annual report and AGM notice only (no new figures).  
+News batch since 20 Dec is empty; filings add routine share buybacks and director dealings.  
+**Hold** is stable (fourth week); FY26 Panjin impairment, dividend reset and buyback framework are unchanged.

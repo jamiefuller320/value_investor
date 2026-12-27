@@ -1,6 +1,6 @@
 # Ashmore Group Plc (ASHM.L) — Research memo
 
-_Version 3 · Updated 2026-12-20T08:13:57.341162+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-27T13:10:18.734844+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: Research is neutral on the buy screen: net-cash balance sheet and filing AuM inflow signals help, but thin statutory FCF versus the 16.9p payout still weakens a dividend-led case.
+Rationale: Research is neutral on hold: net-cash balance sheet and filing AuM inflow narrative support patience, but thin statutory FCF versus the 16.9p payout and earnings-quality gaps still cap conviction.
 RiskTags: cyclical, key_person, accounting
 
 ## Weekly updates
@@ -24,3 +24,8 @@ No material change.
 News batch since the 07:54 verdict refresh is empty; no new articles or company disclosures.  
 Screen remains **buy** (cheapness, quality, dividend, risk); filing and financial inputs unchanged on supplied files.  
 No material change.
+
+### 2026-12-27T13:10:18.734844+00:00
+Screen remains **hold** (four weeks, neutral timing); FY2026 statutory FCF ~£6.4m and net FCF dividend cover ~0.05× are unchanged on supplied inputs.  
+News since 20 Dec is seven third-party pieces on EM flows, yield and half-year timing; no company RNS in this batch.  
+Companies House group accounts filed 21 Dec are in the refreshed filings set; no new interim results in the files.

@@ -1,6 +1,6 @@
 # Galliford Try Holdings plc (GFRD.L) — Research memo
 
-_Version 13 · Updated 2026-12-22T11:14:40.391548+00:00 · Mode: structured_verdict_update_
+_Version 14 · Updated 2026-12-27T11:08:22.921941+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.77
 Call63: outperform
-Rationale: No new filings since the 18 Dec buyback tranche; Kalkine press recaps backlog and repurchases only—research still confirms the persistent buy screen with unchanged rectification and liquidity caveats.
+Rationale: No operational filings since the 18 Dec buyback; only a routine 22 Dec PDMR sale and thin press—research still confirms the persistent buy screen with unchanged rectification and liquidity caveats.
 RiskTags: cyclical, regulatory, litigation, accounting, competitive, liquidity
 
 ## Weekly updates
@@ -74,3 +74,8 @@ Quantitative **buy** unchanged (10/22, stable); timing **neutral** (RSI ~65); pr
 No new RNS or regulatory filings since the 20 Dec refresh (18 Dec buyback tranche complete; 16 Dec Brent Cross Town contract).  
 21 Dec press is Kalkine recap only (Brent Cross, repurchases and December contract momentum); no fresh operational or accounting disclosure.  
 Quantitative **buy** unchanged (10/22 models, stable); timing **neutral** (RSI ~61).
+
+### 2026-12-27T11:08:22.921941+00:00
+No new operational RNS or regulatory filings since the 22 Dec refresh (18 Dec buyback tranche complete; 16 Dec Brent Cross Town contract).  
+22 Dec RNS: routine PDMR — person closely associated with the General Counsel sold 193,669 shares; 24 Dec press is a Yahoo quote page only, with no new disclosure.  
+Quantitative **buy** unchanged (10/22 models, stable); timing **neutral** (RSI ~64).

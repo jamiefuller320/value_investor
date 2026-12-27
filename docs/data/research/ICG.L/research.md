@@ -1,6 +1,6 @@
 # ICG plc (ICG.L) — Research memo
 
-_Version 4 · Updated 2026-12-13T09:59:53.316102+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-27T12:29:42.090013+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
-Rationale: H1 fundamentals are unchanged and fund-level deployment is active; the hold screen still reflects IFRS leverage and liquidity—research moderately confirms a patient hold.
+Confidence: 0.73
+Call63: outperform
+Rationale: H1 thesis is intact with no new filings and only immaterial news; the hold screen still reflects IFRS leverage and liquidity—research moderately confirms a patient hold.
 RiskTags: cyclical, regulatory, leverage, liquidity, competitive
 
 ## Weekly updates
@@ -28,3 +29,8 @@ Subsequent news is mostly third-party valuation commentary, not new filings.
 11–12 Dec: Elixirr International confirms a non-binding takeover approach from ICG Europe Fund IX; price, funding, and completion are not in the supplied sources.  
 Screen remains **hold** (~52% composite, 14w, stable); Financial Health still fails on leverage and liquidity; timing is neutral.  
 No new ICG plc filings since the H1 FY27 interim; other items are third-party commentary only.
+
+### 2026-12-27T12:29:42.090013+00:00
+No new ICG plc filings since the H1 FY27 interim; news since 13 Dec is routine (Sharesave grants, a minor Amundi stake move, ICG Enterprise Trust buybacks, third-party yield commentary).
+Screen remains **hold** (~53% composite, 18w, stable); Financial Health still fails on leverage and liquidity; timing neutral.
+Elixirr non-binding approach has no update in the supplied sources; fundamentals otherwise unchanged.

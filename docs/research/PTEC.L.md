@@ -1,6 +1,6 @@
 # Playtech plc (PTEC.L) — Research memo
 
-_Version 7 · Updated 2026-12-20T10:08:48.843596+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-27T13:20:15.952957+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: FY26 EBITDA >€300m and regulated B2B deals partly weaken avoid, but the screen still rides FY25 statutory FCF −£52.9m (29w, 2/22); Dec broker RNS only.
+Rationale: No new RNS since 7 Dec broker; commentary recaps FY26 EBITDA >€300m but screen still avoid on FY25 filing FCF −£52.9m (32w, 2/22)—avoid case intact, ops view unchanged.
 RiskTags: regulatory, litigation, governance, customer_concentration, accounting, competitive, leverage
 
 ## Weekly updates
@@ -44,3 +44,8 @@ Screen still **avoid** (24w, 2/22, ~16%) on FY25 filing-aligned FCF −£52.9m; 
 7 Dec RNS: appointment of joint corporate broker; no trading update or new Evolution/Spectrum litigation since 10 Nov.  
 News batch is commentary only (regulated evoke/Sunbet deals, broker coverage, recap of FY26 EBITDA >€300m and 2027 risks).  
 Screen still **avoid** (29w, 2/22, ~16%) on FY25 filing-aligned FCF −£52.9m; interim cash not in screen inputs.
+
+### 2026-12-27T13:20:15.952957+00:00
+No Playtech RNS in filings since the 7 Dec joint corporate broker appointment; the batch is commentary only (FY26 EBITDA >€300m, 2027 risks, broker recap).  
+Quantitative screen still **avoid** (32w, 2/22, ~16%) on FY25 filing-aligned FCF −£52.9m; interim cash metrics remain outside screen inputs.  
+Litigation, governance and Spectrum/Evolution overhang unchanged in supplied sources.

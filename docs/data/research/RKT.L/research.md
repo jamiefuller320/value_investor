@@ -1,6 +1,6 @@
 # Reckitt Benckiser Group plc (RKT.L) — Research memo
 
-_Version 4 · Updated 2026-12-22T11:21:48.445490+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-27T11:18:31.189919+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: inline
-Rationale: A stronger quant screen and oversold RSI support the Buy, but the China-led revenue outlook trim weakens the growth leg; margin/earnings guidance unchanged only in headlines, not filings.
+Rationale: Firmer Buy screen and RSI ~30 support the signal, but no new RNS; headlines repeat China/outlook stress and Morgan Stanley downgrade—growth leg still unconfirmed in filings.
 RiskTags: leverage, litigation, competitive, regulatory
 
 ## Weekly updates
@@ -29,3 +29,8 @@ No trading update; headlines are valuation/technical/defensive rotation only; le
 22 Dec headlines: Reckitt trimmed its core revenue-growth outlook after weaker China Q4 trading (mid-teens China sales decline cited; tighter online marketing restrictions); margin and earnings guidance reportedly unchanged.
 Buy screen firmer vs 20 Dec: 19 weeks at Buy, 13/22 models, 64% conviction; FCF yield passes; RSI ~24 after an ~8% share fall.
 No new RNS in this batch; leverage, litigation and file-level regulatory overhangs unchanged beyond the China trading/regulatory hit.
+
+### 2026-12-27T11:18:31.189919+00:00
+No new RNS since the 22 Dec verdict; the news batch is largely unrelated “RKT” options noise and quote pages.  
+23 Dec headline: Morgan Stanley cut Reckitt to Equal-weight (PT 5,400p) after the already-reported profit/outlook shock; no fresh filing detail.  
+Buy screen firmer at 20 weeks, 64% conviction, FCF yield still passes, RSI ~30; leverage, litigation and regulatory overhangs unchanged in supplied files.

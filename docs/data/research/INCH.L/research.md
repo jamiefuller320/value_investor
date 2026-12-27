@@ -1,6 +1,6 @@
 # Inchcape plc (INCH.L) — Research memo
 
-_Version 7 · Updated 2026-12-13T09:53:26.389862+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-27T12:20:48.736732+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,8 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Rationale: Buy still reflects valuation, but thinner screen pass, no fresh operating news since Q3, and unresolved FCF/earnings-basis overlays mean research stays accumulate rather than fully confirming buy.
+Confidence: 0.70
+Call63: outperform
+Rationale: Stronger screen pass and clearer FCF policy support value, but the earnings-basis hold overlay and absent post-Q3 operating news stop research fully matching the buy signal.
 RiskTags: cyclical, competitive, leverage, customer_concentration, accounting, regulatory
 
 ## Weekly updates
@@ -43,3 +44,8 @@ Q3 FY26 ~5.5% margin / Australia headwinds and £250m buyback execution remain t
 Since 2 Dec, RNS is routine only: 3 Dec PDMR holdings and 7 Dec buyback transactions; the 13 Dec news batch has no material Inchcape items (syndicated “inch lower” headline only).  
 Quant screen stays **buy** (8/22, stable, 3w at signal); statutory vs adjusted EPS and FCF-basis **hold** overlays are unchanged (company-adj FCF £212.9M vs filing £337M).  
 No trading update or guidance change; Q3 ~5.5% margin, Australia headwinds and £250m buyback execution remain the anchor.
+
+### 2026-12-27T12:20:48.736732+00:00
+Since 13 Dec, RNS is limited to routine **Transaction in Own Shares** (14 and 21 Dec); no trading update or guidance change.  
+The quant screen is still **buy**, now **13/22** (up from 8/22), **7w** stable; the **earnings-basis hold** overlay remains (statutory vs filing-adjusted EPS divergence).  
+The 27 Dec news batch is syndicated valuation commentary and NED Byron Grote’s market purchase only.

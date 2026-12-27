@@ -1,6 +1,6 @@
 # Associated British Foods plc (ABF.L) — Research memo
 
-_Version 9 · Updated 2026-12-20T08:33:55.653419+00:00 · Mode: structured_verdict_update_
+_Version 10 · Updated 2026-12-27T13:17:43.560296+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -54,3 +54,8 @@ FY2026 outlook risks and the statutory vs management FCF basis gap are unchanged
 No articles in the news batch since the 19 December refresh.  
 No new trading, results, or RNS filings in the supplied set after 15 December Companies House accounts.  
 FY2027 Sugar-led outlook cautions and the statutory vs management FCF gap are unchanged.
+
+### 2026-12-27T13:17:43.560296+00:00
+News batch since 20 December is empty; no new secondary coverage in the supplied set.  
+21 December RNS: CEO PDMR nominee transfer (nil price, no change in beneficial ownership)—not a trading or outlook signal.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.

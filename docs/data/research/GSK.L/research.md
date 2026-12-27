@@ -1,6 +1,6 @@
 # GSK plc (GSK.L) — Research memo
 
-_Version 16 · Updated 2026-12-22T11:42:08.965460+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-27T11:21:02.625297+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: inline
-Rationale: Thin news since 20 December; a 31-week persistent buy with resolved FCF supports the screen while earnings-basis gaps and prior BoA caution are unchanged.
+Rationale: Thin post-22 December news is commentary only; a persistent buy with resolved FCF supports the screen while earnings-basis gaps and prior sell-side caution are unchanged.
 RiskTags: regulatory, competitive, litigation, leverage, pension, accounting, key_person
 
 ## Weekly updates
@@ -88,4 +88,9 @@ The buy screen stays persistent at 29 weeks with the FCF bridge resolved; Q3 vac
 ### 2026-12-22T11:42:08.965460+00:00
 No new articles in the 22 December batch since the 20 December update; the earlier same-day pull only adds routine share-purchase disclosure and retail valuation commentary, not company guidance.
 The buy screen is persistent at 31 weeks with the FCF bridge still resolved in the 21 December screening snapshot.
+No material change to Q3 vaccine weakness, statutory/adjusted earnings divergence, leverage, litigation, or patent-cliff risks in supplied sources.
+
+### 2026-12-27T11:21:02.625297+00:00
+Since 22 December, headlines are only GSK versus AZN pipeline, valuation and dividend comparisons—not new company guidance or filings.
+The buy screen is persistent at 32 weeks with the FCF bridge still resolved in the latest screening snapshot.
 No material change to Q3 vaccine weakness, statutory/adjusted earnings divergence, leverage, litigation, or patent-cliff risks in supplied sources.

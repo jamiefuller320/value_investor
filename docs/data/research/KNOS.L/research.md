@@ -1,6 +1,6 @@
 # Kainos Group plc (KNOS.L) — Research memo
 
-_Version 7 · Updated 2026-12-13T09:59:04.823850+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-27T12:28:15.747519+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,7 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.71
-Rationale: H1 FY27 interims remain the last disclosure; post-2 December news only rehashes backlog, dividend and valuation, so research stays neutral on the hold case with margin and multiple risks unchanged.
+Call63: inline
+Rationale: H1 FY27 interims remain the last disclosure; since 13 December news is only third-party commentary, so research stays neutral on the hold case with margin and multiple risks unchanged.
 RiskTags: competitive, cyclical, customer_concentration, key_person, governance, other
 
 ## Weekly updates
@@ -42,3 +43,8 @@ Since 7 November, news is mainly interim commentary (e.g. Kalkine, Simply Wall S
 ### 2026-12-13T09:59:04.823850+00:00
 No new group RNS or trading update since the 1 December total voting rights notice.  
 News since 2 December is third-party commentary on H1 interims, the 10.4p interim dividend and valuation; no material change.
+
+### 2026-12-27T12:28:15.747519+00:00
+No new group RNS or trading update since the 1 December total voting rights notice.  
+News since 13 December is third-party only (Kalkine, Simply Wall St, Yahoo quote pages, Traders Union).  
+No material change.

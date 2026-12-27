@@ -1,6 +1,6 @@
 # Hochschild Mining plc (HOC.L) — Research memo
 
-_Version 26 · Updated 2026-12-22T03:42:28.062189+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-25T19:05:54.714778+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: inline
-Rationale: Buy screen holds, but supplied 22 Dec sources add no company disclosure since the 21 Oct ops RNS, so filing–TTM FCF gap and cyclical, regulatory, liquidity and leverage risks stay neutral on a full buy.
+Rationale: Research is neutral on the buy screen: 25 Dec news is unrelated noise; no operational RNS since 21 Oct; weak liquidity on health models and cyclical/regulatory risks are unchanged.
 RiskTags: cyclical, regulatory, liquidity, leverage, other
 
 ## Weekly updates
@@ -131,3 +131,68 @@ No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/lev
 03:41 news batch has no articles since the 22 Dec 00:41 refresh.  
 03:42 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1).  
 No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-22T18:51:07.609849+00:00
+18:50 news batch adds seven unrelated Google hits (Aviva, National Grid, RWE, Wipro, Lockheed Martin, Vistry, Accenture)—no Hochschild-specific disclosure since the 03:42 refresh.  
+18:50 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1).  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-22T22:36:55.499065+00:00
+22:36 news batch has no articles since the 18:51 refresh.  
+22:36 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1).  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-23T00:26:33.830233+00:00
+23 Dec news batch has no articles since the 22 Dec 22:36 refresh.  
+23 Dec filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1).  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-23T02:41:57.393510+00:00
+02:41 news batch has no articles since the 00:26 refresh.  
+02:41 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1); Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-23T18:56:22.115387+00:00
+18:55 news batch adds three unrelated Google hits (Honeywell, Lloyds, E.ON)—no Hochschild-specific disclosure since the 02:41 refresh.  
+18:56 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1).  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-23T22:34:40.792059+00:00
+22:33 news batch has no articles since the 18:56 refresh.  
+22:34 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest RNS remains the routine 25 Nov VanEck TR-1); Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-24T00:40:51.323967+00:00
+24 Dec news batch has no articles since the 23 Dec 22:34 refresh.  
+24 Dec filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov VanEck TR-1); Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and filing vs TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-24T02:47:41.060952+00:00
+02:47 news batch has no articles since the 00:40 refresh on 24 Dec.  
+02:47 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov major-holding disclosure).  
+No material change; buy screen and filing-vs-TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-24T19:00:08.642531+00:00
+18:59 news batch adds one unrelated Google hit (BMO/Advanced Medical)—no Hochschild-specific disclosure since the 02:47 refresh.  
+18:59 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov VanEck TR-1); Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and filing-vs-TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-24T22:30:24.030125+00:00
+22:29 news batch has no articles since the 19:00 refresh on 24 Dec.
+22:29 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov VanEck TR-1); Monte Do Carmo FID is not updated in supplied sources.
+No material change; buy screen and filing-vs-TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-25T00:45:51.747214+00:00
+25 Dec news batch has no articles since the 24 Dec 22:30 refresh.  
+25 Dec filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov major-holding disclosure); Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and filing-vs-TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-25T02:48:18.994580+00:00
+02:47 news batch has no articles since the 00:45 refresh on 25 Dec.  
+02:47 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov major-holding disclosure); Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and filing-vs-TTM FCF mismatch plus liquidity/leverage flags are unchanged.
+
+### 2026-12-25T19:05:54.714778+00:00
+19:05 news batch adds two unrelated Google hits (Babcock, Air Liquide “AD HOC” noise)—no Hochschild-specific disclosure since the 02:48 refresh on 25 Dec.  
+19:05 filings pull still shows no operational RNS after the 21 Oct Q3/9M production update (latest remains the routine 25 Nov major-holding TR-1); Monte Do Carmo FID is not updated in supplied sources.  
+No material change; buy screen and weak liquidity plus cyclical/regulatory/leverage flags are unchanged.

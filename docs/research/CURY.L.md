@@ -1,6 +1,6 @@
 # Currys plc (CURY.L) — Research memo
 
-_Version 25 · Updated 2026-12-22T03:33:24.577036+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-25T18:55:20.057409+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,8 +10,8 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.77
 Call63: outperform
-Rationale: The 17 Dec RNS backs profit, cash and unchanged FY guidance for the screen, but softer recent sales and the results-day reaction keep the research overlay at accumulate.
-RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, accounting, litigation, other
+Rationale: Filing-backed H1 profit, cash and unchanged FY outlook support the screen, but moderated post-Oct sales and the update-day sell-off keep research at accumulate versus strong buy.
+RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, other
 
 ## Weekly updates
 
@@ -134,3 +134,68 @@ Fundamentals unchanged from the 17 Dec “Higher profits and stronger cash flow�
 Strong buy screen holds (21st week; trend stable); filings index refreshed 22 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
 News batch since the 22 Dec 00:31 refresh is empty.  
 Fundamentals unchanged from the 17 Dec “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-22T18:42:04.476247+00:00
+Strong buy screen holds (22nd week; trend stable); filings index refreshed 22 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 03:33 refresh is empty.  
+Fundamentals unchanged from the 17 Dec “Higher profits and stronger cash flow” unaudited H1 RNS.
+
+### 2026-12-22T22:26:26.067409+00:00
+Strong buy screen holds (22nd week; trend stable); filings index refreshed 22 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 18:42 refresh is empty.  
+Fundamentals unchanged from the 17 Dec “Higher profits and stronger cash flow” unaudited H1 RNS.
+
+### 2026-12-23T00:20:23.191908+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 23 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 22 Dec refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-23T02:31:28.300266+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 23 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 00:20 UTC refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-23T18:44:28.249620+00:00
+Strong buy screen holds (~22 weeks; trend stable); filings index refreshed 23 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 02:31 UTC refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-23T22:25:07.063477+00:00
+Strong buy screen holds (22nd week; trend stable); filings index refreshed 23 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 18:44 UTC refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-24T00:29:46.580901+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 24 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 23 Dec evening refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited Higher profits and stronger cash flow RNS.
+
+### 2026-12-24T02:36:57.137622+00:00
+Strong buy screen holds (22nd week; trend stable); filings index refreshed 24 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the midnight refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited Higher profits and stronger cash flow RNS.
+
+### 2026-12-24T18:49:54.105422+00:00
+Strong buy screen holds (22nd week; trend stable); filings index refreshed 24 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 02:36 UTC refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited Higher profits and stronger cash flow RNS.
+
+### 2026-12-24T22:21:22.653951+00:00
+Strong buy screen holds (22nd week; trend stable); filings index refreshed 24 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 18:49 UTC refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-25T00:34:58.962369+00:00
+Strong buy screen holds (22nd week; trend stable); filings index refreshed 25 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 24 Dec refresh is empty.  
+Fundamentals unchanged from the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-25T02:36:41.689296+00:00
+Strong buy screen holds (22nd week; trend stable); filings index refreshed 25 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 24 Dec refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-25T18:55:20.057409+00:00
+Strong buy screen holds (22nd week; trend stable); filings index refreshed 25 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 02:36 UTC refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.

@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 18 · Updated 2026-12-22T03:21:40.919788+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-25T18:45:19.462057+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.71
 Call63: outperform
-Rationale: Citadele signing and filing-aligned cash generation support the screen, but approval risk, capital upstream for funding and unchanged EPS, Piotroski and leverage fails still cap research below full strong-buy alignment.
+Rationale: No new disclosures; filing FCF, ~3.9× dividend cover and signed Citadele acquisition support cheapness, but statutory EPS, Piotroski and leverage screen fails still cap research below the strong-buy signal.
 RiskTags: regulatory, leverage, cyclical, competitive, other
 
 ## Weekly updates
@@ -99,3 +99,68 @@ Citadele signing terms and screen fail set (statutory basic EPS decline, Piotros
 Empty news batch since the 22 Dec 00:21 refresh; no new RNS or filings in supplied sources.  
 Strong buy screen is week eighteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover are unchanged.  
 Citadele signing terms and screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-22T18:29:54.813642+00:00
+Empty news batch since the 22 Dec 03:21 refresh; no new RNS or filings in supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-22T22:15:48.610868+00:00
+Empty news batch since the 22 Dec 18:29 refresh; no new RNS or filings in supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-23T00:11:25.900496+00:00
+Empty news batch since the 22 Dec 22:15 refresh; no new RNS or filings in supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-23T02:20:10.903547+00:00
+Empty news batch since the 23 Dec 00:11 refresh; no new RNS or filings in the supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-23T18:32:42.122187+00:00
+Empty news batch since the 23 Dec 02:20 refresh; no new RNS or filings in supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-23T22:13:20.287530+00:00
+Empty news batch since the 23 Dec 18:32 refresh; no new RNS or filings in the supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+21 Dec Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-24T00:19:02.459051+00:00
+Empty news batch since the 23 Dec 22:13 refresh; no new RNS or filings in the supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+21 Dec Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-24T02:24:45.948134+00:00
+Empty news batch since the 24 Dec 00:19 refresh; no new RNS or filings in the supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+21 Dec Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-24T18:37:23.632261+00:00
+Empty news batch since the 24 Dec 02:24 refresh; no new RNS or filings in the supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+21 Dec Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-24T22:11:33.574950+00:00
+Empty news batch since the 24 Dec 18:37 refresh; no new RNS or filings in the supplied sources.  
+Strong buy screen is week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+21 Dec Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-25T00:24:37.529342+00:00
+Empty news batch since the 24 Dec 22:11 refresh; no new RNS or filings in the supplied sources.  
+Strong buy screen remains week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+21 Dec Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-25T02:23:44.863793+00:00
+Empty news batch since the 25 Dec 00:24 refresh; no new RNS or filings in the supplied sources.  
+Strong buy screen remains week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+21 Dec Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-25T18:45:19.462057+00:00
+Empty news batch since the 25 Dec 02:23 refresh; no new RNS or filings in the supplied sources.  
+Strong buy screen remains week nineteen (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged.  
+21 Dec Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.

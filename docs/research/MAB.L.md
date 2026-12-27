@@ -1,16 +1,16 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 45 · Updated 2026-12-22T03:51:08.616243+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-25T19:18:01.082472+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.67
+Confidence: 0.65
 Call63: inline
-Rationale: Empty news; screen FCF now aligns with filing £187m, but leverage, pension and post-amortisation cash flow keep research neutral versus the buy signal.
+Rationale: Empty 25 Dec evening news since 03:03; research confirms hold as cheapness-only deteriorating screen fits FY26 leverage, pension and post-amortisation cash limits versus buy-tier peers.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -225,4 +225,69 @@ No material change to FY26 trading, leverage or post-amortisation cash flow in s
 ### 2026-12-22T03:51:08.616243+00:00
 22 Dec 03:50 UTC news pull returned no articles since the 00:50 structured refresh.  
 Buy screen unchanged; snapshot still shows filing FCF £187m and Yahoo trailing TTM £168m with no FCF basis overlay.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-22T18:58:51.835927+00:00
+22 Dec 18:58 UTC news pull returned no articles since the 03:51 refresh.  
+Quantitative screen moved to **hold** (deteriorating; cheapness-only pass); filing FCF £187m and Yahoo TTM £168m unchanged, no FCF basis overlay.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-22T22:47:20.862383+00:00
+22 Dec 22:46 UTC news pull returned no articles since the 18:58 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-23T00:34:30.886343+00:00
+23 Dec 00:33 UTC news pull returned no articles since the 22 Dec 22:47 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-23T02:52:17.062653+00:00
+23 Dec 02:51 UTC news pull returned no articles since the 00:34 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-23T19:08:01.373865+00:00
+23 Dec 19:07 UTC news pull: no articles since the 02:52 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-23T22:44:36.761077+00:00
+23 Dec 22:43 UTC news pull returned no articles since the 19:07 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-24T00:51:27.504805+00:00
+24 Dec 00:50 UTC news pull returned no articles since the 23 Dec 22:44 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-24T02:57:40.161405+00:00
+24 Dec 02:57 UTC news pull returned no articles since the 24 Dec 00:51 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-24T19:12:24.578591+00:00
+24 Dec 19:11 UTC pull: one Kalkine commentary item (“ten years ahead of the market”); no new RNS or trading update in supplied sources.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-24T22:41:18.640946+00:00
+24 Dec 22:40 UTC news pull returned no articles since the 19:12 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-25T00:58:27.009510+00:00
+25 Dec 00:57 UTC news pull returned no articles since the 24 Dec 22:41 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-25T03:03:15.489851+00:00
+25 Dec 03:02 UTC news pull returned no articles since the 00:58 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-25T19:18:01.082472+00:00
+25 Dec 19:17 UTC news pull returned no articles since the 03:03 structured refresh.  
+Hold screen unchanged (deteriorating; cheapness-only); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.

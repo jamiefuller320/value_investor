@@ -1,6 +1,6 @@
 # Shell plc (SHEL.L) — Research memo
 
-_Version 11 · Updated 2026-12-20T08:31:48.719552+00:00 · Mode: structured_verdict_update_
+_Version 12 · Updated 2026-12-27T13:16:40.876834+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: No new coverage since the earlier 20 Dec refresh; on-file Q3 metrics and buybacks still confirm the buy screen, with cyclical and FCF-definition risks unchanged.
+Rationale: December divestitures support capital discipline on file, but Q3 cash generation and buybacks still anchor the buy screen while FCF-definition and cyclical risks are unresolved.
 RiskTags: cyclical, regulatory, leverage, pension, other
 
 ## Weekly updates
@@ -63,3 +63,8 @@ The buy screen, neutral timing and filing–screen FCF definition divergence are
 No material change: the news batch adds no articles since the earlier 20 December refresh.  
 29 October Q3 2026 remains the latest group results; post-Q3 buybacks and screening inputs are unchanged in sources.  
 Buy screen, neutral timing and filing–screen FCF definition divergence are unchanged.
+
+### 2026-12-27T13:16:40.876834+00:00
+Shell completed the ~$1.6bn Sprng Energy (India renewables) divestment and agreed to sell its minority stake in US developer Silicon Ranch, extending post‑Q3 portfolio recycling.  
+No new group results since the 29 October Q3 2026 release; the buy screen, neutral timing and post‑Q3 buyback narrative are unchanged in sources.  
+Filing–company FCF definition divergence and cyclical exposure are unchanged.
