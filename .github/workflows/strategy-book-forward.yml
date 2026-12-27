@@ -194,6 +194,19 @@ jobs:
             ftse-strategy-book-forward --repo-root . --apply
           fi
 
+      # Observe-only A1 slot-ranking bench summary (primary fills unchanged).
+      - name: Slot-ranking bench store
+        continue-on-error: true
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            ftse-strategy-book-slot-ranking-bench --repo-root .
+          else
+            ftse-strategy-book-slot-ranking-bench --repo-root . --apply
+          fi
+
       # Close reviews and post-sale notes are rebuilt from the observe store just
       # written, so the committed notes name the same observe generation (L735).
       # Ops-monitor still refreshes them daily. A failure must not block the commit.

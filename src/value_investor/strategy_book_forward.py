@@ -298,6 +298,9 @@ def run_forward_job(
         dest.parent.mkdir(parents=True, exist_ok=True)
         write_json(dest, payload, compact=False)
         wrote_observe = True
+        from value_investor.strategy_book_slot_ranking_bench import refresh_store
+
+        refresh_store(repo_root=paths.root, apply=True, generated_at=moment)
         wrote_log = _append_gate_log(
             paths.data / GATE_LOG_NAME,
             session_rows=loaded["session_rows"],

@@ -471,12 +471,24 @@ The check does not walk and it does not spend.
 | Strategy book memo-ranking cost | info | Store is fresh. Names the full-width estimate and, when the week is above the $640 safety ceiling, sampling proposal `l694-memo-sample-v1`. `auto_fixable` false. `influences_live` stays false |
 | Strategy book memo-ranking input gaps | info | Store is fresh. Names the P1 cite rank on these candidates. `auto_fixable` false. No ingest |
 | Strategy book memo-ranking memo pass cut short | info or warn | Store is fresh but the observe memo pass stopped on the time budget (primary) or the safety per-run cap. **Info** for a routine long-tail stop with no P1 left unmemoed. **Warn** when a holding or imminent signal-day fill was left unmemoed, or the backlog grew vs the prior pass. Lane `strategy_finding` unless warn (then `ops_warning`). No rememo or ingest |
+| Strategy book slot-ranking bench refreshed | info | `skip_stale_rank_composite` instrument store fresh after forward walk. `auto_fixable` false |
+| Strategy book slot-ranking bench missing / stale / unreadable | warn | Instrument store absent or older than the 21:30 UTC slot |
 
 ### Out of scope
 
 Not started here: L692 slot count and stake size, L693 queue-aware sell
 urgency, L695 selectivity dial, N266 memo-free shadow (already a separate
 instrument), L723 ranking-lab follow-up.
+
+## Slot-ranking bench (`skip_stale_rank_composite`, A1)
+
+Observe-only filter challenger sealed 2026-12-27. Primary fills stay
+`(fill_session, ticker)`. The walk sets `bench.skip_stale_rank_composite`
+before boards: staleness skip (bottom fifth by `weeks_at_signal` among
+prior signals) then slot order by descending `composite_score` within each
+fill session. Fair-cost episode % on the fixed stake; promotion bar is
+registration section 8. See
+[strategy-book-slot-ranking-bench.md](strategy-book-slot-ranking-bench.md).
 
 ## Reviews
 

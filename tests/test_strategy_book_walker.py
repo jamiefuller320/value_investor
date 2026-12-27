@@ -259,7 +259,7 @@ def test_registered_numbers_match_the_text() -> None:
     assert COOLDOWN_SESSIONS == 10
     assert MATURITY_SESSIONS == 63
     assert BASKET_MIN_NAMES == 5
-    assert BENCH_SLOTS == 4
+    assert BENCH_SLOTS == 5
     assert BENCH_STANDARD_ERRORS == 2.5
     assert BENCH_MIN_COUNTED == 48
     assert SLOT_COUNT == 20

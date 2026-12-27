@@ -318,6 +318,19 @@
       "code": "strategy_book_rules.REVIEW_BENCH / strategy_book_observe._bench_flags",
       "evidence": "US rehearsal, descriptive: falling-channel entries had a lower fair-cost median in both windows (L689). Not a US rehearsal test.",
       "owner_note": "Lets seal it now."
+    },
+    {
+      "column": "skip_stale_rank_composite",
+      "kind": "filter_challenger",
+      "review": "bench-slot-ranking-a1-2026-12-27",
+      "review_doc": "docs/ops/strategy-book-bench-slot-ranking-review.md",
+      "sealed_at": "2026-12-27T12:00:00Z",
+      "before_forward_scores": false,
+      "rule": "skip_stale_rank_composite is a filter challenger. It keeps a primary entry when that entry would receive one of the twenty slots under a counterfactual slot book that uses the same entries and exits as the primary. First, drop any signal whose weeks_at_signal at the signal session lies in the bottom fifth among all primary entries with a known weeks_at_signal whose signal session is strictly earlier in the walk (percentile below 0.2; fewer than five such prior entries means no staleness drop). Missing weeks_at_signal is not dropped by this step alone. Among the survivors, offer signals on each fill session in order: higher composite_score at the signal session first, ties by ticker ascending; across fill sessions, earlier fill_session first. The column opens no new episode and is scored under registration section 8 bench rules: 48 counted mature episodes, mean return of kept entries minus mean of all book entries, 2.5 entry-week standard errors, both halves same sign, and capital-days return not below the primary's.",
+      "rule_sha256": "7efb5aa04c3d06e45cc48e37078da9a9a884f4762284632eda00dda24acd7243",
+      "code": "strategy_book_rules.REVIEW_BENCH / strategy_book_slot_ranking_bench / strategy_book_observe.walk_book",
+      "evidence": "Buy-tier ranking report A1 (2026-12-27); US selection fifths and slot-ranking lab L691 as design priors only.",
+      "owner_note": "Owner approved recommendation A1 in the System improvement Project."
     }
   ],
   "forward_start": "2026-11-10"

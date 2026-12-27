@@ -206,7 +206,7 @@ INTERIM_WEEKS = 26
 
 # Section 8. Bench. Up to four columns. 2.5 standard errors, 48 counted mature
 # episodes, both halves. Provenance-missing episodes are excluded.
-BENCH_SLOTS = 4
+BENCH_SLOTS = 5
 BENCH_STANDARD_ERRORS = 2.5
 BENCH_MIN_COUNTED = 48
 
@@ -215,7 +215,7 @@ INITIAL_BENCH: tuple[str, ...] = ("deep_dip", "revenue_growing", "fcf_agrees")
 
 # Section 8. Challengers sealed later, each at a logged version review whose rule
 # text and hash are in the registration's ``bench_seals``.
-REVIEW_BENCH: tuple[str, ...] = ("trend_not_falling",)
+REVIEW_BENCH: tuple[str, ...] = ("trend_not_falling", "skip_stale_rank_composite")
 BENCH_COLUMNS: tuple[str, ...] = (*INITIAL_BENCH, *REVIEW_BENCH)
 TREND_NOT_FALLING_DIRECTIONS = frozenset({"rising", "sideways"})
 DEEP_DIP_LOOKBACK = 20
