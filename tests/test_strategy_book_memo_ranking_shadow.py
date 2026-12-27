@@ -112,23 +112,37 @@ def test_complete_evidence_scores_and_fail_closes_live_influence() -> None:
     assert card["stake_units"] == 100
 
 
-def test_load_facts_joins_adjusted_signal_for_overlay(monkeypatch) -> None:
-    store = json.loads(
-        (ROOT / "docs/data/strategy_book_memo_ranking_shadow.json").read_text(encoding="utf-8")
+def test_load_facts_joins_adjusted_signal_for_overlay(tmp_path: Path, monkeypatch) -> None:
+    ticker = "TST.L"
+    research_dir = tmp_path / "docs" / "data" / "research" / ticker
+    research_dir.mkdir(parents=True)
+    (research_dir / "research.json").write_text(
+        json.dumps(
+            {
+                "ticker": ticker,
+                "signal": "strong_buy",
+                "research_verdict": "caution",
+                "updated_at": "2026-11-15T12:00:00+00:00",
+            }
+        ),
+        encoding="utf-8",
     )
     monkeypatch.setattr(
         "value_investor.strategy_book_memo_ranking_shadow._screen_row_as_of",
         lambda *_args, **_kwargs: {},
     )
-    for candidate in store["candidates"]:
-        facts = load_facts(ROOT, candidate, None)
-        if not (facts.verdict and facts.memo_at):
-            continue
-        assert facts.adjusted_signal
-        card = score_candidate(candidate, facts)
-        assert "overlay_bound" not in card["gaps"]
-        return
-    raise AssertionError("expected at least one candidate with memo and joined overlay bind")
+    candidate = {
+        "market": "ftse350",
+        "ticker": ticker,
+        "session": "2026-11-16",
+        "role": "primary",
+        "disposition": "filled",
+    }
+    facts = load_facts(tmp_path, candidate, None)
+    assert facts.adjusted_signal == "buy"
+    assert facts.memo_at
+    card = score_candidate(candidate, facts)
+    assert "overlay_bound" not in card["gaps"]
 
 
 def test_missing_or_stale_inputs_do_not_score() -> None:
