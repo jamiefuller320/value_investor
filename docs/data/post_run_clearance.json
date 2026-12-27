@@ -2,9 +2,9 @@
   "schema_version": 1,
   "last_run": {
     "schema_version": 1,
-    "trigger": "post_run_review_email",
-    "evaluated_at": "2026-12-22T12:57:27.270720+00:00",
-    "review_source": "output/post_run_review.md",
+    "trigger": "analysis_review_follow_up",
+    "evaluated_at": "2026-12-27T10:39:35.886389+00:00",
+    "review_source": "latest.json",
     "fingerprint": "63570306ee100b72bafc",
     "skipped": false,
     "skip_reason": null,
@@ -12,11 +12,16 @@
     "lanes": {
       "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
     },
-    "should_dispatch_engineering": true,
-    "lane_c_recommended": false,
-    "actions": [],
+    "should_dispatch_engineering": false,
+    "lane_c_recommended": true,
+    "actions": [
+      {
+        "kind": "lane_c_note",
+        "detail": "Post-run plan lines lack open queue matches — after eng merges idle, run accelerated email_only (Lane C); do not re-compile verbatim plan"
+      }
+    ],
     "queue_before": {
-      "open_count": 4,
+      "open_count": 0,
       "pr_open_count": 0
     },
     "compile_cap_audit": {
@@ -26,18 +31,27 @@
     },
     "plan_alignment": {
       "unlinked_plan_titles": [
-        "Backfill IAG.L (and generic UK airline/RNS-heavy pattern) Investegate/LSE direct body fetch for the 22 indexed-without-body filings"
+        "Backfill IAG.L (and generic UK airline/RNS-heavy pattern) Investegate/LSE direct body fetch for the 22 indexed-without-body filings",
+        "Pipeline rule: when `indexed_without_body` > 0 on buy-tier tickers, auto-queue CH PDF + Investegate HTML/PDF extract (pattern from AEP.L/ITV.L backlog samples)",
+        "Sync `operating_cashflow` (and related cash-flow fields) from `financials_annual.json` / Yahoo into `CompanyMetrics` when fetch returns `None`",
+        "Sector override map for plantation/agriculture issuers (AEP.L) away from Consumer Defensive peers",
+        "Reconcile the 2 `wired_missing_committed_verdicts` against committed overlay index"
       ],
-      "terminal_only_titles": []
+      "terminal_only_titles": [
+        "Pipeline rule: when `indexed_without_body` > 0 on buy-tier tickers, auto-queue CH PDF + Investegate HTML/PDF extract (pattern from AEP.L/ITV.L backlog samples)",
+        "Sync `operating_cashflow` (and related cash-flow fields) from `financials_annual.json` / Yahoo into `CompanyMetrics` when fetch returns `None`",
+        "Sector override map for plantation/agriculture issuers (AEP.L) away from Consumer Defensive peers",
+        "Reconcile the 2 `wired_missing_committed_verdicts` against committed overlay index"
+      ]
     },
-    "compile_cap_drain_skipped": "priority engineering queue not empty",
-    "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
+    "compile_cap_drain_skipped": "no compile-cap / role-coherence backlog candidates remaining",
+    "idle_backstop_skipped": "compile would not add open tasks (likely already merged/parked) — run email_only for a fresh post-run plan",
     "queue_after": {
-      "open_count": 4,
+      "open_count": 0,
       "pr_open_count": 0
     },
     "tasks_added_estimate": 0,
-    "dispatch_reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
+    "dispatch_reason": "no open engineering tasks in queue"
   },
   "runs": [
     {
@@ -1319,6 +1333,59 @@
       },
       "tasks_added_estimate": 0,
       "dispatch_reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
+    },
+    {
+      "schema_version": 1,
+      "trigger": "analysis_review_follow_up",
+      "evaluated_at": "2026-12-27T10:39:35.886389+00:00",
+      "review_source": "latest.json",
+      "fingerprint": "63570306ee100b72bafc",
+      "skipped": false,
+      "skip_reason": null,
+      "applied": true,
+      "lanes": {
+        "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
+      },
+      "should_dispatch_engineering": false,
+      "lane_c_recommended": true,
+      "actions": [
+        {
+          "kind": "lane_c_note",
+          "detail": "Post-run plan lines lack open queue matches — after eng merges idle, run accelerated email_only (Lane C); do not re-compile verbatim plan"
+        }
+      ],
+      "queue_before": {
+        "open_count": 0,
+        "pr_open_count": 0
+      },
+      "compile_cap_audit": {
+        "candidate_count": 4,
+        "truncated_count": 0,
+        "post_run_plan_beyond_cap": []
+      },
+      "plan_alignment": {
+        "unlinked_plan_titles": [
+          "Backfill IAG.L (and generic UK airline/RNS-heavy pattern) Investegate/LSE direct body fetch for the 22 indexed-without-body filings",
+          "Pipeline rule: when `indexed_without_body` > 0 on buy-tier tickers, auto-queue CH PDF + Investegate HTML/PDF extract (pattern from AEP.L/ITV.L backlog samples)",
+          "Sync `operating_cashflow` (and related cash-flow fields) from `financials_annual.json` / Yahoo into `CompanyMetrics` when fetch returns `None`",
+          "Sector override map for plantation/agriculture issuers (AEP.L) away from Consumer Defensive peers",
+          "Reconcile the 2 `wired_missing_committed_verdicts` against committed overlay index"
+        ],
+        "terminal_only_titles": [
+          "Pipeline rule: when `indexed_without_body` > 0 on buy-tier tickers, auto-queue CH PDF + Investegate HTML/PDF extract (pattern from AEP.L/ITV.L backlog samples)",
+          "Sync `operating_cashflow` (and related cash-flow fields) from `financials_annual.json` / Yahoo into `CompanyMetrics` when fetch returns `None`",
+          "Sector override map for plantation/agriculture issuers (AEP.L) away from Consumer Defensive peers",
+          "Reconcile the 2 `wired_missing_committed_verdicts` against committed overlay index"
+        ]
+      },
+      "compile_cap_drain_skipped": "no compile-cap / role-coherence backlog candidates remaining",
+      "idle_backstop_skipped": "compile would not add open tasks (likely already merged/parked) — run email_only for a fresh post-run plan",
+      "queue_after": {
+        "open_count": 0,
+        "pr_open_count": 0
+      },
+      "tasks_added_estimate": 0,
+      "dispatch_reason": "no open engineering tasks in queue"
     }
   ]
 }

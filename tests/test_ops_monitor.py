@@ -1498,7 +1498,9 @@ def test_check_workflow_freshness_suppresses_failure_when_recovery_in_flight():
 @patch("value_investor.ops_monitor.check_memo_rememo_backlog", return_value=[])
 @patch("value_investor.ops_monitor.check_ops_budget", return_value=[])
 @patch("value_investor.ops_monitor.check_paper_learning_tracks", return_value=[])
+@patch("value_investor.ops_monitor.check_source_allowlist_reachability", return_value=[])
 def test_run_ops_monitor_reverifies_after_health_log_repair(
+    _allowlist_reach,
     _paper,
     _budget,
     _rememo,
@@ -1605,7 +1607,9 @@ def test_run_ops_monitor_reverifies_after_health_log_repair(
 @patch("value_investor.ops_monitor.check_memo_rememo_backlog", return_value=[])
 @patch("value_investor.ops_monitor.check_ops_budget", return_value=[])
 @patch("value_investor.ops_monitor.check_paper_learning_tracks", return_value=[])
+@patch("value_investor.ops_monitor.check_source_allowlist_reachability", return_value=[])
 def test_run_ops_monitor_writes_status(
+    _allowlist_reach,
     _paper,
     _budget,
     _rememo,

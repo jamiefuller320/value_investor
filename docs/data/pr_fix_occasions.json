@@ -1,8 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T12:52:13.362472+00:00",
+  "updated_at": "2026-12-27T12:52:26.280177+00:00",
   "occasion_count": 500,
   "occasions": [
+    {
+      "id": "prf-20260924-007",
+      "recorded_at": "2026-09-24T08:41:30.013006+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "CI test (0) failed after rebase",
+      "pr_number": 834,
+      "branch": "cursor/sp500-sell-pnl-defer-3432",
+      "title": null,
+      "url": "https://github.com/jamiefuller320/value_investor/pull/834",
+      "task_id": null,
+      "head_sha": "9b8744d1521737c54e57423b6958ac3448a5bfb2",
+      "mergeable_state": null,
+      "failed_check_names": [
+        "test (0)"
+      ],
+      "notes": "Defer-only PR; investigating test shard 0",
+      "details": {}
+    },
     {
       "id": "prf-20260924-008",
       "recorded_at": "2026-09-24T08:43:22.244369+00:00",
@@ -9066,30 +9085,28 @@
     },
     {
       "id": "prf-20261227-001",
-      "recorded_at": "2026-12-27T09:11:02.699217+00:00",
+      "recorded_at": "2026-12-27T08:54:16.410044+00:00",
       "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "validate job failed (run 52085423310)",
-      "pr_number": 1763,
+      "kind": "merge_conflict",
+      "failure_reason": "docs/data/engineering_tasks.json diverged (hand cancel vs main merged eng-20261227-04 from #1761)",
+      "pr_number": 1762,
       "branch": null,
       "title": null,
       "url": null,
       "task_id": null,
       "head_sha": null,
       "mergeable_state": null,
-      "failed_check_names": [
-        "validate"
-      ],
-      "notes": null,
+      "failed_check_names": [],
+      "notes": "Kept origin/main engineering_tasks; cancel-task no-op (already merged terminal).",
       "details": {}
     },
     {
       "id": "prf-20261227-002",
-      "recorded_at": "2026-12-27T09:32:19.157024+00:00",
+      "recorded_at": "2026-12-27T09:37:32.269704+00:00",
       "source": "human_request",
       "kind": "ci_check",
-      "failure_reason": "validate job failed (run 52088233265)",
-      "pr_number": 1763,
+      "failure_reason": "probe_one_url ticker= fix enabled live IR alternate fetches in unmocked run_ops_monitor test; pypdf extract_text hung",
+      "pr_number": 1762,
       "branch": null,
       "title": null,
       "url": null,
@@ -9097,35 +9114,14 @@
       "head_sha": null,
       "mergeable_state": null,
       "failed_check_names": [
-        "validate"
+        "test (0)"
       ],
       "notes": null,
       "details": {}
     },
     {
       "id": "prf-20261227-003",
-      "recorded_at": "2026-12-27T10:13:28.075825+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "pytest shards 1-3 failed on 71e1ecf (registry, import cron, overlay)",
-      "pr_number": 1763,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "test (1)",
-        "test (2)",
-        "test (3)"
-      ],
-      "notes": null,
-      "details": {}
-    },
-    {
-      "id": "prf-20261227-004",
-      "recorded_at": "2026-12-27T12:52:13.362472+00:00",
+      "recorded_at": "2026-12-27T12:52:26.280177+00:00",
       "source": "human_request",
       "kind": "merge_conflict",
       "failure_reason": "conflict with #1762 merge",
@@ -9345,6 +9341,16 @@
         ]
       },
       {
+        "failure_reason": "CI test (0) failed after rebase",
+        "count": 1,
+        "sources": {
+          "human_request": 1
+        },
+        "recent_prs": [
+          834
+        ]
+      },
+      {
         "failure_reason": "test_library_stall_task_triage flake: live DAX gaps=0 auto-cancels reburn fixtures",
         "count": 1,
         "sources": {
@@ -9363,26 +9369,16 @@
         "recent_prs": [
           835
         ]
-      },
-      {
-        "failure_reason": "merge conflict in docs/data/pr_fix_occasions.json vs main after #833/#834 landings",
-        "count": 1,
-        "sources": {
-          "human_request": 1
-        },
-        "recent_prs": [
-          835
-        ]
       }
     ],
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 284
+        "count": 283
       },
       {
         "kind": "merge_conflict",
-        "count": 215
+        "count": 216
       },
       {
         "kind": "ci_and_merge",

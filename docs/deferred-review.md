@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-26T20:31:14+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-27T10:59:50+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -88,6 +88,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | frag-20261214-02 | **35** names on `trajectory_evidence.boundary_summary.by_core_tag.pre_buy` vs primary `hypothesis_integrity` showing all **9** holdings **intact** suggests the actionable pain sits in the pre-buy cloud, not funded positions—what if sleeve allocation optimized boundary clearance rate instead of in-book conviction rank? | cohort_drift, hypothesis |
 | frag-20261220-01 | What if we scored “opinion stability” (weeks at signal unchanged) as a separate latent from directional conviction—given `signal_unchanged` dominates transition volume but 1w hits stay ~38%? | hypothesis, trajectory, lag_structure |
 | frag-20261220-02 | What if promotion criteria used **positive-alpha streak windows** on u5 rather than single full-sample cumulative alpha—reconciling u2 recommendation vs u5 **+1.55%** tail without auto-applying either rung? | hypothesis, exclusion, ladder |
+| frag-20261227-01 | **[boundary,prediction_philosophy,hypothesis]** With **`boundary_watch_count` 101** and **`boundary_summary.by_core_tag.pre_buy` 40** / **`pre_avoid` 26**, monthly scan could ask whether names parked on boundaries churn opinions without **`transition_event`** labels—inflating **`signal_unchanged`** mass and depressing 1w hit rate. | — |
+| frag-20261227-02 | **[exclusion,offline_sim,hypothesis]** Ladder **`u5`** shows **`cumulative_exclusion_alpha` +0.01138** on full sample while **`recommended_step` stays `u2`** for pool size—what if convergence success were defined as deployable pool size at the best *positive-alpha* rung rather than best retain statistics at a negative-alpha rung? | — |
 
 ---
 
