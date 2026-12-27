@@ -336,6 +336,7 @@ Also pinned in root [`AGENTS.md`](../../AGENTS.md#full-automation-wiring-require
 - `workflow_dispatch` overdue **ingest-loop** / **paper-auto** after email-ready when no run is active
 - **Serial ingest `workflow_dispatch` coalesce** — when a lane is busy, dispatchers queue rows in `docs/data/workflow_dispatch_pending.json` instead of starting a GitHub run that cancels queued siblings. Each ops-monitor apply pass calls `flush_idle_serial_workflow_dispatches` for idle lanes.
 - Warn **Workflow dispatch queue stuck** (`ops_warning`) when a pending row is older than ~6 hours (for example after a cancelled ingest-loop run skipped flush). The finding is `auto_fixable`: apply attempts another idle-lane flush.
+- Warn **cron-job.org import jobId map incomplete** when `docs/ops/cron_job_org_job_ids.json` → `pending_keys` is non-empty (`auto_fixable=False`). Harvest ids from import-ingest-crons GHA logs; see [dashboard-bridge.md#cron-joborg-429-cool-off](dashboard-bridge.md#cron-joborg-429-cool-off).
 
 **Supervised follow-ons** (not automatic code changes):
 
@@ -530,7 +531,7 @@ CRONJOB_API_KEY=… WORKFLOW_DISPATCH_PAT=… ./scripts/import_cron_jobs.py \
 | `ops-monitor` | FTSE ops monitor (daily) | `45 7 * * *` | Morning detect / heal |
 | `ops-monitor-catchup` | FTSE ops monitor catch-up | `15 13 * * *` | Day-complete email if still red |
 
-`ops-monitor-early` is in `KNOWN_JOB_IDS` (jobId `8550657` as of 2026-10-01).
+`ops-monitor-early` jobId `8550657` lives in `docs/ops/cron_job_org_job_ids.json` (as `KNOWN_JOB_IDS`).
 Re-import only if deleted. GitHub `schedule` expressions are backup only.
 
 On merge of `scripts/import_cron_jobs.py`, `ops-monitor.yml`, `overnight-auto-review.yml`,
@@ -926,6 +927,7 @@ with **Accept followed** vs **Discuss resolved**.
 | Pages deploy | `pages.yml` uses `cancel-in-progress: true` so a stuck environment wait cannot block newer deploys; daily-focus-ack / daily-discuss dispatch `pages.yml` after `[skip ci]` commits |
 | Market warning triage | Open admission flags (`zero_body_stuck`, `unmeasured_stuck`, `zero_improve_stall`, …) + open ingest deviations become Daily rows with structured `triage_action` ∈ {`deepen`,`dismiss`,`park`}. **Accept** = observe-safe `focus-ack` when park/dismiss is safe; **Discuss** preferred for priority-slot / rate-limit deepen (euro head). `zero_body_stuck` / `unmeasured_stuck` are **not** dismissable or parkable. When those stuck tickers also have **empty IR allowlist**, triage rationale names IR-seed (deepen alone 0-yields) — still not auto-park. Do not ritual-clear bare `health=warn`. Spare DAX stall → park (do not divert euro). Ingest-deviation dismiss CLI stays manual (Phase B automation parked). |
 | GHA failure bundle | Unmatched workflow/CI failures (not on the ci-fix allowlist, not known flakes, not skip_draft timeouts) append onto **one** Daily-hub task (`gha:workflow-ci-failures`) for the Europe/London local date until Accept/ack. Distinct failure types + proposed solutions stack in `docs/data/gha_failure_triage.json`. One discuss rec for the window. Dispatch 403 / missing `actions: write` is hygiene + supervised YAML (email-report pattern), not this card. Ops finding **GHA failure needs Daily-hub triage** (`auto_fixable=False`). |
+| Agent push ruff guard | Warn-only when agent push workflows set `AGENT_PUSH_SKIP_RUFF` (bypasses pre-push scoped ruff). Title **Agent push ruff guard bypass in workflow** (`auto_fixable=False`). |
 | Status chips | `ready` / `next_steps` / `waiting_on` from seed + notes `Next:` / `Waiting on:` conventions |
 | Expansive assessment | Per-task structured `assessment` fields (`where_we_are`, stage duration / `stage_since`, `waiting_for`, `how_achieved`) from seed, notes (`Where:` / `Stage:` / `Since:` / `How:`), status markers, and observe fillers (market triage, human gates, reconcile). Missing duration stays `duration unknown` in JSON (no invented dates). **UI** renders one coherent paragraph from the fields that are present — empty waiting/how and bare “proposed / duration unknown” are omitted (no labeled “not stated” rows) |
 | Accept-streak hint | Observe-only footer when ≥5 Accepts / 30d with 0 Discuss on a family — never auto-flips `automated: true` (N169) |

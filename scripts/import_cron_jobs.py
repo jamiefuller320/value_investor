@@ -22,6 +22,7 @@ skip ``GET /jobs`` when every selected key is known.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -29,6 +30,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from value_investor.euro_depth_ingest_dispatch import (
@@ -52,6 +54,53 @@ REPO = os.environ.get("REPO", "jamiefuller320/value_investor")
 REF = os.environ.get("REF", "main")
 CRONJOB_ENDPOINT = "https://api.cron-job.org"
 REQUEST_METHOD_POST = 1
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+_JOB_IDS_JSON = _REPO_ROOT / "docs/ops/cron_job_org_job_ids.json"
+_IMPORT_STATE_JSON = _REPO_ROOT / "docs/ops/cron_job_import_state.json"
+_PAT_PLACEHOLDER = "__WORKFLOW_DISPATCH_PAT_PLACEHOLDER__"
+
+
+class CronApiCallCounter:
+    """Count cron-job.org REST calls in one process (tests / ops visibility)."""
+
+    count: int = 0
+
+
+def _load_job_id_store() -> tuple[dict[str, int], dict[str, int], bool, frozenset[str]]:
+    data = json.loads(_JOB_IDS_JSON.read_text(encoding="utf-8"))
+    job_ids = {str(k): int(v) for k, v in (data.get("job_ids") or {}).items()}
+    legacy = {str(k): int(v) for k, v in (data.get("legacy_job_ids") or {}).items()}
+    pending = frozenset(str(k) for k in (data.get("pending_keys") or ()))
+    return job_ids, legacy, bool(data.get("legacy_all_disabled")), pending
+
+
+KNOWN_JOB_IDS, KNOWN_LEGACY_JOB_IDS, LEGACY_ALL_DISABLED, PENDING_JOB_ID_KEYS = _load_job_id_store()
+
+
+def _load_committed_payload_hashes() -> dict[str, str]:
+    """SHA-256 of last payload successfully applied to cron-job.org (not current specs)."""
+    if not _IMPORT_STATE_JSON.is_file():
+        return {}
+    data = json.loads(_IMPORT_STATE_JSON.read_text(encoding="utf-8"))
+    raw = data.get("payload_sha256") or {}
+    return {str(k): str(v) for k, v in raw.items()}
+
+
+def _write_committed_payload_hashes(hashes: dict[str, str]) -> bool:
+    """Persist last-applied fingerprints; True when the file changed."""
+    state = {
+        "schema_version": 2,
+        "pat_fingerprint_mode": "placeholder",
+        "payload_sha256": dict(sorted(hashes.items())),
+    }
+    text = json.dumps(state, indent=2) + "\n"
+    if _IMPORT_STATE_JSON.is_file():
+        existing = _IMPORT_STATE_JSON.read_text(encoding="utf-8")
+        if existing == text:
+            return False
+    _IMPORT_STATE_JSON.parent.mkdir(parents=True, exist_ok=True)
+    _IMPORT_STATE_JSON.write_text(text, encoding="utf-8")
+    return True
 
 
 @dataclass(frozen=True)
@@ -627,15 +676,6 @@ _COOLOFF_MESSAGE = (
     "Docs: docs/ops/dashboard-bridge.md#cron-joborg-429-cool-off"
 )
 
-# Stable production jobIds — skip GET /jobs when every selected key is listed.
-# Update if a job is deleted/recreated on cron-job.org. Full title→id cache is N156.
-KNOWN_JOB_IDS: dict[str, int] = {
-    "dashboard-bridge": 8513740,
-    # Daily hub Phase A0 — pre-04:00 Europe/London refresh (created 2026-10-01).
-    "ops-monitor-early": 8550657,
-}
-
-
 class CronJobRateLimitedError(RuntimeError):
     """Sustained cron-job.org 429 — cool off; do not thrash."""
 
@@ -667,6 +707,52 @@ def _cronjob_429_wait_seconds(*, retry_after: str | None = None, bare: bool = Fa
     return _CRONJOB_429_BARE_RETRY_SECONDS
 
 
+def _payload_fingerprint(spec: CronJobSpec, gh_pat: str) -> str:
+    """Hash schedule/url/body/enabled without depending on cron-job.org GET."""
+    job = _build_job_payload(spec, gh_pat)["job"]
+    canonical = {
+        "title": job["title"],
+        "url": job["url"],
+        "enabled": job["enabled"],
+        "requestMethod": job["requestMethod"],
+        "saveResponses": job["saveResponses"],
+        "schedule": job["schedule"],
+        "dispatch_body": json.loads(job["extendedData"]["body"]),
+    }
+    blob = json.dumps(canonical, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def _committed_fingerprint_placeholder(spec: CronJobSpec) -> str:
+    return _payload_fingerprint(spec, _PAT_PLACEHOLDER)
+
+
+def _remote_job_matches_built_payload(
+    remote: dict[str, Any], *, built: dict[str, Any], dispatch_body: dict[str, Any]
+) -> bool:
+    """True when live cron-job.org job matches our intended upsert (incl. PAT header)."""
+    job = built["job"]
+    if remote.get("url") != job["url"]:
+        return False
+    if bool(remote.get("enabled", True)) != bool(job["enabled"]):
+        return False
+    if int(remote.get("requestMethod") or REQUEST_METHOD_POST) != int(job["requestMethod"]):
+        return False
+    remote_schedule = remote.get("schedule") or {}
+    for field in ("timezone", "expiresAt", "hours", "minutes", "mdays", "months", "wdays"):
+        if list(remote_schedule.get(field, [])) != list(job["schedule"].get(field, [])):
+            return False
+    ext = remote.get("extendedData") or {}
+    raw_body = ext.get("body")
+    if not raw_body:
+        return False
+    try:
+        parsed = json.loads(raw_body)
+    except json.JSONDecodeError:
+        return False
+    return parsed == dispatch_body
+
+
 def _cronjob_request(
     method: str,
     path: str,
@@ -691,6 +777,7 @@ def _cronjob_request(
             method=method,
         )
         try:
+            CronApiCallCounter.count += 1
             with urllib.request.urlopen(request, timeout=60) as response:
                 body = response.read().decode("utf-8")
                 return json.loads(body) if body else {}
@@ -802,23 +889,50 @@ def import_job(
     gh_pat: str,
     dry_run: bool = False,
     existing_by_title: dict[str, dict[str, Any]] | None = None,
+    committed_hashes: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     payload = _build_job_payload(spec, gh_pat)
     if dry_run:
         return {"action": "upsert", "title": spec.title, "payload": payload}
 
+    dispatch_body = json.loads(payload["job"]["extendedData"]["body"])
+    hashes = committed_hashes if committed_hashes is not None else _load_committed_payload_hashes()
+    live: dict[str, Any] | None = None
+
     existing = existing_by_title
     if existing is None:
         existing = {job.get("title"): job for job in _list_jobs(api_key)}
-        # Prefer live list; fill gaps from known ids so PATCH can skip a second list.
         for title, stub in _seed_known_jobs([spec]).items():
             existing.setdefault(title, stub)
     current = existing.get(spec.title)
+    if current and current.get("jobId") and current.get("url"):
+        live = current
     if not current or not current.get("jobId"):
         known_id = KNOWN_JOB_IDS.get(spec.key)
         if known_id is not None:
             current = {"title": spec.title, "jobId": known_id}
             existing[spec.title] = current
+
+    if live and _remote_job_matches_built_payload(
+        live, built=payload, dispatch_body=dispatch_body
+    ):
+        return {
+            "action": "skipped",
+            "title": spec.title,
+            "jobId": live.get("jobId"),
+            "enabled": bool(payload["job"]["enabled"]),
+        }
+
+    last_applied_hash = hashes.get(spec.key)
+    intended_hash = _committed_fingerprint_placeholder(spec)
+    if last_applied_hash and last_applied_hash == intended_hash:
+        return {
+            "action": "skipped",
+            "title": spec.title,
+            "jobId": (current or {}).get("jobId"),
+            "enabled": bool(payload["job"]["enabled"]),
+        }
+
     if current and current.get("jobId"):
         _cronjob_request(
             "PATCH",
@@ -831,6 +945,7 @@ def import_job(
             "title": spec.title,
             "jobId": current["jobId"],
             "enabled": bool(payload["job"]["enabled"]),
+            "applied_payload_sha256": intended_hash,
         }
 
     created = _cronjob_request("PUT", "/jobs", api_key=api_key, payload=payload)
@@ -842,6 +957,7 @@ def import_job(
         "title": spec.title,
         "jobId": job_id,
         "enabled": bool(payload["job"]["enabled"]),
+        "applied_payload_sha256": intended_hash,
     }
 
 
@@ -849,17 +965,35 @@ def disable_legacy_ingest_jobs(
     *,
     api_key: str,
     dry_run: bool = False,
+    existing_by_title: dict[str, dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Disable superseded Mon/Wed/Fri ingest crons that double-fire with weekday jobs."""
     results: list[dict[str, Any]] = []
+    if LEGACY_ALL_DISABLED and not dry_run:
+        return [
+            {
+                "action": "already_disabled",
+                "title": title,
+                "jobId": KNOWN_LEGACY_JOB_IDS.get(title),
+            }
+            for title in _LEGACY_INGEST_TITLES_TO_DISABLE
+        ]
     if dry_run and not api_key:
         return [
             {"action": "would_disable", "title": title, "jobId": None}
             for title in _LEGACY_INGEST_TITLES_TO_DISABLE
         ]
-    existing = {job.get("title"): job for job in _list_jobs(api_key)}
+    existing = existing_by_title
+    if existing is None:
+        existing = {job.get("title"): job for job in _list_jobs(api_key)}
     for title in _LEGACY_INGEST_TITLES_TO_DISABLE:
         current = existing.get(title)
+        if (not current or not current.get("jobId")) and title in KNOWN_LEGACY_JOB_IDS:
+            current = {
+                "title": title,
+                "jobId": KNOWN_LEGACY_JOB_IDS[title],
+                "enabled": False,
+            }
         if not current or not current.get("jobId"):
             results.append({"action": "missing", "title": title})
             continue
@@ -871,7 +1005,6 @@ def disable_legacy_ingest_jobs(
         if dry_run:
             results.append({"action": "would_disable", "title": title, "jobId": current["jobId"]})
             continue
-        # Preserve URL/schedule; only flip enabled off.
         payload = {
             "job": {
                 "title": title,
@@ -940,27 +1073,29 @@ def main(argv: list[str] | None = None) -> int:
                 print(str(exc), file=sys.stderr)
                 return 1
 
+    committed_hashes = _load_committed_payload_hashes()
+    need_list_for_legacy = bool(args.disable_legacy_ingest and not LEGACY_ALL_DISABLED)
     existing_by_title: dict[str, dict[str, Any]] | None = None
     if selected and not args.dry_run:
         known = _seed_known_jobs(selected)
-        # Skip GET /jobs when every selected key has a documented known jobId and
-        # we are not also disabling legacy titles (those still need a list).
-        skip_list = _all_selected_have_known_ids(selected) and not (
-            args.all or args.disable_legacy_ingest
-        )
+        skip_list = _all_selected_have_known_ids(selected) and not need_list_for_legacy
         try:
             if skip_list:
                 print(
-                    "Skipping GET /jobs — using KNOWN_JOB_IDS for: "
+                    "Skipping GET /jobs — using committed jobIds for: "
                     + ", ".join(f"{s.key}={KNOWN_JOB_IDS[s.key]}" for s in selected),
                     file=sys.stderr,
                 )
-                existing_by_title = known
+                existing_by_title = dict(known)
             else:
-                # One list call for the whole batch — cron-job.org rate-limits hard.
                 existing_by_title = {job.get("title"): job for job in _list_jobs(api_key)}
                 for title, stub in known.items():
                     existing_by_title.setdefault(title, stub)
+                if args.disable_legacy_ingest:
+                    for title, job_id in KNOWN_LEGACY_JOB_IDS.items():
+                        existing_by_title.setdefault(
+                            title, {"title": title, "jobId": job_id}
+                        )
         except CronJobRateLimitedError as exc:
             print(str(exc), file=sys.stderr)
             return EXIT_RATE_LIMITED
@@ -973,23 +1108,59 @@ def main(argv: list[str] | None = None) -> int:
                 gh_pat=gh_pat,
                 dry_run=args.dry_run,
                 existing_by_title=existing_by_title,
+                committed_hashes=committed_hashes,
             )
             for spec in selected
         ]
-        if args.all or args.disable_legacy_ingest:
-            results.extend(disable_legacy_ingest_jobs(api_key=api_key, dry_run=args.dry_run))
+        if args.disable_legacy_ingest:
+            results.extend(
+                disable_legacy_ingest_jobs(
+                    api_key=api_key,
+                    dry_run=args.dry_run,
+                    existing_by_title=existing_by_title,
+                )
+            )
     except CronJobRateLimitedError as exc:
         print(str(exc), file=sys.stderr)
         return EXIT_RATE_LIMITED
 
-    if args.json or args.dry_run:
+    if selected and not args.dry_run:
+        state_dirty = False
+        for spec, row in zip(selected, results, strict=True):
+            applied = row.get("applied_payload_sha256")
+            if applied:
+                if committed_hashes.get(spec.key) != applied:
+                    committed_hashes[spec.key] = applied
+                    state_dirty = True
+        if state_dirty and _write_committed_payload_hashes(committed_hashes):
+            try:
+                label = str(_IMPORT_STATE_JSON.relative_to(_REPO_ROOT))
+            except ValueError:
+                label = str(_IMPORT_STATE_JSON)
+            print(f"Updated last-applied fingerprints in {label}", file=sys.stderr)
+
+    if args.dry_run:
         print(json.dumps(results, indent=2))
+    elif args.json:
+        print(
+            json.dumps(
+                {
+                    "results": results,
+                    "cron_api_calls": CronApiCallCounter.count,
+                },
+                indent=2,
+            )
+        )
     else:
         for row in results:
             title = row.get("title", "?")
             enabled = row.get("enabled")
             enabled_bit = "" if enabled is None else f" enabled={str(bool(enabled)).lower()}"
             print(f"{row['action']}: {title} (jobId={row.get('jobId', '?')}{enabled_bit})")
+        print(
+            f"cron-job.org API calls this run: {CronApiCallCounter.count}",
+            file=sys.stderr,
+        )
     return 0
 
 

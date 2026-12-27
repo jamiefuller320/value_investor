@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Agent/cloud pre-push ruff gate (install via scripts/install_agent_git_hooks.sh).
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+if [ "${AGENT_PUSH_SKIP_RUFF:-}" = "1" ]; then
+  echo "warning: AGENT_PUSH_SKIP_RUFF=1 — skipping pre-push ruff" >&2
+  exit 0
+fi
+exec bash scripts/agent_push_ruff.sh --fetch
