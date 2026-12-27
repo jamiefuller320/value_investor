@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import inspect
 import json
 from datetime import timedelta
@@ -7,12 +8,25 @@ from pathlib import Path
 
 import pytest
 
-from tests.test_complete_names import DAY0, World, _write
 from value_investor import complete_names as cn
 from value_investor.complete_names_p1_ingest_pins import (
     list_p1_ingest_pin_rows,
     list_p1_ingest_pin_tickers,
 )
+
+
+def _write(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def _load_complete_names_test_world():
+    path = Path(__file__).with_name("test_complete_names.py")
+    spec = importlib.util.spec_from_file_location("_test_complete_names", path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.World, mod.DAY0
 
 
 def test_list_p1_ingest_pins_holdings_before_feeders(tmp_path: Path) -> None:
@@ -60,8 +74,9 @@ def test_task_row_rejects_foreign_id_collision() -> None:
 
 
 def test_measuring_slot_does_not_block_draft(tmp_path: Path) -> None:
+    World, day0 = _load_complete_names_test_world()
     world = World(tmp_path)
-    day = DAY0 + timedelta(days=7)
+    day = day0 + timedelta(days=7)
     world.run(day)
     payload = json.loads(world.store.read_text())
     payload["targets"] = [
