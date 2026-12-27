@@ -63,6 +63,57 @@ def test_two_pinned_gap_closures_both_queued(tmp_path: Path):
     assert len(queue) == 2
 
 
+def test_upsert_same_signature_keeps_existing_id(tmp_path: Path):
+    path = tmp_path / "pending.json"
+    inputs = {"pin_ticker": "MEGP.L", "record_gap_closure": "true", "max_targets": "1"}
+    merge_pending_request("ingest-loop.yml", inputs, source="first", path=path)
+    first_id = json.loads(path.read_text(encoding="utf-8"))["workflows"]["ingest-loop.yml"][0]["id"]
+    merge_pending_request(
+        "ingest-loop.yml",
+        {**inputs, "max_targets": "2"},
+        source="second",
+        path=path,
+    )
+    second_id = json.loads(path.read_text(encoding="utf-8"))["workflows"]["ingest-loop.yml"][0]["id"]
+    assert first_id == second_id
+
+
+def test_merge_drops_remote_row_when_signature_dispatched_under_other_id():
+    signature = pending_request_signature(
+        "ingest-loop.yml",
+        {"pin_ticker": "MEGP.L", "record_gap_closure": "true", "force": "true"},
+    )
+    now = datetime.now(UTC)
+    enqueued_at = (now - timedelta(hours=2)).isoformat()
+    dispatched_at = (now - timedelta(hours=1)).isoformat()
+    left = {
+        "workflows": {"ingest-loop.yml": []},
+        "dispatched": [
+            {
+                "id": "local-pop-id",
+                "signature": signature,
+                "dispatched_at": dispatched_at,
+            }
+        ],
+    }
+    right = {
+        "workflows": {
+            "ingest-loop.yml": [
+                {
+                    "id": "remote-stale-id",
+                    "signature": signature,
+                    "inputs": {"pin_ticker": "MEGP.L", "record_gap_closure": "true", "force": "true"},
+                    "enqueued_at": enqueued_at,
+                    "priority": 90,
+                }
+            ]
+        },
+        "dispatched": [],
+    }
+    merged = merge_pending_stores(left, right)
+    assert "ingest-loop.yml" not in (merged.get("workflows") or {})
+
+
 def test_same_pin_updates_not_duplicates(tmp_path: Path):
     path = tmp_path / "pending.json"
     merge_pending_request(

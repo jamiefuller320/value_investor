@@ -156,6 +156,25 @@ def _tombstone_id_set(rows: list[dict[str, Any]]) -> set[str]:
     return {str(row.get("id")) for row in rows if row.get("id")}
 
 
+def _row_superseded_by_signature_tombstone(
+    row: dict[str, Any],
+    *,
+    signature: str,
+    dispatched_tombstones: list[dict[str, Any]],
+) -> bool:
+    """Drop queue rows already flushed under another id for the same signature."""
+    enqueued_at = _parse_iso(str(row.get("enqueued_at") or ""))
+    if enqueued_at is None:
+        return False
+    for tomb in dispatched_tombstones:
+        if str(tomb.get("signature") or "") != signature:
+            continue
+        dispatched_at = _parse_iso(str(tomb.get("dispatched_at") or ""))
+        if dispatched_at is not None and dispatched_at >= enqueued_at:
+            return True
+    return False
+
+
 def _prune_dispatched_tombstones(rows: list[dict[str, Any]], *, now: datetime | None = None) -> list[dict[str, Any]]:
     now = now or datetime.now(UTC)
     cutoff = now - timedelta(days=DISPATCHED_TOMBSTONE_DAYS)
@@ -257,14 +276,16 @@ def _upsert_queue_row(
         for key, value in (row.get("inputs") or {}).items():
             if value or key not in merged_inputs:
                 merged_inputs[key] = value
-        row = {
+        merged = {
             **existing,
             **row,
             "inputs": merged_inputs,
             "priority": max(int(existing.get("priority") or 0), int(row.get("priority") or 0)),
             "enqueued_at": row.get("enqueued_at") or existing.get("enqueued_at"),
         }
-        out.append(row)
+        if existing.get("id"):
+            merged["id"] = existing["id"]
+        out.append(merged)
         replaced = True
     if not replaced:
         out.append(row)
@@ -277,8 +298,9 @@ def merge_pending_stores(
 ) -> dict[str, Any]:
     """Union two pending stores without dropping distinct signatures."""
     merged = _empty_store()
-    merged["dispatched"] = _merge_dispatched_tombstones(left, right)
-    tombstoned = _tombstone_id_set(merged["dispatched"])
+    dispatched = _merge_dispatched_tombstones(left, right)
+    merged["dispatched"] = dispatched
+    tombstoned = _tombstone_id_set(dispatched)
     workflows: dict[str, Any] = merged.setdefault("workflows", {})
     keys = set((left.get("workflows") or {}).keys()) | set((right.get("workflows") or {}).keys())
     for workflow_file in keys:
@@ -291,6 +313,10 @@ def merge_pending_stores(
                 sig = str(row.get("signature") or pending_request_signature(
                     str(workflow_file), dict(row.get("inputs") or {})
                 ))
+                if _row_superseded_by_signature_tombstone(
+                    row, signature=sig, dispatched_tombstones=dispatched
+                ):
+                    continue
                 queue = _upsert_queue_row(queue, {**row, "signature": sig}, signature=sig)
         if queue:
             workflows[str(workflow_file)] = queue
