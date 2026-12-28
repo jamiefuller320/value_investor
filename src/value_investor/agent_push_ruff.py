@@ -255,7 +255,9 @@ def _ruff_normalized_head_bytes(rel: str, *, repo_root: Path) -> bytes | None:
     return normalized
 
 
-def ruff_only_auto_commit_paths(*, repo_root: Path | None = None) -> tuple[tuple[str, ...], tuple[str, ...]]:
+def ruff_only_auto_commit_paths(
+    *, repo_root: Path | None = None
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
     """Split dirty src/tests paths into ruff-only (safe to auto-commit) vs functional."""
     root = repo_root or Path.cwd()
     dirty = _dirty_paths_under_src_tests(repo_root=root)

@@ -14,9 +14,7 @@ ENGINEERING_SPEND_MAIN_PATHS: tuple[str, ...] = (
 )
 
 # Engineering park queue state (gha_commit_engineering_park.sh).
-ENGINEERING_PARK_MAIN_PATHS: tuple[str, ...] = (
-    "docs/data/engineering_tasks.json",
-)
+ENGINEERING_PARK_MAIN_PATHS: tuple[str, ...] = ("docs/data/engineering_tasks.json",)
 
 
 def paths_in_commit_range(
