@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-28T12:38:40.461582+00:00`
+Generated: `2026-12-28T17:38:22.259899+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
