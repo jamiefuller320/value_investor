@@ -895,12 +895,12 @@ def test_non_gbp_fcf_currency_with_gbp_chart_and_no_quote_file():
 
 
 def test_vct_positive_eps_has_no_screen_pe_key():
-    """HWG.L left the screen roster; VCT.L is the current positive-EPS / no-P/E example."""
+    """MNG.L is a stable positive-EPS / no-P/E screen example (VCT.L EPS turned negative)."""
     rows = {row.ticker: row for row in load_screen_rows(ROOT)}
-    vct = rows["VCT.L"]
-    assert vct.diluted_eps == pytest.approx(0.318)
-    assert "P/E" not in vct.key_metric_names
-    assert "positive_diluted_eps_without_screen_pe" in _ids(vct)
+    example = rows["MNG.L"]
+    assert example.diluted_eps == pytest.approx(0.123)
+    assert "P/E" not in example.key_metric_names
+    assert "positive_diluted_eps_without_screen_pe" in _ids(example)
     assert "positive_diluted_eps_without_screen_pe" not in _ids(
         _row(diluted_eps=0.318, key_metric_names=frozenset({"P/E"}))
     )
