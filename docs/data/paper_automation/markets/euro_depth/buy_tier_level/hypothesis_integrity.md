@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-27T07:47:47.344154+00:00
+Track: `buy_tier_level` · updated 2026-12-28T08:48:26.861870+00:00
 
 ## Portfolio loser feedback
 
@@ -78,7 +78,7 @@ Track: `buy_tier_level` · updated 2026-12-27T07:47:47.344154+00:00
 - data_quality 1.00
 - conviction 76%
 
-### DG.PA — intact / hold_tolerate (-0.0%)
+### DG.PA — intact / hold_tolerate (+0.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
@@ -99,7 +99,7 @@ Track: `buy_tier_level` · updated 2026-12-27T07:47:47.344154+00:00
 - data_quality 1.00
 - conviction 61%
 
-### AMRZ.SW — intact / hold_tolerate (-0.0%)
+### AMRZ.SW — intact / hold_tolerate (+0.0%)
 - still buy
 - research accumulate
 - cheapness family still passes

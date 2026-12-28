@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-27T07:47:47.338499+00:00",
+  "generated_at": "2026-12-28T08:48:26.852508+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -54,14 +54,12 @@
     ]
   },
   "readiness": {
-    "ready_for_probability_analysis": false,
+    "ready_for_probability_analysis": true,
     "hold_closed_count": 76,
-    "swap_closed_count": 9,
+    "swap_closed_count": 10,
     "hold_with_data_quality_count": 92,
-    "gaps": [
-      "swap_rotation closed rotations=9 (target >=10)"
-    ],
-    "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
+    "gaps": [],
+    "note": "Closed cohorts reached initial targets; probability strand analysis can begin."
   },
   "hold_recovery": {
     "open": {
@@ -84,26 +82,26 @@
   },
   "swap_rotation": {
     "open": {
-      "count": 31,
+      "count": 30,
       "verdicts": {
-        "open": 31
+        "open": 30
       }
     },
     "closed": {
-      "count": 9,
+      "count": 10,
       "verdicts": {
         "exit_outperformed": 5,
-        "replacement_outperformed": 4
+        "replacement_outperformed": 5
       }
     }
   },
-  "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
+  "note": "Closed cohorts reached initial targets; probability strand analysis can begin.",
   "ingested_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "checkpoints_added_this_pass": {
     "hold_episodes": 0,
-    "swap_rotations": 0
+    "swap_rotations": 1
   }
 }
