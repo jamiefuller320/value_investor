@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "registration_id": "twin-idle-cash-tracker-v0",
+  "capital_epoch_id": "idle-cash-tracker-twin-v0",
+  "freeze_marker_id": "idle-cash-tracker-twin-seal-2026-12-28",
+  "cold_start_session": "2026-12-28",
+  "learning_question": "Does parking unused slot cash in a market tracker improve capital-days return without changing entries or exits?",
+  "influences_live": false,
+  "observe_only": true,
+  "demo_mirror": false,
+  "parent_registration_id": "owner-strategy-book-v0",
+  "difference_from_primary": "Idle slot cash in the equal-weight forward tracker (fee and switch costs from the sizing lab); same primary fill and exit sessions.",
+  "opening_cash_units": 2000.0,
+  "tracker": {
+    "kind": "equal_weight_forward_universe",
+    "switch_cost": 0.001,
+    "sessions": 1
+  },
+  "readiness_gate": {
+    "promotion": "none_automatic",
+    "review_at": "strategy_book_version_review_2_or_later",
+    "requires": [
+      "48_counted_mature_episodes_on_primary_since_cold_start",
+      "slots20_tracker_time_weighted_return_leads_primary_cash_idle_on_26_weekly_screens_with_bootstrap_interval_excluding_zero",
+      "slots20_tracker_capital_days_return_not_below_primary_reference",
+      "marked_to_market_max_drawdown_not_worse_than_primary_cash_idle_by_more_than_0.05_without_twr_lead",
+      "owner_sign_off_in_version_review"
+    ],
+    "note": "US rehearsal sizing-lab drawdowns were not like-for-like M2M; forward twin uses daily chart marks on open lots. Challenger dyn5_25_tracker is scored separately and does not share the same entry set."
+  },
+  "generated_at": "2026-12-28T11:01:47.636909+00:00",
+  "scoring_date": "2026-12-28",
+  "calendar_sessions": 1,
+  "forward_load_errors": [],
+  "primary_reference": {
+    "registration_id": "owner-strategy-book-v0",
+    "episode_count": 0,
+    "metrics": {
+      "capital_days_return": null
+    }
+  },
+  "books": {
+    "primary_cash_idle": {
+      "column": "primary_cash_idle",
+      "use_tracker": false,
+      "note": "Registered 20-slot book; idle cash uninvested.",
+      "trades_taken": 0,
+      "trades_skipped": 0,
+      "skipped": [],
+      "metrics": {
+        "time_weighted_return": null,
+        "time_weighted_return_annualised": null,
+        "capital_days_return": null,
+        "max_drawdown_mtm": 0.0,
+        "mean_cash_share": 1.0,
+        "mean_idle_cash_share": 1.0,
+        "end_nav": 2000.0
+      }
+    },
+    "slots20_tracker": {
+      "column": "slots20_tracker",
+      "use_tracker": true,
+      "note": "Registered 20-slot book; idle cash in the equal-weight forward tracker (L733).",
+      "trades_taken": 0,
+      "trades_skipped": 0,
+      "skipped": [],
+      "metrics": {
+        "time_weighted_return": null,
+        "time_weighted_return_annualised": null,
+        "capital_days_return": null,
+        "max_drawdown_mtm": -3.970231537642199e-06,
+        "mean_cash_share": 1.0,
+        "mean_idle_cash_share": 1.0,
+        "end_nav": 1999.9920595369247
+      }
+    }
+  },
+  "challenger": {
+    "note": "Sizing-lab dyn5_25_tracker on the same episode pool; skips may differ from primary.",
+    "trades_taken": 0,
+    "trades_skipped": 0,
+    "metrics": {
+      "annualised_return": null,
+      "max_drawdown": null,
+      "mean_cash_share": null
+    }
+  },
+  "comparison": {
+    "slots20_tracker_minus_cash_idle": {
+      "time_weighted_return": null,
+      "capital_days_return": null,
+      "max_drawdown_mtm": -3.970231537642199e-06,
+      "mean_idle_cash_share": 0.0
+    },
+    "primary_reference_capital_days_return": null
+  },
+  "ops_doc": "docs/ops/strategy-book-idle-cash-tracker-twin.md",
+  "registration_path": "docs/data/strategy_book_idle_cash_tracker_twin_registration.json"
+}
