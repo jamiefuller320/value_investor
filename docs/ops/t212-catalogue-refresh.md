@@ -9,7 +9,8 @@ remain trustworthy.
 
 | Trigger | When |
 |---------|------|
-| GitHub schedule | Monday **05:00 UTC** (`.github/workflows/t212-catalogue-refresh.yml`) |
+| cron-job.org primary | Monday **05:00 UTC** (`t212-catalogue-refresh` import spec) |
+| GitHub schedule | Monday **05:00 UTC** (backup — `.github/workflows/t212-catalogue-refresh.yml`) |
 | Manual | `workflow_dispatch` on the same workflow |
 
 ## Secrets and environment

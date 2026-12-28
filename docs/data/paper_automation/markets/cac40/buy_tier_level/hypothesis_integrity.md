@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-27T07:42:22.959618+00:00
+Track: `buy_tier_level` · updated 2026-12-28T14:22:37.473285+00:00
 
 ## Portfolio loser feedback
 
@@ -51,6 +51,13 @@ Track: `buy_tier_level` · updated 2026-12-27T07:42:22.959618+00:00
 - data_quality 1.00
 - conviction 78%
 
+### SAN.PA — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 66%
+
 ### VIE.PA — intact / hold_tolerate (+0.3%)
 - still buy
 - research accumulate
@@ -87,9 +94,4 @@ Track: `buy_tier_level` · updated 2026-12-27T07:42:22.959618+00:00
 ### EN.PA — weakening / watch_review (+15.6%)
 - research verdict neutral
 - still buy
-- cheapness family still passes
-
-### ORA.PA — weakening / watch_review (+15.8%)
-- research verdict caution
-- still strong_buy
 - cheapness family still passes
