@@ -1,20 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-27T07:42:14.930295+00:00
+Track: `buy_tier_level` · updated 2026-12-28T15:19:26.422117+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **15** / 37 (41% count, 39% NAV)
+- Losers: **15** / 38 (39% count, 39% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → outside band
 - Balancing hint: `trim_weakening_losers`
 
 ## Holding reviews
-
-### ODFL — broken / exit_candidate (+0.0%)
-- cheapness lost and not in buy tier
-
-### MCHP — broken / exit_candidate (+0.0%)
-- cheapness lost and not in buy tier
 
 ### SNDK — weakening / watch_review (-62.4%)
 - research verdict caution
@@ -136,14 +130,14 @@ Track: `buy_tier_level` · updated 2026-12-27T07:42:14.930295+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 40%
+- conviction 47%
 
 ### ADSK — intact / hold_tolerate (-1.8%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 39%
+- conviction 44%
 
 ### MAR — intact / hold_tolerate (-1.8%)
 - still buy
@@ -186,6 +180,23 @@ Track: `buy_tier_level` · updated 2026-12-27T07:42:14.930295+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 40%
+
+### REGN — intact / hold_tolerate (+0.0%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 66%
+
+### GM — weakening / watch_review (+0.0%)
+- research verdict caution
+- still strong_buy
+- cheapness family still passes
+
+### KMB — weakening / watch_review (+0.0%)
+- research verdict caution
+- still buy
+- cheapness family still passes
 
 ### MDLZ — intact / hold_tolerate (+2.5%)
 - still buy
