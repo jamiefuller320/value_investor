@@ -552,21 +552,38 @@ _REGIONAL_GAP_FILL_BODY_NOTES = frozenset(
 )
 
 
+def _gap_fill_ir_allowlist_refetch_counts(payload: dict[str, Any]) -> tuple[int, int]:
+    """``(ir_fetched, allowlist_count)`` from ``ir_refetch`` and optional IR ``body_refetch``."""
+    body = dict(payload.get("body_refetch") or {})
+    ir = dict(payload.get("ir_refetch") or {})
+    if str(body.get("note") or "") == "refetch_ir_allowlist_filing_bodies":
+        ir = {
+            **ir,
+            "fetched": int(ir.get("fetched") if "fetched" in ir else body.get("fetched") or 0),
+            "allowlist_count": int(
+                ir.get("allowlist_count") or body.get("allowlist_count") or 0
+            ),
+        }
+    return int(ir.get("fetched") or 0), int(ir.get("allowlist_count") or 0)
+
+
 def _gap_fill_retry_ir_allowlist_body_refresh(payload: dict[str, Any]) -> bool:
     """True when gap-closure should re-run mandatory IR allowlist refetch after regional hooks.
 
     ``prepare_gap_fill_source_pack`` runs IR allowlist first; UK/euro/US/ASX gap-fill wrappers
     can overwrite ``body_refetch`` so unreachable hunter URLs never get a second fetch pass.
     Finding family ``5bc8b3ea9d39a874`` (IR allowlist source probe failed).
+    Finding family ``b84f1eda168f0c16`` (IR allowlist sources unreachable): a partial first pass
+    must not block gap-closure from retrying remaining hunter URLs.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
     fetched = int(body.get("fetched") or 0)
+    ir_fetched, allowlist_count = _gap_fill_ir_allowlist_refetch_counts(payload)
     if note == "refetch_ir_allowlist_filing_bodies" and fetched > 0:
+        if allowlist_count > 0 and ir_fetched < allowlist_count:
+            return True
         return False
-    ir = dict(payload.get("ir_refetch") or {})
-    allowlist_count = int(ir.get("allowlist_count") or 0)
-    ir_fetched = int(ir.get("fetched") or 0)
     if fetched <= 0:
         return True
     if note in _REGIONAL_GAP_FILL_BODY_NOTES:
@@ -1890,6 +1907,7 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
     ``body_refetch`` with a successful regional note. Re-run ``refetch_ir_allowlist_filing_bodies``
     on ingest-improvement batching without rememo spray. Finding family
     ``5bc8b3ea9d39a874`` (IR allowlist source probe failed).
+    Finding family ``b84f1eda168f0c16`` (IR allowlist sources unreachable).
     """
     if getattr(install_gap_fill_ir_allowlist_filing_bodies_refresh_hook, "_installed", False):
         return
@@ -1947,9 +1965,9 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
 
         payload = dict(payload)
         payload["ir_allowlist_body_refresh"] = ir_refresh
+        payload["ir_refetch"] = ir_refresh
         if int((ir_refresh or {}).get("fetched") or 0) > 0:
             payload["body_refetch"] = ir_refresh
-            payload["ir_refetch"] = ir_refresh
         payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
 
         map_path = sources_dir / "gap_fill_source_map.json"
@@ -1962,10 +1980,10 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
             else:
                 source_map = dict(source_map)
             source_map["ir_allowlist_body_refresh"] = ir_refresh
+            source_map["ir_refetch"] = ir_refresh
             source_map["inventory"] = payload["inventory"]
             if int((ir_refresh or {}).get("fetched") or 0) > 0:
                 source_map["body_refetch"] = ir_refresh
-                source_map["ir_refetch"] = ir_refresh
             instructions = str(source_map.get("instructions") or "")
             if "ir_allowlist_body_refresh" not in instructions:
                 source_map["instructions"] = (

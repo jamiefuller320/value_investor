@@ -921,6 +921,86 @@ def test_gap_fill_retry_ir_allowlist_body_refresh_after_regional_ladder() -> Non
     )
 
 
+def test_gap_fill_retry_ir_allowlist_when_partial_unreachable_urls() -> None:
+    """eng-20261228-05 / b84f1eda168f0c16: partial IR pass must still schedule gap-closure retry."""
+    from value_investor.research.overlay_refresh import _gap_fill_retry_ir_allowlist_body_refresh
+
+    partial = {
+        "body_refetch": {
+            "fetched": 1,
+            "note": "refetch_ir_allowlist_filing_bodies",
+            "allowlist_count": 5,
+        },
+        "ir_refetch": {"fetched": 1, "allowlist_count": 5},
+    }
+    assert _gap_fill_retry_ir_allowlist_body_refresh(partial)
+    complete = {
+        "body_refetch": {
+            "fetched": 5,
+            "note": "refetch_ir_allowlist_filing_bodies",
+        },
+        "ir_refetch": {"fetched": 5, "allowlist_count": 5},
+    }
+    assert not _gap_fill_retry_ir_allowlist_body_refresh(complete)
+
+
+@patch("value_investor.research.filings.reconcile_filings_index_body_flags")
+@patch("value_investor.research.filings.refetch_ir_allowlist_filing_bodies")
+def test_gap_fill_prepare_retries_ir_allowlist_after_partial_first_pass(
+    mock_ir_filings: object,
+    mock_reconcile: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261228-05: gap-closure re-fetches when prepare left unreachable hunter URLs."""
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_ir_allowlist_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
+    importlib.reload(gap_fill_sources)
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
+
+    mock_reconcile.return_value = {"reconciled": 1}  # type: ignore[attr-defined]
+    mock_ir_filings.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 3,
+        "note": "refetch_ir_allowlist_filing_bodies",
+    }
+
+    patches = _stub_gap_fill_refetches() + (
+        patch(
+            "value_investor.research.gap_fill_sources.fetch_filings_ir_allowlist",
+            return_value=[{"url": f"https://example.com/ir/{i}.pdf"} for i in range(4)],
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_ir_allowlist_filing_bodies",
+            return_value={
+                "fetched": 1,
+                "note": "refetch_ir_allowlist_filing_bodies",
+                "allowlist_count": 4,
+            },
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="ITV.L",
+            company_name="ITV plc",
+            sources_dir=tmp_path,
+            open_questions=["IR allowlist statutory PDFs"],
+            market="ftse350",
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    mock_ir_filings.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["ir_refetch"]["fetched"] == 2
+    assert pack["ir_refetch"]["allowlist_count"] == 4
+    assert pack["ir_allowlist_body_refresh"]["mandatory"] is True
+
+
 @patch("value_investor.research.filings.reconcile_filings_index_body_flags")
 @patch("value_investor.research.filings.refetch_ir_allowlist_filing_bodies")
 @patch("value_investor.research.filings.refetch_uk_primary_filing_bodies")
