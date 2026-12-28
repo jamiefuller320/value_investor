@@ -95,7 +95,9 @@ def test_resolve_active_cohort_treats_primary_pending_fill_as_signal_day(tmp_pat
             }
         ],
     )
-    (tmp_path / "decision_input_inventory.json").write_text(json.dumps({"rows": []}), encoding="utf-8")
+    (tmp_path / "decision_input_inventory.json").write_text(
+        json.dumps({"rows": []}), encoding="utf-8"
+    )
     (tmp_path / "library_decision_input_inventory.json").write_text(
         json.dumps({"rows": []}), encoding="utf-8"
     )

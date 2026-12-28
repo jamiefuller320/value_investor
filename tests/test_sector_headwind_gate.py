@@ -800,7 +800,10 @@ def _rows(
             "sector": sector,
             "signal": "buy" if index == 0 else "hold",
         }
-        for field, value in (("earnings_growth", earnings_growth), ("revenue_growth", revenue_growth)):
+        for field, value in (
+            ("earnings_growth", earnings_growth),
+            ("revenue_growth", revenue_growth),
+        ):
             if isinstance(value, list):
                 row[field] = value[index]
             elif value is not None:
