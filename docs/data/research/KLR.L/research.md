@@ -1,6 +1,6 @@
 # Keller Group plc (KLR.L) — Research memo
 
-_Version 49 · Updated 2026-12-25T01:31:12.814057+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2026-12-28T19:26:32.098577+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Empty 25 December news batch; the 12 November record-year trading statement and stable buy screen still modestly confirm the screen, while cyclical exposure and an unknown full-year results date cap conviction.
+Rationale: Empty 28 December news and filings pull; the 12 November record-year trading statement and five-week stable buy screen still modestly confirm the screen, while cyclical risk and an unknown FY results date cap conviction.
 RiskTags: cyclical, competitive, liquidity, leverage, pension, regulatory, governance, key_person, litigation, accounting
 
 ## Weekly updates
@@ -246,3 +246,8 @@ Buy screen remains four weeks and stable with neutral timing; full-year results 
 No trading update or full-year results since the 12 November statement; the 25 December filings pull still shows no RNS after the 14 December board-changes notice.  
 The news batch since the 24 December refresh is empty—no material new disclosure.  
 Buy screen remains four weeks and stable with neutral timing; full-year results date is not in the files.
+
+### 2026-12-28T19:26:32.098577+00:00
+No trading update or full-year results since the 12 November statement; the 28 December filings pull still shows no RNS after the 14 December board-changes notice.  
+The news batch since the 25 December refresh is empty—no material new disclosure.  
+Buy screen is five weeks and stable with neutral timing; full-year results date is not in the files.

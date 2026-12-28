@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 66 · Updated 2026-12-24T23:16:36.516331+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-28T19:27:44.388965+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.75
 Call63: underperform
-Rationale: New dividend–FCF press adds colour only; the filed below-Street 2027 outlook and patent-cliff or litigation risks still weaken the screen buy case.
+Rationale: HitGen and bullish FCF-yield press add colour only; the 15 Dec filed below-Street 2027 outlook and patent-cliff or litigation risks still weaken the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -324,3 +324,8 @@ No new SEC filings since the 15 Dec 2026 8-K; below-Street 2027 outlook, dividen
 The 24 Dec evening batch adds press that Pfizer’s dividends took about 89% of free cash flow over the twelve months to June 2026, plus generic high-yield and patent-cliff dividend commentary; most other items are options quote pages.  
 No new SEC filings since the 15 Dec 2026 8-K.  
 Below-Street 2027 outlook, dividend–FCF strain and Japan/Canada LNP litigation are unchanged in the file set.
+
+### 2026-12-28T19:27:44.388965+00:00
+The 28 Dec batch adds press on a HitGen molecular-glue collaboration and mixed FCF or valuation commentary; not corroborated in new SEC filings.  
+Most other items are options quote pages, generic dividend portfolios, or sector-only pieces (J&J, Merck, Moderna).  
+No new SEC filings since the 15 Dec 2026 8-K; below-Street 2027 outlook and Japan/Canada LNP litigation are unchanged.

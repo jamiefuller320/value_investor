@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 54 · Updated 2026-12-25T03:28:37.867833+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-28T19:20:14.192389+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
+Confidence: 0.65
 Call63: outperform
-Rationale: Empty 03:28 UTC news since 01:20; annual-only filings unchanged—Strong Buy and accumulate timing hold; H1 trading and distributions still unverified from primary sources.
+Rationale: Strong Buy screen holds with 13 models; annual-only filings unchanged. Unindexed press on solar-panel rules nudges regulatory risk; FCF gap and H1 trading still unverified from RNS.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -270,4 +270,9 @@ No filing-verified change to trading, completions or distributions.
 ### 2026-12-25T03:28:37.867833+00:00
 Since the 01:20 refresh, the 03:28 news batch is empty and the filings reconcile remains annual-only (no interim or trading-update RNS).  
 Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-28T19:20:14.192389+00:00
+Since the 25 Dec refresh, unindexed press (26 Dec) quotes the CEO on Labour solar-panel rules and new-build viability—no indexed RNS bodies.  
+28 Dec filings reconcile is still annual-only; Strong Buy holds (13 models), ~0.38× statutory FCF cover and ~10% below the 200-day MA unchanged.  
 No filing-verified change to trading, completions or distributions.

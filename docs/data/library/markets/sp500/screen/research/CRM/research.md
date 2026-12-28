@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 87 · Updated 2026-12-25T18:52:27.669966+00:00 · Mode: structured_verdict_update_
+_Version 88 · Updated 2026-12-28T18:40:26.134095+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: underperform
-Rationale: FY26 FCF still supports the screen, but soft cRPO/Q4 guidance, 10-Q leverage and December coverage on budget stress weaken the Strong Buy overlay; no new filings.
+Rationale: FY26 FCF still fits the screen, but soft cRPO/Q4 guidance, 10-Q leverage and unconfirmed M&A/AI-budget commentary weaken the Strong Buy overlay; no new filings since the 3 Dec 10-Q.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -431,3 +431,8 @@ Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze themes are unchanged
 25 Dec Yahoo and Simply Wall St add worst-December and sales-versus-share-drop commentary, debt-funded buybacks, softer forecast and CIO budget caution, against a syndicated Guggenheim bull case—not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze themes are unchanged.
+
+### 2026-12-28T18:40:26.134095+00:00
+26–28 Dec headlines add ~40% drawdown bull/bear valuation debate, gains-without-re-rating framing (~13× earnings), and coverage of reported ~$1.6bn Noma Security talks; options and sector AI-seat pieces dominate the rest.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged.

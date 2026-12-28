@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 76 · Updated 2026-12-25T19:03:41.428275+00:00 · Mode: structured_verdict_update_
+_Version 77 · Updated 2026-12-28T18:47:41.544184+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: The buy screen persists, but filings still stop at 10 November guidance and dual FCF/dividend definitions are unresolved, so research neither confirms nor materially weakens the case.
+Rationale: The buy screen persists at 19 weeks, but filings still stop at 10 November guidance and dual FCF/dividend definitions are unresolved, so research neither confirms nor materially weakens the case.
 RiskTags: cyclical, competitive, accounting, key_person, regulatory
 
 ## Weekly updates
@@ -378,3 +378,8 @@ Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing
 No material change since the 02:45 refresh: the 19:02 news batch has no company-specific articles (`articles` empty).
 No new 4imprint RNS since the 10 November trading update (22 December BlackRock TR-1 already captured).
 Quantitative **buy** unchanged (7 models, 18 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-28T18:47:41.544184+00:00
+No company-specific articles in the 28 December news batch since the 25 December refresh (`articles` empty).  
+No new 4imprint RNS since the 10 November trading update (22 December BlackRock TR-1 already captured).  
+Quantitative **buy** unchanged (7 models, **19** weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).

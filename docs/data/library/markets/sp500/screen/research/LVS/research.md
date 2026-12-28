@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 43 · Updated 2026-12-25T19:17:16.363005+00:00 · Mode: structured_verdict_update_
+_Version 44 · Updated 2026-12-28T18:58:34.103536+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: outperform
-Rationale: 25 Dec Yahoo cites drawdown, 20% dividend lift and unconfirmed Singapore aberration—not in filings; strong_buy and ~$2.4bn TTM FCF unchanged; July extracts still confirm accumulate, not full strong_buy.
+Rationale: No new filings since 25 Dec; headlines are China macro and fund-flow commentary only; strong_buy and ~$2.4bn TTM FCF unchanged—Q3 10-Q themes still support accumulate, not full strong_buy.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -216,3 +216,8 @@ No material change.
 25 Dec batch: Yahoo cites ~44% share decline, a planned 20% dividend lift and CEO commentary on Singapore as aberrational—not corroborated in supplied filings.  
 Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
 No material change to July filing-backed hold, capex or leverage since the 03:01 UTC refresh.
+
+### 2026-12-28T18:58:34.103536+00:00
+28 Dec batch: Yahoo groups LVS with China-exposed names amid macro stress; GuruFocus posts Poplar Forest Cornerstone fund holding history—neither is in supplied filings.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change to filing-backed hold, capex or leverage since the 25 Dec refresh.

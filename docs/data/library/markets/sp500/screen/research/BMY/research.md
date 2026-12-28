@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 25 · Updated 2026-12-25T18:47:32.113686+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2026-12-28T18:35:21.080824+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.62
 Call63: inline
-Rationale: Future Opdivo competition from a rival melanoma filing is incremental; milvexian miss and LOE/IRA risks still weaken full alignment with the screen’s strong buy.
+Rationale: Holiday-week press is mostly options and peer IRA/cliff noise; milvexian miss and Eliquis LOE/IRA risks still weaken full alignment with the screen's strong buy.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -115,3 +115,8 @@ No new issuer SEC filings in supplied sources; FY2025 operating and free cash fl
 Since 02:26 UTC, one 25 Dec Yahoo item reports FDA priority review for Merck/Moderna’s adjuvant melanoma vaccine, which press says could compete with Opdivo if approved by June 2027.
 Milvexian LIBREXIA Stroke miss and Eliquis patent-cliff overhang are unchanged.
 No new issuer SEC filings in supplied sources; FY2025 operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-28T18:35:21.080824+00:00
+Since 25 Dec, the 28 Dec batch is mostly BMY options pages plus peer pieces on IRA pricing and patent cliffs (AbbVie, Pfizer, Merck); no fresh Bristol-Myers corporate items beyond the 25 Dec Opdivo-competition headline.
+Milvexian LIBREXIA Stroke miss and Eliquis patent-cliff/IRA overhang are unchanged.
+28 Dec source ingest shows no new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.

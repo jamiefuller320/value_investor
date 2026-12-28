@@ -1,6 +1,6 @@
 # CF Industries Holdings, Inc. (CF) — Research memo
 
-_Version 26 · Updated 2026-12-25T18:51:26.670072+00:00 · Mode: structured_verdict_update_
+_Version 27 · Updated 2026-12-28T18:39:00.201820+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Filings are unchanged and the 25 Dec batch is tokenised-stock and options noise—research stays neutral versus the strong-buy screen.
+Rationale: Filings are unchanged and the 28 Dec batch is Farm Bill sector commentary plus options and tokenised-stock noise—research stays neutral versus the strong-buy screen.
 RiskTags: cyclical, regulatory, litigation, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -138,4 +138,9 @@ No material change.
 ### 2026-12-25T18:51:26.670072+00:00
 On-disk SEC filings are unchanged since the 02:32 UTC refresh; the Q3 2026 10-Q, Faustina acquisition and 7 Dec chief accounting officer 8-K remain the latest anchors.  
 The 18:51 UTC news batch adds only a Coinbase tokenised-stock page and Yahoo options charts; no new issuer disclosures.  
+No material change.
+
+### 2026-12-28T18:39:00.201820+00:00
+On-disk SEC filings are unchanged since 25 Dec; the Q3 2026 10-Q, Faustina acquisition and 7 Dec chief accounting officer 8-K remain the latest anchors.  
+The 28 Dec news batch adds a Farm Bill agriculture-ETF sector piece, options listings and a tokenised-stock page; no new issuer disclosures.  
 No material change.

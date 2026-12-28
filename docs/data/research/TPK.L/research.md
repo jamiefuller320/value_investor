@@ -1,6 +1,6 @@
 # Travis Perkins plc (TPK.L) — Research memo
 
-_Version 10 · Updated 2026-12-25T19:39:57.444115+00:00 · Mode: structured_verdict_update_
+_Version 11 · Updated 2026-12-28T19:19:36.990166+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: Five-week buy screen and accumulate timing fit cheapness/risk, but with no trading RNS since Q3 research stays neutral on near-term Merchanting upside.
+Rationale: Six-week buy and accumulate timing fit cheapness/risk, but no trading RNS since Oct Q3 and an empty 28 Dec batch keep research neutral on Merchanting upside.
 RiskTags: cyclical, competitive, accounting, leverage, pension, governance
 
 ## Weekly updates
@@ -59,3 +59,8 @@ No change to post–Q3 volumes, Benelux divestment, or filing-backed cyclical, l
 No RNS since the 4 Dec 2026 directorate changes; the 25 Dec batch is two third-party Kalkine pieces (Benelux exit/board refresh; subdued UK construction) only.  
 Buy screen still **buy** (cheapness/risk, ~5 weeks stable); timing overlay **accumulate** with favourable entry per snapshot.  
 Filing re-fetch on 25 Dec adds no new disclosures; post–Q3 trading, Benelux exit and balance-sheet risks unchanged.
+
+### 2026-12-28T19:19:36.990166+00:00
+28 Dec news batch is empty; no RNS since the 4 Dec 2026 directorate changes.  
+Buy screen still **buy** (~6 weeks stable); timing overlay **accumulate** with favourable entry per snapshot.  
+Filing re-fetch on 28 Dec adds no new disclosures; post–Q3 trading and balance-sheet risks unchanged.

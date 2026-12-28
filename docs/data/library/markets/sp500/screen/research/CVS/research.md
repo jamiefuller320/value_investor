@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 71 · Updated 2026-12-25T18:55:31.821407+00:00 · Mode: structured_verdict_update_
+_Version 72 · Updated 2026-12-28T18:42:28.813271+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Q3 filing cash still supports value, but undisclosed split economics and peer insurer favouritism leave research only partly aligned with the strong-buy screen.
+Rationale: Q3 filing cash still supports value, but undisclosed split economics and profit-trust commentary leave research only partly aligned with the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -354,3 +354,8 @@ No material change to the accumulate overlay versus the 00:35 refresh.
 Since 02:37 UTC the supplied news batch is empty; no new CVS headlines in the pack.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 02:37 refresh.
+
+### 2026-12-28T18:42:28.813271+00:00
+Since 25 Dec, headlines add yfinance low-multiple versus peer commentary, a Cardinal Health CVS supply renewal through 2032 mention, and retiree dividend comparisons (news only, not filings).  
+UnitedHealth and Moderna pieces are peer-only; retail–insurance split economics remain undisclosed in filings.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q.

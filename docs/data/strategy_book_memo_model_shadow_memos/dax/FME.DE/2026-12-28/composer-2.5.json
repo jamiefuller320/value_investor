@@ -1,0 +1,20 @@
+{
+  "finished_at": "2026-12-28T19:35:00.625237+00:00",
+  "influences_live": false,
+  "inputs": {
+    "basis": "committed_head",
+    "files": 109,
+    "filing_bodies": 50,
+    "git_commit": "d64668701f7bd379ce621d579098939c0d87a8fd",
+    "sha256": "c9d06b45c17d8088d77ec842563d9fc1f4ab45f9b837f9d05cabdb05cc28fe74"
+  },
+  "market": "dax",
+  "model": "composer-2.5",
+  "rationale": "Indexed filings are Future Metals NL (losses, negative operating cash flow, no dividends), not Fresenius; Yahoo TTM FCF/yield for FME.DE cannot be filing-validated, so the strong-buy screen is weakened not confirmed.",
+  "raw_sha256": "8009b3b20c298bfbc7c4e31cfae5758522dbb280afd334f7eac1a6799c2ce843",
+  "raw_text": "## RESEARCH VERDICT\n\nVerdict: caution  \nRisk: high  \nConfidence: 0.38  \nCall63: underperform  \nRationale: Indexed filings are Future Metals NL (losses, negative operating cash flow, no dividends), not Fresenius; Yahoo TTM FCF/yield for FME.DE cannot be filing-validated, so the strong-buy screen is weakened not confirmed.  \nRiskTags: liquidity, regulatory, other  \n\n## SHADOW EVIDENCE\n\nEVIDENCE\n- [filings/bodies/cda4eabbd389c022.txt] \"No dividends were paid or declared by the Company during the year and up to the date of this report.\" \u2014 No dividend support in the FY2025 annual body tied to this ticker index.\n- [filings/bodies/cda4eabbd389c022.txt] \"The loss for the Group after providing for income tax amounted to $2,437,738 (30 June 2024: $3,940,051).\" \u2014 Reporting-period profitability contradicts a quality/dividend-style strong-buy read.\n- [filings/bodies/cda4eabbd389c022.txt] \"Net cash used in operating activities  6  (2,013,782)  (3,391,770)\" \u2014 Filing-derived cash generation is negative vs Yahoo TTM free cash flow on the screen (Yahoo; not filing-aligned).\n- [filings/bodies/7f0a3da4e40cb0bf.txt] \"These conditions indicate the existence of a material uncertainty that may cast significant doubt about the Group\u2019s ability to continue as a going concern\" \u2014 Interim HY2025 flags funding/going-concern tension.\n- [filings/bodies/74e6eca90d28c54e.txt] \"a placement and planned rights issue raising up to A$4.2 million before costs (\\\" Capital Raising \\\").\" \u2014 Dilutive capital raises underpin liquidity rather than self-funded cash returns.\n- [filings/bodies/36085df2c9cdd22c.txt] \"the low levels of liquidity and trading volumes in FME's Shares on AIM\" \u2014 UK listing liquidity risk; AIM cancellation announced for Nov 2025.\n\n**Reconciliation note (screen vs filings):** `screening_snapshot.json` and `financials_annual.json` (Yahoo fallback) imply Fresenius-scale revenue, TTM FCF about \u20ac1.78bn, and paid dividends (2025 cash dividends in Yahoo cash-flow). `ch_annual_year_in_numbers.json` has `year_count: 0`, so no filing-extracted Fresenius annuals. All bodies under `filings/bodies/` are **Future Metals NL** (ASX/AIM: FME), not Fresenius Medical Care AG. The snapshot shows `signal: strong_buy` with `data_quality_score: 0.0`, `models_passed: 0`, and `adjusted_signal: null` \u2014 no post-overlay downgrade to explain beyond this entity mismatch.",
+  "role": "incumbent",
+  "session": "2026-12-28",
+  "ticker": "FME.DE",
+  "verdict": "caution"
+}

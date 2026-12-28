@@ -1,0 +1,20 @@
+{
+  "finished_at": "2026-12-28T19:35:51.686992+00:00",
+  "influences_live": false,
+  "inputs": {
+    "basis": "committed_head",
+    "files": 109,
+    "filing_bodies": 50,
+    "git_commit": "d64668701f7bd379ce621d579098939c0d87a8fd",
+    "sha256": "c9d06b45c17d8088d77ec842563d9fc1f4ab45f9b837f9d05cabdb05cc28fe74"
+  },
+  "market": "dax",
+  "model": "grok-4.6",
+  "rationale": "Research weakens the strong buy: retrieved FY25 filings are Future Metals NL, not Fresenius Medical Care, with a A$2.4m loss, nil dividend and negative operating cash versus the screen\u2019s dividend family and 14.7% FCF yield.",
+  "raw_sha256": "0035e1097af83bb9f2767aa7940c05bb69b67603d0f7f86957e77708ccb971cf",
+  "raw_text": "I have enough to reconcile the screen with the filing bodies: the pack is a ticker mismatch, so the overlay will treat that as the main tension rather than treating Yahoo TTM as filing-aligned.\n\nRESEARCH VERDICT\n\nVerdict: pass\nRisk: high\nConfidence: 0.48\nCall63: underperform\nRationale: Research weakens the strong buy: retrieved FY25 filings are Future Metals NL, not Fresenius Medical Care, with a A$2.4m loss, nil dividend and negative operating cash versus the screen\u2019s dividend family and 14.7% FCF yield.\nRiskTags: regulatory, cyclical, liquidity, other\n\nEVIDENCE\n- [filings/bodies/cda4eabbd389c022.txt] \"Future Metals NL is a no liability Company incorporated and domiciled in Australia.\" \u2014 Primary FY25 annual is Future Metals NL (ASX/AIM: FME), not the DAX-screened Fresenius Medical Care AG; filing identity cannot underwrite FME.DE.\n- [filings/bodies/cda4eabbd389c022.txt] \"No dividends were paid or declared by the Company during the year and up to the date of this report.\" \u2014 Dividend-family pass (July snapshot: Yield 3.5%, Dividend Growth) has filing cover of 0\u00d7 for the year ended 30 June 2025; tension vs the screen is explicit.\n- [filings/bodies/cda4eabbd389c022.txt] \"The loss for the Group after providing for income tax amounted to $2,437,738 (30 June 2024: $3,940,051).\" \u2014 FY25 filing earnings are a loss, contradicting GARP/earnings-growth support; Yahoo FY2025 fallback for the DAX name (EPS 3.36 vs 1.83) also diverges from the July snapshot\u2019s growth of \u221217.1%.\n- [filings/bodies/cda4eabbd389c022.txt] \"Net cash used in operating activities  6  (2,013,782)  (3,391,770)\" \u2014 Filing FCF for FY25 is negative (operating outflow A$2.0m; investing nil), versus July screen FCF 1,672,323,840 and FCF yield 14.7%; Yahoo FY2025 FCF 1,765,630,000 and TTM FCF 1,784,743,000 are fallback only and are not filing-aligned.\n- [filings/bodies/eb8dd61ab38effc0.txt] \"Mining exploration entity or oil and gas exploration entity\" \u2014 Latest FY cash-flow body is an ASX Appendix 5B explorer report (nil customer receipts; dividends paid nil), not a dialysis operator; screen cheapness/FCF-yield models are not reconcilable to this issuer.\n- [filings/bodies/3805b8205652274c.txt] \"launch of a 1-for-3 pro-rata non-renounceable entitlement offer at a price of A$0.011 per share\" \u2014 FY25 cash was restored by equity issuance (annual: proceeds from issue of shares 3,924,015), not free cash flow; liquidity/dilution risk sits with the retrieved filer.\n- [filings/bodies/36085df2c9cdd22c.txt] \"the low levels of liquidity and trading volumes in FME's Shares on AIM\" \u2014 AIM cancellation (effective 5 November 2025 per the same notice) is a liquidity event for Future Metals, not evidence for the DAX strong-buy case.\n- [filings/bodies/6d7fbfc17a02ec5e.txt] \"NOTICE OF CANCELLATION OF ADMISSION TO TRADING ON AIM\" \u2014 UK listing of the retrieved FME name was cancelled; no Fresenius Medical Care AG annual or interim body is in this pack, so the July snapshot\u2019s adjusted_signal of strong_buy (equal to raw) remains untested by issuer filings, and the September snapshot\u2019s empty metrics (data_quality 0, FCF null) leave overlay tensions open.",
+  "role": "challenger",
+  "session": "2026-12-28",
+  "ticker": "FME.DE",
+  "verdict": "pass"
+}
