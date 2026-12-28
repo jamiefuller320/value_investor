@@ -1314,7 +1314,8 @@ def _execute_ingest_improvement_pass(
     pass_errors: list[str] = []
     slot_started = time.monotonic()
     try:
-        bootstrap_buy_tier_research(
+        _invoke_with_transient_fetch_retry(
+            bootstrap_buy_tier_research,
             reports,
             output_dir=output_dir,
             market=market,
