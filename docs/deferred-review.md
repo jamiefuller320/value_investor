@@ -1,6 +1,6 @@
 # Queued & later ideas — periodic review
 
-Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-27T17:50:17+00:00`).
+Auto-generated from [`docs/deferred-ideas.json`](deferred-ideas.json) (updated `2026-12-27T21:51:37+00:00`).
 
 Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 → P2 → higher-priority work) and scratch fragments with `ftse-defer fragment …` (see `AGENTS.md` and [`docs/ops/priority-queue-wording.md`](ops/priority-queue-wording.md)). `drop` is for rejected / indefinite no only — not capacity wait. Do not hand-edit this markdown; edit the JSON store or use the CLI, then `ftse-defer render`.
 
@@ -481,6 +481,8 @@ Agents **queue** wanted-but-not-now ideas with `ftse-defer add …` (behind P1 �
 | L729 | **Weekend rerun should not confirm a thesis break** | GOOG sold 24 Nov 2026 after two Communication Services headwind dates, 20 and 21 Nov. The 21 Nov date was a Saturday rerun of the same 19 Nov screen. Sector was sound again by 25 Nov. Price breadth in a 7-name set, while GOOG stayed buy and accumulate. At the next version review, consider requiring the second headwind to be a new session, not a weekend copy of the same screen. | Strategy book version review after 48 mature episodes _(machine-checked)_ |
 | L733 | **Strategy book idle cash in a market tracker (twin)** | The slot-count lab showed that idle cash is what sinks wider books under NAV/N sizing (24% cash at 60 slots, 39% at 100), and even the 20-slot book averages about 10% cash. A twin that holds idle cash in a broad tracker (and sells it to fund fills) would test whether a wider, less order-dependent book can match the 20-slot return. Twin only, fair-cost scored, never an edit to the running book. | At the first strategy-book version review (docs/data/strategy_book_version_reviews.json completed_count >= 1, Phase 2 thickness gate). Twin: slots20_tracker vs dyn5_25_tracker with marked-to-market drawdown. Sizing-lab trigger already met 2026-12-01. _(machine-checked)_ |
 | L762 | **Cash-limited twin with ongoing monthly deposits** | Twin of the cash-limited FTL sibling pair that keeps crediting monthly deposits indefinitely instead of the self-funding ramp stop, to measure perpetual DCA cash drag vs the pseudo-deposit ramp. | 2027-02-15 strategy book version review revisit (version-review-1 brief follow-up). _(machine-checked)_ |
+| L767 | **Loss-avoidance data shadows (balance-sheet stress, revisions, short interest, volatility)** | Observe-only bench filters or gate-rejected-style shadows per stress/leverage/revision/short-interest family; seal one feature at a version review after PIT-safe stores exist. | Forward thickness gate is ready (48+ counted mature) and at least one PIT ingest source for balance-sheet or revision stress is committed for strategy-book scoring. _(machine-checked)_ |
+| L768 | **Exit challenger: position stop vs ratcheting floor** | Exit bench challenger (paired on same entries): fixed stop on unlaunched episodes only; exploratory exit-lab input, seal at version review. | strategy_book_exit_lab scores are committed and forward book has 48+ counted mature episodes for paired bench comparison. _(machine-checked)_ |
 
 ### Universe & data
 

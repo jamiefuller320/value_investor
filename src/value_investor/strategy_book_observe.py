@@ -3205,6 +3205,10 @@ def walk_book(
     episodes = [
         _episode_dict(position, name, scoring) for name in names for position in name.positions
     ]
+    if options.boards:
+        from value_investor.strategy_book_slot_ranking_bench import apply_bench_flags
+
+        apply_bench_flags(episodes)
     boards = (
         build_boards(
             episodes,
