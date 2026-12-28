@@ -17,6 +17,12 @@ from value_investor.epoch0_weekday_cron import (
 from value_investor.market_shard_admission import admit_market_to_learning
 
 
+@pytest.fixture(autouse=True)
+def _cron_import_state_tmp(tmp_path, monkeypatch):
+    path = tmp_path / "cron_job_import_state.json"
+    monkeypatch.setattr("value_investor.cron_job_org_state._STATE_PATH", path)
+
+
 def test_cron_keys_for_known_markets():
     assert cron_keys_for_market("asx200") == ["library-epoch0-weekday-asx"]
     assert cron_keys_for_market("euro_depth") == ["library-epoch0-weekday-euro"]
@@ -221,16 +227,11 @@ def test_ensure_without_update_existing_only_creates_missing(monkeypatch):
     assert [row["action"] for row in result["results"]] == ["present"]
 
 
-def test_euro_sync_patches_only_changed_jobs(monkeypatch, tmp_path):
+def test_euro_sync_patches_only_changed_jobs(monkeypatch):
     from value_investor import euro_ingest_cron_sync as module
     from value_investor.cron_job_org_state import write_import_state
 
-    state_path = tmp_path / "state.json"
     monkeypatch.setattr(module, "EURO_DISPATCH_TO_SPEC_KEY", module.EURO_DISPATCH_TO_SPEC_KEY)
-    monkeypatch.setattr(
-        "value_investor.cron_job_org_state._STATE_PATH",
-        state_path,
-    )
     evaluation = {"mode": "sprint"}
     desired = {name: (name == "morning") for name in module.EURO_DISPATCH_TO_SPEC_KEY}
     monkeypatch.setattr(module, "cron_enabled_for_dispatch", lambda _evaluation: desired)
