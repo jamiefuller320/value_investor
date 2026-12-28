@@ -567,6 +567,59 @@ def _gap_fill_ir_allowlist_refetch_counts(payload: dict[str, Any]) -> tuple[int,
     return int(ir.get("fetched") or 0), int(ir.get("allowlist_count") or 0)
 
 
+def _gap_fill_key_bodies_ready(period_coverage: dict[str, Any], filings_total: int) -> bool:
+    """Match ``buy_tier_flip_lag._key_bodies_ready`` for gap-closure retry decisions."""
+    if filings_total <= 0:
+        return False
+    annual = dict(period_coverage.get("annual") or {})
+    interim = dict(period_coverage.get("interim") or {})
+    annual_bodies = int(annual.get("with_body") or 0)
+    interim_total = int(interim.get("total") or 0)
+    interim_bodies = int(interim.get("with_body") or 0)
+    if annual_bodies < 1:
+        return False
+    if interim_total > 0 and interim_bodies < 1:
+        return False
+    return True
+
+
+def _gap_fill_filings_index_summary(filings_dir: Path) -> dict[str, Any]:
+    """Read ``filings_index.json`` summary for key-body checks (isolated gap-fill dirs)."""
+    index_path = filings_dir / "filings_index.json"
+    if not index_path.is_file():
+        return {}
+    try:
+        payload = read_json(index_path)
+    except (OSError, ValueError, TypeError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    return dict(payload.get("summary") or {})
+
+
+def _gap_fill_should_refetch_ir_allowlist_bodies(
+    payload: dict[str, Any],
+    *,
+    filings_dir: Path,
+    allowlist_count: int,
+) -> bool:
+    """True when mandatory IR allowlist URLs still need gap-closure body fetch.
+
+    Finding family ``b678c7c2443e9810`` (New buy-tier not yet usable): smi ``CFR.SW`` gap packs
+    built before Richemont IR builtins landed left ``ir_refetch`` empty and ``total`` 0; retry
+    until flip-lag key bodies (annual + interim when indexed) are present, not only when fetch
+    counts match a stale ``body_refetch`` note.
+    """
+    if allowlist_count <= 0:
+        return False
+    if _gap_fill_retry_ir_allowlist_body_refresh(payload):
+        return True
+    summary = _gap_fill_filings_index_summary(filings_dir)
+    total = int(summary.get("total") or 0)
+    period_coverage = dict(summary.get("period_coverage") or {})
+    return not _gap_fill_key_bodies_ready(period_coverage, total)
+
+
 def _gap_fill_retry_ir_allowlist_body_refresh(payload: dict[str, Any]) -> bool:
     """True when gap-closure should re-run mandatory IR allowlist refetch after regional hooks.
 
@@ -1908,6 +1961,8 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
     on ingest-improvement batching without rememo spray. Finding family
     ``5bc8b3ea9d39a874`` (IR allowlist source probe failed).
     Finding family ``b84f1eda168f0c16`` (IR allowlist sources unreachable).
+    Finding family ``b678c7c2443e9810`` (New buy-tier not yet usable): smi buy-tier names whose
+    packs pre-date IR allowlist builtins still need merge + refetch on gap-closure.
     """
     if getattr(install_gap_fill_ir_allowlist_filing_bodies_refresh_hook, "_installed", False):
         return
@@ -1925,12 +1980,19 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
         ir_rows = gap_fill_sources.fetch_filings_ir_allowlist(ticker)
         if not ir_rows:
             return payload
-        if not _gap_fill_retry_ir_allowlist_body_refresh(payload):
-            return payload
 
         sources_dir = Path(kwargs["sources_dir"])
         company_name = str(kwargs.get("company_name") or "")
         filings_dir = sources_dir / "filings"
+        allowlist_count = len(ir_rows)
+
+        gap_fill_sources.merge_ir_allowlist_filings(ticker, filings_dir)
+        if not _gap_fill_should_refetch_ir_allowlist_bodies(
+            payload,
+            filings_dir=filings_dir,
+            allowlist_count=allowlist_count,
+        ):
+            return payload
 
         ir_refresh: dict[str, Any] | None = None
         try:
@@ -1947,7 +2009,7 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
                 sources_dir=sources_dir,
             )
             ir_refresh["mandatory"] = True
-            ir_refresh["allowlist_count"] = len(ir_rows)
+            ir_refresh["allowlist_count"] = allowlist_count
             reconcile_filings_index_body_flags(
                 filings_dir,
                 company_name=company_name,
@@ -1960,7 +2022,7 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
                 "ticker": ticker,
                 "note": str(exc),
                 "mandatory": True,
-                "allowlist_count": len(ir_rows),
+                "allowlist_count": allowlist_count,
             }
 
         payload = dict(payload)

@@ -1748,3 +1748,114 @@ def test_gap_fill_ch_parse_quality_hook_enriches_after_overlay_wrap(tmp_path: Pa
     payload = {"ch_refetch": {"fetched": 1}, "instructions": "evidence_ladder"}
     enriched = enrich_gap_fill_ch_refetch_parse_quality(sources_dir, payload)
     assert enriched["ch_refetch"]["body_parse_quality"][0]["parse_quality"] == "ocr"
+
+
+def test_gap_fill_should_refetch_ir_when_key_bodies_missing_despite_complete_ir_counts(
+    tmp_path: Path,
+) -> None:
+    """eng-20261228-06 / b678c7c2443e9810: retry when flip-lag key bodies still absent."""
+    from value_investor.research.overlay_refresh import (
+        _gap_fill_retry_ir_allowlist_body_refresh,
+        _gap_fill_should_refetch_ir_allowlist_bodies,
+    )
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir(parents=True)
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "summary": {
+                    "total": 2,
+                    "with_body": 0,
+                    "period_coverage": {
+                        "annual": {"total": 1, "with_body": 0},
+                        "interim": {"total": 1, "with_body": 0},
+                    },
+                },
+                "filings": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    payload = {
+        "body_refetch": {
+            "fetched": 3,
+            "note": "refetch_ir_allowlist_filing_bodies",
+            "allowlist_count": 3,
+        },
+        "ir_refetch": {"fetched": 3, "allowlist_count": 3},
+    }
+    assert not _gap_fill_retry_ir_allowlist_body_refresh(payload)
+    assert _gap_fill_should_refetch_ir_allowlist_bodies(
+        payload,
+        filings_dir=filings_dir,
+        allowlist_count=3,
+    )
+
+
+@patch("value_investor.research.filings.reconcile_filings_index_body_flags")
+@patch("value_investor.research.filings.refetch_ir_allowlist_filing_bodies")
+def test_gap_fill_smi_prepare_merges_ir_allowlist_after_stale_empty_pack(
+    mock_ir_filings: object,
+    mock_reconcile: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261228-06: CFR.SW-style stale gap_fill_source_map must still run IR closure refetch."""
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_ir_allowlist_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = False  # type: ignore[attr-defined]
+    importlib.reload(gap_fill_sources)
+    install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
+
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir(parents=True)
+    (filings_dir / "filings_index.json").write_text(
+        json.dumps({"summary": {"total": 0, "with_body": 0}, "filings": []}),
+        encoding="utf-8",
+    )
+
+    mock_reconcile.return_value = {"reconciled": 1}  # type: ignore[attr-defined]
+    mock_ir_filings.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 2,
+        "note": "refetch_ir_allowlist_filing_bodies",
+    }
+
+    ir_urls = [
+        "https://www.richemont.com/media/ud3bety3/richemont-fy26-annual-report.pdf",
+        "https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf",
+    ]
+    patches = _stub_gap_fill_refetches() + (
+        patch(
+            "value_investor.research.gap_fill_sources.fetch_filings_ir_allowlist",
+            return_value=[{"url": url} for url in ir_urls],
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.merge_ir_allowlist_filings",
+            side_effect=gap_fill_sources.merge_ir_allowlist_filings,
+        ),
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_ir_allowlist_filing_bodies",
+            return_value={"fetched": 0, "note": "refetch_ir_allowlist_filing_bodies"},
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="CFR.SW",
+            company_name="Compagnie Financière Richemont SA",
+            sources_dir=tmp_path,
+            open_questions=["Richemont statutory PDF bodies"],
+            market="smi",
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    mock_ir_filings.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["ir_allowlist_body_refresh"]["mandatory"] is True
+    assert pack["ir_allowlist_body_refresh"]["fetched"] == 2
+    assert pack["ir_refetch"]["allowlist_count"] == 2
