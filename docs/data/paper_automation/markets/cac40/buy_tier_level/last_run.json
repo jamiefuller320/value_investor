@@ -1,29 +1,61 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-27T07:42:22.841038+00:00",
+    "local_time": "2026-12-28T14:22:37.204459+00:00",
     "trading_day": true,
-    "after_settle": false,
-    "market_open_at": "2026-12-27T08:00:00+00:00",
-    "settle_at": "2026-12-27T09:15:00+00:00",
-    "can_act": false,
-    "reason": "before market open"
+    "after_settle": true,
+    "market_open_at": "2026-12-28T08:00:00+00:00",
+    "settle_at": "2026-12-28T09:15:00+00:00",
+    "can_act": true,
+    "reason": "ok"
   },
   "trades": [
     {
-      "id": "5726a417-1a06-4023-9039-778be0900025",
+      "id": "01c3c96e-00cd-4f10-b25d-55437aa688eb",
       "fund_id": "bd2d20c2-622c-4dc4-a60a-39a6d73c6b0e",
-      "acted_at": "2026-12-27T07:42:22.841038+00:00",
+      "acted_at": "2026-12-28T14:22:37.204459+00:00",
+      "ticker": "ORA.PA",
+      "side": "sell",
+      "sizing_mode": "shares",
+      "shares": 5.162058,
+      "price": 17.255,
+      "gross": 89.07,
+      "cost": 0.16,
+      "net_cash": 88.92,
+      "note": "Automated exit \u2014 left target set",
+      "name": "Orange S.A.",
+      "avg_cost_at_exit": 14.9068,
+      "position_closed": true
+    },
+    {
+      "id": "b79fc8d1-6e99-44f4-980c-3fcc2fdfabca",
+      "fund_id": "bd2d20c2-622c-4dc4-a60a-39a6d73c6b0e",
+      "acted_at": "2026-12-28T14:22:37.204459+00:00",
       "ticker": "DG.PA",
       "side": "buy",
       "sizing_mode": "cash",
-      "shares": 0.418136,
+      "shares": 0.290202,
       "price": 116.6,
-      "gross": 48.75,
-      "cost": 0.09,
-      "net_cash": -48.84,
+      "gross": 33.84,
+      "cost": 0.06,
+      "net_cash": -33.9,
       "note": "Automated buy",
       "name": "Vinci SA"
+    },
+    {
+      "id": "e32d9f40-ec57-41e0-88fb-a94f26f5ef16",
+      "fund_id": "bd2d20c2-622c-4dc4-a60a-39a6d73c6b0e",
+      "acted_at": "2026-12-28T14:22:37.204459+00:00",
+      "ticker": "SAN.PA",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 0.544867,
+      "price": 100.8,
+      "gross": 54.92,
+      "cost": 0.1,
+      "net_cash": -55.02,
+      "note": "Automated buy",
+      "name": "Sanofi"
     }
   ],
   "plan": {
@@ -39,7 +71,7 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1074.62,
+    "nav": 1074.31,
     "cash": -0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
@@ -52,7 +84,7 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 82.65,
+    "target_sleeve_value": 82.64,
     "targets": [
       {
         "ticker": "TTE.PA",
@@ -146,51 +178,28 @@
         "price": 68.08
       }
     ],
-    "anticipated_exits": [
-      {
-        "action": "sell",
-        "ticker": "ORA.PA",
-        "name": "Orange S.A.",
-        "reason": "No longer in the top conviction target set",
-        "shares": 5.162058,
-        "price": 17.255,
-        "value": 89.07
-      }
-    ],
+    "anticipated_exits": [],
     "anticipated_grace_holds": [],
     "anticipated_trims": [],
-    "anticipated_buys": [
+    "anticipated_buys": [],
+    "anticipated_holds": [
       {
-        "action": "buy",
+        "action": "hold",
         "ticker": "DG.PA",
         "name": "Vinci SA",
-        "reason": "Top-up to equal weight",
-        "value": 33.9,
-        "price": 116.6,
-        "target_value": 82.65,
+        "reason": "Already near equal-weight target",
+        "value": 82.59,
+        "target_value": 82.64,
         "conviction_score": 0.7848,
         "signal": "strong_buy"
       },
-      {
-        "action": "buy",
-        "ticker": "SAN.PA",
-        "name": "Sanofi",
-        "reason": "New sleeve",
-        "value": 55.02,
-        "price": 100.8,
-        "target_value": 82.65,
-        "conviction_score": 0.6633,
-        "signal": "buy"
-      }
-    ],
-    "anticipated_holds": [
       {
         "action": "hold",
         "ticker": "URW.PA",
         "name": "Unibail-Rodamco-Westfield SE",
         "reason": "Already near equal-weight target",
         "value": 82.97,
-        "target_value": 82.65,
+        "target_value": 82.64,
         "conviction_score": 0.7372000000000001,
         "signal": "buy"
       },
@@ -200,25 +209,35 @@
         "name": "Eiffage SA",
         "reason": "Already near equal-weight target",
         "value": 83.24,
-        "target_value": 82.65,
+        "target_value": 82.64,
         "conviction_score": 0.7285,
         "signal": "strong_buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "PUB.PA",
+        "name": "Publicis Groupe S.A.",
+        "reason": "Already near equal-weight target",
+        "value": 81.81,
+        "target_value": 82.64,
+        "conviction_score": 0.5004000000000001,
+        "signal": "buy"
       }
     ],
     "skipped": [
       {
-        "ticker": "PUB.PA",
-        "name": "Publicis Groupe S.A.",
+        "ticker": "SAN.PA",
+        "name": "Sanofi",
         "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 82.65,
-        "conviction_score": 0.5004000000000001,
+        "target_value": 82.64,
+        "conviction_score": 0.6633,
         "signal": "buy"
       },
       {
         "ticker": "CA.PA",
         "name": "Carrefour SA",
         "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 82.65,
+        "target_value": 82.64,
         "conviction_score": 0.44301999999999997,
         "signal": "strong_buy"
       },
@@ -226,7 +245,7 @@
         "ticker": "RI.PA",
         "name": "Pernod Ricard SA",
         "reason": "Insufficient cash after higher-conviction fills",
-        "target_value": 82.65,
+        "target_value": 82.64,
         "conviction_score": 0.315605,
         "signal": "buy"
       }
@@ -240,7 +259,7 @@
         "reason": "timing_signal=wait \u2014 skipped until timing improves"
       }
     ],
-    "summary": "Next rebalance would target 13 equal-weight sleeve(s); sell 1 name(s) that left the set; deploy cash into 2 buy(s); leave 2 near-target holding(s)."
+    "summary": "Next rebalance would target 13 equal-weight sleeve(s); leave 4 near-target holding(s)."
   },
   "alerts": [
     {
@@ -253,17 +272,6 @@
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
-    },
-    {
-      "ticker": "ORA.PA",
-      "name": "Orange S.A.",
-      "source": "paper",
-      "severity": "watch",
-      "message": "Technical timing is wait \u2014 avoid adding size",
-      "mark": 17.255,
-      "stop_loss": null,
-      "take_profit": null,
-      "timing_signal": "wait"
     },
     {
       "ticker": "URW.PA",
@@ -385,6 +393,17 @@
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
+    },
+    {
+      "ticker": "SAN.PA",
+      "name": "Sanofi",
+      "source": "paper",
+      "severity": "info",
+      "message": "No stop/target breach; continue monitoring",
+      "mark": 100.8,
+      "stop_loss": null,
+      "take_profit": null,
+      "timing_signal": "neutral"
     }
   ],
   "fund": {
@@ -412,17 +431,6 @@
         "avg_cost": 78.8933,
         "name": "TotalEnergies SE",
         "sector": "Energy",
-        "currency": "EUR",
-        "stop_loss": null,
-        "take_profit": null,
-        "opened_at": "2026-09-22T08:44:54.828384+01:00"
-      },
-      "ORA.PA": {
-        "ticker": "ORA.PA",
-        "shares": 5.162058,
-        "avg_cost": 14.9068,
-        "name": "Orange S.A.",
-        "sector": "Communication Services",
         "currency": "EUR",
         "stop_loss": null,
         "take_profit": null,
@@ -540,7 +548,7 @@
       },
       "DG.PA": {
         "ticker": "DG.PA",
-        "shares": 0.418136,
+        "shares": 0.708338,
         "avg_cost": 116.6,
         "name": "Vinci SA",
         "sector": "Industrials",
@@ -548,6 +556,17 @@
         "stop_loss": null,
         "take_profit": null,
         "opened_at": "2026-12-27T07:42:22.841038+00:00"
+      },
+      "SAN.PA": {
+        "ticker": "SAN.PA",
+        "shares": 0.544867,
+        "avg_cost": 100.8,
+        "name": "Sanofi",
+        "sector": "Healthcare",
+        "currency": "EUR",
+        "stop_loss": null,
+        "take_profit": null,
+        "opened_at": "2026-12-28T14:22:37.204459+00:00"
       }
     },
     "trades": [
@@ -2600,6 +2619,53 @@
         "net_cash": -48.84,
         "note": "Automated buy",
         "name": "Vinci SA"
+      },
+      {
+        "id": "01c3c96e-00cd-4f10-b25d-55437aa688eb",
+        "fund_id": "bd2d20c2-622c-4dc4-a60a-39a6d73c6b0e",
+        "acted_at": "2026-12-28T14:22:37.204459+00:00",
+        "ticker": "ORA.PA",
+        "side": "sell",
+        "sizing_mode": "shares",
+        "shares": 5.162058,
+        "price": 17.255,
+        "gross": 89.07,
+        "cost": 0.16,
+        "net_cash": 88.92,
+        "note": "Automated exit \u2014 left target set",
+        "name": "Orange S.A.",
+        "avg_cost_at_exit": 14.9068,
+        "position_closed": true
+      },
+      {
+        "id": "b79fc8d1-6e99-44f4-980c-3fcc2fdfabca",
+        "fund_id": "bd2d20c2-622c-4dc4-a60a-39a6d73c6b0e",
+        "acted_at": "2026-12-28T14:22:37.204459+00:00",
+        "ticker": "DG.PA",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.290202,
+        "price": 116.6,
+        "gross": 33.84,
+        "cost": 0.06,
+        "net_cash": -33.9,
+        "note": "Automated buy",
+        "name": "Vinci SA"
+      },
+      {
+        "id": "e32d9f40-ec57-41e0-88fb-a94f26f5ef16",
+        "fund_id": "bd2d20c2-622c-4dc4-a60a-39a6d73c6b0e",
+        "acted_at": "2026-12-28T14:22:37.204459+00:00",
+        "ticker": "SAN.PA",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.544867,
+        "price": 100.8,
+        "gross": 54.92,
+        "cost": 0.1,
+        "net_cash": -55.02,
+        "note": "Automated buy",
+        "name": "Sanofi"
       }
     ],
     "equity_curve": [
@@ -4071,26 +4137,43 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-28T14:22:37.204459+00:00",
+        "portfolio_value": 897.67,
+        "cash": -0.0,
+        "contributed_capital": 1000.0,
+        "positions": 13,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.83558
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-27T07:42:22.841038+00:00",
+    "last_mark_at": "2026-12-28T14:22:37.204459+00:00",
     "rebalance_state": {
-      "exit_streak": {
+      "exit_streak": {},
+      "reentry_cooldown": {
         "ORA.PA": 1
-      },
-      "reentry_cooldown": {}
+      }
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (1 trade(s)).",
+  "note": "Rebalanced after open settle (3 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "cac40",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-27T07:42:22.955703+00:00",
+    "generated_at": "2026-12-28T14:22:37.469096+00:00",
     "observe_only": true,
-    "open_count": 11,
+    "open_count": 12,
     "closed_count": 3,
     "by_exit_kind": {
       "grace": {
@@ -4135,7 +4218,7 @@
       }
     },
     "first_episode": {
-      "open_count": 7,
+      "open_count": 8,
       "closed_count": 2,
       "by_exit_kind": {
         "grace": {
@@ -4181,13 +4264,13 @@
       }
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats. Only 3 closed exit(s) so far; wait for a thicker cohort.",
-    "ingested_this_pass": 0,
+    "ingested_this_pass": 1,
     "checkpoints_added_this_pass": 1
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-27T07:42:22.957159+00:00",
+    "generated_at": "2026-12-28T14:22:37.470641+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -4241,28 +4324,28 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 17,
-      "swap_closed_count": 4,
+      "hold_closed_count": 18,
+      "swap_closed_count": 5,
       "hold_with_data_quality_count": 24,
       "gaps": [
-        "swap_rotation closed rotations=4 (target >=10)"
+        "swap_rotation closed rotations=5 (target >=10)"
       ],
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
     },
     "hold_recovery": {
       "open": {
-        "count": 10,
-        "recovered_to_breakeven": 7,
+        "count": 9,
+        "recovered_to_breakeven": 6,
         "close_reasons": {
-          "open": 10
+          "open": 9
         }
       },
       "closed": {
-        "count": 17,
-        "recovered_to_breakeven": 17,
+        "count": 18,
+        "recovered_to_breakeven": 18,
         "close_reasons": {
           "recovered_max_window": 3,
-          "sold_while_recovered": 14
+          "sold_while_recovered": 15
         }
       }
     },
@@ -4274,20 +4357,20 @@
         }
       },
       "closed": {
-        "count": 4,
+        "count": 5,
         "verdicts": {
           "replacement_outperformed": 3,
-          "exit_outperformed": 1
+          "exit_outperformed": 2
         }
       }
     },
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
-      "hold_episodes": 1,
-      "swap_rotations": 0
+      "hold_episodes": 0,
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
-      "hold_episodes": 3,
+      "hold_episodes": 0,
       "swap_rotations": 2
     }
   },
@@ -4296,8 +4379,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-27T07:42:22.959618+00:00",
-    "as_of": "2026-12-27T07:42:22.841038+00:00",
+    "updated_at": "2026-12-28T14:22:37.473285+00:00",
+    "as_of": "2026-12-28T14:22:37.204459+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -4312,8 +4395,8 @@
     "holding_count": 13,
     "underwater_count": 1,
     "thesis_status_counts": {
-      "intact": 8,
-      "weakening": 5,
+      "intact": 9,
+      "weakening": 4,
       "broken": 0,
       "insufficient_data": 0
     },
@@ -4321,7 +4404,7 @@
       "holding_count": 13,
       "loser_count": 1,
       "loser_share": 0.0769,
-      "loser_nav_share": 0.075,
+      "loser_nav_share": 0.0751,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
@@ -4593,6 +4676,47 @@
         "broken_reasons": []
       },
       {
+        "ticker": "SAN.PA",
+        "name": "Sanofi",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": 0.0,
+        "mark": 100.8,
+        "avg_cost": 100.8,
+        "signal": "buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.6633,
+        "data_quality_score": 1.0,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "risk"
+        ],
+        "failed_families": [
+          "garp"
+        ],
+        "research_verdict": "accumulate",
+        "reasons": [
+          "still buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 66%"
+        ],
+        "intact_reasons": [
+          "still buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 66%"
+        ],
+        "weaken_reasons": [],
+        "broken_reasons": []
+      },
+      {
         "ticker": "VIE.PA",
         "name": "Veolia Environnement SA",
         "thesis_status": "intact",
@@ -4834,46 +4958,6 @@
           "research verdict neutral"
         ],
         "broken_reasons": []
-      },
-      {
-        "ticker": "ORA.PA",
-        "name": "Orange S.A.",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
-        "underwater": false,
-        "deep_underwater": false,
-        "unrealized_pct": 0.1575,
-        "mark": 17.255,
-        "avg_cost": 14.9068,
-        "signal": "strong_buy",
-        "timing_signal": "wait",
-        "conviction_score": 0.5468,
-        "data_quality_score": 1.0,
-        "passed_families": [
-          "cheapness",
-          "quality",
-          "dividend",
-          "risk"
-        ],
-        "failed_families": [
-          "garp"
-        ],
-        "research_verdict": "caution",
-        "reasons": [
-          "research verdict caution",
-          "still strong_buy",
-          "cheapness family still passes"
-        ],
-        "intact_reasons": [
-          "still strong_buy",
-          "cheapness family still passes",
-          "data_quality 1.00",
-          "conviction 55%"
-        ],
-        "weaken_reasons": [
-          "research verdict caution"
-        ],
-        "broken_reasons": []
       }
     ],
     "note": "Hypothesis-first underwater review. Does not auto-sell. Feeds exit_urgency dampening/boost and portfolio balancing hints."
@@ -4883,27 +4967,27 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-27T07:42:22.962613+00:00",
+    "generated_at": "2026-12-28T14:22:37.476978+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 17,
+      "closed_total": 18,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 10,
+      "open_with_thesis": 9,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 13,
+          "closed_count": 14,
           "recovery_rate": 1.0,
           "sold_underwater_rate": 0.0,
-          "mean_peak_unrealized_pct": 0.1012,
-          "mean_trough_unrealized_pct": 0.0115,
+          "mean_peak_unrealized_pct": 0.1053,
+          "mean_trough_unrealized_pct": 0.0219,
           "outcome_labels": {
-            "recovered": 13
+            "recovered": 14
           }
         },
         "broken": {
@@ -4922,18 +5006,18 @@
       }
     },
     "swap_rotation_by_thesis": {
-      "closed_rotation_count": 4,
-      "sell_legs_total": 8,
+      "closed_rotation_count": 5,
+      "sell_legs_total": 10,
       "sell_legs_unknown_thesis": 0,
       "by_thesis_status": {
         "intact": {
           "leg_count": 0
         },
         "weakening": {
-          "leg_count": 5,
+          "leg_count": 7,
           "replacement_outperformed_rate": 0.0,
           "verdicts": {
-            "exit_outperformed": 5
+            "exit_outperformed": 7
           }
         },
         "broken": {
@@ -4950,8 +5034,8 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": true,
-      "hold_closed_with_thesis": 17,
-      "swap_sell_legs_with_thesis": 8,
+      "hold_closed_with_thesis": 18,
+      "swap_sell_legs_with_thesis": 10,
       "gaps": [],
       "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
     },
@@ -4962,8 +5046,8 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-27T07:42:22.969501+00:00",
-    "open_count": 3,
+    "generated_at": "2026-12-28T14:22:37.484457+00:00",
+    "open_count": 4,
     "closed_count": 24,
     "scored_count": 15,
     "scored_count_all": 24,
@@ -5025,13 +5109,13 @@
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
     "ingested_this_pass": 1,
-    "marked_this_pass": 2,
+    "marked_this_pass": 3,
     "closed_this_pass": 0
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-27T07:42:22.841038+00:00",
+    "generated_at": "2026-12-28T14:22:37.204459+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -5082,25 +5166,25 @@
       "opened": 0,
       "closed": 0,
       "tagged_on_book": 1,
-      "tagged_off_book": 0
+      "tagged_off_book": 1
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-27T07:42:22.841038+00:00",
+    "generated_at": "2026-12-28T14:22:37.204459+00:00",
     "observe_only": true,
     "influences_live": false,
-    "judge_backend": "llm",
-    "judge_spec_id": "llm.v1",
-    "parent_spec_id": "heuristic.v1",
+    "judge_backend": "evidence_heuristic",
+    "judge_spec_id": "heuristic.v1",
+    "parent_spec_id": null,
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 4,
-    "card_count": 4,
+    "proposal_count": 6,
+    "card_count": 6,
     "verdict_counts": {
-      "agree": 4,
-      "veto": 0,
+      "agree": 5,
+      "veto": 1,
       "abstain": 0
     },
     "by_algo_action": {
@@ -5109,8 +5193,13 @@
         "veto": 0,
         "abstain": 0
       },
+      "sell": {
+        "agree": 0,
+        "veto": 1,
+        "abstain": 0
+      },
       "buy": {
-        "agree": 1,
+        "agree": 2,
         "veto": 0,
         "abstain": 0
       }
@@ -5118,14 +5207,13 @@
     "disagree_vs_heuristic_count": 0,
     "cards": [
       {
-        "ticker": "PUB.PA",
-        "name": "Publicis Groupe S.A.",
+        "ticker": "SAN.PA",
+        "name": "Sanofi",
         "algo_action": "rebuy_skip",
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "Explicit rebuy block cites insufficient cash after higher-conviction fills; skip is operational prioritization, not a leave-buy-cohort sell.",
-          "still_buyish is true with rank_drop 0 (below hold gate), screen_signal buy, and research_verdict accumulate \u2014 skipping rebuy preserves sleeve without contradicting buyish state."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -5143,13 +5231,13 @@
             "kind": "conviction_rank",
             "source": "candidates",
             "detail": "1-based conviction rank among buyish names",
-            "value": 10
+            "value": 5
           },
           {
             "kind": "entry_rank",
             "source": "rebalance_state",
             "detail": "Conviction rank recorded at sleeve entry",
-            "value": 10
+            "value": 5
           },
           {
             "kind": "rank_drop",
@@ -5164,19 +5252,37 @@
             "value": "accumulate"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.6633
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-27T07:42:22.841038+00:00",
-        "proposal_id": "buy_tier_level:PUB.PA:rebuy_skip:2026-12-27T07:42:22.841038+00:00",
+        "logged_at": "2026-12-28T14:22:37.204459+00:00",
+        "proposal_id": "buy_tier_level:SAN.PA:rebuy_skip:2026-12-28T14:22:37.204459+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -5191,18 +5297,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "CA.PA",
@@ -5211,8 +5308,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "rebuy_skip is driven by insufficient cash after higher-conviction fills; agreeing avoids forcing a lower-priority rebuy when liquidity is bound.",
-          "Name remains buyish with rank_drop 0; research_verdict caution is a softer overlay but does not override the cash-constraint skip given still_buyish and buy screen_signal."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -5227,6 +5323,18 @@
             "value": "buy"
           },
           {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 12
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 12
+          },
+          {
             "kind": "rank_drop",
             "source": "derived",
             "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
@@ -5239,10 +5347,22 @@
             "value": "caution"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.44301999999999997
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
           },
           {
             "kind": "overlay_bound",
@@ -5251,13 +5371,13 @@
             "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-27T07:42:22.841038+00:00",
-        "proposal_id": "buy_tier_level:CA.PA:rebuy_skip:2026-12-27T07:42:22.841038+00:00",
+        "logged_at": "2026-12-28T14:22:37.204459+00:00",
+        "proposal_id": "buy_tier_level:CA.PA:rebuy_skip:2026-12-28T14:22:37.204459+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -5272,18 +5392,9 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
       },
       {
         "ticker": "RI.PA",
@@ -5292,8 +5403,7 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "Insufficient-cash rebuy_skip aligns with not adding exposure when rebuy is blocked mechanically.",
-          "still_buyish false and effective screen_signal hold \u2014 not in active buy cohort; skipping rebuy is consistent with hold posture and caution research_verdict."
+          "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
         ],
         "evidence": [
           {
@@ -5308,6 +5418,18 @@
             "value": "hold"
           },
           {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 14
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 14
+          },
+          {
             "kind": "rank_drop",
             "source": "derived",
             "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
@@ -5320,19 +5442,37 @@
             "value": "caution"
           },
           {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.315605
+          },
+          {
             "kind": "still_buyish",
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": false
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-27T07:42:22.841038+00:00",
-        "proposal_id": "buy_tier_level:RI.PA:rebuy_skip:2026-12-27T07:42:22.841038+00:00",
+        "logged_at": "2026-12-28T14:22:37.204459+00:00",
+        "proposal_id": "buy_tier_level:RI.PA:rebuy_skip:2026-12-28T14:22:37.204459+00:00",
         "meta": {
           "still_buyish": false,
           "rank_drop": 0,
@@ -5347,18 +5487,104 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Hold/skip aligned with still-buyish or explicit rebuy block \u2014 consistent with low-churn sell meaning."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
+      },
+      {
+        "ticker": "ORA.PA",
+        "name": "Orange S.A.",
+        "algo_action": "sell",
+        "algo_reason": "Automated exit \u2014 left target set",
+        "shadow_verdict": "veto",
+        "reasons": [
+          "Capacity-bump risk: still buyish with insufficient rank drop \u2014 prefer hold over churn sell."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated exit \u2014 left target set"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 8
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 8
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "caution"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.546805
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-28T14:22:37.204459+00:00",
+        "proposal_id": "buy_tier_level:ORA.PA:sell:2026-12-28T14:22:37.204459+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "caution",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
       },
       {
         "ticker": "DG.PA",
@@ -5367,8 +5593,7 @@
         "algo_reason": "Automated buy",
         "shadow_verdict": "agree",
         "reasons": [
-          "strong_buy screen_signal, conviction_rank 2, rank_drop 0, research_verdict accumulate, and still_buyish true support automated buy into top conviction set.",
-          "Overlay_bound research overlay is active; no fcf_basis_overlay flag \u2014 buy matches high conviction_score relative to sleeve peers implied by rank."
+          "Buy into buyish target set \u2014 agree with algo selection."
         ],
         "evidence": [
           {
@@ -5431,13 +5656,13 @@
             "value": true
           }
         ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-27T07:42:22.841038+00:00",
-        "proposal_id": "buy_tier_level:DG.PA:buy:2026-12-27T07:42:22.841038+00:00",
+        "logged_at": "2026-12-28T14:22:37.204459+00:00",
+        "proposal_id": "buy_tier_level:DG.PA:buy:2026-12-28T14:22:37.204459+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -5452,41 +5677,121 @@
             "overlay_bound": true,
             "interim_eps_decline_pct": null,
             "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Buy into buyish target set \u2014 agree with algo selection."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
+          }
         },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
+        "schema_version": 1
+      },
+      {
+        "ticker": "SAN.PA",
+        "name": "Sanofi",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Buy into buyish target set \u2014 agree with algo selection."
+        ],
+        "evidence": [
+          {
+            "kind": "algo_reason",
+            "source": "plan_or_trade",
+            "detail": "Automated buy"
+          },
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 5
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 5
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "conviction_score",
+            "source": "candidates",
+            "detail": "Conviction score at decision time",
+            "value": 0.6633
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "fcf_basis_overlay",
+            "source": "candidates",
+            "detail": "FCF basis overlay flag bound on the live report at decision time",
+            "value": false
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "evidence_heuristic",
+        "judge_spec_id": "heuristic.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-28T14:22:37.204459+00:00",
+        "proposal_id": "buy_tier_level:SAN.PA:buy:2026-12-28T14:22:37.204459+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          }
+        },
+        "schema_version": 1
       }
     ],
-    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
-    "llm_judge": {
-      "attempted": true,
-      "ok": true,
-      "fallback": null,
-      "llm_card_count": 4
-    },
+    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B.",
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-27T07:42:22.841038+00:00",
+      "generated_at": "2026-12-28T14:22:37.204459+00:00",
       "observe_only": true,
       "influences_live": false,
-      "judge_backend": "llm",
-      "judge_spec_id": "llm.v1",
-      "parent_spec_id": "heuristic.v1",
+      "judge_backend": "evidence_heuristic",
+      "judge_spec_id": "heuristic.v1",
+      "parent_spec_id": null,
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 4,
+      "card_count": 6,
       "verdict_counts": {
-        "agree": 4,
-        "veto": 0,
+        "agree": 5,
+        "veto": 1,
         "abstain": 0
       },
       "by_algo_action": {
@@ -5495,14 +5800,21 @@
           "veto": 0,
           "abstain": 0
         },
+        "sell": {
+          "agree": 0,
+          "veto": 1,
+          "abstain": 0
+        },
         "buy": {
-          "agree": 1,
+          "agree": 2,
           "veto": 0,
           "abstain": 0
         }
       },
-      "veto_sell_count": 0,
-      "veto_sell_tickers": [],
+      "veto_sell_count": 1,
+      "veto_sell_tickers": [
+        "ORA.PA"
+      ],
       "promotion_gate": {
         "ready_for_hard_veto": false,
         "requires": [
@@ -5513,10 +5825,10 @@
         ],
         "note": "Hard veto stays parked (N173) until disagreement marks justify it. Shadow cards never change fills."
       },
-      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
+      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
     }
   },
-  "generated_at": "2026-12-27T07:42:34.245168+00:00",
+  "generated_at": "2026-12-28T14:22:37.498366+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

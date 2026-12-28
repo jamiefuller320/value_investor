@@ -587,7 +587,14 @@ def build_daily_status_report(
     # Status strip: drop healed eng rows and B3-disposed observes (labeled, not deleted).
     actionable_findings: list[dict[str, Any]] = []
     non_actionable_observes: list[dict[str, str]] = []
+    from value_investor.ops_finding_lanes import is_observe_only_finding
+
     for row in strategy_warn_fail:
+        if is_observe_only_finding(row):
+            non_actionable_observes.append(
+                _non_actionable_observe(row, reason="observe_only_finding")
+            )
+            continue
         reason = b3_push_block_reason(str(row.get("title") or ""), row, disposition)
         if reason:
             non_actionable_observes.append(_non_actionable_observe(row, reason=reason))
