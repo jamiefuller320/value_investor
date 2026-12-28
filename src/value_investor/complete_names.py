@@ -88,6 +88,8 @@ def ingest_run_counts_as_lost(run: dict[str, Any], workflow_file: str) -> bool:
     # a newer dispatch enters the serial concurrency group (PR #1763 coalesce stops
     # new ones; historical runs still appear as cancelled).
     return str(run.get("event") or "") != "workflow_dispatch"
+
+
 COLD_STORE_WINDOW_DAYS = 28
 COLD_STORE_KEEP_DAYS = 120
 COLD_STORE_MIN_APPLY_RUNS = 2
