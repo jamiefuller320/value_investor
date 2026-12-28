@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import csv
 import json
+import logging
 import subprocess
 from collections import Counter
 from collections.abc import Callable
@@ -298,6 +299,23 @@ def run_forward_job(
         dest.parent.mkdir(parents=True, exist_ok=True)
         write_json(dest, payload, compact=False)
         wrote_observe = True
+        from value_investor.strategy_book_slot_ranking_bench import (
+            record_refresh_failure,
+            refresh_store,
+        )
+
+        try:
+            refresh_store(repo_root=paths.root, apply=True, generated_at=moment)
+        except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
+            message = f"slot_ranking_bench_refresh: {exc}"
+            summary.setdefault("errors", []).append(message)
+            record_refresh_failure(
+                repo_root=paths.root,
+                generated_at=moment,
+                error=str(exc),
+                apply=True,
+            )
+            logging.getLogger(__name__).warning("%s", message)
         wrote_log = _append_gate_log(
             paths.data / GATE_LOG_NAME,
             session_rows=loaded["session_rows"],

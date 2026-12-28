@@ -2549,6 +2549,45 @@ def check_complete_names(
     ]
 
 
+def check_complete_names_p1_ingest_pins(
+    *,
+    store_path: Path | None = None,
+    pins_path: Path | None = None,
+) -> list[OpsFinding]:
+    from value_investor.complete_names import DEFAULT_STORE_PATH
+    from value_investor.complete_names_p1_ingest_pins import DEFAULT_PINS_STORE_PATH
+    from value_investor.complete_names_p1_ingest_pins import (
+        check_complete_names_p1_ingest_pins as build_pins,
+    )
+
+    try:
+        row = build_pins(
+            store_path=Path(store_path) if store_path is not None else DEFAULT_STORE_PATH,
+            pins_path=Path(pins_path) if pins_path is not None else DEFAULT_PINS_STORE_PATH,
+        )
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        from value_investor.complete_names_p1_ingest_pins import FINDING_TITLE
+
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=FINDING_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(row["severity"]),
+            category=str(row["category"]),
+            title=str(row["title"]),
+            summary=str(row["summary"]),
+            auto_fixable=False,
+        )
+    ]
+
+
 def check_complete_names_stalled_trace(
     *,
     complete_names_path: Path | None = None,
@@ -3783,6 +3822,45 @@ def check_strategy_book_memo_ranking_shadow(
             summary=str(finding.get("summary") or ""),
             auto_fixable=False,
             lane=finding.get("lane"),
+        )
+        for finding in rows
+    ]
+
+
+def check_strategy_book_slot_ranking_bench(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+) -> list[OpsFinding]:
+    """Read the slot-ranking bench instrument store. Does not walk or change fills.
+
+    Observe-only (``auto_fixable=False``). See docs/ops/strategy-book-slot-ranking-bench.md.
+    """
+    from value_investor.strategy_book_slot_ranking_bench import (
+        TITLE_UNREADABLE,
+        check_findings,
+    )
+
+    moment = now or datetime.now(UTC)
+    try:
+        rows = check_findings(repo_root=repo_root, now=moment)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=TITLE_UNREADABLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or TITLE_UNREADABLE),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
         )
         for finding in rows
     ]
@@ -7505,6 +7583,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_memo_model_comparison))
     findings.extend(_guarded_check(check_strategy_book_observe))
     findings.extend(_guarded_check(check_complete_names))
+    findings.extend(_guarded_check(check_complete_names_p1_ingest_pins))
     findings.extend(_guarded_check(check_complete_names_stalled_trace))
     findings.extend(_guarded_check(check_strategy_book_reviews))
     findings.extend(_guarded_check(check_strategy_book_review_pack))
@@ -7520,6 +7599,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_strategy_book_memo_free_shadow))
     findings.extend(_guarded_check(check_strategy_book_regime_wait_shadow))
     findings.extend(_guarded_check(check_strategy_book_memo_ranking_shadow))
+    findings.extend(_guarded_check(check_strategy_book_slot_ranking_bench))
     findings.extend(_guarded_check(check_strategy_book_memo_calls))
     findings.extend(_guarded_check(check_strategy_book_leading_board))
     findings.extend(_guarded_check(check_strategy_book_candidate_counterfactual_ledger))

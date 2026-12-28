@@ -1,44 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T19:37:03.638401+00:00",
+  "updated_at": "2026-12-28T00:20:38.236956+00:00",
   "occasion_count": 500,
   "occasions": [
-    {
-      "id": "prf-20260924-009",
-      "recorded_at": "2026-09-24T08:48:48.665085+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "test(1): library_stall_task_triage flake (auto_cancel_resolved vs live DAX gaps; same as #834)",
-      "pr_number": 835,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "CI / test (1)"
-      ],
-      "notes": "Ported test-only auto_cancel_resolved=False from #834 a69545960; no inventory logic change",
-      "details": {}
-    },
-    {
-      "id": "prf-20260924-010",
-      "recorded_at": "2026-09-24T09:14:57.404767+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "merge conflict in docs/data/pr_fix_occasions.json vs main after #833/#834 landings",
-      "pr_number": 835,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "Resolved by union of both sides' occasions (45 total); wiring unchanged",
-      "details": {}
-    },
     {
       "id": "prf-20260924-011",
       "recorded_at": "2026-09-24T10:30:16.373017+00:00",
@@ -9118,12 +9082,48 @@
       "details": {}
     },
     {
+      "id": "prf-20261227-006",
+      "recorded_at": "2026-12-27T22:16:31.740904+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "test shard 1: list_p1_ingest_pin_tickers called with store_path=None",
+      "pr_number": 1776,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "CI / test (1)"
+      ],
+      "notes": null,
+      "details": {}
+    },
+    {
       "id": "prf-20261227-005",
       "recorded_at": "2026-12-27T19:37:03.638401+00:00",
       "source": "human_request",
       "kind": "ci_check",
       "failure_reason": "slow simulation test timeout on shard 1",
       "pr_number": 1773,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": null,
+      "details": {}
+    },
+    {
+      "id": "prf-20261228-001",
+      "recorded_at": "2026-12-28T00:20:38.236956+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "docs/deferred-ideas.json, docs/deferred-review.md, docs/ops/ops-monitor.md",
+      "pr_number": 1775,
       "branch": null,
       "title": null,
       "url": null,
@@ -9339,26 +9339,6 @@
         ]
       },
       {
-        "failure_reason": "test(1): library_stall_task_triage flake (auto_cancel_resolved vs live DAX gaps; same as #834)",
-        "count": 1,
-        "sources": {
-          "human_request": 1
-        },
-        "recent_prs": [
-          835
-        ]
-      },
-      {
-        "failure_reason": "merge conflict in docs/data/pr_fix_occasions.json vs main after #833/#834 landings",
-        "count": 1,
-        "sources": {
-          "human_request": 1
-        },
-        "recent_prs": [
-          835
-        ]
-      },
-      {
         "failure_reason": "Merge conflict with main on PR #837",
         "count": 1,
         "sources": {
@@ -9366,6 +9346,26 @@
         },
         "recent_prs": [
           837
+        ]
+      },
+      {
+        "failure_reason": "Rebased onto main; kept N154 + re-added L462 week-pair excess twin defer; regenerated deferred-review",
+        "count": 1,
+        "sources": {
+          "human_request": 1
+        },
+        "recent_prs": [
+          839
+        ]
+      },
+      {
+        "failure_reason": "Rebased onto main post-#839/#840; kept N154+L462 and re-added L463 lifecycle maturity defer; regenerated deferred-review",
+        "count": 1,
+        "sources": {
+          "human_request": 1
+        },
+        "recent_prs": [
+          842
         ]
       }
     ],

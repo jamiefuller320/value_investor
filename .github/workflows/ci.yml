@@ -2,6 +2,12 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Manual CI retrigger (e.g. after stuck/cancelled PR run)
+        required: false
+        default: manual
   push:
     branches: [main]
     paths-ignore:
@@ -224,5 +230,6 @@ jobs:
             --changed-files /tmp/changed_files.txt \
             --json
 
-# ci-retrigger: empty no-op to force pull_request workflow after silent agent-push skip
-# bumped 2026-12-23 merge #1713 sparse + #1709 duration shards; 40m pytest guard
+# ci-retrigger: touch this comment (or workflow_dispatch) when PR head has zero checks
+# after pushes during a long in-progress/cancelled run — agent commits must not use
+# [skip ci] (see agent_push_commit.py). bumped 2026-12-28 #1776 stuck eng-path-guard
