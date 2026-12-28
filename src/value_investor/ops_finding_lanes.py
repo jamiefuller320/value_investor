@@ -116,6 +116,8 @@ OPS_FINDING_LANE_REGISTRY: dict[str, Lane] = {
     "Strategy book memo-ranking shadow stale": LANE_OPS_WARNING,
     "Strategy book memo-ranking memo pass cut short": LANE_STRATEGY_FINDING,
     "Strategy book memo-ranking readout (observe)": LANE_STRATEGY_FINDING,
+    "Memo cited sources not reproducible from git": LANE_OPS_WARNING,
+    "Memo cited sources provenance (observe)": LANE_STRATEGY_FINDING,
     "Strategy book closes stale": LANE_OPS_WARNING,
     SCHEDULING_ROLLUP_TITLE: LANE_OPS_WARNING,
     "cron-job.org quota": LANE_OPS_WARNING,

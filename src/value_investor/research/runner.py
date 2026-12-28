@@ -503,6 +503,19 @@ def _process_ticker(
             run_at=effective_run_at,
             sources_as_of=sources_as_of,
         )
+        if cwd:
+            import os
+            from pathlib import Path as _Path
+
+            from value_investor.memo_cited_sources import persist_memo_generation_provenance
+
+            persist_memo_generation_provenance(
+                repo_root=_Path(cwd),
+                ticker_dir=store.ticker_dir(report.ticker),
+                sources_dir=sources_dir,
+                memo_job=os.environ.get("FTSE_MEMO_JOB", "research_runner"),
+                memo_updated_at=doc.updated_at,
+            )
         return doc, "created"
 
     updated = run_weekly_research_update_agent(
@@ -542,6 +555,19 @@ def _process_ticker(
         sources_as_of=sources_as_of,
         delta=delta,
     )
+    if cwd:
+        import os
+        from pathlib import Path as _Path
+
+        from value_investor.memo_cited_sources import persist_memo_generation_provenance
+
+        persist_memo_generation_provenance(
+            repo_root=_Path(cwd),
+            ticker_dir=store.ticker_dir(report.ticker),
+            sources_dir=sources_dir,
+            memo_job=os.environ.get("FTSE_MEMO_JOB", "research_runner"),
+            memo_updated_at=updated.updated_at,
+        )
     return updated, "updated"
 
 

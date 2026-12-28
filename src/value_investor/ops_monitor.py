@@ -3931,6 +3931,34 @@ def check_strategy_book_memo_ranking_shadow(
     ]
 
 
+def check_memo_cited_sources(*, repo_root: Path | None = None) -> list[OpsFinding]:
+    """Warn when strategy-book memo evidence cites sources not reproducible from git (N289)."""
+    from value_investor.memo_cited_sources import TITLE_GAPS, TITLE_OK, check_findings
+
+    try:
+        rows = check_findings(repo_root=repo_root)
+    except (OSError, ValueError, TypeError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=TITLE_GAPS,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or TITLE_OK),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
+        )
+        for finding in rows
+    ]
+
+
 def check_strategy_book_slot_ranking_bench(
     *,
     repo_root: Path | None = None,
@@ -7774,6 +7802,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_strategy_book_memo_free_shadow))
     findings.extend(_guarded_check(check_strategy_book_regime_wait_shadow))
     findings.extend(_guarded_check(check_strategy_book_memo_ranking_shadow))
+    findings.extend(_guarded_check(check_memo_cited_sources))
     findings.extend(_guarded_check(check_strategy_book_slot_ranking_bench))
     findings.extend(_guarded_check(check_strategy_book_memo_calls))
     findings.extend(_guarded_check(check_strategy_book_leading_board))

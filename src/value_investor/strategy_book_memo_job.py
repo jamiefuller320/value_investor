@@ -548,6 +548,8 @@ def default_memo_runner(
     """
     import os
 
+    os.environ.setdefault("FTSE_MEMO_JOB", "strategy_book_memo_job")
+
     from value_investor.library_dedupe import research_home_market
     from value_investor.research.runner import _process_ticker
     from value_investor.research.store import ResearchStore
@@ -591,6 +593,13 @@ def default_memo_runner(
         for path, stamp in after.items()
         if before.get(path) != stamp
     )
+    from value_investor.memo_cited_sources import commit_paths_for_publish, provenance_path
+    from value_investor.storage import read_json
+
+    prov = provenance_path(store.ticker_dir(ticker))
+    if prov.is_file():
+        record = read_json(prov)
+        written.extend(commit_paths_for_publish(root, store.ticker_dir(ticker), record))
     return {
         "verdict": getattr(doc, "research_verdict", None),
         "finished_at": getattr(doc, "updated_at", None),
