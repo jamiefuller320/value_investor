@@ -593,8 +593,14 @@ def test_import_job_uses_known_job_id_without_list(monkeypatch):
     assert patched == ["PATCH /jobs/8513740"]
 
 
-def test_main_skips_list_for_dashboard_bridge_only(monkeypatch):
+def test_main_skips_list_for_dashboard_bridge_only(monkeypatch, tmp_path):
     mod = _load_import_cron_jobs_module("import_cron_jobs_main_skip_list_test")
+    state_path = tmp_path / "cron_job_import_state.json"
+    state_path.write_text(
+        '{"schema_version":2,"pat_fingerprint_mode":"placeholder","payload_sha256":{}}\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(mod, "_IMPORT_STATE_JSON", state_path)
 
     monkeypatch.setenv("CRONJOB_API_KEY", "cron-key")
     monkeypatch.setenv("WORKFLOW_DISPATCH_PAT", "github_pat_test")
@@ -617,8 +623,14 @@ def test_main_skips_list_for_dashboard_bridge_only(monkeypatch):
     assert list_calls["n"] == 0
 
 
-def test_main_exits_3_on_rate_limited_list(monkeypatch):
+def test_main_exits_3_on_rate_limited_list(monkeypatch, tmp_path):
     mod = _load_import_cron_jobs_module("import_cron_jobs_main_429_test")
+    state_path = tmp_path / "cron_job_import_state.json"
+    state_path.write_text(
+        '{"schema_version":2,"pat_fingerprint_mode":"placeholder","payload_sha256":{}}\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(mod, "_IMPORT_STATE_JSON", state_path)
 
     monkeypatch.setenv("CRONJOB_API_KEY", "cron-key")
     monkeypatch.setenv("WORKFLOW_DISPATCH_PAT", "github_pat_test")
