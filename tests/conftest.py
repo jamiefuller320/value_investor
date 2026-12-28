@@ -259,6 +259,34 @@ def _no_ambient_companies_house_key(request, monkeypatch):
         monkeypatch.delenv("COMPANIES_HOUSE_API_KEY", raising=False)
 
 
+@pytest.fixture(autouse=True)
+def _isolated_cron_job_org_committed_state(monkeypatch, tmp_path):
+    """Keep cron-job.org committed state files off repo docs/ops during tests."""
+    from value_investor import cron_job_org_state as cron_state
+
+    state_path = tmp_path / "cron_job_import_state.json"
+    job_ids_path = tmp_path / "cron_job_org_job_ids.json"
+    repo_job_ids = REPO_ROOT / "docs/ops/cron_job_org_job_ids.json"
+    if repo_job_ids.is_file():
+        job_ids_path.write_text(repo_job_ids.read_text(encoding="utf-8"), encoding="utf-8")
+    else:
+        job_ids_path.write_text(
+            '{"schema_version":1,"pending_keys":[],"job_ids":{}}\n',
+            encoding="utf-8",
+        )
+    repo_state = REPO_ROOT / "docs/ops/cron_job_import_state.json"
+    if repo_state.is_file():
+        state_path.write_text(repo_state.read_text(encoding="utf-8"), encoding="utf-8")
+    else:
+        state_path.write_text(
+            '{"schema_version":3,"payload_sha256":{},"enabled_applied":{}}\n',
+            encoding="utf-8",
+        )
+    monkeypatch.setattr(cron_state, "_STATE_PATH", state_path)
+    monkeypatch.setattr(cron_state, "_JOB_IDS_PATH", job_ids_path)
+    cron_state.cron_spec_title_to_key.cache_clear()
+
+
 @pytest.fixture
 def pinned_weekday_noon_utc() -> datetime:
     return weekday_noon_utc()
