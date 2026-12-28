@@ -79,6 +79,15 @@ def test_coalesce_ingest_loop_followup_dispatch_queues_on_api_error(monkeypatch)
     assert "dispatch_error" in result["reason"]
 
 
+def test_ingest_loop_workflow_chain_steps_use_python_quiet_guard():
+    """Regression eng-20261228-10: chain steps call ingest_loop quiet/coalesce helpers."""
+    text = Path(".github/workflows/ingest-loop.yml").read_text(encoding="utf-8")
+    assert "coalesce_ingest_loop_followup_dispatch" in text
+    assert "ingest_loop_chain_blocked_in_quiet_bundle" in text
+    assert "ingest-loop-flush" in text
+    assert "|| true" in text.split("ingest-loop-flush", 1)[1].split("Commit workflow", 1)[0]
+
+
 def test_reports_from_latest_builds_company_reports(tmp_path: Path):
     latest = tmp_path / "latest.json"
     latest.write_text(
