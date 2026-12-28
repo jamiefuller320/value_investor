@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from typing import Any, Literal, Protocol
 
+from value_investor.strategy_book_forward import TITLE_CLOSES_STALE
+
 Lane = Literal["ops_warning", "strategy_finding"]
 
 
@@ -25,9 +27,6 @@ LANE_OPS_WARNING: Lane = "ops_warning"
 LANE_STRATEGY_FINDING: Lane = "strategy_finding"
 
 CLOSES_SHORT_TITLE = "Strategy book closes short of session"
-
-from value_investor.strategy_book_forward import TITLE_CLOSES_STALE
-
 CLOSES_STALE_TITLE = TITLE_CLOSES_STALE
 SCHEDULING_ROLLUP_TITLE = "Automation scheduling needs attention"
 SCHEDULING_PUSH_RACE_TITLE = "Scheduled run lost to push race"
@@ -40,13 +39,6 @@ _P1_OVERDUE_SCHEDULE_NEEDLES = (
     "strategy book",
     "trading 212 catalogue",
     "universe filing archive",
-)
-_P1_INGEST_WORKFLOW_FILES = frozenset(
-    {
-        "ingest-loop.yml",
-        "strategy-book-forward.yml",
-        "t212-catalogue-refresh.yml",
-    }
 )
 
 # Unregistered warn/fail defaults to ops_warning except in these categories (fail-safe).
@@ -450,7 +442,9 @@ def _collect_scheduling_rollup_signals(findings: list[Any]) -> tuple[list[str], 
     lost_7d, issues_7d, examples = _ingest_schedule_bits()
     ingest_open = issues_7d > 0 or lost_7d > 0
     if ingest_open:
-        example_text = "; ".join(examples) if examples else "see complete_names.json ingest_schedule"
+        example_text = (
+            "; ".join(examples) if examples else "see complete_names.json ingest_schedule"
+        )
         lines.append(f"ingest schedule 7d: {lost_7d} lost, {issues_7d} issues ({example_text})")
 
     any_open = overdue_open or push_open or cron_open or ingest_open

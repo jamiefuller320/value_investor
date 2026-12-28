@@ -6993,7 +6993,11 @@ def findings_needing_ops_email(findings: list[OpsFinding]) -> list[OpsFinding]:
 
 def findings_observe_only_learning(findings: list[OpsFinding]) -> list[OpsFinding]:
     """Unfixed strategy-lane replay / observe rows for a separate email section."""
-    from value_investor.ops_finding_lanes import LANE_STRATEGY_FINDING, finding_lane, is_observe_only_finding
+    from value_investor.ops_finding_lanes import (
+        LANE_STRATEGY_FINDING,
+        finding_lane,
+        is_observe_only_finding,
+    )
 
     return [
         row
