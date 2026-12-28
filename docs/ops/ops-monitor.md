@@ -1161,10 +1161,16 @@ Every `OpsFinding` carries a required **`lane`** persisted in `docs/data/ops_sta
 | `strategy_finding` | Observe instruments, P1/P2 scoreboards, replay counterfactuals, deferred-trigger owner work, info refreshes | Never | All `info` plus strategy `warn` |
 
 Assignment runs at the end of `collect_ops_findings` (`finalize_ops_findings` in
-`ops_finding_lanes.py`): per-market **Strategy book closes short of session** rows
-roll into one family finding listing markets. Overnight auto-review thresholds and
-the daily hub status strip count **`ops_warning`** warn/fail only; strategy findings
-appear as a collapsed **Learning signals** count.
+`ops_finding_lanes.py`):
+
+| Roll-up | Stable title | Notes |
+|---------|----------------|-------|
+| Per-market close crumbs | **Strategy book closes short of session** / **Strategy book closes stale** | One row listing affected markets (emitters still walk markets in `strategy_book_forward.py`). |
+| Factory scheduling | **Automation scheduling needs attention** | Rolls up unfixed **Workflow overdue:** rows, **Scheduled run lost to push race**, ingest 7d lost/issue counts from `complete_names.json`, and **cron-job.org quota** / legacy **cron-job.org import jobId map incomplete**. Severity is **`fail`** when a P1 factory path is affected (ingest loop, forward closes, catalogue refresh, push race, or pending cron keys). Constituent scheduling rows are suppressed from daily SMTP while the banner is open. |
+| Observe replay | `observe_only: true` on the finding | Registered replay/scoreboard titles (e.g. **Longer holds beat live exit buffer in replay**) and `(observe)` / `observe-only` prose. Daily email uses a separate **Observe / learning (no action)** section; Dashboard v2 Inputs classifies these as **observe (no action)**. |
+
+Overnight auto-review thresholds and the daily hub status strip count **`ops_warning`**
+warn/fail only; strategy findings appear as a collapsed **Learning signals** count.
 
 **Fail-safe:** unregistered titles with `warn` or `fail` default to `ops_warning`
 (surfaced on daily email) unless the category is `backtest`, `paper`, or `observe`.
