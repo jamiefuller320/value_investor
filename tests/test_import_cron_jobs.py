@@ -635,6 +635,12 @@ def test_main_exits_3_on_rate_limited_list(monkeypatch, tmp_path):
     monkeypatch.setenv("CRONJOB_API_KEY", "cron-key")
     monkeypatch.setenv("WORKFLOW_DISPATCH_PAT", "github_pat_test")
 
+    # Force GET /jobs even though orchestrator-sunday has a committed jobId.
+    known_without_orchestrator = {
+        k: v for k, v in mod.KNOWN_JOB_IDS.items() if k != "orchestrator-sunday"
+    }
+    monkeypatch.setattr(mod, "KNOWN_JOB_IDS", known_without_orchestrator)
+
     def boom_list(api_key):  # noqa: ARG001
         raise mod.CronJobRateLimitedError("GET", "/jobs", detail="")
 
