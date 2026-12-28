@@ -327,7 +327,6 @@ def due_for_judge(repo_root: Path) -> bool:
 
 def due_for_objective(repo_root: Path) -> bool:
     """True once the judge is settled and objective_assessment is missing or incomplete."""
-    from value_investor.memo_shadow_objective import run_assessment
 
     store = store_dir(Path(repo_root))
     judge = mmc.load_json(store / "judge_status.json")
@@ -527,8 +526,6 @@ __all__ = [
     "STORE_REL",
     "TARGET_PAIRS",
     "THRESHOLDS",
-    "TITLE_READY_CALIBRATION",
-    "TITLE_STALE_CALIBRATION",
     "declare_manifest",
     "due_for_import",
     "due_for_judge",

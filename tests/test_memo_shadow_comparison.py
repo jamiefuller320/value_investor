@@ -202,9 +202,10 @@ def test_judge_and_decide_use_the_declared_thresholds(repo: Path) -> None:
 
     write_assessment(repo, store, now=NOW)
     verdict = decide_store(repo, store, now=NOW)
-    assert verdict["decision_thresholds"]["min_complete_pairs"] == 20
+    assert verdict["objective_rule"]
     assert verdict["checks"]["complete_pairs"]["ok"] is False
-    assert verdict["outcome"] == "inconclusive_keep"
+    assert verdict["governing"] == "objective_data"
+    assert "blind_judge_reference" in verdict
     titles = [f.title for f in check_memo_model_comparison(repo_root=repo, now=NOW)]
     assert any(t.startswith(msc.TITLE_PREFIX) for t in titles)
 

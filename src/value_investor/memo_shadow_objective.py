@@ -3,48 +3,51 @@
 Replaces the six-name owner calibration gate. Each pair is scored on committed filing
 bodies, FCF basis, overlay binds and price data as of the signal session. Deterministic
 checks only; no LLM extraction on this path.
-
-Runbook: docs/ops/memo-model-comparison.md#second-comparison-l703-shadow-pairs-owner-2026-11-29
 """
 
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
-from statistics import mean
 from typing import Any
 
 from value_investor import memo_model_comparison as mmc
 from value_investor import memo_usable_data as mud
 from value_investor.memo_model_comparison import (
     DECISION_RULE_VERSION,
-    MIN_RUBRIC_GAIN,
-    WEEKLY_MEMO_HIGH,
     STRATEGY_BOOK_MEMO_RAISE_USD,
+    WEEKLY_MEMO_HIGH,
     _label_of,
-    _side,
     decision_thresholds,
     estimated_memo_usd,
     load_json,
+    parse_appendix,
+)
+from value_investor.memo_shadow_comparison import WORK_REL
+from value_investor.memo_shadow_numeric import (
+    combined_claim_accuracy,
+    extract_numeric_claims,
+    quote_claim_stats,
+    verify_numeric_claims,
 )
 from value_investor.storage import write_json
 from value_investor.strategy_book_signals import (
     GateHistory,
+    evaluate_ticker,
     history_dir_for,
     newest_screen_run,
     parse_day,
     repo_paths,
     screen_rows,
-    evaluate_ticker,
 )
 
-RULE = "objective-data-shadow-v1"
-GATE_AXES = ("operating_decline", "sector_headwind", "cheapness")
+RULE = "objective-data-shadow-v2"
 _CHEAPNESS_RE = re.compile(
-    r"composite|models? passed|cheap|valuation|p/e|ev/ebit|fcf yield|margin of safety",
+    r"composite|conviction|models?\s+passed|cheap|valuation|p/?e\b|ev/ebit|fcf\s*yield|margin of safety|strong_buy|strong buy",
     re.I,
 )
+_ACTION_TOPIC_RE = mud._ACTION_TOPIC_RE
 _OUTCOME_PLACEHOLDER = {
     "status": "pending_episodes",
     "activated_when": "forward return episodes for shadow signals mature",
@@ -80,70 +83,158 @@ def gate_bind_at_session(repo_root: Path, entry: dict[str, Any]) -> dict[str, An
     decline_detail = getattr(checks.get("part2_decline"), "detail", None) or {}
     sector_detail = getattr(checks.get("part3_sector"), "detail", None) or {}
     rsi_detail = getattr(checks.get("rsi_below_35"), "detail", None) or {}
-    decline_verdict = decline_detail.get("verdict")
-    if decline_verdict == "clear":
+    decline_raw = decline_detail.get("verdict")
+    if decline_raw == "clear":
         decline_verdict = "clear"
-    elif decline_verdict and decline_verdict != "clear":
+    elif decline_raw:
         decline_verdict = "declining"
-    sector_v = sector_detail.get("sector_verdict")
+    else:
+        decline_verdict = None
     screen_row = signal.screen_row or {}
     return {
         "decline_verdict": decline_verdict,
-        "sector_verdict": sector_v,
+        "sector_verdict": sector_detail.get("sector_verdict"),
         "rsi_14": rsi_detail.get("rsi_14"),
-        "composite_score": screen_row.get("composite_score"),
+        "composite_score": screen_row.get("composite_score") or screen_row.get("conviction_score"),
+        "conviction_score": screen_row.get("conviction_score"),
+        "data_quality_score": screen_row.get("data_quality_score"),
         "signal": str(screen_row.get("signal") or entry.get("signal") or ""),
         "models_passed": screen_row.get("models_passed"),
+        "rsi_below_35": bool(getattr(checks.get("rsi_below_35"), "ok", False)),
     }
 
 
-def score_memo_objective(memo: dict[str, Any], entry: dict[str, Any]) -> dict[str, Any]:
-    """Per-memo objective counts at the signal session (checks already frozen on import)."""
+def score_memo_objective(
+    memo: dict[str, Any],
+    entry: dict[str, Any],
+    *,
+    sources_dir: Path,
+    as_of: date,
+) -> dict[str, Any]:
+    """Per-memo objective scoring against frozen sources at the signal session."""
+    raw = str(memo.get("raw_text") or "")
     checks = memo.get("checks") or {}
-    parsed = [row for row in checks.get("evidence") or [] if row.get("parsed")]
-    checkable_numbers = [row for row in checks.get("numbers") or [] if row.get("checkable")]
-    quotes_found = sum(1 for row in parsed if row.get("quote_found"))
-    numbers_found = sum(1 for row in checkable_numbers if row.get("found"))
-    quote_rate = round(quotes_found / len(parsed), 4) if parsed else 0.0
-    number_rate = round(numbers_found / len(checkable_numbers), 4) if checkable_numbers else 0.0
-    claim_accuracy = round(0.5 * quote_rate + 0.5 * number_rate, 4)
-    usable = mud.score_memo(memo, entry)
-    gate = _gate_coverage(memo, entry)
+    quotes = quote_claim_stats(checks)
+    claims = extract_numeric_claims(raw)
+    numeric = verify_numeric_claims(claims, sources_dir=sources_dir)
+    claim_accuracy = combined_claim_accuracy(
+        quotes["quote_claim_accuracy"], numeric["numeric_claim_accuracy"]
+    )
+    usable = _usable_axes(memo, entry, numeric, sources_dir)
+    gate = _gate_coverage(raw, entry)
+    breaks = _actionable_breaks(raw)
+    unsupported = int(numeric["unsupported_claims"]) + int(
+        (checks.get("hallucination_flags") or {}).get("quote_not_found") or 0
+    )
     return {
         "claim_accuracy": claim_accuracy,
-        "quote_resolution_rate": quote_rate,
-        "numeric_claim_accuracy": number_rate,
-        "quotes_found": quotes_found,
-        "numbers_found": numbers_found,
-        "parsed_quotes": len(parsed),
-        "checkable_numbers": len(checkable_numbers),
-        "hallucination_count": int(checks.get("hallucination_flag_total") or 0),
-        "hallucination_flags": checks.get("hallucination_flags") or {},
+        "quote_claim_accuracy": quotes["quote_claim_accuracy"],
+        "numeric_claim_accuracy": numeric["numeric_claim_accuracy"],
+        "claims_checked": int(numeric["claims_checked"]) + int(quotes["quotes_checked"]),
+        "claims_supported": int(numeric["claims_supported"]) + int(quotes["quotes_supported"]),
+        "unsupported_claims": unsupported,
+        "quotes_checked": quotes["quotes_checked"],
+        "quotes_supported": quotes["quotes_supported"],
+        "numeric_claims_checked": numeric["claims_checked"],
+        "numeric_claims_supported": numeric["claims_supported"],
+        "numeric_claims": numeric["claims"][:12],
+        "hallucination_count": unsupported,
         "fcf_basis": usable["fcf_basis"],
-        "overlay_binds": usable["overlay"],
-        "actionable_breaks": usable["action"],
-        "filing_bodies_cited": usable["filings"],
+        "overlay_binds": usable["overlay_binds"],
+        "actionable_breaks": breaks,
+        "filing_bodies_cited": usable["filing_bodies_cited"],
         "gate_coverage": gate,
         "outcome_alignment": dict(_OUTCOME_PLACEHOLDER),
+        "as_of": as_of.isoformat(),
     }
 
 
-def _gate_coverage(memo: dict[str, Any], entry: dict[str, Any]) -> dict[str, Any]:
-    raw = str(memo.get("raw_text") or "")
+def _usable_axes(
+    memo: dict[str, Any],
+    entry: dict[str, Any],
+    numeric: dict[str, Any],
+    sources_dir: Path,
+) -> dict[str, int]:
+    checks = memo.get("checks") or {}
+    filings = len(
+        {
+            row.get("path")
+            for row in checks.get("evidence") or []
+            if row.get("filing_body") and row.get("quote_found") and row.get("path")
+        }
+    )
+    overlay = _overlay_score(str(memo.get("raw_text") or ""), entry)
+    fcf = 0
+    for row in numeric.get("claims") or []:
+        metric = str(row.get("metric") or row.get("context") or "").lower()
+        if "fcf" not in metric and "free cash" not in metric:
+            continue
+        if row.get("found") and row.get("path") and "filings/" in str(row["path"]):
+            fcf = max(fcf, 2)
+        elif row.get("found") and str(row.get("matched_in") or "").startswith("screening"):
+            fcf = max(fcf, 1)
+        elif row.get("found"):
+            fcf = max(fcf, 1)
+    if fcf == 0:
+        fcf = mud.score_memo(memo, entry)["fcf_basis"]
+    return {"filing_bodies_cited": filings, "fcf_basis": fcf, "overlay_binds": overlay}
+
+
+def _overlay_score(raw: str, entry: dict[str, Any]) -> int:
     low = raw.lower()
     decline = entry.get("decline_verdict")
     sector = entry.get("sector_verdict")
-    decline_ok = (
-        "declining" in low or "decline" in low
-        if decline == "declining"
-        else bool(mud._CLEAR_DECLINE_RE.search(raw))
-    )
-    sector_ok = "headwind" in low if sector == "headwind" else bool(mud._SOUND_SECTOR_RE.search(raw))
-    cheap_ok = bool(_CHEAPNESS_RE.search(raw)) and (
-        int((memo.get("checks") or {}).get("numbers_found") or 0) > 0
-        or "composite" in low
-        or str(entry.get("composite_score") or "") in raw
-    )
+    if decline == "declining":
+        decline_ok = "declin" in low
+    elif decline == "clear":
+        decline_ok = bool(mud._CLEAR_DECLINE_RE.search(raw)) or "not declining" in low
+    else:
+        decline_ok = bool(mud._CLEAR_DECLINE_RE.search(raw))
+    if sector == "headwind":
+        sector_ok = "headwind" in low
+    elif sector == "sound":
+        sector_ok = bool(mud._SOUND_SECTOR_RE.search(raw)) or "no sector" in low
+    else:
+        sector_ok = bool(mud._SOUND_SECTOR_RE.search(raw))
+    rsi = entry.get("rsi_14")
+    rsi_ok = False
+    if rsi is not None:
+        rsi_ok = (
+            str(rsi) in raw
+            or f"{float(rsi):.1f}" in raw
+            or (float(rsi) < 35 and ("rsi" in low and ("below 35" in low or "oversold" in low)))
+        )
+    elif entry.get("rsi_below_35"):
+        rsi_ok = "rsi" in low and ("below 35" in low or "oversold" in low)
+    return int(decline_ok) + int(sector_ok) + int(rsi_ok)
+
+
+def _gate_coverage(raw: str, entry: dict[str, Any]) -> dict[str, Any]:
+    low = raw.lower()
+    decline = entry.get("decline_verdict")
+    sector = entry.get("sector_verdict")
+    if decline == "declining":
+        decline_ok = "declin" in low
+    elif decline == "clear":
+        decline_ok = bool(mud._CLEAR_DECLINE_RE.search(raw)) or "not declining" in low
+    else:
+        decline_ok = "declin" in low or bool(mud._CLEAR_DECLINE_RE.search(raw))
+    if sector == "headwind":
+        sector_ok = "headwind" in low
+    elif sector == "sound":
+        sector_ok = bool(mud._SOUND_SECTOR_RE.search(raw)) or "no headwind" in low
+    else:
+        sector_ok = "sector" in low
+    cheap_ok = bool(_CHEAPNESS_RE.search(raw))
+    for token in (
+        entry.get("composite_score"),
+        entry.get("conviction_score"),
+        entry.get("signal"),
+        entry.get("models_passed"),
+    ):
+        if token is not None and str(token) in raw:
+            cheap_ok = True
+            break
     return {
         "operating_decline": int(decline_ok),
         "sector_headwind": int(sector_ok),
@@ -154,69 +245,79 @@ def _gate_coverage(memo: dict[str, Any], entry: dict[str, Any]) -> dict[str, Any
             "sector_verdict": sector,
             "rsi_14": entry.get("rsi_14"),
             "composite_score": entry.get("composite_score"),
+            "conviction_score": entry.get("conviction_score"),
+            "signal": entry.get("signal"),
         },
     }
 
 
-def _pair_score(incumbent: dict[str, Any], challenger: dict[str, Any]) -> tuple[int, int, int]:
-    """Return (incumbent_points, challenger_points, ties) on objective axes."""
-    wins = {"incumbent": 0, "challenger": 0, "tie": 0}
-    for key in ("claim_accuracy",):
-        left = float(incumbent[key])
-        right = float(challenger[key])
-        if left > right:
-            wins["incumbent"] += 1
-        elif right > left:
-            wins["challenger"] += 1
-        else:
-            wins["tie"] += 1
-    for key in ("gate_coverage",):
-        left = int((incumbent.get(key) or {}).get("total") or 0)
-        right = int((challenger.get(key) or {}).get("total") or 0)
-        if left > right:
-            wins["incumbent"] += 1
-        elif right > left:
-            wins["challenger"] += 1
-        else:
-            wins["tie"] += 1
-    left_h = int(incumbent.get("hallucination_count") or 0)
-    right_h = int(challenger.get("hallucination_count") or 0)
-    if left_h < right_h:
-        wins["incumbent"] += 1
-    elif right_h < left_h:
-        wins["challenger"] += 1
-    else:
-        wins["tie"] += 1
-    usable_axes = ("filings", "fcf_basis", "overlay_binds", "actionable_breaks")
-    for axis in usable_axes:
-        left = int(incumbent.get(axis) or 0)
-        right = int(challenger.get(axis) or 0)
-        if left > right:
-            wins["incumbent"] += 1
-        elif right > left:
-            wins["challenger"] += 1
-        else:
-            wins["tie"] += 1
-    return wins["incumbent"], wins["challenger"], wins["tie"]
+def _actionable_breaks(raw: str) -> int:
+    sections = parse_appendix(raw)
+    lines = list(sections.get("thesis_breaks") or [])
+    for line in raw.splitlines():
+        if re.search(r"thesis|would (fail|break)|do-not-own|pass if", line, re.I) and re.search(
+            r"\d", line
+        ):
+            lines.append(line)
+    return sum(
+        1
+        for line in lines
+        if re.search(r"\d", line) and _ACTION_TOPIC_RE.search(line)
+    )
 
 
-def _prefer_objective(
-    incumbent: dict[str, Any], challenger: dict[str, Any]
-) -> str:
-    i_w, c_w, _ = _pair_score(incumbent, challenger)
-    if c_w > i_w:
+def _pair_points(incumbent: dict[str, Any], challenger: dict[str, Any]) -> tuple[float, float]:
+    """Higher is better for each side."""
+
+    def score(row: dict[str, Any]) -> float:
+        acc = row.get("claim_accuracy")
+        base = float(acc) if acc is not None else 0.0
+        gate = int((row.get("gate_coverage") or {}).get("total") or 0)
+        usable = (
+            int(row.get("filing_bodies_cited") or 0)
+            + int(row.get("fcf_basis") or 0)
+            + int(row.get("overlay_binds") or 0)
+            + int(row.get("actionable_breaks") or 0)
+        )
+        unsupported = int(row.get("unsupported_claims") or 0)
+        return base * 10 + gate + usable * 0.25 - unsupported * 0.5
+
+    return score(incumbent), score(challenger)
+
+
+def _prefer_objective(incumbent: dict[str, Any], challenger: dict[str, Any]) -> str:
+    left, right = _pair_points(incumbent, challenger)
+    if right > left:
         return "challenger"
-    if i_w > c_w:
+    if left > right:
         return "incumbent"
     return "tie"
 
 
+def _ensure_sources(
+    repo_root: Path, store: Path, slug: str, entry: dict[str, Any], status: dict[str, Any]
+) -> Path:
+    snap = mmc.work_dir(repo_root, WORK_REL) / slug / "sources"
+    pair = (status.get("pairs") or {}).get(slug) or {}
+    inputs = pair.get("inputs") or {}
+    if snap.is_dir() and inputs.get("sha256"):
+        digest = mmc.snapshot_digest(snap)
+        if digest.get("sha256") == inputs.get("sha256"):
+            return snap
+    commit = inputs.get("git_commit")
+    if not commit:
+        return snap
+    source = mmc._sources_for(entry, repo_root)
+    mmc.restore_sources(repo_root, str(commit), source, snap)
+    return snap
+
+
 def run_assessment(repo_root: Path, store: Path, *, now: datetime | None = None) -> dict[str, Any]:
-    """Score every pair in the store; does not write unless caller persists."""
     root = Path(repo_root)
     manifest = load_json(store / "manifest.json")
     key = load_json(store / "blind_key.json")
     results = load_json(store / "results.json")
+    status = load_json(store / "status.json") or {}
     if not manifest or not key or not results:
         raise FileNotFoundError("manifest.json, blind_key.json and results.json are required")
     incumbent = manifest["models"]["incumbent"]
@@ -224,10 +325,7 @@ def run_assessment(repo_root: Path, store: Path, *, now: datetime | None = None)
     by_slug = {row["slug"]: dict(row) for row in manifest.get("names") or []}
     moment = now or datetime.now(UTC)
     pairs: list[dict[str, Any]] = []
-    totals = {
-        incumbent: _blank_totals(),
-        challenger: _blank_totals(),
-    }
+    totals = {incumbent: _blank_totals(), challenger: _blank_totals()}
     wins = {"incumbent": 0, "challenger": 0, "tie": 0}
     judged = {row["slug"] for row in results.get("names") or []}
     for slug in sorted(judged):
@@ -236,11 +334,15 @@ def run_assessment(repo_root: Path, store: Path, *, now: datetime | None = None)
         if not labels or entry is None:
             continue
         enriched = {**entry, **gate_bind_at_session(root, entry)}
+        as_of = parse_day(entry.get("session")) or date.today()
+        sources_dir = _ensure_sources(root, store, slug, entry, status)
         scored: dict[str, dict[str, Any]] = {}
         for label, model in labels.items():
             memo = load_json(store / "memos" / slug / f"{label}.json")
             if memo:
-                scored[model] = score_memo_objective(memo, enriched)
+                scored[model] = score_memo_objective(
+                    memo, enriched, sources_dir=sources_dir, as_of=as_of
+                )
         inc_score = scored.get(incumbent)
         chal_score = scored.get(challenger)
         if not inc_score or not chal_score:
@@ -260,15 +362,13 @@ def run_assessment(repo_root: Path, store: Path, *, now: datetime | None = None)
             }
         )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "comparison_id": manifest.get("comparison_id"),
         "rule": RULE,
         "generated_at": moment.isoformat(),
         "owner_decision": (
-            "Replace the six-name human blind calibration with objective assessment "
-            "against committed PIT data (filing bodies, FCF basis, overlay, price binds, "
-            "gate coverage). Presentation and blind-judge preference are not the "
-            "calibration gate."
+            "Objective PIT assessment replaces owner calibration. Decide on accuracy, "
+            "unsupported claims and gate coverage; blind LLM judge is reference only."
         ),
         "pair_wins": wins,
         "pairs_scored": len(pairs),
@@ -283,8 +383,11 @@ def run_assessment(repo_root: Path, store: Path, *, now: datetime | None = None)
 
 def _blank_totals() -> dict[str, Any]:
     return {
-        "claim_accuracy": 0.0,
-        "hallucination_count": 0,
+        "claim_accuracy_sum": 0.0,
+        "claim_accuracy_n": 0,
+        "claims_checked": 0,
+        "claims_supported": 0,
+        "unsupported_claims": 0,
         "gate_coverage_total": 0,
         "filing_bodies_cited": 0,
         "fcf_basis": 0,
@@ -294,13 +397,25 @@ def _blank_totals() -> dict[str, Any]:
 
 
 def _add_totals(bucket: dict[str, Any], score: dict[str, Any]) -> None:
-    bucket["claim_accuracy"] += float(score.get("claim_accuracy") or 0)
-    bucket["hallucination_count"] += int(score.get("hallucination_count") or 0)
+    acc = score.get("claim_accuracy")
+    if acc is not None:
+        bucket["claim_accuracy_sum"] += float(acc)
+        bucket["claim_accuracy_n"] += 1
+    bucket["claims_checked"] += int(score.get("claims_checked") or 0)
+    bucket["claims_supported"] += int(score.get("claims_supported") or 0)
+    bucket["unsupported_claims"] += int(score.get("unsupported_claims") or 0)
     bucket["gate_coverage_total"] += int((score.get("gate_coverage") or {}).get("total") or 0)
     bucket["filing_bodies_cited"] += int(score.get("filing_bodies_cited") or 0)
     bucket["fcf_basis"] += int(score.get("fcf_basis") or 0)
     bucket["overlay_binds"] += int(score.get("overlay_binds") or 0)
     bucket["actionable_breaks"] += int(score.get("actionable_breaks") or 0)
+
+
+def _mean_accuracy(totals_row: dict[str, Any]) -> float | None:
+    n = int(totals_row.get("claim_accuracy_n") or 0)
+    if not n:
+        return None
+    return round(float(totals_row.get("claim_accuracy_sum") or 0) / n, 4)
 
 
 def write_assessment(repo_root: Path, store: Path, *, now: datetime | None = None) -> dict[str, Any]:
@@ -316,10 +431,9 @@ def decide_store(
     objective: dict[str, Any] | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
-    """Rule v2 decide with objective assessment replacing owner calibration."""
     objective = objective or load_json(store / "objective_assessment.json")
-    if not objective:
-        raise FileNotFoundError("objective_assessment.json missing; run objective --apply first")
+    if not objective or objective.get("rule") != RULE:
+        raise FileNotFoundError("objective_assessment.json missing or stale; run objective --apply")
     manifest = load_json(store / "manifest.json")
     results = load_json(store / "results.json")
     judge_results = load_json(store / "judge_results.json")
@@ -335,156 +449,133 @@ def decide_store(
     challenger = manifest["models"]["challenger"]
     generated = {row["slug"] for row in results.get("names") or []}
     judged = {p["slug"]: p for p in judge_results.get("pairs") or [] if p["slug"] in generated}
-    obj_by_slug = {row["slug"]: row for row in objective.get("pairs") or []}
+    pairs_scored = int(objective.get("pairs_scored") or 0)
+    objective_complete = pairs_scored >= len(judged)
+    obj_prefs = objective.get("pair_wins") or {}
+    totals = objective.get("totals") or {}
+    inc_t, chal_t = totals.get(incumbent) or {}, totals.get(challenger) or {}
+    inc_acc, chal_acc = _mean_accuracy(inc_t), _mean_accuracy(chal_t)
 
-    prefs = {"challenger": 0, "incumbent": 0, "tie": 0}
-    effect = {"challenger": 0, "incumbent": 0, "tie": 0}
-    gains: list[float] = []
+    judge_prefs = {"challenger": 0, "incumbent": 0, "tie": 0}
+    judge_gains: list[float] = []
     for slug, pair in judged.items():
         labels = key["names"][slug]
-        pick = pair["preferred"]
-        side = _side(labels, pick, challenger)
-        prefs[side] += 1
-        calibration = load_json(store / "calibration.json") or {}
-        sample = {row["slug"]: row for row in calibration.get("sample") or []}
-        srow = sample.get(slug) or {}
-        if srow.get("book_effect_disagreement"):
-            effect[side] += 1
+        side = mmc._side(labels, pair["preferred"], challenger)
+        judge_prefs[side] += 1
         scores = pair["scores"]
-        gains.append(
+        judge_gains.append(
             float(scores[_label_of(labels, challenger)]["total"])
             - float(scores[_label_of(labels, incumbent)]["total"])
         )
 
-    obj_prefs = objective.get("pair_wins") or {}
-    pairs_scored = int(objective.get("pairs_scored") or 0)
-    objective_complete = pairs_scored >= len(judged) and all(slug in obj_by_slug for slug in judged)
-
-    agg = results.get("by_model") or {}
-    inc, chal = agg.get(incumbent) or {}, agg.get(challenger) or {}
-    per_memo = chal.get("charged_usd_per_memo") or estimated_memo_usd(challenger)
+    per_memo = estimated_memo_usd(challenger)
     weekly = round(per_memo * WEEKLY_MEMO_HIGH, 2)
     complete = len(judged)
-    totals = objective.get("totals") or {}
-    inc_t = totals.get(incumbent) or {}
-    chal_t = totals.get(challenger) or {}
+
+    def _not_worse(left: Any, right: Any) -> bool:
+        if left is None or right is None:
+            return True
+        return float(right) >= float(left)
 
     checks = {
         "complete_pairs": {
             "value": complete,
-            "need": f">= {min_complete} pairs with both memos and both judge orders",
+            "need": f">= {min_complete} pairs scored",
             "ok": complete >= min_complete,
         },
-        "judge_prefers_challenger": {
-            "value": prefs,
+        "objective_assessment": {
+            "value": {"pairs_scored": pairs_scored, "judged_pairs": complete},
+            "need": "every pair has objective_assessment rows",
+            "ok": objective_complete,
+        },
+        "objective_pair_preference": {
+            "value": obj_prefs,
             "need": (
-                f"order-consistent judge preference: challenger >= {min_challenger} "
-                f"and incumbent <= {max_incumbent}"
+                f"objective composite score wins: challenger >= {min_challenger}, "
+                f"incumbent <= {max_incumbent}"
             ),
-            "ok": prefs["challenger"] >= min_challenger and prefs["incumbent"] <= max_incumbent,
+            "ok": obj_prefs.get("challenger", 0) >= min_challenger
+            and obj_prefs.get("incumbent", 0) <= max_incumbent,
         },
-        "judge_rubric_gain": {
-            "value": round(mean(gains), 2) if gains else None,
-            "need": f"mean judge challenger minus incumbent total (of 15) >= {MIN_RUBRIC_GAIN}",
-            "ok": bool(gains) and mean(gains) >= MIN_RUBRIC_GAIN,
+        "claim_accuracy_not_worse": {
+            "value": {incumbent: inc_acc, challenger: chal_acc},
+            "need": "mean claim accuracy challenger >= incumbent (N/A excluded per memo)",
+            "ok": _not_worse(inc_acc, chal_acc),
         },
-        "citations_not_worse": {
+        "unsupported_not_worse": {
             "value": {
-                "incumbent": inc.get("quote_resolution_rate"),
-                "challenger": chal.get("quote_resolution_rate"),
+                incumbent: inc_t.get("unsupported_claims"),
+                challenger: chal_t.get("unsupported_claims"),
             },
-            "need": "challenger quote resolution rate >= incumbent",
-            "ok": float(chal.get("quote_resolution_rate") or 0)
-            >= float(inc.get("quote_resolution_rate") or 0),
+            "need": "total unsupported claims challenger <= incumbent",
+            "ok": int(chal_t.get("unsupported_claims") or 0)
+            <= int(inc_t.get("unsupported_claims") or 0),
         },
-        "hallucination_not_worse": {
+        "gate_coverage_not_worse": {
             "value": {
-                "incumbent": inc.get("hallucination_flag_total"),
-                "challenger": chal.get("hallucination_flag_total"),
+                incumbent: inc_t.get("gate_coverage_total"),
+                challenger: chal_t.get("gate_coverage_total"),
             },
-            "need": "challenger hallucination flags <= incumbent",
-            "ok": int(chal.get("hallucination_flag_total") or 0)
-            <= int(inc.get("hallucination_flag_total") or 0),
-        },
-        "book_effect_disagreements": {
-            "value": effect,
-            "need": "where one verdict blocks entry and the other does not, challenger preferred at least as often",
-            "ok": effect["challenger"] >= effect["incumbent"],
+            "need": "total gate coverage points challenger >= incumbent",
+            "ok": int(chal_t.get("gate_coverage_total") or 0)
+            >= int(inc_t.get("gate_coverage_total") or 0),
         },
         "weekly_cost_fits": {
             "value": {"per_memo_usd": per_memo, "weekly_high_usd": weekly},
-            "need": f"{WEEKLY_MEMO_HIGH} memos a week <= ${STRATEGY_BOOK_MEMO_RAISE_USD:.0f} strategy_book_memo_raise",
+            "need": f"{WEEKLY_MEMO_HIGH} memos a week <= ${STRATEGY_BOOK_MEMO_RAISE_USD:.0f}",
             "ok": weekly <= STRATEGY_BOOK_MEMO_RAISE_USD,
         },
-        "objective_assessment": {
-            "value": {
-                "pairs_scored": pairs_scored,
-                "judged_pairs": complete,
-                "pair_wins": obj_prefs,
-                "mean_claim_accuracy": {
-                    incumbent: round(
-                        float(inc_t.get("claim_accuracy") or 0) / max(pairs_scored, 1), 4
-                    ),
-                    challenger: round(
-                        float(chal_t.get("claim_accuracy") or 0) / max(pairs_scored, 1), 4
-                    ),
-                },
-                "hallucination_total": {
-                    incumbent: inc_t.get("hallucination_count"),
-                    challenger: chal_t.get("hallucination_count"),
-                },
-                "gate_coverage_total": {
-                    incumbent: inc_t.get("gate_coverage_total"),
-                    challenger: chal_t.get("gate_coverage_total"),
-                },
-            },
-            "need": (
-                f"every judged pair scored PIT on committed data ({pairs_scored}/{complete}); "
-                "replaces owner calibration sample"
-            ),
-            "ok": objective_complete,
-        },
     }
-    judge_trusted = objective_complete
-    governing = "objective_data"
-    if judge_trusted:
-        if all(row["ok"] for row in checks.values()):
-            outcome = "switch"
-        elif complete >= min_complete and (
-            prefs["incumbent"] >= prefs["challenger"] or not checks["hallucination_not_worse"]["ok"]
-        ):
-            outcome = "keep"
-        else:
-            outcome = "inconclusive_keep"
+    deciding = [
+        "complete_pairs",
+        "objective_assessment",
+        "objective_pair_preference",
+        "claim_accuracy_not_worse",
+        "unsupported_not_worse",
+        "gate_coverage_not_worse",
+        "weekly_cost_fits",
+    ]
+    if all(checks[name]["ok"] for name in deciding):
+        outcome = "switch"
+    elif complete >= min_complete and (
+        obj_prefs.get("incumbent", 0) >= obj_prefs.get("challenger", 0)
+        or not checks["unsupported_not_worse"]["ok"]
+    ):
+        outcome = "keep"
     else:
         outcome = "inconclusive_keep"
 
+    failed = [name for name in deciding if not checks[name]["ok"]]
+    reasons = [f"{name} failed" for name in failed]
+
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "comparison_id": manifest["comparison_id"],
         "decision_rule_version": DECISION_RULE_VERSION,
         "decision_rule_variant": manifest.get("decision_rule_variant"),
-        "decision_thresholds": th,
         "objective_rule": RULE,
         "generated_at": moment.isoformat(),
         "outcome": outcome,
-        "governing": governing,
-        "judge_trusted": judge_trusted,
+        "governing": "objective_data",
+        "outcome_reasons": reasons or ["all objective deciding checks passed"],
         "human_rating_used": False,
         "judge_model": judge_results.get("judge_model"),
         "checks": checks,
         "objective_summary": {
             "pair_wins": obj_prefs,
             "totals": totals,
+            "mean_claim_accuracy": {incumbent: inc_acc, challenger: chal_acc},
+        },
+        "blind_judge_reference": {
+            "pair_preferences": judge_prefs,
+            "mean_rubric_gain": round(sum(judge_gains) / len(judge_gains), 2) if judge_gains else None,
+            "note": "Reference only; not used for decide_shadow outcome.",
         },
         "incumbent": incumbent,
         "challenger": challenger,
         "note": (
-            "switch: owner approves, then the memo model change is logged as an "
-            "operational_switches row on docs/data/strategy_book_registration.json "
-            "(not a rule change) and the memo runner's model is changed in its own PR. "
-            "keep / inconclusive_keep: composer-2.5 stays; nothing changes. "
-            "Owner calibration was replaced by objective_assessment.json."
+            "switch still needs owner approval and operational_switches row. "
+            "keep / inconclusive_keep: composer-2.5 stays."
         ),
         "observe_only": True,
         "influences_live": False,
@@ -492,20 +583,21 @@ def decide_store(
 
 
 def readout_summary(assessment: dict[str, Any]) -> str:
-    """One-line summary for ops findings."""
     wins = assessment.get("pair_wins") or {}
     totals = assessment.get("totals") or {}
     pairs = int(assessment.get("pairs_scored") or 0)
-    inc = totals.get("incumbent") or {}
-    chal = totals.get("challenger") or {}
-    m_inc = round(float(inc.get("claim_accuracy") or 0) / max(pairs, 1), 3)
-    m_chal = round(float(chal.get("claim_accuracy") or 0) / max(pairs, 1), 3)
+    keys = list(totals)
+    inc = totals[keys[0]] if keys else {}
+    chal = totals[keys[1]] if len(keys) > 1 else {}
+    m_inc = _mean_accuracy(inc)
+    m_chal = _mean_accuracy(chal)
     return (
-        f"Objective {pairs} pairs: mean claim accuracy incumbent {m_inc}, challenger {m_chal}; "
-        f"hallucinations {inc.get('hallucination_count')} vs {chal.get('hallucination_count')}; "
-        f"gate coverage totals {inc.get('gate_coverage_total')} vs {chal.get('gate_coverage_total')}; "
-        f"objective pair wins {wins.get('incumbent', 0)} incumbent, "
-        f"{wins.get('challenger', 0)} challenger, {wins.get('tie', 0)} ties."
+        f"Objective {pairs} pairs: claims checked {inc.get('claims_checked')} vs "
+        f"{chal.get('claims_checked')}; mean accuracy "
+        f"{m_inc if m_inc is not None else 'N/A'} vs {m_chal if m_chal is not None else 'N/A'}; "
+        f"unsupported {inc.get('unsupported_claims')} vs {chal.get('unsupported_claims')}; "
+        f"gate coverage {inc.get('gate_coverage_total')} vs {chal.get('gate_coverage_total')}; "
+        f"pair wins {wins}."
     )
 
 
