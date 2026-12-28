@@ -486,12 +486,14 @@ jobs:
           NEXT_DRAIN_GENERATION: ${{ steps.loop.outputs.next_drain_generation }}
           MAX_DRAIN_GENERATIONS: ${{ github.event.inputs.max_drain_generations || '12' }}
         run: |
+          # Saturday quiet-bundle window / Sunday quiet-bundle window — ingest_loop_chain_blocked_in_quiet_bundle
           python3 - <<'PY'
           import json
           import os
           from value_investor.ingest_loop import (
               coalesce_ingest_loop_followup_dispatch,
               ingest_loop_chain_blocked_in_quiet_bundle,
+              saturday_cap_max_drain_generations,
           )
 
           blocked, reason = ingest_loop_chain_blocked_in_quiet_bundle()
@@ -507,7 +509,10 @@ jobs:
           max_gen = os.environ.get("MAX_DRAIN_GENERATIONS") or "12"
           if not max_gen.isdigit():
               raise SystemExit("Rejecting unsafe max_drain_generations")
-          max_gen_i = int(max_gen)
+          raw_max = int(max_gen)
+          max_gen_i = saturday_cap_max_drain_generations(raw_max)
+          if max_gen_i == 6 and raw_max > 6:
+              print("Saturday pre-Sunday deepen — capping max_drain_generations=6")
           if next_gen > max_gen_i:
               print(f"Drain generation {next_gen} exceeds cap {max_gen_i} — stop")
               raise SystemExit(0)
@@ -538,12 +543,14 @@ jobs:
           NEXT_DRAIN_GENERATION: ${{ steps.loop.outputs.next_drain_generation }}
           MAX_DRAIN_GENERATIONS: ${{ github.event.inputs.max_drain_generations || '12' }}
         run: |
+          # Saturday quiet-bundle window / Sunday quiet-bundle window — ingest_loop_chain_blocked_in_quiet_bundle
           python3 - <<'PY'
           import json
           import os
           from value_investor.ingest_loop import (
               coalesce_ingest_loop_followup_dispatch,
               ingest_loop_chain_blocked_in_quiet_bundle,
+              saturday_cap_max_drain_generations,
           )
 
           blocked, reason = ingest_loop_chain_blocked_in_quiet_bundle()
@@ -555,7 +562,10 @@ jobs:
           max_gen = os.environ.get("MAX_DRAIN_GENERATIONS") or "12"
           if not max_gen.isdigit():
               raise SystemExit("Rejecting unsafe max_drain_generations")
-          max_gen_i = int(max_gen)
+          raw_max = int(max_gen)
+          max_gen_i = saturday_cap_max_drain_generations(raw_max)
+          if max_gen_i == 6 and raw_max > 6:
+              print("Saturday pre-Sunday deepen — capping max_drain_generations=6")
           if next_gen > max_gen_i:
               print(f"Drain generation {next_gen} exceeds cap {max_gen_i} — stop")
               raise SystemExit(0)
