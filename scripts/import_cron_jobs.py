@@ -86,9 +86,7 @@ def _load_committed_payload_hashes() -> dict[str, str]:
     return {str(k): str(v) for k, v in raw.items()}
 
 
-def _record_last_applied_payload(
-    hashes: dict[str, str], spec_key: str, intended_hash: str
-) -> bool:
+def _record_last_applied_payload(hashes: dict[str, str], spec_key: str, intended_hash: str) -> bool:
     """Persist one key immediately after a successful PATCH/PUT; True when the file changed."""
     if hashes.get(spec_key) == intended_hash:
         return False
@@ -98,19 +96,12 @@ def _record_last_applied_payload(
 
 def _write_committed_payload_hashes(hashes: dict[str, str]) -> bool:
     """Persist last-applied fingerprints; True when the file changed."""
-    state = {
-        "schema_version": 2,
-        "pat_fingerprint_mode": "placeholder",
-        "payload_sha256": dict(sorted(hashes.items())),
-    }
-    text = json.dumps(state, indent=2) + "\n"
-    if _IMPORT_STATE_JSON.is_file():
-        existing = _IMPORT_STATE_JSON.read_text(encoding="utf-8")
-        if existing == text:
-            return False
-    _IMPORT_STATE_JSON.parent.mkdir(parents=True, exist_ok=True)
-    _IMPORT_STATE_JSON.write_text(text, encoding="utf-8")
-    return True
+    from value_investor.cron_job_org_state import load_import_state, write_import_state
+
+    state = load_import_state()
+    state["payload_sha256"] = dict(sorted(hashes.items()))
+    state.setdefault("pat_fingerprint_mode", "placeholder")
+    return write_import_state(state)
 
 
 @dataclass(frozen=True)
@@ -686,6 +677,7 @@ _COOLOFF_MESSAGE = (
     "Docs: docs/ops/dashboard-bridge.md#cron-joborg-429-cool-off"
 )
 
+
 class CronJobRateLimitedError(RuntimeError):
     """Sustained cron-job.org 429 — cool off; do not thrash."""
 
@@ -737,6 +729,33 @@ def _committed_fingerprint_placeholder(spec: CronJobSpec) -> str:
     return _payload_fingerprint(spec, _PAT_PLACEHOLDER)
 
 
+_SCHEDULE_LIST_FIELDS = frozenset({"hours", "minutes", "mdays", "months", "wdays"})
+
+
+def _normalize_schedule_field(field: str, value: Any) -> Any:
+    """Coerce cron-job.org schedule fragments for equality checks.
+
+      ``GET /jobs`` list entries use scalar ``expiresAt`` (and sometimes scalar slot
+      values); our upsert payload uses the same scalars for ``expiresAt`` but list
+    fields for slots.
+    """
+    if field == "timezone":
+        return str(value or "UTC")
+    if field == "expiresAt":
+        if value is None or value == []:
+            return 0
+        if isinstance(value, (list, tuple)):
+            return int(value[0]) if value else 0
+        return int(value)
+    if field in _SCHEDULE_LIST_FIELDS:
+        if value is None:
+            return []
+        if isinstance(value, (list, tuple)):
+            return [int(x) for x in value]
+        return [int(value)]
+    return value
+
+
 def _remote_job_matches_built_payload(
     remote: dict[str, Any], *, built: dict[str, Any], dispatch_body: dict[str, Any]
 ) -> bool:
@@ -753,8 +772,11 @@ def _remote_job_matches_built_payload(
     if int(remote.get("requestMethod") or REQUEST_METHOD_POST) != int(job["requestMethod"]):
         return False
     remote_schedule = remote.get("schedule") or {}
+    built_schedule = job["schedule"]
     for field in ("timezone", "expiresAt", "hours", "minutes", "mdays", "months", "wdays"):
-        if list(remote_schedule.get(field, [])) != list(job["schedule"].get(field, [])):
+        remote_val = _normalize_schedule_field(field, remote_schedule.get(field))
+        built_val = _normalize_schedule_field(field, built_schedule.get(field))
+        if remote_val != built_val:
             return False
     ext = remote.get("extendedData") or {}
     raw_body = ext.get("body")
@@ -817,8 +839,12 @@ def _cronjob_request(
 
 
 def _list_jobs(api_key: str) -> list[dict[str, Any]]:
+    from value_investor.cron_job_org_state import merge_job_ids_from_cron_list
+
     payload = _cronjob_request("GET", "/jobs", api_key=api_key)
-    return list(payload.get("jobs") or [])
+    jobs = list(payload.get("jobs") or [])
+    merge_job_ids_from_cron_list(jobs)
+    return jobs
 
 
 def _seed_known_jobs(specs: list[CronJobSpec]) -> dict[str, dict[str, Any]]:
@@ -927,9 +953,7 @@ def import_job(
             current = {"title": spec.title, "jobId": known_id}
             existing[spec.title] = current
 
-    if live and _remote_job_matches_built_payload(
-        live, built=payload, dispatch_body=dispatch_body
-    ):
+    if live and _remote_job_matches_built_payload(live, built=payload, dispatch_body=dispatch_body):
         return {
             "action": "skipped",
             "title": spec.title,
@@ -1061,6 +1085,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="Emit machine-readable results")
     args = parser.parse_args(argv)
 
+    from value_investor import cron_job_org_state as _cron_state
+
+    _cron_state._STATE_PATH = _IMPORT_STATE_JSON
+
     api_key = os.environ.get("CRONJOB_API_KEY", "").strip()
     if not args.dry_run and not api_key:
         print("CRONJOB_API_KEY is required (cron-job.org → Settings → API)", file=sys.stderr)
@@ -1111,9 +1139,7 @@ def main(argv: list[str] | None = None) -> int:
                     existing_by_title.setdefault(title, stub)
                 if args.disable_legacy_ingest:
                     for title, job_id in KNOWN_LEGACY_JOB_IDS.items():
-                        existing_by_title.setdefault(
-                            title, {"title": title, "jobId": job_id}
-                        )
+                        existing_by_title.setdefault(title, {"title": title, "jobId": job_id})
         except CronJobRateLimitedError as exc:
             print(str(exc), file=sys.stderr)
             return EXIT_RATE_LIMITED
@@ -1173,8 +1199,11 @@ def main(argv: list[str] | None = None) -> int:
             enabled = row.get("enabled")
             enabled_bit = "" if enabled is None else f" enabled={str(bool(enabled)).lower()}"
             print(f"{row['action']}: {title} (jobId={row.get('jobId', '?')}{enabled_bit})")
+        from value_investor.cron_job_org_state import record_api_usage
+
+        run_calls, daily = record_api_usage(CronApiCallCounter.count)
         print(
-            f"cron-job.org API calls this run: {CronApiCallCounter.count}",
+            f"cron-job.org API calls this run: {run_calls} (daily total {daily})",
             file=sys.stderr,
         )
     return 0

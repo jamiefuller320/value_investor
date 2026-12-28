@@ -11,10 +11,15 @@ from __future__ import annotations
 import json
 import logging
 import os
-import urllib.error
-import urllib.request
 from typing import Any
 
+from value_investor.cron_job_org_api import (
+    CronJobRateLimitedError,
+    cronjob_request,
+    flush_api_usage_log,
+    list_jobs_for_spec_keys,
+)
+from value_investor.cron_job_org_state import load_job_id_store
 from value_investor.market_paper_shard import (
     MARKET_SESSION_DEFAULTS,
     session_defaults_for_market,
@@ -24,7 +29,6 @@ from value_investor.workflow_pat import resolve_workflow_dispatch_pat
 
 logger = logging.getLogger(__name__)
 
-CRONJOB_ENDPOINT = "https://api.cron-job.org"
 REQUEST_METHOD_POST = 1
 EPOCH0_WEEKDAY_WORKFLOW = "library-epoch0-weekday.yml"
 DEFAULT_REPO = "jamiefuller320/value_investor"
@@ -118,41 +122,6 @@ def unmapped_admitted_markets(policy: dict[str, Any] | None) -> list[str]:
         if not cron_keys_for_market(market_id):
             out.append(market_id)
     return out
-
-
-def _cronjob_request(
-    method: str,
-    path: str,
-    *,
-    api_key: str,
-    payload: dict[str, Any] | None = None,
-) -> dict[str, Any]:
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-    }
-    data = None
-    if payload is not None:
-        data = json.dumps(payload).encode("utf-8")
-    request = urllib.request.Request(
-        f"{CRONJOB_ENDPOINT}{path}",
-        data=data,
-        headers=headers,
-        method=method,
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=60) as response:
-            body = response.read().decode("utf-8")
-            return json.loads(body) if body else {}
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"{method} {path} failed ({exc.code}): {detail}") from exc
-
-
-def _list_jobs(api_key: str) -> list[dict[str, Any]]:
-    payload = _cronjob_request("GET", "/jobs", api_key=api_key)
-    return list(payload.get("jobs") or [])
 
 
 def _job_payload(key: str, *, gh_pat: str) -> dict[str, Any]:
@@ -268,38 +237,79 @@ def ensure_epoch0_weekday_crons(
             "unmapped_markets": unmapped,
         }
 
-    listed = jobs if jobs is not None else _list_jobs(api_key)
+    job_ids, _, _, _ = load_job_id_store()
+    listed = jobs
+    if listed is None and not (
+        not update_existing and wanted and all(k in job_ids for k in wanted)
+    ):
+        listed = list_jobs_for_spec_keys(wanted, api_key)
+    elif listed is None:
+        listed = []
+    if listed is None:
+        flush_api_usage_log()
+        return {
+            "rate_limited": True,
+            "skipped": False,
+            "keys": wanted,
+            "unknown_keys": unknown,
+            "unmapped_markets": unmapped,
+            "results": [],
+        }
+
     existing = {job.get("title"): job for job in listed}
     results: list[dict[str, Any]] = []
-    for key in wanted:
-        title = EPOCH0_WEEKDAY_SLOTS[key]["title"]
-        current = existing.get(title)
-        if current and current.get("jobId") and not update_existing:
+    try:
+        for key in wanted:
+            title = EPOCH0_WEEKDAY_SLOTS[key]["title"]
+            known_id = job_ids.get(key)
+            current = existing.get(title)
+            if not update_existing and known_id is not None:
+                results.append({"action": "present", "key": key, "title": title, "jobId": known_id})
+                continue
+            if current and current.get("jobId") and not update_existing:
+                results.append(
+                    {
+                        "action": "present",
+                        "key": key,
+                        "title": title,
+                        "jobId": current["jobId"],
+                    }
+                )
+                continue
+            payload = _job_payload(key, gh_pat=gh_pat)
+            if current and current.get("jobId"):
+                cronjob_request(
+                    "PATCH",
+                    f"/jobs/{current['jobId']}",
+                    api_key=api_key,
+                    payload=payload,
+                )
+                results.append(
+                    {"action": "updated", "key": key, "title": title, "jobId": current["jobId"]}
+                )
+                continue
+            created = cronjob_request("PUT", "/jobs", api_key=api_key, payload=payload)
             results.append(
-                {"action": "present", "key": key, "title": title, "jobId": current["jobId"]}
+                {
+                    "action": "created",
+                    "key": key,
+                    "title": title,
+                    "jobId": created.get("jobId"),
+                }
             )
-            continue
-        payload = _job_payload(key, gh_pat=gh_pat)
-        if current and current.get("jobId"):
-            _cronjob_request(
-                "PATCH",
-                f"/jobs/{current['jobId']}",
-                api_key=api_key,
-                payload=payload,
-            )
-            results.append(
-                {"action": "updated", "key": key, "title": title, "jobId": current["jobId"]}
-            )
-            continue
-        created = _cronjob_request("PUT", "/jobs", api_key=api_key, payload=payload)
-        results.append(
-            {
-                "action": "created",
-                "key": key,
-                "title": title,
-                "jobId": created.get("jobId"),
-            }
-        )
+    except CronJobRateLimitedError as exc:
+        logger.warning("%s", exc)
+        flush_api_usage_log()
+        return {
+            "rate_limited": True,
+            "skipped": False,
+            "keys": wanted,
+            "unknown_keys": unknown,
+            "unmapped_markets": unmapped,
+            "results": results,
+        }
+
+    flush_api_usage_log()
     return {
         "skipped": False,
         "keys": wanted,

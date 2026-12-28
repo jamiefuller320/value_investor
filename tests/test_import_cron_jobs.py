@@ -593,8 +593,14 @@ def test_import_job_uses_known_job_id_without_list(monkeypatch):
     assert patched == ["PATCH /jobs/8513740"]
 
 
-def test_main_skips_list_for_dashboard_bridge_only(monkeypatch):
+def test_main_skips_list_for_dashboard_bridge_only(monkeypatch, tmp_path):
     mod = _load_import_cron_jobs_module("import_cron_jobs_main_skip_list_test")
+    state_path = tmp_path / "cron_job_import_state.json"
+    state_path.write_text(
+        '{"schema_version":2,"pat_fingerprint_mode":"placeholder","payload_sha256":{}}\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(mod, "_IMPORT_STATE_JSON", state_path)
 
     monkeypatch.setenv("CRONJOB_API_KEY", "cron-key")
     monkeypatch.setenv("WORKFLOW_DISPATCH_PAT", "github_pat_test")
@@ -617,8 +623,14 @@ def test_main_skips_list_for_dashboard_bridge_only(monkeypatch):
     assert list_calls["n"] == 0
 
 
-def test_main_exits_3_on_rate_limited_list(monkeypatch):
+def test_main_exits_3_on_rate_limited_list(monkeypatch, tmp_path):
     mod = _load_import_cron_jobs_module("import_cron_jobs_main_429_test")
+    state_path = tmp_path / "cron_job_import_state.json"
+    state_path.write_text(
+        '{"schema_version":2,"pat_fingerprint_mode":"placeholder","payload_sha256":{}}\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(mod, "_IMPORT_STATE_JSON", state_path)
 
     monkeypatch.setenv("CRONJOB_API_KEY", "cron-key")
     monkeypatch.setenv("WORKFLOW_DISPATCH_PAT", "github_pat_test")
@@ -808,6 +820,75 @@ def test_main_writes_last_applied_state_after_successful_patch(monkeypatch, tmp_
     assert rc == 0
     data = json.loads(state_path.read_text(encoding="utf-8"))
     assert data["payload_sha256"]["dashboard-bridge"] == expected
+
+
+def test_remote_job_matches_get_jobs_schedule_shape_scalar_expires_at():
+    mod = _load_import_cron_jobs_module("import_cron_jobs_remote_schedule_test")
+    specs = {s.key: s for s in mod._job_specs()}
+    spec = specs["ingest-loop-morning"]
+    built = mod._build_job_payload(spec, "github_pat_test")
+    dispatch_body = json.loads(built["job"]["extendedData"]["body"])
+    built_sched = built["job"]["schedule"]
+    # Shape from cron-job.org GET /jobs (list): scalar expiresAt, no extendedData.
+    remote = {
+        "title": spec.title,
+        "jobId": 9990001,
+        "url": built["job"]["url"],
+        "enabled": built["job"]["enabled"],
+        "requestMethod": built["job"]["requestMethod"],
+        "schedule": {
+            "timezone": built_sched["timezone"],
+            "expiresAt": 0,
+            "hours": built_sched["hours"],
+            "minutes": built_sched["minutes"],
+            "mdays": [-1],
+            "months": [-1],
+            "wdays": built_sched["wdays"],
+        },
+    }
+    assert (
+        mod._remote_job_matches_built_payload(remote, built=built, dispatch_body=dispatch_body)
+        is False
+    )
+
+
+def test_import_job_does_not_crash_on_get_jobs_list_entry(monkeypatch):
+    mod = _load_import_cron_jobs_module("import_cron_jobs_get_list_entry_test")
+    specs = {s.key: s for s in mod._job_specs()}
+    spec = specs["ingest-loop-morning"]
+    built = mod._build_job_payload(spec, "github_pat_test")
+    built_sched = built["job"]["schedule"]
+    remote = {
+        "title": spec.title,
+        "jobId": 9990001,
+        "url": built["job"]["url"],
+        "enabled": built["job"]["enabled"],
+        "requestMethod": built["job"]["requestMethod"],
+        "schedule": {
+            "timezone": "UTC",
+            "expiresAt": 0,
+            "hours": built_sched["hours"],
+            "minutes": built_sched["minutes"],
+            "mdays": [-1],
+            "months": [-1],
+            "wdays": built_sched["wdays"],
+        },
+    }
+    fp = mod._committed_fingerprint_placeholder(spec)
+
+    def boom_request(method, path, *, api_key, payload=None):  # noqa: ARG001
+        raise AssertionError(f"unexpected API call {method} {path}")
+
+    monkeypatch.setattr(mod, "_cronjob_request", boom_request)
+    result = mod.import_job(
+        spec,
+        api_key="k",
+        gh_pat="github_pat_test",
+        existing_by_title={spec.title: remote},
+        committed_hashes={spec.key: fp},
+    )
+    assert result["action"] == "skipped"
+    assert result["jobId"] == 9990001
 
 
 def test_import_skips_patch_when_committed_fingerprint_matches(monkeypatch):
