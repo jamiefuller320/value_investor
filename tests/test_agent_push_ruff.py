@@ -63,7 +63,9 @@ def test_agent_push_workflows_call_ruff_script():
     ):
         text = Path(".github/workflows") / name
         content = text.read_text(encoding="utf-8")
-        assert "scripts/agent_push_ruff.sh" in content, name
+        assert "scripts/agent_push_ruff.sh" in content or "scripts/agent_push_prep.sh" in content, (
+            name
+        )
     hook = Path("scripts/git-hooks/pre-push").read_text(encoding="utf-8")
     assert "agent_push_ruff.sh" in hook
     assert FINDING_TITLE

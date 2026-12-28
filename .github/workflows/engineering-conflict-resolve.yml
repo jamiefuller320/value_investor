@@ -138,7 +138,7 @@ jobs:
             git reset HEAD -- docs/data/agent_usage >/dev/null 2>&1 || true
             git commit -m "fix(conflict): resolve merge conflicts with main" || true
           fi
-          AGENT_PUSH_AUTO_COMMIT_RUFF=1 bash scripts/agent_push_ruff.sh --fetch
+          bash scripts/agent_push_prep.sh --fetch
           git push origin "HEAD:$BRANCH"
 
       - name: Comment on PR

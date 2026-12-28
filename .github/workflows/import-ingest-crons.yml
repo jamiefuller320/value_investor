@@ -133,7 +133,7 @@ jobs:
           exit "$rc"
 
       - name: Commit last-applied import fingerprints
-        if: success()
+        if: always()
         env:
           CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
           WORKFLOW_DISPATCH_PAT: ${{ secrets.WORKFLOW_DISPATCH_PAT }}

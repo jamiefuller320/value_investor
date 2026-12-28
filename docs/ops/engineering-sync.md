@@ -219,6 +219,7 @@ approves the workflow run (`action_required`, 0 jobs). Two layers address this:
 | Layer | Mechanism |
 |-------|-----------|
 | **Primary** | `engineering-agent.yml` uses `WORKFLOW_DISPATCH_PAT` for `git push` + `gh pr create` so CI starts without approval. `engineering-hunter-fix.yml` and `engineering-conflict-resolve.yml` use the same PAT for tip pushes so `synchronize` does not hit the June-2026 bot-update gate |
+| **Pre-push sync** | `engineering-agent.yml`, `engineering-hunter-fix.yml`, `engineering-conflict-resolve.yml`, and `ci-pr-autofix.yml` call `scripts/agent_push_prep.sh --fetch` before push (merge `origin/main`, take main on bot JSON conflicts, `ftse-defer rebase-ids`, optional scoped ruff when installed) |
 | **Backup** | SMTP email via `ftse-engineering notify-pr-open` when a PR opens (includes CI approval hint when PAT was not used) |
 
 ### PAT setup (one-time)

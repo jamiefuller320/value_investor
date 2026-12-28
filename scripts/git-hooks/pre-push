@@ -7,4 +7,7 @@ if [ "${AGENT_PUSH_SKIP_RUFF:-}" = "1" ]; then
   echo "warning: AGENT_PUSH_SKIP_RUFF=1 — skipping pre-push ruff" >&2
   exit 0
 fi
+if [ -x scripts/agent_push_prep.sh ]; then
+  exec bash scripts/agent_push_prep.sh --fetch
+fi
 exec bash scripts/agent_push_ruff.sh --fetch

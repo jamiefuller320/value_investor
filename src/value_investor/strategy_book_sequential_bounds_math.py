@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import random
 import statistics
+import zlib
 from typing import Any, Literal
 
 PromotionTier = Literal["gentle", "large"]
@@ -141,6 +142,11 @@ def _draw_drift_block(rng: random.Random, model: BlockNullModel, mu_fraction: fl
     return _draw_null_block(rng, model) + mu_fraction
 
 
+def _stable_suite_stream_seed(tier: str, model: str, max_blocks: int) -> int:
+    """Process-stable seed for null-crossing MC (stdlib hash() is PYTHONHASHSEED-randomised)."""
+    return zlib.crc32(repr((tier, model, max_blocks)).encode()) & 0x7FFFFFFF
+
+
 def simulate_false_promotion_rate(
     *,
     tier: PromotionTier,
@@ -191,7 +197,7 @@ def simulate_false_promotion_suite(
                 n_streams=n_streams,
                 max_blocks=max_blocks,
                 model=model,
-                seed=hash((tier, model, max_blocks)) % (2**31),
+                seed=_stable_suite_stream_seed(tier, model, max_blocks),
             )
             tier_rows[model] = row
         out["tiers"][tier] = tier_rows
