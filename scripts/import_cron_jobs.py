@@ -86,9 +86,7 @@ def _load_committed_payload_hashes() -> dict[str, str]:
     return {str(k): str(v) for k, v in raw.items()}
 
 
-def _record_last_applied_payload(
-    hashes: dict[str, str], spec_key: str, intended_hash: str
-) -> bool:
+def _record_last_applied_payload(hashes: dict[str, str], spec_key: str, intended_hash: str) -> bool:
     """Persist one key immediately after a successful PATCH/PUT; True when the file changed."""
     if hashes.get(spec_key) == intended_hash:
         return False
@@ -679,6 +677,7 @@ _COOLOFF_MESSAGE = (
     "Docs: docs/ops/dashboard-bridge.md#cron-joborg-429-cool-off"
 )
 
+
 class CronJobRateLimitedError(RuntimeError):
     """Sustained cron-job.org 429 — cool off; do not thrash."""
 
@@ -730,6 +729,33 @@ def _committed_fingerprint_placeholder(spec: CronJobSpec) -> str:
     return _payload_fingerprint(spec, _PAT_PLACEHOLDER)
 
 
+_SCHEDULE_LIST_FIELDS = frozenset({"hours", "minutes", "mdays", "months", "wdays"})
+
+
+def _normalize_schedule_field(field: str, value: Any) -> Any:
+    """Coerce cron-job.org schedule fragments for equality checks.
+
+      ``GET /jobs`` list entries use scalar ``expiresAt`` (and sometimes scalar slot
+      values); our upsert payload uses the same scalars for ``expiresAt`` but list
+    fields for slots.
+    """
+    if field == "timezone":
+        return str(value or "UTC")
+    if field == "expiresAt":
+        if value is None or value == []:
+            return 0
+        if isinstance(value, (list, tuple)):
+            return int(value[0]) if value else 0
+        return int(value)
+    if field in _SCHEDULE_LIST_FIELDS:
+        if value is None:
+            return []
+        if isinstance(value, (list, tuple)):
+            return [int(x) for x in value]
+        return [int(value)]
+    return value
+
+
 def _remote_job_matches_built_payload(
     remote: dict[str, Any], *, built: dict[str, Any], dispatch_body: dict[str, Any]
 ) -> bool:
@@ -746,8 +772,11 @@ def _remote_job_matches_built_payload(
     if int(remote.get("requestMethod") or REQUEST_METHOD_POST) != int(job["requestMethod"]):
         return False
     remote_schedule = remote.get("schedule") or {}
+    built_schedule = job["schedule"]
     for field in ("timezone", "expiresAt", "hours", "minutes", "mdays", "months", "wdays"):
-        if list(remote_schedule.get(field, [])) != list(job["schedule"].get(field, [])):
+        remote_val = _normalize_schedule_field(field, remote_schedule.get(field))
+        built_val = _normalize_schedule_field(field, built_schedule.get(field))
+        if remote_val != built_val:
             return False
     ext = remote.get("extendedData") or {}
     raw_body = ext.get("body")
@@ -924,9 +953,7 @@ def import_job(
             current = {"title": spec.title, "jobId": known_id}
             existing[spec.title] = current
 
-    if live and _remote_job_matches_built_payload(
-        live, built=payload, dispatch_body=dispatch_body
-    ):
+    if live and _remote_job_matches_built_payload(live, built=payload, dispatch_body=dispatch_body):
         return {
             "action": "skipped",
             "title": spec.title,
@@ -1112,9 +1139,7 @@ def main(argv: list[str] | None = None) -> int:
                     existing_by_title.setdefault(title, stub)
                 if args.disable_legacy_ingest:
                     for title, job_id in KNOWN_LEGACY_JOB_IDS.items():
-                        existing_by_title.setdefault(
-                            title, {"title": title, "jobId": job_id}
-                        )
+                        existing_by_title.setdefault(title, {"title": title, "jobId": job_id})
         except CronJobRateLimitedError as exc:
             print(str(exc), file=sys.stderr)
             return EXIT_RATE_LIMITED
