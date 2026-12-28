@@ -385,7 +385,14 @@ def _signal_day_keys(book: dict[str, Any], *, as_of: date) -> set[str]:
     start = as_of - timedelta(days=MEMO_WINDOW_DAYS)
     out: set[str] = set()
     for event in book.get("events") or []:
-        if not isinstance(event, dict) or event.get("kind") != "signal_day":
+        if not isinstance(event, dict):
+            continue
+        kind = str(event.get("kind") or "")
+        if kind == "signal_day":
+            pass
+        elif kind == "pending_fill" and str(event.get("column") or "") == "primary":
+            pass
+        else:
             continue
         moment = _as_date(
             event.get("session") or event.get("signal_session") or event.get("fill_session")

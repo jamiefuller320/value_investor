@@ -454,6 +454,40 @@ def _load_import_cron_jobs_module(name: str):
     return mod
 
 
+def _patch_import_cron_job_id_store(
+    mod,
+    monkeypatch,
+    tmp_path: Path,
+    *,
+    job_ids: dict[str, int] | None = None,
+    pending_keys: list[str] | None = None,
+) -> Path:
+    """Point a loaded import_cron_jobs module at an isolated job-id JSON + module globals."""
+    ids = dict(job_ids or {})
+    pending = list(pending_keys or [])
+    store_path = tmp_path / "cron_job_org_job_ids.json"
+    store_path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "pending_keys": pending,
+                "job_ids": {str(k): int(v) for k, v in ids.items()},
+                "legacy_job_ids": {},
+                "legacy_all_disabled": True,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(mod, "_JOB_IDS_JSON", store_path)
+    monkeypatch.setattr(mod, "KNOWN_JOB_IDS", dict(ids))
+    monkeypatch.setattr(mod, "KNOWN_LEGACY_JOB_IDS", {})
+    monkeypatch.setattr(mod, "LEGACY_ALL_DISABLED", True)
+    monkeypatch.setattr(mod, "PENDING_JOB_ID_KEYS", frozenset(pending))
+    return store_path
+
+
 def test_cronjob_429_wait_seconds_retry_after_and_bare():
     mod = _load_import_cron_jobs_module("import_cron_jobs_wait_test")
 
@@ -631,17 +665,34 @@ def test_main_exits_3_on_rate_limited_list(monkeypatch, tmp_path):
         encoding="utf-8",
     )
     monkeypatch.setattr(mod, "_IMPORT_STATE_JSON", state_path)
+    # import_cron_jobs reads docs/ops job_ids at exec_module time; isolate from committed main.
+    _patch_import_cron_job_id_store(
+        mod,
+        monkeypatch,
+        tmp_path,
+        job_ids={},
+        pending_keys=["orchestrator-sunday"],
+    )
 
     monkeypatch.setenv("CRONJOB_API_KEY", "cron-key")
     monkeypatch.setenv("WORKFLOW_DISPATCH_PAT", "github_pat_test")
 
+    list_calls = {"n": 0}
+
     def boom_list(api_key):  # noqa: ARG001
+        list_calls["n"] += 1
         raise mod.CronJobRateLimitedError("GET", "/jobs", detail="")
 
+    def boom_patch(*_args, **_kwargs):
+        raise AssertionError("must not PATCH when list returns 429")
+
+    monkeypatch.setattr(mod, "_cronjob_request", boom_patch)
     monkeypatch.setattr(mod, "_list_jobs", boom_list)
-    monkeypatch.setattr(mod, "KNOWN_JOB_IDS", {})
+    # Force GET /jobs so the rate-limit path is exercised (known jobIds skip the list).
+    monkeypatch.setattr(mod, "_all_selected_have_known_ids", lambda _specs: False)
     rc = mod.main(["--job", "orchestrator-sunday"])
     assert rc == mod.EXIT_RATE_LIMITED
+    assert list_calls["n"] == 1
 
 
 def test_spare_sprint_crons_stay_enabled_when_backlog_is_empty(monkeypatch):
