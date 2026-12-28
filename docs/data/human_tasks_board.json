@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T13:23:41.663488+00:00",
+  "generated_at": "2026-12-28T03:25:37.710380+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -26,53 +26,6 @@
   ],
   "tasks": [
     {
-      "id": "sunday-assessment-scoreboard",
-      "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
-      "summary": "Read docs/data/assessment_scoreboard.json (Analysis → Observe model switcher defaults to Strand A · live): continuity primary ai_judgment_fair (B3 evidentiary-demoted — not adoption/filter-skill truth; see policy_changes.evidentiary_demotion_ai_judgment_fair_v1) vs control buy_tier_level and FTAL.L on total return, the 90% interval, the 3% stress-cost column and whether the AI gate binds; also matched-30 shadow twins (NAV only vs each other), frozen hold5/graduated final records,  Nest sunday-shard-epoch0-watch here: admitted-market epoch-0 / buy-not-now / hold-near-buy fork gate (no shard AI-judgment or knob apply until marks). knob_calibration_priors readiness (Acknowledge-and-stop when confidence low and score_gap <0.005), buy_cross_archive_review (observe-only), policy_changes, and nest sunday-ai-path-scoreboard as a subsection. Judgment evidence primary is N210 fair-cost episode % (shadow until volume gates). While that demotion stamp is present and primary_track is still ai_judgment_fair, the ops warn Primary book trails its control is not a Push card; the outstanding gap is Later (crown only after shadow volume gates). Approve a promotion only when fair-cost evidence clears gates; do not enlarge the live 3-name book mid-flight; do not back-label its NAV. Calibrated/exclusion/Suite A frozen. N200/N201/N210 are sealed observe-only alone scoreboards — never a second live capital path and never a promote gate from trailing alone (F8).",
-      "automated": false,
-      "cadence": "sunday",
-      "section_id": "sunday",
-      "section_title": "Sunday",
-      "doc_path": "docs/ops/assessment-scoreboard.md",
-      "doc_anchor": "assessment-scoreboard",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/assessment-scoreboard.md#assessment-scoreboard",
-      "approval_gate": true,
-      "approval_label": "Approve promotion",
-      "analysis": {
-        "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-27T02:43:49.794342+00:00",
-        "fingerprint": "d9ba0a59fafa8a72",
-        "bullets": [
-          "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
-          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6762, 0.2593] · excess at 3% stress -0.1915",
-          "vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance)",
-          "AI gate binds: False (N189 while it never binds)",
-          "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
-          "twin buy_tier_matched30_fair: difference -0.0524 over 33 days",
-          "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
-          "Fork watch (shard epoch-0 · 22 admitted) — nest under this read",
-          "euro_depth: phase=3 ai=False knob=False holdings=33",
-          "nasdaq100: phase=1 ai=False knob=False holdings=37",
-          "smi: phase=0 ai=False knob=False holdings=5",
-          "aex: phase=0 ai=False knob=False holdings=9"
-        ],
-        "source_keys": [
-          "assessment_scoreboard",
-          "market_status"
-        ]
-      },
-      "ack": {
-        "acked": true,
-        "stale": true,
-        "acked_at": "2026-10-09T15:43:43.187966+00:00",
-        "decision": "ack_observe",
-        "finding_fingerprint": "782b2addb6782b0b"
-      },
-      "sort_bucket": "new_info",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
       "id": "weekday-engineering-parked-backlog-clear",
       "title": "Clear engineering parked backlog when dispatch pauses",
       "summary": "Hourly recover-queue self-heals first (cancel resolved/superseded gap-closure parks; unpark healed preflight_clash once the PRs recorded in parked_clash_prs are closed; unpark clash-caused reburn_loop parks whose reburn_cause is clash once its clash_prs are closed) before the cap-8 pause/email. When attention_parked_count=0 and queue_clearing.pause_active=false, board rebuild auto-acks observe-only (quiet fingerprint) — no list-parked work. When the warning still fires after recover-queue, triage remaining oldest parks via `ftse-engineering list-parked` (merge, cancel, or unpark). Read parked_preflight_checks / preflight_failures / reburn_cause first: reburns with cause mixed (pytest, ruff, path guard) or unknown, and older parks whose reason only says 'preflight failed', are never auto-unparked and stay yours. Queue auto-resumes when count drops below 7 and 30 minutes have elapsed since the last clearing action. Separate from project-traffic pause (stuck CI/conflict PRs).",
@@ -87,11 +40,11 @@
       "approval_label": null,
       "analysis": {
         "headline": "1 attention-parked eng tasks",
-        "updated_at": "2026-12-27T02:39:17.593933+00:00",
+        "updated_at": "2026-12-28T03:25:27.609918+00:00",
         "fingerprint": "d0b7143d3f7dda09",
         "bullets": [
           "Parked tasks: 1 (attention ~1)",
-          "Queue-clearing pause active: False — evaluated 2026-12-27T02:39:17.593933+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-28T02:57:50.475066+00:00",
           "Traffic pause active: False",
           "eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml"
         ],
@@ -114,6 +67,53 @@
       "ack_sufficient": false
     },
     {
+      "id": "sunday-assessment-scoreboard",
+      "title": "Read the assessment scoreboard (primary vs control; promotion gate)",
+      "summary": "Read docs/data/assessment_scoreboard.json (Analysis → Observe model switcher defaults to Strand A · live): continuity primary ai_judgment_fair (B3 evidentiary-demoted — not adoption/filter-skill truth; see policy_changes.evidentiary_demotion_ai_judgment_fair_v1) vs control buy_tier_level and FTAL.L on total return, the 90% interval, the 3% stress-cost column and whether the AI gate binds; also matched-30 shadow twins (NAV only vs each other), frozen hold5/graduated final records,  Nest sunday-shard-epoch0-watch here: admitted-market epoch-0 / buy-not-now / hold-near-buy fork gate (no shard AI-judgment or knob apply until marks). knob_calibration_priors readiness (Acknowledge-and-stop when confidence low and score_gap <0.005), buy_cross_archive_review (observe-only), policy_changes, and nest sunday-ai-path-scoreboard as a subsection. Judgment evidence primary is N210 fair-cost episode % (shadow until volume gates). While that demotion stamp is present and primary_track is still ai_judgment_fair, the ops warn Primary book trails its control is not a Push card; the outstanding gap is Later (crown only after shadow volume gates). Approve a promotion only when fair-cost evidence clears gates; do not enlarge the live 3-name book mid-flight; do not back-label its NAV. Calibrated/exclusion/Suite A frozen. N200/N201/N210 are sealed observe-only alone scoreboards — never a second live capital path and never a promote gate from trailing alone (F8).",
+      "automated": false,
+      "cadence": "sunday",
+      "section_id": "sunday",
+      "section_title": "Sunday",
+      "doc_path": "docs/ops/assessment-scoreboard.md",
+      "doc_anchor": "assessment-scoreboard",
+      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/assessment-scoreboard.md#assessment-scoreboard",
+      "approval_gate": true,
+      "approval_label": "Approve promotion",
+      "analysis": {
+        "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
+        "updated_at": "2026-12-28T03:19:54.295369+00:00",
+        "fingerprint": "fccd32e598fc285f",
+        "bullets": [
+          "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6762, 0.2593] · excess at 3% stress -0.1915",
+          "vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance)",
+          "AI gate binds: False (N189 while it never binds)",
+          "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
+          "twin buy_tier_matched30_fair: difference -0.0524 over 33 days",
+          "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
+          "Fork watch (shard epoch-0 · 22 admitted) — nest under this read",
+          "euro_depth: phase=3 ai=False knob=False holdings=33",
+          "smi: phase=0 ai=False knob=False holdings=5",
+          "aex: phase=0 ai=False knob=False holdings=9",
+          "aim: phase=0 ai=False knob=False holdings=17"
+        ],
+        "source_keys": [
+          "assessment_scoreboard",
+          "market_status"
+        ]
+      },
+      "ack": {
+        "acked": true,
+        "stale": true,
+        "acked_at": "2026-10-09T15:43:43.187966+00:00",
+        "decision": "ack_observe",
+        "finding_fingerprint": "782b2addb6782b0b"
+      },
+      "sort_bucket": "new_info",
+      "auto_ackable": false,
+      "ack_sufficient": false
+    },
+    {
       "id": "monthly-horizon-scan",
       "title": "Horizon scan + deferred fragments",
       "summary": "Monthly bundle: run ftse-horizon-scan (open fragments, suggest promotes/drops) and triage deferred ideas via ftse-defer status (done/drop/promote) — replaces the quarterly-only deferred pass. Same sitting: run ftse-project-traffic common-issues (or read docs/data/pr_fix_occasions.json) and fix recurring CI/merge-conflict root causes; calibrate budget.token_usage_weekly_warning_raw_usd after 2–3 weeks of measuring (compare docs/data/agent_usage_weekly.json with the Cursor usage page; leave null until then; estimated-USD weekly_ops_cap_usd gate stays).",
@@ -128,13 +128,13 @@
       "approval_label": null,
       "analysis": {
         "headline": "Horizon scan + monthly ops hygiene",
-        "updated_at": "2026-12-26T20:30:52.208185+00:00",
-        "fingerprint": "9aae04b4473d8bf5",
+        "updated_at": "2026-12-28T00:06:25.399904+00:00",
+        "fingerprint": "ed6f23c2dbb960c5",
         "bullets": [
           "Open fragments: —",
           "Suggested promotes: —",
           "Monthly ops hygiene: triage deferred ideas via ftse-defer; review PR fix common issues; calibrate token_usage_weekly_warning_raw_usd when measuring mode ends.",
-          "PR fix occasions logged: 500",
+          "PR fix occasions logged: 501",
           "Top PR fix reason: validate failed (count 12)"
         ],
         "source_keys": [
@@ -169,7 +169,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-26T10:41:10.563374+00:00",
+        "updated_at": "2026-12-27T17:44:11.391770+00:00",
         "fingerprint": "b5d51361b433b28b",
         "bullets": [
           "Open deviations: 3",
@@ -206,11 +206,11 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Triage queue · 31 open",
+        "headline": "Triage queue · 36 open",
         "updated_at": null,
         "fingerprint": "94a61a029a0ec514",
         "bullets": [
-          "Open/proposed: 31 / 31",
+          "Open/proposed: 36 / 36",
           "ana-20260728-04: Exit-shadow cohort thickness dashboard: alert when any track reaches ≥10 closed exits with grace vs screen_rotation split — prerequisite before any momentum_grace knob experiment.",
           "ana-20260921-01: Exclusion-universe step u3 (conviction ≥ 0.25, cumulative_exclusion_alpha +0.00261) replay on ai_judgment candidate pool vs baseline — expected learning value: quantify whether priors improve filtered",
           "ana-20260921-02: Offline family-weight stress test for quality/dividend failures on avoid cohort (pattern AAL.L / AML.L opinion-flip triggers) — expected learning value: test whether tightening quality+dividend gates",
@@ -247,7 +247,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-27T02:39:56.131082+00:00",
+        "updated_at": "2026-12-28T02:58:50.676409+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -290,7 +290,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-27T02:39:56.126361+00:00",
+        "updated_at": "2026-12-28T02:58:50.669120+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -332,11 +332,11 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "Lifecycle queue · 48 active",
-        "updated_at": "2026-12-27T02:39:55.973920+00:00",
-        "fingerprint": "f45dc7a8ede470d4",
+        "headline": "Lifecycle queue · 51 active",
+        "updated_at": "2026-12-28T02:58:50.421797+00:00",
+        "fingerprint": "888ad7c282996902",
         "bullets": [
-          "Active uncommented cards: 48",
+          "Active uncommented cards: 51",
           "Work Lifecycle tab cards before ack."
         ],
         "source_keys": [
@@ -346,7 +346,7 @@
         "auto_ackable": false,
         "lifecycle_queue_status": {
           "ack_sufficient": false,
-          "active_count": 48,
+          "active_count": 51,
           "reason": "active_cards_pending"
         }
       },
@@ -686,7 +686,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-12-25T11:32:25.382839+00:00",
+        "updated_at": "2026-12-27T13:27:46.615239+00:00",
         "fingerprint": "b7a26f9bd0a7910e",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
@@ -1898,7 +1898,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Buy-cross archive review",
-        "updated_at": "2026-12-20T10:38:04.725193+00:00",
+        "updated_at": "2026-12-27T10:38:05.645337+00:00",
         "fingerprint": "d4d0703511ed9b06",
         "bullets": [],
         "source_keys": [
@@ -1931,7 +1931,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-12-25T11:32:25.379299+00:00",
+        "updated_at": "2026-12-27T13:27:46.614048+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",
@@ -2258,7 +2258,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Sunday analysis review synthesis",
-        "updated_at": "2026-12-22T12:57:27.002550+00:00",
+        "updated_at": "2026-12-27T13:42:34.456463+00:00",
         "fingerprint": "489f92d878371fa0",
         "bullets": [],
         "source_keys": [
@@ -2961,6 +2961,5 @@
       "auto_ackable": false,
       "ack_sufficient": false
     }
-  ],
-  "path": "docs/data/human_tasks_board.json"
+  ]
 }

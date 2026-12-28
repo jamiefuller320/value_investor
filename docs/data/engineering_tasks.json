@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-28T02:22:43.239408+00:00",
+  "compiled_at": "2026-12-28T03:25:27.609918+00:00",
   "run_at": null,
-  "task_count": 428,
+  "task_count": 433,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7946,6 +7946,123 @@
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
     },
     {
+      "id": "eng-20261228-05",
+      "area": "ingest",
+      "title": "Finding family b84f1eda168f0c16: IR allowlist sources unreachable",
+      "summary": "data defect for IR allowlist sources unreachable. Markets: none named. Names: JBH.AX, CDA.AX, PXA.AX, MGNS.L, KPN.AS, ITV.L, HLN.L, RIO.L. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "b84f1eda168f0c16",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": [
+          "JBH.AX",
+          "CDA.AX",
+          "PXA.AX",
+          "MGNS.L",
+          "KPN.AS",
+          "ITV.L",
+          "HLN.L",
+          "RIO.L"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261228-04",
+      "area": "ingest",
+      "title": "Finding family b5ab3b2028c26f3e: cron-job.org import jobId map incomplete",
+      "summary": "data defect for cron-job.org import jobId map incomplete. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "b5ab3b2028c26f3e",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261228-03",
+      "area": "ingest",
+      "title": "Finding family 2b91556412762f79: Strategy book slot-ranking bench missing",
+      "summary": "data defect for Strategy book slot-ranking bench missing. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "2b91556412762f79",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261227-04",
       "area": "ingest",
       "title": "Finding family 5bc8b3ea9d39a874: IR allowlist source probe failed",
@@ -9871,10 +9988,10 @@
       "merged_at": "2026-09-15T17:28:46.479225+00:00"
     },
     {
-      "id": "eng-20261227-05",
+      "id": "eng-20261228-02",
       "area": "ingest",
-      "title": "Seed IR allowlist for unmeasured/zero-body CFR.SW (smi) — empty allowlist after 0-improve pin (igc-20261227-01)",
-      "summary": "Gap-closure run igc-20261227-01 targeted CFR.SW with outstanding coverage holes but zero IR allowlist URLs (refetch never attempted). Seed `_BUILTIN_IR_URLS` / issuer PDFs or fix discovery; do not keep re-pinning empty intensify. Add a regression test; verify with a pinned library ingest gap-closure / ingest-loop pass.",
+      "title": "Close library ingest gaps for smi / CFR.SW (chain 2/3: 0/0 improved, run igc-20261227-01)",
+      "summary": "Ingest gap-closure run igc-20261227-01 (chain root igc-20261227-01, round 2) targeted CFR.SW with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
       "priority": "high",
       "priority_score": 88.0,
       "source": "ingest_gap_closure",
@@ -9882,7 +9999,7 @@
         "gap_closure_run_id": "igc-20261227-01",
         "trial_id": "igc-20261227-01",
         "chain_root_id": "igc-20261227-01",
-        "chain_round": 1,
+        "chain_round": 2,
         "tickers": [
           "CFR.SW"
         ],
@@ -9921,99 +10038,10 @@
           "universe": "library",
           "critical_path_blocker": "unmeasured"
         },
-        "compile_reason": "gaps_remain_without_allowlist"
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for CFR.SW",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/filings.py",
-        "src/value_investor/research/gap_fill_sources.py",
-        "src/value_investor/research/ingest.py",
-        "src/value_investor/research/ingest_improvement.py",
-        "src/value_investor/research/companies_house.py",
-        "src/value_investor/companies_house.py",
-        "tests/test_research_filings.py",
-        "tests/test_research_ingest.py",
-        "tests/test_gap_fill_deepen.py",
-        "tests/test_ingest_improvement.py",
-        "tests/test_companies_house.py",
-        "tests/test_strategy_book_sequential_bounds.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": false,
-      "status": "merged",
-      "result_path": "output/engineering_result_eng-20261227-05.md",
-      "branch_name": "cursor/eng-20261227-05-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-27T15:24:39.314987+00:00",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1766",
-      "pr_number": 1766,
-      "merged_at": "2026-12-27T18:57:26.106072+00:00"
-    },
-    {
-      "id": "eng-20261130-02",
-      "area": "ingest",
-      "title": "Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)",
-      "summary": "Ingest gap-closure run igc-20261126-04 (chain root igc-20261126-04, round 1) targeted 5E2.SI with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
-      "priority": "high",
-      "priority_score": 88.0,
-      "source": "ingest_gap_closure",
-      "evidence": {
-        "gap_closure_run_id": "igc-20261126-04",
-        "trial_id": "igc-20261126-04",
-        "chain_root_id": "igc-20261126-04",
-        "chain_round": 1,
-        "tickers": [
-          "5E2.SI"
-        ],
-        "ticker": "5E2.SI",
-        "market_id": "sti",
-        "library_market": "sti",
-        "universe": "library",
-        "rerun_ingest_gap_closure": true,
-        "rerun_ingest_trial": true,
-        "rerun_library_ingest_loop": true,
-        "refetch_attempted": 0,
-        "refetch_fetched": 0,
-        "gap_closure_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "5E2.SI"
-          ],
-          "market_id": "sti",
-          "universe": "library",
-          "critical_path_blocker": "unmeasured"
-        },
-        "trial_params": {
-          "max_targets": 1,
-          "max_bodies": 40,
-          "max_runtime_seconds": 2100.0,
-          "require_outstanding_gaps": true,
-          "intensive_gap_closure": true,
-          "pin_tickers": [
-            "5E2.SI"
-          ],
-          "market_id": "sti",
-          "universe": "library",
-          "critical_path_blocker": "unmeasured"
-        },
         "compile_reason": "gaps_remain_without_refetch"
       },
       "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for 5E2.SI",
+        "Add or extend fetch logic with a focused regression test for CFR.SW",
         "Do not change live signal thresholds or paper-fund behaviour",
         "Existing ingest-improvement pass can fetch new bodies on the next dry run"
       ],
@@ -10038,13 +10066,7 @@
         "docs/data/library/policy.json"
       ],
       "auto_merge": false,
-      "status": "cancelled",
-      "parked_reason": "automation waste reburn — 10 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
-      "parked_at": "2026-11-30T12:34:48.764126+00:00",
-      "parked_policy": "reburn_loop",
-      "cancelled_reason": "already done: igc-20261126-04 was unmeasured (0 filings, no allowlist, refetch 0/0). PR 1490 (merged 2026-11-28) allowlisted Seatrium SGX FY2025 annual report and 1H2026 interim financial statements. The sti index fetched 2026-11-30 has both bodies (annual ~78k chars, interim ~63k chars). eng-20261127-02 was cancelled the same day as already allowlisted. The only indexed row without a body is a Simply Wall St forecast page, which is not a statutory filing to fetch. The generic thin-body floor still counts two bodies as short of three; that is not a missing source from this pin.",
-      "cancelled_at": "2026-12-05T18:57:56+00:00",
-      "cancelled_policy": "already_done"
+      "status": "open"
     },
     {
       "id": "eng-20261130-01",
@@ -10573,6 +10595,182 @@
       "cancelled_reason": "tier-1 housekeep: superseded gap-closure — duplicate of merged eng-20261111-01",
       "cancelled_at": "2026-11-12T03:17:31.862476+00:00",
       "cancelled_policy": "superseded_gap_closure"
+    },
+    {
+      "id": "eng-20261130-02",
+      "area": "ingest",
+      "title": "Close library ingest gaps for sti / 5E2.SI (chain 1/3: 0/0 improved, run igc-20261126-04)",
+      "summary": "Ingest gap-closure run igc-20261126-04 (chain root igc-20261126-04, round 1) targeted 5E2.SI with outstanding indexed gaps after refetch yield 0/0. Investigate source mapping, URL resolution, or parser gaps; add a focused fix and regression test so the next pinned verification run closes the gap.",
+      "priority": "high",
+      "priority_score": 88.0,
+      "source": "ingest_gap_closure",
+      "evidence": {
+        "gap_closure_run_id": "igc-20261126-04",
+        "trial_id": "igc-20261126-04",
+        "chain_root_id": "igc-20261126-04",
+        "chain_round": 1,
+        "tickers": [
+          "5E2.SI"
+        ],
+        "ticker": "5E2.SI",
+        "market_id": "sti",
+        "library_market": "sti",
+        "universe": "library",
+        "rerun_ingest_gap_closure": true,
+        "rerun_ingest_trial": true,
+        "rerun_library_ingest_loop": true,
+        "refetch_attempted": 0,
+        "refetch_fetched": 0,
+        "gap_closure_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "5E2.SI"
+          ],
+          "market_id": "sti",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "trial_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "5E2.SI"
+          ],
+          "market_id": "sti",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "compile_reason": "gaps_remain_without_refetch"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for 5E2.SI",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "cancelled",
+      "parked_reason": "automation waste reburn — 10 engineering-agent failure(s) in 6h without an in-flight PR (PM stop_automation_waste)",
+      "parked_at": "2026-11-30T12:34:48.764126+00:00",
+      "parked_policy": "reburn_loop",
+      "cancelled_reason": "already done: igc-20261126-04 was unmeasured (0 filings, no allowlist, refetch 0/0). PR 1490 (merged 2026-11-28) allowlisted Seatrium SGX FY2025 annual report and 1H2026 interim financial statements. The sti index fetched 2026-11-30 has both bodies (annual ~78k chars, interim ~63k chars). eng-20261127-02 was cancelled the same day as already allowlisted. The only indexed row without a body is a Simply Wall St forecast page, which is not a statutory filing to fetch. The generic thin-body floor still counts two bodies as short of three; that is not a missing source from this pin.",
+      "cancelled_at": "2026-12-05T18:57:56+00:00",
+      "cancelled_policy": "already_done"
+    },
+    {
+      "id": "eng-20261227-05",
+      "area": "ingest",
+      "title": "Seed IR allowlist for unmeasured/zero-body CFR.SW (smi) — empty allowlist after 0-improve pin (igc-20261227-01)",
+      "summary": "Gap-closure run igc-20261227-01 targeted CFR.SW with outstanding coverage holes but zero IR allowlist URLs (refetch never attempted). Seed `_BUILTIN_IR_URLS` / issuer PDFs or fix discovery; do not keep re-pinning empty intensify. Add a regression test; verify with a pinned library ingest gap-closure / ingest-loop pass.",
+      "priority": "high",
+      "priority_score": 88.0,
+      "source": "ingest_gap_closure",
+      "evidence": {
+        "gap_closure_run_id": "igc-20261227-01",
+        "trial_id": "igc-20261227-01",
+        "chain_root_id": "igc-20261227-01",
+        "chain_round": 1,
+        "tickers": [
+          "CFR.SW"
+        ],
+        "ticker": "CFR.SW",
+        "market_id": "smi",
+        "library_market": "smi",
+        "universe": "library",
+        "rerun_ingest_gap_closure": true,
+        "rerun_ingest_trial": true,
+        "rerun_library_ingest_loop": true,
+        "refetch_attempted": 0,
+        "refetch_fetched": 0,
+        "gap_closure_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "CFR.SW"
+          ],
+          "market_id": "smi",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "trial_params": {
+          "max_targets": 1,
+          "max_bodies": 40,
+          "max_runtime_seconds": 2100.0,
+          "require_outstanding_gaps": true,
+          "intensive_gap_closure": true,
+          "pin_tickers": [
+            "CFR.SW"
+          ],
+          "market_id": "smi",
+          "universe": "library",
+          "critical_path_blocker": "unmeasured"
+        },
+        "compile_reason": "gaps_remain_without_allowlist"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for CFR.SW",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/filings.py",
+        "src/value_investor/research/gap_fill_sources.py",
+        "src/value_investor/research/ingest.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "src/value_investor/research/companies_house.py",
+        "src/value_investor/companies_house.py",
+        "tests/test_research_filings.py",
+        "tests/test_research_ingest.py",
+        "tests/test_gap_fill_deepen.py",
+        "tests/test_ingest_improvement.py",
+        "tests/test_companies_house.py",
+        "tests/test_strategy_book_sequential_bounds.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "merged",
+      "result_path": "output/engineering_result_eng-20261227-05.md",
+      "branch_name": "cursor/eng-20261227-05-1de3",
+      "no_diff_count": 0,
+      "completed_at": "2026-12-27T15:24:39.314987+00:00",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1766",
+      "pr_number": 1766,
+      "merged_at": "2026-12-27T18:57:26.106072+00:00"
     },
     {
       "id": "eng-20261224-02",
@@ -17822,6 +18020,72 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1665",
       "pr_number": 1665,
       "merged_at": "2026-12-21T12:38:26.719428+00:00"
+    },
+    {
+      "id": "eng-20261228-01",
+      "area": "coverage",
+      "title": "Data pillar: raise complete names - FCF basis not bound (round 1)",
+      "summary": "Data pillar improvement (completeness): FCF basis not bound on 6 names (7 days ago: 5). Existing automation has not reduced it. The screen-versus-filing free-cash-flow check cannot be evaluated: one side is missing. Supply the filing-side figure or the screen value. Examples: aim:KETL.L, hang_seng:1093.HK, hang_seng:2618.HK, nasdaq100:GM, sp500:LEN, sp500:NKE. The fix adds or corrects inputs only: no change to gate thresholds, verdict rules, screen signal thresholds, memo age limits or any strategy-book registration parameter. Those belong to the Strategy pillar's version review.",
+      "priority": "high",
+      "priority_score": 60.0,
+      "source": "complete_names",
+      "evidence": {
+        "target_id": "fcf_basis",
+        "kind": "completeness",
+        "count": 6,
+        "count_7d_ago": 5,
+        "round": 1,
+        "examples": [
+          "aim:KETL.L",
+          "hang_seng:1093.HK",
+          "hang_seng:2618.HK",
+          "nasdaq100:GM",
+          "sp500:LEN",
+          "sp500:NKE"
+        ],
+        "by_market": {
+          "hang_seng": 2,
+          "sp500": 2,
+          "aim": 1,
+          "nasdaq100": 1
+        },
+        "ingest_schedule": {
+          "runs_7d": 347,
+          "runner_hours_7d": 216.8,
+          "lost_7d": 34,
+          "late_scheduled_starts_7d": 98,
+          "runner_hours_per_newly_complete_7d": 4.6
+        },
+        "store": "docs/data/complete_names.json",
+        "doc": "docs/PROJECT_OBJECTIVE.md#data-pillar",
+        "runbook": "docs/ops/complete-names-scoreboard.md",
+        "as_of": "2026-12-28"
+      },
+      "acceptance_criteria": [
+        "Identify the root cause for the example names and fix it within allowed_paths",
+        "Add a regression test on a constructed fixture that fails before the fix",
+        "The fix adds or corrects inputs only: no change to gate thresholds, verdict rules, screen signal thresholds, memo age limits or any strategy-book registration parameter. Those belong to the Strategy pillar's version review.",
+        "The report states the expected change in the target count; the scoreboard measures it 7 days after the task closes",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        "src/value_investor/library_decision_input_inventory.py",
+        "src/value_investor/decision_input_inventory.py",
+        "tests/test_library_decision_input_inventory.py",
+        "tests/test_decision_input_inventory.py",
+        "docs/ops/decision-input-inventory.md",
+        "src/value_investor/scoring/fcf.py",
+        "tests/test_fcf_bridges.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "open"
     },
     {
       "id": "eng-20261226-03",
@@ -27110,7 +27374,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2026-12-27T02:44:22.083932+00:00",
+    "evaluated_at": "2026-12-28T03:20:37.377821+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
@@ -27174,7 +27438,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-28T02:24:32.048542+00:00",
+    "evaluated_at": "2026-12-28T02:57:50.475066+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -27186,6 +27450,6 @@
   "source_gap_closure_run_id": "igc-20261227-01",
   "source_trial_id": "igc-20261227-01",
   "source_chain_root_id": "igc-20261227-01",
-  "generated_at": "2026-12-28T02:22:43.239408+00:00",
+  "generated_at": "2026-12-28T03:25:27.609918+00:00",
   "data_self_heal_compiled": true
 }
