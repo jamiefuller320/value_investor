@@ -37,6 +37,9 @@ SECTOR_RETURN_126D_HEADWIND = -0.10
 EARNINGS_BREADTH_HEADWIND = 0.50
 DECLINE_BREADTH_HEADWIND = 0.50
 SCREEN_EARNINGS_GROWTH_DECLINE_PCT = -0.05
+# Yahoo ``revenueGrowth`` on library ``latest_signals.csv`` — same −5% breadth line;
+# tracked separately from ``earnings_growth`` in ``earnings_breadth_sources``.
+SCREEN_REVENUE_GROWTH_DECLINE_PCT = -0.05
 RETURN_LOOKBACK_63D = 63
 RETURN_LOOKBACK_126D = 126
 TRAILING_HIGH_LOOKBACK = 252
@@ -227,8 +230,8 @@ def _member_library_earnings(
             return declining, "screen_earnings_growth", ["earnings_growth"]
         revenue_growth = _finite_float(member.get("revenue_growth"))
         if revenue_growth is not None:
-            declining = revenue_growth <= SCREEN_EARNINGS_GROWTH_DECLINE_PCT
-            return declining, "screen_earnings_growth", ["revenue_growth"]
+            declining = revenue_growth <= SCREEN_REVENUE_GROWTH_DECLINE_PCT
+            return declining, "screen_revenue_growth", ["revenue_growth"]
     declining, fields = _earnings_decline(member)
     if declining is None:
         return None
@@ -313,7 +316,11 @@ def assess_sector(
                 "member_count": total,
                 "as_of": cutoff.isoformat(),
                 "earnings_component": "unavailable",
-                "earnings_breadth_sources": {"decline_store": 0, "screen_earnings_growth": 0},
+                "earnings_breadth_sources": {
+                    "decline_store": 0,
+                    "screen_earnings_growth": 0,
+                    "screen_revenue_growth": 0,
+                },
                 "earnings_fallback_used": False,
                 "thresholds": thresholds,
             },
@@ -378,7 +385,11 @@ def assess_sector(
     )
 
     earnings_fields: set[str] = set()
-    earnings_breadth_sources = {"decline_store": 0, "screen_earnings_growth": 0}
+    earnings_breadth_sources = {
+        "decline_store": 0,
+        "screen_earnings_growth": 0,
+        "screen_revenue_growth": 0,
+    }
     screen_field_count = 0
     if earnings_growth_fallback:
         if earnings_growth_tickers is None:
@@ -405,6 +416,8 @@ def assess_sector(
                 earnings_breadth_sources["decline_store"] += 1
             elif source == "screen_earnings_growth":
                 earnings_breadth_sources["screen_earnings_growth"] += 1
+            elif source == "screen_revenue_growth":
+                earnings_breadth_sources["screen_revenue_growth"] += 1
             else:
                 screen_field_count += 1
             earnings_declining += int(declining)
@@ -412,6 +425,7 @@ def assess_sector(
         earnings_count = (
             earnings_breadth_sources["decline_store"]
             + earnings_breadth_sources["screen_earnings_growth"]
+            + earnings_breadth_sources["screen_revenue_growth"]
             + screen_field_count
         )
         earnings_breadth = earnings_declining / earnings_count if earnings_count else None
@@ -421,6 +435,8 @@ def assess_sector(
             earnings_component = "unavailable"
         elif earnings_breadth_sources["screen_earnings_growth"]:
             earnings_component = "screen_earnings_growth_fallback"
+        elif earnings_breadth_sources["screen_revenue_growth"]:
+            earnings_component = "screen_revenue_growth_fallback"
         elif screen_field_count:
             earnings_component = "screen_fields_fallback"
         else:
@@ -449,7 +465,10 @@ def assess_sector(
         earnings_coverage = earnings_count / operating_total if operating_total else 0.0
         earnings_available = operating_total > 0 and _coverage_ok(earnings_count, operating_total)
         earnings_component = "screen_fields_fallback" if earnings_available else "unavailable"
-    earnings_fallback_used = earnings_breadth_sources["screen_earnings_growth"] > 0
+    earnings_fallback_used = (
+        earnings_breadth_sources["screen_earnings_growth"] > 0
+        or earnings_breadth_sources["screen_revenue_growth"] > 0
+    )
 
     price_trigger = bool(
         price_available

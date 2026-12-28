@@ -49,6 +49,11 @@ REVENUE_DROP_PCT = 0.05
 REVENUE_FLAT_TOLERANCE_PCT = 0.01
 MARGIN_DROP_PP = 0.03
 EPS_ANNUAL_DROP_PCT = 0.20
+# Yahoo ``revenueGrowth`` / ``earningsGrowth`` on the screen row (``fetch.py`` →
+# ``info``). Documented as quarterly YoY for earnings in ``sector-headwind-gate.md``
+# and strategy-book registration; not comparable to annual FY ``REVENUE_DROP_PCT``
+# / ``EPS_ANNUAL_DROP_PCT``. Aligns with sector ``SCREEN_EARNINGS_GROWTH_DECLINE_PCT``.
+SCREEN_YAHOO_GROWTH_DECLINE_PCT = -0.05
 EPS_INTERIM_DROP_PCT = 0.10
 INTERIM_REVENUE_DROP_PCT = REVENUE_DROP_PCT
 INTERIM_YOY_WINDOW_DAYS = 45
@@ -536,12 +541,15 @@ def _screen_metric(value: Any) -> float | None:
 
 
 def _screen_revenue_growth(row: dict) -> tuple[dict, list[dict]] | None:
-    """YoY revenue growth from the screen row when annual statements are stale."""
+    """Yahoo ``revenueGrowth`` on the screen row when annual revenue is not evaluable."""
     growth = _screen_metric(row.get("revenue_growth"))
     if growth is None:
         return None
-    fired = growth < -REVENUE_DROP_PCT
-    detail = f"screen revenue_growth {growth * 100:+.1f}% YoY"
+    fired = growth <= SCREEN_YAHOO_GROWTH_DECLINE_PCT
+    detail = (
+        f"screen revenue_growth {growth * 100:+.1f}% YoY "
+        f"(Yahoo quarterly-style field; threshold {SCREEN_YAHOO_GROWTH_DECLINE_PCT:.0%})"
+    )
     reasons = (
         [{"code": "revenue_decline", "detail": detail, "source": SRC_SCREEN_ROW}] if fired else []
     )
@@ -550,20 +558,24 @@ def _screen_revenue_growth(row: dict) -> tuple[dict, list[dict]] | None:
         "fired": fired,
         "strength": "hard",
         "source": SRC_SCREEN_ROW,
+        "basis": "screen_revenue_growth_yoy",
         "revenue_growth": round(growth, 4),
     }
     return check, reasons
 
 
 def _screen_earnings_growth(row: dict) -> tuple[dict, list[dict]] | None:
-    """YoY earnings growth from the screen row when annual EPS is stale."""
+    """Yahoo ``earningsGrowth`` on the screen row when annual EPS is not evaluable."""
     growth = _screen_metric(row.get("earnings_growth"))
     if growth is None:
         return None
-    fired = growth < -EPS_ANNUAL_DROP_PCT
-    detail = f"screen earnings_growth {growth * 100:+.1f}% YoY"
+    fired = growth <= SCREEN_YAHOO_GROWTH_DECLINE_PCT
+    detail = (
+        f"screen earnings_growth {growth * 100:+.1f}% YoY "
+        f"(Yahoo quarterly YoY; threshold {SCREEN_YAHOO_GROWTH_DECLINE_PCT:.0%})"
+    )
     reasons = (
-        [{"code": "eps_decline_annual", "detail": detail, "source": SRC_SCREEN_ROW}]
+        [{"code": "eps_decline_screen_yoy", "detail": detail, "source": SRC_SCREEN_ROW}]
         if fired
         else []
     )
@@ -572,6 +584,7 @@ def _screen_earnings_growth(row: dict) -> tuple[dict, list[dict]] | None:
         "fired": fired,
         "strength": "soft",
         "source": SRC_SCREEN_ROW,
+        "basis": "screen_earnings_growth_yoy",
         "earnings_growth": round(growth, 4),
     }
     return check, reasons
@@ -1039,6 +1052,7 @@ def assess_operating_decline(
     filing_interim: dict | None = None,
     interim_body: dict | None = None,
     fund_or_trust: dict[str, str] | None = None,
+    screen_growth_allowed: bool = True,
 ) -> dict[str, Any]:
     """Pure verdict from screen row, statements, interim sources and filings headlines.
 
@@ -1096,16 +1110,17 @@ def assess_operating_decline(
         checks[name] = check
         reasons.extend(found)
 
-    if not checks["revenue"]["evaluable"]:
-        screen_revenue = _screen_revenue_growth(row)
-        if screen_revenue is not None:
-            checks["revenue"], found = screen_revenue
-            reasons.extend(found)
-    if not checks["eps_annual"]["evaluable"]:
-        screen_earnings = _screen_earnings_growth(row)
-        if screen_earnings is not None:
-            checks["eps_annual"], found = screen_earnings
-            reasons.extend(found)
+    if screen_growth_allowed:
+        if not checks["revenue"]["evaluable"]:
+            screen_revenue = _screen_revenue_growth(row)
+            if screen_revenue is not None:
+                checks["revenue"], found = screen_revenue
+                reasons.extend(found)
+        if not checks["eps_annual"]["evaluable"]:
+            screen_earnings = _screen_earnings_growth(row)
+            if screen_earnings is not None:
+                checks["eps_annual"], found = screen_earnings
+                reasons.extend(found)
 
     hard = [r for r in reasons if r["code"] in HARD_REASON_CODES]
     soft = [r for r in reasons if r["code"] in SOFT_REASON_CODES]
@@ -1435,6 +1450,17 @@ def refresh_operating_decline_gate(
             fresh = _extract_half_year_in_memory(sources_dir, ticker)
             if fresh is not None:
                 filing_interim = fresh
+        screen_growth_allowed = True
+        if market != LIVE_MARKET_ID:
+            from value_investor.sector_headwind_gate import _screen_date_from_market
+
+            market_dir = Path(library_root) / "markets" / market if library_root else None
+            screen_day = (
+                _screen_date_from_market(market_dir) if market_dir and market_dir.is_dir() else None
+            )
+            screen_growth_allowed = screen_day is not None and screen_day <= as_of_date
+        elif row_after_as_of:
+            screen_growth_allowed = False
         result = assess_operating_decline(
             scored_row,
             financials,
@@ -1443,6 +1469,7 @@ def refresh_operating_decline_gate(
             filing_interim=filing_interim,
             interim_body=interim_body,
             fund_or_trust=classify_fund_or_trust(ticker, row, fund_overrides),
+            screen_growth_allowed=screen_growth_allowed,
         )
         names[ticker] = {
             "market": market,

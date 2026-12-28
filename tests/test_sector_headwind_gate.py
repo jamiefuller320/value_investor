@@ -840,6 +840,8 @@ def test_library_revenue_growth_counts_when_earnings_growth_missing(tmp_path: Pa
     sector = payload["sectors"]["smi:Materials"]
     assert sector["metrics"]["earnings_member_count"] == 4
     assert sector["metrics"]["earnings_coverage_share"] == 1.0
+    assert sector["metrics"]["earnings_breadth_sources"]["screen_revenue_growth"] == 4
+    assert sector["metrics"]["earnings_component"] == "screen_revenue_growth_fallback"
     assert sector["verdict"] in {"sound", "headwind"}
 
 
@@ -877,6 +879,7 @@ def test_library_earnings_growth_used_only_when_decline_store_lacks_the_member(t
     assert mixed_sector["metrics"]["earnings_breadth_sources"] == {
         "decline_store": 3,
         "screen_earnings_growth": 1,
+        "screen_revenue_growth": 0,
     }
     assert mixed_sector["metrics"]["earnings_fallback_used"] is True
     assert mixed_sector["metrics"]["earnings_component"] == "screen_earnings_growth_fallback"
@@ -942,6 +945,7 @@ def test_ftse_screen_is_not_scored_with_library_earnings_growth(tmp_path: Path):
     assert sector["metrics"]["earnings_breadth_sources"] == {
         "decline_store": 0,
         "screen_earnings_growth": 0,
+        "screen_revenue_growth": 0,
     }
     name = payload["names"]["T0.L"]
     _assert_name_labels(name)
@@ -1164,7 +1168,11 @@ def test_library_funds_do_not_count_through_earnings_growth_fallback():
     # Counting the two funds' earnings_growth would make it 3 of 6 (50%), a headwind.
     assert metrics["earnings_member_count"] == 4
     assert metrics["earnings_declining_count"] == 1
-    assert metrics["earnings_breadth_sources"] == {"decline_store": 4, "screen_earnings_growth": 0}
+    assert metrics["earnings_breadth_sources"] == {
+        "decline_store": 4,
+        "screen_earnings_growth": 0,
+        "screen_revenue_growth": 0,
+    }
     assert result["verdict"] == "sound"
 
 
