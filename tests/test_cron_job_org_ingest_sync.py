@@ -20,6 +20,17 @@ def _cron_import_state_tmp(tmp_path, monkeypatch):
     monkeypatch.setattr("value_investor.cron_job_org_state._STATE_PATH", path)
 
 
+def test_live_cron_job_org_http_is_blocked_without_patch():
+    import urllib.request
+
+    req = urllib.request.Request("https://api.cron-job.org/jobs", method="GET")
+    try:
+        urllib.request.urlopen(req, timeout=1)
+        raise AssertionError("expected blocked cron-job.org urlopen")
+    except AssertionError as exc:
+        assert "cron-job.org" in str(exc)
+
+
 def test_sync_enabled_skips_get_when_all_keys_mapped(monkeypatch):
     keys = ["euro-ingest-loop-morning", "euro-ingest-loop-evening"]
     job_ids = {"euro-ingest-loop-morning": 1, "euro-ingest-loop-evening": 2}
