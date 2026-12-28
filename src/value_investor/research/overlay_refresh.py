@@ -862,13 +862,7 @@ def maybe_refresh_strategy_book_slot_ranking_bench(
     slot = latest_forward_slot(moment)
     stamp = _parse_store_timestamp((store or {}).get("generated_at"))
     refresh_error = str((store or {}).get("refresh_error") or "").strip()
-    if (
-        store
-        and unreadable is None
-        and not refresh_error
-        and stamp is not None
-        and stamp >= slot
-    ):
+    if store and unreadable is None and not refresh_error and stamp is not None and stamp >= slot:
         return {
             "refreshed": False,
             "skipped": True,
