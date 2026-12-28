@@ -12,17 +12,16 @@ Fixed-stake v0 (100 units); primary scoreboard unit is fair-cost episode %.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
-from typing import Any, Callable
+from typing import Any
 
 from value_investor.core_sell_trigger import core_sell_reason, note_thesis_streak
 from value_investor.cue_consumer_mft_walker import fixed_stake_pnl
 from value_investor.entry_dca_overlay import DEFAULT_CADENCES, score_cadence
 from value_investor.two_lot_replay import (
-    CORE_PCT,
-    DIP_REOPEN,
     STOP_BELOW_FILL,
     TARGET_ABOVE_FILL,
     TRACK_ID,
@@ -197,8 +196,7 @@ def extract_tactical_episodes(
 
         logged_at = str(entry.get("logged_at") or "")
         tactical_before_pass = {
-            ticker: float(pos["shares_tactical"])
-            for ticker, pos in book["positions"].items()
+            ticker: float(pos["shares_tactical"]) for ticker, pos in book["positions"].items()
         }
 
         _apply_sells(
@@ -223,13 +221,20 @@ def extract_tactical_episodes(
                 row = targets.get(ticker)
                 streak = 0 if row is not None else streaks.get(ticker, 0)
                 rank_exit = streak >= exit_confirm
-                pos_snapshot = {**_blank_position(), "shares_tactical": before, "fill_tactical": before * float(open_episodes[ticker]["entry_price"])}
-                reason = _tactical_exit_reason(
-                    price=float(price),
-                    row=row,
-                    pos=pos_snapshot,
-                    rank_exit=rank_exit,
-                ) or "rank"
+                pos_snapshot = {
+                    **_blank_position(),
+                    "shares_tactical": before,
+                    "fill_tactical": before * float(open_episodes[ticker]["entry_price"]),
+                }
+                reason = (
+                    _tactical_exit_reason(
+                        price=float(price),
+                        row=row,
+                        pos=pos_snapshot,
+                        rank_exit=rank_exit,
+                    )
+                    or "rank"
+                )
                 _close_episode(
                     open_episodes[ticker],
                     exit_price=float(price),
@@ -321,7 +326,9 @@ def extract_tactical_episodes(
     return closed
 
 
-def _overlay_entry_price(episode: dict[str, Any], overlay_id: str) -> tuple[float | None, str | None]:
+def _overlay_entry_price(
+    episode: dict[str, Any], overlay_id: str
+) -> tuple[float | None, str | None]:
     baseline = float(episode["entry_price"])
     marks = list(episode.get("marks") or [])
     if overlay_id == "replay_baseline":
@@ -468,7 +475,9 @@ def build_tactical_timing_block(
         start_day = _entry_day(acted[0])
         end_day = _entry_day(acted[-1])
         if start_day is not None and end_day is not None:
-            external_price = _lazy_external(history_fetcher, start_day, end_day + timedelta(days=EXIT_SHADOW_DAYS))
+            external_price = _lazy_external(
+                history_fetcher, start_day, end_day + timedelta(days=EXIT_SHADOW_DAYS)
+            )
             common["external_price"] = external_price
 
     closed = extract_tactical_episodes(acted, **common)
@@ -494,7 +503,11 @@ def build_tactical_timing_block(
             best_delta = delta
             best_id = oid
 
-    shadow_vals = [ep.get("exit_shadow_peak_pct") for ep in closed if ep.get("exit_shadow_peak_pct") is not None]
+    shadow_vals = [
+        ep.get("exit_shadow_peak_pct")
+        for ep in closed
+        if ep.get("exit_shadow_peak_pct") is not None
+    ]
     hwm_vals = [ep.get("hwm_forfeit_pct") for ep in closed if ep.get("hwm_forfeit_pct") is not None]
 
     block.update(

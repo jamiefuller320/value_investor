@@ -8,6 +8,8 @@ from value_investor.two_lot_tactical_timing import (
     ops_finding_from_tactical_timing,
     score_episode_overlays,
 )
+
+
 def _pass(day: int, price: float, *, in_set: bool = True, timing: str = "neutral") -> dict:
     row = {
         "ticker": "AAA.L",
