@@ -80,6 +80,42 @@ def test_resolve_active_cohort_open_and_signal_day(tmp_path: Path):
     assert snap.hot_reasons[("sp500", "MSFT")] == REASON_STRATEGY_BOOK_SIGNAL_DAY
 
 
+def test_resolve_active_cohort_treats_primary_pending_fill_as_signal_day(tmp_path: Path):
+    book = tmp_path / "strategy_book_observe.json"
+    _write_strategy_book(
+        book,
+        episodes=[],
+        events=[
+            {
+                "kind": "pending_fill",
+                "column": "primary",
+                "session": "2026-12-20",
+                "market": "nasdaq100",
+                "ticker": "CPRT",
+            }
+        ],
+    )
+    (tmp_path / "decision_input_inventory.json").write_text(json.dumps({"rows": []}), encoding="utf-8")
+    (tmp_path / "library_decision_input_inventory.json").write_text(
+        json.dumps({"rows": []}), encoding="utf-8"
+    )
+    (tmp_path / "market_status.json").write_text(
+        json.dumps({"markets": [{"market_id": "nasdaq100", "is_graduated": True}]}),
+        encoding="utf-8",
+    )
+    (tmp_path / "strategy_book_memo_job.json").write_text("{}", encoding="utf-8")
+
+    snap = resolve_active_cohort(
+        strategy_book_path=book,
+        decision_input_path=tmp_path / "decision_input_inventory.json",
+        library_inventory_path=tmp_path / "library_decision_input_inventory.json",
+        market_status_path=tmp_path / "market_status.json",
+        memo_job_summary_path=tmp_path / "strategy_book_memo_job.json",
+        as_of=date(2026, 12, 21),
+    )
+    assert snap.hot_reasons[("nasdaq100", "CPRT")] == REASON_STRATEGY_BOOK_SIGNAL_DAY
+
+
 def test_fail_safe_git_blocks_demotion(tmp_path: Path):
     snap = ActiveCohortSnapshot(hot_reasons={}, fail_safe_git=True)
     now = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)

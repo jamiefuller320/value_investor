@@ -791,6 +791,7 @@ def _rows(
     *,
     sector: str,
     earnings_growth: float | list[float] | None = None,
+    revenue_growth: float | list[float] | None = None,
 ) -> list[dict]:
     rows = []
     for index, ticker in enumerate(tickers):
@@ -799,10 +800,11 @@ def _rows(
             "sector": sector,
             "signal": "buy" if index == 0 else "hold",
         }
-        if isinstance(earnings_growth, list):
-            row["earnings_growth"] = earnings_growth[index]
-        elif earnings_growth is not None:
-            row["earnings_growth"] = earnings_growth
+        for field, value in (("earnings_growth", earnings_growth), ("revenue_growth", revenue_growth)):
+            if isinstance(value, list):
+                row[field] = value[index]
+            elif value is not None:
+                row[field] = value
         rows.append(row)
     return rows
 
@@ -815,6 +817,27 @@ def _assert_name_labels(name: dict) -> None:
         assert name["region"]
     else:
         assert "region" not in name
+
+
+def test_library_revenue_growth_counts_when_earnings_growth_missing(tmp_path: Path):
+    members = _rows(
+        ["A.SW", "B.SW", "C.SW", "D.SW"],
+        sector="Materials",
+        earnings_growth=None,
+        revenue_growth=[0.10, 0.08, -0.02, 0.05],
+    )
+    payload, _labels = _library_refresh(
+        tmp_path,
+        markets={"smi": members},
+        graduated=["smi"],
+        decline={"as_of": "2025-09-30", "names": {}},
+        as_of="2025-09-30",
+        chart_kwargs={"start": 80.0, "end": 120.0, "sma": 100.0},
+    )
+    sector = payload["sectors"]["smi:Materials"]
+    assert sector["metrics"]["earnings_member_count"] == 4
+    assert sector["metrics"]["earnings_coverage_share"] == 1.0
+    assert sector["verdict"] in {"sound", "headwind"}
 
 
 def test_library_earnings_growth_used_only_when_decline_store_lacks_the_member(tmp_path: Path):
