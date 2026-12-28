@@ -93,7 +93,9 @@ def peer_tickers_for_earnings_thin_sectors(
             continue
         if row.get("verdict") != "insufficient_data":
             continue
-        reasons = {str(r.get("code") or "") for r in (row.get("reasons") or []) if isinstance(r, dict)}
+        reasons = {
+            str(r.get("code") or "") for r in (row.get("reasons") or []) if isinstance(r, dict)
+        }
         if "INSUFFICIENT_CORE_COVERAGE" not in reasons:
             continue
         metrics = row.get("metrics") if isinstance(row.get("metrics"), dict) else {}
