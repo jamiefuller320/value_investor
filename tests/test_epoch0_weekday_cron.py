@@ -260,9 +260,7 @@ def test_euro_sync_patches_only_changed_jobs(monkeypatch, tmp_path):
         calls.append(f"PATCH /jobs/{job_id} enabled={enabled}")
 
     monkeypatch.setattr("value_investor.cron_job_org_api.patch_job_enabled", fake_patch)
-    result = module.sync_euro_ingest_cron_jobs(
-        evaluation, api_key="key", jobs=[{"jobId": 1}]
-    )
+    result = module.sync_euro_ingest_cron_jobs(evaluation, api_key="key", jobs=[{"jobId": 1}])
     evening_key = module.EURO_DISPATCH_TO_SPEC_KEY["evening"]
     assert calls == [f"PATCH /jobs/{job_ids[evening_key]} enabled={desired['evening']}"]
     unchanged = sum(row.get("action") == "unchanged" for row in result["results"])

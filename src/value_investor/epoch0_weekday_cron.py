@@ -264,9 +264,7 @@ def ensure_epoch0_weekday_crons(
             known_id = job_ids.get(key)
             current = existing.get(title)
             if not update_existing and known_id is not None:
-                results.append(
-                    {"action": "present", "key": key, "title": title, "jobId": known_id}
-                )
+                results.append({"action": "present", "key": key, "title": title, "jobId": known_id})
                 continue
             if current and current.get("jobId") and not update_existing:
                 results.append(

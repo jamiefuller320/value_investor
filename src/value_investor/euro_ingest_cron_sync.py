@@ -61,9 +61,7 @@ def sync_euro_ingest_cron_jobs(
     if evaluation is None:
         evaluation = load_euro_ingest_dispatch() or evaluate_euro_ingest_dispatch()
     desired = cron_enabled_for_dispatch(evaluation)
-    title_map = {
-        EURO_INGEST_CRON_TITLES[name]: desired[name] for name in EURO_INGEST_CRON_TITLES
-    }
+    title_map = {EURO_INGEST_CRON_TITLES[name]: desired[name] for name in EURO_INGEST_CRON_TITLES}
     toggles = [
         (EURO_DISPATCH_TO_SPEC_KEY[name], bool(desired[name])) for name in EURO_DISPATCH_TO_SPEC_KEY
     ]
