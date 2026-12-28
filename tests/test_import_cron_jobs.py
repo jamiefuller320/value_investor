@@ -665,7 +665,7 @@ def test_main_exits_3_on_rate_limited_list(monkeypatch, tmp_path):
         encoding="utf-8",
     )
     monkeypatch.setattr(mod, "_IMPORT_STATE_JSON", state_path)
-    # Force GET /jobs path even when repo job_ids maps orchestrator-sunday (post-import CI).
+    # import_cron_jobs reads docs/ops job_ids at exec_module time; isolate from committed main.
     _patch_import_cron_job_id_store(
         mod,
         monkeypatch,
