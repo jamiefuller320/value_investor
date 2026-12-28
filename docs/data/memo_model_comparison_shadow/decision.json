@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "comparison_id": "memo-model-comparison-l703-shadow-v1",
+  "decision_rule_version": "v2",
+  "decision_rule_variant": "v2-scaled-24-shadow",
+  "objective_rule": "objective-data-shadow-v2",
+  "generated_at": "2026-12-28T18:05:13.318760+00:00",
+  "outcome": "keep",
+  "governing": "objective_data",
+  "outcome_reasons": [
+    "objective_pair_preference failed",
+    "claim_accuracy_not_worse failed",
+    "unsupported_not_worse failed"
+  ],
+  "human_rating_used": false,
+  "judge_model": "gpt-5.6-luna",
+  "checks": {
+    "complete_pairs": {
+      "value": 24,
+      "need": ">= 20 pairs scored",
+      "ok": true
+    },
+    "objective_assessment": {
+      "value": {
+        "pairs_scored": 24,
+        "judged_pairs": 24
+      },
+      "need": "every pair has objective_assessment rows",
+      "ok": true
+    },
+    "objective_pair_preference": {
+      "value": {
+        "incumbent": 10,
+        "challenger": 14,
+        "tie": 0
+      },
+      "need": "objective composite score wins: challenger >= 16, incumbent <= 6",
+      "ok": false
+    },
+    "claim_accuracy_not_worse": {
+      "value": {
+        "composer-2.5": 0.9442,
+        "grok-4.6": 0.9406
+      },
+      "need": "mean claim accuracy challenger >= incumbent (N/A excluded per memo)",
+      "ok": false
+    },
+    "unsupported_not_worse": {
+      "value": {
+        "composer-2.5": 54,
+        "grok-4.6": 78
+      },
+      "need": "total unsupported claims challenger <= incumbent",
+      "ok": false
+    },
+    "gate_coverage_not_worse": {
+      "value": {
+        "composer-2.5": 19,
+        "grok-4.6": 23
+      },
+      "need": "total gate coverage points challenger >= incumbent",
+      "ok": true
+    },
+    "weekly_cost_fits": {
+      "value": {
+        "per_memo_usd": 1.04,
+        "weekly_high_usd": 36.4
+      },
+      "need": "35 memos a week <= $40",
+      "ok": true
+    }
+  },
+  "objective_summary": {
+    "pair_wins": {
+      "incumbent": 10,
+      "challenger": 14,
+      "tie": 0
+    },
+    "totals": {
+      "composer-2.5": {
+        "claim_accuracy_sum": 22.660200000000003,
+        "claim_accuracy_n": 24,
+        "claims_checked": 729,
+        "claims_supported": 675,
+        "unsupported_claims": 54,
+        "gate_coverage_total": 19,
+        "filing_bodies_cited": 87,
+        "fcf_basis": 35,
+        "overlay_binds": 1,
+        "actionable_breaks": 0
+      },
+      "grok-4.6": {
+        "claim_accuracy_sum": 22.573800000000002,
+        "claim_accuracy_n": 24,
+        "claims_checked": 928,
+        "claims_supported": 850,
+        "unsupported_claims": 78,
+        "gate_coverage_total": 23,
+        "filing_bodies_cited": 83,
+        "fcf_basis": 46,
+        "overlay_binds": 1,
+        "actionable_breaks": 0
+      }
+    },
+    "mean_claim_accuracy": {
+      "composer-2.5": 0.9442,
+      "grok-4.6": 0.9406
+    }
+  },
+  "blind_judge_reference": {
+    "pair_preferences": {
+      "challenger": 17,
+      "incumbent": 2,
+      "tie": 5
+    },
+    "mean_rubric_gain": 0.94,
+    "note": "Reference only; not used for decide_shadow outcome."
+  },
+  "incumbent": "composer-2.5",
+  "challenger": "grok-4.6",
+  "note": "switch still needs owner approval and operational_switches row. keep / inconclusive_keep: composer-2.5 stays.",
+  "observe_only": true,
+  "influences_live": false
+}

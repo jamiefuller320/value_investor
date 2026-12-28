@@ -198,16 +198,14 @@ def test_judge_and_decide_use_the_declared_thresholds(repo: Path) -> None:
     assert record["as_of"] == SESSION
     assert not (mmc.store_dir(repo) / "judge_status.json").exists()
 
-    template = json.loads((store / "ratings_template.json").read_text(encoding="utf-8"))
-    for row in template["names"].values():
-        row["preferred"] = "A"
-        for label in ("A", "B"):
-            row[label] = {k: 3 for k in mmc.RUBRIC}
-    (store / "ratings.json").write_text(json.dumps(template), encoding="utf-8")
-    verdict = mmc.decide_from_store(store)
-    assert verdict["decision_thresholds"]["min_complete_pairs"] == 20
+    from value_investor.memo_shadow_objective import decide_store, write_assessment
+
+    write_assessment(repo, store, now=NOW)
+    verdict = decide_store(repo, store, now=NOW)
+    assert verdict["objective_rule"]
     assert verdict["checks"]["complete_pairs"]["ok"] is False
-    assert verdict["outcome"] == "inconclusive_keep"
+    assert verdict["governing"] == "objective_data"
+    assert "blind_judge_reference" in verdict
     titles = [f.title for f in check_memo_model_comparison(repo_root=repo, now=NOW)]
     assert any(t.startswith(msc.TITLE_PREFIX) for t in titles)
 
