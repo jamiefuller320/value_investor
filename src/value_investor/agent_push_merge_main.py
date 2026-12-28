@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from value_investor.agent_push_commit import assert_agent_push_commit_message
 from value_investor.agent_push_json_merge import (
     JsonMergeConflictError,
     merge_engineering_tasks,
@@ -320,6 +321,7 @@ def merge_origin_main_before_push(
         logs.append(f"Already contains {base_ref} — merge not needed")
         return MergeMainResult(exit_code=0, logs=tuple(logs), merged=False)
 
+    assert_agent_push_commit_message(MERGE_COMMIT_MESSAGE, context="agent_push_merge_main")
     merge_proc = _run_git(
         ["merge", base_ref, "-m", MERGE_COMMIT_MESSAGE],
         repo_root=root,

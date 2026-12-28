@@ -136,6 +136,39 @@ def fill_close_for_signal_session(
         return None
 
 
+def _memo_request_p1_tier(
+    market: str,
+    ticker: str,
+    *,
+    holdings: set[tuple[str, str]],
+    now: datetime,
+) -> int:
+    """P1 serve order for memo spend (holdings → signal-day → feeders/rest)."""
+    from value_investor.complete_names import (
+        P1_TIER_FEEDER_REST,
+        P1_TIER_HOLDING,
+        P1_TIER_SIGNAL_DAY,
+    )
+    from value_investor.library_active_cohort import resolve_active_cohort
+    from value_investor.library_remote_manifest import (
+        REASON_STRATEGY_BOOK_OPEN,
+        REASON_STRATEGY_BOOK_SIGNAL_DAY,
+    )
+
+    token = (str(market or "").strip(), str(ticker or "").strip().upper())
+    if token in holdings:
+        return P1_TIER_HOLDING
+    snapshot = resolve_active_cohort(as_of=now.date())
+    if snapshot.fail_safe_git:
+        return P1_TIER_FEEDER_REST
+    reason = snapshot.hot_reasons.get(token)
+    if reason == REASON_STRATEGY_BOOK_OPEN:
+        return P1_TIER_HOLDING
+    if reason == REASON_STRATEGY_BOOK_SIGNAL_DAY:
+        return P1_TIER_SIGNAL_DAY
+    return P1_TIER_FEEDER_REST
+
+
 def sort_memo_requests(
     requests: list[MemoRequest],
     *,
@@ -143,11 +176,10 @@ def sort_memo_requests(
     holdings: set[tuple[str, str]],
     now: datetime,
 ) -> list[MemoRequest]:
-    """Holdings first, then soonest fill close, then ticker."""
+    """Holdings first, signal-day P1 names next, then soonest fill close, then ticker."""
 
     def _key(request: MemoRequest) -> tuple[int, float, str, str]:
-        token = (request.market, str(request.ticker).strip().upper())
-        holding = 0 if token in holdings else 1
+        tier = _memo_request_p1_tier(request.market, request.ticker, holdings=holdings, now=now)
         deadline = fill_close_for_signal_session(
             request.market, request.session, paths=paths, ticker=request.ticker
         )
@@ -155,7 +187,7 @@ def sort_memo_requests(
             urgency = float("inf")
         else:
             urgency = max(0.0, (deadline - now).total_seconds())
-        return (holding, urgency, request.market, str(request.ticker))
+        return (tier, urgency, request.market, str(request.ticker))
 
     return sorted(requests, key=_key)
 

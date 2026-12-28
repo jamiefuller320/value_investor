@@ -753,6 +753,12 @@ def run_library_ingest_loop(
         health_log_path or resolve_library_ingest_health_log_path(library_root, market_id)
     )
     result = LibraryIngestLoopResult(market_id=market_id, maintenance_mode=maintenance_mode)
+    from value_investor.complete_names_p1_ingest_pins import list_p1_ingest_pin_tickers
+
+    pin_tickers = merge_library_ingest_pin_tickers(
+        pin_tickers,
+        list_p1_ingest_pin_tickers(market_id),
+    )
     pin_tickers = merge_library_ingest_pin_tickers(
         pin_tickers,
         load_library_ingest_pins(market_id, path=pins_path),

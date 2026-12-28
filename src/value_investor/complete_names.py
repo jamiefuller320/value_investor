@@ -894,6 +894,26 @@ def _history_entry_on_or_before(history: list[dict[str, Any]], day: date) -> dic
     return best
 
 
+def _complete_flat_days(history: list[dict[str, Any]], *, as_of: date, min_days: int) -> int:
+    """Consecutive days through ``as_of`` with the same ``complete`` count."""
+    by_day = {
+        d: int(entry.get("complete") or 0)
+        for entry in history
+        if (d := _as_date(entry.get("date"))) is not None and d <= as_of
+    }
+    if not by_day:
+        return 0
+    latest = by_day.get(as_of)
+    if latest is None:
+        return 0
+    streak = 0
+    cursor = as_of
+    while cursor in by_day and by_day[cursor] == latest:
+        streak += 1
+        cursor -= timedelta(days=1)
+    return streak if streak >= min_days else 0
+
+
 def target_counts(entry: dict[str, Any]) -> dict[str, int | None]:
     """Counts per improvement target from one history entry (or today's snapshot).
 
@@ -919,6 +939,7 @@ def _ranked_targets(
 ) -> list[dict[str, Any]]:
     week_ago = _history_entry_on_or_before(history, as_of - timedelta(days=STALL_DAYS))
     before = target_counts(week_ago) if week_ago else None
+    complete_flat = _complete_flat_days(history, as_of=as_of, min_days=STALL_DAYS)
     tiers = gap_min_p1_tier or {}
     rows: list[dict[str, Any]] = []
     for target_id, spec in TARGETS.items():
@@ -929,6 +950,14 @@ def _ranked_targets(
         p1_tier = int(tiers.get(target_id, P1_TIER_FEEDER_REST))
         if target_id == "memo_delivery":
             p1_tier = P1_TIER_SIGNAL_DAY
+        stalled = prior is not None and count >= prior
+        if (
+            not stalled
+            and complete_flat >= STALL_DAYS
+            and spec["kind"] == "completeness"
+            and p1_tier <= P1_TIER_SIGNAL_DAY
+        ):
+            stalled = True
         rows.append(
             {
                 "id": target_id,
@@ -936,7 +965,7 @@ def _ranked_targets(
                 "label": spec["label"],
                 "count": count,
                 "count_7d_ago": prior,
-                "stalled": prior is not None and count >= prior,
+                "stalled": stalled,
                 "p1_tier": p1_tier,
             }
         )
@@ -1880,30 +1909,65 @@ def _can_draft_target(
     *,
     active_slots: list[dict[str, Any]],
     escalated: dict[str, Any],
+    task_rows: list[dict[str, Any]],
 ) -> bool:
     if target_id in escalated or target_id in _active_target_ids(active_slots):
         return False
     return not any(
         improvement_targets_overlap(target_id, str(row.get("target_id") or ""))
         for row in active_slots
-        if row.get("target_id")
+        if row.get("target_id") and _slot_in_flight(row, task_rows)
     )
+
+
+def _slot_task_title(active: dict[str, Any]) -> str:
+    return _norm_title(active.get("task_title"))
+
+
+def _task_row_belongs_to_slot(active: dict[str, Any], task_row: dict[str, Any] | None) -> bool:
+    if task_row is None:
+        return False
+    if str(task_row.get("source") or "") == TASK_SOURCE:
+        return _norm_title(task_row.get("title")) == _slot_task_title(active)
+    return _norm_title(task_row.get("title")) == _slot_task_title(active)
 
 
 def _task_row_for_slot(
     active: dict[str, Any], task_rows: list[dict[str, Any]]
 ) -> dict[str, Any] | None:
-    task_row = next((row for row in task_rows if str(row.get("id")) == active.get("task_id")), None)
-    if task_row is not None:
-        return task_row
+    title = _slot_task_title(active)
+    task_id = str(active.get("task_id") or "")
+    by_id = next((row for row in task_rows if str(row.get("id")) == task_id), None)
+    if by_id is not None and _task_row_belongs_to_slot(active, by_id):
+        return by_id
+    if by_id is not None:
+        pass  # id collision with a non-improvement task — fall back to title/source match
     return next(
         (
             row
             for row in task_rows
-            if _norm_title(row.get("title")) == _norm_title(active.get("task_title"))
+            if str(row.get("source") or "") == TASK_SOURCE
+            and _norm_title(row.get("title")) == title
         ),
-        None,
+        next(
+            (row for row in task_rows if _norm_title(row.get("title")) == title),
+            None,
+        ),
     )
+
+
+def _slot_in_flight(active: dict[str, Any], task_rows: list[dict[str, Any]]) -> bool:
+    task_row = _task_row_for_slot(active, task_rows)
+    if task_row is None:
+        return True
+    status = str(task_row.get("status") or "open")
+    return status in _OPEN_STATUSES
+
+
+def _in_flight_slot_count(
+    active_slots: list[dict[str, Any]], task_rows: list[dict[str, Any]]
+) -> int:
+    return sum(1 for slot in active_slots if _slot_in_flight(slot, task_rows))
 
 
 def _advance_improvement_slot(
@@ -1919,6 +1983,22 @@ def _advance_improvement_slot(
     task_row = _task_row_for_slot(active, task_rows)
     status = str((task_row or {}).get("status") or ("missing" if task_row is None else "open"))
     target_id = str(active.get("target_id") or "")
+    if task_row is None:
+        active = {
+            key: value for key, value in active.items() if key not in {"closed_on", "closed_status"}
+        }
+        round_no = int(active.get("round") or 1)
+        return (
+            None,
+            (target_id, round_no),
+            {
+                "action": "reopen",
+                "target_id": target_id,
+                "task_id": active.get("task_id"),
+                "reason": "improvement task missing or id collision",
+                "slot": target_id,
+            },
+        )
     if status in _OPEN_STATUSES:
         return (
             active,
@@ -2197,7 +2277,10 @@ def draft_complete_names_improvement_task(
             seen_targets.add(target["id"])
 
     tasks_written = False
-    while len(active_slots) < IMPROVEMENT_MAX_CONCURRENT_TASKS and candidate_specs:
+    while (
+        _in_flight_slot_count(active_slots, task_rows) < IMPROVEMENT_MAX_CONCURRENT_TASKS
+        and candidate_specs
+    ):
         progressed = False
         remaining: list[tuple[dict[str, Any], int]] = []
         for target, round_no in candidate_specs:
@@ -2205,6 +2288,7 @@ def draft_complete_names_improvement_task(
                 target["id"],
                 active_slots=active_slots,
                 escalated=escalated,
+                task_rows=task_rows,
             ):
                 title_key = _norm_title(_task_title(target["id"], round_no))
                 existing = next(
