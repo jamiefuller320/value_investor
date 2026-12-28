@@ -676,7 +676,11 @@ def refresh_euro_ingest_dispatch(
         )
 
         CronApiCallCounter.reset()
-        jobs = list_cron_jobs()
+        try:
+            jobs = list_cron_jobs()
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Euro ingest cron list failed: %s", exc)
+            jobs = None
         try:
             evaluation["cron_sync"] = sync_euro_ingest_cron_jobs(evaluation, jobs=jobs)
         except Exception as exc:  # noqa: BLE001

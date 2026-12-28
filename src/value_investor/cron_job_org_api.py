@@ -104,7 +104,13 @@ def cronjob_request(
 def list_cron_jobs(api_key: str) -> list[dict[str, Any]]:
     payload = cronjob_request("GET", "/jobs", api_key=api_key)
     jobs = list(payload.get("jobs") or [])
-    merge_job_ids_from_cron_list(jobs)
+    try:
+        merge_job_ids_from_cron_list(jobs)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning(
+            "merge_job_ids_from_cron_list failed after GET /jobs (continuing): %s",
+            exc,
+        )
     return jobs
 
 
@@ -129,6 +135,9 @@ def list_jobs_for_spec_keys(spec_keys: list[str], api_key: str) -> list[dict[str
         return list_cron_jobs(api_key)
     except CronJobRateLimitedError as exc:
         logger.warning("%s", exc)
+        return None
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("cron-job.org list unavailable: %s", exc)
         return None
 
 
