@@ -28,7 +28,10 @@ TITLE_OK = "Memo cited sources provenance (observe)"
 
 _STRATEGY_MEMO_LOGS: tuple[tuple[str, str], ...] = (
     ("strategy_book_memo_job", "docs/data/strategy_book_memo_log.jsonl"),
-    ("strategy_book_memo_ranking_shadow", "docs/data/strategy_book_memo_ranking_shadow_memos.jsonl"),
+    (
+        "strategy_book_memo_ranking_shadow",
+        "docs/data/strategy_book_memo_ranking_shadow_memos.jsonl",
+    ),
     ("strategy_book_forward_pending_fill", "docs/data/strategy_book_memo_log.jsonl"),
 )
 
@@ -115,11 +118,15 @@ def structured_body_cites(memo_markdown: str) -> list[str]:
     return sorted(found)
 
 
-def cited_evidence_rows(memo_markdown: str, *, sources_dir: Path, as_of: date) -> list[dict[str, Any]]:
+def cited_evidence_rows(
+    memo_markdown: str, *, sources_dir: Path, as_of: date
+) -> list[dict[str, Any]]:
     from value_investor.memo_model_comparison import _resolve, score_memo
 
     scored = score_memo(memo_markdown, sources_dir=sources_dir, as_of=as_of)
-    rows = [row for row in scored.get("evidence") or [] if isinstance(row, dict) and row.get("parsed")]
+    rows = [
+        row for row in scored.get("evidence") or [] if isinstance(row, dict) and row.get("parsed")
+    ]
     if rows:
         return rows
     out: list[dict[str, Any]] = []
@@ -215,12 +222,16 @@ def reproducible_at_commit(
         blob = git_blob_at(repo_root, commit, git_path) if commit else None
         if blob is None:
             gaps.append(
-                CitedGap("", "", str(record.get("memo_job") or ""), cited, "missing_at_commit", git_path)
+                CitedGap(
+                    "", "", str(record.get("memo_job") or ""), cited, "missing_at_commit", git_path
+                )
             )
             continue
         if _sha256_bytes(blob) != digest:
             gaps.append(
-                CitedGap("", "", str(record.get("memo_job") or ""), cited, "hash_mismatch", git_path)
+                CitedGap(
+                    "", "", str(record.get("memo_job") or ""), cited, "hash_mismatch", git_path
+                )
             )
     return (not gaps, gaps)
 
@@ -271,7 +282,11 @@ def persist_memo_generation_provenance(
     md_path = ticker_dir / "research.md"
     memo_text = md_path.read_text(encoding="utf-8") if md_path.is_file() else ""
     if memo_updated_at is None:
-        meta = read_json(ticker_dir / "research.json") if (ticker_dir / "research.json").is_file() else {}
+        meta = (
+            read_json(ticker_dir / "research.json")
+            if (ticker_dir / "research.json").is_file()
+            else {}
+        )
         memo_updated_at = str(meta.get("updated_at") or "") or None
     record = build_generation_record(
         repo_root=repo_root,
@@ -336,9 +351,7 @@ def _latest_memo_jobs(repo_root: Path) -> dict[tuple[str, str], str]:
     return out
 
 
-def _committed_sources_tree(
-    repo_root: Path, commit: str, sources_dir: Path
-) -> Path | None:
+def _committed_sources_tree(repo_root: Path, commit: str, sources_dir: Path) -> Path | None:
     """Extract ``sources/`` at ``commit`` once; None when missing."""
     from value_investor.memo_model_comparison import restore_sources
 
@@ -366,9 +379,13 @@ def audit_ticker_memo(
         return 0, []
     sources_dir = ticker_dir / "sources"
     prov_file = provenance_path(ticker_dir)
-    meta = read_json(ticker_dir / "research.json") if (ticker_dir / "research.json").is_file() else {}
+    meta = (
+        read_json(ticker_dir / "research.json") if (ticker_dir / "research.json").is_file() else {}
+    )
     as_of = _memo_as_of(str(meta.get("updated_at") or ""))
-    cited_rows = cited_evidence_rows(md_path.read_text(encoding="utf-8"), sources_dir=sources_dir, as_of=as_of)
+    cited_rows = cited_evidence_rows(
+        md_path.read_text(encoding="utf-8"), sources_dir=sources_dir, as_of=as_of
+    )
     cited_count = len(cited_rows)
     gaps: list[CitedGap] = []
     if not cited_rows and not prov_file.is_file():
@@ -416,7 +433,9 @@ def audit_ticker_memo(
         cited = str(item.get("cited_path") or rel)
         git_path = f"{rel_root}/{rel}" if rel_root else rel
         if not rel or not digest:
-            gaps.append(CitedGap(ticker, market, memo_job, cited, "provenance_unresolved", git_path))
+            gaps.append(
+                CitedGap(ticker, market, memo_job, cited, "provenance_unresolved", git_path)
+            )
             continue
         at_commit = committed_tree / rel if committed_tree is not None else None
         if at_commit is None or not at_commit.is_file():

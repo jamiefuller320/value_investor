@@ -18,9 +18,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(report.to_dict(), indent=2))
     else:
-        print(
-            f"memos={report.memos_scanned} cites={report.cited_total} gaps={len(report.gaps)}"
-        )
+        print(f"memos={report.memos_scanned} cites={report.cited_total} gaps={len(report.gaps)}")
         for job, count in sorted(report.by_job.items()):
             print(f"  {job}: {count}")
     return 0

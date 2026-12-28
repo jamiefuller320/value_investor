@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import subprocess
-from datetime import date
 from pathlib import Path
 
 import pytest
@@ -31,7 +30,9 @@ def test_structured_body_cites() -> None:
     assert "filings/bodies/093c4cd2e4a3aee7.txt" in cites
 
 
-def test_persist_provenance_and_commit_paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_persist_provenance_and_commit_paths(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     root = _git_repo(tmp_path, monkeypatch)
     ticker_dir = root / "docs" / "data" / "research" / "T0"
     sources = ticker_dir / "sources" / "filings" / "bodies"
@@ -66,16 +67,16 @@ def test_persist_provenance_and_commit_paths(tmp_path: Path, monkeypatch: pytest
     assert snapshot_digest(ticker_dir / "sources")["filing_bodies"] == 1
 
 
-def test_audit_log_inputs_detects_missing_sources(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_audit_log_inputs_detects_missing_sources(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     root = _git_repo(tmp_path, monkeypatch)
     rel = "docs/data/research/T0/sources/financials_annual.json"
     path = root / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text('{"a": 1}', encoding="utf-8")
     subprocess.run(["git", "add", "-A"], check=True)
-    commit = subprocess.run(
-        ["git", "commit", "-qm", "c"], capture_output=True, text=True, check=True
-    )
+    subprocess.run(["git", "commit", "-qm", "c"], check=True)
     head = subprocess.run(
         ["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
     ).stdout.strip()
