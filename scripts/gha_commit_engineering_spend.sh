@@ -131,6 +131,10 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
   fi
 
   git commit -m "$COMMIT_MESSAGE"
+  python3 -m value_investor.gha_bot_main_push_allowlist \
+    --range "origin/main..HEAD" \
+    --allow docs/data/library/policy.json docs/data/agent_usage/ \
+    --context "engineering spend push"
   if git push origin HEAD:main; then
     echo "Engineering spend committed to main on attempt $attempt"
     restore_agent_work "$STASH_REF"

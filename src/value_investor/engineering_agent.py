@@ -71,11 +71,12 @@ Implement ONLY that one task. Rules:
 3. Keep the diff minimal and focused — no drive-by refactors.
 4. Add or update tests that prove the behaviour described in `acceptance_criteria`.
 5. Run the most relevant pytest subset before finishing (e.g. tests covering changed modules).
-6. Before `git push`, run `bash scripts/agent_push_prep.sh --fetch` (merge `origin/main`, bot data takes main on conflict, deferred IDs rebased, scoped ruff).
-7. Do NOT merge branches, open pull requests, or change GitHub workflows unless the task explicitly requires it.
-8. Do NOT change paper-fund, simulator, or live signal thresholds unless the task explicitly requires it.
-9. When `auto_merge` is true on the task, keep the diff minimal and within `allowed_paths` so CI and the path guard can merge automatically.
-10. Do not create or edit `docs/research/` or `docs/data/research/` source artifacts (`screening_snapshot.json`, `peer_model_pass_table.json`, and similar) unless that exact path is listed in `allowed_paths`. Overlay unit tests should construct fixtures in-memory; those dumps trip the engineering path guard.
+6. Do NOT `git push` or commit to `main` — the GitHub workflow opens `cursor/<task-id>-1de3` and the PR. Leave implementation changes uncommitted or staged only.
+7. If you run `bash scripts/agent_push_prep.sh --fetch` for ruff hygiene, run it only on a feature branch, not on `main`.
+8. Do NOT merge branches, open pull requests, or change GitHub workflows unless the task explicitly requires it.
+9. Do NOT change paper-fund, simulator, or live signal thresholds unless the task explicitly requires it.
+10. When `auto_merge` is true on the task, keep the diff minimal and within `allowed_paths` so CI and the path guard can merge automatically.
+11. Do not create or edit `docs/research/` or `docs/data/research/` source artifacts (`screening_snapshot.json`, `peer_model_pass_table.json`, and similar) unless that exact path is listed in `allowed_paths`. Overlay unit tests should construct fixtures in-memory; those dumps trip the engineering path guard.
 
 When finished, write a markdown report to:
 {result_path}
