@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-27T07:45:10.115417+00:00",
-  "as_of": "2026-12-27T07:45:09.998526+00:00",
+  "updated_at": "2026-12-28T14:19:18.484367+00:00",
+  "as_of": "2026-12-28T14:19:18.370935+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -16,19 +16,19 @@
     "broken_urgency_boost": 0.28,
     "skip_underwater_urgency_when_intact": true
   },
-  "holding_count": 5,
+  "holding_count": 6,
   "underwater_count": 1,
   "thesis_status_counts": {
-    "intact": 3,
+    "intact": 4,
     "weakening": 2,
     "broken": 0,
     "insufficient_data": 0
   },
   "portfolio_feedback": {
-    "holding_count": 5,
+    "holding_count": 6,
     "loser_count": 1,
-    "loser_share": 0.2,
-    "loser_nav_share": 0.2,
+    "loser_share": 0.1667,
+    "loser_nav_share": 0.1667,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": true,
@@ -43,13 +43,15 @@
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.25,
-      "quality": 0.25,
-      "dividend": 0.75,
-      "garp": 0.75,
+      "cheapness": 0.2,
+      "quality": 0.4,
+      "dividend": 0.6,
+      "garp": 0.6,
       "risk": 0.0
     },
-    "selection_feedback_flags": [],
+    "selection_feedback_flags": [
+      "garp fails more often among losers (100% vs 60%)"
+    ],
     "balancing_hint": "tolerate_intact_losers",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
@@ -65,7 +67,7 @@
       "mark": 590.0,
       "avg_cost": 622.0123,
       "signal": "buy",
-      "timing_signal": "neutral",
+      "timing_signal": "accumulate",
       "conviction_score": 0.5177,
       "data_quality_score": 1.0,
       "passed_families": [
@@ -108,7 +110,7 @@
       "avg_cost": 167.0,
       "signal": "buy",
       "timing_signal": "neutral",
-      "conviction_score": 0.2063,
+      "conviction_score": 0.2476,
       "data_quality_score": 1.0,
       "passed_families": [
         "quality",
@@ -123,7 +125,7 @@
       "reasons": [
         "research verdict neutral",
         "cheapness family no longer passes",
-        "conviction 21% below intact floor",
+        "conviction 25% below intact floor",
         "still buy",
         "data_quality 1.00"
       ],
@@ -134,8 +136,49 @@
       "weaken_reasons": [
         "research verdict neutral",
         "cheapness family no longer passes",
-        "conviction 21% below intact floor"
+        "conviction 25% below intact floor"
       ],
+      "broken_reasons": []
+    },
+    {
+      "ticker": "AMRZ.SW",
+      "name": "Amrize AG",
+      "thesis_status": "intact",
+      "recommended_action": "hold_tolerate",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0,
+      "mark": 39.48,
+      "avg_cost": 39.48,
+      "signal": "strong_buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.735,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "cheapness",
+        "dividend",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [
+        "quality"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 74%"
+      ],
+      "intact_reasons": [
+        "still strong_buy",
+        "research accumulate",
+        "cheapness family still passes",
+        "data_quality 1.00",
+        "conviction 74%"
+      ],
+      "weaken_reasons": [],
       "broken_reasons": []
     },
     {

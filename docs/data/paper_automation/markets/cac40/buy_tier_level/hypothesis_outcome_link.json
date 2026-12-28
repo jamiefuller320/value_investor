@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-27T07:42:22.962613+00:00",
+  "generated_at": "2026-12-28T14:19:05.112741+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 17,
+    "closed_total": 18,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 10,
+    "open_with_thesis": 9,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 13,
+        "closed_count": 14,
         "recovery_rate": 1.0,
         "sold_underwater_rate": 0.0,
-        "mean_peak_unrealized_pct": 0.1012,
-        "mean_trough_unrealized_pct": 0.0115,
+        "mean_peak_unrealized_pct": 0.1053,
+        "mean_trough_unrealized_pct": 0.0219,
         "outcome_labels": {
-          "recovered": 13
+          "recovered": 14
         }
       },
       "broken": {
@@ -42,18 +42,18 @@
     }
   },
   "swap_rotation_by_thesis": {
-    "closed_rotation_count": 4,
-    "sell_legs_total": 8,
+    "closed_rotation_count": 5,
+    "sell_legs_total": 10,
     "sell_legs_unknown_thesis": 0,
     "by_thesis_status": {
       "intact": {
         "leg_count": 0
       },
       "weakening": {
-        "leg_count": 5,
+        "leg_count": 7,
         "replacement_outperformed_rate": 0.0,
         "verdicts": {
-          "exit_outperformed": 5
+          "exit_outperformed": 7
         }
       },
       "broken": {
@@ -70,8 +70,8 @@
   },
   "readiness": {
     "ready_for_thesis_outcome_analysis": true,
-    "hold_closed_with_thesis": 17,
-    "swap_sell_legs_with_thesis": 8,
+    "hold_closed_with_thesis": 18,
+    "swap_sell_legs_with_thesis": 10,
     "gaps": [],
     "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
   },
@@ -1575,7 +1575,7 @@
       "ticker": "ORA.PA",
       "name": "Orange S.A.",
       "started_at": "2026-12-27T07:42:22.841038+00:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "exit_streak"
       ],
@@ -1609,9 +1609,9 @@
       "peak_unrealized_pct": 0.1575,
       "trough_unrealized_pct": 0.1575,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
-      "linked_sell_trade_id": null
+      "close_reason": "sold_while_recovered",
+      "closed_at": "2026-12-28T14:19:04.883281+00:00",
+      "linked_sell_trade_id": "9702a5b7-deff-45d5-8bfb-106adc5f519c"
     }
   ],
   "swap_rotations": [
@@ -2090,7 +2090,7 @@
       "rotation_id": "buy_tier_level:2026-10-05T08:38:08.503761+01:00",
       "track_id": "buy_tier_level",
       "logged_at": "2026-10-05T08:38:08.503761+01:00",
-      "status": "open",
+      "status": "closed",
       "trade_cost_pct": 0.0018,
       "sells": [
         {
@@ -2188,6 +2188,13 @@
           "avg_sell_return": 0.2298,
           "avg_buy_return": 0.0649,
           "replacement_delta": -0.1649
+        },
+        {
+          "scored_at": "2026-12-28T14:19:04.883281+00:00",
+          "days_after": 84,
+          "avg_sell_return": 0.2576,
+          "avg_buy_return": 0.1097,
+          "replacement_delta": -0.1479
         }
       ],
       "sell_returns_since_rotation": {
@@ -2199,8 +2206,8 @@
         "TTE.PA": 0.0595,
         "ORA.PA": 0.2343
       },
-      "verdict": null,
-      "closed_at": null
+      "verdict": "exit_outperformed",
+      "closed_at": "2026-12-28T14:19:04.883281+00:00"
     },
     {
       "rotation_id": "buy_tier_level:2026-10-07T09:47:11.817449+01:00",
@@ -3756,7 +3763,15 @@
           "cost": 0.02
         }
       ],
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "scored_at": "2026-12-28T14:19:04.883281+00:00",
+          "days_after": 7,
+          "avg_sell_return": -0.0068,
+          "avg_buy_return": 0.0184,
+          "replacement_delta": 0.0252
+        }
+      ],
       "sell_returns_since_rotation": {
         "DG.PA": -0.0068
       },
@@ -3764,6 +3779,67 @@
         "MC.PA": 0.014,
         "VIE.PA": 0.0056,
         "SGO.PA": 0.0357
+      },
+      "verdict": null,
+      "closed_at": null
+    },
+    {
+      "rotation_id": "buy_tier_level:2026-12-28T14:19:04.883281+00:00",
+      "track_id": "buy_tier_level",
+      "logged_at": "2026-12-28T14:19:04.883281+00:00",
+      "status": "open",
+      "trade_cost_pct": 0.0018,
+      "sells": [
+        {
+          "ticker": "ORA.PA",
+          "price": 17.255,
+          "shares": 5.162058,
+          "gross": 89.07,
+          "cost": 0.16,
+          "avg_cost_at_exit": 14.9068,
+          "realized_pct": 0.1575,
+          "thesis_status_at_start": "weakening",
+          "recommended_action_at_start": "watch_review",
+          "thesis_reasons_at_start": [
+            "research verdict caution",
+            "cheapness family no longer passes",
+            "still strong_buy",
+            "data_quality 1.00"
+          ],
+          "failed_families_at_start": [
+            "cheapness",
+            "quality",
+            "dividend",
+            "garp",
+            "risk"
+          ],
+          "research_verdict_at_start": "caution",
+          "unrealized_pct_at_thesis": 0.1575
+        }
+      ],
+      "buys": [
+        {
+          "ticker": "DG.PA",
+          "price": 116.6,
+          "shares": 0.290202,
+          "gross": 33.84,
+          "cost": 0.06
+        },
+        {
+          "ticker": "SAN.PA",
+          "price": 100.8,
+          "shares": 0.544867,
+          "gross": 54.92,
+          "cost": 0.1
+        }
+      ],
+      "checkpoints": [],
+      "sell_returns_since_rotation": {
+        "ORA.PA": 0.0
+      },
+      "buy_returns_since_rotation": {
+        "DG.PA": 0.0,
+        "SAN.PA": 0.0
       },
       "verdict": null,
       "closed_at": null

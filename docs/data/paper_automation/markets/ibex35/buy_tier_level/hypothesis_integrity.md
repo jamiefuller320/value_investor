@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-27T07:43:09.388595+00:00
+Track: `buy_tier_level` · updated 2026-12-28T14:19:09.006315+00:00
 
 ## Portfolio loser feedback
 
@@ -22,7 +22,7 @@ Track: `buy_tier_level` · updated 2026-12-27T07:43:09.388595+00:00
 - data_quality 1.00
 - conviction 90%
 
-### AENA.MC — intact / hold_tolerate (+0.7%)
+### AENA.MC — intact / hold_tolerate (+0.6%)
 - still buy
 - research accumulate
 - cheapness family still passes
