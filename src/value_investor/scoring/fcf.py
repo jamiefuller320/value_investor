@@ -1917,6 +1917,22 @@ def load_cached_financials(ticker: str, *, output_dir: Path | None = None) -> di
     return None
 
 
+def library_screen_ttm_from_financials(financials: dict[str, Any] | None) -> float | None:
+    """Yahoo trailing FCF from ``financials_annual.json`` when the screen row omitted ``free_cashflow``."""
+    if not financials:
+        return None
+    stored = financials.get("cashflow_metrics")
+    if isinstance(stored, dict) and stored:
+        metrics = stored
+    else:
+        from value_investor.research.ingest import extract_cashflow_metrics_from_annual_financials
+
+        metrics = extract_cashflow_metrics_from_annual_financials(financials)
+    if metrics.get("ttm_cashflow_suppressed"):
+        return None
+    return _float_or_none(metrics.get("free_cashflow_ttm"))
+
+
 def compute_filing_aligned_fcf(financials: dict[str, Any]) -> tuple[float | None, str | None]:
     """Latest reported-year FCF as OCF plus capital expenditure (CapEx is negative in Yahoo)."""
     cash_flow = financials.get("cash_flow") or {}

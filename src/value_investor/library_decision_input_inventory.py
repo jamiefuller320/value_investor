@@ -31,6 +31,8 @@ from value_investor.scoring.fcf import (
     compute_filing_aligned_fcf,
     fcf_basis_divergence_flagged,
     fcf_filing_screen_mismatch,
+    library_screen_ttm_from_financials,
+    parse_screen_ttm_from_action_note,
 )
 from value_investor.storage import read_json, write_json
 
@@ -54,8 +56,11 @@ LEARNING_QUESTION = (
 LIBRARY_FCF_DEFINITION = (
     "Library screens do not store fcf_basis_overlay. The free-cash-flow bind is "
     "true only when the same divergence check the live screen records as that "
-    "boolean can be evaluated. Evaluation needs a numeric screen free_cashflow "
-    "from the point-in-time screen, and a filing-side free cash flow from "
+    "boolean can be evaluated. Evaluation needs a numeric Yahoo trailing free "
+    "cash flow from the point-in-time screen row's free_cashflow, or when that "
+    "column is empty from sources/financials_annual.json "
+    "cashflow_metrics.free_cashflow_ttm on or before the as-of date, and a "
+    "filing-side free cash flow from "
     "sources/financials_annual.json (operating cash flow plus capital expenditure, "
     "otherwise the reported Free Cash Flow line), otherwise "
     "sources/sec_companyfacts.json latest.free_cashflow, otherwise a resolved "
@@ -228,6 +233,29 @@ def _csv_buy_rows(path: Path) -> dict[str, dict[str, str]]:
     return _csv_rows(path, buy_only=True)
 
 
+def resolve_library_research_dir(
+    library_root: Path,
+    market_id: str,
+    ticker: str,
+    *,
+    graduated_markets: list[str],
+) -> Path:
+    """Research folder for a library name, including shared tickers in other markets."""
+    token = str(ticker or "").strip().upper()
+    primary = (
+        Path(library_root) / "markets" / market_id / "screen" / "research" / token
+    )
+    if primary.is_dir():
+        return primary
+    for other in graduated_markets:
+        if other == market_id:
+            continue
+        alt = Path(library_root) / "markets" / other / "screen" / "research" / token
+        if alt.is_dir():
+            return alt
+    return primary
+
+
 def library_screen_free_cashflow(
     screen_dir: Path,
     ticker: str,
@@ -255,6 +283,10 @@ def library_screen_free_cashflow(
         read.append(str(csv_path))
     row = _csv_rows(csv_path).get(str(ticker or "").strip().upper())
     value = _number(row.get("free_cashflow")) if row else None
+    if value is None and row:
+        value = _number(row.get("free_cashflow_screen_ttm"))
+    if value is None and row:
+        value = parse_screen_ttm_from_action_note(str(row.get("action_note") or ""))
     if value is None:
         return {"free_cashflow": None, "reason": "screen_fcf_missing", "paths": read}
     return {"free_cashflow": value, "reason": "", "paths": read}
@@ -299,6 +331,11 @@ def evaluate_library_fcf_basis(
     currency = "USD"
 
     financials = _file_payload_as_of(sources / "financials_annual.json", as_of)
+
+    screen = screen_fcf
+    if screen is None:
+        screen = library_screen_ttm_from_financials(financials)
+
     if financials and (financials.get("cash_flow") or financials.get("income_statement")):
         aligned, _year = compute_filing_aligned_fcf(financials)
         if aligned is not None:
@@ -325,19 +362,19 @@ def evaluate_library_fcf_basis(
 
     detail = {
         "fcf_basis_source": source,
-        "fcf_screen_ttm": screen_fcf,
+        "fcf_screen_ttm": screen,
         "fcf_filing_aligned": filing,
         "fcf_company_adjusted": company,
     }
-    if filing is None or screen_fcf is None:
+    if filing is None or screen is None:
         detail["fcf_basis_bound"] = False
         detail["fcf_basis_overlay"] = None
         return detail
 
-    mismatch = fcf_filing_screen_mismatch(filing_aligned=filing, screen_ttm=screen_fcf)
+    mismatch = fcf_filing_screen_mismatch(filing_aligned=filing, screen_ttm=screen)
     divergence = fcf_basis_divergence_flagged(
         filing_aligned=filing,
-        screen_ttm=screen_fcf,
+        screen_ttm=screen,
         company_adjusted=company,
         filing_currency=currency,
         company_adjusted_currency=currency if company is not None else None,
@@ -449,10 +486,21 @@ def _row_for_name(
     research_root: Path,
     as_of: datetime,
     memo_max_age_days: float,
+    library_root: Path | None = None,
+    graduated_markets: list[str] | None = None,
 ) -> dict[str, Any]:
-    research_dir = research_root / ticker
-    index = _index_as_of(ticker, research_root=research_root, as_of=as_of)
-    has_memo, memo_at, disk_verdict = _memo_as_of(ticker, research_root=research_root, as_of=as_of)
+    if library_root is not None and graduated_markets is not None:
+        research_dir = resolve_library_research_dir(
+            library_root, market_id, ticker, graduated_markets=graduated_markets
+        )
+        folder_root = research_dir.parent if research_dir.is_dir() else research_root
+    else:
+        research_dir = research_root / ticker
+        folder_root = research_root
+    index = _index_as_of(ticker, research_root=folder_root, as_of=as_of)
+    has_memo, memo_at, disk_verdict = _memo_as_of(
+        ticker, research_root=folder_root, as_of=as_of
+    )
     age = _memo_age_days(memo_at, now=as_of)
     memo_recent = bool(has_memo and age is not None and age <= float(memo_max_age_days))
 
@@ -536,6 +584,7 @@ def _market_rows(
     market_id: str,
     *,
     library_root: Path,
+    graduated_markets: list[str],
     as_of: datetime,
     memo_max_age_days: float,
 ) -> list[dict[str, Any]]:
@@ -562,6 +611,8 @@ def _market_rows(
                 signal_as_of=signal_as_of,
                 signal_source=signal_source,
                 research_root=research_root,
+                library_root=library_root,
+                graduated_markets=graduated_markets,
                 as_of=as_of,
                 memo_max_age_days=memo_max_age_days,
             )
@@ -606,6 +657,7 @@ def run_library_decision_input_inventory(
         market_rows = _market_rows(
             market_id,
             library_root=library_root,
+            graduated_markets=markets,
             as_of=moment,
             memo_max_age_days=memo_max_age_days,
         )
@@ -711,6 +763,8 @@ __all__ = [
     "evaluate_library_fcf_basis",
     "format_library_decision_input_summary",
     "graduated_market_ids",
+    "library_screen_free_cashflow",
     "ops_finding_from_library_decision_input_inventory",
+    "resolve_library_research_dir",
     "run_library_decision_input_inventory",
 ]
