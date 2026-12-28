@@ -526,10 +526,10 @@ def test_ops_monitor_early_cron_and_gate() -> None:
     assert 'cron: "30 2 * * *"' in wf
     assert 'cron: "45 7 * * *"' in wf
     assert "hour >= 6" in wf
-    cron = Path("scripts/import_cron_jobs.py").read_text(encoding="utf-8")
-    assert 'key="ops-monitor-early"' in cron
-    assert "hours=[2]" in cron
-    assert "minutes=[30]" in cron
+    cron_specs = Path("src/value_investor/cron_job_import_specs.py").read_text(encoding="utf-8")
+    assert 'key="ops-monitor-early"' in cron_specs
+    assert "hours=[2]" in cron_specs
+    assert "minutes=[30]" in cron_specs
     job_ids = Path("docs/ops/cron_job_org_job_ids.json").read_text(encoding="utf-8")
     assert '"ops-monitor-early": 8550657' in job_ids
     orch = Path("docs/ops/orchestrator-cron.md").read_text(encoding="utf-8")

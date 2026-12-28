@@ -286,6 +286,9 @@ def _isolated_cron_job_org_committed_state(monkeypatch, tmp_path_factory):
     monkeypatch.setattr(cron_state, "_STATE_PATH", state_path)
     monkeypatch.setattr(cron_state, "_JOB_IDS_PATH", job_ids_path)
     cron_state.cron_spec_title_to_key.cache_clear()
+    from value_investor.cron_job_import_specs import cron_import_title_to_key
+
+    cron_import_title_to_key.cache_clear()
 
 
 @pytest.fixture

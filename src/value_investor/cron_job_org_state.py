@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import logging
 from datetime import UTC, datetime
@@ -127,20 +126,10 @@ def cron_job_org_job_ids_path() -> Path:
 
 @lru_cache
 def cron_spec_title_to_key() -> dict[str, str]:
-    """Map cron-job.org job title → import spec key (offline; loads import script once)."""
-    repo = Path(__file__).resolve().parents[2]
-    script = repo / "scripts" / "import_cron_jobs.py"
-    spec = importlib.util.spec_from_file_location("_import_cron_jobs_titles", script)
-    if spec is None or spec.loader is None:
-        return {}
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    out = {str(s.title): str(s.key) for s in mod._job_specs()}
-    from value_investor.epoch0_weekday_cron import EPOCH0_WEEKDAY_SLOTS
+    """Map cron-job.org job title → import spec key (offline; shared import specs module)."""
+    from value_investor.cron_job_import_specs import cron_import_title_to_key
 
-    for key, meta in EPOCH0_WEEKDAY_SLOTS.items():
-        out[str(meta["title"])] = str(key)
-    return out
+    return dict(cron_import_title_to_key())
 
 
 def merge_job_ids_from_cron_list(jobs: list[dict[str, Any]]) -> list[str]:
