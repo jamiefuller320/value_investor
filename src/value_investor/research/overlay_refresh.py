@@ -69,6 +69,17 @@ def _gap_fill_euro_filing_bodies_eligible(market: str | None, ticker: str) -> bo
     return bool((market or "").strip())
 
 
+_GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH = frozenset(
+    {
+        "refetch_ir_allowlist_filing_bodies",
+        "library_cold_filing_bodies_hydrate",
+        "library_cold_and_universe_archive_body_hydrate",
+        "universe_archive_filing_bodies_hydrate",
+        "gap_fill_universe_archive_filing_bodies_hydrate",
+    }
+)
+
+
 def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     """True when gap-closure should deepen UK bodies after a thin ``prepare`` pass.
 
@@ -79,6 +90,9 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     Finding family ``88469199871c41df`` (FTSE ingest loop workflow failure): committed
     ``docs/data/research`` hydrate may raise ``body_refetch.fetched`` without running the
     UK primary ladder — still refetch after ``library_cold_filing_bodies_hydrate``.
+    Finding family ``b5ab3b2028c26f3e`` (cron-job.org import jobId map incomplete): when
+    ingest-loop cron slots are pending, Saturday deepen may not run; cold/archive hydrate
+    notes must not block the UK primary ladder on Sunday ingest-improvement gap-closure.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -91,9 +105,7 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
         return True
     if int(body.get("fetched") or 0) <= 0:
         return True
-    return (
-        note == "refetch_ir_allowlist_filing_bodies" or note == "library_cold_filing_bodies_hydrate"
-    )
+    return note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH
 
 
 _DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
@@ -523,6 +535,8 @@ def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
     pass. Graduated euro library shards (atx, cac40, dax) still need the primary euro ladder
     on gap-closure batching. Finding family ``ec5ef90c826457a0`` (Data pillar stalled name
     trace: DTE.DE, TTE.PA, VOE.VI).
+    Finding family ``b5ab3b2028c26f3e`` (cron-job.org import jobId map incomplete): same hydrate
+    guard as UK when scheduled ingest-loop crons are not yet committed.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -533,8 +547,7 @@ def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
         return False
     if int(body.get("fetched") or 0) <= 0:
         return True
-    # IR-only prepare must not block the deeper euro primary refetch (e.g. DTE.DE).
-    return note == "refetch_ir_allowlist_filing_bodies"
+    return note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH
 
 
 _REGIONAL_GAP_FILL_BODY_NOTES = frozenset(
@@ -560,9 +573,7 @@ def _gap_fill_ir_allowlist_refetch_counts(payload: dict[str, Any]) -> tuple[int,
         ir = {
             **ir,
             "fetched": int(ir.get("fetched") if "fetched" in ir else body.get("fetched") or 0),
-            "allowlist_count": int(
-                ir.get("allowlist_count") or body.get("allowlist_count") or 0
-            ),
+            "allowlist_count": int(ir.get("allowlist_count") or body.get("allowlist_count") or 0),
         }
     return int(ir.get("fetched") or 0), int(ir.get("allowlist_count") or 0)
 

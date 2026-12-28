@@ -425,6 +425,40 @@ def test_gap_fill_retry_uk_primary_body_refresh_when_prepare_thin() -> None:
     assert _gap_fill_retry_uk_primary_body_refresh({}) is True
 
 
+@pytest.mark.parametrize(
+    "hydrate_note",
+    [
+        "library_cold_and_universe_archive_body_hydrate",
+        "universe_archive_filing_bodies_hydrate",
+        "gap_fill_universe_archive_filing_bodies_hydrate",
+    ],
+)
+def test_gap_fill_retry_uk_primary_after_archive_hydrate_only(hydrate_note: str) -> None:
+    """eng-20261228-04 / b5ab3b2028c26f3e: archive/cold hydrate must not skip UK primary."""
+    from value_investor.research.overlay_refresh import _gap_fill_retry_uk_primary_body_refresh
+
+    assert _gap_fill_retry_uk_primary_body_refresh(
+        {
+            "ch_refetch": {},
+            "body_refetch": {"fetched": 2, "note": hydrate_note},
+        }
+    )
+
+
+def test_gap_fill_retry_euro_primary_after_combined_archive_hydrate() -> None:
+    """eng-20261228-04: missed ingest-loop cron must not block euro primary on hydrate."""
+    from value_investor.research.overlay_refresh import _gap_fill_retry_euro_primary_body_refresh
+
+    assert _gap_fill_retry_euro_primary_body_refresh(
+        {
+            "body_refetch": {
+                "fetched": 3,
+                "note": "library_cold_and_universe_archive_body_hydrate",
+            }
+        }
+    )
+
+
 def test_gap_fill_retry_us_exchange_body_refresh_after_partial_prepare() -> None:
     """eng-20261222-07 / a53db6458ccfa100: partial missing refetch must not skip EDGAR ladder."""
     from value_investor.research.overlay_refresh import _gap_fill_retry_us_exchange_body_refresh
