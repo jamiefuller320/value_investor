@@ -1589,6 +1589,35 @@ def refresh_sector_headwind_gate(
         graduated, skipped = _graduated_library_markets(status if isinstance(status, dict) else {})
         not_scored.extend(skipped)
         root = Path(library_root)
+        if persist and graduated:
+            from value_investor.research.library_earnings_growth_backfill import (
+                backfill_library_earnings_growth,
+            )
+            from value_investor.research.library_sector_financials_backfill import (
+                backfill_sector_peer_financials,
+                peer_tickers_for_earnings_thin_sectors,
+            )
+
+            gate_store = Path(store_path)
+            for market in dict.fromkeys(graduated):
+                peers = peer_tickers_for_earnings_thin_sectors(
+                    market,
+                    gate_store_path=gate_store,
+                    library_root=root,
+                )
+                if peers:
+                    backfill_sector_peer_financials(
+                        root,
+                        market,
+                        peers,
+                        max_fetch=20,
+                        persist=True,
+                    )
+            backfill_library_earnings_growth(
+                root,
+                list(dict.fromkeys(graduated)),
+                persist=True,
+            )
         for market in dict.fromkeys(graduated):
             market_dir = root / "markets" / market
             signals = market_dir / "screen" / "latest_signals.csv"

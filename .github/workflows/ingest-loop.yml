@@ -486,50 +486,52 @@ jobs:
           NEXT_DRAIN_GENERATION: ${{ steps.loop.outputs.next_drain_generation }}
           MAX_DRAIN_GENERATIONS: ${{ github.event.inputs.max_drain_generations || '12' }}
         run: |
-          # Do not chain into Sunday quiet-bundle window (orchestrator ~06:20 UTC).
-          DOW=$(date -u +%w)   # 0=Sunday … 6=Saturday
-          HOUR=$(date -u +%H)
-          if [ "$DOW" = "0" ] && [ "$HOUR" -ge 5 ]; then
-            echo "Skipping chunk chain — Sunday quiet-bundle window (hour=$HOUR UTC)"
-            exit 0
-          fi
-          DEFERRED="${TARGETS_DEFERRED:-}"
-          if [ -z "$DEFERRED" ] || [ "$DEFERRED" -le 0 ]; then
-            echo "No deferred targets — skip chain dispatch"
-            exit 0
-          fi
-          CHUNK="$DEFERRED"
-          if [ "$CHUNK" -gt 62 ]; then
-            CHUNK=62
-          fi
-          NEXT_GEN="${NEXT_DRAIN_GENERATION:-}"
-          if [ -z "$NEXT_GEN" ]; then
-            NEXT_GEN=1
-          fi
-          if ! [[ "$MAX_DRAIN_GENERATIONS" =~ ^[0-9]+$ ]]; then
-            echo "Rejecting unsafe max_drain_generations" >&2
-            exit 1
-          fi
-          # Saturday night pre-Sunday deepen: cap chains so OCR cannot run into 06:20.
-          if [ "$DOW" = "6" ] && [ "$MAX_DRAIN_GENERATIONS" -gt 6 ]; then
-            MAX_DRAIN_GENERATIONS=6
-            echo "Saturday pre-Sunday deepen — capping max_drain_generations=6"
-          fi
-          if [ "$NEXT_GEN" -gt "$MAX_DRAIN_GENERATIONS" ]; then
-            echo "Drain generation $NEXT_GEN exceeds cap $MAX_DRAIN_GENERATIONS — stop"
-            exit 0
-          fi
-          ftse-workflow-dispatch run --workflow ingest-loop.yml \
-            --input "max_targets=$CHUNK" \
-            --input max_bodies=40 \
-            --input max_runtime_seconds=3600 \
-            --input force=true \
-            --input "drain_generation=$NEXT_GEN" \
-            --input "max_drain_generations=$MAX_DRAIN_GENERATIONS" \
-            --source ingest-loop-chain-chunk \
-            --exclude-run-id "${GITHUB_RUN_ID}" \
-            --json
-          echo "Coalesced ingest-loop chunk dispatch (max_targets=$CHUNK, drain_generation=$NEXT_GEN)"
+          # Saturday quiet-bundle window / Sunday quiet-bundle window — ingest_loop_chain_blocked_in_quiet_bundle
+          python3 - <<'PY'
+          import json
+          import os
+          from value_investor.ingest_loop import (
+              coalesce_ingest_loop_followup_dispatch,
+              ingest_loop_chain_blocked_in_quiet_bundle,
+              saturday_cap_max_drain_generations,
+          )
+
+          blocked, reason = ingest_loop_chain_blocked_in_quiet_bundle()
+          if blocked:
+              print(f"Skipping chunk chain — {reason}")
+              raise SystemExit(0)
+          deferred = int(os.environ.get("TARGETS_DEFERRED") or "0")
+          if deferred <= 0:
+              print("No deferred targets — skip chain dispatch")
+              raise SystemExit(0)
+          chunk = min(deferred, 62)
+          next_gen = int(os.environ.get("NEXT_DRAIN_GENERATION") or "1")
+          max_gen = os.environ.get("MAX_DRAIN_GENERATIONS") or "12"
+          if not max_gen.isdigit():
+              raise SystemExit("Rejecting unsafe max_drain_generations")
+          raw_max = int(max_gen)
+          max_gen_i = saturday_cap_max_drain_generations(raw_max)
+          if max_gen_i == 6 and raw_max > 6:
+              print("Saturday pre-Sunday deepen — capping max_drain_generations=6")
+          if next_gen > max_gen_i:
+              print(f"Drain generation {next_gen} exceeds cap {max_gen_i} — stop")
+              raise SystemExit(0)
+          inputs = {
+              "max_targets": str(chunk),
+              "max_bodies": "40",
+              "max_runtime_seconds": "3600",
+              "force": "true",
+              "drain_generation": str(next_gen),
+              "max_drain_generations": str(max_gen_i),
+          }
+          result = coalesce_ingest_loop_followup_dispatch(
+              inputs,
+              source="ingest-loop-chain-chunk",
+              exclude_run_id=int(os.environ["GITHUB_RUN_ID"]),
+          )
+          print(json.dumps(result, indent=2))
+          print(f"Coalesced ingest-loop chunk dispatch (max_targets={chunk}, drain_generation={next_gen})")
+          PY
 
       - name: Chain body-gap drain until caught up
         if: >-
@@ -541,38 +543,48 @@ jobs:
           NEXT_DRAIN_GENERATION: ${{ steps.loop.outputs.next_drain_generation }}
           MAX_DRAIN_GENERATIONS: ${{ github.event.inputs.max_drain_generations || '12' }}
         run: |
-          DOW=$(date -u +%w)
-          HOUR=$(date -u +%H)
-          if [ "$DOW" = "0" ] && [ "$HOUR" -ge 5 ]; then
-            echo "Skipping body-gap chain — Sunday quiet-bundle window (hour=$HOUR UTC)"
-            exit 0
-          fi
-          GAPS="${INDEXED_WITHOUT_BODY:-}"
-          NEXT_GEN="${NEXT_DRAIN_GENERATION:-}"
-          if ! [[ "$MAX_DRAIN_GENERATIONS" =~ ^[0-9]+$ ]]; then
-            echo "Rejecting unsafe max_drain_generations" >&2
-            exit 1
-          fi
-          if [ "$DOW" = "6" ] && [ "$MAX_DRAIN_GENERATIONS" -gt 6 ]; then
-            MAX_DRAIN_GENERATIONS=6
-            echo "Saturday pre-Sunday deepen — capping max_drain_generations=6"
-          fi
-          if [ -n "$NEXT_GEN" ] && [ "$NEXT_GEN" -gt "$MAX_DRAIN_GENERATIONS" ]; then
-            echo "Drain generation $NEXT_GEN exceeds cap $MAX_DRAIN_GENERATIONS — stop"
-            exit 0
-          fi
-          echo "Buy-tier still has indexed_without_body=$GAPS — chaining drain generation $NEXT_GEN"
-          ftse-workflow-dispatch run --workflow ingest-loop.yml \
-            --input max_targets=62 \
-            --input max_bodies=40 \
-            --input max_runtime_seconds=3600 \
-            --input force=true \
-            --input "drain_generation=$NEXT_GEN" \
-            --input "max_drain_generations=$MAX_DRAIN_GENERATIONS" \
-            --source ingest-loop-body-gap-chain \
-            --exclude-run-id "${GITHUB_RUN_ID}" \
-            --json
-          echo "Coalesced body-gap drain generation $NEXT_GEN"
+          # Saturday quiet-bundle window / Sunday quiet-bundle window — ingest_loop_chain_blocked_in_quiet_bundle
+          python3 - <<'PY'
+          import json
+          import os
+          from value_investor.ingest_loop import (
+              coalesce_ingest_loop_followup_dispatch,
+              ingest_loop_chain_blocked_in_quiet_bundle,
+              saturday_cap_max_drain_generations,
+          )
+
+          blocked, reason = ingest_loop_chain_blocked_in_quiet_bundle()
+          if blocked:
+              print(f"Skipping body-gap chain — {reason}")
+              raise SystemExit(0)
+          gaps = os.environ.get("INDEXED_WITHOUT_BODY") or ""
+          next_gen = int(os.environ.get("NEXT_DRAIN_GENERATION") or "1")
+          max_gen = os.environ.get("MAX_DRAIN_GENERATIONS") or "12"
+          if not max_gen.isdigit():
+              raise SystemExit("Rejecting unsafe max_drain_generations")
+          raw_max = int(max_gen)
+          max_gen_i = saturday_cap_max_drain_generations(raw_max)
+          if max_gen_i == 6 and raw_max > 6:
+              print("Saturday pre-Sunday deepen — capping max_drain_generations=6")
+          if next_gen > max_gen_i:
+              print(f"Drain generation {next_gen} exceeds cap {max_gen_i} — stop")
+              raise SystemExit(0)
+          print(f"Buy-tier still has indexed_without_body={gaps} — chaining drain generation {next_gen}")
+          inputs = {
+              "max_targets": "62",
+              "max_bodies": "40",
+              "max_runtime_seconds": "3600",
+              "force": "true",
+              "drain_generation": str(next_gen),
+              "max_drain_generations": str(max_gen_i),
+          }
+          result = coalesce_ingest_loop_followup_dispatch(
+              inputs,
+              source="ingest-loop-body-gap-chain",
+              exclude_run_id=int(os.environ["GITHUB_RUN_ID"]),
+          )
+          print(json.dumps(result, indent=2))
+          PY
 
       - name: Evaluate weekly gap-closure follow-up
         id: gap_followup
@@ -610,20 +622,32 @@ jobs:
         if: steps.gap_followup.outputs.should_dispatch == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          PIN_TICKER: ${{ steps.gap_followup.outputs.pin_ticker }}
+          GAP_CLOSURE_TRIGGER: ${{ steps.gap_followup.outputs.gap_closure_trigger }}
         run: |
-          ftse-workflow-dispatch run --workflow ingest-loop.yml \
-            --input max_targets=1 \
-            --input max_bodies=40 \
-            --input bootstrap_seed_cap=0 \
-            --input max_runtime_seconds=2100 \
-            --input force=true \
-            --input record_gap_closure=true \
-            --input "pin_ticker=${{ steps.gap_followup.outputs.pin_ticker }}" \
-            --input "gap_closure_trigger=${{ steps.gap_followup.outputs.gap_closure_trigger }}" \
-            --source ingest-loop-gap-followup \
-            --exclude-run-id "${GITHUB_RUN_ID}" \
-            --json
-          echo "Coalesced gap-closure follow-up for ${{ steps.gap_followup.outputs.pin_ticker }}"
+          python3 - <<'PY'
+          import json
+          import os
+          from value_investor.ingest_loop import coalesce_ingest_loop_followup_dispatch
+
+          inputs = {
+              "max_targets": "1",
+              "max_bodies": "40",
+              "bootstrap_seed_cap": "0",
+              "max_runtime_seconds": "2100",
+              "force": "true",
+              "record_gap_closure": "true",
+              "pin_ticker": os.environ["PIN_TICKER"],
+              "gap_closure_trigger": os.environ["GAP_CLOSURE_TRIGGER"],
+          }
+          result = coalesce_ingest_loop_followup_dispatch(
+              inputs,
+              source="ingest-loop-gap-followup",
+              exclude_run_id=int(os.environ["GITHUB_RUN_ID"]),
+          )
+          print(json.dumps(result, indent=2))
+          print(f"Coalesced gap-closure follow-up for {inputs['pin_ticker']}")
+          PY
 
       - name: Flush coalesced ingest-loop dispatch queue
         env:
@@ -632,7 +656,7 @@ jobs:
           ftse-workflow-dispatch flush --workflow ingest-loop.yml \
             --exclude-run-id "${GITHUB_RUN_ID}" \
             --source ingest-loop-flush \
-            --json
+            --json || true
 
       - name: Commit workflow dispatch pending queue
         if: always()
