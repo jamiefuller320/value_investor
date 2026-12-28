@@ -260,12 +260,13 @@ def _no_ambient_companies_house_key(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
-def _isolated_cron_job_org_committed_state(monkeypatch, tmp_path):
+def _isolated_cron_job_org_committed_state(monkeypatch, tmp_path_factory):
     """Keep cron-job.org committed state files off repo docs/ops during tests."""
     from value_investor import cron_job_org_state as cron_state
 
-    state_path = tmp_path / "cron_job_import_state.json"
-    job_ids_path = tmp_path / "cron_job_org_job_ids.json"
+    cron_dir = tmp_path_factory.mktemp("cron_job_org")
+    state_path = cron_dir / "cron_job_import_state.json"
+    job_ids_path = cron_dir / "cron_job_org_job_ids.json"
     repo_job_ids = REPO_ROOT / "docs/ops/cron_job_org_job_ids.json"
     if repo_job_ids.is_file():
         job_ids_path.write_text(repo_job_ids.read_text(encoding="utf-8"), encoding="utf-8")
