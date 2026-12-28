@@ -1825,7 +1825,9 @@ def ingest_research_sources(
                 merge_added = int((ir_refetch.get("merge") or {}).get("added") or 0)
                 ir_allowlist_ensure_meta = dict(filings_meta.get("ir_allowlist_ensure") or {})
                 if not merge_added:
-                    merge_added = int((ir_allowlist_ensure_meta.get("merge") or {}).get("added") or 0)
+                    merge_added = int(
+                        (ir_allowlist_ensure_meta.get("merge") or {}).get("added") or 0
+                    )
                 if (
                     int(ir_refetch.get("fetched") or 0)
                     or int(ir_allowlist_ensure_meta.get("fetched") or 0)

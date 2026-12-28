@@ -951,11 +951,7 @@ def _run_improvement_primary_body_refetch(
         )
 
         filings_total = int((inventory.get("filings_summary") or {}).get("total") or 0)
-        if (
-            ir_allowlist_direct_eligible(target.ticker)
-            and before <= 0
-            and filings_total == 0
-        ):
+        if ir_allowlist_direct_eligible(target.ticker) and before <= 0 and filings_total == 0:
             ir_allowlist_ensure = _invoke_with_transient_fetch_retry(
                 ensure_ir_allowlist_direct_filings_ingested,
                 sources_dir,
