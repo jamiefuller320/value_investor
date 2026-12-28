@@ -791,6 +791,9 @@ def refresh_two_lot_replay(
     persist: bool = True,
 ) -> dict[str, Any]:
     payload = build_two_lot_replay(paper_root, history_fetcher=history_fetcher)
+    from value_investor.two_lot_tactical_timing import attach_tactical_timing
+
+    attach_tactical_timing(payload, Path(paper_root), history_fetcher=history_fetcher)
     if persist:
         path = Path(store_path)
         path.parent.mkdir(parents=True, exist_ok=True)

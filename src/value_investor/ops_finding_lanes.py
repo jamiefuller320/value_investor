@@ -83,6 +83,7 @@ OPS_FINDING_LANE_REGISTRY: dict[str, Lane] = {
     "Catalogue decision-input binds (observe)": LANE_STRATEGY_FINDING,
     "Longer holds beat live exit buffer in replay": LANE_STRATEGY_FINDING,
     "Two-lot retention beats full exit in replay": LANE_STRATEGY_FINDING,
+    "Tactical timing overlay beats replay baseline on two-lot sleeve": LANE_STRATEGY_FINDING,
     "Sector headwind gate coverage gap": LANE_STRATEGY_FINDING,
     "Deferred idea triggers met": LANE_STRATEGY_FINDING,
     "Deferred idea triggers name frozen books": LANE_STRATEGY_FINDING,

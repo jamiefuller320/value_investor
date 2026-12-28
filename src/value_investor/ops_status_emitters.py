@@ -19,6 +19,7 @@ OPS_STATUS_EMITTER_CONSTANTS: tuple[tuple[str, str], ...] = (
     ("value_investor.complete_names_stalled_trace", "FINDING_TITLE"),
     ("value_investor.hold_period_counterfactual", "FINDING_TITLE"),
     ("value_investor.two_lot_replay", "FINDING_TITLE"),
+    ("value_investor.two_lot_tactical_timing", "FINDING_TITLE"),
     ("value_investor.sector_headwind_gate", "COVERAGE_GAP_TITLE"),
     ("value_investor.sector_headwind_gate", "PRICE_CHART_COVERAGE_GAP_TITLE"),
     ("value_investor.strategy_book_forward", "TITLE_CLOSES_STALE"),

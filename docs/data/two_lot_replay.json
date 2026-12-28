@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T08:21:44.555978+00:00",
+  "generated_at": "2026-12-28T11:01:00.551680+00:00",
   "learning_question": "On the wide fair-cost buy-tier book, after costs, does keeping a core lot and recycling only a tactical slice beat selling the whole position when it leaves the buy tier?",
   "track_id": "buy_tier_level",
   "observe_only": true,
@@ -16,10 +16,10 @@
     "core_sell": "hard screen avoid, or research verdict pass/sell/avoid/exit, held for exit_confirm_screens; rank and cheapness do not sell the core"
   },
   "status": "ok",
-  "passes": 60,
+  "passes": 61,
   "window": {
     "from": "2026-09-07T08:30:16.095372+00:00",
-    "to": "2026-12-25T11:32:10.176485+00:00",
+    "to": "2026-12-28T09:34:23.709030+00:00",
     "logged_end_nav": 1000.78,
     "starting_cash": 1000.0,
     "buy_cost_pct": 0.00525,
@@ -28,7 +28,7 @@
   },
   "reason": null,
   "fidelity_gap": -0.003,
-  "external_price_fills": 1018,
+  "external_price_fills": 1044,
   "variants": {
     "full_exit": {
       "policy": "full_exit",
@@ -71,7 +71,7 @@
       "core_thesis_exits": 0,
       "screen_avoid_exits": 0,
       "research_failed_exits": 0,
-      "external_fills": 1018,
+      "external_fills": 1044,
       "delta_vs_full_exit": 0.012
     },
     "harvest_skim": {
@@ -93,19 +93,19 @@
       "core_thesis_exits": 0,
       "screen_avoid_exits": 0,
       "research_failed_exits": 0,
-      "external_fills": 35,
+      "external_fills": 38,
       "delta_vs_full_exit": 0.0045
     },
     "profit_residual": {
       "policy": "profit_residual",
-      "nav": 1007.4,
-      "return": 0.0074,
-      "cost_drag": 0.0116,
-      "cash": 73.83,
+      "nav": 1007.19,
+      "return": 0.0072,
+      "cost_drag": 0.0118,
+      "cash": 33.18,
       "core_value": 45.17,
-      "tactical_value": 888.4,
+      "tactical_value": 928.84,
       "names_with_core": 20,
-      "buys": 147,
+      "buys": 150,
       "sells": 79,
       "rank_exits": 57,
       "target_sales": 0,
@@ -115,8 +115,8 @@
       "core_thesis_exits": 0,
       "screen_avoid_exits": 0,
       "research_failed_exits": 0,
-      "external_fills": 71,
-      "delta_vs_full_exit": 0.0097
+      "external_fills": 77,
+      "delta_vs_full_exit": 0.0095
     },
     "core_thesis_exit": {
       "policy": "core_thesis_exit",
@@ -137,7 +137,7 @@
       "core_thesis_exits": 2,
       "screen_avoid_exits": 2,
       "research_failed_exits": 0,
-      "external_fills": 1019,
+      "external_fills": 1046,
       "delta_vs_full_exit": 0.0123
     }
   },
@@ -166,5 +166,39 @@
     "delta_vs_core_kept": 0.0003,
     "delta_vs_full_exit": 0.0123
   },
-  "limitations": "Price-only marks from the rebalance log, fair buy and sell costs, no dividends. core_kept never sells its core. core_thesis_exit sells the core only after a hard avoid or a failed research verdict has lasted the book's exit-confirm screens. Rank and a lost cheapness screen do not sell it. A positive delta is a hypothesis, not a change to buy_tier_level. Weeks of passes are not a multi-year value test."
+  "limitations": "Price-only marks from the rebalance log, fair buy and sell costs, no dividends. core_kept never sells its core. core_thesis_exit sells the core only after a hard avoid or a failed research verdict has lasted the book's exit-confirm screens. Rank and a lost cheapness screen do not sell it. A positive delta is a hypothesis, not a change to buy_tier_level. Weeks of passes are not a multi-year value test.",
+  "tactical_timing": {
+    "learning_question": "On the wide buy-tier two-lot replay, does scoring entry and exit timing overlays on the tactical sleeve only (dip limit, timing wait, DCA spread, hold high-water and post-exit shadow) explain or beat pass-price tactical episodes on fair-cost episode % \u2014 without delaying core buys or selling the core lot?",
+    "observe_only": true,
+    "influences_live": false,
+    "sizing_mode": "fixed_stake",
+    "fixed_stake_units": 100.0,
+    "scoreboard_unit": "fair_cost_episode_pct",
+    "status": "ok",
+    "min_trigger_passes": 60,
+    "policy": "core_kept_tactical_only",
+    "entry_overlays": [
+      "replay_baseline",
+      "timing_wait",
+      "dip_limit",
+      "dca_2x_weekly"
+    ],
+    "closed_episodes": 64,
+    "median_fair_cost_episode_pct": {
+      "replay_baseline": -0.0051,
+      "timing_wait": -0.0051,
+      "dip_limit": null,
+      "dca_2x_weekly": 0.0088
+    },
+    "best_overlay_vs_baseline": {
+      "overlay": "dca_2x_weekly",
+      "median_delta_pp": 0.0139
+    },
+    "companions": {
+      "median_exit_shadow_peak_pct": 0.0553,
+      "median_hwm_forfeit_pct": 0.0191
+    },
+    "dip_limit_coverage": 0.0,
+    "limitations": "Tactical sleeve only on core_kept replay; core buys/sells unchanged. Dip limit uses logged trade_plan limits only (often absent on buy_tier_level). Exit-shadow uses pass marks for up to 28 days after tactical sale."
+  }
 }

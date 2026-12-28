@@ -5075,6 +5075,7 @@ def check_two_lot_replay(
         ops_finding_from_two_lot_replay,
         refresh_two_lot_replay,
     )
+    from value_investor.two_lot_tactical_timing import ops_finding_from_tactical_timing
 
     root = Path(paper_root) if paper_root is not None else DEFAULT_PAPER_ROOT
     if not root.exists():
@@ -5107,6 +5108,7 @@ def check_two_lot_replay(
     for finding in (
         ops_finding_from_two_lot_replay(payload),
         ops_finding_from_core_sell(payload),
+        ops_finding_from_tactical_timing(payload),
     ):
         if not finding:
             continue

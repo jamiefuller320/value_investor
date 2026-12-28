@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T21:51:37+00:00",
+  "updated_at": "2026-12-28T11:01:28+00:00",
   "sessions_mined": [
     {
       "name": "Stock open dashboard behavior",
@@ -13536,7 +13536,7 @@
         "hwm",
         "two-lot"
       ],
-      "status": "open",
+      "status": "done",
       "source": "value strategy vs rolling profit-taking",
       "added_at": "2026-10-07T17:28:16+00:00",
       "trigger": {
@@ -13548,7 +13548,9 @@
             "value": 60
           }
         ]
-      }
+      },
+      "updated_at": "2026-12-28T11:01:00+00:00",
+      "status_note": "Shipped observe-only tactical_timing block on two_lot_replay (L569); full runbook docs/ops/two-lot-tactical-timing.md"
     },
     {
       "id": "L578",
@@ -19708,6 +19710,41 @@
           }
         ]
       }
+    },
+    {
+      "id": "L769",
+      "category": "later",
+      "section": "ops",
+      "title": "Observe card for two-lot tactical_timing readout",
+      "summary": "Surface two_lot_replay.json tactical_timing medians and companions on Observe utilization beside the two-lot retention card; read-only.",
+      "revisit_when": "tactical_timing.status stays ok for 4 weekly ops refreshes",
+      "tags": [
+        "dashboard",
+        "observe",
+        "L569",
+        "two-lot"
+      ],
+      "status": "open",
+      "source": "L569 implementation https://cursor.com/agents/bc-be1cc0aa-d376-5683-a543-766f92989b1c",
+      "added_at": "2026-12-28T11:01:17+00:00"
+    },
+    {
+      "id": "L770",
+      "category": "later",
+      "section": "learning",
+      "title": "Persist trade_plan tactical_limit on buy_tier_level passes",
+      "summary": "L569 dip_limit overlay stays unscored without logged limits on rebalance candidates. Wire compute_trade_plan tactical_limit into buy_tier_level rebalance_log rows.",
+      "revisit_when": "majority of buy_tier_level buy candidates carry trade_plan.tactical_limit",
+      "tags": [
+        "two-lot",
+        "L569",
+        "dip-limit",
+        "trade-plan",
+        "P1"
+      ],
+      "status": "open",
+      "source": "L569 https://cursor.com/agents/bc-be1cc0aa-d376-5683-a543-766f92989b1c",
+      "added_at": "2026-12-28T11:01:28+00:00"
     }
   ],
   "fragments": [
