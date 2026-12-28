@@ -4026,6 +4026,48 @@ def check_strategy_book_cash_limited_ftl_siblings(
     ]
 
 
+def check_strategy_book_idle_cash_tracker_twin(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+    persist: bool = True,
+) -> list[OpsFinding]:
+    """Refresh the idle-cash market-tracker twin (observe-only, L733).
+
+    Writes ``docs/data/strategy_book_idle_cash_tracker_twin.json``.
+    ``auto_fixable=False``. See docs/ops/strategy-book-idle-cash-tracker-twin.md.
+    """
+    from value_investor.strategy_book_idle_cash_tracker_twin import (
+        TITLE_FAILED,
+        findings_for_store,
+    )
+
+    root = Path(repo_root) if repo_root is not None else Path()
+    moment = now or datetime.now(UTC)
+    try:
+        rows = findings_for_store(root, now=moment, persist=persist)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=TITLE_FAILED,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding.get("severity") or "info"),
+            category=str(finding.get("category") or "research"),
+            title=str(finding.get("title") or TITLE_FAILED),
+            summary=str(finding.get("summary") or ""),
+            auto_fixable=False,
+        )
+        for finding in rows
+    ]
+
+
 def check_strategy_book_candidate_counterfactual_ledger(
     *,
     repo_root: Path | None = None,
@@ -7639,6 +7681,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_strategy_book_leading_board))
     findings.extend(_guarded_check(check_strategy_book_candidate_counterfactual_ledger))
     findings.extend(_guarded_check(check_strategy_book_cash_limited_ftl_siblings))
+    findings.extend(_guarded_check(check_strategy_book_idle_cash_tracker_twin))
     findings.extend(_guarded_check(check_strategy_book_memo_model_shadow))
     findings.extend(_guarded_check(check_n200_tech_timing_observe))
     findings.extend(_guarded_check(check_n201_value_mom_observe))
