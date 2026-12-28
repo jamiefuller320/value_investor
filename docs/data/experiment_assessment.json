@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "observe_only": true,
-  "updated_at": "2026-12-27T13:27:46.615239+00:00",
+  "updated_at": "2026-12-28T09:34:39.203928+00:00",
   "data_dir": "docs/data",
   "paper_root": "docs/data/paper_automation",
   "gates": {
@@ -19,21 +19,21 @@
   },
   "context": {
     "history_run_count": 46,
-    "backtest_run_count": 45,
-    "trajectory_labeled_events": 2088,
+    "backtest_run_count": 46,
+    "trajectory_labeled_events": 2224,
     "exit_shadow_closed_total": 19,
     "experimental_track_count": 2,
-    "entry_dca_scored": 355,
+    "entry_dca_scored": 361,
     "entry_dca_ready": true
   },
   "summary": {
-    "continue": 12,
+    "recommend": 72,
     "proposed": 14,
-    "recommend": 61,
-    "observing": 5,
     "fail": 0,
-    "human_ack_pending": 60,
-    "total": 92
+    "continue": 13,
+    "observing": 6,
+    "human_ack_pending": 71,
+    "total": 105
   },
   "experiments": [
     {
@@ -47,7 +47,7 @@
       "human_ack_required": false,
       "forward_evidence": {
         "source": "learning_tracks_entry_dca.json",
-        "scored_count": 355,
+        "scored_count": 361,
         "tracks_with_closed": 17,
         "ready_for_cadence_analysis": true,
         "leading_cadence": "dca_4x_weekly",
@@ -79,7 +79,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         },
         "human_disposition": "watch"
       },
@@ -98,68 +98,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -180,67 +180,67 @@
       "promote_to": "engineering_queue",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ],
           "recommend_candidate": {
             "key": "signal_unchanged",
-            "count": 1539
+            "count": 1636
           }
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -261,68 +261,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -349,7 +349,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -383,67 +383,67 @@
       "promote_to": "engineering_queue",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ],
           "recommend_candidate": {
             "key": "signal_unchanged",
-            "count": 1539
+            "count": 1636
           }
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -470,7 +470,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -489,68 +489,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -592,7 +592,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -611,67 +611,67 @@
       "promote_to": "engineering_queue",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ],
           "recommend_candidate": {
             "key": "signal_unchanged",
-            "count": 1539
+            "count": 1636
           }
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -692,68 +692,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -780,7 +780,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -799,68 +799,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -887,7 +887,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -906,67 +906,67 @@
       "promote_to": "engineering_queue",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ],
           "recommend_candidate": {
             "key": "signal_unchanged",
-            "count": 1539
+            "count": 1636
           }
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -987,67 +987,67 @@
       "promote_to": "engineering_queue",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ],
           "recommend_candidate": {
             "key": "signal_unchanged",
-            "count": 1539
+            "count": 1636
           }
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -1068,68 +1068,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -1156,7 +1156,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -1190,67 +1190,67 @@
       "promote_to": "engineering_queue",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ],
           "recommend_candidate": {
             "key": "signal_unchanged",
-            "count": 1539
+            "count": 1636
           }
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -1271,67 +1271,67 @@
       "promote_to": "engineering_queue",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ],
           "recommend_candidate": {
             "key": "signal_unchanged",
-            "count": 1539
+            "count": 1636
           }
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -1352,68 +1352,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -1440,7 +1440,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -1465,7 +1465,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -1484,67 +1484,67 @@
       "promote_to": "engineering_queue",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ],
           "recommend_candidate": {
             "key": "signal_unchanged",
-            "count": 1539
+            "count": 1636
           }
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -1565,67 +1565,67 @@
       "promote_to": "engineering_queue",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ],
           "recommend_candidate": {
             "key": "signal_unchanged",
-            "count": 1539
+            "count": 1636
           }
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -1652,7 +1652,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -1677,7 +1677,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
@@ -1702,11 +1702,305 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/analysis_tasks.json",
       "initiated_at": "2026-12-21T08:32:28.978497+00:00"
+    },
+    {
+      "experiment_id": "ana-20261227-01",
+      "kind": "analysis_task",
+      "title": "Offline sim calibrating conviction/timing penalties on **`trajectory_evidence` `signal_unchanged` / `hold->buy` (1w)** transition keys — expected learning: test whether dampening unchanged-signal drif",
+      "area": "scoring",
+      "pipeline": "analysis_review",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "engineering_queue",
+      "forward_evidence": {
+        "trajectory": {
+          "labeled_event_count": 2224,
+          "model_focus_candidates": [
+            {
+              "kind": "transition_key",
+              "key": "signal_unchanged",
+              "horizon": "1w",
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "avoid->hold",
+              "horizon": "1w",
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "strong_buy->buy",
+              "horizon": "1w",
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
+            }
+          ],
+          "recommend_candidate": {
+            "key": "signal_unchanged",
+            "count": 1636
+          }
+        },
+        "loser_cards": {
+          "top_failed_families": [
+            [
+              "garp",
+              47
+            ],
+            [
+              "dividend",
+              36
+            ],
+            [
+              "quality",
+              29
+            ],
+            [
+              "cheapness",
+              14
+            ]
+          ]
+        }
+      },
+      "evidence_path": "docs/data/analysis_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "ana-20261227-02",
+      "kind": "analysis_task",
+      "title": "Family-weight experiment down-ranking **garp** in avoid / failed-buy alumni paths using **`loser_snapshot_cards`** (**3IN.L**-style cheapness+garp opinion-flip pattern) — expected learning: reduce rep",
+      "area": "scoring",
+      "pipeline": "analysis_review",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "engineering_queue",
+      "forward_evidence": {
+        "trajectory": {
+          "labeled_event_count": 2224,
+          "model_focus_candidates": [
+            {
+              "kind": "transition_key",
+              "key": "signal_unchanged",
+              "horizon": "1w",
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "avoid->hold",
+              "horizon": "1w",
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "strong_buy->buy",
+              "horizon": "1w",
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
+            }
+          ],
+          "recommend_candidate": {
+            "key": "signal_unchanged",
+            "count": 1636
+          }
+        },
+        "loser_cards": {
+          "top_failed_families": [
+            [
+              "garp",
+              47
+            ],
+            [
+              "dividend",
+              36
+            ],
+            [
+              "quality",
+              29
+            ],
+            [
+              "cheapness",
+              14
+            ]
+          ]
+        }
+      },
+      "evidence_path": "docs/data/analysis_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "ana-20261227-03",
+      "kind": "analysis_task",
+      "title": "Exclusion-universe prior replay contrasting **`recommended_step` `u2`** (α **-0.002987**) vs ladder **`u5`** (α **+0.01138**, 44 week-pairs) before any paper filter — expected learning: human-gated ch",
+      "area": "offline_sim",
+      "pipeline": "analysis_review",
+      "status": "continue",
+      "source_status": "proposed",
+      "human_ack_required": false,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "trajectory": {
+          "labeled_event_count": 2224,
+          "model_focus_candidates": [
+            {
+              "kind": "transition_key",
+              "key": "signal_unchanged",
+              "horizon": "1w",
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "avoid->hold",
+              "horizon": "1w",
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "strong_buy->buy",
+              "horizon": "1w",
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
+            }
+          ]
+        },
+        "archive": {
+          "history_run_count": 46,
+          "backtest_run_count": 46,
+          "simulation_ready": true
+        },
+        "loser_cards": {
+          "top_failed_families": [
+            [
+              "garp",
+              47
+            ],
+            [
+              "dividend",
+              36
+            ],
+            [
+              "quality",
+              29
+            ],
+            [
+              "cheapness",
+              14
+            ]
+          ]
+        }
+      },
+      "evidence_path": "docs/data/analysis_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "ana-20261227-04",
+      "kind": "analysis_task",
+      "title": "Archive-informed hold-vs-swap prior study using **`exit_timing_near_miss`** (**hold_closed 1054**, **swap_closed 1073**, replacement outperformed **~42%**) while live primary has **swap_closed 0** — e",
+      "area": "paper_churn",
+      "pipeline": "analysis_review",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "exit_shadow": {
+          "closed_total": 19,
+          "exit_timing_ready": true
+        },
+        "entry_dca": {
+          "ready_for_cadence_analysis": true,
+          "leading_cadence": "dca_4x_weekly",
+          "scored_count": 361
+        }
+      },
+      "evidence_path": "docs/data/analysis_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "ana-20261227-05",
+      "kind": "analysis_task",
+      "title": "Entry-cadence dashboard for **`leading_cadence` `dca_4x_weekly`**, **`tracks_with_closed` 17**, stage **`out_of_sample_first_entry`** (acked) — expected learning: observe-only cadence ranking per **`m",
+      "area": "monitoring",
+      "pipeline": "analysis_review",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "exit_shadow": {
+          "closed_total": 19,
+          "exit_timing_ready": true
+        },
+        "entry_dca": {
+          "ready_for_cadence_analysis": true,
+          "leading_cadence": "dca_4x_weekly",
+          "scored_count": 361
+        }
+      },
+      "evidence_path": "docs/data/analysis_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
     },
     {
       "experiment_id": "plr-20261108-01",
@@ -1727,7 +2021,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1752,7 +2046,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1777,7 +2071,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1802,7 +2096,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1827,7 +2121,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1852,7 +2146,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1877,7 +2171,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1902,7 +2196,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1927,7 +2221,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1952,7 +2246,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -1977,7 +2271,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2002,7 +2296,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2027,7 +2321,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2052,7 +2346,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2077,7 +2371,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2102,7 +2396,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2127,7 +2421,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2152,7 +2446,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2177,7 +2471,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2202,7 +2496,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
@@ -2227,11 +2521,86 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/paper_learning_tasks.json",
       "initiated_at": "2026-12-21T08:32:28.978497+00:00"
+    },
+    {
+      "experiment_id": "plr-20261227-01",
+      "kind": "paper_learning_task",
+      "title": "Re-run buffered-hold on `ai_judgment_matched30_fair` and `buy_tier_matched30_fair` with `--lookback-days 28` and `--exit-confirm-variants 1,2` — test whether the thickened 7d split (primary `trade_cou",
+      "area": "paper_churn",
+      "pipeline": "paper_learning_review",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "exit_shadow": {
+          "closed_total": 19,
+          "exit_timing_ready": true
+        },
+        "entry_dca": {
+          "ready_for_cadence_analysis": true,
+          "leading_cadence": "dca_4x_weekly",
+          "scored_count": 361
+        }
+      },
+      "evidence_path": "docs/data/paper_learning_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "plr-20261227-02",
+      "kind": "paper_learning_task",
+      "title": "Extend buffered-hold to `buy_tier_level` and `buy_tier_level_dca` with variants 1,2 and 28-day lookback — quantify screens=1 vs 2 separation on books with lifetime `trade_count` 181 / 245 and 7d activ",
+      "area": "paper_churn",
+      "pipeline": "paper_learning_review",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "exit_shadow": {
+          "closed_total": 19,
+          "exit_timing_ready": true
+        },
+        "entry_dca": {
+          "ready_for_cadence_analysis": true,
+          "leading_cadence": "dca_4x_weekly",
+          "scored_count": 361
+        }
+      },
+      "evidence_path": "docs/data/paper_learning_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "plr-20261227-03",
+      "kind": "paper_learning_task",
+      "title": "Cross-read matched-30 `exit_shadow` cohorts (control `open_count` 44 vs primary 22; both `closed_count` 0) with buffered-hold `full_exits_in_window` (control 4, primary 2) and churn 7d full exits — es",
+      "area": "monitoring",
+      "pipeline": "paper_learning_review",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "exit_shadow": {
+          "closed_total": 19,
+          "exit_timing_ready": true
+        },
+        "entry_dca": {
+          "ready_for_cadence_analysis": true,
+          "leading_cadence": "dca_4x_weekly",
+          "scored_count": 361
+        }
+      },
+      "evidence_path": "docs/data/paper_learning_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
     },
     {
       "experiment_id": "ldr-20260823-02",
@@ -2252,7 +2621,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         },
         "human_disposition": "watch"
       },
@@ -2271,68 +2640,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -2353,7 +2722,7 @@
       "forward_evidence": {
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45
+          "backtest_run_count": 46
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2378,7 +2747,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2418,7 +2787,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2458,7 +2827,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2483,7 +2852,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2523,7 +2892,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2543,7 +2912,7 @@
       "forward_evidence": {
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45
+          "backtest_run_count": 46
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2568,7 +2937,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2588,7 +2957,7 @@
       "forward_evidence": {
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45
+          "backtest_run_count": 46
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2613,7 +2982,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2668,7 +3037,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2708,7 +3077,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2748,7 +3117,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2773,7 +3142,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2798,7 +3167,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2833,7 +3202,7 @@
       "forward_evidence": {
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45
+          "backtest_run_count": 46
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2852,68 +3221,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -2940,7 +3309,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2965,7 +3334,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -2999,68 +3368,68 @@
       "promote_to": "manual",
       "forward_evidence": {
         "trajectory": {
-          "labeled_event_count": 2088,
+          "labeled_event_count": 2224,
           "model_focus_candidates": [
             {
               "kind": "transition_key",
               "key": "signal_unchanged",
               "horizon": "1w",
-              "count": 1539,
-              "positive_rate": 0.3866,
-              "mean_forward_return": -0.00407,
-              "why": "signal_unchanged 1w positive_rate=0.3866 mean=-0.00407 n=1539 — opinion flip did not match next-week price"
-            },
-            {
-              "kind": "transition_key",
-              "key": "hold->buy",
-              "horizon": "1w",
-              "count": 111,
-              "positive_rate": 0.3964,
-              "mean_forward_return": -0.004235,
-              "why": "hold->buy 1w positive_rate=0.3964 mean=-0.004235 n=111 — opinion flip did not match next-week price"
+              "count": 1636,
+              "positive_rate": 0.4004,
+              "mean_forward_return": -0.003567,
+              "why": "signal_unchanged 1w positive_rate=0.4004 mean=-0.003567 n=1636 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "avoid->hold",
               "horizon": "1w",
-              "count": 95,
-              "positive_rate": 0.4105,
-              "mean_forward_return": -0.005962,
-              "why": "avoid->hold 1w positive_rate=0.4105 mean=-0.005962 n=95 — opinion flip did not match next-week price"
+              "count": 100,
+              "positive_rate": 0.41,
+              "mean_forward_return": -0.005339,
+              "why": "avoid->hold 1w positive_rate=0.41 mean=-0.005339 n=100 — opinion flip did not match next-week price"
+            },
+            {
+              "kind": "transition_key",
+              "key": "hold->buy",
+              "horizon": "1w",
+              "count": 115,
+              "positive_rate": 0.4174,
+              "mean_forward_return": -0.002704,
+              "why": "hold->buy 1w positive_rate=0.4174 mean=-0.002704 n=115 — opinion flip did not match next-week price"
             },
             {
               "kind": "transition_key",
               "key": "strong_buy->buy",
               "horizon": "1w",
-              "count": 60,
-              "positive_rate": 0.4167,
-              "mean_forward_return": -0.010045,
-              "why": "strong_buy->buy 1w positive_rate=0.4167 mean=-0.010045 n=60 — opinion flip did not match next-week price"
+              "count": 64,
+              "positive_rate": 0.4375,
+              "mean_forward_return": -0.009652,
+              "why": "strong_buy->buy 1w positive_rate=0.4375 mean=-0.009652 n=64 — opinion flip did not match next-week price"
             }
           ]
         },
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45,
+          "backtest_run_count": 46,
           "simulation_ready": true
         },
         "loser_cards": {
           "top_failed_families": [
             [
               "garp",
-              49
+              47
             ],
             [
               "dividend",
-              40
+              36
             ],
             [
               "quality",
-              33
+              29
             ],
             [
               "cheapness",
-              20
+              14
             ]
           ]
         }
@@ -3087,7 +3456,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -3112,7 +3481,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -3132,7 +3501,7 @@
       "forward_evidence": {
         "archive": {
           "history_run_count": 46,
-          "backtest_run_count": 45
+          "backtest_run_count": 46
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -3157,7 +3526,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -3182,7 +3551,7 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
@@ -3207,11 +3576,131 @@
         "entry_dca": {
           "ready_for_cadence_analysis": true,
           "leading_cadence": "dca_4x_weekly",
-          "scored_count": 355
+          "scored_count": 361
         }
       },
       "evidence_path": "docs/data/learning_director_tasks.json",
       "initiated_at": "2026-12-21T08:32:28.978497+00:00"
+    },
+    {
+      "experiment_id": "ldr-20261227-01",
+      "kind": "learning_director_task",
+      "title": "Clear human-ack backlog per **`ldr-20261220-01`** — prioritize **`ana-20261213-01`**, **`ana-20261213-02`**, **`ana-20261213-04`** — expected learning value: unlock assessed offline trajectory scoring",
+      "area": "monitoring",
+      "pipeline": "learning_director",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "exit_shadow": {
+          "closed_total": 19,
+          "exit_timing_ready": true
+        },
+        "entry_dca": {
+          "ready_for_cadence_analysis": true,
+          "leading_cadence": "dca_4x_weekly",
+          "scored_count": 361
+        }
+      },
+      "evidence_path": "docs/data/learning_director_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "ldr-20261227-02",
+      "kind": "learning_director_task",
+      "title": "Human proposal packet for **`regime_slices_8_16_24`** (**`ldr-20261220-04`**) — expected learning value: separate rolling 8/16/24-week exclusion-alpha decay from full-sample **`u2`** inconsistency bef",
+      "area": "monitoring",
+      "pipeline": "learning_director",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "exit_shadow": {
+          "closed_total": 19,
+          "exit_timing_ready": true
+        },
+        "entry_dca": {
+          "ready_for_cadence_analysis": true,
+          "leading_cadence": "dca_4x_weekly",
+          "scored_count": 361
+        }
+      },
+      "evidence_path": "docs/data/learning_director_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "ldr-20261227-03",
+      "kind": "learning_director_task",
+      "title": "Run 28d buffered-hold panel **`plr-20261220-01`** / **`plr-20261220-02`** — expected learning value: test whether 7d screens=1 vs 2 churn deltas on matched-30 persist with thicker window before any gu",
+      "area": "paper_churn",
+      "pipeline": "learning_director",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "exit_shadow": {
+          "closed_total": 19,
+          "exit_timing_ready": true
+        },
+        "entry_dca": {
+          "ready_for_cadence_analysis": true,
+          "leading_cadence": "dca_4x_weekly",
+          "scored_count": 361
+        }
+      },
+      "evidence_path": "docs/data/learning_director_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "ldr-20261227-04",
+      "kind": "learning_director_task",
+      "title": "Track **`entry_dca_adoption`** OOS first-entry gates (**`ldr-20261220-05`**) — expected learning value: confirm matched-30 first-entry counts vs **`revisit_when`** while keeping execution blocked unti",
+      "area": "monitoring",
+      "pipeline": "learning_director",
+      "status": "recommend",
+      "source_status": "proposed",
+      "human_ack_required": true,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "exit_shadow": {
+          "closed_total": 19,
+          "exit_timing_ready": true
+        },
+        "entry_dca": {
+          "ready_for_cadence_analysis": true,
+          "leading_cadence": "dca_4x_weekly",
+          "scored_count": 361
+        }
+      },
+      "evidence_path": "docs/data/learning_director_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
+    },
+    {
+      "experiment_id": "ldr-20261227-05",
+      "kind": "learning_director_task",
+      "title": "Ensure scoring experiment for **`avoid->hold`** (1w, n=100, **`positive_rate` 0.41** in `model_focus_candidates`) — expected learning value: test re-entry from avoid-tier vs family/garp failures alrea",
+      "area": "analysis",
+      "pipeline": "learning_director",
+      "status": "observing",
+      "source_status": "proposed",
+      "human_ack_required": false,
+      "task_status": "proposed",
+      "promote_to": "manual",
+      "forward_evidence": {
+        "archive": {
+          "history_run_count": 46,
+          "backtest_run_count": 46
+        }
+      },
+      "evidence_path": "docs/data/learning_director_tasks.json",
+      "initiated_at": "2026-12-28T09:34:39.198204+00:00"
     },
     {
       "experiment_id": "entry_dca_timing_shift_overlay",
@@ -3468,6 +3957,46 @@
       "area": "paper_churn"
     },
     {
+      "experiment_id": "ana-20261227-01",
+      "kind": "analysis_task",
+      "title": "Offline sim calibrating conviction/timing penalties on **`trajectory_evidence` `signal_unchanged` / `hold->buy` (1w)** transition keys — expected learning: test whether dampening unchanged-signal drif",
+      "pipeline": "analysis_review",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "scoring"
+    },
+    {
+      "experiment_id": "ana-20261227-02",
+      "kind": "analysis_task",
+      "title": "Family-weight experiment down-ranking **garp** in avoid / failed-buy alumni paths using **`loser_snapshot_cards`** (**3IN.L**-style cheapness+garp opinion-flip pattern) — expected learning: reduce rep",
+      "pipeline": "analysis_review",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "scoring"
+    },
+    {
+      "experiment_id": "ana-20261227-04",
+      "kind": "analysis_task",
+      "title": "Archive-informed hold-vs-swap prior study using **`exit_timing_near_miss`** (**hold_closed 1054**, **swap_closed 1073**, replacement outperformed **~42%**) while live primary has **swap_closed 0** — e",
+      "pipeline": "analysis_review",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "paper_churn"
+    },
+    {
+      "experiment_id": "ana-20261227-05",
+      "kind": "analysis_task",
+      "title": "Entry-cadence dashboard for **`leading_cadence` `dca_4x_weekly`**, **`tracks_with_closed` 17**, stage **`out_of_sample_first_entry`** (acked) — expected learning: observe-only cadence ranking per **`m",
+      "pipeline": "analysis_review",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "monitoring"
+    },
+    {
       "experiment_id": "plr-20261108-01",
       "kind": "paper_learning_task",
       "title": "Run `ftse-rebalance-log buffered-hold` on `buy_tier_level` and `buy_tier_level_dca` with `--exit-confirm-variants 1,2` and `--lookback-days 28` (paper root `output/paper_automation`) — expected learni",
@@ -3678,6 +4207,36 @@
       "area": "monitoring"
     },
     {
+      "experiment_id": "plr-20261227-01",
+      "kind": "paper_learning_task",
+      "title": "Re-run buffered-hold on `ai_judgment_matched30_fair` and `buy_tier_matched30_fair` with `--lookback-days 28` and `--exit-confirm-variants 1,2` — test whether the thickened 7d split (primary `trade_cou",
+      "pipeline": "paper_learning_review",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "paper_churn"
+    },
+    {
+      "experiment_id": "plr-20261227-02",
+      "kind": "paper_learning_task",
+      "title": "Extend buffered-hold to `buy_tier_level` and `buy_tier_level_dca` with variants 1,2 and 28-day lookback — quantify screens=1 vs 2 separation on books with lifetime `trade_count` 181 / 245 and 7d activ",
+      "pipeline": "paper_learning_review",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "paper_churn"
+    },
+    {
+      "experiment_id": "plr-20261227-03",
+      "kind": "paper_learning_task",
+      "title": "Cross-read matched-30 `exit_shadow` cohorts (control `open_count` 44 vs primary 22; both `closed_count` 0) with buffered-hold `full_exits_in_window` (control 4, primary 2) and churn 7d full exits — es",
+      "pipeline": "paper_learning_review",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "monitoring"
+    },
+    {
       "experiment_id": "ldr-20261108-02",
       "kind": "learning_director_task",
       "title": "Proposal to activate vision phase `regime_slices_8_16_24` — expected learning value: detect whether exclusion-alpha decay is window-specific vs structural before any ladder step change.",
@@ -3866,6 +4425,46 @@
       "gate_marks": null,
       "gate_excess_after_costs": null,
       "area": "monitoring"
+    },
+    {
+      "experiment_id": "ldr-20261227-01",
+      "kind": "learning_director_task",
+      "title": "Clear human-ack backlog per **`ldr-20261220-01`** — prioritize **`ana-20261213-01`**, **`ana-20261213-02`**, **`ana-20261213-04`** — expected learning value: unlock assessed offline trajectory scoring",
+      "pipeline": "learning_director",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "monitoring"
+    },
+    {
+      "experiment_id": "ldr-20261227-02",
+      "kind": "learning_director_task",
+      "title": "Human proposal packet for **`regime_slices_8_16_24`** (**`ldr-20261220-04`**) — expected learning value: separate rolling 8/16/24-week exclusion-alpha decay from full-sample **`u2`** inconsistency bef",
+      "pipeline": "learning_director",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "monitoring"
+    },
+    {
+      "experiment_id": "ldr-20261227-03",
+      "kind": "learning_director_task",
+      "title": "Run 28d buffered-hold panel **`plr-20261220-01`** / **`plr-20261220-02`** — expected learning value: test whether 7d screens=1 vs 2 churn deltas on matched-30 persist with thicker window before any gu",
+      "pipeline": "learning_director",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "paper_churn"
+    },
+    {
+      "experiment_id": "ldr-20261227-04",
+      "kind": "learning_director_task",
+      "title": "Track **`entry_dca_adoption`** OOS first-entry gates (**`ldr-20261220-05`**) — expected learning value: confirm matched-30 first-entry counts vs **`revisit_when`** while keeping execution blocked unti",
+      "pipeline": "learning_director",
+      "track_id": null,
+      "gate_marks": null,
+      "gate_excess_after_costs": null,
+      "area": "monitoring"
     }
   ],
   "entry_dca_adoption": {
@@ -3925,7 +4524,7 @@
         "parent_id": "still_in_buy_set",
         "instrument": "twin_already_open",
         "graduation_signal": "twin_present",
-        "noted_at": "2026-12-27T13:27:46.614703+00:00",
+        "noted_at": "2026-12-28T09:34:39.200637+00:00",
         "title": "Sell-gate churn twin already open",
         "note": "still_in_buy_set Suite A twin is the capital-path churn instrument; do not spawn a duplicate sell-gate refinement book."
       }
@@ -3963,7 +4562,114 @@
     "lanes_path": "docs/data/refinement_lanes.json",
     "note": "On graduation/adoption success, auto-registers the next observe refinement child (parent_id / refinement_of). Never mid-flight rewrites live books; LLM challenger stays fail-closed without a disagreement theme."
   },
-  "task_sync": null,
+  "task_sync": {
+    "updated": [
+      "ana-20260728-04",
+      "ana-20260921-01",
+      "ana-20260921-03",
+      "ana-20260921-05",
+      "ana-20261108-03",
+      "ana-20261108-04",
+      "ana-20261122-02",
+      "ana-20261122-04",
+      "ana-20261129-03",
+      "ana-20261129-05",
+      "ana-20261213-03",
+      "ana-20261227-01",
+      "ana-20261227-02",
+      "ana-20261227-03",
+      "ana-20261227-04",
+      "ana-20261227-05",
+      "plr-20261227-01",
+      "plr-20261227-02",
+      "plr-20261227-03",
+      "ldr-20260823-02",
+      "ldr-20260823-03",
+      "ldr-20261108-01",
+      "ldr-20261108-03",
+      "ldr-20261108-05",
+      "ldr-20261122-03",
+      "ldr-20261122-05",
+      "ldr-20261129-02",
+      "ldr-20261129-04",
+      "ldr-20261129-05",
+      "ldr-20261206-02",
+      "ldr-20261206-04",
+      "ldr-20261213-03",
+      "ldr-20261213-04",
+      "ldr-20261213-05",
+      "ldr-20261214-03",
+      "ldr-20261214-04",
+      "ldr-20261220-02",
+      "ldr-20261227-01",
+      "ldr-20261227-02",
+      "ldr-20261227-03",
+      "ldr-20261227-04",
+      "ldr-20261227-05"
+    ],
+    "skipped": [
+      "ana-20260921-02",
+      "ana-20260921-04",
+      "ana-20261108-01",
+      "ana-20261108-02",
+      "ana-20261108-05",
+      "ana-20261122-01",
+      "ana-20261122-03",
+      "ana-20261122-05",
+      "ana-20261129-01",
+      "ana-20261129-02",
+      "ana-20261129-04",
+      "ana-20261213-01",
+      "ana-20261213-02",
+      "ana-20261213-04",
+      "ana-20261213-05",
+      "ana-20261220-01",
+      "ana-20261220-02",
+      "ana-20261220-03",
+      "ana-20261220-04",
+      "ana-20261220-05",
+      "plr-20261108-01",
+      "plr-20261108-02",
+      "plr-20261108-03",
+      "plr-20261122-01",
+      "plr-20261122-02",
+      "plr-20261122-03",
+      "plr-20261129-01",
+      "plr-20261129-02",
+      "plr-20261129-03",
+      "plr-20261206-01",
+      "plr-20261206-02",
+      "plr-20261206-03",
+      "plr-20261213-01",
+      "plr-20261213-02",
+      "plr-20261213-03",
+      "plr-20261214-01",
+      "plr-20261214-02",
+      "plr-20261214-03",
+      "plr-20261220-01",
+      "plr-20261220-02",
+      "plr-20261220-03",
+      "ldr-20261108-02",
+      "ldr-20261108-04",
+      "ldr-20261122-01",
+      "ldr-20261122-02",
+      "ldr-20261122-04",
+      "ldr-20261129-01",
+      "ldr-20261129-03",
+      "ldr-20261206-01",
+      "ldr-20261206-03",
+      "ldr-20261206-05",
+      "ldr-20261213-01",
+      "ldr-20261213-02",
+      "ldr-20261214-01",
+      "ldr-20261214-02",
+      "ldr-20261214-05",
+      "ldr-20261220-01",
+      "ldr-20261220-03",
+      "ldr-20261220-04",
+      "ldr-20261220-05"
+    ]
+  },
   "sources": {
     "calibration_shadow_endurance": "docs/data/paper_automation/calibration_shadow_endurance.json",
     "analysis_tasks": "docs/data/analysis_tasks.json",

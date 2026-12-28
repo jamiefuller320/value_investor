@@ -2,19 +2,28 @@
   "scope": "buffered_hold_counterfactual_multi",
   "observe_only": true,
   "lookback_days": 7,
-  "as_of": "2026-12-25T11:32:21.511632+00:00",
+  "as_of": "2026-12-28T09:34:35.548812+00:00",
   "tracks": {
     "ai_judgment_matched30_fair": {
       "scope": "buffered_hold_counterfactual",
       "observe_only": true,
       "track_id": "ai_judgment_matched30_fair",
       "lookback_days": 7,
-      "as_of": "2026-12-25T11:32:21.430384+00:00",
+      "as_of": "2026-12-28T09:34:35.466471+00:00",
       "churn_context": {
-        "exit_streak": {},
-        "buffered_holdings": 0,
+        "exit_streak": {
+          "COST.L": 1,
+          "RIO.L": 1,
+          "ABDN.L": 1,
+          "BYIT.L": 1,
+          "HOC.L": 1,
+          "BGEO.L": 1,
+          "GEN.L": 1,
+          "FRES.L": 1
+        },
+        "buffered_holdings": 8,
         "full_exits_in_window": 2,
-        "log_entries_in_window": 5
+        "log_entries_in_window": 6
       },
       "variants": {
         "1": {
@@ -31,17 +40,17 @@
             "candidate_source": "auto"
           },
           "used_screen_buy_tier_pool": false,
-          "log_entries_total": 64,
-          "log_entries_replayed": 5,
+          "log_entries_total": 65,
+          "log_entries_replayed": 6,
           "lookback_days": 7,
           "replay_from": "2026-12-21T11:31:56.287235+00:00",
-          "replay_to": "2026-12-25T11:31:39.001858+00:00",
-          "simulated_nav": 974.36,
+          "replay_to": "2026-12-28T09:33:48.985592+00:00",
+          "simulated_nav": 973.22,
           "baseline_nav": 963.8,
-          "simulated_return": 0.011,
-          "simulated_total_costs": 1.61,
-          "simulated_cost_drag": 0.0016,
-          "simulated_trade_count": 27,
+          "simulated_return": 0.0098,
+          "simulated_total_costs": 2.74,
+          "simulated_cost_drag": 0.0027,
+          "simulated_trade_count": 45,
           "used_logged_knobs": false,
           "held_price_fills": 0,
           "held_price_avg_cost_fallbacks": 0,
@@ -50,8 +59,8 @@
           "actual_return_over_window": 0.0137,
           "actual_total_costs_over_window": 0.51,
           "actual_cost_drag_over_window": 0.0005,
-          "return_delta_vs_actual": -0.0027,
-          "cost_drag_delta_vs_actual": -0.0011
+          "return_delta_vs_actual": -0.0039,
+          "cost_drag_delta_vs_actual": -0.0022
         },
         "2": {
           "scope": "rebalance_log_replay",
@@ -67,11 +76,11 @@
             "candidate_source": "auto"
           },
           "used_screen_buy_tier_pool": false,
-          "log_entries_total": 64,
-          "log_entries_replayed": 5,
+          "log_entries_total": 65,
+          "log_entries_replayed": 6,
           "lookback_days": 7,
           "replay_from": "2026-12-21T11:31:56.287235+00:00",
-          "replay_to": "2026-12-25T11:31:39.001858+00:00",
+          "replay_to": "2026-12-28T09:33:48.985592+00:00",
           "simulated_nav": 976.97,
           "baseline_nav": 963.8,
           "simulated_return": 0.0137,
@@ -95,10 +104,10 @@
           1,
           2
         ],
-        "trade_count_delta_lower_minus_higher": 18,
-        "cost_drag_delta_lower_minus_higher": 0.0011,
-        "return_delta_lower_minus_higher": -0.0027,
-        "return_delta_vs_actual_lower_minus_higher": -0.0027
+        "trade_count_delta_lower_minus_higher": 36,
+        "cost_drag_delta_lower_minus_higher": 0.0022,
+        "return_delta_lower_minus_higher": -0.0039,
+        "return_delta_vs_actual_lower_minus_higher": -0.0039
       },
       "limitations": "Observe-only replay of logged passes in the lookback window; does not mutate live exit_confirm_screens. Lower screen count exits sooner (more churn); higher count buffers longer."
     },
@@ -107,12 +116,15 @@
       "observe_only": true,
       "track_id": "buy_tier_matched30_fair",
       "lookback_days": 7,
-      "as_of": "2026-12-25T11:32:21.506507+00:00",
+      "as_of": "2026-12-28T09:34:35.544220+00:00",
       "churn_context": {
-        "exit_streak": {},
-        "buffered_holdings": 0,
+        "exit_streak": {
+          "COST.L": 1,
+          "RIO.L": 1
+        },
+        "buffered_holdings": 2,
         "full_exits_in_window": 4,
-        "log_entries_in_window": 5
+        "log_entries_in_window": 6
       },
       "variants": {
         "1": {
@@ -129,17 +141,17 @@
             "candidate_source": "auto"
           },
           "used_screen_buy_tier_pool": true,
-          "log_entries_total": 64,
-          "log_entries_replayed": 5,
+          "log_entries_total": 65,
+          "log_entries_replayed": 6,
           "lookback_days": 7,
           "replay_from": "2026-12-21T11:32:07.424098+00:00",
-          "replay_to": "2026-12-25T11:31:52.597717+00:00",
-          "simulated_nav": 955.15,
+          "replay_to": "2026-12-28T09:34:03.810534+00:00",
+          "simulated_nav": 954.79,
           "baseline_nav": 942.83,
-          "simulated_return": 0.0131,
-          "simulated_total_costs": 1.08,
-          "simulated_cost_drag": 0.0011,
-          "simulated_trade_count": 12,
+          "simulated_return": 0.0127,
+          "simulated_total_costs": 1.44,
+          "simulated_cost_drag": 0.0014,
+          "simulated_trade_count": 16,
           "used_logged_knobs": false,
           "held_price_fills": 0,
           "held_price_avg_cost_fallbacks": 0,
@@ -148,8 +160,8 @@
           "actual_return_over_window": 0.0135,
           "actual_total_costs_over_window": 0.71,
           "actual_cost_drag_over_window": 0.0007,
-          "return_delta_vs_actual": -0.0004,
-          "cost_drag_delta_vs_actual": -0.0004
+          "return_delta_vs_actual": -0.0008,
+          "cost_drag_delta_vs_actual": -0.0007
         },
         "2": {
           "scope": "rebalance_log_replay",
@@ -165,11 +177,11 @@
             "candidate_source": "auto"
           },
           "used_screen_buy_tier_pool": true,
-          "log_entries_total": 64,
-          "log_entries_replayed": 5,
+          "log_entries_total": 65,
+          "log_entries_replayed": 6,
           "lookback_days": 7,
           "replay_from": "2026-12-21T11:32:07.424098+00:00",
-          "replay_to": "2026-12-25T11:31:52.597717+00:00",
+          "replay_to": "2026-12-28T09:34:03.810534+00:00",
           "simulated_nav": 955.49,
           "baseline_nav": 942.83,
           "simulated_return": 0.0134,
@@ -193,10 +205,10 @@
           1,
           2
         ],
-        "trade_count_delta_lower_minus_higher": 4,
-        "cost_drag_delta_lower_minus_higher": 0.0004,
-        "return_delta_lower_minus_higher": -0.0003,
-        "return_delta_vs_actual_lower_minus_higher": -0.0004
+        "trade_count_delta_lower_minus_higher": 8,
+        "cost_drag_delta_lower_minus_higher": 0.0007,
+        "return_delta_lower_minus_higher": -0.0007,
+        "return_delta_vs_actual_lower_minus_higher": -0.0008
       },
       "limitations": "Observe-only replay of logged passes in the lookback window; does not mutate live exit_confirm_screens. Lower screen count exits sooner (more churn); higher count buffers longer."
     }
@@ -204,39 +216,51 @@
   "summary": {
     "ai_judgment_matched30_fair": {
       "churn_context": {
-        "exit_streak": {},
-        "buffered_holdings": 0,
+        "exit_streak": {
+          "COST.L": 1,
+          "RIO.L": 1,
+          "ABDN.L": 1,
+          "BYIT.L": 1,
+          "HOC.L": 1,
+          "BGEO.L": 1,
+          "GEN.L": 1,
+          "FRES.L": 1
+        },
+        "buffered_holdings": 8,
         "full_exits_in_window": 2,
-        "log_entries_in_window": 5
+        "log_entries_in_window": 6
       },
       "comparison": {
         "exit_confirm_variants": [
           1,
           2
         ],
-        "trade_count_delta_lower_minus_higher": 18,
-        "cost_drag_delta_lower_minus_higher": 0.0011,
-        "return_delta_lower_minus_higher": -0.0027,
-        "return_delta_vs_actual_lower_minus_higher": -0.0027
+        "trade_count_delta_lower_minus_higher": 36,
+        "cost_drag_delta_lower_minus_higher": 0.0022,
+        "return_delta_lower_minus_higher": -0.0039,
+        "return_delta_vs_actual_lower_minus_higher": -0.0039
       },
       "logged_exit_confirm_screens": 2
     },
     "buy_tier_matched30_fair": {
       "churn_context": {
-        "exit_streak": {},
-        "buffered_holdings": 0,
+        "exit_streak": {
+          "COST.L": 1,
+          "RIO.L": 1
+        },
+        "buffered_holdings": 2,
         "full_exits_in_window": 4,
-        "log_entries_in_window": 5
+        "log_entries_in_window": 6
       },
       "comparison": {
         "exit_confirm_variants": [
           1,
           2
         ],
-        "trade_count_delta_lower_minus_higher": 4,
-        "cost_drag_delta_lower_minus_higher": 0.0004,
-        "return_delta_lower_minus_higher": -0.0003,
-        "return_delta_vs_actual_lower_minus_higher": -0.0004
+        "trade_count_delta_lower_minus_higher": 8,
+        "cost_drag_delta_lower_minus_higher": 0.0007,
+        "return_delta_lower_minus_higher": -0.0007,
+        "return_delta_vs_actual_lower_minus_higher": -0.0008
       },
       "logged_exit_confirm_screens": 2
     }
