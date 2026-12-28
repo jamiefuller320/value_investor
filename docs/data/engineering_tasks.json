@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-28T03:25:27.609918+00:00",
+  "compiled_at": "2026-12-28T03:31:40.541711+00:00",
   "run_at": null,
-  "task_count": 433,
+  "task_count": 434,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7944,6 +7944,46 @@
       "cancelled_reason": "Owner superseded: library-ingest-sprint-2 success runs 51920473001, 51939798867 (26 Dec 2026) post-#1738; transient checkout failure 50365087816.",
       "cancelled_policy": "superseded_owner",
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
+    },
+    {
+      "id": "eng-20261228-06",
+      "area": "ingest",
+      "title": "Finding family b678c7c2443e9810: New buy-tier not yet usable",
+      "summary": "data defect for New buy-tier not yet usable. Markets: smi. Names: CFR.SW. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "b678c7c2443e9810",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [
+          "smi"
+        ],
+        "names": [
+          "CFR.SW"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261228-05",
@@ -27450,6 +27490,6 @@
   "source_gap_closure_run_id": "igc-20261227-01",
   "source_trial_id": "igc-20261227-01",
   "source_chain_root_id": "igc-20261227-01",
-  "generated_at": "2026-12-28T03:25:27.609918+00:00",
+  "generated_at": "2026-12-28T03:31:40.541711+00:00",
   "data_self_heal_compiled": true
 }
