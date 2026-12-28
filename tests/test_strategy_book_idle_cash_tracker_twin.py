@@ -26,7 +26,9 @@ def _episode(fill: date, exit: date, ret: float) -> dict:
 def test_tracker_lifts_twr_when_cash_sits_between_trades():
     fill = COLD_START_DATE
     exit = fill + timedelta(days=10)
-    calendar = [fill + timedelta(days=n) for n in range(15) if (fill + timedelta(days=n)).weekday() < 5]
+    calendar = [
+        fill + timedelta(days=n) for n in range(15) if (fill + timedelta(days=n)).weekday() < 5
+    ]
     tracker = {day.isoformat(): 0.002 for day in calendar}
     rows = [_episode(fill, exit, 0.05)]
 
@@ -47,4 +49,6 @@ def test_tracker_lifts_twr_when_cash_sits_between_trades():
         scoring_date=calendar[-1],
     )
     assert trk["metrics"]["time_weighted_return"] > cash["metrics"]["time_weighted_return"]
-    assert cash["metrics"]["capital_days_return"] == pytest.approx(trk["metrics"]["capital_days_return"])
+    assert cash["metrics"]["capital_days_return"] == pytest.approx(
+        trk["metrics"]["capital_days_return"]
+    )

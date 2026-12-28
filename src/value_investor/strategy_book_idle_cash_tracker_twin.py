@@ -27,6 +27,7 @@ from value_investor.strategy_book_observe import (
     COLUMN_PRIMARY,
     capital_days_return,
 )
+from value_investor.strategy_book_ranking_lab import registered_order
 from value_investor.strategy_book_rules import (
     OBSERVE_STORE_NAME,
     SLOT_COUNT,
@@ -37,9 +38,8 @@ from value_investor.strategy_book_sizing_lab import (
     TRACKER_SWITCH_COST,
     IndexAccumulator,
     SizingRule,
-    simulate as sizing_simulate,
 )
-from value_investor.strategy_book_ranking_lab import registered_order
+from value_investor.strategy_book_sizing_lab import simulate as sizing_simulate
 
 CAPITAL_EPOCH_ID = "idle-cash-tracker-twin-v0"
 FREEZE_MARKER_ID = "idle-cash-tracker-twin-seal-2026-12-28"
@@ -123,7 +123,9 @@ def _primary_episodes(
     for episode in rows:
         exit_raw = episode.get("exit_session")
         if exit_raw:
-            held = max((_parse_day(str(exit_raw)) - _parse_day(str(episode["fill_session"]))).days, 1)
+            held = max(
+                (_parse_day(str(exit_raw)) - _parse_day(str(episode["fill_session"]))).days, 1
+            )
         else:
             held = max((scoring_date - _parse_day(str(episode["fill_session"]))).days, 1)
         episode.setdefault("stake", float(STAKE_UNITS))
@@ -265,7 +267,7 @@ def _simulate_fixed_fills_mtm(
 
     span_days = max((calendar[-1] - calendar[0]).days, 1) if len(calendar) >= 2 else 1
     twr = _time_weighted_return(calendar_text, nav_path, {})
-    peak, max_dd = OPENING_CASH_UNITS, 0.0
+    max_dd = 0.0
     running_peak = OPENING_CASH_UNITS
     for value in nav_path:
         running_peak = max(running_peak, value)
