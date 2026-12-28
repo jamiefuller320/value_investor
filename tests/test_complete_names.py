@@ -635,7 +635,10 @@ def _run(
 def _schedule_runs(day: date, *, lost: int) -> dict:
     stamp = f"{day.isoformat()}T"
     runs = [_run(stamp + "07:20:00+00:00", event="schedule", minutes=60)]
-    runs += [_run(stamp + "09:00:00+00:00", conclusion="cancelled") for _ in range(lost)]
+    runs += [
+        _run(stamp + "09:00:00+00:00", event="schedule", conclusion="cancelled")
+        for _ in range(lost)
+    ]
     return {"library-ingest-sprint.yml": runs, "_errors": {}}
 
 
@@ -706,13 +709,44 @@ def test_runner_hours_finding_emitted_observe_only(tmp_path: Path) -> None:
     assert payload["runner_hours_per_complete_name"]["available"] is True
 
 
+def test_ingest_schedule_stats_excludes_coalesce_cancelled_dispatch() -> None:
+    now = datetime(2026, 12, 9, 12, tzinfo=UTC)
+    runs = {
+        "ingest-loop.yml": [
+            _run("2026-12-08T07:20:00+00:00", event="schedule", minutes=90),
+            _run(
+                "2026-12-08T08:00:00+00:00",
+                event="workflow_dispatch",
+                conclusion="cancelled",
+                minutes=0,
+            ),
+            _run("2026-12-08T12:00:00+00:00", event="workflow_dispatch", minutes=30),
+        ],
+        "_errors": {},
+    }
+    stats = cn.ingest_schedule_stats(
+        runs,
+        crons_by_workflow={"ingest-loop.yml": ["5 7 * * 1-5"]},
+        now=now,
+    )
+    row = stats["by_workflow"]["ingest-loop.yml"]
+    assert row["lost"] == 0
+    assert row["superseded_cancellations"] == 1
+    assert stats["issues_7d"] == 0
+
+
 def test_ingest_schedule_stats_counts_hours_lost_and_late() -> None:
     now = datetime(2026, 12, 9, 12, tzinfo=UTC)
     runs = {
         "library-ingest-sprint.yml": [
             _run("2026-12-08T07:20:00+00:00", event="schedule", minutes=90),
             _run("2026-12-08T12:00:00+00:00", event="schedule", minutes=30),
-            _run("2026-12-08T13:00:00+00:00", conclusion="cancelled", minutes=6),
+            _run(
+                "2026-12-08T13:00:00+00:00",
+                event="schedule",
+                conclusion="failure",
+                minutes=6,
+            ),
             _run("2026-11-20T07:20:00+00:00", event="schedule"),
         ],
         "_errors": {},
@@ -726,8 +760,8 @@ def test_ingest_schedule_stats_counts_hours_lost_and_late() -> None:
     assert row["runs"] == 3
     assert row["runner_hours"] == 2.1
     assert row["lost"] == 1
-    assert row["late_scheduled_starts"] == 1
-    assert stats["issues_7d"] == 2
+    assert row["late_scheduled_starts"] == 2
+    assert stats["issues_7d"] == 3
     assert cn.ingest_schedule_stats(None, crons_by_workflow={}, now=now)["available"] is False
 
 

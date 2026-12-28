@@ -1,12 +1,14 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-27T07:45:10.115417+00:00
+Track: `buy_tier_level` · updated 2026-12-28T14:22:49.866970+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **1** / 5 (20% count, 20% NAV)
+- Losers: **1** / 6 (17% count, 17% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
+- Selection feedback:
+  - garp fails more often among losers (100% vs 60%)
 
 ## Holding reviews
 
@@ -21,9 +23,16 @@ Track: `buy_tier_level` · updated 2026-12-27T07:45:10.115417+00:00
 ### CFR.SW — weakening / watch_review (+0.0%)
 - research verdict neutral
 - cheapness family no longer passes
-- conviction 21% below intact floor
+- conviction 25% below intact floor
 - still buy
 - data_quality 1.00
+
+### AMRZ.SW — intact / hold_tolerate (+0.0%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 74%
 
 ### LOGN.SW — intact / hold_tolerate (+1.8%)
 - still buy

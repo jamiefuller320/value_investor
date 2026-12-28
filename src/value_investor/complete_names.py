@@ -71,6 +71,25 @@ INGEST_WORKFLOWS = (
 SCHEDULE_WINDOW_DAYS = 7
 LATE_START_MINUTES = 60
 LOST_CONCLUSIONS = frozenset({"failure", "cancelled", "timed_out", "startup_failure"})
+
+
+def ingest_run_counts_as_lost(run: dict[str, Any], workflow_file: str) -> bool:
+    """True when a completed run should count toward ingest_schedule ``lost``."""
+    conclusion = str(run.get("conclusion") or "")
+    if conclusion not in LOST_CONCLUSIONS:
+        return False
+    if conclusion != "cancelled":
+        return True
+    from value_investor.workflow_dispatch_coalesce import SERIAL_COALESCE_WORKFLOWS
+
+    if workflow_file not in SERIAL_COALESCE_WORKFLOWS:
+        return True
+    # Overlapping workflow_dispatch siblings are cancelled before any job starts once
+    # a newer dispatch enters the serial concurrency group (PR #1763 coalesce stops
+    # new ones; historical runs still appear as cancelled).
+    return str(run.get("event") or "") != "workflow_dispatch"
+
+
 COLD_STORE_WINDOW_DAYS = 28
 COLD_STORE_KEEP_DAYS = 120
 COLD_STORE_MIN_APPLY_RUNS = 2
@@ -699,6 +718,7 @@ def ingest_schedule_stats(
         crons = crons_by_workflow.get(workflow) or []
         minutes = 0.0
         lost = 0
+        superseded = 0
         late = 0
         lateness: list[float] = []
         for run in runs:
@@ -706,7 +726,10 @@ def ingest_schedule_stats(
             ended = _parse_time(run.get("updated_at"))
             if run.get("status") == "completed" and started and ended and ended >= started:
                 minutes += (ended - started).total_seconds() / 60
-            if str(run.get("conclusion") or "") in LOST_CONCLUSIONS:
+            conclusion = str(run.get("conclusion") or "")
+            if conclusion == "cancelled" and not ingest_run_counts_as_lost(run, workflow):
+                superseded += 1
+            elif ingest_run_counts_as_lost(run, workflow):
                 lost += 1
             created = _parse_time(run.get("created_at"))
             if run.get("event") == "schedule" and created is not None:
@@ -720,6 +743,7 @@ def ingest_schedule_stats(
             "runs": len(runs),
             "runner_hours": round(minutes / 60, 1),
             "lost": lost,
+            "superseded_cancellations": superseded,
             "late_scheduled_starts": late,
             "scheduled_runs": len(lateness),
             "median_schedule_delay_minutes": (

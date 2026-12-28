@@ -12,14 +12,20 @@ import pytest
 from value_investor.committed_data_json import check_path
 from value_investor.ops_finding_lanes import (
     CLOSES_SHORT_TITLE,
+    CLOSES_STALE_TITLE,
     LANE_OPS_WARNING,
     LANE_STRATEGY_FINDING,
     OPS_FINDING_LANE_REGISTRY,
+    SCHEDULING_ROLLUP_TITLE,
     apply_lane_to_finding,
+    count_actionable_findings,
     finalize_ops_findings,
+    finding_suppressed_by_scheduling_rollup,
     github_actions_job_should_fail,
+    is_observe_only_finding,
     resolve_lane,
     rollup_closes_short_findings,
+    rollup_closes_stale_findings,
 )
 from value_investor.ops_monitor import OpsFinding, _overall_status, collect_ops_findings
 
@@ -58,6 +64,9 @@ REPORT_WARN_FAIL_LANES: dict[str, str] = {
     "Workflow overdue: CI main nightly": LANE_OPS_WARNING,
     "Parked engineering tasks need manual review": LANE_OPS_WARNING,
     "Overnight auto-review": LANE_OPS_WARNING,
+    SCHEDULING_ROLLUP_TITLE: LANE_OPS_WARNING,
+    "cron-job.org quota": LANE_OPS_WARNING,
+    "cron-job.org import jobId map incomplete": LANE_OPS_WARNING,
 }
 
 
@@ -120,6 +129,62 @@ def test_apply_lane_preserves_explicit_lane() -> None:
     )
     apply_lane_to_finding(row)
     assert row.lane == LANE_OPS_WARNING
+
+
+def test_rollup_closes_stale_merges_per_market_rows() -> None:
+    def row(market: str, *, fixed: bool = False) -> OpsFinding:
+        return OpsFinding(
+            severity="warn",
+            category="research",
+            title=CLOSES_STALE_TITLE,
+            summary=f"{market}: 4 of 10 buy-tier names are more than one session behind. First tickers: AAA.",
+            auto_fixable=True,
+            fixed=fixed,
+        )
+
+    merged = rollup_closes_stale_findings([row("smi"), row("dax"), row("atx")])
+    stale = [r for r in merged if r.title == CLOSES_STALE_TITLE]
+    assert len(stale) == 1
+    assert stale[0].auto_fixable is True
+    assert "smi" in stale[0].summary and "dax" in stale[0].summary
+
+
+def test_scheduling_rollup_and_email_suppression() -> None:
+    findings = [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title="Workflow overdue: Trading 212 catalogue refresh",
+            summary="late",
+            auto_fixable=False,
+        ),
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title="cron-job.org import jobId map incomplete",
+            summary="16 spec keys in pending_keys",
+            auto_fixable=False,
+        ),
+    ]
+    finalized = finalize_ops_findings(findings)
+    rollup = [r for r in finalized if r.title == SCHEDULING_ROLLUP_TITLE]
+    assert len(rollup) == 1
+    assert rollup[0].severity in {"warn", "fail"}
+    assert finding_suppressed_by_scheduling_rollup(finalized[0], finalized)
+    assert count_actionable_findings(finalized) >= 1
+
+
+def test_observe_only_replay_findings() -> None:
+    row = OpsFinding(
+        severity="warn",
+        category="paper",
+        title="Longer holds beat live exit buffer in replay",
+        summary="median edge +0.02",
+        auto_fixable=False,
+    )
+    finalized = finalize_ops_findings([row])
+    assert finalized[0].observe_only is True
+    assert is_observe_only_finding(finalized[0])
 
 
 def test_rollup_closes_short_merges_per_market_rows() -> None:

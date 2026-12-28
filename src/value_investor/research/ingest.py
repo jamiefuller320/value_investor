@@ -222,7 +222,11 @@ def _resolve_yahoo_quarterly_cashflow_df(
     return None, None
 
 
-def _resolve_yahoo_quarterly_income_df(stock: Any) -> tuple[pd.DataFrame | None, str | None]:
+def _resolve_yahoo_quarterly_income_df(
+    stock: Any,
+    *,
+    ticker: str = "",
+) -> tuple[pd.DataFrame | None, str | None]:
     """Return the first non-empty quarterly income frame exposed by yfinance."""
     for attr in _QUARTERLY_INCOME_ATTRS:
         df = getattr(stock, attr, None)
@@ -238,6 +242,17 @@ def _resolve_yahoo_quarterly_income_df(stock: Any) -> tuple[pd.DataFrame | None,
             continue
         if df is not None and not df.empty:
             return df, f"{method_name}(quarterly)"
+    if _is_lse_yahoo_ticker(str(ticker)):
+        for method_name in ("get_income_stmt", "get_financials"):
+            method = getattr(stock, method_name, None)
+            if not callable(method):
+                continue
+            try:
+                df = method(freq="trailing")
+            except (TypeError, ValueError):
+                continue
+            if df is not None and not df.empty:
+                return df, f"{method_name}(trailing)"
     return None, None
 
 
@@ -1239,7 +1254,10 @@ def fetch_annual_financials(ticker: str, *, years: int = FINANCIAL_YEARS) -> dic
     """Pull up to five years of annual statements from yfinance."""
     resolved_ticker = str(ticker).strip().upper()
     stock = yf.Ticker(resolved_ticker)
-    quarterly_income_df, quarterly_income_source = _resolve_yahoo_quarterly_income_df(stock)
+    quarterly_income_df, quarterly_income_source = _resolve_yahoo_quarterly_income_df(
+        stock,
+        ticker=resolved_ticker,
+    )
     quarterly_df, quarterly_source = _resolve_yahoo_quarterly_cashflow_df(
         stock,
         ticker=resolved_ticker,
@@ -1266,6 +1284,11 @@ def fetch_annual_financials(ticker: str, *, years: int = FINANCIAL_YEARS) -> dic
         payload["quarterly_income_source"] = quarterly_income_source
     if quarterly_source:
         payload["quarterly_cashflow_source"] = quarterly_source
+    from value_investor.research.annual_income_statement_merge import (
+        merge_supplemental_annual_income_statement,
+    )
+
+    payload = merge_supplemental_annual_income_statement(payload)
     cashflow_metrics = dict(extract_cashflow_metrics_from_annual_financials(payload) or {})
     reference = _reference_cashflow_metrics_from_financials(payload)
     for key in CASHFLOW_METRIC_KEYS:
@@ -1924,6 +1947,11 @@ def ingest_research_sources(
                 ticker=ticker,
                 sources_dir=sources_dir,
             )
+            from value_investor.research.annual_income_statement_merge import (
+                merge_supplemental_annual_income_statement,
+            )
+
+            financials = merge_supplemental_annual_income_statement(financials)
             write_json(financials_path, financials, compact=True, compress=False)
             write_json(
                 snapshot_path,

@@ -40,6 +40,93 @@ DEFAULT_RESEARCH_ROOTS = [
 HEALTH_LOG_KEEP = 52
 DEFAULT_STALL_RUNS = 2
 DEFAULT_WEEKDAY_MAX_RUNTIME_SECONDS = 3600.0
+# Ingest-loop chunk / body-gap chains must not run during Sunday quiet bundle
+# (orchestrator ~06:20 UTC, catch-ups through ~12:30). See ingest-scan-then-target.md.
+SUNDAY_QUIET_BUNDLE_CHAIN_UTC_FROM_HOUR = 5
+SATURDAY_PRE_SUNDAY_MAX_DRAIN_GENERATIONS = 6
+
+
+def ingest_loop_chain_blocked_in_quiet_bundle(
+    now: datetime | None = None,
+) -> tuple[bool, str]:
+    """True when auto-chaining would contend with the Sunday quiet bundle."""
+    current = now if now is not None else datetime.now(UTC)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=UTC)
+    else:
+        current = current.astimezone(UTC)
+    # datetime.weekday(): Monday=0 … Sunday=6
+    if current.weekday() == 6 and current.hour >= SUNDAY_QUIET_BUNDLE_CHAIN_UTC_FROM_HOUR:
+        return True, f"Sunday quiet-bundle window (hour={current.hour} UTC)"
+    return False, ""
+
+
+def saturday_cap_max_drain_generations(
+    max_drain_generations: int,
+    now: datetime | None = None,
+) -> int:
+    """Cap drain generations on Saturday pre-Sunday deepen slots."""
+    current = now if now is not None else datetime.now(UTC)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=UTC)
+    else:
+        current = current.astimezone(UTC)
+    if current.weekday() == 5:
+        return min(int(max_drain_generations), SATURDAY_PRE_SUNDAY_MAX_DRAIN_GENERATIONS)
+    return int(max_drain_generations)
+
+
+def coalesce_ingest_loop_followup_dispatch(
+    inputs: dict[str, Any],
+    *,
+    source: str,
+    exclude_run_id: int | None = None,
+) -> dict[str, Any]:
+    """Dispatch or queue an ingest-loop follow-up without failing GHA chain steps."""
+    from value_investor.workflow_dispatch_coalesce import (
+        coalesced_dispatch_workflow,
+        merge_pending_request,
+        normalize_workflow_inputs,
+    )
+
+    normalized = normalize_workflow_inputs(inputs)
+    try:
+        return coalesced_dispatch_workflow(
+            "ingest-loop.yml",
+            normalized,
+            source=source,
+            exclude_run_id=exclude_run_id,
+        )
+    except Exception as exc:  # noqa: BLE001 — chain steps must commit artifacts first
+        logger.warning(
+            "ingest-loop coalesce dispatch failed (%s); persisting pending queue: %s",
+            source,
+            exc,
+        )
+        try:
+            queued = merge_pending_request(
+                "ingest-loop.yml",
+                normalized,
+                source=source or "ingest-loop-chain-fallback",
+            )
+            return {
+                "action": "queued",
+                "workflow": "ingest-loop.yml",
+                "coalesced": True,
+                "reason": f"dispatch_error:{exc}",
+                "source": source,
+                "pending": queued.get("pending"),
+                "queue_depth": queued.get("queue_depth"),
+            }
+        except Exception as queue_exc:  # noqa: BLE001
+            logger.exception("ingest-loop pending queue merge failed after dispatch error")
+            return {
+                "action": "failed",
+                "workflow": "ingest-loop.yml",
+                "reason": str(exc),
+                "queue_error": str(queue_exc),
+                "source": source,
+            }
 
 
 def load_health_log_payload(

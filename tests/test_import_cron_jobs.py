@@ -695,6 +695,15 @@ def test_main_exits_3_on_rate_limited_list(monkeypatch, tmp_path):
     assert list_calls["n"] == 1
 
 
+def test_t212_catalogue_refresh_import_spec():
+    mod = _load_import_cron_jobs_module("import_cron_jobs_t212_spec_test")
+    spec = next(s for s in mod._job_specs() if s.key == "t212-catalogue-refresh")
+    assert spec.workflow == "t212-catalogue-refresh.yml"
+    assert spec.hours == [5]
+    assert spec.minutes == [0]
+    assert spec.wdays == [1]
+
+
 def test_spare_sprint_crons_stay_enabled_when_backlog_is_empty(monkeypatch):
     mod = _load_import_cron_jobs_module("import_cron_jobs_spare_enabled_test")
     specs = {row.key: row for row in mod._job_specs()}

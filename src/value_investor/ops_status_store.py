@@ -7,6 +7,7 @@ from typing import Any
 
 from value_investor.ops_finding_lanes import (
     apply_lane_to_finding,
+    apply_observe_only_to_finding,
     lane_registry_for_status,
 )
 from value_investor.storage import write_json
@@ -21,6 +22,7 @@ def apply_lanes_to_ops_status_payload(payload: dict[str, Any]) -> None:
         return
     for row in findings:
         if isinstance(row, dict):
+            apply_observe_only_to_finding(row)
             apply_lane_to_finding(row)
 
 

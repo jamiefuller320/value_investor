@@ -1348,6 +1348,14 @@ def refresh_operating_decline_gate(
             Path(research_root),
             Path(library_root) if library_root is not None else None,
         )
+        from value_investor.research.annual_income_statement_merge import (
+            backfill_annual_income_statement_merge,
+        )
+
+        backfill_annual_income_statement_merge(
+            Path(research_root),
+            Path(library_root) if library_root is not None else None,
+        )
     latest = _read_json(Path(latest_path))
     latest = latest if isinstance(latest, dict) else {}
     run_date = _to_date(latest.get("run_at"))
