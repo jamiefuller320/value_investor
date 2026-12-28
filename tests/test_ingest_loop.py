@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,9 +16,12 @@ from value_investor.engineering_tasks import (
 from value_investor.ingest_loop import (
     IngestLoopResult,
     append_health_log_entry,
+    coalesce_ingest_loop_followup_dispatch,
     ingest_health_stalled,
+    ingest_loop_chain_blocked_in_quiet_bundle,
     load_health_log_payload,
     reports_from_latest,
+    saturday_cap_max_drain_generations,
 )
 from value_investor.ingest_loop_cli import main
 from value_investor.research.ingest_improvement import (
@@ -27,6 +31,61 @@ from value_investor.research.ingest_improvement import (
     run_ingest_improvement_pass,
 )
 from value_investor.summary import CompanyReport
+
+
+def test_ingest_loop_chain_blocked_on_sunday_morning_utc():
+    """Regression eng-20261228-10: quiet-bundle guard uses UTC weekday/hour safely."""
+    sunday = datetime(2026, 12, 27, 10, 0, tzinfo=UTC)  # Sunday 10:00 UTC
+    blocked, reason = ingest_loop_chain_blocked_in_quiet_bundle(now=sunday)
+    assert blocked is True
+    assert "Sunday quiet-bundle" in reason
+
+    saturday = datetime(2026, 12, 26, 23, 0, tzinfo=UTC)
+    blocked_sat, _ = ingest_loop_chain_blocked_in_quiet_bundle(now=saturday)
+    assert blocked_sat is False
+
+    monday = datetime(2026, 12, 28, 11, 0, tzinfo=UTC)
+    blocked_mon, _ = ingest_loop_chain_blocked_in_quiet_bundle(now=monday)
+    assert blocked_mon is False
+
+
+def test_saturday_cap_max_drain_generations():
+    saturday = datetime(2026, 12, 26, 20, 5, tzinfo=UTC)  # Saturday
+    assert saturday_cap_max_drain_generations(12, now=saturday) == 6
+    monday = datetime(2026, 12, 28, 7, 5, tzinfo=UTC)
+    assert saturday_cap_max_drain_generations(12, now=monday) == 12
+
+
+def test_coalesce_ingest_loop_followup_dispatch_queues_on_api_error(monkeypatch):
+    def boom(**_kwargs):
+        raise RuntimeError("GitHub API 502")
+
+    queued = {"pending": {"id": "p1"}, "queue_depth": 1}
+
+    monkeypatch.setattr(
+        "value_investor.workflow_dispatch_coalesce.coalesced_dispatch_workflow",
+        boom,
+    )
+    monkeypatch.setattr(
+        "value_investor.workflow_dispatch_coalesce.merge_pending_request",
+        lambda *_a, **_k: queued,
+    )
+    result = coalesce_ingest_loop_followup_dispatch(
+        {"force": "true", "max_targets": "8"},
+        source="test-chain",
+        exclude_run_id=99,
+    )
+    assert result["action"] == "queued"
+    assert "dispatch_error" in result["reason"]
+
+
+def test_ingest_loop_workflow_chain_steps_use_python_quiet_guard():
+    """Regression eng-20261228-10: chain steps call ingest_loop quiet/coalesce helpers."""
+    text = Path(".github/workflows/ingest-loop.yml").read_text(encoding="utf-8")
+    assert "coalesce_ingest_loop_followup_dispatch" in text
+    assert "ingest_loop_chain_blocked_in_quiet_bundle" in text
+    assert "ingest-loop-flush" in text
+    assert "|| true" in text.split("ingest-loop-flush", 1)[1].split("Commit workflow", 1)[0]
 
 
 def test_reports_from_latest_builds_company_reports(tmp_path: Path):
@@ -431,6 +490,84 @@ def test_run_ingest_improvement_pass_continues_after_bootstrap_http_error(
     assert any("bootstrap:" in row for row in summary.errors)
     assert len(summary.results) == 1
     mock_primary_refetch.assert_called_once()
+
+
+@patch("value_investor.research.ingest_improvement.deepen_thin_filings_if_needed")
+@patch("value_investor.research.ingest_improvement.execute_planned_alternate_sources")
+@patch("value_investor.research.ingest_improvement.ingest_research_sources")
+@patch("value_investor.research.ingest_improvement.sanitize_filings_index")
+@patch("value_investor.research.ingest_improvement.refetch_uk_primary_filing_bodies")
+@patch("value_investor.research.ingest_improvement.bootstrap_buy_tier_research")
+def test_run_ingest_improvement_pass_bootstrap_retries_transient_http_error(
+    mock_bootstrap,
+    mock_primary_refetch,
+    mock_sanitize,
+    mock_ingest_sources,
+    mock_alternate,
+    mock_deepen,
+    tmp_path: Path,
+):
+    calls = {"count": 0}
+
+    def flaky_bootstrap(*_a, **_k):
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise RuntimeError("curl_cffi.requests.exceptions.HTTPError: 503")
+        return None
+
+    mock_bootstrap.side_effect = flaky_bootstrap
+    output_dir = tmp_path / "output"
+    sources = output_dir / "research" / "BT-A.L" / "sources" / "filings"
+    sources.mkdir(parents=True)
+    (sources / "filings_index.json").write_text(
+        json.dumps({"summary": {"total": 1, "with_body": 1}, "filings": [{}]}),
+        encoding="utf-8",
+    )
+    mock_ingest_sources.return_value = {"filings_summary": {"with_body": 1}}
+    mock_primary_refetch.return_value = {"fetched": 0}
+    mock_alternate.return_value = {"fetched": 0}
+    mock_deepen.return_value = {"skipped": True}
+    mock_sanitize.return_value = {}
+
+    report = CompanyReport(
+        ticker="BT-A.L",
+        name="BT Group",
+        sector="Communication Services",
+        signal="buy",
+        models_passed=10,
+        model_count=22,
+        composite_score=0.8,
+        sector_composite_score=0.7,
+        families_passed=4,
+        passed_families="cheapness",
+        data_quality_score=1.0,
+        metrics_present=20,
+        metrics_total=20,
+        weeks_at_signal=1,
+        signal_trend="new",
+        conviction_score=0.5,
+        stability_label="new",
+        timing_signal="neutral",
+        timing_score=0.0,
+        rsi_14=50.0,
+        price_vs_sma200_pct=0.0,
+        action_note="",
+        trade_plan=None,
+        summary="Test",
+        passed_models=[],
+        key_metrics={},
+    )
+    with patch("value_investor.research.ingest_improvement.time.sleep", return_value=None):
+        summary = run_ingest_improvement_pass(
+            reports=[report],
+            output_dir=output_dir,
+            market="ftse350",
+            max_targets=1,
+            suggestions_path=tmp_path / "missing.json",
+            discovery_scan=False,
+        )
+    assert calls["count"] == 2
+    assert not any("bootstrap:" in row for row in summary.errors)
 
 
 def test_ingest_loop_workflow_step_timeout_has_headroom_above_soft_budget() -> None:

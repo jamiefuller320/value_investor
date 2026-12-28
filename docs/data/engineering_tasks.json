@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-28T10:01:35.246598+00:00",
+  "compiled_at": "2026-12-28T12:38:58.297603+00:00",
   "run_at": null,
-  "task_count": 434,
+  "task_count": 435,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7506,6 +7506,48 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/674",
       "pr_number": 674,
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
+    },
+    {
+      "id": "eng-20261228-10",
+      "area": "ingest",
+      "title": "Data self-heal 7bc43bf2cfd601c8: ingest-loop.yml",
+      "summary": "Data workflow ingest-loop.yml failed step # Do not chain into Sunday quiet-bundle window (orchestrator ~06:20 UTC).. Error: process completed with exit code . Run: https://github.com/jamiefuller320/value_investor/actions/runs/52281706283",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "ingest-loop.yml",
+        "signature": "7bc43bf2cfd601c8",
+        "step": "# Do not chain into Sunday quiet-bundle window (orchestrator ~06:20 UTC).",
+        "normalized_error": "process completed with exit code .",
+        "run_id": "52281706283",
+        "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52281706283",
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for .github/workflows/ingest-loop.yml",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        ".github/workflows/ingest-loop.yml",
+        "src/value_investor/ingest_loop.py",
+        "src/value_investor/research/ingest_improvement.py",
+        "tests/test_ingest_loop.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "parked",
+      "parked_reason": "engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update",
+      "parked_policy": "workflow_permission",
+      "parked_at": "2026-12-28T12:53:26.786484+00:00"
     },
     {
       "id": "eng-20261226-12",
@@ -27544,7 +27586,7 @@
   },
   "queue_clearing": {
     "attention_parked_count": 1,
-    "evaluated_at": "2026-12-28T12:24:14.755186+00:00",
+    "evaluated_at": "2026-12-28T12:42:47.269245+00:00",
     "should_send_full_queue_warning": false,
     "pause_active": false,
     "last_change": {
@@ -27556,7 +27598,7 @@
   "source_gap_closure_run_id": "igc-20261227-01",
   "source_trial_id": "igc-20261227-01",
   "source_chain_root_id": "igc-20261227-01",
-  "generated_at": "2026-12-28T10:01:35.246598+00:00",
+  "generated_at": "2026-12-28T12:38:58.297603+00:00",
   "data_self_heal_compiled": true,
   "queue_block_notify": {
     "last_fingerprint": "parallel_cap|parallel cap reached — 1 pr_open, 1 agent run(s) (max_parallel=2)",
