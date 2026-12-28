@@ -139,6 +139,7 @@ P1_SOURCES = (
     "fcf_basis_bound",
     "overlay_bound",
     "memo_recent",
+    "memo_cited_sources",
 )
 GATE_COLUMNS = {
     "decline_rejected_shadow": "operating_decline",
@@ -550,6 +551,26 @@ def score_candidate(candidate: dict[str, Any], facts: MemoFacts) -> dict[str, An
                     value,
                 )
             )
+
+    from value_investor.memo_cited_sources import PROVENANCE_FILENAME, provenance_path
+    from value_investor.storage import read_json
+
+    overlay = str(facts.overlay_source or "")
+    if overlay.endswith("research.json"):
+        prov = provenance_path(Path(overlay).parent)
+        if prov.is_file():
+            record = read_json(prov)
+            if record.get("reproducible") is False:
+                gap("memo_cited_sources", "missing")
+            elif record.get("reproducible") is True:
+                evidence.append(
+                    cite_evidence(
+                        "provenance",
+                        overlay.replace("research.json", PROVENANCE_FILENAME),
+                        "reproducible_from_git",
+                        True,
+                    )
+                )
 
     p1_clear = not any(source in gaps for source in P1_SOURCES)
     input_gaps = [source for source in gaps if source != "overlay_bound"]
@@ -993,6 +1014,9 @@ def request_observe_memos(
                 record_row["skip_reason"] = "memo_not_ready_budget"
             else:
                 try:
+                    import os
+
+                    os.environ["FTSE_MEMO_JOB"] = "strategy_book_memo_ranking_shadow"
                     outcome = call(
                         market=item["market"],
                         ticker=item["ticker"],

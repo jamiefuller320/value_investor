@@ -26,6 +26,8 @@ OPS_STATUS_EMITTER_CONSTANTS: tuple[tuple[str, str], ...] = (
     ("value_investor.strategy_book_memo_ranking_shadow", "TITLE_STALE"),
     ("value_investor.strategy_book_memo_ranking_shadow", "TITLE_MEMO_PASS_CUT_SHORT"),
     ("value_investor.strategy_book_memo_ranking_shadow", "TITLE_READOUT"),
+    ("value_investor.memo_cited_sources", "TITLE_GAPS"),
+    ("value_investor.memo_cited_sources", "TITLE_OK"),
     ("value_investor.ui_state_reconciliation", "FINDING_TITLE"),
     ("value_investor.daily_hub_attention", "PARKED_ENG_FINDING_TITLE"),
     ("value_investor.deferred_triggers", "MET_TITLE"),
