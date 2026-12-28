@@ -50,7 +50,7 @@ On the FTSE screen, `fcf_basis_overlay` is the boolean result of the free-cash-f
 
 Library folders usually have annual statements and, for US names, SEC company facts. A reviewed bridge file is optional. The bind is true only when that same check can be evaluated from files dated on or before the as-of time:
 
-1. A numeric `free_cashflow` on the point-in-time screen row (the trailing figure the live check calls screen TTM).
+1. A numeric Yahoo trailing free cash flow from the point-in-time screen row's `free_cashflow`, or when that column is empty from `sources/financials_annual.json` `cashflow_metrics.free_cashflow_ttm` dated on or before the as-of time.
 2. A filing-side figure, in this order:
    - `sources/financials_annual.json`, using operating cash flow plus capital expenditure, or the reported Free Cash Flow line when those two are absent (`compute_filing_aligned_fcf`)
    - otherwise `sources/sec_companyfacts.json` `latest.free_cashflow` (filed operating cash flow minus capital expenditure, used for US names)

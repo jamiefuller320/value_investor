@@ -13,6 +13,7 @@ from value_investor.research.overlay import apply_research_overlay
 from value_investor.research.runner import eligible_research_targets, eligible_strong_buys
 from value_investor.scoring.fcf import (
     enrich_universe_with_canonical_fcf,
+    library_screen_ttm_from_financials,
     load_fcf_bridge,
     overlay_free_cashflow_from_bundle,
     pick_fcf_majority_policy,
@@ -393,3 +394,23 @@ def test_research_overlay_without_fcf_flag_does_not_keep_stale_hold():
     )
     updated = apply_research_overlay([report], [doc])[0]
     assert updated.adjusted_signal == "strong_buy"
+
+
+def test_library_screen_ttm_from_financials_uses_cashflow_metrics_ttm():
+    financials = {
+        "cashflow_metrics": {
+            "free_cashflow_ttm": 2_105_000_000.0,
+            "free_cashflow": 2_184_000_000.0,
+        }
+    }
+    assert library_screen_ttm_from_financials(financials) == pytest.approx(2_105_000_000.0)
+
+
+def test_library_screen_ttm_from_financials_honours_suppression_gate():
+    financials = {
+        "cashflow_metrics": {
+            "free_cashflow_ttm": 99.0,
+            "ttm_cashflow_suppressed": True,
+        }
+    }
+    assert library_screen_ttm_from_financials(financials) is None

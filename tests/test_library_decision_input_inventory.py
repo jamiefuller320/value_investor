@@ -569,6 +569,81 @@ def test_overlay_joins_memo_verdict_when_screen_run_missing_buy_row(tmp_path: Pa
     assert row["memo_recent"] is True
 
 
+def test_library_fcf_basis_binds_screen_ttm_from_financials_when_csv_empty(
+    tmp_path: Path,
+) -> None:
+    """Regression: empty screen free_cashflow + dated financials TTM still evaluates the bind."""
+    research = tmp_path / "TTMF"
+    sources = research / "sources"
+    sources.mkdir(parents=True)
+    (sources / "financials_annual.json").write_text(
+        json.dumps(
+            {
+                "ticker": "TTMF",
+                "fetched_at": BEFORE,
+                "cash_flow": {
+                    "2024": {
+                        "Operating Cash Flow": 200.0,
+                        "Capital Expenditure": -50.0,
+                    }
+                },
+                "cashflow_metrics": {
+                    "free_cashflow": 150.0,
+                    "free_cashflow_ttm": 130.0,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    detail = evaluate_library_fcf_basis(research, screen_fcf=None, as_of=AS_OF)
+    assert detail["fcf_basis_bound"] is True
+    assert detail["fcf_screen_ttm"] == 130.0
+    assert detail["fcf_filing_aligned"] == 150.0
+    assert isinstance(detail["fcf_basis_overlay"], bool)
+
+
+def test_cross_market_research_dir_resolves_shared_ticker(tmp_path: Path) -> None:
+    status = tmp_path / "market_status.json"
+    _write_status(status, graduated=["nasdaq", "sp500"], skipped=[])
+    sp500 = _screen(tmp_path, "sp500")
+    nasdaq = _screen(tmp_path, "nasdaq")
+    _write_summary(nasdaq, "2026-11-04T00:00:00+00:00")
+    _write_signals(
+        nasdaq,
+        [{"ticker": "GM", "name": "General Motors", "signal": "strong_buy", "free_cashflow": "90"}],
+    )
+    _write_run(
+        nasdaq,
+        "20261101_120000",
+        "2026-11-01T12:00:00+00:00",
+        [
+            _signal("GM", "strong_buy", "90", adjusted="buy", verdict="caution"),
+        ],
+    )
+    shared = sp500 / "research"
+    _write_index(shared, "GM", fetched_at=BEFORE)
+    _write_research(shared, "GM", updated_at=FRESH, verdict="caution")
+    _write_financials(
+        shared, "GM", fetched_at=BEFORE, operating_cashflow=100.0, capital_expenditure=-10.0
+    )
+    sources = shared / "GM" / "sources"
+    fin = json.loads((sources / "financials_annual.json").read_text(encoding="utf-8"))
+    fin["cashflow_metrics"] = {"free_cashflow": 90.0, "free_cashflow_ttm": 90.0}
+    (sources / "financials_annual.json").write_text(json.dumps(fin), encoding="utf-8")
+
+    payload = run_library_decision_input_inventory(
+        library_root=tmp_path,
+        market_status_path=status,
+        store_path=tmp_path / "store.json",
+        as_of=AS_OF,
+        persist=False,
+    )
+    row = _row(payload, "nasdaq", "GM")
+    assert row["has_research_folder"] is True
+    assert row["fcf_basis_bound"] is True
+    assert row["fcf_screen_ttm"] == 90.0
+
+
 def test_undated_bridge_does_not_bind(tmp_path: Path) -> None:
     research = tmp_path / "ZZZ"
     sources = research / "sources"
