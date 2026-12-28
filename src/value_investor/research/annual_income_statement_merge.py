@@ -58,7 +58,9 @@ def _income(financials: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {str(year): dict(row) if isinstance(row, dict) else {} for year, row in block.items()}
 
 
-def _alias_operating_revenue(income: dict[str, dict[str, Any]], fills: list[dict[str, Any]]) -> None:
+def _alias_operating_revenue(
+    income: dict[str, dict[str, Any]], fills: list[dict[str, Any]]
+) -> None:
     for year, row in income.items():
         if _revenue_on_row(row) is not None:
             continue
@@ -155,7 +157,9 @@ def _merge_ch_year_in_numbers(
         fills.append({"year": year, "source": "ch_annual_year_in_numbers"})
 
 
-def _prune_orphan_latest_revenue_year(income: dict[str, dict[str, Any]], fills: list[dict[str, Any]]) -> None:
+def _prune_orphan_latest_revenue_year(
+    income: dict[str, dict[str, Any]], fills: list[dict[str, Any]]
+) -> None:
     revenue_years = sorted(int(y) for y, row in income.items() if _revenue_on_row(row) is not None)
     if len(revenue_years) < 2:
         return
@@ -262,12 +266,10 @@ def summarize_annual_income_decline_gaps(
     as_of: datetime | None = None,
 ) -> dict[str, Any]:
     """Tickers whose annual revenue still fails decline ``_latest_pair`` after merge."""
-    from datetime import date
 
+    from value_investor.operating_decline_gate import REVENUE_LABELS as DECLINE_REVENUE_LABELS
     from value_investor.operating_decline_gate import (
-        REVENUE_LABELS as DECLINE_REVENUE_LABELS,
         _label_candidates,
-        _latest_pair,
         _select_series,
     )
 
@@ -304,7 +306,9 @@ def summarize_annual_income_decline_gaps(
             continue
         merged = merge_supplemental_annual_income_statement(raw)
         income = merged.get("income_statement") or {}
-        picked = _select_series(_label_candidates(income, DECLINE_REVENUE_LABELS, as_of_date), as_of_date)
+        picked = _select_series(
+            _label_candidates(income, DECLINE_REVENUE_LABELS, as_of_date), as_of_date
+        )
         if picked is not None and picked[1][1] is not None:
             decidable_after_merge += 1
         else:
@@ -329,9 +333,7 @@ def ops_findings_from_annual_income_gaps(summary: dict[str, Any]) -> list[dict[s
     decidable = int(summary.get("decidable_revenue_after_merge") or 0)
     if total == 0:
         return []
-    examples = ", ".join(
-        f"{row.get('ticker')} ({row.get('why')})" for row in blocked[:8]
-    )
+    examples = ", ".join(f"{row.get('ticker')} ({row.get('why')})" for row in blocked[:8])
     severity = "warn" if blocked else "info"
     return [
         {

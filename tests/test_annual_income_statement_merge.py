@@ -4,8 +4,15 @@ from __future__ import annotations
 
 from datetime import date
 
-from value_investor.operating_decline_gate import REVENUE_LABELS, _latest_pair, _year_series, assess_operating_decline
-from value_investor.research.annual_income_statement_merge import merge_supplemental_annual_income_statement
+from value_investor.operating_decline_gate import (
+    REVENUE_LABELS,
+    _latest_pair,
+    _year_series,
+    assess_operating_decline,
+)
+from value_investor.research.annual_income_statement_merge import (
+    merge_supplemental_annual_income_statement,
+)
 
 
 def test_merge_ch_year_in_numbers_fills_revenue():
