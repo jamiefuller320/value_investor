@@ -518,65 +518,6 @@ def _highlights_eps(
     }
 
 
-def _screen_metric(value: Any) -> float | None:
-    """Parse a screen CSV field that may be a number or a numeric string."""
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, (int, float)):
-        number = float(value)
-        return number if math.isfinite(number) else None
-    text = str(value or "").strip()
-    if not text:
-        return None
-    try:
-        number = float(text)
-    except ValueError:
-        return None
-    return number if math.isfinite(number) else None
-
-
-def _screen_revenue_growth(row: dict) -> tuple[dict, list[dict]] | None:
-    """YoY revenue growth from the screen row when annual statements are stale."""
-    growth = _screen_metric(row.get("revenue_growth"))
-    if growth is None:
-        return None
-    fired = growth < -REVENUE_DROP_PCT
-    detail = f"screen revenue_growth {growth * 100:+.1f}% YoY"
-    reasons = (
-        [{"code": "revenue_decline", "detail": detail, "source": SRC_SCREEN_ROW}] if fired else []
-    )
-    check = {
-        "evaluable": True,
-        "fired": fired,
-        "strength": "hard",
-        "source": SRC_SCREEN_ROW,
-        "revenue_growth": round(growth, 4),
-    }
-    return check, reasons
-
-
-def _screen_earnings_growth(row: dict) -> tuple[dict, list[dict]] | None:
-    """YoY earnings growth from the screen row when annual EPS is stale."""
-    growth = _screen_metric(row.get("earnings_growth"))
-    if growth is None:
-        return None
-    fired = growth < -EPS_ANNUAL_DROP_PCT
-    detail = f"screen earnings_growth {growth * 100:+.1f}% YoY"
-    reasons = (
-        [{"code": "eps_decline_annual", "detail": detail, "source": SRC_SCREEN_ROW}]
-        if fired
-        else []
-    )
-    check = {
-        "evaluable": True,
-        "fired": fired,
-        "strength": "soft",
-        "source": SRC_SCREEN_ROW,
-        "earnings_growth": round(growth, 4),
-    }
-    return check, reasons
-
-
 def _screen_eps(row: dict) -> tuple[dict, list[dict]] | None:
     decline = _num(row.get("interim_eps_decline_pct"))
     if decline is None:
@@ -1095,17 +1036,6 @@ def assess_operating_decline(
             check["why"] = financials_note
         checks[name] = check
         reasons.extend(found)
-
-    if not checks["revenue"]["evaluable"]:
-        screen_revenue = _screen_revenue_growth(row)
-        if screen_revenue is not None:
-            checks["revenue"], found = screen_revenue
-            reasons.extend(found)
-    if not checks["eps_annual"]["evaluable"]:
-        screen_earnings = _screen_earnings_growth(row)
-        if screen_earnings is not None:
-            checks["eps_annual"], found = screen_earnings
-            reasons.extend(found)
 
     hard = [r for r in reasons if r["code"] in HARD_REASON_CODES]
     soft = [r for r in reasons if r["code"] in SOFT_REASON_CODES]

@@ -225,10 +225,6 @@ def _member_library_earnings(
         if growth is not None:
             declining = growth <= SCREEN_EARNINGS_GROWTH_DECLINE_PCT
             return declining, "screen_earnings_growth", ["earnings_growth"]
-        revenue_growth = _finite_float(member.get("revenue_growth"))
-        if revenue_growth is not None:
-            declining = revenue_growth <= SCREEN_EARNINGS_GROWTH_DECLINE_PCT
-            return declining, "screen_earnings_growth", ["revenue_growth"]
     declining, fields = _earnings_decline(member)
     if declining is None:
         return None
