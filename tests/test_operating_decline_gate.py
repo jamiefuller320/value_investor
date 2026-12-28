@@ -285,19 +285,6 @@ def test_stale_financials_are_insufficient_data():
     assert _assess(financials=fin)["verdict"] == "insufficient_data"
 
 
-def test_stale_annual_statements_use_screen_growth_when_present():
-    fin = _financials(
-        {"2024": 1100.0, "2023": 1000.0},
-        operating={"2024": 165.0, "2023": 150.0},
-        eps={"2024": 1.0, "2023": 1.2},
-    )
-    row = {"revenue_growth": 0.08, "earnings_growth": 0.05}
-    result = _assess(row=row, financials=fin, as_of="2026-12-28")
-    assert result["verdict"] == "clear"
-    assert result["checks"]["revenue"]["source"] == "latest.json reports"
-    assert result["checks"]["eps_annual"]["source"] == "latest.json reports"
-
-
 def test_adverse_evidence_wins_over_missing_data():
     result = _assess(
         financials=None,

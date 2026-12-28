@@ -791,7 +791,6 @@ def _rows(
     *,
     sector: str,
     earnings_growth: float | list[float] | None = None,
-    revenue_growth: float | list[float] | None = None,
 ) -> list[dict]:
     rows = []
     for index, ticker in enumerate(tickers):
@@ -800,14 +799,10 @@ def _rows(
             "sector": sector,
             "signal": "buy" if index == 0 else "hold",
         }
-        for field, value in (
-            ("earnings_growth", earnings_growth),
-            ("revenue_growth", revenue_growth),
-        ):
-            if isinstance(value, list):
-                row[field] = value[index]
-            elif value is not None:
-                row[field] = value
+        if isinstance(earnings_growth, list):
+            row["earnings_growth"] = earnings_growth[index]
+        elif earnings_growth is not None:
+            row["earnings_growth"] = earnings_growth
         rows.append(row)
     return rows
 
