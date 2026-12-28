@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T02:22:43.239408+00:00",
-  "updated_at": "2026-12-28T02:22:43.239408+00:00",
+  "generated_at": "2026-12-28T02:22:51.122877+00:00",
+  "updated_at": "2026-12-28T02:22:51.122877+00:00",
   "entries": [
     {
       "id": "ff-b19065ad1a3c35bb-143110",
@@ -10028,8 +10028,8 @@
       "playbook": "",
       "task_id": "eng-20261228-01",
       "model": "composer-2.5",
-      "status": "dispatched",
-      "reason": "no safe playbook; composer-2.5 data task",
+      "status": "dispatch_failed",
+      "reason": "engineering task eng-20261228-01 is not on origin/main",
       "at": "2026-12-28T02:22:43.239408+00:00",
       "family_opened_at": "2026-12-27T08:02:13.027354+00:00",
       "workflow_file": "",
@@ -10037,7 +10037,9 @@
       "owner_label": null,
       "due_by": null,
       "pin_ticker": null,
-      "agent_dispatched": false
+      "agent_dispatched": false,
+      "counts_as_failed_attempt": true,
+      "failed_at": "2026-12-28T02:22:51.122877+00:00"
     },
     {
       "id": "ff-33bbf47ce71b0368-022243",
@@ -10303,8 +10305,8 @@
         "playbook": "",
         "task_id": "eng-20261228-01",
         "model": "composer-2.5",
-        "status": "dispatched",
-        "reason": "no safe playbook; composer-2.5 data task",
+        "status": "dispatch_failed",
+        "reason": "engineering task eng-20261228-01 is not on origin/main",
         "at": "2026-12-28T02:22:43.239408+00:00",
         "family_opened_at": "2026-12-27T08:02:13.027354+00:00",
         "workflow_file": "",
@@ -10312,7 +10314,9 @@
         "owner_label": null,
         "due_by": null,
         "pin_ticker": null,
-        "agent_dispatched": false
+        "agent_dispatched": false,
+        "counts_as_failed_attempt": true,
+        "failed_at": "2026-12-28T02:22:51.122877+00:00"
       },
       {
         "id": "ff-86d6f952f350e2c5-022243",
@@ -10780,30 +10784,6 @@
         "cooloff_until": "2026-12-28T06:25:20.433934+00:00",
         "cooloff_retried": false,
         "signature_opened_at": "2026-12-28T00:25:20.433934+00:00"
-      },
-      {
-        "id": "ff-5bc8b3ea9d39a874-022243",
-        "kind": "finding",
-        "signature": "5bc8b3ea9d39a874",
-        "title": "IR allowlist source probe failed",
-        "classification": "data_input",
-        "markets": [],
-        "names": [],
-        "count": 1,
-        "action": "dispatch",
-        "playbook": "",
-        "task_id": "eng-20261228-01",
-        "model": "composer-2.5",
-        "status": "dispatched",
-        "reason": "no safe playbook; composer-2.5 data task",
-        "at": "2026-12-28T02:22:43.239408+00:00",
-        "family_opened_at": "2026-12-27T08:02:13.027354+00:00",
-        "workflow_file": "",
-        "owner_job": null,
-        "owner_label": null,
-        "due_by": null,
-        "pin_ticker": null,
-        "agent_dispatched": false
       }
     ],
     "success_rate": 0.95,
@@ -10817,10 +10797,10 @@
       "max_dispatches_per_day": 12,
       "max_family_dispatches_per_sweep": 3,
       "workflow_dispatch_reserve": 4,
-      "family_dispatches_today": 1,
+      "family_dispatches_today": 0,
       "max_merges_per_day": 6,
       "max_playbook_actions_per_signature_per_day": 2,
-      "dispatches_today": 1,
+      "dispatches_today": 0,
       "merges_today": 0,
       "dispatch_cap_reached": false,
       "merge_cap_reached": false
