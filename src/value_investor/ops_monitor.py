@@ -3475,6 +3475,39 @@ def check_annual_income_decline_gaps(*, data_dir: Path | None = None) -> list[Op
     ]
 
 
+def check_library_sector_earnings_growth_gaps(*, data_dir: Path | None = None) -> list[OpsFinding]:
+    """Observe P1 sector_verdict gaps whose screen row still lacks earnings_growth."""
+    from value_investor.research.library_earnings_growth_backfill import (
+        OPS_FAILED_TITLE,
+        ops_findings_from_sector_earnings_gaps,
+        summarize_sector_earnings_growth_gaps,
+    )
+
+    root = Path(data_dir) if data_dir is not None else Path("docs/data")
+    try:
+        summary = summarize_sector_earnings_growth_gaps(data_dir=root)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=OPS_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding["severity"]),
+            category=str(finding["category"]),
+            title=str(finding["title"]),
+            summary=str(finding["summary"]),
+            auto_fixable=bool(finding.get("auto_fixable")),
+        )
+        for finding in ops_findings_from_sector_earnings_gaps(summary)
+    ]
+
+
 def check_vendor_per_share_rows(*, data_dir: Path | None = None) -> list[OpsFinding]:
     """Observe-only: vendor rows carried forward and gate fields missing on new years.
 
@@ -7643,6 +7676,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_entry_revisit_review_queue))
     findings.extend(_guarded_check(check_vendor_per_share_rows))
     findings.extend(_guarded_check(check_annual_income_decline_gaps))
+    findings.extend(_guarded_check(check_library_sector_earnings_growth_gaps))
     findings.extend(_guarded_check(check_annual_eps_sources))
     findings.extend(_guarded_check(check_source_host_health))
     findings.extend(_guarded_check(check_source_allowlist_reachability))
