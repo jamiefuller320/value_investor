@@ -1528,6 +1528,14 @@ def test_run_ops_monitor_reverifies_after_health_log_repair(
     monkeypatch,
 ):
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "value_investor.ops_finding_lanes._ingest_schedule_bits",
+        lambda *a, **k: (0, 0, []),
+    )
+    monkeypatch.setattr(
+        "value_investor.ops_finding_lanes.append_scheduling_rollup_finding",
+        lambda findings: findings,
+    )
     latest = tmp_path / "latest.json"
     latest.write_text(
         json.dumps(

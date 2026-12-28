@@ -639,6 +639,7 @@ def test_main_exits_3_on_rate_limited_list(monkeypatch, tmp_path):
         raise mod.CronJobRateLimitedError("GET", "/jobs", detail="")
 
     monkeypatch.setattr(mod, "_list_jobs", boom_list)
+    monkeypatch.setattr(mod, "KNOWN_JOB_IDS", {})
     rc = mod.main(["--job", "orchestrator-sunday"])
     assert rc == mod.EXIT_RATE_LIMITED
 
