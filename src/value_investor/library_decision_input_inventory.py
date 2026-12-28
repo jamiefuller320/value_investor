@@ -242,9 +242,7 @@ def resolve_library_research_dir(
 ) -> Path:
     """Research folder for a library name, including shared tickers in other markets."""
     token = str(ticker or "").strip().upper()
-    primary = (
-        Path(library_root) / "markets" / market_id / "screen" / "research" / token
-    )
+    primary = Path(library_root) / "markets" / market_id / "screen" / "research" / token
     if primary.is_dir():
         return primary
     for other in graduated_markets:
@@ -498,9 +496,7 @@ def _row_for_name(
         research_dir = research_root / ticker
         folder_root = research_root
     index = _index_as_of(ticker, research_root=folder_root, as_of=as_of)
-    has_memo, memo_at, disk_verdict = _memo_as_of(
-        ticker, research_root=folder_root, as_of=as_of
-    )
+    has_memo, memo_at, disk_verdict = _memo_as_of(ticker, research_root=folder_root, as_of=as_of)
     age = _memo_age_days(memo_at, now=as_of)
     memo_recent = bool(has_memo and age is not None and age <= float(memo_max_age_days))
 

@@ -623,7 +623,9 @@ def test_cross_market_research_dir_resolves_shared_ticker(tmp_path: Path) -> Non
     shared = sp500 / "research"
     _write_index(shared, "GM", fetched_at=BEFORE)
     _write_research(shared, "GM", updated_at=FRESH, verdict="caution")
-    _write_financials(shared, "GM", fetched_at=BEFORE, operating_cashflow=100.0, capital_expenditure=-10.0)
+    _write_financials(
+        shared, "GM", fetched_at=BEFORE, operating_cashflow=100.0, capital_expenditure=-10.0
+    )
     sources = shared / "GM" / "sources"
     fin = json.loads((sources / "financials_annual.json").read_text(encoding="utf-8"))
     fin["cashflow_metrics"] = {"free_cashflow": 90.0, "free_cashflow_ttm": 90.0}
