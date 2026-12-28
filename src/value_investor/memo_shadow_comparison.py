@@ -50,9 +50,7 @@ JUDGE_CAP_USD = 56.0
 TITLE_PREFIX = "Shadow-pair "
 TITLE_COLLECTING = "Shadow-pair memo comparison collecting pairs"
 # Must match memo_model_comparison.findings title_prefix on this store (tests gate the board).
-TITLE_READY_CALIBRATION = (
-    "Shadow-pair memo model comparison ready for owner calibration"
-)
+TITLE_READY_CALIBRATION = "Shadow-pair memo model comparison ready for owner calibration"
 TITLE_STALE_CALIBRATION = "Shadow-pair memo model comparison owner calibration stale"
 HUMAN_TASK_CALIBRATION_ID = "adhoc-memo-shadow-comparison-blind-review"
 OPS_DOC = "docs/ops/memo-model-comparison.md#second-comparison-l703-shadow-pairs-owner-2026-11-29"

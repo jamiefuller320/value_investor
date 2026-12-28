@@ -24,12 +24,12 @@ from value_investor.human_task_acks import (
     record_human_task_ack,
 )
 from value_investor.human_tasks_checklist import doc_url_for_task, load_human_tasks_checklist
+from value_investor.ingest_post_run_review import AUTHORISATION_TITLE
 from value_investor.memo_shadow_comparison import (
     HUMAN_TASK_CALIBRATION_ID,
     TITLE_READY_CALIBRATION,
     TITLE_STALE_CALIBRATION,
 )
-from value_investor.ingest_post_run_review import AUTHORISATION_TITLE
 from value_investor.project_traffic import STALE_OPEN_PR_FINDING_TITLE
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_demo_mirror import TITLE_CASH_SHORT, TITLE_RESET_SUSPECTED
