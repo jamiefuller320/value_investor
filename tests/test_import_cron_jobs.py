@@ -639,9 +639,17 @@ def test_main_exits_3_on_rate_limited_list(monkeypatch, tmp_path):
         raise mod.CronJobRateLimitedError("GET", "/jobs", detail="")
 
     monkeypatch.setattr(mod, "_list_jobs", boom_list)
-    # Pending import keys have no committed jobId — main must list remote jobs first.
-    rc = mod.main(["--job", "t212-catalogue-refresh"])
+    rc = mod.main(["--job", "orchestrator-sunday"])
     assert rc == mod.EXIT_RATE_LIMITED
+
+
+def test_t212_catalogue_refresh_import_spec():
+    mod = _load_import_cron_jobs_module("import_cron_jobs_t212_spec_test")
+    spec = next(s for s in mod._job_specs() if s.key == "t212-catalogue-refresh")
+    assert spec.workflow == "t212-catalogue-refresh.yml"
+    assert spec.hours == [5]
+    assert spec.minutes == [0]
+    assert spec.wdays == [1]
 
 
 def test_spare_sprint_crons_stay_enabled_when_backlog_is_empty(monkeypatch):

@@ -894,13 +894,12 @@ def test_non_gbp_fcf_currency_with_gbp_chart_and_no_quote_file():
     )
 
 
-def test_vct_positive_eps_has_no_screen_pe_key():
-    """MNG.L is a stable positive-EPS / no-P/E screen example (VCT.L EPS turned negative)."""
-    rows = {row.ticker: row for row in load_screen_rows(ROOT)}
-    example = rows["MNG.L"]
-    assert example.diluted_eps == pytest.approx(0.123)
-    assert "P/E" not in example.key_metric_names
-    assert "positive_diluted_eps_without_screen_pe" in _ids(example)
+def test_positive_diluted_eps_without_screen_pe_rule():
+    """Rule behaviour is fixed on synthetic rows — not a live roster ticker."""
+    positive_no_pe = _row(diluted_eps=0.318, key_metric_names=frozenset({"FCF", "Yield"}))
+    assert "P/E" not in positive_no_pe.key_metric_names
+    assert positive_no_pe.diluted_eps == pytest.approx(0.318)
+    assert "positive_diluted_eps_without_screen_pe" in _ids(positive_no_pe)
     assert "positive_diluted_eps_without_screen_pe" not in _ids(
         _row(diluted_eps=0.318, key_metric_names=frozenset({"P/E"}))
     )
