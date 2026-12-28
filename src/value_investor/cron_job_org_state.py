@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
+import logging
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 _STATE_PATH = Path(__file__).resolve().parents[2] / "docs/ops/cron_job_import_state.json"
 _JOB_IDS_PATH = Path(__file__).resolve().parents[2] / "docs/ops/cron_job_org_job_ids.json"
@@ -114,3 +119,84 @@ def record_api_usage(api_calls: int) -> tuple[int, int]:
 def daily_api_usage() -> tuple[str | None, int]:
     state = load_import_state()
     return state.get("api_usage_date"), int(state.get("api_usage_count") or 0)
+
+
+def cron_job_org_job_ids_path() -> Path:
+    return _JOB_IDS_PATH
+
+
+@lru_cache
+def cron_spec_title_to_key() -> dict[str, str]:
+    """Map cron-job.org job title → import spec key (offline; loads import script once)."""
+    repo = Path(__file__).resolve().parents[2]
+    script = repo / "scripts" / "import_cron_jobs.py"
+    spec = importlib.util.spec_from_file_location("_import_cron_jobs_titles", script)
+    if spec is None or spec.loader is None:
+        return {}
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    out = {str(s.title): str(s.key) for s in mod._job_specs()}
+    from value_investor.epoch0_weekday_cron import EPOCH0_WEEKDAY_SLOTS
+
+    for key, meta in EPOCH0_WEEKDAY_SLOTS.items():
+        out[str(meta["title"])] = str(key)
+    return out
+
+
+def merge_job_ids_from_cron_list(jobs: list[dict[str, Any]]) -> list[str]:
+    """Persist jobIds discovered from GET /jobs for pending or unmapped spec keys.
+
+    Returns spec keys newly written to ``docs/ops/cron_job_org_job_ids.json``.
+    """
+    if not jobs:
+        return []
+    title_to_key = cron_spec_title_to_key()
+    if not title_to_key:
+        return []
+    if not _JOB_IDS_PATH.is_file():
+        return []
+    data = json.loads(_JOB_IDS_PATH.read_text(encoding="utf-8"))
+    job_ids = {str(k): int(v) for k, v in (data.get("job_ids") or {}).items()}
+    pending = [str(k) for k in (data.get("pending_keys") or ())]
+    pending_set = set(pending)
+    added: list[str] = []
+    for row in jobs:
+        title = str(row.get("title") or "").strip()
+        raw_id = row.get("jobId")
+        if not title or raw_id is None:
+            continue
+        spec_key = title_to_key.get(title)
+        if not spec_key:
+            continue
+        job_id = int(raw_id)
+        if spec_key in job_ids and job_ids[spec_key] == job_id:
+            if spec_key in pending_set:
+                pending_set.discard(spec_key)
+            continue
+        if spec_key in job_ids and job_ids[spec_key] != job_id:
+            logger.warning(
+                "cron-job.org jobId mismatch for %s (%s): committed=%s api=%s — keeping committed",
+                spec_key,
+                title,
+                job_ids[spec_key],
+                job_id,
+            )
+            continue
+        if spec_key not in pending_set and spec_key in job_ids:
+            continue
+        job_ids[spec_key] = job_id
+        pending_set.discard(spec_key)
+        added.append(spec_key)
+    if not added and pending_set == set(pending):
+        return []
+    data["job_ids"] = {k: job_ids[k] for k in sorted(job_ids)}
+    data["pending_keys"] = sorted(pending_set)
+    text = json.dumps(data, indent=2) + "\n"
+    if _JOB_IDS_PATH.read_text(encoding="utf-8") == text:
+        return []
+    _JOB_IDS_PATH.write_text(text, encoding="utf-8")
+    logger.info(
+        "Merged cron-job.org jobIds from GET /jobs: %s",
+        ", ".join(f"{k}={job_ids[k]}" for k in added),
+    )
+    return added

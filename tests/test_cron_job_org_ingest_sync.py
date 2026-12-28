@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from value_investor.cron_job_org_api import (
@@ -9,7 +11,7 @@ from value_investor.cron_job_org_api import (
     CronJobRateLimitedError,
     sync_enabled_for_keys,
 )
-from value_investor.cron_job_org_state import write_import_state
+from value_investor.cron_job_org_state import merge_job_ids_from_cron_list, write_import_state
 
 
 @pytest.fixture(autouse=True)
@@ -60,6 +62,43 @@ def test_sync_enabled_returns_rate_limited_on_list_429(monkeypatch):
     write_import_state({"schema_version": 3, "enabled_applied": {}, "payload_sha256": {}})
     out = sync_enabled_for_keys([("euro-ingest-loop-morning", True)], api_key="k")
     assert out["rate_limited"] is True
+
+
+def test_merge_job_ids_from_list_fills_pending(tmp_path, monkeypatch):
+    job_ids_path = tmp_path / "cron_job_org_job_ids.json"
+    job_ids_path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "pending_keys": ["orchestrator-ladder-weekday", "ingest-loop-afternoon"],
+                "job_ids": {"ingest-loop-morning": 8480669},
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "value_investor.cron_job_org_state._JOB_IDS_PATH",
+        job_ids_path,
+    )
+    monkeypatch.setattr(
+        "value_investor.cron_job_org_state.cron_spec_title_to_key",
+        lambda: {
+            "FTSE orchestrator (weekday ladder)": "orchestrator-ladder-weekday",
+            "FTSE ingest loop (weekday afternoon)": "ingest-loop-afternoon",
+        },
+    )
+    added = merge_job_ids_from_cron_list(
+        [
+            {"title": "FTSE orchestrator (weekday ladder)", "jobId": 9001},
+            {"title": "FTSE ingest loop (weekday afternoon)", "jobId": 9002},
+            {"title": "Unknown cron", "jobId": 1},
+        ]
+    )
+    assert added == ["orchestrator-ladder-weekday", "ingest-loop-afternoon"]
+    data = json.loads(job_ids_path.read_text(encoding="utf-8"))
+    assert data["job_ids"]["orchestrator-ladder-weekday"] == 9001
+    assert data["pending_keys"] == []
 
 
 def test_sync_enabled_returns_rate_limited_on_patch_429(monkeypatch):

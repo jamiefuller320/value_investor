@@ -810,8 +810,12 @@ def _cronjob_request(
 
 
 def _list_jobs(api_key: str) -> list[dict[str, Any]]:
+    from value_investor.cron_job_org_state import merge_job_ids_from_cron_list
+
     payload = _cronjob_request("GET", "/jobs", api_key=api_key)
-    return list(payload.get("jobs") or [])
+    jobs = list(payload.get("jobs") or [])
+    merge_job_ids_from_cron_list(jobs)
+    return jobs
 
 
 def _seed_known_jobs(specs: list[CronJobSpec]) -> dict[str, dict[str, Any]]:

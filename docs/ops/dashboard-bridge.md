@@ -38,7 +38,7 @@ Register / re-import:
 WORKFLOW_DISPATCH_PAT=… CRONJOB_API_KEY=… ./scripts/import_cron_jobs.py --job dashboard-bridge
 ```
 
-Committed jobIds live in `docs/ops/cron_job_org_job_ids.json` (loaded as `KNOWN_JOB_IDS` in `scripts/import_cron_jobs.py`). A single-job re-import PATCHes by id and **skips** `GET /jobs` when every selected key is mapped. If a cron-job.org job is deleted/recreated, update that JSON (harvest ids from GHA logs — never call the live API to discover them).
+Committed jobIds live in `docs/ops/cron_job_org_job_ids.json` (loaded as `KNOWN_JOB_IDS` in `scripts/import_cron_jobs.py`). A single-job re-import PATCHes by id and **skips** `GET /jobs` when every selected key is mapped. When ingest sync or import must call `GET /jobs`, matching titles from the response are merged into that JSON (pending keys first) and committed with the ingest artifact push or import `gha_commit_cron_import_state.sh` step so the next run can skip the list. If a cron-job.org job is deleted/recreated, fix the JSON manually or re-harvest from a successful GET/import log.
 
 ### cron-job.org 429 cool-off
 

@@ -13,6 +13,7 @@ from typing import Any
 from value_investor.cron_job_org_state import (
     enabled_applied_map,
     load_job_id_store,
+    merge_job_ids_from_cron_list,
     record_api_usage,
     record_enabled_applied,
 )
@@ -102,7 +103,9 @@ def cronjob_request(
 
 def list_cron_jobs(api_key: str) -> list[dict[str, Any]]:
     payload = cronjob_request("GET", "/jobs", api_key=api_key)
-    return list(payload.get("jobs") or [])
+    jobs = list(payload.get("jobs") or [])
+    merge_job_ids_from_cron_list(jobs)
+    return jobs
 
 
 def stubs_for_spec_keys(spec_keys: list[str]) -> list[dict[str, Any]] | None:

@@ -137,7 +137,9 @@ jobs:
         env:
           CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
           WORKFLOW_DISPATCH_PAT: ${{ secrets.WORKFLOW_DISPATCH_PAT }}
-          GHA_COMMIT_OWNED: docs/ops/cron_job_import_state.json
+          GHA_COMMIT_OWNED: |-
+            docs/ops/cron_job_import_state.json
+            docs/ops/cron_job_org_job_ids.json
           COMMIT_MESSAGE: "chore: cron import last-applied fingerprints [skip ci]"
         run: |
           set -euo pipefail
