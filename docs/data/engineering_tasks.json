@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-28T20:59:05.344398+00:00",
+  "compiled_at": "2026-12-28T23:08:01.607184+00:00",
   "run_at": null,
-  "task_count": 435,
+  "task_count": 436,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7506,6 +7506,43 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/674",
       "pr_number": 674,
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
+    },
+    {
+      "id": "eng-20261228-12",
+      "area": "ops",
+      "title": "Data self-heal b36fb2c1d63af0ac: t212-catalogue-refresh.yml",
+      "summary": "Data workflow t212-catalogue-refresh.yml failed step unknown. Error: workflow overdue: trading catalogue refresh. no successful run started since the - - : utc slot ( * * ; last success: + : ). check the cron-job.org primary trigger exists and the r",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "t212-catalogue-refresh.yml",
+        "signature": "b36fb2c1d63af0ac",
+        "step": "unknown",
+        "normalized_error": "workflow overdue: trading catalogue refresh. no successful run started since the - - : utc slot ( * * ; last success: + : ). check the cron-job.org primary trigger exists and the r",
+        "run_id": null,
+        "run_url": null,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Prompt or export change is covered by a parser/unit test",
+        "No edits under blocked_paths"
+      ],
+      "allowed_paths": [
+        ".github/workflows/t212-catalogue-refresh.yml",
+        "src/value_investor/catalogue_explorer.py",
+        "tests/test_catalogue_explorer.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261228-10",
@@ -27598,7 +27635,7 @@
   "source_gap_closure_run_id": "igc-20261227-01",
   "source_trial_id": "igc-20261227-01",
   "source_chain_root_id": "igc-20261227-01",
-  "generated_at": "2026-12-28T20:59:05.344398+00:00",
+  "generated_at": "2026-12-28T23:08:01.607184+00:00",
   "data_self_heal_compiled": true,
   "queue_block_notify": {
     "last_fingerprint": "parallel_cap|parallel cap reached — 1 pr_open, 1 agent run(s) (max_parallel=2)",
