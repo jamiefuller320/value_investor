@@ -1,6 +1,6 @@
 # Melexis NV (MELE.BR) — Research memo
 
-_Version 1 · Updated 2026-12-27T07:28:31.171889+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-28T19:23:58.709873+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,7 +8,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.72
-Call63: underperform
-Rationale: FY2025 filings (net profit −34%, margins down) and filing FCF ~€97m vs dividends ~€148m undercut screen dividend/FCF passes; Yahoo TTM FCF (~$129m) and +14.7% earnings growth are not filing-aligned for FY2025.
-RiskTags: cyclical, leverage, customer_concentration, competitive
+Confidence: 0.68
+Call63: inline
+Rationale: FY2025 filings show EUR 97m FCF vs EUR 148m dividends and net profit down 34% YoY despite stable EUR 3.70 DPS; screen dividend/FCF yield passes sit awkwardly versus filing cash cover below 1.0× and higher debt.
+RiskTags: cyclical, leverage, liquidity
