@@ -195,6 +195,10 @@ def test_collect_ops_findings_survives_one_crashing_check(monkeypatch, tmp_path:
         "value_investor.observe_freeze.instrument_frozen",
         lambda *_a, **_k: False,
     )
+    monkeypatch.setattr(
+        "value_investor.ops_finding_lanes._ingest_schedule_bits",
+        lambda *a, **k: (0, 0, []),
+    )
     findings, _queue, _checks = om.collect_ops_findings(
         tasks_path=tmp_path / "tasks.json",
         health_log_path=tmp_path / "health.jsonl",

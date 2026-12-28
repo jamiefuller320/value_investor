@@ -33,6 +33,8 @@ on:
       - ".github/workflows/ops-monitor.yml"
       - ".github/workflows/overnight-auto-review.yml"
       - ".github/workflows/library-cold-dual-write.yml"
+      - "src/value_investor/cron_job_import_specs.py"
+      - ".github/workflows/t212-catalogue-refresh.yml"
   workflow_dispatch:
     inputs:
       disable_legacy_ingest:
@@ -123,6 +125,7 @@ jobs:
             --job overnight-auto-review \
             --job library-cold-dual-write \
             --job library-cold-dual-write-catchup \
+            --job t212-catalogue-refresh \
             "${IMPORT_LEGACY_ARGS[@]}"
           rc=$?
           set -e
