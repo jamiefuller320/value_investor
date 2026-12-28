@@ -11,7 +11,6 @@ from value_investor.memo_model_comparison import (
     _EVIDENCE_RE,
     _digits,
     _file_text,
-    _normalise,
     _resolve,
     parse_appendix,
 )
