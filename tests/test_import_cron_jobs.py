@@ -639,7 +639,8 @@ def test_main_exits_3_on_rate_limited_list(monkeypatch, tmp_path):
         raise mod.CronJobRateLimitedError("GET", "/jobs", detail="")
 
     monkeypatch.setattr(mod, "_list_jobs", boom_list)
-    rc = mod.main(["--job", "orchestrator-sunday"])
+    # Pending import keys have no committed jobId — main must list remote jobs first.
+    rc = mod.main(["--job", "t212-catalogue-refresh"])
     assert rc == mod.EXIT_RATE_LIMITED
 
 
