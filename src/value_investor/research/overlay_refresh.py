@@ -573,9 +573,7 @@ def _gap_fill_ir_allowlist_refetch_counts(payload: dict[str, Any]) -> tuple[int,
         ir = {
             **ir,
             "fetched": int(ir.get("fetched") if "fetched" in ir else body.get("fetched") or 0),
-            "allowlist_count": int(
-                ir.get("allowlist_count") or body.get("allowlist_count") or 0
-            ),
+            "allowlist_count": int(ir.get("allowlist_count") or body.get("allowlist_count") or 0),
         }
     return int(ir.get("fetched") or 0), int(ir.get("allowlist_count") or 0)
 
