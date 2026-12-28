@@ -2374,6 +2374,7 @@ def _finish_judge(
         write_json(
             store / "ratings_template.json", ratings_template(manifest, slugs), compact=False
         )
+        _write_judge_readout(store, manifest, moment)
         if judge_status.get("state") != JUDGE_STATE_DONE:
             judge_status["ready_at"] = moment.isoformat()
         judge_status["state"] = JUDGE_STATE_DONE
@@ -2404,6 +2405,35 @@ def _side(labels: dict[str, str], pick: str | None, challenger: str) -> str:
 
 def _label_of(labels: dict[str, str], model: str) -> str:
     return next(label for label, mid in labels.items() if mid == model)
+
+
+def _write_judge_readout(store: Path, manifest: dict[str, Any], moment: datetime) -> None:
+    """Persist a pre-calibration scorecard once every pair is judged (observe-only)."""
+    results = load_json(store / "results.json")
+    judge_results = load_json(store / "judge_results.json")
+    calibration = load_json(store / "calibration.json")
+    key = load_json(store / "blind_key.json")
+    if not all((results, judge_results, calibration, key)):
+        return
+    ratings: dict[str, Any] = {
+        "comparison_id": manifest.get("comparison_id"),
+        "names": {},
+    }
+    readout = decide(manifest, results, judge_results, calibration, ratings, key)
+    readout["stage"] = "pre_owner_calibration"
+    readout["generated_at"] = moment.isoformat()
+    readout["formal_decision"] = (
+        "decision.json is written only after ratings.json is complete and decide --apply runs."
+    )
+    cal = readout.pop("calibration", None)
+    if isinstance(cal, dict):
+        readout["calibration_preview"] = {
+            "sample": cal.get("sample"),
+            "rated": cal.get("rated"),
+            "agree": cal.get("agree"),
+            "need": cal.get("need"),
+        }
+    write_json(store / "judge_readout.json", readout, compact=False)
 
 
 def decide(
@@ -2667,7 +2697,9 @@ def findings(
 
     Stages: awaiting generation, awaiting judge, ready for owner calibration, stale, decided.
     """
-    out = _findings(Path(repo_root), now or datetime.now(UTC), store_rel or STORE_REL)
+    rel = store_rel or STORE_REL
+    human_task_id = human_task_id_for_store(rel)
+    out = _findings(Path(repo_root), now or datetime.now(UTC), rel, human_task_id=human_task_id)
     if title_prefix:
         for row in out:
             row["title"] = title_prefix + row["title"][:1].lower() + row["title"][1:]
@@ -2685,7 +2717,21 @@ def _frozen_note(judge: dict[str, Any]) -> str:
     )
 
 
-def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, Any]]:
+def human_task_id_for_store(rel: Path) -> str:
+    """Checklist id for owner calibration on this comparison store."""
+    key = rel.as_posix().replace("\\", "/")
+    if key.endswith("memo_model_comparison_shadow"):
+        return "adhoc-memo-shadow-comparison-blind-review"
+    return "adhoc-memo-model-comparison-blind-review"
+
+
+def _findings(
+    repo_root: Path,
+    moment: datetime,
+    rel: Path,
+    *,
+    human_task_id: str | None = None,
+) -> list[dict[str, Any]]:
     store = store_dir(repo_root, rel)
     manifest = load_json(store / "manifest.json")
     if manifest is None:
@@ -2804,7 +2850,7 @@ def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, An
             title,
             f"{done}/{total} calibration names rated; ready {age} days. Read {rel}/review.md, "
             "copy ratings_template.json to ratings.json and fill it (human task "
-            "adhoc-memo-model-comparison-blind-review). Observe-only."
+            f"{human_task_id or human_task_id_for_store(rel)}). Observe-only."
             + _frozen_note(judge)
             + leftover,
         )

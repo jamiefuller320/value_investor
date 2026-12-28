@@ -13536,7 +13536,7 @@
         "hwm",
         "two-lot"
       ],
-      "status": "open",
+      "status": "done",
       "source": "value strategy vs rolling profit-taking",
       "added_at": "2026-10-07T17:28:16+00:00",
       "trigger": {
@@ -13548,7 +13548,9 @@
             "value": 60
           }
         ]
-      }
+      },
+      "updated_at": "2026-12-28T11:01:00+00:00",
+      "status_note": "Shipped observe-only tactical_timing block on two_lot_replay (L569); full runbook docs/ops/two-lot-tactical-timing.md"
     },
     {
       "id": "L578",
@@ -17507,17 +17509,27 @@
       "section": "research",
       "title": "Larger memo model comparison if the 12-name result is inconclusive",
       "summary": "Twelve names can only show a large quality gap. If the pre-declared rule returns inconclusive_keep, rerun the same harness on a fresh rule-v2 manifest (more names, new comparison_id) rather than switching on a thin read.",
-      "revisit_when": "L703 shadow pairs judged and owner calibration complete (status.json past awaiting_judge); work in flight under status now since 2026-11.",
+      "revisit_when": "When the second comparison (L703 shadow pairs, memo-model-comparison-l703-shadow-v1) has its pairs built (status.json state awaiting_judge): run the judge, owner calibration ratings, then decide. First comparison stayed inconclusive_keep.",
       "tags": [
         "memo",
         "model",
         "strategy-book"
       ],
-      "status": "now",
+      "status": "done",
       "source": "memo model comparison PR (cursor/memo-model-comparison-567c, owner decision 2026-11-10)",
       "added_at": "2026-11-10T11:18:39+00:00",
-      "updated_at": "2026-12-28T10:39:49+00:00",
-      "status_note": "Owner 2026-11-29: second comparison judges 24 L703 shadow pairs (real signals, ~$45 judge), thresholds scaled (>=20 complete, challenger >=16, incumbent <=6, calibration 6). Built in PR #1501 (ftse-memo-shadow-comparison); pairs accrue from merge."
+      "updated_at": "2026-12-28T10:59:50+00:00",
+      "status_note": "Shadow-pair comparison (memo-model-comparison-l703-shadow-v1): 24/24 judged, judge_readout committed. Same calibration+decide_shadow gate as first comparison; judge win-count passes scaled bar (>=16) but rubric gain and calibration still open.",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/memo_model_comparison_shadow/status.json",
+            "path": "state",
+            "op": "==",
+            "value": "awaiting_judge"
+          }
+        ]
+      }
     },
     {
       "id": "L703",
@@ -18278,7 +18290,7 @@
         "composer",
         "observe"
       ],
-      "status": "open",
+      "status": "done",
       "source": "https://cursor.com/agents/bc-01a1c5b3-8ce9-71c6-ac2a-63ff57b7044b",
       "added_at": "2026-11-21T09:50:15+00:00",
       "trigger": {
@@ -18291,7 +18303,8 @@
           }
         ]
       },
-      "updated_at": "2026-12-09T04:58:54+00:00"
+      "updated_at": "2026-12-28T10:59:50+00:00",
+      "status_note": "Owner 2026-12-28: L703 shadow judge finished on 24 pairs (judge_readout.json). grok-4.6 preferred 17-2-5 vs composer-2.5; mean rubric gain 0.94 (<1.0 bar). Formal rule-v2 outcome needs owner calibration (6 names) then decide_shadow; composer-2.5 stays until then. N278 sift-then-Grok observe remains gated on that decision."
     },
     {
       "id": "L728",
@@ -19707,6 +19720,41 @@
     },
     {
       "id": "L769",
+      "category": "later",
+      "section": "ops",
+      "title": "Observe card for two-lot tactical_timing readout",
+      "summary": "Surface two_lot_replay.json tactical_timing medians and companions on Observe utilization beside the two-lot retention card; read-only.",
+      "revisit_when": "tactical_timing.status stays ok for 4 weekly ops refreshes",
+      "tags": [
+        "dashboard",
+        "observe",
+        "L569",
+        "two-lot"
+      ],
+      "status": "open",
+      "source": "L569 implementation https://cursor.com/agents/bc-be1cc0aa-d376-5683-a543-766f92989b1c",
+      "added_at": "2026-12-28T11:01:17+00:00"
+    },
+    {
+      "id": "L770",
+      "category": "later",
+      "section": "learning",
+      "title": "Persist trade_plan tactical_limit on buy_tier_level passes",
+      "summary": "L569 dip_limit overlay stays unscored without logged limits on rebalance candidates. Wire compute_trade_plan tactical_limit into buy_tier_level rebalance_log rows.",
+      "revisit_when": "majority of buy_tier_level buy candidates carry trade_plan.tactical_limit",
+      "tags": [
+        "two-lot",
+        "L569",
+        "dip-limit",
+        "trade-plan",
+        "P1"
+      ],
+      "status": "open",
+      "source": "L569 https://cursor.com/agents/bc-be1cc0aa-d376-5683-a543-766f92989b1c",
+      "added_at": "2026-12-28T11:01:28+00:00"
+    },
+    {
+      "id": "L771",
       "category": "later",
       "section": "learning",
       "title": "Idle-cash tracker twin: weekly screen bootstrap readout",
