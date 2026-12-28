@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "generate (missing memos, then judge) | judge (judge only) | decide (after owner calibration ratings) | decide_shadow (shadow-pair comparison, after its ratings) | decide_grok47 (grok-4.7 comparison, after its ratings)"
+        description: "generate (missing memos, then judge) | judge (judge only) | decide (after owner calibration ratings) | decide_shadow (shadow-pair objective decide) | decide_grok47 (grok-4.7 usable-data decide)"
         type: choice
         options:
           - generate
@@ -66,6 +66,7 @@ jobs:
               ftse-memo-model-comparison --repo-root . decide --apply
               ;;
             decide_shadow)
+              ftse-memo-shadow-comparison --repo-root . objective --apply
               ftse-memo-shadow-comparison --repo-root . decide --apply
               ;;
             decide_grok47)
@@ -83,7 +84,7 @@ jobs:
       # Second comparison (owner, 2026-11-29): the same blind judge on L703
       # shadow pairs. Import waits for 24 eligible pairs; the judge then runs
       # under the thresholds declared in its manifest. Decide is run by hand
-      # after the owner's calibration ratings.
+      # after objective_assessment.json (owner calibration replaced 2026-12-28).
       - name: Shadow-pair comparison
         if: ${{ github.event.inputs.action != 'decide' && github.event.inputs.action != 'decide_shadow' && github.event.inputs.action != 'decide_grok47' }}
         env:
@@ -93,6 +94,7 @@ jobs:
           set -euo pipefail
           ftse-memo-shadow-comparison --repo-root . import --if-due
           ftse-memo-shadow-comparison --repo-root . judge --if-due
+          ftse-memo-shadow-comparison --repo-root . objective --if-due --apply
 
       # L701 (owner, 2026-12-01): composer-2.5 against grok-4.7 on the same
       # frozen 12 names and rule v2. Does not touch the grok-4.6 runs above.

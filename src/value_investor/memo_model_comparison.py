@@ -2721,7 +2721,7 @@ def human_task_id_for_store(rel: Path) -> str:
     """Checklist id for owner calibration on this comparison store."""
     key = rel.as_posix().replace("\\", "/")
     if key.endswith("memo_model_comparison_shadow"):
-        return "adhoc-memo-shadow-comparison-blind-review"
+        return ""
     return "adhoc-memo-model-comparison-blind-review"
 
 

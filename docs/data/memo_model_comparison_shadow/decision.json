@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "comparison_id": "memo-model-comparison-l703-shadow-v1",
+  "decision_rule_version": "v2",
+  "decision_rule_variant": "v2-scaled-24-shadow",
+  "decision_thresholds": {
+    "min_complete_pairs": 20,
+    "min_challenger_preferred": 16,
+    "max_incumbent_preferred": 6,
+    "calibration_min_sample": 6
+  },
+  "objective_rule": "objective-data-shadow-v1",
+  "generated_at": "2026-12-28T17:58:47.443345+00:00",
+  "outcome": "inconclusive_keep",
+  "governing": "objective_data",
+  "judge_trusted": true,
+  "human_rating_used": false,
+  "judge_model": "gpt-5.6-luna",
+  "checks": {
+    "complete_pairs": {
+      "value": 24,
+      "need": ">= 20 pairs with both memos and both judge orders",
+      "ok": true
+    },
+    "judge_prefers_challenger": {
+      "value": {
+        "challenger": 17,
+        "incumbent": 2,
+        "tie": 5
+      },
+      "need": "order-consistent judge preference: challenger >= 16 and incumbent <= 6",
+      "ok": true
+    },
+    "judge_rubric_gain": {
+      "value": 0.94,
+      "need": "mean judge challenger minus incumbent total (of 15) >= 1.0",
+      "ok": false
+    },
+    "citations_not_worse": {
+      "value": {
+        "incumbent": 0.962,
+        "challenger": 1.0
+      },
+      "need": "challenger quote resolution rate >= incumbent",
+      "ok": true
+    },
+    "hallucination_not_worse": {
+      "value": {
+        "incumbent": 1,
+        "challenger": 0
+      },
+      "need": "challenger hallucination flags <= incumbent",
+      "ok": true
+    },
+    "book_effect_disagreements": {
+      "value": {
+        "challenger": 0,
+        "incumbent": 0,
+        "tie": 0
+      },
+      "need": "where one verdict blocks entry and the other does not, challenger preferred at least as often",
+      "ok": true
+    },
+    "weekly_cost_fits": {
+      "value": {
+        "per_memo_usd": 1.04,
+        "weekly_high_usd": 36.4
+      },
+      "need": "35 memos a week <= $40 strategy_book_memo_raise",
+      "ok": true
+    },
+    "objective_assessment": {
+      "value": {
+        "pairs_scored": 24,
+        "judged_pairs": 24,
+        "pair_wins": {
+          "incumbent": 5,
+          "challenger": 2,
+          "tie": 17
+        },
+        "mean_claim_accuracy": {
+          "composer-2.5": 0.497,
+          "grok-4.6": 0.5
+        },
+        "hallucination_total": {
+          "composer-2.5": 1,
+          "grok-4.6": 0
+        },
+        "gate_coverage_total": {
+          "composer-2.5": 10,
+          "grok-4.6": 7
+        }
+      },
+      "need": "every judged pair scored PIT on committed data (24/24); replaces owner calibration sample",
+      "ok": true
+    }
+  },
+  "objective_summary": {
+    "pair_wins": {
+      "incumbent": 5,
+      "challenger": 2,
+      "tie": 17
+    },
+    "totals": {
+      "composer-2.5": {
+        "claim_accuracy": 11.9285,
+        "hallucination_count": 1,
+        "gate_coverage_total": 10,
+        "filing_bodies_cited": 87,
+        "fcf_basis": 0,
+        "overlay_binds": 0,
+        "actionable_breaks": 0
+      },
+      "grok-4.6": {
+        "claim_accuracy": 12.0,
+        "hallucination_count": 0,
+        "gate_coverage_total": 7,
+        "filing_bodies_cited": 83,
+        "fcf_basis": 0,
+        "overlay_binds": 0,
+        "actionable_breaks": 0
+      }
+    }
+  },
+  "incumbent": "composer-2.5",
+  "challenger": "grok-4.6",
+  "note": "switch: owner approves, then the memo model change is logged as an operational_switches row on docs/data/strategy_book_registration.json (not a rule change) and the memo runner's model is changed in its own PR. keep / inconclusive_keep: composer-2.5 stays; nothing changes. Owner calibration was replaced by objective_assessment.json.",
+  "observe_only": true,
+  "influences_live": false
+}

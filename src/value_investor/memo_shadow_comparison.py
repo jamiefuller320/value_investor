@@ -49,10 +49,11 @@ THRESHOLDS = {
 JUDGE_CAP_USD = 56.0
 TITLE_PREFIX = "Shadow-pair "
 TITLE_COLLECTING = "Shadow-pair memo comparison collecting pairs"
-# Must match memo_model_comparison.findings title_prefix on this store (tests gate the board).
-TITLE_READY_CALIBRATION = "Shadow-pair memo model comparison ready for owner calibration"
-TITLE_STALE_CALIBRATION = "Shadow-pair memo model comparison owner calibration stale"
-HUMAN_TASK_CALIBRATION_ID = "adhoc-memo-shadow-comparison-blind-review"
+# Objective assessment replaces owner calibration (owner 2026-12-28).
+TITLE_AWAITING_OBJECTIVE = "Shadow-pair memo model comparison awaiting objective assessment"
+TITLE_OBJECTIVE_READY = "Shadow-pair memo model comparison ready for objective decide"
+TITLE_OBJECTIVE_STALE = "Shadow-pair memo model comparison objective decide stale"
+TITLE_OBJECTIVE_DECIDED = "Shadow-pair memo model comparison decided on objective data"
 OPS_DOC = "docs/ops/memo-model-comparison.md#second-comparison-l703-shadow-pairs-owner-2026-11-29"
 
 PAIR_RULE = (
@@ -103,8 +104,8 @@ def declare_manifest(now: datetime) -> dict[str, Any]:
             "owner_decision": (
                 "Judge the L703 shadow pairs instead of a fresh manifest; scale the first "
                 "comparison's thresholds in proportion (at least 20 of 24 complete, "
-                "challenger preferred on at least 16, incumbent on at most 6, calibration "
-                "sample of 6)."
+                "challenger preferred on at least 16, incumbent on at most 6; owner "
+                "calibration was later replaced by objective PIT assessment)."
             ),
             "before_any_results": True,
             "state_at_declaration": "no shadow memo text stored; nothing imported or judged",
@@ -324,9 +325,29 @@ def due_for_judge(repo_root: Path) -> bool:
     return mmc.due_for_judge(Path(repo_root), STORE_REL)
 
 
+def due_for_objective(repo_root: Path) -> bool:
+    """True once the judge is settled and objective_assessment is missing or incomplete."""
+    from value_investor.memo_shadow_objective import run_assessment
+
+    store = store_dir(Path(repo_root))
+    judge = mmc.load_json(store / "judge_status.json")
+    if judge is None or judge.get("state") != mmc.JUDGE_STATE_DONE:
+        return False
+    assessment = mmc.load_json(store / "objective_assessment.json")
+    results = mmc.load_json(store / "results.json") or {}
+    judged = len(results.get("names") or [])
+    if not assessment:
+        return judged > 0
+    return int(assessment.get("pairs_scored") or 0) < judged
+
+
 def findings(repo_root: Path, now: datetime | None = None) -> list[dict[str, Any]]:
     """Read-only lifecycle findings; observe-only and never auto-fixable."""
+    from value_investor.memo_shadow_objective import RULE as OBJECTIVE_RULE
+    from value_investor.memo_shadow_objective import readout_summary
+
     root = Path(repo_root)
+    moment = now or datetime.now(UTC)
     store = store_dir(root)
     manifest = mmc.load_json(store / "manifest.json")
     status = mmc.load_json(store / "status.json") or {}
@@ -353,7 +374,58 @@ def findings(repo_root: Path, now: datetime | None = None) -> list[dict[str, Any
                 f"{THRESHOLDS['max_incumbent_preferred']}. Observe-only. See {OPS_DOC}.",
             )
         ]
-    return mmc.findings(root, now, store_rel=STORE_REL, title_prefix=TITLE_PREFIX)
+    rows = [
+        row
+        for row in mmc.findings(root, moment, store_rel=STORE_REL, title_prefix=TITLE_PREFIX)
+        if "calibration" not in row["title"].lower()
+    ]
+    judge = mmc.load_json(store / "judge_status.json")
+    if judge is None or judge.get("state") != mmc.JUDGE_STATE_DONE:
+        return rows
+    assessment = mmc.load_json(store / "objective_assessment.json")
+    if not assessment:
+        rows.append(
+            mmc._finding(
+                "info",
+                TITLE_AWAITING_OBJECTIVE,
+                f"Judge settled on {judge.get('judged_pairs', 0)} pairs; "
+                f"objective_assessment.json is missing. "
+                f"`ftse-memo-shadow-comparison objective --apply` or "
+                "`gh workflow run memo-model-comparison.yml -f action=decide_shadow` after "
+                f"objective. Rule {OBJECTIVE_RULE}. See {OPS_DOC}."
+            )
+        )
+        return rows
+    decision = mmc.load_json(store / "decision.json") or {}
+    if decision.get("objective_rule") == OBJECTIVE_RULE:
+        failed = [name for name, row in decision["checks"].items() if not row["ok"]]
+        rows.append(
+            mmc._finding(
+                "info",
+                TITLE_OBJECTIVE_DECIDED,
+                f"Outcome {decision.get('outcome')} ({decision.get('incumbent')} vs "
+                f"{decision.get('challenger')}); governed {decision.get('governing')}; "
+                f"failed checks: {', '.join(failed) or 'none'}. "
+                f"{readout_summary(assessment)} Observe-only.",
+            )
+        )
+        return rows
+    age = mmc._age_days(judge.get("ready_at"), moment)
+    severity, title = (
+        ("warn", TITLE_OBJECTIVE_STALE)
+        if age > mmc.REVIEW_STALE_DAYS
+        else ("info", TITLE_OBJECTIVE_READY)
+    )
+    rows.append(
+        mmc._finding(
+            severity,
+            title,
+            f"{readout_summary(assessment)} Ready {age} days. "
+            "`gh workflow run memo-model-comparison.yml -f action=decide_shadow`. "
+            "Human calibration is not used. Observe-only.",
+        )
+    )
+    return rows
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -367,7 +439,16 @@ def main(argv: list[str] | None = None) -> int:
     imp.add_argument("--if-due", action="store_true")
     jud = sub.add_parser("judge", help="Judge imported pairs blind in both orders")
     jud.add_argument("--if-due", action="store_true")
-    dec = sub.add_parser("decide", help="Apply the declared rule after owner calibration")
+    obj = sub.add_parser(
+        "objective",
+        help="Score every pair on committed PIT data (replaces owner calibration)",
+    )
+    obj.add_argument("--apply", action="store_true")
+    obj.add_argument("--if-due", action="store_true")
+    dec = sub.add_parser(
+        "decide",
+        help="Apply rule v2 using objective_assessment.json (no ratings.json)",
+    )
     dec.add_argument("--apply", action="store_true")
     sub.add_parser("status", help="Print the ops findings")
     args = parser.parse_args(argv)
@@ -400,13 +481,28 @@ def main(argv: list[str] | None = None) -> int:
         status = run_judge(root, now=now, api_key=api_key)
         print(mmc.json_dumps({k: status.get(k) for k in ("state", "judged_pairs", "errors")}))
         return 0
+    if args.command == "objective":
+        from value_investor.memo_shadow_objective import run_assessment, write_assessment
+
+        if args.if_due and not due_for_objective(root):
+            print("Nothing due: judge unsettled or objective assessment current.")
+            return 0
+        if args.apply:
+            payload = write_assessment(root, store, now=now)
+        else:
+            payload = run_assessment(root, store, now=now)
+        print(mmc.json_dumps({k: payload.get(k) for k in ("pairs_scored", "pair_wins", "totals")}))
+        return 0
     if args.command == "decide":
-        done, total = mmc.ratings_progress(mmc.load_json(store / "ratings.json"))
-        if not total or done < total:
-            print(f"Calibration ratings incomplete: {done}/{total}")
+        from value_investor.memo_shadow_objective import decide_store, write_assessment
+
+        if not mmc.load_json(store / "objective_assessment.json"):
+            write_assessment(root, store, now=now)
+        try:
+            verdict = decide_store(root, store, now=now)
+        except FileNotFoundError as exc:
+            print(str(exc))
             return 1
-        verdict = mmc.decide_from_store(store)
-        verdict["generated_at"] = now.isoformat()
         if args.apply:
             write_json(store / "decision.json", verdict, compact=False)
         print(mmc.json_dumps(verdict))
@@ -421,7 +517,11 @@ if __name__ == "__main__":
 
 __all__ = [
     "COMPARISON_ID",
-    "HUMAN_TASK_CALIBRATION_ID",
+    "TITLE_AWAITING_OBJECTIVE",
+    "TITLE_OBJECTIVE_DECIDED",
+    "TITLE_OBJECTIVE_READY",
+    "TITLE_OBJECTIVE_STALE",
+    "due_for_objective",
     "MODELS",
     "PAIR_RULE",
     "STORE_REL",
