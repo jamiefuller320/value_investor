@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-27T07:40:38.729441+00:00
+Track: `buy_tier_level` · updated 2026-12-28T00:48:49.863589+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **5** / 28 (18% count, 17% NAV)
+- Losers: **5** / 27 (19% count, 18% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -157,13 +157,6 @@ Track: `buy_tier_level` · updated 2026-12-27T07:40:38.729441+00:00
 - conviction 31% below intact floor
 - still buy
 - research accumulate
-
-### TUA.AX — weakening / watch_review (+11.9%)
-- left buy tier (hold)
-- research verdict caution
-- conviction 16% below intact floor
-- cheapness family still passes
-- data_quality 0.95
 
 ### BWP.AX — intact / hold_tolerate (+12.3%)
 - still buy
