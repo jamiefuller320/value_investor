@@ -2697,7 +2697,9 @@ def findings(
 
     Stages: awaiting generation, awaiting judge, ready for owner calibration, stale, decided.
     """
-    out = _findings(Path(repo_root), now or datetime.now(UTC), store_rel or STORE_REL)
+    rel = store_rel or STORE_REL
+    human_task_id = human_task_id_for_store(rel)
+    out = _findings(Path(repo_root), now or datetime.now(UTC), rel, human_task_id=human_task_id)
     if title_prefix:
         for row in out:
             row["title"] = title_prefix + row["title"][:1].lower() + row["title"][1:]
@@ -2715,7 +2717,21 @@ def _frozen_note(judge: dict[str, Any]) -> str:
     )
 
 
-def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, Any]]:
+def human_task_id_for_store(rel: Path) -> str:
+    """Checklist id for owner calibration on this comparison store."""
+    key = rel.as_posix().replace("\\", "/")
+    if key.endswith("memo_model_comparison_shadow"):
+        return "adhoc-memo-shadow-comparison-blind-review"
+    return "adhoc-memo-model-comparison-blind-review"
+
+
+def _findings(
+    repo_root: Path,
+    moment: datetime,
+    rel: Path,
+    *,
+    human_task_id: str | None = None,
+) -> list[dict[str, Any]]:
     store = store_dir(repo_root, rel)
     manifest = load_json(store / "manifest.json")
     if manifest is None:
@@ -2834,7 +2850,7 @@ def _findings(repo_root: Path, moment: datetime, rel: Path) -> list[dict[str, An
             title,
             f"{done}/{total} calibration names rated; ready {age} days. Read {rel}/review.md, "
             "copy ratings_template.json to ratings.json and fill it (human task "
-            "adhoc-memo-model-comparison-blind-review). Observe-only."
+            f"{human_task_id or human_task_id_for_store(rel)}). Observe-only."
             + _frozen_note(judge)
             + leftover,
         )

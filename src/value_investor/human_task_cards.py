@@ -24,6 +24,11 @@ from value_investor.human_task_acks import (
     record_human_task_ack,
 )
 from value_investor.human_tasks_checklist import doc_url_for_task, load_human_tasks_checklist
+from value_investor.memo_shadow_comparison import (
+    HUMAN_TASK_CALIBRATION_ID,
+    TITLE_READY_CALIBRATION,
+    TITLE_STALE_CALIBRATION,
+)
 from value_investor.ingest_post_run_review import AUTHORISATION_TITLE
 from value_investor.project_traffic import STALE_OPEN_PR_FINDING_TITLE
 from value_investor.storage import read_json, write_json
@@ -56,6 +61,7 @@ FINDING_GATED_TASK_TITLES: dict[str, tuple[str, ...]] = {
     "adhoc-stale-open-pr-rebase": (STALE_OPEN_PR_FINDING_TITLE,),
     "weekday-ingest-post-run-authorise": (AUTHORISATION_TITLE,),
     "adhoc-strategy-version-review-generated-pack": (FINDING_DUE_TITLE,),
+    HUMAN_TASK_CALIBRATION_ID: (TITLE_READY_CALIBRATION, TITLE_STALE_CALIBRATION),
 }
 STEP_5_5_DECISION_TASK_ID = "adhoc-strategy-book-step-5-5-decision"
 

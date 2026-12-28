@@ -37,6 +37,14 @@ GATED_TITLE_CANONICAL: dict[str, tuple[str, str]] = {
 }
 
 
+def test_shadow_memo_calibration_gate_matches_emitter_titles():
+    mod = importlib.import_module("value_investor.memo_shadow_comparison")
+    assert FINDING_GATED_TASK_TITLES[mod.HUMAN_TASK_CALIBRATION_ID] == (
+        mod.TITLE_READY_CALIBRATION,
+        mod.TITLE_STALE_CALIBRATION,
+    )
+
+
 @pytest.mark.parametrize("task_id", sorted(GATED_TITLE_CANONICAL))
 def test_finding_gated_titles_match_emitter_constants(task_id: str):
     mod_name, attr = GATED_TITLE_CANONICAL[task_id]
