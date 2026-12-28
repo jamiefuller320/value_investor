@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 71 · Updated 2026-12-28T18:35:02.500746+00:00 · Mode: structured_verdict_update_
+_Version 72 · Updated 2026-12-28T22:15:53.572844+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: On-file ~$9.09bn FCF and unchanged screen metrics still confirm the buy case; holiday news is valuation and AI noise without new issuer disclosures.
+Rationale: On-file ~$9.09bn FCF and unchanged screen metrics still confirm the buy case; the lone rebound headline is price colour, not new issuer disclosures.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -355,4 +355,9 @@ No material change to filing-backed fundamentals or the buy screen.
 ### 2026-12-28T18:35:02.500746+00:00
 Since the 25 Dec verdict, readable flow is a GuruFocus holding-history stub, a hedge-fund “cheap stocks” list, an Alibaba–versus–Booking revenue-comparison piece, and Naval Ravikant AI/KAYAK commentary; the rest are options stubs with no new fundamentals.
 EDGAR re-fetch at 18:34 UTC on 28 Dec shows 23 filings, all with bodies (the Nov euro-note 8-K exhibit is newly extracted); filing count is unchanged.
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-28T22:15:53.572844+00:00
+Since the 18:35 UTC verdict, one Yahoo piece cites a ~29% one-year decline (including dividends) and a rebound setup near ~$153; the summary adds no fundamentals.  
+EDGAR re-fetch at 22:15 UTC still shows 23 filings, all with bodies; no new extracts.  
 Filing-backed fundamentals and the buy screen are unchanged.

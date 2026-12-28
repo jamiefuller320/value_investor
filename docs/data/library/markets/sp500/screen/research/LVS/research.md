@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 44 · Updated 2026-12-28T18:58:34.103536+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-28T22:40:52.588804+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: outperform
-Rationale: No new filings since 25 Dec; headlines are China macro and fund-flow commentary only; strong_buy and ~$2.4bn TTM FCF unchanged—Q3 10-Q themes still support accumulate, not full strong_buy.
+Rationale: Evening batch: Kalkine cites QSST A Trust stake headline only; strong_buy and ~$2.4bn TTM FCF unchanged—Q3 10-Q themes still support accumulate, not full strong_buy.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -221,3 +221,8 @@ No material change to July filing-backed hold, capex or leverage since the 03:01
 28 Dec batch: Yahoo groups LVS with China-exposed names amid macro stress; GuruFocus posts Poplar Forest Cornerstone fund holding history—neither is in supplied filings.  
 Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
 No material change to filing-backed hold, capex or leverage since the 25 Dec refresh.
+
+### 2026-12-28T22:40:52.588804+00:00
+28 Dec evening batch: Kalkine cites QSST A Trust initial ownership of ~63.2m shares—not corroborated in supplied SEC filing extracts.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change to filing-backed hold, capex or leverage since the 18:58 UTC refresh.

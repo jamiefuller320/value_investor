@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 1 · Updated 2026-12-28T19:37:11.166877+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-28T21:39:57.903024+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,5 +10,12 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.56
 Call63: inline
-Rationale: ESEF FY25 extracts corroborate activity (e.g. Dornan deal, pension funding gaps) but omit headline P&L/FCF; screen ~€1.3bn filing-aligned FCF and flat Yahoo TTM FCF sit below ~€2.3bn Yahoo FY25 FCF, while ~15% FY EPS growth lags the scre...
+Rationale: FY25 vendor FCF ~€2.3bn fits the screen, but near-zero TTM FCF, large normalised-vs-reported earnings gaps, pensions and leverage leave research neutral versus the buy signal.
 RiskTags: cyclical, pension, leverage, accounting, governance
+
+## Weekly updates
+
+### 2026-12-28T21:39:57.903024+00:00
+Sources refreshed on 28 Dec; the news batch since the earlier same-day verdict is empty.
+Vendor data now includes nine‑month 2026 revenue and EPS; TTM free cash flow remains near zero on lumpy quarterly working-capital swings.
+ESEF FY25 content (Dornan, pension funding) is unchanged; the structured annual “year in numbers” extract is still empty.

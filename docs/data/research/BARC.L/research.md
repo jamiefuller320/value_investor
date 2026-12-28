@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 36 · Updated 2026-12-28T18:31:38.082206+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-28T22:09:28.031961+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: On-file buy screen and FY2025/H126 metrics confirm the case; regulatory, leverage and litigation risks remain unresolved with no new issuer accounts in this batch.
+Rationale: The buy screen and on-file FY2025/H126 metrics confirm the case; buyback completion supports payout discipline, but regulatory, leverage and litigation risks remain unresolved.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -189,3 +189,8 @@ Regulatory, leverage and litigation concerns are still unresolved; reported Inve
 Since 25 Dec, headlines are third-party undervaluation commentary on the UK equities deal and Barclays sell-side notes on Anthropic—not new issuer accounts.
 The buy screen (20 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics in sources are unchanged.
 Regulatory, leverage and litigation concerns remain unresolved; reported Investec deal capital impact is not in issuer accounts in this batch.
+
+### 2026-12-28T22:09:28.031961+00:00
+Since the afternoon refresh, sources add a 23 Dec RNS on completion of a buyback programme (transaction detail on file) and repopulated filing bodies—no new annual or interim accounts.  
+The news batch adds only a Barclays sell-side note on Anthropic revenue growth—not issuer capital or results news.  
+The buy screen remains buy (20 weeks stable; cheapness, dividend, risk) and FY2025/H126 filing metrics are unchanged.

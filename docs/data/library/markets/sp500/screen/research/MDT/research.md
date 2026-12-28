@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 28 · Updated 2026-12-28T19:00:08.755339+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-28T22:42:02.405233+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: 28 Dec batch adds sector sentiment, dividend listicles and spin commentary only; no SEC filings since 2 Dec Q2 10-Q—filed evidence confirms but does not strengthen the strong buy screen.
+Rationale: Evening batch is tangential macro healthcare only; no filings since 2 Dec Q2 10-Q—filed evidence still confirms but does not strengthen the strong buy screen.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -148,4 +148,9 @@ Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separatio
 ### 2026-12-28T19:00:08.755339+00:00
 No material change since the 25 Dec 19:18 UTC refresh.  
 The 28 Dec batch adds Citi medtech sector sentiment, dividend listicles, MiniMed spin commentary and ex-CEO macro interviews only; no new SEC disclosures.  
+Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.
+
+### 2026-12-28T22:42:02.405233+00:00
+No material change since the 28 Dec 19:00 UTC refresh.  
+The 22:41 UTC batch adds only a tangential Yahoo piece on employer healthcare-benefit cuts; no new SEC disclosures.  
 Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.

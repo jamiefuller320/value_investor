@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 71 · Updated 2026-12-28T18:50:41.510447+00:00 · Mode: structured_verdict_update_
+_Version 72 · Updated 2026-12-28T22:31:51.211093+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: No disclosures after the 7 Dec EVP 8-K; the 28 Dec news pull is IT-ticker noise only—research remains neutral on the strong buy relative to filed Q3.
+Rationale: 22:31 UTC filings add nothing after the 7 Dec EVP 8-K; the evening news pull is IT-ticker noise only—research stays neutral on the strong buy versus filed Q3.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -353,4 +353,9 @@ No material change to filed Q3 economics, guidance, or prior risk themes.
 ### 2026-12-28T18:50:41.510447+00:00
 Filings refreshed at 18:50 UTC on 28 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 28 Dec news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Dell, Micron, Costco, and similar).  
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2026-12-28T22:31:51.211093+00:00
+Filings refreshed at 22:31 UTC on 28 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 22:31 news batch has no Gartner-specific items—only generic “IT” ticker noise (Meta, MicroStrategy, Broadcom, Rigetti).  
 No material change to filed Q3 economics, guidance, or prior risk themes.

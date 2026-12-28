@@ -1,6 +1,6 @@
 # Currys plc (CURY.L) — Research memo
 
-_Version 39 · Updated 2026-12-28T18:41:50.580070+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-28T22:24:29.837746+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.77
 Call63: outperform
-Rationale: Filing-backed H1 profit, cash and unchanged FY outlook support the screen, but moderated post-Oct sales and the update-day sell-off keep research at accumulate versus strong buy.
+Rationale: H1 profit, net cash and unchanged FY guidance support the screen; moderated post-Oct sales and the update-day sell-off still leave research below a full strong-buy overlay.
 RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, other
 
 ## Weekly updates
@@ -203,4 +203,9 @@ No material change to filing-backed fundamentals since the 17 Dec unaudited “H
 ### 2026-12-28T18:41:50.580070+00:00
 Strong buy screen holds (23rd week; trend stable); filings index refreshed 28 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
 News batch since the 25 Dec refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-28T22:24:29.837746+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 28 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 18:41 UTC refresh is empty.  
 No material change to filing-backed fundamentals since the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
