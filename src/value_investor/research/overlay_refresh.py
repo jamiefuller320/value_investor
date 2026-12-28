@@ -838,6 +838,57 @@ def maybe_refresh_strategy_book_regime_wait_shadow(
     }
 
 
+def maybe_refresh_strategy_book_slot_ranking_bench(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Backfill ``strategy_book_slot_ranking_bench.json`` when forward workflow skipped it.
+
+    Finding family ``2b91556412762f79`` (slot-ranking bench missing): ingest-improvement
+    already calls ``refresh_dashboard_bundle`` after gap-closure. Derives the instrument
+    store from the committed observe walk only; does not change live signals or paper-fund
+    behaviour.
+    """
+    from value_investor.strategy_book_forward import latest_forward_slot
+    from value_investor.strategy_book_slot_ranking_bench import load_store, refresh_store
+
+    root = Path(repo_root) if repo_root is not None else Path.cwd()
+    moment = now or datetime.now(UTC)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=UTC)
+
+    store, unreadable = load_store(root)
+    slot = latest_forward_slot(moment)
+    stamp = _parse_store_timestamp((store or {}).get("generated_at"))
+    refresh_error = str((store or {}).get("refresh_error") or "").strip()
+    if store and unreadable is None and not refresh_error and stamp is not None and stamp >= slot:
+        return {
+            "refreshed": False,
+            "skipped": True,
+            "generated_at": store.get("generated_at"),
+            "slot": slot.isoformat(),
+        }
+
+    try:
+        summary = refresh_store(repo_root=root, apply=True, generated_at=moment)
+    except Exception as exc:  # noqa: BLE001 — overlay refresh must still succeed
+        logger.warning("Slot-ranking bench backfill failed for %s: %s", root, exc)
+        return {"refreshed": False, "error": str(exc)}
+    if summary.get("error"):
+        logger.warning(
+            "Slot-ranking bench backfill incomplete for %s: %s",
+            root,
+            summary["error"],
+        )
+        return {"refreshed": False, "error": str(summary["error"])}
+    return {
+        "refreshed": bool(summary.get("wrote")),
+        "kept_entries": summary.get("kept_entries"),
+        "primary_entries": summary.get("primary_entries"),
+    }
+
+
 def refresh_dashboard_bundle(
     bundle_path: Path,
     *,
@@ -900,6 +951,7 @@ def refresh_dashboard_bundle(
     repo_root = _repo_root_from_dashboard_bundle(bundle_path)
     if repo_root is not None:
         maybe_refresh_strategy_book_regime_wait_shadow(repo_root=repo_root)
+        maybe_refresh_strategy_book_slot_ranking_bench(repo_root=repo_root)
     return len(documents)
 
 

@@ -1234,6 +1234,62 @@ def test_maybe_refresh_strategy_book_regime_wait_shadow_skips_when_fresh(
     mock_run.assert_not_called()  # type: ignore[attr-defined]
 
 
+@patch("value_investor.strategy_book_slot_ranking_bench.refresh_store")
+def test_maybe_refresh_strategy_book_slot_ranking_bench_when_missing(
+    mock_refresh: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261228-03 / 2b91556412762f79: backfill missing slot-ranking bench store."""
+    from value_investor.research.overlay_refresh import (
+        maybe_refresh_strategy_book_slot_ranking_bench,
+    )
+
+    (tmp_path / "docs" / "data").mkdir(parents=True)
+    (tmp_path / "docs" / "data" / "strategy_book_registration.json").write_text(
+        "{}", encoding="utf-8"
+    )
+    mock_refresh.return_value = {  # type: ignore[attr-defined]
+        "ok": True,
+        "wrote": True,
+        "kept_entries": 10,
+        "primary_entries": 12,
+    }
+    slot = datetime(2026, 12, 28, 21, 30, tzinfo=UTC)
+    out = maybe_refresh_strategy_book_slot_ranking_bench(repo_root=tmp_path, now=slot)
+    assert out["refreshed"] is True
+    mock_refresh.assert_called_once()  # type: ignore[attr-defined]
+    assert mock_refresh.call_args.kwargs["apply"] is True  # type: ignore[attr-defined]
+
+
+@patch("value_investor.strategy_book_slot_ranking_bench.refresh_store")
+def test_maybe_refresh_strategy_book_slot_ranking_bench_skips_when_fresh(
+    mock_refresh: object,
+    tmp_path: Path,
+) -> None:
+    from value_investor.research.overlay_refresh import (
+        maybe_refresh_strategy_book_slot_ranking_bench,
+    )
+    from value_investor.strategy_book_signals import repo_paths
+
+    paths = repo_paths(tmp_path)
+    paths.data.mkdir(parents=True, exist_ok=True)
+    paths.registration.write_text("{}", encoding="utf-8")
+    slot = datetime(2026, 12, 28, 21, 30, tzinfo=UTC)
+    write_json(
+        paths.data / "strategy_book_slot_ranking_bench.json",
+        {
+            "generated_at": slot.isoformat(),
+            "kept_entries": 10,
+            "primary_entries": 12,
+            "bench_promotion": {},
+        },
+        compact=True,
+    )
+    out = maybe_refresh_strategy_book_slot_ranking_bench(repo_root=tmp_path, now=slot)
+    assert out.get("skipped") is True
+    mock_refresh.assert_not_called()  # type: ignore[attr-defined]
+
+
 def test_gap_fill_library_cold_hydrate_materializes_cold_only_bodies(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
