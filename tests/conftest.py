@@ -260,6 +260,25 @@ def _no_ambient_companies_house_key(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _block_live_cron_job_org_http(monkeypatch):
+    """Fail closed if any test reaches cron-job.org without explicit urlopen patching."""
+    import urllib.request
+
+    real_urlopen = urllib.request.urlopen
+
+    def guarded_urlopen(request, *args, **kwargs):
+        url = getattr(request, "full_url", None) or getattr(request, "url", None) or str(request)
+        if "api.cron-job.org" in str(url):
+            raise AssertionError(
+                "Live cron-job.org HTTP is blocked in tests. "
+                "Patch urllib.request.urlopen or the caller's _cronjob_request / list_jobs."
+            )
+        return real_urlopen(request, *args, **kwargs)
+
+    monkeypatch.setattr(urllib.request, "urlopen", guarded_urlopen)
+
+
+@pytest.fixture(autouse=True)
 def _isolated_cron_job_org_committed_state(monkeypatch, tmp_path_factory):
     """Keep cron-job.org committed state files off repo docs/ops during tests."""
     from value_investor import cron_job_org_state as cron_state
