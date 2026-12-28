@@ -259,11 +259,7 @@ def _actionable_breaks(raw: str) -> int:
             r"\d", line
         ):
             lines.append(line)
-    return sum(
-        1
-        for line in lines
-        if re.search(r"\d", line) and _ACTION_TOPIC_RE.search(line)
-    )
+    return sum(1 for line in lines if re.search(r"\d", line) and _ACTION_TOPIC_RE.search(line))
 
 
 def _pair_points(incumbent: dict[str, Any], challenger: dict[str, Any]) -> tuple[float, float]:
@@ -418,7 +414,9 @@ def _mean_accuracy(totals_row: dict[str, Any]) -> float | None:
     return round(float(totals_row.get("claim_accuracy_sum") or 0) / n, 4)
 
 
-def write_assessment(repo_root: Path, store: Path, *, now: datetime | None = None) -> dict[str, Any]:
+def write_assessment(
+    repo_root: Path, store: Path, *, now: datetime | None = None
+) -> dict[str, Any]:
     payload = run_assessment(repo_root, store, now=now)
     write_json(store / "objective_assessment.json", payload, compact=False)
     return payload
@@ -568,7 +566,9 @@ def decide_store(
         },
         "blind_judge_reference": {
             "pair_preferences": judge_prefs,
-            "mean_rubric_gain": round(sum(judge_gains) / len(judge_gains), 2) if judge_gains else None,
+            "mean_rubric_gain": round(sum(judge_gains) / len(judge_gains), 2)
+            if judge_gains
+            else None,
             "note": "Reference only; not used for decide_shadow outcome.",
         },
         "incumbent": incumbent,

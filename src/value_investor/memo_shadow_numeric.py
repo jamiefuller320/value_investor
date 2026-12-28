@@ -98,7 +98,13 @@ def extract_numeric_claims(raw: str) -> list[dict[str, Any]]:
         if not _FINANCIAL_CTX.search(window):
             continue
         for m in _BOLD_NUM.finditer(line):
-            add(m.group("value"), path=None, context=window, source="prose", metric=_metric_hint(window))
+            add(
+                m.group("value"),
+                path=None,
+                context=window,
+                source="prose",
+                metric=_metric_hint(window),
+            )
         for m in _INLINE_NUM.finditer(line):
             add(
                 m.group("value") + (m.group("scale") or ""),

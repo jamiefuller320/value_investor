@@ -391,7 +391,7 @@ def findings(repo_root: Path, now: datetime | None = None) -> list[dict[str, Any
                 f"objective_assessment.json is missing. "
                 f"`ftse-memo-shadow-comparison objective --apply` or "
                 "`gh workflow run memo-model-comparison.yml -f action=decide_shadow` after "
-                f"objective. Rule {OBJECTIVE_RULE}. See {OPS_DOC}."
+                f"objective. Rule {OBJECTIVE_RULE}. See {OPS_DOC}.",
             )
         )
         return rows
