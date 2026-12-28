@@ -2,12 +2,20 @@
 
 from __future__ import annotations
 
+import pytest
+
 from value_investor.cron_job_org_api import (
     CronApiCallCounter,
     CronJobRateLimitedError,
     sync_enabled_for_keys,
 )
 from value_investor.cron_job_org_state import write_import_state
+
+
+@pytest.fixture(autouse=True)
+def _cron_import_state_tmp(tmp_path, monkeypatch):
+    path = tmp_path / "cron_job_import_state.json"
+    monkeypatch.setattr("value_investor.cron_job_org_state._STATE_PATH", path)
 
 
 def test_sync_enabled_skips_get_when_all_keys_mapped(monkeypatch):
