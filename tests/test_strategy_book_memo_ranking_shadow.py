@@ -25,6 +25,7 @@ from value_investor.strategy_book_memo_ranking_shadow import (
     TITLE_GAPS,
     TITLE_MEMO_PASS_CUT_SHORT,
     TITLE_MISSING,
+    TITLE_READOUT,
     TITLE_REFRESHED,
     TITLE_STALE,
     TITLE_UNREADABLE,
@@ -33,6 +34,7 @@ from value_investor.strategy_book_memo_ranking_shadow import (
     compare_outcomes,
     estimate_cost,
     findings_from_store,
+    load_facts,
     plan_observe_memos,
     rank_input_gaps,
     read_rule_text,
@@ -108,6 +110,39 @@ def test_complete_evidence_scores_and_fail_closes_live_influence() -> None:
     assert card["observe_only"] is True
     assert card["live_influence_authorized"] is False
     assert card["stake_units"] == 100
+
+
+def test_load_facts_joins_adjusted_signal_for_overlay(tmp_path: Path, monkeypatch) -> None:
+    ticker = "TST.L"
+    research_dir = tmp_path / "docs" / "data" / "research" / ticker
+    research_dir.mkdir(parents=True)
+    (research_dir / "research.json").write_text(
+        json.dumps(
+            {
+                "ticker": ticker,
+                "signal": "strong_buy",
+                "research_verdict": "caution",
+                "updated_at": "2026-11-15T12:00:00+00:00",
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "value_investor.strategy_book_memo_ranking_shadow._screen_row_as_of",
+        lambda *_args, **_kwargs: {},
+    )
+    candidate = {
+        "market": "ftse350",
+        "ticker": ticker,
+        "session": "2026-11-16",
+        "role": "primary",
+        "disposition": "filled",
+    }
+    facts = load_facts(tmp_path, candidate, None)
+    assert facts.adjusted_signal == "buy"
+    assert facts.memo_at
+    card = score_candidate(candidate, facts)
+    assert "overlay_bound" not in card["gaps"]
 
 
 def test_missing_or_stale_inputs_do_not_score() -> None:
@@ -205,6 +240,38 @@ def test_candidates_cover_fills_slot_skips_and_other_markets() -> None:
     markets = {row["market"] for row in rows if row["disposition"] == "filled"}
     signal_only = {row["market"] for row in rows} - markets
     assert "aim" in signal_only and "asx200" in signal_only
+
+
+def test_input_gaps_count_no_score_reasons_and_dispositions() -> None:
+    cards = [
+        {"gaps": ["overlay_bound"], "no_score_reason": "missing_evidence", "disposition": "filled"},
+        {"gaps": [], "no_score_reason": "", "score": 2.0, "disposition": "filled"},
+        {
+            "gaps": ["key_filing_bodies"],
+            "no_score_reason": "missing_evidence",
+            "disposition": "gate_rejected",
+        },
+    ]
+    ranked = rank_input_gaps(cards)
+    assert ranked["scored"] == 1
+    assert ranked["no_score"] == 2
+    assert ranked["no_score_by_reason"]["missing_evidence"] == 2
+    assert ranked["by_disposition"]["filled"]["scored"] == 1
+    binds = {(row["source"], row["kind"]): row["count"] for row in ranked["bind_gap_counts"]}
+    assert binds[("overlay_bound", "missing")] == 1
+    assert binds[("key_filing_bodies", "missing")] == 1
+
+
+def test_rank_vs_fair_cost_reports_rho_without_claim_before_gate() -> None:
+    cards = _closed_pool()[:6]
+    readout = compare_outcomes(cards, rule_text=read_rule_text(ROOT))
+    block = readout["rank_vs_fair_cost"]
+    assert block["n_scored_closed"] == 6
+    assert block["spearman_rho"] is not None
+    assert block["counts_as_evidence"] is False
+    assert block["claim_allowed"] is False
+    assert readout["status"] == "awaiting_closed_outcomes"
+    assert readout["comparison"] is None
 
 
 def test_input_gaps_rank_the_cite_that_unlocks_the_most() -> None:
@@ -461,7 +528,7 @@ def test_ops_monitor_is_observe_only(tmp_path: Path) -> None:
     }
     rows = findings_from_store(fresh, now=datetime(2026, 11, 16, 22, tzinfo=UTC))
     titles = [row["title"] for row in rows]
-    assert titles == [TITLE_REFRESHED, TITLE_COST, TITLE_GAPS]
+    assert titles == [TITLE_REFRESHED, TITLE_COST, TITLE_GAPS, TITLE_READOUT]
     assert all(row["auto_fixable"] is False for row in rows)
     assert all(row["severity"] == "info" for row in rows)
     assert "does not turn on live capital" in rows[1]["summary"]

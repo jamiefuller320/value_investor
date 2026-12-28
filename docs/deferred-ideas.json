@@ -17233,7 +17233,7 @@
       "section": "research",
       "title": "Strategy book: memo-led ranking of same-day buy candidates (shadow first)",
       "summary": "Price-only tests show the entry earns about market drift (matched excess ~0). Signal-day memos and meta-analysis (business quality, thesis, catalysts) could rank candidates when slots are scarce. Start as an observe-only shadow ranking scored on forward matched excess, with structured evidence per the LLM live-path rule; a filter or ranking challenger only via a version review.",
-      "revisit_when": "Forward book has 48 counted mature episodes with signal-day memo verdicts (thickness gate)",
+      "revisit_when": "Memo-ranking shadow has scored candidates and readout pool meets 48 closed / 12 per half (l694-memo-ranking-readout-v1); ops-monitor trigger on strategy_book_memo_ranking_shadow.json",
       "tags": [
         "strategy-version-review",
         "strategy-book",
@@ -17243,7 +17243,37 @@
       ],
       "status": "open",
       "source": "Owner question 2026-11-10 after exit lab",
-      "added_at": "2026-11-10T01:10:04+00:00"
+      "added_at": "2026-11-10T01:10:04+00:00",
+      "updated_at": "2026-12-27T21:53:18+00:00",
+      "status_note": "Readout path shipped (observe card, ops finding, explicit gaps) but 0/301 scored \u2014 instrumentation only until P1 binds clear and 48 closed scored offered meet l694-memo-ranking-readout-v1 gate.",
+      "trigger": {
+        "all": [
+          {
+            "file": "docs/data/strategy_book_memo_ranking_shadow.json",
+            "path": "counts.scored",
+            "op": ">=",
+            "value": 1
+          },
+          {
+            "file": "docs/data/strategy_book_memo_ranking_shadow.json",
+            "path": "readout.closed_in_window",
+            "op": ">=",
+            "value": 48
+          },
+          {
+            "file": "docs/data/strategy_book_memo_ranking_shadow.json",
+            "path": "readout.half_a_closed",
+            "op": ">=",
+            "value": 12
+          },
+          {
+            "file": "docs/data/strategy_book_memo_ranking_shadow.json",
+            "path": "readout.half_b_closed",
+            "op": ">=",
+            "value": 12
+          }
+        ]
+      }
     },
     {
       "id": "L695",
