@@ -32,6 +32,7 @@ LIBRARY_INGEST_ARTIFACT_PATHS=(
   docs/data/ingest_deviations.json
   docs/data/market_status.json
   docs/data/agent_usage
+  docs/ops/cron_job_import_state.json
 )
 
 USAGE_DIR="docs/data/agent_usage"

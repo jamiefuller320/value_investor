@@ -1323,29 +1323,64 @@ def check_cron_job_org_import_job_id_gaps(
     *,
     job_ids_path: Path | None = None,
 ) -> list[OpsFinding]:
-    """Warn when committed cron jobIds are incomplete (import may need GET /jobs)."""
-    path = Path(
-        job_ids_path or (Path(__file__).resolve().parents[2] / "docs/ops/cron_job_org_job_ids.json")
-    )
+    """Warn on incomplete jobId map and report committed daily cron-job.org API usage."""
+    from value_investor.cron_job_org_state import daily_api_usage
+
+    repo_root = Path(__file__).resolve().parents[2]
+    path = Path(job_ids_path or repo_root / "docs/ops/cron_job_org_job_ids.json")
+    usage_day, usage_count = daily_api_usage()
+    today = datetime.now(UTC).date().isoformat()
+    usage_note = ""
+    if usage_day == today and usage_count > 0:
+        usage_note = f" Committed API usage today (UTC): {usage_count}/100."
+    elif usage_day and usage_count > 0:
+        usage_note = f" Last recorded API usage: {usage_count} on {usage_day} (UTC)."
+
     if not path.is_file():
-        return []
+        if not usage_note:
+            return []
+        return [
+            OpsFinding(
+                severity="info",
+                category="workflows",
+                title="cron-job.org API usage",
+                summary=usage_note.strip(),
+                auto_fixable=False,
+            )
+        ]
     data = json.loads(path.read_text(encoding="utf-8"))
     pending = [str(k) for k in (data.get("pending_keys") or ())]
-    if not pending:
+    if not pending and not usage_note:
         return []
+    if not pending:
+        return [
+            OpsFinding(
+                severity="warn" if usage_count >= 80 else "info",
+                category="workflows",
+                title="cron-job.org quota",
+                summary=(
+                    f"Committed jobId map complete.{usage_note} "
+                    "Ingest sync and import skip GET /jobs when keys are mapped and "
+                    "enabled/payload state matches."
+                ).strip(),
+                auto_fixable=False,
+            )
+        ]
     sample = ", ".join(sorted(pending)[:8])
     extra = f" (+{len(pending) - 8} more)" if len(pending) > 8 else ""
+    severity = "warn"
+    if usage_count >= 80 and usage_day == today:
+        severity = "critical"
     return [
         OpsFinding(
-            severity="warn",
+            severity=severity,
             category="workflows",
-            title="cron-job.org import jobId map incomplete",
+            title="cron-job.org quota",
             summary=(
-                f"{len(pending)} import spec key(s) in pending_keys lack committed jobIds "
-                f"({sample}{extra}). Push-triggered import-ingest-crons may call GET /jobs once "
-                "when any selected key is pending. Harvest ids from GHA logs and clear pending_keys; "
-                "see docs/ops/dashboard-bridge.md."
-            ),
+                f"{len(pending)} spec key(s) in pending_keys lack committed jobIds "
+                f"({sample}{extra}). Import may call GET /jobs when a selected key is "
+                f"pending.{usage_note} See docs/ops/dashboard-bridge.md."
+            ).strip(),
             auto_fixable=False,
         )
     ]

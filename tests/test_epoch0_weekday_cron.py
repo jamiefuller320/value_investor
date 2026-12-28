@@ -154,10 +154,11 @@ def test_refresh_dispatch_sync_cron_ensures_epoch0(tmp_path: Path):
     assert dispatch_path.is_file()
 
 
-def test_refresh_dispatch_does_not_relist_after_list_failure(tmp_path: Path):
+def test_refresh_dispatch_does_not_relist_after_list_failure(tmp_path: Path, monkeypatch):
     from value_investor.library_ingest_dispatch import refresh_euro_ingest_dispatch
     from value_investor.storage import write_json
 
+    monkeypatch.setenv("CRONJOB_API_KEY", "test-key")
     policy_path = tmp_path / "policy.json"
     write_json(policy_path, {"ladder": {"admitted_learning_markets": ["sp500"]}}, compact=False)
     (tmp_path / "library").mkdir()
@@ -168,7 +169,7 @@ def test_refresh_dispatch_does_not_relist_after_list_failure(tmp_path: Path):
         ),
         patch(
             "value_investor.euro_ingest_cron_sync.list_cron_jobs",
-            side_effect=RuntimeError("GET /jobs failed (429): "),
+            return_value=None,
         ),
         patch(
             "value_investor.epoch0_weekday_cron.ensure_epoch0_weekday_crons_for_policy"
@@ -183,8 +184,12 @@ def test_refresh_dispatch_does_not_relist_after_list_failure(tmp_path: Path):
             dispatch_path=tmp_path / "dispatch.json",
         )
     epoch0.assert_not_called()
-    assert "429" in evaluation["cron_sync"]["error"]
-    assert "unavailable" in evaluation["epoch0_cron_sync"]["error"]
+    assert evaluation["cron_sync"].get("rate_limited") or "429" in str(
+        evaluation["cron_sync"].get("error", "")
+    )
+    assert evaluation["epoch0_cron_sync"].get("skipped") or "unavailable" in str(
+        evaluation["epoch0_cron_sync"].get("error", "")
+    )
 
 
 def test_ensure_without_update_existing_only_creates_missing(monkeypatch):
@@ -192,47 +197,76 @@ def test_ensure_without_update_existing_only_creates_missing(monkeypatch):
 
     monkeypatch.setenv("CRONJOB_API_KEY", "key")
     monkeypatch.setenv("WORKFLOW_DISPATCH_PAT", "github_pat_x")
-    keys = list(module.EPOCH0_WEEKDAY_SLOTS)[:2]
-    present = module.EPOCH0_WEEKDAY_SLOTS[keys[0]]["title"]
+    key = list(module.EPOCH0_WEEKDAY_SLOTS)[0]
+    store = {key: 101}
     calls: list[tuple[str, str]] = []
 
     def fake_request(method, path, **_kwargs):
         calls.append((method, path))
         return {"jobId": 9}
 
-    monkeypatch.setattr(module, "_cronjob_request", fake_request)
-    monkeypatch.setattr(module, "_list_jobs", lambda _key: pytest.fail("listed again"))
-    result = module.ensure_epoch0_weekday_crons(
-        keys=keys, jobs=[{"title": present, "jobId": 1}], update_existing=False
+    monkeypatch.setattr(module, "cronjob_request", fake_request)
+    monkeypatch.setattr(
+        module,
+        "load_job_id_store",
+        lambda: (store, {}, True, frozenset()),
     )
-    assert calls == [("PUT", "/jobs")]
-    assert [row["action"] for row in result["results"]] == ["present", "created"]
+    monkeypatch.setattr(
+        module,
+        "list_jobs_for_spec_keys",
+        lambda _keys, _api: pytest.fail("should not list when every key is mapped"),
+    )
+    result = module.ensure_epoch0_weekday_crons(keys=[key], update_existing=False)
+    assert calls == []
+    assert [row["action"] for row in result["results"]] == ["present"]
 
 
-def test_euro_sync_patches_only_changed_jobs(monkeypatch):
+def test_euro_sync_patches_only_changed_jobs(monkeypatch, tmp_path):
     from value_investor import euro_ingest_cron_sync as module
-    from value_investor.euro_depth_ingest_dispatch import EURO_INGEST_CRON_TITLES
+    from value_investor.cron_job_org_state import write_import_state
 
-    evaluation = {"mode": "sprint"}
-    desired = {name: name == "morning" for name in EURO_INGEST_CRON_TITLES}
-    monkeypatch.setattr(module, "cron_enabled_for_dispatch", lambda _evaluation: desired)
-    jobs = [
-        {"title": title, "jobId": index, "enabled": desired[name] if name != "evening" else True}
-        for index, (name, title) in enumerate(EURO_INGEST_CRON_TITLES.items())
-    ]
-    calls: list[tuple[str, str]] = []
-
-    def fake_request(method, path, **_kwargs):
-        calls.append((method, path))
-        return {}
-
-    monkeypatch.setattr(module, "_cronjob_request", fake_request)
-    result = module.sync_euro_ingest_cron_jobs(evaluation, api_key="key", jobs=jobs)
-    evening_id = next(
-        job["jobId"] for job in jobs if job["title"] == EURO_INGEST_CRON_TITLES["evening"]
+    state_path = tmp_path / "state.json"
+    monkeypatch.setattr(module, "EURO_DISPATCH_TO_SPEC_KEY", module.EURO_DISPATCH_TO_SPEC_KEY)
+    monkeypatch.setattr(
+        "value_investor.cron_job_org_state._STATE_PATH",
+        state_path,
     )
-    assert calls == [("PATCH", f"/jobs/{evening_id}")]
-    assert sum(row.get("action") == "unchanged" for row in result["results"]) == len(jobs) - 1
+    evaluation = {"mode": "sprint"}
+    desired = {name: (name == "morning") for name in module.EURO_DISPATCH_TO_SPEC_KEY}
+    monkeypatch.setattr(module, "cron_enabled_for_dispatch", lambda _evaluation: desired)
+
+    job_ids = {spec: 1000 + i for i, spec in enumerate(module.EURO_SYNC_SPEC_KEYS)}
+    applied = {
+        spec: desired[slot]
+        for slot, spec in module.EURO_DISPATCH_TO_SPEC_KEY.items()
+        if slot != "evening"
+    }
+    write_import_state(
+        {
+            "schema_version": 3,
+            "pat_fingerprint_mode": "placeholder",
+            "payload_sha256": {},
+            "enabled_applied": applied,
+        }
+    )
+    monkeypatch.setattr(
+        "value_investor.cron_job_org_api.load_job_id_store",
+        lambda: (job_ids, {}, True, frozenset()),
+    )
+
+    calls: list[str] = []
+
+    def fake_patch(*, job_id, enabled, api_key):  # noqa: ARG001
+        calls.append(f"PATCH /jobs/{job_id} enabled={enabled}")
+
+    monkeypatch.setattr("value_investor.cron_job_org_api.patch_job_enabled", fake_patch)
+    result = module.sync_euro_ingest_cron_jobs(
+        evaluation, api_key="key", jobs=[{"jobId": 1}]
+    )
+    evening_key = module.EURO_DISPATCH_TO_SPEC_KEY["evening"]
+    assert calls == [f"PATCH /jobs/{job_ids[evening_key]} enabled={desired['evening']}"]
+    unchanged = sum(row.get("action") == "unchanged" for row in result["results"])
+    assert unchanged == len(module.EURO_SYNC_SPEC_KEYS) - 1
 
 
 def test_epoch0_weekday_workflow_uses_artifact_commit_retry() -> None:

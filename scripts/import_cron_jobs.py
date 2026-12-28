@@ -98,19 +98,12 @@ def _record_last_applied_payload(
 
 def _write_committed_payload_hashes(hashes: dict[str, str]) -> bool:
     """Persist last-applied fingerprints; True when the file changed."""
-    state = {
-        "schema_version": 2,
-        "pat_fingerprint_mode": "placeholder",
-        "payload_sha256": dict(sorted(hashes.items())),
-    }
-    text = json.dumps(state, indent=2) + "\n"
-    if _IMPORT_STATE_JSON.is_file():
-        existing = _IMPORT_STATE_JSON.read_text(encoding="utf-8")
-        if existing == text:
-            return False
-    _IMPORT_STATE_JSON.parent.mkdir(parents=True, exist_ok=True)
-    _IMPORT_STATE_JSON.write_text(text, encoding="utf-8")
-    return True
+    from value_investor.cron_job_org_state import load_import_state, write_import_state
+
+    state = load_import_state()
+    state["payload_sha256"] = dict(sorted(hashes.items()))
+    state.setdefault("pat_fingerprint_mode", "placeholder")
+    return write_import_state(state)
 
 
 @dataclass(frozen=True)
@@ -1061,6 +1054,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="Emit machine-readable results")
     args = parser.parse_args(argv)
 
+    from value_investor import cron_job_org_state as _cron_state
+
+    _cron_state._STATE_PATH = _IMPORT_STATE_JSON
+
     api_key = os.environ.get("CRONJOB_API_KEY", "").strip()
     if not args.dry_run and not api_key:
         print("CRONJOB_API_KEY is required (cron-job.org → Settings → API)", file=sys.stderr)
@@ -1173,8 +1170,11 @@ def main(argv: list[str] | None = None) -> int:
             enabled = row.get("enabled")
             enabled_bit = "" if enabled is None else f" enabled={str(bool(enabled)).lower()}"
             print(f"{row['action']}: {title} (jobId={row.get('jobId', '?')}{enabled_bit})")
+        from value_investor.cron_job_org_state import record_api_usage
+
+        run_calls, daily = record_api_usage(CronApiCallCounter.count)
         print(
-            f"cron-job.org API calls this run: {CronApiCallCounter.count}",
+            f"cron-job.org API calls this run: {run_calls} (daily total {daily})",
             file=sys.stderr,
         )
     return 0
