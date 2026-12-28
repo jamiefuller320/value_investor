@@ -222,6 +222,15 @@ def job_specs() -> list[CronJobSpec]:
             wdays=[6],
         ),
         CronJobSpec(
+            key="t212-catalogue-refresh",
+            title="Trading 212 catalogue refresh (Monday)",
+            workflow="t212-catalogue-refresh.yml",
+            body={"ref": REF},
+            hours=[5],
+            minutes=[0],
+            wdays=[1],
+        ),
+        CronJobSpec(
             key="analysis-review",
             title="FTSE analysis review (Sunday)",
             workflow="analysis-review.yml",

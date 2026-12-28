@@ -235,6 +235,7 @@ class OpsFinding:
     fixed: bool = False
     action_taken: str | None = None
     lane: str | None = None
+    observe_only: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -248,6 +249,8 @@ class OpsFinding:
         }
         if self.lane is not None:
             out["lane"] = self.lane
+        if self.observe_only:
+            out["observe_only"] = True
         return out
 
 
@@ -3439,6 +3442,72 @@ def check_operating_decline_gate(
             *ops_findings_from_operating_decline_gate(payload),
             *(history_findings(store, DECLINE_KIND) if persist else []),
         ]
+    ]
+
+
+def check_annual_income_decline_gaps(*, data_dir: Path | None = None) -> list[OpsFinding]:
+    """Observe P1 decline gaps whose annual revenue YoY is still not evaluable after merge."""
+    from value_investor.research.annual_income_statement_merge import (
+        OPS_FAILED_TITLE,
+        ops_findings_from_annual_income_gaps,
+        summarize_annual_income_decline_gaps,
+    )
+
+    root = Path(data_dir) if data_dir is not None else Path("docs/data")
+    try:
+        summary = summarize_annual_income_decline_gaps(data_dir=root)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=OPS_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding["severity"]),
+            category=str(finding["category"]),
+            title=str(finding["title"]),
+            summary=str(finding["summary"]),
+            auto_fixable=bool(finding.get("auto_fixable")),
+        )
+        for finding in ops_findings_from_annual_income_gaps(summary)
+    ]
+
+
+def check_library_sector_earnings_growth_gaps(*, data_dir: Path | None = None) -> list[OpsFinding]:
+    """Observe P1 sector_verdict gaps whose screen row still lacks earnings_growth."""
+    from value_investor.research.library_earnings_growth_backfill import (
+        OPS_FAILED_TITLE,
+        ops_findings_from_sector_earnings_gaps,
+        summarize_sector_earnings_growth_gaps,
+    )
+
+    root = Path(data_dir) if data_dir is not None else Path("docs/data")
+    try:
+        summary = summarize_sector_earnings_growth_gaps(data_dir=root)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        return [
+            OpsFinding(
+                severity="warn",
+                category="research",
+                title=OPS_FAILED_TITLE,
+                summary=str(exc),
+                auto_fixable=False,
+            )
+        ]
+    return [
+        OpsFinding(
+            severity=str(finding["severity"]),
+            category=str(finding["category"]),
+            title=str(finding["title"]),
+            summary=str(finding["summary"]),
+            auto_fixable=bool(finding.get("auto_fixable")),
+        )
+        for finding in ops_findings_from_sector_earnings_gaps(summary)
     ]
 
 
@@ -6972,14 +7041,39 @@ def _overall_status(findings: list[OpsFinding]) -> str:
 
 def findings_needing_ops_email(findings: list[OpsFinding]) -> list[OpsFinding]:
     """Unfixed ops_warning warn/fail rows for daily SMTP and PM handoff."""
-    from value_investor.ops_finding_lanes import LANE_OPS_WARNING, finding_lane
+    from value_investor.ops_finding_lanes import (
+        LANE_OPS_WARNING,
+        finding_lane,
+        finding_suppressed_by_scheduling_rollup,
+        is_observe_only_finding,
+    )
 
     return [
         row
         for row in findings
         if row.severity in {"fail", "warn"}
         and not row.fixed
+        and not is_observe_only_finding(row)
+        and not finding_suppressed_by_scheduling_rollup(row, findings)
         and finding_lane(row) == LANE_OPS_WARNING
+    ]
+
+
+def findings_observe_only_learning(findings: list[OpsFinding]) -> list[OpsFinding]:
+    """Unfixed strategy-lane replay / observe rows for a separate email section."""
+    from value_investor.ops_finding_lanes import (
+        LANE_STRATEGY_FINDING,
+        finding_lane,
+        is_observe_only_finding,
+    )
+
+    return [
+        row
+        for row in findings
+        if not row.fixed
+        and is_observe_only_finding(row)
+        and finding_lane(row) == LANE_STRATEGY_FINDING
+        and row.severity in {"fail", "warn", "info"}
     ]
 
 
@@ -7611,6 +7705,8 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_entry_news_polarity))
     findings.extend(_guarded_check(check_entry_revisit_review_queue))
     findings.extend(_guarded_check(check_vendor_per_share_rows))
+    findings.extend(_guarded_check(check_annual_income_decline_gaps))
+    findings.extend(_guarded_check(check_library_sector_earnings_growth_gaps))
     findings.extend(_guarded_check(check_annual_eps_sources))
     findings.extend(_guarded_check(check_source_host_health))
     findings.extend(_guarded_check(check_source_allowlist_reachability))
@@ -8312,6 +8408,7 @@ def format_ops_monitor_text(report: OpsMonitorReport) -> str:
             lines.append(f"  • {reason}")
         lines.append("")
     needs = findings_needing_investigation(report.findings)
+    observe = findings_observe_only_learning(report.findings)
     healed = [row for row in report.findings if row.fixed]
     if not report.findings:
         lines.append("No issues detected.")
@@ -8328,6 +8425,13 @@ def format_ops_monitor_text(report: OpsMonitorReport) -> str:
                 if row.action_taken:
                     lines.append(f"  Action: {row.action_taken}")
                 lines.append(f"  Planned rectification: {_planned_rectification_line(row)}")
+                lines.append("")
+        if observe:
+            lines.append("OBSERVE / LEARNING (no action)")
+            lines.append("-" * 40)
+            for row in observe:
+                lines.append(f"[{row.severity.upper()}] {row.title}")
+                lines.append(f"  {row.summary}")
                 lines.append("")
         if healed:
             lines.append("HEALED (auto-fixed / recovery in flight)")
@@ -8392,6 +8496,7 @@ def format_ops_monitor_text(report: OpsMonitorReport) -> str:
 def format_ops_monitor_html(report: OpsMonitorReport) -> str:
     severity_colors = {"fail": "#b33a3a", "warn": "#b8860b", "ok": "#1b7f3a"}
     needs = findings_needing_investigation(report.findings)
+    observe = findings_observe_only_learning(report.findings)
     healed = [row for row in report.findings if row.fixed]
     needs_rows = []
     for row in needs:
@@ -8431,6 +8536,21 @@ def format_ops_monitor_html(report: OpsMonitorReport) -> str:
         f"<h3>{needs_heading}</h3><ul>{''.join(needs_rows)}</ul>"
         if needs_rows
         else "<h3>Needs investigation</h3><ul><li>None — all detected issues were healed or suppressed.</li></ul>"
+    )
+    observe_rows = []
+    for row in observe:
+        color = severity_colors.get(row.severity, "#555")
+        observe_rows.append(
+            f"<li style='margin-bottom:8px'><strong style='color:{color}'>"
+            f"{row.severity.upper()}</strong> {row.title}"
+            f"<br><span style='color:#666;font-size:13px'>{row.summary}</span></li>"
+        )
+    observe_block = (
+        "<h3>Observe / learning (no action)</h3>"
+        "<p style='color:#666;font-size:13px'>Research replay and scoreboards — not backlog items.</p>"
+        f"<ul>{''.join(observe_rows)}</ul>"
+        if observe_rows
+        else ""
     )
     healed_block = f"<h3>Healed</h3><ul>{''.join(healed_rows)}</ul>" if healed_rows else ""
     defer_block = ""
@@ -8472,6 +8592,7 @@ def format_ops_monitor_html(report: OpsMonitorReport) -> str:
   <p><strong>Overall:</strong> {report.overall.upper()}</p>
   {defer_block}
   {needs_block}
+  {observe_block}
   {healed_block}
   {"<h3>Auto-fixes</h3><ul>" + fixes + "</ul>" if fixes else ""}
   {merges_html}

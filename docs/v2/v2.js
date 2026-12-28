@@ -627,6 +627,9 @@
   }
 
   function classifyFindingFamily(family) {
+    if (family.observe_only) {
+      return "observe";
+    }
     const storedLane = family.lane || family.sample_lane;
     if (storedLane === "strategy_finding") {
       const title = String(family.normalized_title || family.title || "").toLowerCase();
@@ -713,6 +716,7 @@
           normalized_title: key,
           severity: String(finding.severity || ""),
           lane: finding.lane || null,
+          observe_only: Boolean(finding.observe_only),
           summaries: [],
           markets: [],
           names: [],
@@ -721,6 +725,9 @@
         grouped.set(key, family);
       }
       family.count += 1;
+      if (finding.observe_only) {
+        family.observe_only = true;
+      }
       const summary = String(finding.summary || "");
       if (summary && !family.summaries.includes(summary)) family.summaries.push(summary);
       const marketRe = /\b([a-z][a-z0-9_]{1,24})(?::|\s+\()/g;
@@ -1116,11 +1123,13 @@
             const markets = (family.markets || []).slice(0, 8).join(", ") || "—";
             const names = (family.names || []).slice(0, 6).join(", ") || "—";
             const klass =
-              family.classification === "data_input"
-                ? "data input"
-                : family.classification === "strategy_process"
-                  ? "strategy proposal"
-                  : "info";
+              family.classification === "observe"
+                ? "observe (no action)"
+                : family.classification === "data_input"
+                  ? "data input"
+                  : family.classification === "strategy_process"
+                    ? "strategy proposal"
+                    : "info";
             return `<tr><td>${esc(family.title || "")}</td><td>${esc(klass)}</td><td>${esc(
               String(family.count || 0)
             )}</td><td>${esc(markets)}</td><td>${esc(names)}</td></tr>`;
