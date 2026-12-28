@@ -179,6 +179,114 @@ def check_agent_push_ruff_guard(
     ]
 
 
+def current_git_branch(*, repo_root: Path | None = None) -> str:
+    cwd = str(repo_root) if repo_root is not None else None
+    proc = subprocess.run(
+        ["git", "branch", "--show-current"],
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=cwd,
+    )
+    if proc.returncode != 0:
+        return ""
+    return proc.stdout.strip()
+
+
+def _git_show_bytes_at_head(rel_path: str, *, repo_root: Path) -> bytes | None:
+    proc = subprocess.run(
+        ["git", "show", f"HEAD:{rel_path}"],
+        check=False,
+        capture_output=True,
+        cwd=str(repo_root),
+    )
+    if proc.returncode != 0:
+        return None
+    return proc.stdout
+
+
+def _dirty_paths_under_src_tests(*, repo_root: Path) -> tuple[str, ...]:
+    proc = subprocess.run(
+        ["git", "status", "--porcelain", "src/", "tests/"],
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    if proc.returncode != 0:
+        return ()
+    paths: list[str] = []
+    for line in proc.stdout.splitlines():
+        if len(line) < 4:
+            continue
+        raw = line[3:].strip()
+        if " -> " in raw:
+            raw = raw.split(" -> ", 1)[1].strip()
+        if raw:
+            paths.append(raw)
+    return tuple(paths)
+
+
+def _ruff_normalized_head_bytes(rel: str, *, repo_root: Path) -> bytes | None:
+    """Apply repo-scoped ruff autofix to the ``HEAD`` tree copy of ``rel``."""
+    worktree = repo_root / rel
+    if not worktree.is_file():
+        return None
+    saved = worktree.read_bytes()
+    checkout = subprocess.run(
+        ["git", "checkout", "HEAD", "--", rel],
+        check=False,
+        capture_output=True,
+        cwd=str(repo_root),
+    )
+    if checkout.returncode != 0:
+        worktree.write_bytes(saved)
+        return None
+    prev_cwd = os.getcwd()
+    try:
+        os.chdir(repo_root)
+        code, _logs = apply_ruff_autofix([Path(rel)])
+        if code != 0:
+            return None
+        normalized = worktree.read_bytes()
+    finally:
+        os.chdir(prev_cwd)
+        worktree.write_bytes(saved)
+    return normalized
+
+
+def ruff_only_auto_commit_paths(
+    *, repo_root: Path | None = None
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Split dirty src/tests paths into ruff-only (safe to auto-commit) vs functional."""
+    root = repo_root or Path.cwd()
+    dirty = _dirty_paths_under_src_tests(repo_root=root)
+    if not dirty:
+        return (), ()
+    eligible: list[str] = []
+    ineligible: list[str] = []
+    for rel in dirty:
+        if not rel.endswith(".py"):
+            ineligible.append(rel)
+            continue
+        worktree_path = root / rel
+        if not worktree_path.is_file():
+            ineligible.append(rel)
+            continue
+        if _git_show_bytes_at_head(rel, repo_root=root) is None:
+            ineligible.append(rel)
+            continue
+        ruffed = _ruff_normalized_head_bytes(rel, repo_root=root)
+        if ruffed is None:
+            ineligible.append(rel)
+            continue
+        if ruffed == worktree_path.read_bytes():
+            eligible.append(rel)
+        else:
+            ineligible.append(rel)
+    return tuple(eligible), tuple(ineligible)
+
+
 def verify_changed_python_like_validate(
     *,
     base_ref: str = "origin/main",
@@ -202,7 +310,23 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Verify only (no autofix); same as check_changed_python on merge-base range",
     )
+    parser.add_argument(
+        "--ruff-only-plan",
+        action="store_true",
+        help="Print eligible: and ineligible: paths for ruff auto-commit (no git writes)",
+    )
     args = parser.parse_args(argv)
+    if args.ruff_only_plan:
+        eligible, ineligible = ruff_only_auto_commit_paths()
+        if eligible:
+            print("eligible:" + ",".join(eligible))
+        else:
+            print("eligible:")
+        if ineligible:
+            print("ineligible:" + ",".join(ineligible))
+        else:
+            print("ineligible:")
+        return 0
     if args.check_only:
         code, logs = verify_changed_python_like_validate(base_ref=args.base, head_ref=args.head)
         for line in logs:

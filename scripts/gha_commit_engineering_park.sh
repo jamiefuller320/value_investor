@@ -111,6 +111,10 @@ while [ "$attempt" -le "$MAX_ATTEMPTS" ]; do
   fi
 
   git commit -m "$COMMIT_MESSAGE"
+  python3 -m value_investor.gha_bot_main_push_allowlist \
+    --range "origin/main..HEAD" \
+    --allow docs/data/engineering_tasks.json \
+    --context "engineering park push"
   if git push origin HEAD:main; then
     echo "Engineering park committed to main on attempt $attempt"
     restore_agent_work "$STASH_REF"

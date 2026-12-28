@@ -259,6 +259,11 @@ def test_record_spend_cli_increments_policy(tmp_path: Path, capsys):
     )
 
 
+def test_spend_script_enforces_main_push_allowlist() -> None:
+    text = SCRIPT.read_text(encoding="utf-8")
+    assert "gha_bot_main_push_allowlist" in text
+
+
 def test_engineering_agent_workflow_uses_spend_retry() -> None:
     text = WORKFLOW.read_text(encoding="utf-8")
     assert "scripts/gha_commit_engineering_spend.sh" in text

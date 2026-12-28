@@ -9,9 +9,11 @@ from value_investor.agent_push_ruff import (
     FINDING_TITLE,
     SKIP_ENV,
     prepare_ruff_before_push,
+    ruff_only_auto_commit_paths,
     scan_workflow_ruff_guard_bypasses,
     skip_ruff_enabled,
 )
+from value_investor.python_quality import apply_ruff_autofix
 
 
 def test_skip_ruff_env(monkeypatch):
@@ -69,6 +71,41 @@ def test_agent_push_workflows_call_ruff_script():
     hook = Path("scripts/git-hooks/pre-push").read_text(encoding="utf-8")
     assert "agent_push_ruff.sh" in hook
     assert FINDING_TITLE
+
+
+def test_ruff_only_auto_commit_splits_functional_vs_format(tmp_path: Path):
+    repo = tmp_path / "repo"
+    (repo / "src").mkdir(parents=True)
+    Path("pyproject.toml").read_bytes()
+    (repo / "pyproject.toml").write_bytes(Path("pyproject.toml").read_bytes())
+    path = repo / "src" / "messy.py"
+    path.write_text("def foo()->int:\n    return 1\n", encoding="utf-8")
+    subprocess.run(["git", "init"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "config", "user.email", "t@e.com"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.name", "t"], cwd=repo, check=True)
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=repo, check=True)
+    import os
+
+    prev = os.getcwd()
+    os.chdir(repo)
+    try:
+        assert apply_ruff_autofix([Path("src/messy.py")])[0] == 0
+    finally:
+        os.chdir(prev)
+    eligible, ineligible = ruff_only_auto_commit_paths(repo_root=repo)
+    assert "src/messy.py" in eligible
+    assert not ineligible
+
+    path.write_text("def foo()->int:\n    return 2\n", encoding="utf-8")
+    os.chdir(repo)
+    try:
+        assert apply_ruff_autofix([Path("src/messy.py")])[0] == 0
+    finally:
+        os.chdir(prev)
+    eligible2, ineligible2 = ruff_only_auto_commit_paths(repo_root=repo)
+    assert not eligible2
+    assert "src/messy.py" in ineligible2
 
 
 def test_ops_monitor_check_agent_push_ruff_guard_import():
