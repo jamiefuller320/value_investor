@@ -2077,8 +2077,61 @@ def test_eng_20261203_02_ifx_de_thin_body_pack_counts_as_outstanding_gap():
     assert not _has_outstanding_ingest_gap(coverage, ticker="MT.AS")
 
 
-@patch("value_investor.research.ingest_improvement.fetch_filings_ir_allowlist")
+@patch("value_investor.research.filings.ensure_ir_allowlist_direct_filings_ingested")
 @patch("value_investor.research.ingest_improvement.refetch_euro_filings_primary_bodies")
+@patch("value_investor.research.ingest_improvement.fetch_filings_ir_allowlist")
+def test_eng_20261228_02_cfr_sw_unmeasured_euro_ensure_before_primary(
+    mock_ir_rows,
+    mock_euro_primary,
+    mock_ir_ensure,
+    tmp_path: Path,
+):
+    """eng-20261228-02: zero-index CFR.SW must surface IR ensure attempted counts for igc compile."""
+    mock_ir_rows.return_value = [
+        {"id": "ir_a", "source": "ir_allowlist", "url": "https://www.richemont.com/a.pdf"},
+        {"id": "ir_b", "source": "ir_allowlist", "url": "https://www.richemont.com/b.pdf"},
+        {"id": "ir_c", "source": "ir_allowlist", "url": "https://www.richemont.com/c.pdf"},
+    ]
+    mock_ir_ensure.return_value = {
+        "skipped": False,
+        "merge": {"added": 3, "total_allowlist": 3},
+        "attempted": 3,
+        "fetched": 2,
+        "ir_refetch": {"attempted": 3, "fetched": 2},
+    }
+    mock_euro_primary.return_value = {
+        "attempted": 0,
+        "fetched": 0,
+        "with_body_before": 2,
+        "with_body_after": 2,
+        "residual": {"attempted": 0, "fetched": 0},
+        "ir_allowlist": {"attempted": 0, "fetched": 0},
+    }
+    sources = tmp_path / "sources"
+    filings = sources / "filings"
+    filings.mkdir(parents=True)
+    target = IngestImprovementTarget(
+        ticker="CFR.SW",
+        name="Compagnie Financière Richemont SA",
+        signal="buy",
+        filings_total=0,
+        filings_with_body=0,
+        indexed_without_body=0,
+    )
+    bundle = _run_improvement_primary_body_refetch(
+        target=target,
+        market="smi",
+        sources_dir=sources,
+        target_max_bodies=5,
+        prune_failed_residual_fetches=False,
+        inventory={"filings_summary": {"with_body": 0, "total": 0}},
+        before=0,
+    )
+    mock_ir_ensure.assert_called_once()
+    assert int(bundle["ir_refetch"].get("attempted") or 0) >= 3
+    assert int(bundle["ir_refetch"].get("fetched") or 0) >= 2
+
+
 def test_eng_20261203_02_ifx_de_thin_pack_primary_refetch_reports_ir_stats(
     mock_euro_primary,
     mock_ir_rows,

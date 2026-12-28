@@ -1775,6 +1775,8 @@ def ingest_research_sources(
             }:
                 from value_investor.library_ingest_budget import deadline_reached
                 from value_investor.research.filings import (
+                    ensure_ir_allowlist_direct_filings_ingested,
+                    ir_allowlist_direct_eligible,
                     refetch_ir_allowlist_filing_bodies,
                     refetch_residual_filing_bodies,
                 )
@@ -1782,7 +1784,28 @@ def ingest_research_sources(
                 summary = filings_meta.get("filings_summary") or {}
                 ir_refetch: dict[str, Any] = {}
                 residual_refetch: dict[str, Any] = {}
-                if not deadline_reached(deadline_monotonic):
+                # eng-20261228-02: smi CFR.SW unmeasured — library gap-closure runs
+                # ingest_research_sources before standalone IR refetch; bootstrap builtin
+                # Richemont URLs like asia_filings ensure (C6L.SI) so igc pins get attempts.
+                if (
+                    regime == "euro_filings"
+                    and ir_allowlist_direct_eligible(ticker)
+                    and int(summary.get("total") or 0) == 0
+                    and not deadline_reached(deadline_monotonic)
+                ):
+                    ir_allowlist_ensure = ensure_ir_allowlist_direct_filings_ingested(
+                        sources_dir,
+                        ticker=ticker,
+                        company_name=company_name,
+                        market=market,
+                        deepen_history=deepen_history,
+                        max_bodies=12,
+                        deadline_monotonic=deadline_monotonic,
+                    )
+                    filings_meta["ir_allowlist_ensure"] = ir_allowlist_ensure
+                    if not ir_allowlist_ensure.get("skipped"):
+                        ir_refetch = dict(ir_allowlist_ensure.get("ir_refetch") or {})
+                if not ir_refetch and not deadline_reached(deadline_monotonic):
                     ir_refetch = refetch_ir_allowlist_filing_bodies(
                         sources_dir / "filings",
                         ticker=ticker,
@@ -1800,8 +1823,12 @@ def ingest_research_sources(
                 filings_meta["ir_refetch"] = ir_refetch
                 filings_meta["residual_refetch"] = residual_refetch
                 merge_added = int((ir_refetch.get("merge") or {}).get("added") or 0)
+                ir_allowlist_ensure_meta = dict(filings_meta.get("ir_allowlist_ensure") or {})
+                if not merge_added:
+                    merge_added = int((ir_allowlist_ensure_meta.get("merge") or {}).get("added") or 0)
                 if (
                     int(ir_refetch.get("fetched") or 0)
+                    or int(ir_allowlist_ensure_meta.get("fetched") or 0)
                     or int(residual_refetch.get("fetched") or 0)
                     or merge_added > 0
                 ):

@@ -895,6 +895,7 @@ def _run_improvement_primary_body_refetch(
     euro_primary: dict[str, Any] = {}
     ir_refetch: dict[str, Any] = {}
     ir_presentation_metrics: dict[str, Any] = {}
+    ir_allowlist_ensure: dict[str, Any] = {}
     if _is_uk_listed(market=market, ticker=target.ticker):
         primary_refetch = _invoke_with_transient_fetch_retry(
             refetch_uk_primary_filing_bodies,
@@ -944,6 +945,33 @@ def _run_improvement_primary_body_refetch(
             except (OSError, ValueError, TypeError):
                 pass
     else:
+        from value_investor.research.filings import (
+            ensure_ir_allowlist_direct_filings_ingested,
+            ir_allowlist_direct_eligible,
+        )
+
+        filings_total = int((inventory.get("filings_summary") or {}).get("total") or 0)
+        if (
+            ir_allowlist_direct_eligible(target.ticker)
+            and before <= 0
+            and filings_total == 0
+        ):
+            ir_allowlist_ensure = _invoke_with_transient_fetch_retry(
+                ensure_ir_allowlist_direct_filings_ingested,
+                sources_dir,
+                ticker=target.ticker,
+                company_name=target.name,
+                market=market,
+                deepen_history=True,
+                max_bodies=target_max_bodies,
+            )
+            if int(ir_allowlist_ensure.get("fetched") or 0) > 0:
+                inventory = inspect_local_sources(sources_dir)
+                before = int(
+                    (inventory.get("filings_summary") or {}).get("with_body")
+                    or inventory.get("filings_indexed_bodies")
+                    or before
+                )
         euro_primary = _invoke_with_transient_fetch_retry(
             refetch_euro_filings_primary_bodies,
             sources_dir / "filings",
@@ -984,6 +1012,18 @@ def _run_improvement_primary_body_refetch(
                 )
         ir_refetch["mandatory"] = True
         ir_refetch["allowlist_count"] = len(ir_allowlist_rows)
+        if ir_allowlist_ensure and not ir_allowlist_ensure.get("skipped"):
+            ensure_ir = dict(ir_allowlist_ensure.get("ir_refetch") or {})
+            ir_refetch["attempted"] = max(
+                int(ir_refetch.get("attempted") or 0),
+                int(ensure_ir.get("attempted") or 0),
+                int(ir_allowlist_ensure.get("attempted") or 0),
+            )
+            ir_refetch["fetched"] = max(
+                int(ir_refetch.get("fetched") or 0),
+                int(ensure_ir.get("fetched") or 0),
+                int(ir_allowlist_ensure.get("fetched") or 0),
+            )
         ir_presentation_metrics = dict(ir_refetch.get("ir_presentation_metrics") or {})
         if not ir_presentation_metrics:
             from value_investor.research.filings import extract_ir_presentation_metrics

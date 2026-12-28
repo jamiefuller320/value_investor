@@ -276,6 +276,76 @@ def test_asia_ingest_ensures_ir_allowlist_direct_for_c6l_si(
     "value_investor.research.ingest.fetch_annual_financials", return_value={"income_statement": {}}
 )
 @patch("value_investor.research.filings.ingest_filings")
+@patch("value_investor.research.filings.refetch_ir_allowlist_filing_bodies")
+@patch("value_investor.research.filings.refetch_residual_filing_bodies")
+@patch("value_investor.research.filings.ensure_ir_allowlist_direct_filings_ingested")
+def test_euro_smi_ingest_ensures_ir_allowlist_direct_for_cfr_sw_eng_20261228_02(
+    mock_ir_ensure,
+    mock_residual,
+    mock_ir_refetch,
+    mock_ingest_filings,
+    _mock_financials,
+    _mock_yf_news,
+    _mock_google_news,
+    tmp_path: Path,
+):
+    """eng-20261228-02: unmeasured CFR.SW library pins bootstrap Richemont IR before residual refetch."""
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir(parents=True)
+    mock_ingest_filings.return_value = {
+        "filings_index_path": str(filings_dir / "filings_index.json"),
+        "filings_regime": "euro_filings",
+        "filings_summary": {"total": 0, "with_body": 0, "annual": 0, "interim": 0},
+        "filings_sources": [],
+    }
+    mock_ir_ensure.return_value = {
+        "skipped": False,
+        "merge": {"added": 3, "total_allowlist": 3},
+        "attempted": 3,
+        "fetched": 2,
+        "ir_refetch": {
+            "attempted": 3,
+            "fetched": 2,
+            "merge": {"added": 3, "total_allowlist": 3},
+            "note": "refetch_ir_presentation_sources",
+        },
+    }
+    mock_residual.return_value = {
+        "attempted": 0,
+        "fetched": 0,
+        "note": "no residual gaps",
+    }
+    mock_ir_refetch.return_value = {
+        "attempted": 0,
+        "fetched": 0,
+        "note": "no missing IR allowlist bodies",
+    }
+
+    meta = ingest_research_sources(
+        ticker="CFR.SW",
+        company_name="Compagnie Financière Richemont SA",
+        screening_snapshot={
+            "ticker": "CFR.SW",
+            "name": "Richemont",
+            "signal": "buy",
+        },
+        sources_dir=tmp_path,
+        market="smi",
+        deepen_history=True,
+    )
+
+    mock_ir_ensure.assert_called_once()
+    assert mock_ir_ensure.call_args.kwargs["ticker"] == "CFR.SW"
+    assert meta["ir_refetch"]["attempted"] == 3
+    assert meta["ir_refetch"]["fetched"] == 2
+
+
+@patch("value_investor.research.ingest.fetch_google_news_rss", return_value=[])
+@patch("value_investor.research.ingest.fetch_yfinance_news", return_value=[])
+@patch(
+    "value_investor.research.ingest.fetch_annual_financials", return_value={"income_statement": {}}
+)
+@patch("value_investor.research.filings.ingest_filings")
 @patch("value_investor.research.filings.refetch_ir_presentation_sources")
 @patch("value_investor.research.filings.fetch_filings_ir_allowlist")
 def test_eng_20261110_03_uk_ingest_ir_presentation_for_megp_l(
