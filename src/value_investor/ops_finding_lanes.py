@@ -172,7 +172,15 @@ def lane_registry_for_status() -> dict[str, Any]:
     }
 
 
+_MEMO_RANKING_PASS_CUT_SHORT = "Strategy book memo-ranking memo pass cut short"
+
+
 def resolve_lane(*, title: str, category: str, severity: str = "info") -> Lane:
+    if title == _MEMO_RANKING_PASS_CUT_SHORT:
+        sev = str(severity or "info").lower()
+        if sev in {"warn", "fail"}:
+            return LANE_OPS_WARNING
+        return LANE_STRATEGY_FINDING
     exact = OPS_FINDING_LANE_REGISTRY.get(title)
     if exact:
         return exact
