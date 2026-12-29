@@ -2,7 +2,7 @@
   "schema_version": 1,
   "local_date": "2026-12-29",
   "timezone": "Europe/London",
-  "generated_at": "2026-12-29T10:46:57.214673Z",
+  "generated_at": "2026-12-29T14:22:14.278375Z",
   "refresh_deadline_local": "04:00",
   "stale_for_local_date": false,
   "focus_lines": [
@@ -30,7 +30,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Absolute availability on the serve order — no rememo/ingest spray on a green set; do not steal P1 for N201 or seal D.",
@@ -99,7 +99,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Fat sprint empty — maintenance + spare auto-advance only; no fourth equal sprint; no parallel eng spray from hub ambers.",
@@ -157,12 +157,6 @@
       },
       {
         "severity": "warn",
-        "title": "Ingest loop hit runtime cutoff",
-        "auto_fixable": false,
-        "category": "ingest"
-      },
-      {
-        "severity": "warn",
         "title": "Annual income gaps for operating-decline (P1)",
         "auto_fixable": false,
         "category": "research"
@@ -193,12 +187,6 @@
       },
       {
         "severity": "warn",
-        "title": "Strategy book pending-fill memo pass",
-        "auto_fixable": false,
-        "category": "research"
-      },
-      {
-        "severity": "warn",
         "title": "Data pillar runner hours per complete name",
         "auto_fixable": false,
         "category": "research"
@@ -220,19 +208,31 @@
         "title": "GHA failure needs Daily-hub triage",
         "auto_fixable": false,
         "category": "workflows"
+      },
+      {
+        "severity": "warn",
+        "title": "Data self-heal needs a human",
+        "auto_fixable": false,
+        "category": "ops"
+      },
+      {
+        "severity": "warn",
+        "title": "cron-job.org quota",
+        "auto_fixable": false,
+        "category": "workflows"
       }
     ],
     "strategy_finding_count": 96,
-    "scoreboard_headline": "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+    "scoreboard_headline": "ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
     "primary_track": "ai_judgment_matched30_fair",
     "control_track": "buy_tier_matched30_fair",
     "primary_vs_control": {
       "primary": "ai_judgment_matched30_fair",
       "control": "buy_tier_matched30_fair",
       "start": "2026-10-15T10:03:40.485384+00:00",
-      "primary_total_return": -0.0128,
-      "control_total_return": -0.0393,
-      "difference": 0.0265,
+      "primary_total_return": -0.0111,
+      "control_total_return": -0.037,
+      "difference": 0.0259,
       "note": "Common window, total return. Positive means the primary's filter added value over the unfiltered buy tier. Not yet tested for significance."
     },
     "engineering_open": [
@@ -254,15 +254,20 @@
       {
         "id": "eng-20261229-10",
         "status": "open",
-        "title": "Finding family 106863a1d493d9f9: Annual income gaps for operating-decline (P1)"
+        "title": "Finding family 04d8be864de3299d: Data pillar runner hours per complete name"
       },
       {
         "id": "eng-20261229-09",
         "status": "open",
-        "title": "Finding family a176f8190a2ac0e0: Strategy book pending-fill memo pass"
+        "title": "Finding family 7440e074b2d9fd6d: cron-job.org quota"
       },
       {
         "id": "eng-20261229-08",
+        "status": "open",
+        "title": "Finding family afa8f40f7e8d96df: Automation scheduling needs attention"
+      },
+      {
+        "id": "eng-20261229-03",
         "status": "open",
         "title": "Finding family 6b6e419465941688: Strategy book memo-ranking memo pass cut short"
       },
@@ -270,14 +275,9 @@
         "id": "eng-20261228-06",
         "status": "parked",
         "title": "Finding family b678c7c2443e9810: New buy-tier not yet usable"
-      },
-      {
-        "id": "eng-20261228-05",
-        "status": "parked",
-        "title": "Finding family b84f1eda168f0c16: IR allowlist sources unreachable"
       }
     ],
-    "queue_health_headline": "Agent lane active.",
+    "queue_health_headline": "queue ready — dispatch next open task",
     "post_run_clearance": {
       "evaluated_at": "2026-12-27T13:42:34.823215+00:00",
       "trigger": "post_run_review_email",
@@ -286,7 +286,7 @@
     },
     "deferred_triggers": {
       "met_count": 1,
-      "unmet_count": 49,
+      "unmet_count": 51,
       "met": [
         {
           "id": "L701",
@@ -307,41 +307,41 @@
           ]
         }
       ],
-      "generated_at": "2026-12-29T10:42:45.586516+00:00"
+      "generated_at": "2026-12-29T14:20:40.703709+00:00"
     },
     "focus_relevant": true,
     "post_sell_cue_digest": {
       "present": true,
-      "generated_at": "2026-12-29T10:25:24.976393+00:00",
+      "generated_at": "2026-12-29T13:56:25.922465+00:00",
       "item_count": 6,
       "timing_cue_count": 4,
       "selection_cue_count": 2,
       "hub_feed_present": true,
       "explore_candidate_count": 6,
       "push_candidate_count": 0,
-      "headline": "4 timing + 2 selection cues; control closed sells=55; current-epoch cue n=55; epoch_unknown=0"
+      "headline": "4 timing + 2 selection cues; control closed sells=56; current-epoch cue n=56; epoch_unknown=0"
     },
     "morning_digest": {
-      "headline": "12 failed GHA run(s); 20 open ops_warning warn/fail; 14 eng task(s) open/parked/pr_open",
+      "headline": "15 failed GHA run(s); 15 open ops_warning warn/fail; 10 eng task(s) open/parked/pr_open",
       "local_date": "2026-12-29",
-      "generated_at": "2026-12-29T10:46:43.218037Z",
+      "generated_at": "2026-12-29T14:21:59.032494Z",
       "mode": "observe_only"
     },
     "rows": [
       {
         "id": "ops",
         "label": "Ops",
-        "value": "overall=fail; fail:Automation scheduling needs attention; warn:Ingest loop hit runtime cutoff; warn:Annual income gaps for operating-decline (P1); warn:Library sector earnings_growth gaps (P1); warn:Source hosts blocking cloud fetches"
+        "value": "overall=fail; fail:Automation scheduling needs attention; warn:Annual income gaps for operating-decline (P1); warn:Library sector earnings_growth gaps (P1); warn:Source hosts blocking cloud fetches; warn:IR allowlist sources unreachable"
       },
       {
         "id": "overnight_review",
         "label": "Overnight",
-        "value": "12 failed GHA run(s); 20 open ops_warning warn/fail; 14 eng task(s) open/parked/pr_open"
+        "value": "15 failed GHA run(s); 15 open ops_warning warn/fail; 10 eng task(s) open/parked/pr_open"
       },
       {
         "id": "scoreboard",
         "label": "Scoreboard",
-        "value": "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73)."
+        "value": "ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73)."
       },
       {
         "id": "eng",
@@ -366,7 +366,7 @@
       {
         "id": "post_sell_cue_digest",
         "label": "Post-sell cue digest",
-        "value": "4 timing + 2 selection cues; control closed sells=55; current-epoch cue n=55; epoch_unknown=0"
+        "value": "4 timing + 2 selection cues; control closed sells=56; current-epoch cue n=56; epoch_unknown=0"
       },
       {
         "id": "non_actionable_observes",
@@ -560,7 +560,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -683,7 +683,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -806,7 +806,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "hang_seng · ingest_deviation (ingest_deviation) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -929,7 +929,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": "unmatched GHA/CI failure — not on the ci-fix allowlist",
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (7 type(s): finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae (+3)). Not on the ci-fix allowlist.",
@@ -1102,7 +1102,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 3 attention-parked eng tasks",
@@ -1130,11 +1130,11 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "3 attention-parked eng tasks",
-          "updated_at": "2026-12-29T10:46:42.523161+00:00",
+          "updated_at": "2026-12-29T14:21:58.001957+00:00",
           "fingerprint": "48c84d74ba3f6450",
           "bullets": [
             "Parked tasks: 5 (attention ~3)",
-            "Queue-clearing pause active: False — evaluated 2026-12-29T10:24:42.541762+00:00",
+            "Queue-clearing pause active: False — evaluated 2026-12-29T14:21:56.117472+00:00",
             "Traffic pause active: False",
             "eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
             "eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable",
@@ -1163,11 +1163,11 @@
       "closed": false,
       "review_detail": {
         "headline": "3 attention-parked eng tasks",
-        "updated_at": "2026-12-29T10:46:42.523161+00:00",
+        "updated_at": "2026-12-29T14:21:58.001957+00:00",
         "fingerprint": "48c84d74ba3f6450",
         "bullets": [
           "Parked tasks: 5 (attention ~3)",
-          "Queue-clearing pause active: False — evaluated 2026-12-29T10:24:42.541762+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-29T14:21:56.117472+00:00",
           "Traffic pause active: False",
           "eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
           "eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable",
@@ -1206,7 +1206,7 @@
         "id": "rec-7e9bade64fb9",
         "task_id": "human:weekday-engineering-parked-backlog-clear",
         "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 5 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-29T10:24:42.541762+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 5 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-29T14:21:56.117472+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
@@ -1215,7 +1215,7 @@
             "finding_fingerprint": "48c84d74ba3f6450"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-7e9bade64fb9` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 5 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-29T10:24:42.541762+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 5 (attention ~3)\n- Queue-clearing pause active: False — evaluated 2026-12-29T10:24:42.541762+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-7e9bade64fb9` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-7e9bade64fb9` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 5 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-29T14:21:56.117472+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 5 (attention ~3)\n- Queue-clearing pause active: False — evaluated 2026-12-29T14:21:56.117472+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-7e9bade64fb9` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 13,
         "options": [
           {
@@ -1277,10 +1277,10 @@
       "close_payload": {
         "task_id": "sunday-assessment-scoreboard",
         "decision": "ack_observe",
-        "finding_fingerprint": "04383f27d4c55161"
+        "finding_fingerprint": "083a08946eb85cbd"
       },
       "href": "#automation/human",
-      "recommendation_id": "rec-e9ec46a1b5af",
+      "recommendation_id": "rec-c99a429d5321",
       "status": {
         "state": "ready",
         "label": "Proposed",
@@ -1297,10 +1297,10 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
-          "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary not scored",
+          "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary indistinguishable_from_noise",
           "stage_label": "ops_gate:new_info",
           "stage_state": "ready",
           "stage_since": null,
@@ -1324,16 +1324,16 @@
         "id": "sunday-assessment-scoreboard",
         "sort_bucket": "new_info",
         "analysis": {
-          "headline": "Assessment scoreboard · primary not scored",
-          "updated_at": "2026-12-29T10:42:45.562946+00:00",
-          "fingerprint": "04383f27d4c55161",
+          "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
+          "updated_at": "2026-12-29T14:20:40.664630+00:00",
+          "fingerprint": "083a08946eb85cbd",
           "bullets": [
-            "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
-            "Primary verdict: insufficient_data · 90% interval — · excess at 3% stress -0.1915",
-            "vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance)",
+            "ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+            "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6308, 0.2568] · excess at 3% stress -0.1938",
+            "vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance)",
             "AI gate binds: False (N189 while it never binds)",
             "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
-            "twin buy_tier_matched30_fair: difference -0.0524 over 34 days",
+            "twin buy_tier_matched30_fair: difference -0.0543 over 35 days",
             "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
             "Fork watch (shard epoch-0 · 22 admitted) — nest under this read",
             "euro_depth: phase=3 ai=False knob=False holdings=33",
@@ -1359,16 +1359,16 @@
       },
       "closed": false,
       "review_detail": {
-        "headline": "Assessment scoreboard · primary not scored",
-        "updated_at": "2026-12-29T10:42:45.562946+00:00",
-        "fingerprint": "04383f27d4c55161",
+        "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
+        "updated_at": "2026-12-29T14:20:40.664630+00:00",
+        "fingerprint": "083a08946eb85cbd",
         "bullets": [
-          "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
-          "Primary verdict: insufficient_data · 90% interval — · excess at 3% stress -0.1915",
-          "vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance)",
+          "ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
+          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6308, 0.2568] · excess at 3% stress -0.1938",
+          "vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance)",
           "AI gate binds: False (N189 while it never binds)",
           "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
-          "twin buy_tier_matched30_fair: difference -0.0524 over 34 days",
+          "twin buy_tier_matched30_fair: difference -0.0543 over 35 days",
           "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
           "Fork watch (shard epoch-0 · 22 admitted) — nest under this read"
         ],
@@ -1381,7 +1381,7 @@
         "observe_only": true
       },
       "assessment": {
-        "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary not scored",
+        "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary indistinguishable_from_noise",
         "stage_label": "ops_gate:new_info",
         "stage_state": "ready",
         "stage_since": null,
@@ -1401,19 +1401,19 @@
         "observe_only": true
       },
       "recommendation": {
-        "id": "rec-e9ec46a1b5af",
+        "id": "rec-c99a429d5321",
         "task_id": "human:sunday-assessment-scoreboard",
         "summary": "Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary not scored detail: ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: insufficient_data · 90% interval — · excess at 3% stress -0.1915; vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance); AI gate binds: False (N189 while it never binds)",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.6308, 0.2568] · excess at 3% stress -0.1938; vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance); AI gate binds: False (N189 while it never binds)",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
             "task_id": "sunday-assessment-scoreboard",
             "decision": "ack_observe",
-            "finding_fingerprint": "04383f27d4c55161"
+            "finding_fingerprint": "083a08946eb85cbd"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-e9ec46a1b5af` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary not scored detail: ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: insufficient_data · 90% interval — · excess at 3% stress -0.1915; vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: insufficient_data · 90% interval — · excess at 3% stress -0.1915\n- vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0524 over 34 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-e9ec46a1b5af` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-c99a429d5321` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.6308, 0.2568] · excess at 3% stress -0.1938; vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: indistinguishable_from_noise · 90% interval [-0.6308, 0.2568] · excess at 3% stress -0.1938\n- vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0543 over 35 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-c99a429d5321` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 14,
         "options": [
           {
@@ -1424,7 +1424,7 @@
               "payload": {
                 "task_id": "sunday-assessment-scoreboard",
                 "decision": "ack_observe",
-                "finding_fingerprint": "04383f27d4c55161"
+                "finding_fingerprint": "083a08946eb85cbd"
               }
             }
           },
@@ -1436,7 +1436,7 @@
               "payload": {
                 "task_id": "sunday-assessment-scoreboard",
                 "decision": "approve",
-                "finding_fingerprint": "04383f27d4c55161"
+                "finding_fingerprint": "083a08946eb85cbd"
               }
             }
           },
@@ -1448,7 +1448,7 @@
               "payload": {
                 "task_id": "sunday-assessment-scoreboard",
                 "decision": "defer",
-                "finding_fingerprint": "04383f27d4c55161"
+                "finding_fingerprint": "083a08946eb85cbd"
               }
             }
           },
@@ -1507,7 +1507,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Horizon scan + monthly ops hygiene",
@@ -1697,7 +1697,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Ingest deviations · 3 open",
@@ -1881,7 +1881,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 36 open",
@@ -2069,7 +2069,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -2097,7 +2097,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-29T10:25:25.274895+00:00",
+          "updated_at": "2026-12-29T13:56:26.442024+00:00",
           "fingerprint": "96a0d726993620a8",
           "bullets": [
             "Active uncommented cards: 12",
@@ -2128,7 +2128,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-29T10:25:25.274895+00:00",
+        "updated_at": "2026-12-29T13:56:26.442024+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2256,7 +2256,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -2284,7 +2284,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-29T10:25:25.270591+00:00",
+          "updated_at": "2026-12-29T13:56:26.434204+00:00",
           "fingerprint": "4aa384087c113c59",
           "bullets": [
             "Active uncommented cards: 12",
@@ -2315,7 +2315,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-29T10:25:25.270591+00:00",
+        "updated_at": "2026-12-29T13:56:26.434204+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2443,7 +2443,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 49 active",
@@ -2471,7 +2471,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 49 active",
-          "updated_at": "2026-12-29T10:25:25.112581+00:00",
+          "updated_at": "2026-12-29T13:56:26.166105+00:00",
           "fingerprint": "b6853ce3cb7050cf",
           "bullets": [
             "Active uncommented cards: 49",
@@ -2502,7 +2502,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 49 active",
-        "updated_at": "2026-12-29T10:25:25.112581+00:00",
+        "updated_at": "2026-12-29T13:56:26.166105+00:00",
         "fingerprint": "b6853ce3cb7050cf",
         "bullets": [
           "Active uncommented cards: 49",
@@ -2630,7 +2630,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2800,7 +2800,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2970,7 +2970,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3140,7 +3140,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3310,7 +3310,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3480,7 +3480,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3650,7 +3650,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3820,7 +3820,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3990,7 +3990,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4160,7 +4160,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Deferred idea triggers met",
@@ -4296,7 +4296,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Parked engineering tasks need manual review",
@@ -4433,7 +4433,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
@@ -4567,7 +4567,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-29T10:46:57.214673Z",
+        "updated_at": "2026-12-29T14:22:14.278375Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
@@ -4785,7 +4785,7 @@
       "id": "rec-7e9bade64fb9",
       "task_id": "human:weekday-engineering-parked-backlog-clear",
       "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 5 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-29T10:24:42.541762+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 5 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-29T14:21:56.117472+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
@@ -4794,7 +4794,7 @@
           "finding_fingerprint": "48c84d74ba3f6450"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-7e9bade64fb9` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 5 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-29T10:24:42.541762+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 5 (attention ~3)\n- Queue-clearing pause active: False — evaluated 2026-12-29T10:24:42.541762+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-7e9bade64fb9` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-7e9bade64fb9` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 3 attention-parked eng tasks detail: Parked tasks: 5 (attention ~3); Queue-clearing pause active: False — evaluated 2026-12-29T14:21:56.117472+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 5 (attention ~3)\n- Queue-clearing pause active: False — evaluated 2026-12-29T14:21:56.117472+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-7e9bade64fb9` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 13,
       "options": [
         {
@@ -4842,19 +4842,19 @@
       ]
     },
     {
-      "id": "rec-e9ec46a1b5af",
+      "id": "rec-c99a429d5321",
       "task_id": "human:sunday-assessment-scoreboard",
       "summary": "Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary not scored detail: ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: insufficient_data · 90% interval — · excess at 3% stress -0.1915; vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance); AI gate binds: False (N189 while it never binds)",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.6308, 0.2568] · excess at 3% stress -0.1938; vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance); AI gate binds: False (N189 while it never binds)",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
           "task_id": "sunday-assessment-scoreboard",
           "decision": "ack_observe",
-          "finding_fingerprint": "04383f27d4c55161"
+          "finding_fingerprint": "083a08946eb85cbd"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-e9ec46a1b5af` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary not scored detail: ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: insufficient_data · 90% interval — · excess at 3% stress -0.1915; vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — too few marks to judge. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: insufficient_data · 90% interval — · excess at 3% stress -0.1915\n- vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0524 over 34 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-e9ec46a1b5af` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-c99a429d5321` (human task `sunday-assessment-scoreboard`):\nTitle: Read the assessment scoreboard (primary vs control; promotion gate)\nSummary: Review new analysis on “Read the assessment scoreboard (primary vs control; promotion gate)”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: Assessment scoreboard · primary indistinguishable_from_noise detail: ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).; Primary verdict: indistinguishable_from_noise · 90% interval [-0.6308, 0.2568] · excess at 3% stress -0.1938; vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance); AI gate binds: False (N189 while it never binds)\nReview detail:\n- ai_judgment_matched30_fair: total return -1.6% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).\n- Primary verdict: indistinguishable_from_noise · 90% interval [-0.6308, 0.2568] · excess at 3% stress -0.1938\n- vs control buy_tier_matched30_fair: difference 0.0259 (common window, not significance)\n- AI gate binds: False (N189 while it never binds)\n- twin ai_judgment_matched30_fair: difference -0.0158 over 10 days\n- twin buy_tier_matched30_fair: difference -0.0543 over 35 days\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Approve gate (observe-only)\n3) Defer / rewrite runbook expectation\n4) Open runbook\n5) Discuss in Project chat\nSay: discuss daily recommendation `rec-c99a429d5321` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 14,
       "options": [
         {
@@ -4865,7 +4865,7 @@
             "payload": {
               "task_id": "sunday-assessment-scoreboard",
               "decision": "ack_observe",
-              "finding_fingerprint": "04383f27d4c55161"
+              "finding_fingerprint": "083a08946eb85cbd"
             }
           }
         },
@@ -4877,7 +4877,7 @@
             "payload": {
               "task_id": "sunday-assessment-scoreboard",
               "decision": "approve",
-              "finding_fingerprint": "04383f27d4c55161"
+              "finding_fingerprint": "083a08946eb85cbd"
             }
           }
         },
@@ -4889,7 +4889,7 @@
             "payload": {
               "task_id": "sunday-assessment-scoreboard",
               "decision": "defer",
-              "finding_fingerprint": "04383f27d4c55161"
+              "finding_fingerprint": "083a08946eb85cbd"
             }
           }
         },
@@ -5999,7 +5999,7 @@
   },
   "project_sync": {
     "notes_fingerprint": null,
-    "synced_at": "2026-12-29T10:46:57.214673Z",
+    "synced_at": "2026-12-29T14:22:14.278375Z",
     "method": "morning_builder_reads_committed_export_or_manual"
   },
   "illumination_hints": {
