@@ -889,6 +889,99 @@ def maybe_refresh_strategy_book_slot_ranking_bench(
     }
 
 
+def _forward_status_pending_fill_memo_view(pass_summary: dict[str, Any]) -> dict[str, Any]:
+    """Public ``pending_fill_memo_pass`` slice for ``strategy_book_forward_status.json``."""
+    view = {
+        key: pass_summary[key]
+        for key in (
+            "spend_enabled",
+            "pending_fill_candidates",
+            "requested",
+            "attempted",
+            "backlog_after_pass",
+            "stopped_reason",
+            "memo_time_budget_seconds",
+            "memo_per_run_cap",
+            "skipped_budget",
+            "skipped_runner",
+            "written_paths",
+            "observe_only",
+        )
+        if key in pass_summary
+    }
+    if pass_summary.get("error"):
+        view["error"] = str(pass_summary["error"])
+    return view
+
+
+def maybe_refresh_strategy_book_pending_fill_memo_pass(
+    *,
+    repo_root: Path | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Backfill ``pending_fill_memo_pass`` on forward status when the workflow skipped it.
+
+    Finding family ``a176f8190a2ac0e0`` (Strategy book pending-fill memo pass): ingest-improvement
+    already calls ``refresh_dashboard_bundle`` after gap-closure. Replays the after-walk memo
+    pass against committed observe only; does not change live signals or paper-fund behaviour.
+    """
+    from value_investor.strategy_book_forward import latest_forward_slot
+    from value_investor.strategy_book_memo_job import run_pending_fill_memo_pass
+    from value_investor.strategy_book_rules import FORWARD_STATUS_NAME, forward_live
+    from value_investor.strategy_book_signals import repo_paths
+
+    root = Path(repo_root) if repo_root is not None else Path.cwd()
+    moment = now or datetime.now(UTC)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=UTC)
+
+    paths = repo_paths(root)
+    status_path = paths.data / FORWARD_STATUS_NAME
+    if not status_path.is_file():
+        return {"refreshed": False, "skipped": True, "note": "no_forward_status"}
+
+    try:
+        status = read_json(status_path)
+    except (OSError, ValueError, TypeError) as exc:
+        return {"refreshed": False, "error": str(exc)}
+    if not isinstance(status, dict):
+        return {"refreshed": False, "error": "forward_status_not_object"}
+
+    pass_row = status.get("pending_fill_memo_pass")
+    if isinstance(pass_row, dict):
+        slot = latest_forward_slot(moment)
+        stamp = _parse_store_timestamp(status.get("generated_at"))
+        if stamp is not None and stamp >= slot and not pass_row.get("error"):
+            return {
+                "refreshed": False,
+                "skipped": True,
+                "generated_at": status.get("generated_at"),
+                "slot": slot.isoformat(),
+            }
+
+    if not forward_live(paths.registration):
+        return {"refreshed": False, "skipped": True, "note": "forward_not_live"}
+
+    try:
+        pass_summary = run_pending_fill_memo_pass(
+            repo_root=root,
+            now=moment,
+            persist=True,
+        )
+    except Exception as exc:  # noqa: BLE001 — overlay refresh must still succeed
+        logger.warning("Pending-fill memo pass backfill failed for %s: %s", root, exc)
+        return {"refreshed": False, "error": str(exc)}
+
+    status = dict(status)
+    status["pending_fill_memo_pass"] = _forward_status_pending_fill_memo_view(pass_summary)
+    write_json(status_path, status, compact=False)
+    return {
+        "refreshed": True,
+        "requested": pass_summary.get("requested"),
+        "pending_fill_candidates": pass_summary.get("pending_fill_candidates"),
+    }
+
+
 def refresh_dashboard_bundle(
     bundle_path: Path,
     *,
@@ -952,6 +1045,7 @@ def refresh_dashboard_bundle(
     if repo_root is not None:
         maybe_refresh_strategy_book_regime_wait_shadow(repo_root=repo_root)
         maybe_refresh_strategy_book_slot_ranking_bench(repo_root=repo_root)
+        maybe_refresh_strategy_book_pending_fill_memo_pass(repo_root=repo_root)
     return len(documents)
 
 
