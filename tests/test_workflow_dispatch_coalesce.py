@@ -228,6 +228,8 @@ def test_coalesced_dispatch_queues_when_lane_busy(tmp_path: Path, monkeypatch):
 def test_coalesced_dispatch_uses_actions_gh_token(monkeypatch):
     monkeypatch.delenv("WORKFLOW_DISPATCH_PAT", raising=False)
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("GITHUB_EVENT_PATH", raising=False)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
     monkeypatch.setenv("GH_TOKEN", "ghs_actions_only")
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     monkeypatch.setenv("GITHUB_REPOSITORY", "owner/value_investor")
