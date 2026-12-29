@@ -48,9 +48,7 @@ def resolve_github_api_token() -> str | None:
             continue
         if not is_integration_token(value):
             return value
-        if key == "GITHUB_TOKEN" or (
-            key == "GH_TOKEN" and running_in_github_actions()
-        ):
+        if key == "GITHUB_TOKEN" or (key == "GH_TOKEN" and running_in_github_actions()):
             return value
     return None
 
@@ -86,9 +84,7 @@ def workflow_dispatch_blocked_reason() -> str | None:
             head_repo = str(repo.get("full_name") or "").strip()
     base_repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
     if head_repo and base_repo and head_repo.casefold() != base_repo.casefold():
-        return (
-            f"fork pull_request from {head_repo} — GITHUB_TOKEN cannot workflow_dispatch"
-        )
+        return f"fork pull_request from {head_repo} — GITHUB_TOKEN cannot workflow_dispatch"
     return None
 
 

@@ -61,8 +61,8 @@ from value_investor.ingest_loop import (
 from value_investor.so_what_closure import apply_so_what_auto_queue
 from value_investor.storage import COMMITTED_HISTORY_DIR, read_json, write_json
 from value_investor.workflow_pat import (
-    resolve_github_api_token,
     require_github_api_token,
+    resolve_github_api_token,
     workflow_dispatch_blocked_reason,
 )
 
