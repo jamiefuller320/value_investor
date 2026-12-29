@@ -256,7 +256,9 @@ def format_common_issues_markdown(summary: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
+            "Authoritative green: `ftse-project-traffic pr-green --pr N --wait` (quote verdict line).",
             'Record: `ftse-project-traffic record-fix --pr N --kind ci_check --reason "…"`',
+            'Misreported green: `--reason misreported_green` when fixing a false green claim.',
             "Summarize: `ftse-project-traffic common-issues`",
         ]
     )

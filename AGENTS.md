@@ -201,6 +201,27 @@ Prefer a **new agent session** for a new major workstream after a long multi-top
 
 Before every `git push`, run `bash scripts/agent_push_prep.sh --fetch` (merge `origin/main`, bot JSON takes main on conflict, `ftse-defer rebase-ids`, scoped ruff) or install `scripts/install_agent_git_hooks.sh` for ruff-only local hooks.
 
+## PR CI green (required)
+
+Never tell a human or coordinator that a PR is **green**, **ready for review**, or **all checks pass** unless
+`ftse-project-traffic pr-green` returned exit code `0` for the PR's **current head**. Quote the command's
+one-line verdict verbatim in your status (e.g. `GREEN abc123… 12/12`). Do not use `gh pr checks`, local
+pytest, or a single workflow as a substitute.
+
+```bash
+ftse-project-traffic pr-green --pr <N> --wait
+```
+
+Exit codes: `0` green, `1` failing check on head, `2` pending/timeout (including an empty check set).
+
+When you previously reported green and a later `pr-green` shows failure or a newer head, record it:
+
+```bash
+ftse-project-traffic record-fix --pr <N> --kind ci_check \
+  --reason "misreported_green" --failed-checks "…" \
+  --notes "claimed green before pr-green confirmed head"
+```
+
 ## PR fix occasion log (required)
 
 When a human asks you to **fix failing PR checks** or a **blocked merge**, record the

@@ -77,6 +77,7 @@ Implement ONLY that one task. Rules:
 9. Do NOT change paper-fund, simulator, or live signal thresholds unless the task explicitly requires it.
 10. When `auto_merge` is true on the task, keep the diff minimal and within `allowed_paths` so CI and the path guard can merge automatically.
 11. Do not create or edit `docs/research/` or `docs/data/research/` source artifacts (`screening_snapshot.json`, `peer_model_pass_table.json`, and similar) unless that exact path is listed in `allowed_paths`. Overlay unit tests should construct fixtures in-memory; those dumps trip the engineering path guard.
+12. Do not claim a PR is green or ready until `ftse-project-traffic pr-green --pr <N> --wait` exits `0` on the current head; quote its one-line verdict if you report status.
 
 When finished, write a markdown report to:
 {result_path}

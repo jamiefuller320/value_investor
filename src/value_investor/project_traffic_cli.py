@@ -19,6 +19,7 @@ from value_investor.pr_fix_occasions import (
     record_pr_fix_occasion,
     summarize_common_failure_reasons,
 )
+from value_investor.pr_green import evaluate_pr_green, format_pr_green_output
 from value_investor.project_traffic import (
     COMMITTED_TASKS_PATH,
     DEFAULT_DIGEST_MARKDOWN_PATH,
@@ -154,6 +155,41 @@ def _cmd_record_fix(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_pr_green(args: argparse.Namespace) -> int:
+    result = evaluate_pr_green(
+        args.pr,
+        repo=args.repo,
+        wait=args.wait,
+        timeout_seconds=args.timeout,
+        poll_interval_seconds=args.poll,
+    )
+    output = format_pr_green_output(result)
+    if args.json:
+        _print_json(
+            {
+                "verdict_line": result.verdict_line(),
+                "exit_code": result.exit_code,
+                "pr_number": result.pr_number,
+                "head_sha": result.head_sha,
+                "initial_head_sha": result.initial_head_sha,
+                "head_moved": result.head_moved,
+                "timed_out": result.timed_out,
+                "checks": [
+                    {
+                        "name": row.name,
+                        "category": row.category,
+                        "url": row.url,
+                        "source": row.source,
+                    }
+                    for row in result.checks
+                ],
+            }
+        )
+    else:
+        print(output)
+    return result.exit_code
+
+
 def _cmd_common_issues(args: argparse.Namespace) -> int:
     payload = load_pr_fix_occasions(args.log_path)
     summary = summarize_common_failure_reasons(
@@ -244,6 +280,36 @@ def main(argv: list[str] | None = None) -> int:
     record_p.add_argument("--dry-run", action="store_true")
     record_p.add_argument("--json", action="store_true")
     record_p.set_defaults(func=_cmd_record_fix)
+
+    pr_green_p = sub.add_parser(
+        "pr-green",
+        help="Authoritative PR CI verdict pinned to the current head SHA (all workflows)",
+    )
+    pr_green_p.add_argument("--pr", type=int, required=True, help="Pull request number")
+    pr_green_p.add_argument(
+        "--repo",
+        default=None,
+        help="owner/name (default: GITHUB_REPOSITORY or gh repo view)",
+    )
+    pr_green_p.add_argument(
+        "--wait",
+        action="store_true",
+        help="Poll until no checks are queued or in progress (or timeout)",
+    )
+    pr_green_p.add_argument(
+        "--timeout",
+        type=float,
+        default=1800.0,
+        help="Max seconds to wait with --wait (default: 1800)",
+    )
+    pr_green_p.add_argument(
+        "--poll",
+        type=float,
+        default=15.0,
+        help="Seconds between polls with --wait (default: 15)",
+    )
+    pr_green_p.add_argument("--json", action="store_true")
+    pr_green_p.set_defaults(func=_cmd_pr_green)
 
     common_p = sub.add_parser(
         "common-issues",
