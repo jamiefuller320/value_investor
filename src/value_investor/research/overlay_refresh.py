@@ -550,12 +550,17 @@ def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
     return note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH
 
 
+_GAP_FILL_TSX_ASIA_BUCKETS = frozenset({"tsx", "asia"})
+
+
 _REGIONAL_GAP_FILL_BODY_NOTES = frozenset(
     {
         "refetch_uk_primary_filing_bodies",
         "refetch_euro_filings_primary_bodies",
         "refetch_us_exchange_filing_bodies",
         "refetch_asx_exchange_filing_bodies",
+        "refetch_tsx_exchange_filing_bodies",
+        "refetch_asia_exchange_filing_bodies",
         "library_cold_filing_bodies_hydrate",
         "library_cold_and_universe_archive_body_hydrate",
         "universe_archive_filing_bodies_hydrate",
@@ -1120,6 +1125,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
             install_gap_fill_euro_filing_bodies_refresh_hook()
             install_gap_fill_asx_filing_bodies_refresh_hook()
             install_gap_fill_us_filing_bodies_refresh_hook()
+            install_gap_fill_tsx_asia_filing_bodies_refresh_hook()
             install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
             install_gap_fill_ch_parse_quality_refresh_hook()
 
@@ -1133,6 +1139,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
     install_gap_fill_euro_filing_bodies_refresh_hook()
     install_gap_fill_asx_filing_bodies_refresh_hook()
     install_gap_fill_us_filing_bodies_refresh_hook()
+    install_gap_fill_tsx_asia_filing_bodies_refresh_hook()
     install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
     install_gap_fill_ch_parse_quality_refresh_hook()
 
@@ -2288,6 +2295,214 @@ def install_gap_fill_us_filing_bodies_refresh_hook() -> None:
 
     _prepare_with_us_filing_bodies._gap_fill_us_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_us_filing_bodies
+
+
+def _refetch_exchange_filings_full_bodies(
+    filings_dir: Path,
+    *,
+    ticker: str,
+    company_name: str,
+    sources_dir: Path,
+    market: str | None,
+    max_bodies: int,
+    note: str,
+) -> dict[str, Any]:
+    """Re-ingest exchange filings then deepen bodies (exchange_filings_full ladder)."""
+    from value_investor.research.filings import (
+        ingest_filings,
+        prune_orphaned_filing_bodies,
+        reconcile_filings_index_body_flags,
+        refetch_missing_filing_bodies,
+        refetch_residual_filing_bodies,
+    )
+
+    ingest_filings(
+        ticker=ticker,
+        company_name=company_name,
+        sources_dir=sources_dir,
+        market=market,
+        deepen_history=True,
+    )
+    reconcile_filings_index_body_flags(
+        filings_dir,
+        company_name=company_name,
+        ticker=ticker,
+    )
+    residual = refetch_residual_filing_bodies(
+        filings_dir,
+        ticker=ticker,
+        company_name=company_name,
+        max_bodies=max_bodies,
+    )
+    missing = refetch_missing_filing_bodies(filings_dir, max_bodies=max_bodies)
+    prune_orphaned_filing_bodies(filings_dir)
+    before = int(missing.get("with_body_before") or residual.get("with_body_before") or 0)
+    after = int(missing.get("with_body_after") or residual.get("with_body_after") or before)
+    fetched = int(residual.get("fetched") or 0) + int(missing.get("fetched") or 0)
+    return {
+        "attempted": int(residual.get("attempted") or 0) + int(missing.get("attempted") or 0),
+        "fetched": fetched,
+        "with_body_before": before,
+        "with_body_after": after,
+        "residual": residual,
+        "missing_refetch": missing,
+        "ticker": ticker,
+        "note": note,
+    }
+
+
+def _refetch_tsx_exchange_filing_bodies(
+    filings_dir: Path,
+    *,
+    ticker: str,
+    company_name: str,
+    sources_dir: Path,
+    market: str | None,
+    max_bodies: int = 20,
+) -> dict[str, Any]:
+    return _refetch_exchange_filings_full_bodies(
+        filings_dir,
+        ticker=ticker,
+        company_name=company_name,
+        sources_dir=sources_dir,
+        market=market,
+        max_bodies=max_bodies,
+        note="refetch_tsx_exchange_filing_bodies",
+    )
+
+
+def _refetch_asia_exchange_filing_bodies(
+    filings_dir: Path,
+    *,
+    ticker: str,
+    company_name: str,
+    sources_dir: Path,
+    market: str | None,
+    max_bodies: int = 20,
+) -> dict[str, Any]:
+    return _refetch_exchange_filings_full_bodies(
+        filings_dir,
+        ticker=ticker,
+        company_name=company_name,
+        sources_dir=sources_dir,
+        market=market,
+        max_bodies=max_bodies,
+        note="refetch_asia_exchange_filing_bodies",
+    )
+
+
+def install_gap_fill_tsx_asia_filing_bodies_refresh_hook() -> None:
+    """TSX / hang_seng library body refetch on gap-fill packs for library ingest shards.
+
+    ``prepare_gap_fill_source_pack`` only runs ``refetch_missing_filing_bodies``;
+    gap-closure batching needs a second pass that re-ingests exchange filings then
+    residual body download (``exchange_filings_full``). Finding family
+    ``afa8f40f7e8d96df`` (Automation scheduling needs attention): P1 ``filing_bodies``
+    gaps on ``MRU.TO`` and ``1109.HK`` skipped the regional hook chain while factory
+    ingest loops were behind; Sunday ingest-improvement dry runs can deepen bodies without
+    rememo spray.
+    """
+    if getattr(install_gap_fill_tsx_asia_filing_bodies_refresh_hook, "_installed", False):
+        return
+    install_gap_fill_tsx_asia_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
+
+    from value_investor.research import gap_fill_sources
+
+    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_tsx_asia_filing_bodies_hook", False):
+        return
+
+    def _prepare_with_tsx_asia_filing_bodies(**kwargs: Any) -> dict[str, Any]:
+        payload = original_prepare(**kwargs)
+        ticker = str(kwargs.get("ticker") or "")
+        market = kwargs.get("market")
+        bucket = _gap_fill_market_bucket(market, ticker)
+        if bucket not in _GAP_FILL_TSX_ASIA_BUCKETS:
+            return payload
+
+        sources_dir = Path(kwargs["sources_dir"])
+        company_name = str(kwargs.get("company_name") or "")
+        filings_dir = sources_dir / "filings"
+        refresh_key = "tsx_exchange_body_refresh" if bucket == "tsx" else "asia_exchange_body_refresh"
+
+        exchange_refresh: dict[str, Any] | None = None
+        try:
+            if _gap_fill_retry_uk_primary_body_refresh(payload):
+                refetch = (
+                    _refetch_tsx_exchange_filing_bodies
+                    if bucket == "tsx"
+                    else _refetch_asia_exchange_filing_bodies
+                )
+                exchange_refresh = refetch(
+                    filings_dir,
+                    ticker=ticker,
+                    company_name=company_name,
+                    sources_dir=sources_dir,
+                    market=market,
+                    max_bodies=20,
+                )
+            else:
+                exchange_refresh = dict(
+                    payload.get(refresh_key) or payload.get("body_refetch") or {}
+                )
+                exchange_refresh.setdefault("ticker", ticker)
+                note = (
+                    "refetch_tsx_exchange_filing_bodies"
+                    if bucket == "tsx"
+                    else "refetch_asia_exchange_filing_bodies"
+                )
+                exchange_refresh.setdefault("note", note)
+        except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
+            logger.warning("TSX/Asia exchange body gap-fill refresh failed for %s: %s", ticker, exc)
+            exchange_refresh = {"fetched": 0, "ticker": ticker, "note": str(exc)}
+
+        yahoo_refresh: dict[str, Any] | None = None
+        try:
+            from value_investor.research.filings import refresh_sources_yahoo_cashflow_metrics
+
+            yahoo_refresh = refresh_sources_yahoo_cashflow_metrics(
+                ticker=ticker,
+                sources_dir=sources_dir,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Yahoo cash-flow gap-fill refresh failed for %s: %s", ticker, exc)
+            yahoo_refresh = {"updated": False, "ticker": ticker, "note": str(exc)}
+
+        payload = dict(payload)
+        payload[refresh_key] = exchange_refresh
+        payload["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
+        if int((exchange_refresh or {}).get("fetched") or 0) > 0:
+            payload["body_refetch"] = exchange_refresh
+        payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
+
+        map_path = sources_dir / "gap_fill_source_map.json"
+        resolved = resolve_json_path(map_path)
+        if resolved is not None:
+            try:
+                source_map = read_json(resolved)
+            except (OSError, ValueError, TypeError):
+                source_map = dict(payload)
+            else:
+                source_map = dict(source_map)
+            source_map[refresh_key] = exchange_refresh
+            source_map["yahoo_cashflow_metrics_refresh"] = yahoo_refresh
+            source_map["inventory"] = payload["inventory"]
+            if int((exchange_refresh or {}).get("fetched") or 0) > 0:
+                source_map["body_refetch"] = exchange_refresh
+            instructions = str(source_map.get("instructions") or "")
+            if refresh_key not in instructions:
+                shard = "tsx60" if bucket == "tsx" else "hang_seng"
+                source_map["instructions"] = (
+                    instructions.rstrip()
+                    + f" Compare {refresh_key} vs yahoo_cashflow_metrics_refresh "
+                    f"when deepening {shard} buy-tier announcement bodies (observe-only)."
+                )
+            write_json(map_path, source_map, compact=False, compress=False)
+
+        return payload
+
+    _prepare_with_tsx_asia_filing_bodies._gap_fill_tsx_asia_filing_bodies_hook = True  # type: ignore[attr-defined]
+    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_tsx_asia_filing_bodies
 
 
 def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:

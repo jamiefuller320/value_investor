@@ -935,6 +935,94 @@ def test_gap_fill_asx_prepare_retries_announcement_bodies_when_prepare_thin(
 
 
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.overlay_refresh._refetch_tsx_exchange_filing_bodies")
+def test_gap_fill_tsx_prepare_retries_exchange_bodies_when_prepare_thin(
+    mock_tsx: object,
+    mock_yahoo: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261229-06 / afa8f40f7e8d96df: tsx60 gap-fill must deepen filing bodies."""
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_tsx_asia_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_tsx_asia_filing_bodies_refresh_hook()
+    mock_tsx.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 5,
+        "note": "refetch_tsx_exchange_filing_bodies",
+        "ticker": "MRU.TO",
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "MRU.TO"}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="MRU.TO",
+            company_name="Metro Inc",
+            sources_dir=tmp_path,
+            open_questions=["annual report filing bodies"],
+            market="tsx60",
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_tsx.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["tsx_exchange_body_refresh"]["fetched"] == 2
+    assert pack["body_refetch"]["fetched"] == 2
+
+
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.overlay_refresh._refetch_asia_exchange_filing_bodies")
+def test_gap_fill_asia_prepare_retries_exchange_bodies_when_prepare_thin(
+    mock_asia: object,
+    mock_yahoo: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261229-06 / afa8f40f7e8d96df: hang_seng gap-fill must deepen filing bodies."""
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_tsx_asia_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_tsx_asia_filing_bodies_refresh_hook()
+    mock_asia.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 5,
+        "note": "refetch_asia_exchange_filing_bodies",
+        "ticker": "1109.HK",
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "1109.HK"}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches()
+    patches = stubs + (
+        patch(
+            "value_investor.research.filings.ensure_hkex_direct_filings_ingested",
+            return_value={"fetched": 0, "with_body_after": 0},
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="1109.HK",
+            company_name="China Resources Land",
+            sources_dir=tmp_path,
+            open_questions=["annual report filing bodies"],
+            market="hang_seng",
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    mock_asia.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["asia_exchange_body_refresh"]["fetched"] == 2
+    assert pack["body_refetch"]["fetched"] == 2
+
+
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.overlay_refresh._refetch_us_exchange_filing_bodies")
 def test_gap_fill_us_prepare_retries_edgar_bodies_when_prepare_thin(
     mock_us: object,
