@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 29 · Updated 2026-12-29T18:37:28.891100+00:00 · Mode: structured_verdict_update_
+_Version 30 · Updated 2026-12-29T20:07:15.526457+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.60
 Call63: inline
-Rationale: Fresh yield commentary highlights worsening FCF dividend cover while milvexian and cliff risks are unchanged, so research still only partly supports the screen’s strong buy.
+Rationale: Milvexian miss and patent-cliff risks persist with press on thin FCF dividend cover; unchanged filings still leave research only partly aligned with the strong buy screen.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -133,3 +133,7 @@ No new issuer SEC filings in supplied sources; FY2025 SEC-tagged operating and f
 ### 2026-12-29T18:37:28.891100+00:00
 Since 14:37 UTC, 29 Dec press flags a thinner dividend cushion as payouts exceed half of trailing free cash flow, plus ex-dividend and technical items; milvexian and Eliquis-cliff overhang are unchanged.  
 No new issuer SEC filings in supplied sources; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-29T20:07:15.526457+00:00
+Since 18:37 UTC, the 20:06 news batch returned no articles; milvexian, Eliquis-cliff and dividend-cushion narrative is unchanged.  
+29 Dec source refresh shows no new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.

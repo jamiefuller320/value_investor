@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 75 · Updated 2026-12-29T18:48:18.343285+00:00 · Mode: structured_verdict_update_
+_Version 76 · Updated 2026-12-29T20:15:36.303471+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Quantitative cheapness and nine-month cash flow still underpin the screen, but fresh headlines offer no filing-backed split detail—research only partly confirms strong buy.
+Rationale: Screen cheapness and nine-month filing cash flow still support the case, but missing split economics and an empty headline batch leave research only partly confirming strong buy.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -374,3 +374,8 @@ No material change to the accumulate overlay versus the 28 Dec refresh.
 Since 14:45 UTC, headlines cite ~$80.15 technical resistance, CVS pharmacist-scope advocacy, and a UnitedHealth-only five-year return piece (news only, not filings).  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 14:45 refresh.
+
+### 2026-12-29T20:15:36.303471+00:00
+Since 18:48 UTC on 29 Dec the supplied news batch is empty; no new CVS headlines in the pack.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 18:48 refresh.

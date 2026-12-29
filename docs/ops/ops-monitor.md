@@ -108,8 +108,32 @@ lane change and readiness gate (see N152 / P1 pin rules).
 
   Ops email puts highlighted tier-0 rows above the fold. Recovery runs in flight mark the
   main-fail finding `fixed=true` for the needs-investigation list but highlights still
-  fire when unfixed. `auto_fixable=false` (T0–T2 heals land in PR4). Store is in
-  ops-monitor `GHA_COMMIT_OPTIONAL`.
+  fire when unfixed. `auto_fixable=false`.
+
+- **Fix-authority ladder (PR4)** — `apply_auto_fixes` runs
+  `workflow_fix_authority.apply_workflow_fix_authority_ladder` on **Main workflow failed**
+  rows using `workflow_run_health.json` RCA fields:
+
+  | Tier | Authority |
+  |------|-----------|
+  | **T0** | Bounded `gh run rerun --failed` for `transient_infra` when
+    `data_self_heal.choose_playbook` says `rerun_transient` / `clear_stale_lock`; max **2**
+    per workflow+signature / **24h**; honour `wait_cooloff` (no rerun). Two failed T0 verifies
+    on the same signature escalate to **T2**. |
+  | **T1** | Existing ops-monitor auto-dispatches (overdue, lane heals, close refresh, …). |
+  | **T2** | Supervised engineering task with log excerpt + RCA (`auto_merge=false`; overnight
+    cap unchanged). Dedupes against open tasks from **ci_failure**, **data_self_heal**,
+    **workflow_failure**, or ladder (`run_id` or `workflow`). `regression_ci` on **ci.yml** /
+    **ci-main-nightly.yml** defers one ops pass to **ci-fix** before drafting. Allowed paths
+    derive from RCA/lane (`src/`, `tests/`, `scripts/`, workflow, `docs/ops`). Max **3**
+    auto-dispatches per signature / **week**, then Daily hub (T3). |
+  | **T3** | Hub only — strategy / live-capital / gate / LLM markers; `strategy-book-forward`,
+    sealed-book paths. |
+
+  Every automated step appends to `self_heal_log.json` (`source=workflow_fix_authority`) and
+  `workflow_run_health.json` → `ladder_actions`.   After T1 dispatches in **`run_ops_monitor`** (apply pass), **post-heal verify**
+  runs committed pair + `committed_data` invariants; failures unmark `fixed:true` on dispatch
+  findings. Store is in ops-monitor `GHA_COMMIT_OPTIONAL`.
 
 - **CI pytest shard durations** — PR CI balances pytest shards using
   `tests/ci_pytest_durations.json`. Nightly full checkout on main runs

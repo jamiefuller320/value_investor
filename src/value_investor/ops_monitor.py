@@ -7145,6 +7145,24 @@ def apply_auto_fixes(
                     finding.fixed = True
                     finding.action_taken = action
 
+    if apply:
+        from value_investor.workflow_fix_authority import (
+            apply_workflow_fix_authority_ladder,
+        )
+
+        has_tier0_main_fail = any(
+            f.title.startswith("Main workflow failed:") and not f.fixed for f in findings
+        )
+        if has_tier0_main_fail:
+            results.extend(
+                apply_workflow_fix_authority_ladder(
+                    findings,
+                    apply=True,
+                    data_dir=Path("docs/data"),
+                    tasks_path=tasks_path,
+                )
+            )
+
     return results
 
 
@@ -8003,6 +8021,14 @@ def run_ops_monitor(
         token=token,
         apply=apply_fixes,
     )
+    if apply_fixes:
+        from value_investor.workflow_fix_authority import finalize_t1_dispatches_after_verify
+
+        finalize_t1_dispatches_after_verify(
+            findings,
+            auto_fixes,
+            repo_root=Path(__file__).resolve().parents[2],
+        )
 
     sync_report = run_engineering_sync(
         tasks_path=tasks_path,

@@ -349,6 +349,7 @@ def build_tier0_registry(
             "signature_key": (classification or {}).get("signature_key"),
             "identical_signature_streak": identical_streak,
             "dispatch_kind": (classification or {}).get("dispatch_kind"),
+            "log_excerpt": (log_excerpt or "")[:4000] if log_excerpt else "",
         }
 
     store = {

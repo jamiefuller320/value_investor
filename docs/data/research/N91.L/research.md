@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 37 · Updated 2026-12-29T19:10:24.861132+00:00 · Mode: structured_verdict_update_
+_Version 38 · Updated 2026-12-29T20:37:45.287548+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -192,5 +192,10 @@ No material change.
 
 ### 2026-12-29T19:10:24.861132+00:00
 No new RNS, filings or news in `news_batch_20261229_190934.json` since the 29 Dec 15:09 refresh.  
+H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend), the 21 Dec buyback RNS and the 18 Dec Protea holding notice remain the latest disclosures.  
+No material change.
+
+### 2026-12-29T20:37:45.287548+00:00
+No new RNS, filings or news in `news_batch_20261229_203653.json` since the 29 Dec 19:10 refresh.  
 H1 interim (£4.2bn net outflows, +19% adjusted operating profit, 6.3p dividend), the 21 Dec buyback RNS and the 18 Dec Protea holding notice remain the latest disclosures.  
 No material change.
