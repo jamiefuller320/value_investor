@@ -414,6 +414,26 @@ jobs:
           GHA_COMMIT_ATTEMPTS: "30"
         run: |
           set -euo pipefail
+          PENDING_FILL_MEMO_WRITTEN="$(python3 - <<'PY' 2>/dev/null || true
+          import json
+          from pathlib import Path
+          paths: list[str] = ["docs/data/strategy_book_memo_log.jsonl"]
+          status_path = Path("docs/data/strategy_book_forward_status.json")
+          try:
+              status = json.loads(status_path.read_text(encoding="utf-8"))
+          except (OSError, ValueError):
+              status = {}
+          pf = status.get("pending_fill_memo_pass")
+          if isinstance(pf, dict):
+              if int(pf.get("requested") or 0) > 0:
+                  paths.append("docs/data/library/policy.json")
+              for rel in pf.get("written_paths") or []:
+                  text = str(rel)
+                  if text.startswith("docs/data/") and "/research/" in text and text not in paths:
+                      paths.append(text)
+          print("\n".join(paths))
+          PY
+          )"
           MEMO_WRITTEN="$(python3 - <<'PY'
           import json
           from pathlib import Path
@@ -431,7 +451,8 @@ jobs:
           PY
           )"
           USAGE_WRITTEN="$(git status --porcelain -- docs/data/agent_usage docs/data/agent_usage_cost_backfill.json | awk '{print $NF}')"
-          export GHA_COMMIT_OWNED="docs/data/strategy_book_observe.json
+          export GHA_COMMIT_OWNED="${PENDING_FILL_MEMO_WRITTEN}
+          docs/data/strategy_book_observe.json
           docs/data/strategy_book_review_queue.json
           docs/data/strategy_book_post_sale_notes.json
           docs/data/strategy_book_post_exit_counterfactual.json
