@@ -13,6 +13,7 @@ from value_investor.engineering_auto_merge import (
     pr_checks_successful,
 )
 from value_investor.engineering_tasks import BLOCKED_PATHS, EngineeringTask
+from value_investor.pr_green import PrGreenResult, UnifiedCheck
 
 
 def _write_task(tmp_path, task: EngineeringTask, **extra: object) -> None:
@@ -144,70 +145,71 @@ def test_evaluate_auto_merge_rejects_when_auto_merge_disabled(tmp_path):
     assert "not eligible" in decision.reason
 
 
-def test_pr_checks_successful_uses_modern_gh_json_fields():
-    """Regression: requesting removed 'conclusion' made every auto-merge skip."""
-
-    class _Result:
-        returncode = 0
-        stdout = json.dumps(
-            [
-                {"name": "test", "state": "SUCCESS", "bucket": "pass"},
-                {"name": "hunter-merge-gate", "state": "SUCCESS", "bucket": "pass"},
-                {"name": "verify-observer", "state": "SKIPPED", "bucket": "skipping"},
-            ]
-        )
-        stderr = ""
+def test_pr_checks_successful_delegates_to_pr_green():
+    green = PrGreenResult(
+        pr_number=564,
+        head_sha="f" * 40,
+        checks=[
+            UnifiedCheck("test", "pass", "", "check_run"),
+            UnifiedCheck("hunter-merge-gate", "pass", "", "check_run"),
+        ],
+    )
 
     with (
         patch("value_investor.engineering_auto_merge._github_repo", return_value="o/r"),
-        patch("value_investor.engineering_auto_merge._run_gh", return_value=_Result()) as run_gh,
+        patch(
+            "value_investor.engineering_auto_merge.evaluate_pr_green",
+            return_value=green,
+        ) as evaluate,
     ):
         ok, reason = pr_checks_successful(564)
     assert ok
-    assert reason == "all checks green"
-    assert run_gh.call_args.args[0] == ["pr", "checks", "564", "--json", "name,state,bucket"]
+    assert reason == green.verdict_line()
+    evaluate.assert_called_once_with(564, repo="o/r", wait=False)
 
 
 def test_pr_checks_successful_waits_on_pending_bucket():
-    class _Result:
-        returncode = 0
-        stdout = json.dumps(
-            [
-                {"name": "test", "state": "IN_PROGRESS", "bucket": "pending"},
-                {"name": "hunter-merge-gate", "state": "SUCCESS", "bucket": "pass"},
-            ]
-        )
-        stderr = ""
+    pending = PrGreenResult(
+        pr_number=564,
+        head_sha="f" * 40,
+        checks=[
+            UnifiedCheck("test", "pending", "", "check_run"),
+            UnifiedCheck("hunter-merge-gate", "pass", "", "check_run"),
+        ],
+    )
 
     with (
         patch("value_investor.engineering_auto_merge._github_repo", return_value="o/r"),
-        patch("value_investor.engineering_auto_merge._run_gh", return_value=_Result()),
+        patch(
+            "value_investor.engineering_auto_merge.evaluate_pr_green",
+            return_value=pending,
+        ),
     ):
         ok, reason = pr_checks_successful(564)
     assert not ok
-    assert "pending" in reason
-    assert "test" in reason
+    assert reason.startswith("NOT GREEN")
 
 
 def test_pr_checks_successful_rejects_fail_bucket():
-    class _Result:
-        returncode = 0
-        stdout = json.dumps(
-            [
-                {"name": "test", "state": "FAILURE", "bucket": "fail"},
-                {"name": "path-guard", "state": "SUCCESS", "bucket": "pass"},
-            ]
-        )
-        stderr = ""
+    failing = PrGreenResult(
+        pr_number=564,
+        head_sha="f" * 40,
+        checks=[
+            UnifiedCheck("test", "fail", "", "check_run"),
+            UnifiedCheck("path-guard", "pass", "", "check_run"),
+        ],
+    )
 
     with (
         patch("value_investor.engineering_auto_merge._github_repo", return_value="o/r"),
-        patch("value_investor.engineering_auto_merge._run_gh", return_value=_Result()),
+        patch(
+            "value_investor.engineering_auto_merge.evaluate_pr_green",
+            return_value=failing,
+        ),
     ):
         ok, reason = pr_checks_successful(564)
     assert not ok
-    assert "not green" in reason
-    assert "test" in reason
+    assert reason.startswith("NOT GREEN")
 
 
 def test_api_get_retries_transient_github_500():
@@ -249,15 +251,13 @@ def test_api_get_retries_transient_github_500():
     assert data[0]["filename"] == "tests/test_x.py"
 
 
-def test_pr_checks_successful_surfaces_unknown_json_field_errors():
-    class _Result:
-        returncode = 1
-        stdout = ""
-        stderr = 'Unknown JSON field: "conclusion"\nAvailable fields:\n  bucket\n  state\n'
-
+def test_pr_checks_successful_surfaces_pr_green_errors():
     with (
         patch("value_investor.engineering_auto_merge._github_repo", return_value="o/r"),
-        patch("value_investor.engineering_auto_merge._run_gh", return_value=_Result()),
+        patch(
+            "value_investor.engineering_auto_merge.evaluate_pr_green",
+            side_effect=RuntimeError('Unknown JSON field: "conclusion"'),
+        ),
     ):
         ok, reason = pr_checks_successful(564)
     assert not ok

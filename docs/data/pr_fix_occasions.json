@@ -1,63 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:47:32.368133+00:00",
+  "updated_at": "2026-12-29T09:13:41.383970+00:00",
   "occasion_count": 500,
   "occasions": [
-    {
-      "id": "prf-20260924-016",
-      "recorded_at": "2026-09-24T16:21:27.172872+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "validate ruff_format on market_status, shard_nav_fx_warp, test_buy_tier_level_native",
-      "pr_number": 844,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "CI / validate"
-      ],
-      "notes": null,
-      "details": {}
-    },
-    {
-      "id": "prf-20260924-017",
-      "recorded_at": "2026-09-24T16:34:06.994082+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "test_epoch0_runs_only_buy_tier_level asserts buy_tier_level but native twin last",
-      "pr_number": 844,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "test (1)"
-      ],
-      "notes": null,
-      "details": {}
-    },
-    {
-      "id": "prf-20260924-019",
-      "recorded_at": "2026-09-24T18:52:29.059455+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "rebase after #844/#845 landed",
-      "pr_number": 847,
-      "branch": null,
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": null,
-      "details": {}
-    },
     {
       "id": "prf-20260925-001",
       "recorded_at": "2026-09-25T07:52:45.769213+00:00",
@@ -9137,6 +9082,59 @@
       "failed_check_names": [],
       "notes": null,
       "details": {}
+    },
+    {
+      "id": "prf-20261229-005",
+      "recorded_at": "2026-12-29T09:13:35.663540+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "ruff: I001 import order and pr_green UP035/F841",
+      "pr_number": 1800,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "validate"
+      ],
+      "notes": "validate job failed on e54d695; scoped ruff on changed Python",
+      "details": {}
+    },
+    {
+      "id": "prf-20261229-006",
+      "recorded_at": "2026-12-29T09:13:37.731886+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "conflict after #1797 merged",
+      "pr_number": 1800,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": null,
+      "details": {}
+    },
+    {
+      "id": "prf-20261229-007",
+      "recorded_at": "2026-12-29T09:13:41.383970+00:00",
+      "source": "human_request",
+      "kind": "merge_conflict",
+      "failure_reason": "conflict after #1799 merged",
+      "pr_number": 1800,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [],
+      "notes": null,
+      "details": {}
     }
   ],
   "common_issues": {
@@ -9343,44 +9341,45 @@
         ]
       },
       {
-        "failure_reason": "validate ruff_format on market_status, shard_nav_fx_warp, test_buy_tier_level_native",
-        "count": 1,
+        "failure_reason": "conflict after #1797 merged",
+        "count": 2,
         "sources": {
-          "human_request": 1
+          "human_request": 2
         },
         "recent_prs": [
-          844
+          1799,
+          1800
         ]
       },
       {
-        "failure_reason": "test_epoch0_runs_only_buy_tier_level asserts buy_tier_level but native twin last",
+        "failure_reason": "PR conflicting with main (draft first-memo four-name pin)",
         "count": 1,
         "sources": {
           "human_request": 1
         },
         "recent_prs": [
-          844
+          848
         ]
       },
       {
-        "failure_reason": "rebase after #844/#845 landed",
+        "failure_reason": "main advanced with ingest/eng chore commits after prior rebase; PR dirty again",
         "count": 1,
         "sources": {
           "human_request": 1
         },
         "recent_prs": [
-          847
+          848
         ]
       }
     ],
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 287
+        "count": 286
       },
       {
         "kind": "merge_conflict",
-        "count": 212
+        "count": 213
       },
       {
         "kind": "ci_and_merge",
