@@ -369,9 +369,7 @@ def _blocking_row(
     if any(
         row.get("action") == "skipped"
         and row.get("skip_reason") != "memo_not_ready_budget"
-        and not (
-            allow_runner_error_retry and _is_runner_error_skip(row.get("skip_reason"))
-        )
+        and not (allow_runner_error_retry and _is_runner_error_skip(row.get("skip_reason")))
         for row in matches
     ):
         return True
@@ -921,9 +919,7 @@ def memo_requests_for_observe_memo_gaps(
             for market, ticker, session in sorted(keys)
         ]
     }
-    return memo_requests_for_pending_fills(
-        gap_observe, paths=paths, gate_history=gate_history
-    )
+    return memo_requests_for_pending_fills(gap_observe, paths=paths, gate_history=gate_history)
 
 
 def _budget_skip_retry_batch(
@@ -1756,11 +1752,7 @@ def _runner_error_imminent_open(
         if key in seen:
             continue
         seen.add(key)
-        if any(
-            other.get("action") == "requested"
-            for other in rows
-            if _row_key(other) == key
-        ):
+        if any(other.get("action") == "requested" for other in rows if _row_key(other) == key):
             continue
         if row.get("action") != "skipped" or not _is_runner_error_skip(row.get("skip_reason")):
             continue
