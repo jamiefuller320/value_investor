@@ -1,21 +1,14 @@
 # Open Text Corporation (OTEX.TO) — Research memo
 
-_Version 2 · Updated 2026-12-28T22:49:40.270435+00:00 · Mode: structured_verdict_update_
+_Version 1 · Updated 2026-12-29T00:39:36.922475+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: caution
 Risk: high
-Confidence: 0.66
+Confidence: 0.52
 Call63: inline
-Rationale: Financials show stronger operating cash and FCF year on year with dividends covered, but heavy net debt, restructuring/M&A charges, and sparse screen model detail temper the strong-buy signal.
-RiskTags: leverage, competitive, pension, other
-
-## Weekly updates
-
-### 2026-12-28T22:49:40.270435+00:00
-No material change since the last structured verdict (2026-12-28 ~19:28 UTC).
-The incremental news batch contains no articles.
-Screen inputs were refreshed; filing-aligned FCF and leverage are unchanged versus the prior run.
+Rationale: Filing Q1 FY27 cash flow covers the declared dividend, but heavy debt, weaker YoY revenue, and screen FY26 FCF only via vendor (not in 10-K extracts) weaken the strong-buy case.
+RiskTags: leverage, competitive, pension
