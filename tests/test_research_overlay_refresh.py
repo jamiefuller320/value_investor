@@ -364,6 +364,107 @@ def test_gap_fill_uk_prepare_runs_gate_fields_refresh(
     assert pack["gate_fields_refresh"]["gap_after"] is None
 
 
+def test_annual_income_decline_revenue_gap_detects_asx_eps_only_latest_fy() -> None:
+    """eng-20261229-05: latest FY EPS-only rows block decline revenue YoY without gate_fields."""
+    from value_investor.research.overlay_refresh import _annual_income_decline_revenue_gap
+
+    financials = {
+        "income_statement": {
+            "2024": {"Operating Revenue": 172_991_000.0, "Diluted EPS": 0.0289},
+            "2025": {"Diluted EPS": 0.0539, "Basic Average Shares": 604_701_773.0},
+        }
+    }
+    assert _annual_income_decline_revenue_gap(financials) == {
+        "why": "revenue_yoy_not_evaluable",
+    }
+
+
+@patch("value_investor.ftse_statement_fetch.fetch_one_annual_statement")
+def test_refresh_annual_income_decline_fetches_yahoo_when_merge_insufficient(
+    mock_fetch: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261229-05 / 106863a1d493d9f9: gap-closure must refetch ASX annual revenue rows."""
+    from value_investor.research.overlay_refresh import _refresh_annual_income_decline_on_sources
+
+    sources_dir = tmp_path / "sources"
+    sources_dir.mkdir()
+    write_json(
+        sources_dir / "financials_annual.json",
+        {
+            "ticker": "ALK.AX",
+            "income_statement": {
+                "2024": {"Operating Revenue": 172_991_000.0},
+                "2025": {"Diluted EPS": 0.0539},
+            },
+        },
+        compact=True,
+    )
+
+    def _write_revenue(ticker: str, *, sources_dir: Path | None = None, **_: object):
+        from value_investor.ftse_statement_fetch import StatementFetch
+
+        payload = {
+            "ticker": ticker,
+            "income_statement": {
+                "2024": {"Operating Revenue": 172_991_000.0, "Diluted EPS": 0.0289},
+                "2025": {"Total Revenue": 150_000_000.0, "Diluted EPS": 0.0539},
+            },
+        }
+        path = Path(sources_dir) / "financials_annual.json"
+        write_json(path, payload, compact=True)
+        return StatementFetch(ticker=ticker, payload=payload, written=path, dry_run=False)
+
+    mock_fetch.side_effect = _write_revenue  # type: ignore[attr-defined]
+
+    result = _refresh_annual_income_decline_on_sources(ticker="ALK.AX", sources_dir=sources_dir)
+    assert result.get("skipped") is False
+    assert result["gap_before"]["why"] == "revenue_yoy_not_evaluable"
+    assert result["gap_after"] is None
+    mock_fetch.assert_called_once()  # type: ignore[attr-defined]
+
+
+@patch("value_investor.research.overlay_refresh._refresh_annual_income_decline_on_sources")
+@patch("value_investor.research.overlay_refresh._refresh_gate_fields_on_sources")
+def test_gap_fill_asx_prepare_runs_annual_income_decline_refresh(
+    mock_gate: object,
+    mock_annual_income: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261229-05: ASX gap-fill must run annual-income refresh when gate_fields skip."""
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_sec_companyfacts_refresh_hook,
+    )
+
+    install_gap_fill_sec_companyfacts_refresh_hook()
+    mock_gate.return_value = {"skipped": True, "note": "no_gate_field_gap", "ticker": "PMV.AX"}  # type: ignore[attr-defined]
+    mock_annual_income.return_value = {  # type: ignore[attr-defined]
+        "skipped": False,
+        "ticker": "PMV.AX",
+        "gap_before": {"why": "revenue_yoy_not_evaluable"},
+        "gap_after": None,
+        "note": "annual_income_decline_refresh",
+    }
+
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="PMV.AX",
+            company_name="Premier Investments",
+            sources_dir=tmp_path,
+            open_questions=["decline_verdict revenue YoY"],
+            market="asx200",
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_annual_income.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["annual_income_decline_refresh"]["gap_after"] is None
+
+
 def test_gap_fill_market_bucket_infers_euro_from_yahoo_suffix() -> None:
     """T212 catalogue ingest often omits library market; suffix must select euro deepen."""
     from value_investor.research.overlay_refresh import _gap_fill_market_bucket
