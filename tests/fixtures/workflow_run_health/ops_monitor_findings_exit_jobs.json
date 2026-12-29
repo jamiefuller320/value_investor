@@ -1,0 +1,20 @@
+{
+  "jobs": [
+    {
+      "id": 1,
+      "name": "check",
+      "conclusion": "success",
+      "steps": []
+    },
+    {
+      "id": 2,
+      "name": "monitor",
+      "conclusion": "failure",
+      "steps": [
+        {"name": "Run ops monitor", "conclusion": "success"},
+        {"name": "Commit ops monitor artifacts", "conclusion": "success"},
+        {"name": "Fail job if ops monitor exited non-zero", "conclusion": "failure"}
+      ]
+    }
+  ]
+}

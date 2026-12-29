@@ -150,6 +150,8 @@ OPS_FINDING_OBSERVE_ONLY_REGISTRY: frozenset[str] = frozenset(
 
 _TITLE_PREFIX_LANE: tuple[tuple[str, Lane], ...] = (
     ("Recent workflow failure:", LANE_OPS_WARNING),
+    ("Main workflow failed:", LANE_OPS_WARNING),
+    ("Workflow failure streak:", LANE_OPS_WARNING),
     ("Workflow overdue:", LANE_OPS_WARNING),
     ("Workflow failure:", LANE_OPS_WARNING),
     ("GHA failure needs", LANE_OPS_WARNING),

@@ -400,7 +400,7 @@ def match_workflow_failure_signature(
 _HARD_FAILURE_CONCLUSIONS = frozenset({"failure", "timed_out", "action_required"})
 
 
-def classify_workflow_failure(
+def classify_workflow_failure_dispatch(
     workflow_file: str,
     log_text: str,
     *,
@@ -488,6 +488,10 @@ def classify_workflow_failure(
         "signature": None,
         "proposed_solution": "No failure markers in log excerpt.",
     }
+
+
+# Backward-compatible alias for draft/hub routing (RCA: workflow_failure_classifier).
+classify_workflow_failure = classify_workflow_failure_dispatch
 
 
 def _next_engineering_seq(existing_rows: list[dict[str, Any]], run_stamp: str) -> int:
@@ -589,7 +593,7 @@ def respond_to_workflow_failure(
     data_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Draft an allowlisted eng task, or append onto the Daily-hub GHA bundle."""
-    classification = classify_workflow_failure(workflow_file, log_text)
+    classification = classify_workflow_failure_dispatch(workflow_file, log_text)
     action = str(classification.get("action") or "ignore")
     drafted: list[str] = []
     hub_recorded = False
@@ -630,6 +634,7 @@ def respond_to_workflow_failure(
 
 
 __all__ = [
+    "classify_workflow_failure_dispatch",
     "classify_workflow_failure",
     "draft_workflow_failure_task",
     "is_dispatch_403_log",
