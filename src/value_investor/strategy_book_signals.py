@@ -32,10 +32,12 @@ from value_investor.library_decision_input_inventory import (
     _memo_as_of,
     evaluate_library_fcf_basis,
     graduated_market_ids,
+    library_bind_research_root,
     library_screen_free_cashflow,
 )
 from value_investor.paper_fund import BUY_SIGNALS
 from value_investor.price_charts import chart_filename
+from value_investor.research.verdict import compute_adjusted_signal
 from value_investor.sector_headwind_gate import FTSE_MARKET
 from value_investor.storage import read_json
 from value_investor.strategy_book_rules import (
@@ -182,6 +184,13 @@ class RepoPaths:
 def repo_paths(repo_root: Path | None = None) -> RepoPaths:
     root = Path(repo_root) if repo_root is not None else Path()
     data = root / "docs" / "data"
+    return repo_paths_from_data(data, repo_root=root)
+
+
+def repo_paths_from_data(data: Path, *, repo_root: Path | None = None) -> RepoPaths:
+    """Build ``RepoPaths`` when the caller already has ``docs/data`` (replay archive)."""
+    data = Path(data)
+    root = Path(repo_root) if repo_root is not None else data.parent.parent
     library = data / "library"
     return RepoPaths(
         root=root,
@@ -751,11 +760,22 @@ def _binds(
     research_root: Path,
     session: date,
     memo_as_of: datetime,
+    repo: RepoPaths | None = None,
 ) -> tuple[dict[str, Check], list[str]]:
     # Date boundary for filing and overlay files. The memo clock is ``memo_as_of``.
     as_of = session_end(session)
-    paths = [str(path) for path in _filing_paths(research_root, ticker)]
-    index = _index_as_of(ticker, research_root=research_root, as_of=as_of)
+    focus_research_root = research_root
+    bind_research_root = research_root
+    if market != FTSE_MARKET and repo is not None:
+        bind_research_root = library_bind_research_root(
+            repo.library,
+            market,
+            ticker,
+            as_of=as_of,
+            market_status_path=repo.market_status,
+        )
+    path_strs = [str(path) for path in _filing_paths(bind_research_root, ticker)]
+    index = _index_as_of(ticker, research_root=bind_research_root, as_of=as_of)
     bodies_ok = bool(index.get("key_bodies"))
     bodies = Check(
         "key_filing_bodies",
@@ -781,11 +801,11 @@ def _binds(
         # market's latest_signals.csv, dated by latest_summary.json run_at.
         snapshot_as_of = _library_snapshot_as_of(session)
         screen = library_screen_free_cashflow(
-            research_root.parent,
+            focus_research_root.parent,
             ticker,
             as_of=snapshot_as_of,
         )
-        paths.extend(str(item) for item in screen.get("paths") or [])
+        path_strs.extend(str(item) for item in screen.get("paths") or [])
         if screen.get("reason"):
             fcf = Check(
                 "fcf_basis_bound",
@@ -795,7 +815,7 @@ def _binds(
             )
         else:
             detail = evaluate_library_fcf_basis(
-                research_root / ticker,
+                bind_research_root / ticker,
                 screen_fcf=screen.get("free_cashflow"),
                 as_of=snapshot_as_of,
             )
@@ -812,13 +832,18 @@ def _binds(
             )
 
     has_memo, memo_at, disk_verdict = _memo_as_of(
-        ticker, research_root=research_root, as_of=memo_as_of
+        ticker, research_root=bind_research_root, as_of=memo_as_of
     )
     # Overlay uses the screen row, then a disk verdict dated on or before *t*.
-    _has_at_t, _at_t, verdict_at_t = _memo_as_of(ticker, research_root=research_root, as_of=as_of)
+    _has_at_t, _at_t, verdict_at_t = _memo_as_of(
+        ticker, research_root=bind_research_root, as_of=as_of
+    )
     screen_verdict = _clean(row.get("research_verdict"))
     verdict = screen_verdict or verdict_at_t
+    signal = str(row.get("signal") or "").strip()
     adjusted = _clean(row.get("adjusted_signal"))
+    if not adjusted and verdict:
+        adjusted = compute_adjusted_signal(signal or "hold", verdict)
     overlay_ok = _overlay_bound({"adjusted_signal": adjusted}, research_verdict=verdict)
     overlay = Check(
         "overlay_bound",
@@ -853,7 +878,7 @@ def _binds(
             "overlay_bound": overlay,
             "memo_recent": memo,
         },
-        paths,
+        path_strs,
     )
 
 
@@ -916,6 +941,7 @@ def evaluate_ticker(
         research_root=research_root,
         session=session,
         memo_as_of=memo_as_of,
+        repo=paths,
     )
     gap_over = bool(stored_next and gap_days is not None and gap_days > MAX_FILL_GAP_CALENDAR_DAYS)
     # Section 3: a hole longer than 5 calendar days drops the signal. No memo.
