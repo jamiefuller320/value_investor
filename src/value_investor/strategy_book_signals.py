@@ -31,12 +31,13 @@ from value_investor.library_decision_input_inventory import (
     _index_as_of,
     _memo_as_of,
     evaluate_library_fcf_basis,
+    graduated_market_ids,
     library_bind_research_root,
     library_screen_free_cashflow,
 )
 from value_investor.paper_fund import BUY_SIGNALS
-from value_investor.research.verdict import compute_adjusted_signal
 from value_investor.price_charts import chart_filename
+from value_investor.research.verdict import compute_adjusted_signal
 from value_investor.sector_headwind_gate import FTSE_MARKET
 from value_investor.storage import read_json
 from value_investor.strategy_book_rules import (
