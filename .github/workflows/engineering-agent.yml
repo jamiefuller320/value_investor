@@ -52,7 +52,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
 
       - name: Install package
-        run: pip install -e .
+        run: pip install -e ".[dev]"
 
       - name: Configure git author
         run: |
@@ -170,8 +170,7 @@ jobs:
               echo "Deleting stale remote branch $BRANCH (no open PR)"
               git push origin --delete "$BRANCH"
             else
-              echo "Remote branch $BRANCH has an open PR — refusing to delete"
-              exit 1
+              echo "Remote branch $BRANCH has an open PR — keeping branch (no delete)"
             fi
           fi
 
@@ -250,15 +249,9 @@ jobs:
 
       - name: Commit no-diff queue state
         if: steps.no_diff.outputs.recorded == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v6
-        with:
-          branch: main
-          commit_message: "chore: update engineering queue no-diff count [skip ci]"
-          file_pattern: >-
-            docs/data/engineering_tasks.json
-            docs/data/automation.json
-            docs/data/latest.json
-          skip_fetch: false
+        run: |
+          COMMIT_MESSAGE="chore: update engineering queue no-diff count [skip ci]"
+          bash scripts/gha_commit_engineering_queue.sh
 
       - name: Push branch and open draft PR
         if: >-
@@ -310,8 +303,13 @@ jobs:
                   export PARK_REASON="engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update"
                   export PARKED_POLICY=workflow_permission
                   bash scripts/gha_commit_engineering_park.sh
+                  PARK_RC=$?
+                  if [ "$PARK_RC" -eq 0 ]; then
+                    echo "Workflow-only change parked — ending run successfully (no reburn redispatch)."
+                    exit 0
+                  fi
                   echo "No pushable changes remain after dropping workflow files"
-                  exit 1
+                  exit "$PARK_RC"
                 fi
                 git commit --amend --no-edit
                 set +e
@@ -325,6 +323,12 @@ jobs:
                     export PARK_REASON="engineering-agent cannot push .github/workflows changes without WORKFLOW_DISPATCH_PAT Workflows permission — parked for manual fix or PAT update"
                     export PARKED_POLICY=workflow_permission
                     bash scripts/gha_commit_engineering_park.sh
+                    PARK_RC=$?
+                    if [ "$PARK_RC" -eq 0 ] && git diff --cached --quiet; then
+                      echo "Workflow-only change parked — ending run successfully (no reburn redispatch)."
+                      exit 0
+                    fi
+                    exit "${PARK_RC:-$PUSH_RC}"
                   fi
                   exit "$PUSH_RC"
                 fi
@@ -493,12 +497,6 @@ jobs:
         if: >-
           github.event.inputs.compile_only != 'true'
           && steps.pr.outputs.opened == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v6
-        with:
-          branch: main
-          commit_message: "chore: mark engineering task pr_open [skip ci]"
-          file_pattern: >-
-            docs/data/engineering_tasks.json
-            docs/data/automation.json
-            docs/data/latest.json
-          skip_fetch: false
+        run: |
+          COMMIT_MESSAGE="chore: mark engineering task pr_open [skip ci]"
+          bash scripts/gha_commit_engineering_queue.sh

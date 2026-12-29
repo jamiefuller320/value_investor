@@ -266,8 +266,12 @@ def test_spend_script_enforces_main_push_allowlist() -> None:
 
 def test_engineering_agent_workflow_uses_spend_retry() -> None:
     text = WORKFLOW.read_text(encoding="utf-8")
+    assert 'pip install -e ".[dev]"' in text
     assert "scripts/gha_commit_engineering_spend.sh" in text
+    assert "scripts/gha_commit_engineering_queue.sh" in text
     assert "continue-on-error: true" in text
+    assert "refusing to delete" not in text
+    assert text.count("stefanzweifel/git-auto-commit-action@v6") == 0
     spend_idx = text.index("Commit ad-hoc spend to main")
     next_commit = text.find("uses: stefanzweifel/git-auto-commit-action@v6", spend_idx)
     assert next_commit == -1 or next_commit > text.find("Clear stale engineering branch", spend_idx)
