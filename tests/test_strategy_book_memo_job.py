@@ -1200,6 +1200,42 @@ def test_imminent_budget_skip_respects_spend_and_headroom(tmp_path: Path) -> Non
     assert calls == []
 
 
+def test_run_pending_fill_memo_pass_records_forward_slot_budget_defaults(tmp_path: Path) -> None:
+    _green(tmp_path)
+    _write_json(
+        tmp_path / "docs" / "data" / "strategy_book_registration.json",
+        {"signed": True, "spend_enabled": True},
+    )
+    observe = {
+        "events": [
+            {
+                "kind": "pending_fill",
+                "column": COLUMN_PRIMARY,
+                "market": "ftse350",
+                "ticker": TICKER,
+                "session": SESSION.isoformat(),
+            },
+        ]
+    }
+
+    summary = run_pending_fill_memo_pass(
+        repo_root=tmp_path,
+        now=datetime(2026, 11, 2, 12, tzinfo=UTC),
+        persist=False,
+        observe=observe,
+        runner=lambda **_kwargs: {
+            "verdict": "hold",
+            "finished_at": "2026-11-05T12:00:00+00:00",
+        },
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    assert summary["memo_time_budget_seconds"] == 30 * 60
+    assert summary["memo_per_run_cap"] == 12
+    assert "attempted" in summary
+    assert "backlog_after_pass" in summary
+
+
 def test_run_pending_fill_memo_pass_requests_signal_day_for_primary(tmp_path: Path) -> None:
     _green(tmp_path)
     _write_json(

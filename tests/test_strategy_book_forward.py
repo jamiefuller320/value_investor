@@ -19,6 +19,7 @@ from value_investor.strategy_book_forward import (
     TITLE_INTERIM,
     TITLE_LATE,
     TITLE_PENDING,
+    TITLE_PENDING_FILL_MEMO,
     TITLE_REFRESHED,
     TITLE_T212,
     TITLE_THICKNESS,
@@ -593,7 +594,8 @@ def test_observe_findings_are_not_auto_fixable(tmp_path: Path) -> None:
     live_titles = {row.title for row in live}
     assert TITLE_PENDING not in live_titles
     assert TITLE_THICKNESS in live_titles
-    assert all(row.auto_fixable is (row.title == TITLE_CLOSES_STALE) for row in live)
+    healable = {TITLE_CLOSES_STALE, TITLE_FAILED, TITLE_PENDING_FILL_MEMO}
+    assert all(row.auto_fixable is (row.title in healable) for row in live)
 
     _write(
         data / "strategy_book_forward_status.json",
@@ -978,6 +980,43 @@ def test_counts_view_embeds_pending_fill_memo_pass() -> None:
         }
     )
     assert view["pending_fill_memo_pass"]["requested"] == 1
+    assert view["pending_fill_memo_pass"].get("stopped_reason") is None
+
+
+def test_findings_warn_when_pending_fill_pass_cut_short_by_time_budget(tmp_path: Path) -> None:
+    from value_investor.strategy_book_forward import findings_from_state
+
+    data = tmp_path / "docs" / "data"
+    data.mkdir(parents=True)
+    status = {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "forward_live": True,
+        "pending_fill_memo_pass": {
+            "stopped_reason": "time_budget",
+            "backlog_after_pass": 3,
+            "attempted": 2,
+            "requested": 2,
+            "pending_fill_candidates": 1,
+            "skipped_runner": 0,
+        },
+        "blocked_reasons": {},
+        "sample_tickers": [],
+    }
+    (data / "strategy_book_forward_status.json").write_text(json.dumps(status), encoding="utf-8")
+    (data / "strategy_book_registration.json").write_text(
+        json.dumps({"signed": True, "forward_live": True, "spend_enabled": True}),
+        encoding="utf-8",
+    )
+    (data / "strategy_book_closes.json").write_text("{}", encoding="utf-8")
+    rows = findings_from_state(repo_root=tmp_path)
+    titles = [row["title"] for row in rows]
+    assert "Strategy book pending-fill memo pass" in titles
+    cut_short = [
+        row
+        for row in rows
+        if row["title"] == "Strategy book pending-fill memo pass" and "cut short" in row["summary"]
+    ]
+    assert len(cut_short) == 1
 
 
 def _weekdays_ending(last: date, count: int) -> list[date]:
