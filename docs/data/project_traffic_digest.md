@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-28T22:59:20.304048+00:00`
+Generated: `2026-12-29T01:21:13.978147+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,9 +33,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
-- `human`/human PR #1778 `eng-20261228-01` — Data pillar: raise complete names - FCF basis not bound (round 1)
-- `data_self_heal`/verified PR #1780 `eng-20261228-03` — Finding family 2b91556412762f79: Strategy book slot-ranking bench missing
-- `data_self_heal`/verified PR #1779 `eng-20261228-04` — Finding family b5ab3b2028c26f3e: cron-job.org import jobId map incomplete
+- _(none merged today)_
 
 ## PR fix occasions — common failure reasons
 - Occasion count: 500
