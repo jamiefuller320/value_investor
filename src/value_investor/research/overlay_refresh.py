@@ -1269,7 +1269,11 @@ def _annual_income_decline_revenue_gap(financials: dict[str, Any]) -> dict[str, 
     """
     from datetime import UTC, datetime
 
-    from value_investor.operating_decline_gate import REVENUE_LABELS, _label_candidates, _select_series
+    from value_investor.operating_decline_gate import (
+        REVENUE_LABELS,
+        _label_candidates,
+        _select_series,
+    )
     from value_investor.research.annual_income_statement_merge import (
         merge_supplemental_annual_income_statement,
     )
@@ -1563,7 +1567,9 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
                     payload = dict(payload)
                     if not gate_refresh.get("skipped"):
                         payload["gate_fields_refresh"] = gate_refresh
-                    if annual_income_refresh is not None and not annual_income_refresh.get("skipped"):
+                    if annual_income_refresh is not None and not annual_income_refresh.get(
+                        "skipped"
+                    ):
                         payload["annual_income_decline_refresh"] = annual_income_refresh
                     payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
                     map_path = sources_dir / "gap_fill_source_map.json"
