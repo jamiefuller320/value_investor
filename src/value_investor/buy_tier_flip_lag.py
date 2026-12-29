@@ -198,9 +198,12 @@ def _index_meta(
     ticker: str,
     *,
     research_root: Path,
+    library_root: Path | None = None,
 ) -> dict[str, Any]:
     sources_dir = research_root / ticker / "sources"
-    index_path = resolve_json_path(sources_dir / "filings" / "filings_index.json")
+    from value_investor.catalogue_research_sources import filings_index_in_sources
+
+    index_path = filings_index_in_sources(sources_dir, library_root=library_root)
     if index_path is None or not index_path.is_file():
         return {
             "has_index": False,

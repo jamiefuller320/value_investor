@@ -13,6 +13,7 @@ names and writes the evidence trail (structured reasons and cited inputs).
 
 from __future__ import annotations
 
+import math
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -26,7 +27,11 @@ DEFAULT_WEEKDAY_SUMMARY = Path("docs/data/weekday_memo_rememo_summary.json")
 DEFAULT_MEMO_JOB_SUMMARY = Path("docs/data/strategy_book_memo_job.json")
 DEFAULT_REGISTRATION = Path("docs/data/strategy_book_registration.json")
 DEFAULT_DAILY_CAP = 40
+DEFAULT_DAILY_CAP_BACKLOG_BOOST = 80
+DEFAULT_BACKLOG_BOOST_MIN = 500
+DEFAULT_WEEKLY_LLM_CAP_USD = 96.0
 DEFAULT_MEMO_USD = 0.4
+DEFAULT_MIN_WEEKLY_HEADROOM_USD = 5.0
 STORE = "docs/data/catalogue_decision_input_inventory.json"
 
 HIGHER_TIERS = (
@@ -64,12 +69,129 @@ def load_overlay_policy(path: Path = DEFAULT_POLICY_PATH) -> dict[str, Any]:
         memo_usd = float(payload.get("estimated_memo_usd") or DEFAULT_MEMO_USD)
     except (TypeError, ValueError):
         memo_usd = DEFAULT_MEMO_USD
+    raw_boost = payload.get("daily_cap_backlog_boost")
+    try:
+        boost_cap = int(DEFAULT_DAILY_CAP_BACKLOG_BOOST if raw_boost is None else raw_boost)
+    except (TypeError, ValueError):
+        boost_cap = DEFAULT_DAILY_CAP_BACKLOG_BOOST
+    raw_min = payload.get("backlog_boost_min")
+    try:
+        boost_min = int(DEFAULT_BACKLOG_BOOST_MIN if raw_min is None else raw_min)
+    except (TypeError, ValueError):
+        boost_min = DEFAULT_BACKLOG_BOOST_MIN
+    try:
+        weekly_cap = float(payload.get("weekly_llm_cap_usd") or DEFAULT_WEEKLY_LLM_CAP_USD)
+    except (TypeError, ValueError):
+        weekly_cap = DEFAULT_WEEKLY_LLM_CAP_USD
     return {
         "daily_cap": max(0, cap),
+        "daily_cap_backlog_boost": max(0, boost_cap),
+        "backlog_boost_min": max(0, boost_min),
+        "weekly_llm_cap_usd": max(0.0, weekly_cap),
         "estimated_memo_usd": memo_usd,
         "estimated_daily_usd_at_cap": round(max(0, cap) * memo_usd, 2),
         "yields_to": list(payload.get("yields_to") or HIGHER_TIERS),
     }
+
+
+def higher_tiers_clear(higher_tiers: list[dict[str, Any]]) -> bool:
+    """True when every higher rememo tier filled its same-day slots."""
+    return not any(bool(tier.get("unfilled")) for tier in higher_tiers if isinstance(tier, dict))
+
+
+def catalogue_overlay_spent_usd_this_week(
+    *,
+    policy_path: Path = Path("docs/data/library/policy.json"),
+) -> float:
+    """Week-to-date estimated catalogue overlay LLM spend (resets on budget week rollover)."""
+    from value_investor.agent_model_policy import load_policy, normalize_budget
+
+    budget = normalize_budget(load_policy(policy_path).get("budget"))
+    return float(budget.get("estimated_spend_catalogue_overlay_usd_this_week") or 0.0)
+
+
+def record_catalogue_overlay_spend_usd(
+    amount_usd: float,
+    *,
+    policy_path: Path = Path("docs/data/library/policy.json"),
+) -> float:
+    """Accumulate catalogue overlay spend for the weekly LLM ceiling."""
+    from datetime import UTC, datetime
+
+    from value_investor.agent_model_policy import (
+        _sync_week_rollover,
+        load_policy,
+        normalize_budget,
+        save_policy,
+    )
+
+    policy = load_policy(policy_path)
+    budget = dict(policy.get("budget") or {})
+    _sync_week_rollover(budget)
+    total = round(
+        float(budget.get("estimated_spend_catalogue_overlay_usd_this_week") or 0.0)
+        + float(amount_usd),
+        4,
+    )
+    budget["estimated_spend_catalogue_overlay_usd_this_week"] = total
+    policy["budget"] = normalize_budget(budget)
+    policy["catalogue_overlay_spend_updated_at"] = datetime.now(UTC).isoformat()
+    save_policy(policy, policy_path)
+    return total
+
+
+def effective_catalogue_overlay_daily_cap(
+    policy: dict[str, Any],
+    *,
+    catalogue_backlog: int,
+    higher_tiers: list[dict[str, Any]],
+    remaining_weekly_ops_usd: float | None = None,
+    catalogue_overlay_spent_usd: float | None = None,
+    min_headroom_usd: float = DEFAULT_MIN_WEEKLY_HEADROOM_USD,
+) -> tuple[int, dict[str, Any]]:
+    """Base cap; backlog boost when higher tiers are green; clipped to weekly ops budget."""
+    base = max(0, int(policy.get("daily_cap") or DEFAULT_DAILY_CAP))
+    boost = max(base, int(policy.get("daily_cap_backlog_boost") or base))
+    threshold = max(0, int(policy.get("backlog_boost_min") or DEFAULT_BACKLOG_BOOST_MIN))
+    memo_usd = float(policy.get("estimated_memo_usd") or DEFAULT_MEMO_USD)
+    cap = base
+    boost_active = False
+    if int(catalogue_backlog) >= threshold and higher_tiers_clear(higher_tiers) and boost > base:
+        cap = boost
+        boost_active = True
+    weekly_ceiling = float(policy.get("weekly_llm_cap_usd") or DEFAULT_WEEKLY_LLM_CAP_USD)
+    detail: dict[str, Any] = {
+        "base_cap": base,
+        "boost_cap": boost,
+        "boost_active": boost_active,
+        "backlog": int(catalogue_backlog),
+        "backlog_boost_min": threshold,
+        "weekly_llm_cap_usd": weekly_ceiling,
+    }
+    week_spent = (
+        float(catalogue_overlay_spent_usd)
+        if catalogue_overlay_spent_usd is not None
+        else catalogue_overlay_spent_usd_this_week()
+    )
+    detail["catalogue_overlay_spent_usd_this_week"] = round(week_spent, 4)
+    catalogue_week_left = max(0.0, weekly_ceiling - week_spent) if weekly_ceiling > 0 else None
+    if catalogue_week_left is not None:
+        detail["catalogue_overlay_week_remaining_usd"] = round(catalogue_week_left, 4)
+    if remaining_weekly_ops_usd is not None:
+        remaining = float(remaining_weekly_ops_usd)
+        detail["remaining_weekly_ops_usd"] = remaining
+        budget_allowance = remaining
+        if catalogue_week_left is not None:
+            budget_allowance = min(remaining, catalogue_week_left)
+        if memo_usd > 0 and budget_allowance > float(min_headroom_usd):
+            affordable = int(math.floor((budget_allowance - float(min_headroom_usd)) / memo_usd))
+            detail["affordable_by_ops_budget"] = max(0, affordable)
+            cap = min(cap, max(0, affordable))
+        elif budget_allowance <= float(min_headroom_usd):
+            cap = 0
+            detail["affordable_by_ops_budget"] = 0
+    detail["effective_cap"] = cap
+    return cap, detail
 
 
 def _signal_rank(signal: str) -> int:
@@ -399,12 +521,19 @@ def backlog_days(pending: int, daily_cap: int) -> int | None:
 
 __all__ = [
     "DEFAULT_DAILY_CAP",
+    "DEFAULT_DAILY_CAP_BACKLOG_BOOST",
+    "DEFAULT_BACKLOG_BOOST_MIN",
     "DEFAULT_POLICY_PATH",
+    "DEFAULT_WEEKLY_LLM_CAP_USD",
     "HIGHER_TIERS",
     "admitted_day_unfilled",
     "backlog_days",
     "build_higher_tiers",
     "catalogue_overlay_sort_key",
+    "catalogue_overlay_spent_usd_this_week",
+    "effective_catalogue_overlay_daily_cap",
+    "higher_tiers_clear",
+    "record_catalogue_overlay_spend_usd",
     "load_overlay_policy",
     "overlay_evidence",
     "plan_research_overlay_day",

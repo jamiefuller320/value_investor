@@ -390,6 +390,7 @@ def evaluate_library_fcf_basis(
     *,
     screen_fcf: float | None,
     as_of: datetime,
+    fallback_sources: Path | None = None,
 ) -> dict[str, Any]:
     """Evaluate the library free-cash-flow bind for one research folder.
 
@@ -397,12 +398,20 @@ def evaluate_library_fcf_basis(
     ``fcf_basis_overlay`` is that boolean, or null when an input is missing.
     """
     sources = Path(research_dir) / "sources"
+    fallback = Path(fallback_sources) if fallback_sources is not None else None
     filing: float | None = None
     source: str | None = None
     company: float | None = None
     currency = "USD"
 
-    financials = _file_payload_as_of(sources / "financials_annual.json", as_of)
+    def _source_file(name: str) -> Path:
+        path = sources / name
+        if path.is_file() or fallback is None:
+            return path
+        alt = fallback / name
+        return alt if alt.is_file() else path
+
+    financials = _file_payload_as_of(_source_file("financials_annual.json"), as_of)
 
     screen = screen_fcf
     if screen is None:
@@ -414,7 +423,7 @@ def evaluate_library_fcf_basis(
             filing = float(aligned)
             source = "financials_annual"
 
-    sec = _file_payload_as_of(sources / "sec_companyfacts.json", as_of)
+    sec = _file_payload_as_of(_source_file("sec_companyfacts.json"), as_of)
     if sec is not None:
         sec_fcf, sec_currency = _sec_free_cashflow(sec)
         if filing is None and sec_fcf is not None:
@@ -422,7 +431,7 @@ def evaluate_library_fcf_basis(
             source = "sec_companyfacts"
             currency = sec_currency
 
-    bridge = _file_payload_as_of(sources / "fcf_bridge.json", as_of)
+    bridge = _file_payload_as_of(_source_file("fcf_bridge.json"), as_of)
     if bridge is not None:
         side, bridge_company, bridge_currency = _bridge_figures(bridge)
         if bridge_currency:
@@ -486,13 +495,14 @@ def _index_as_of(
     *,
     research_root: Path,
     as_of: datetime,
+    library_root: Path | None = None,
 ) -> dict[str, Any]:
     """Filings-index meta, ignored when its body stamp is missing or after ``as_of``.
 
     The body stamp is the latest pass that could add bodies
     (``filings_index_dating.bodies_at``); listing-only scans do not move it.
     """
-    meta = _index_meta(ticker, research_root=research_root)
+    meta = _index_meta(ticker, research_root=research_root, library_root=library_root)
     index_at = _parse_dt(meta.get("bodies_at"))
     if index_at is None or index_at > as_of:
         return {
@@ -583,7 +593,7 @@ def _row_for_name(
     else:
         research_dir = research_root / ticker
         folder_root = research_root
-    index = _index_as_of(ticker, research_root=folder_root, as_of=as_of)
+    index = _index_as_of(ticker, research_root=folder_root, as_of=as_of, library_root=library_root)
     has_memo, memo_at, disk_verdict = _memo_as_of(ticker, research_root=folder_root, as_of=as_of)
     age = _memo_age_days(memo_at, now=as_of)
     memo_recent = bool(has_memo and age is not None and age <= float(memo_max_age_days))
@@ -618,10 +628,19 @@ def _row_for_name(
         screen_fcf = _number(run_payload.get("free_cashflow"))
 
     overlay = _overlay_bound({"adjusted_signal": adjusted}, research_verdict=verdict)
+    fallback_sources = None
+    if library_root is not None:
+        from value_investor.catalogue_research_sources import library_sources_from_catalogue_pointer
+
+        fallback_sources = library_sources_from_catalogue_pointer(
+            research_dir / "sources",
+            library_root=Path(library_root),
+        )
     fcf = evaluate_library_fcf_basis(
         research_dir,
         screen_fcf=screen_fcf,
         as_of=as_of,
+        fallback_sources=fallback_sources,
     )
 
     gaps: list[str] = []

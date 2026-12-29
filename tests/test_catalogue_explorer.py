@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -16,6 +18,7 @@ from value_investor.catalogue_explorer import (
     catalogue_buy_tier_rows,
     complete_one,
     count_skipped_held,
+    default_full_ingest,
     default_walk,
     explore_one,
     finding_summary,
@@ -156,7 +159,14 @@ def test_buy_screen_hit_is_handed_off_before_the_next_name(tmp_path: Path):
         (target / "screening_snapshot.json").write_text("{}", encoding="utf-8")
         return {
             "financial_years": 4,
-            "filings_summary": {"with_body": 2},
+            "filings_summary": {
+                "total": 2,
+                "with_body": 2,
+                "period_coverage": {
+                    "annual": {"total": 1, "with_body": 1},
+                    "interim": {"total": 1, "with_body": 1},
+                },
+            },
             "snapshot_path": str(target / "screening_snapshot.json"),
         }
 
@@ -1579,3 +1589,226 @@ def _empty_totals_for_test() -> dict:
         "screen_seconds_n": 1,
         "outcomes": {"miss": 1},
     }
+
+
+def test_run_one_handoff_redoes_open_fillable_done_rows(tmp_path: Path) -> None:
+    from value_investor.catalogue_explorer import save_state, select_next_catalogue_handoff_ingest
+
+    gap_summary = {
+        "total": 2,
+        "with_body": 1,
+        "period_coverage": {
+            "annual": {"total": 1, "with_body": 0},
+            "interim": {"total": 1, "with_body": 1},
+        },
+    }
+    complete_summary = {
+        "total": 2,
+        "with_body": 2,
+        "period_coverage": {
+            "annual": {"total": 1, "with_body": 1},
+            "interim": {"total": 1, "with_body": 1},
+        },
+    }
+    state = {
+        "schema_version": 1,
+        "cursor_epoch": CURSOR_EPOCH,
+        "handoffs": [
+            {
+                "t212_ticker": "GAP_US_EQ",
+                "yahoo": "GAP",
+                "signal": "buy",
+                "status": "done",
+                "ingest": {"filings_summary": gap_summary},
+            }
+        ],
+    }
+    save_state(state, tmp_path)
+    picked, depth = select_next_catalogue_handoff_ingest(state, library_root=tmp_path)
+    assert depth == 1
+    assert picked is not None
+    assert picked["t212_ticker"] == "GAP_US_EQ"
+
+    def ingest(inst: dict, _screen: dict, _root: Path) -> dict:
+        assert inst["ticker"] == "GAP_US_EQ"
+        assert inst.get("home_yahoo") in (None, "GAP")
+        return {"filings_summary": complete_summary, "financial_years": 2}
+
+    out = run_one_handoff(tmp_path, ingest=ingest)
+    assert out["action"] == "ran"
+    assert out["deepen"] is True
+    assert out["filing_parity"] is True
+
+
+def test_run_one_handoff_skips_set_aside_and_no_improve_parked(tmp_path: Path) -> None:
+    from value_investor.catalogue_explorer import save_state, select_next_catalogue_handoff_ingest
+
+    state = {
+        "schema_version": 1,
+        "cursor_epoch": CURSOR_EPOCH,
+        "handoffs": [
+            {
+                "t212_ticker": "PARK_US_EQ",
+                "yahoo": "PARK",
+                "signal": "buy",
+                "status": "done",
+                "set_aside": {"reason": "no_filing_source_us_otc"},
+                "ingest": {"filings_summary": {"total": 0, "with_body": 0}},
+            },
+            {
+                "t212_ticker": "OPEN_US_EQ",
+                "yahoo": "OPEN",
+                "signal": "strong_buy",
+                "status": "done",
+                "ingest": {
+                    "filings_summary": {
+                        "total": 2,
+                        "with_body": 1,
+                        "period_coverage": {
+                            "annual": {"total": 1, "with_body": 0},
+                            "interim": {"total": 1, "with_body": 1},
+                        },
+                    }
+                },
+            },
+        ],
+    }
+    save_state(state, tmp_path)
+    picked, depth = select_next_catalogue_handoff_ingest(state, library_root=tmp_path)
+    assert depth == 1
+    assert picked is not None
+    assert picked["t212_ticker"] == "OPEN_US_EQ"
+
+
+def test_default_full_ingest_links_catalogue_sources_when_reusing_library(tmp_path: Path) -> None:
+    from value_investor.catalogue_universe import catalogue_sources_dir
+
+    lib_root = tmp_path / "library"
+    filings = (
+        lib_root / "markets" / "sp500" / "screen" / "research" / "REUSE" / "sources" / "filings"
+    )
+    filings.mkdir(parents=True)
+    (filings / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "summary": {
+                    "total": 2,
+                    "with_body": 2,
+                    "period_coverage": {
+                        "annual": {"total": 1, "with_body": 1},
+                        "interim": {"total": 1, "with_body": 1},
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    raw = default_full_ingest(
+        {"ticker": "REUSE_US_EQ", "shortName": "Reuse Co", "home_yahoo": "REUSE"},
+        {"signal": "buy"},
+        lib_root,
+    )
+    assert raw["reused_library_filings"] is True
+    sources = catalogue_sources_dir(lib_root, "REUSE")
+    assert (sources / "screening_snapshot.json").is_file()
+    assert (sources / "filings").is_symlink()
+    assert not os.path.isabs(os.readlink(sources / "filings"))
+    assert (sources / "filings" / "filings_index.json").is_file()
+    pointer = json.loads((sources / "library_filings_pointer.json").read_text(encoding="utf-8"))
+    assert pointer["path_basis"] == "library_root"
+    assert not str(pointer["library_filings_index"]).startswith("/")
+    assert pointer["library_filings_index"].startswith("markets/")
+
+
+def test_catalogue_library_links_survive_repo_copy_for_binds(tmp_path: Path) -> None:
+    from datetime import UTC, datetime
+
+    from value_investor.catalogue_research_sources import link_catalogue_sources_to_library
+    from value_investor.catalogue_universe import catalogue_research_root, catalogue_sources_dir
+    from value_investor.library_decision_input_inventory import _row_for_name
+
+    root_a = tmp_path / "repo_a"
+    lib_a = root_a / "docs" / "data" / "library"
+    filings = lib_a / "markets" / "sp500" / "screen" / "research" / "MOVE" / "sources" / "filings"
+    filings.mkdir(parents=True)
+    summary = {
+        "total": 2,
+        "with_body": 2,
+        "period_coverage": {
+            "annual": {"total": 1, "with_body": 1},
+            "interim": {"total": 1, "with_body": 1},
+        },
+    }
+    index_path = filings / "filings_index.json"
+    index_path.write_text(
+        json.dumps(
+            {
+                "summary": summary,
+                "fetched_at": "2026-01-01T00:00:00+00:00",
+            }
+        ),
+        encoding="utf-8",
+    )
+    fcf_path = filings.parent / "financials_annual.json"
+    fcf_path.write_text(
+        json.dumps(
+            {
+                "ticker": "MOVE",
+                "fetched_at": "2026-01-01T00:00:00+00:00",
+                "cash_flow": {
+                    "2024": {
+                        "Operating Cash Flow": 100.0,
+                        "Capital Expenditure": -40.0,
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    sources_a = catalogue_sources_dir(lib_a, "MOVE")
+    link_catalogue_sources_to_library(
+        lib_a,
+        sources_a,
+        library_index=index_path,
+        screening_snapshot={"ticker": "MOVE", "signal": "buy", "free_cashflow": 10.0},
+    )
+    root_b = tmp_path / "repo_b"
+    shutil.copytree(root_a, root_b, symlinks=True)
+    lib_b = root_b / "docs" / "data" / "library"
+    research_b = catalogue_research_root(lib_b)
+    folder = research_b / sources_a.parent.name
+    as_of = datetime(2026, 6, 1, tzinfo=UTC)
+    row = _row_for_name(
+        market_id="",
+        ticker=folder.name,
+        member={"name": "Move", "signal": "buy", "free_cashflow": 10.0},
+        run_row={"signal": "buy", "free_cashflow": 10.0},
+        run_at=as_of,
+        run_name="screening_snapshot.json",
+        signal_as_of=as_of,
+        signal_source="screening_snapshot",
+        research_root=research_b,
+        as_of=as_of,
+        memo_max_age_days=30,
+        library_root=lib_b,
+    )
+    assert row["key_filing_bodies"] is True
+    assert row["fcf_basis_bound"] is True
+
+    sources_b = folder / "sources"
+    (sources_b / "filings").unlink()
+    row_from_pointer = _row_for_name(
+        market_id="",
+        ticker=folder.name,
+        member={"name": "Move", "signal": "buy", "free_cashflow": 10.0},
+        run_row={"signal": "buy", "free_cashflow": 10.0},
+        run_at=as_of,
+        run_name="screening_snapshot.json",
+        signal_as_of=as_of,
+        signal_source="screening_snapshot",
+        research_root=research_b,
+        as_of=as_of,
+        memo_max_age_days=30,
+        library_root=lib_b,
+    )
+    assert row_from_pointer["key_filing_bodies"] is True
