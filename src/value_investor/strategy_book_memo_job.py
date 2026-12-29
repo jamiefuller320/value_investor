@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import time
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -64,6 +65,12 @@ from value_investor.strategy_book_signals import (
 
 # Registration section 11: about $0.40 a memo, from the weekly_ops pool.
 ESTIMATED_MEMO_USD = 0.40
+# Cap pending-fill memos inside the forward walk so ranking shadows and commit
+# still run within strategy-book-forward.yml's job timeout (#1798).
+DEFAULT_PENDING_FILL_MEMO_TIME_BUDGET_SECONDS = 30 * 60
+DEFAULT_PENDING_FILL_MEMO_PER_RUN_CAP = 12
+PENDING_FILL_MEMO_PASS_TIME_BUDGET = "time_budget"
+PENDING_FILL_MEMO_PASS_PER_RUN_CAP = "per_run_cap"
 # Registration section 11: about 25–35 memos a week (owner, 2026-11-05).
 WEEKLY_MEMO_ESTIMATE_LOW = 25
 WEEKLY_MEMO_ESTIMATE_HIGH = 35
@@ -1254,6 +1261,8 @@ def run_pending_fill_memo_pass(
     runner: Any = None,
     budget_status: Any = None,
     record_spend: Any = None,
+    time_budget_seconds: float | None = DEFAULT_PENDING_FILL_MEMO_TIME_BUDGET_SECONDS,
+    per_run_cap: int | None = DEFAULT_PENDING_FILL_MEMO_PER_RUN_CAP,
 ) -> dict[str, Any]:
     """After the forward walk: request memos for primary ``pending_fill`` signals.
 
@@ -1305,7 +1314,24 @@ def run_pending_fill_memo_pass(
     reserved = 0.0
     written: list[str] = []
     logged_rows: list[dict[str, Any]] = []
+    budget_seconds = (
+        float(time_budget_seconds)
+        if time_budget_seconds is not None and float(time_budget_seconds) > 0
+        else None
+    )
+    deadline_mono: float | None = None
+    if budget_seconds is not None:
+        deadline_mono = time.monotonic() + budget_seconds
+    attempted = 0
+    stopped_reason: str | None = None
     for request in requests:
+        if per_run_cap is not None and attempted >= int(per_run_cap):
+            stopped_reason = PENDING_FILL_MEMO_PASS_PER_RUN_CAP
+            break
+        if deadline_mono is not None and time.monotonic() >= deadline_mono:
+            stopped_reason = PENDING_FILL_MEMO_PASS_TIME_BUDGET
+            break
+        attempted += 1
         logged, reserved = _execute_request(
             request,
             spend=spend,
@@ -1325,12 +1351,18 @@ def run_pending_fill_memo_pass(
         logged_rows.append(logged)
         if persist:
             _append_log(paths.memo_log, logged)
+    backlog = max(0, len(requests) - attempted)
     return {
         "spend_enabled": spend,
         "pending_fill_candidates": len(
             _pending_fill_keys(payload if isinstance(payload, dict) else None)
         ),
         "requested": sum(1 for row in logged_rows if row.get("action") == "requested"),
+        "attempted": attempted,
+        "backlog_after_pass": backlog,
+        "stopped_reason": stopped_reason,
+        "memo_time_budget_seconds": budget_seconds,
+        "memo_per_run_cap": per_run_cap,
         "skipped_budget": sum(
             1
             for row in logged_rows

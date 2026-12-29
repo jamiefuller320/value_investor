@@ -645,6 +645,38 @@ def test_apply_auto_fixes_dispatches_stale_catalogue_and_quiet_archive():
     assert findings[4].fixed is False and findings[4].auto_fixable is False
 
 
+def test_apply_auto_fixes_dispatches_full_forward_for_pending_fill_pass():
+    from value_investor.engineering_recovery import RecoveryResult
+
+    findings = [
+        OpsFinding(
+            severity="warn",
+            category="research",
+            title="Strategy book pending-fill memo pass",
+            summary="Forward status has no pending_fill_memo_pass summary.",
+            auto_fixable=True,
+        )
+    ]
+    calls: list[tuple[str, dict]] = []
+
+    def fake_dispatch(workflow_file, **kwargs):
+        calls.append((workflow_file, kwargs.get("inputs") or {}))
+
+    with (
+        patch("value_investor.ops_monitor.active_workflow_runs", return_value=[]),
+        patch("value_investor.ops_monitor.dispatch_workflow", side_effect=fake_dispatch),
+        patch(
+            "value_investor.ops_monitor.recover_engineering_queue",
+            return_value=RecoveryResult(),
+        ),
+    ):
+        fixes = apply_auto_fixes(findings, apply=True)
+
+    assert calls == [("strategy-book-forward.yml", {})]
+    assert any(row["action"] == "dispatch_lane_workflow" for row in fixes)
+    assert findings[0].fixed
+
+
 def test_apply_auto_fixes_dispatches_prices_only_close_refresh():
     from value_investor.engineering_recovery import RecoveryResult
 

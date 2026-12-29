@@ -182,6 +182,8 @@ AUTO_DISPATCH_OVERDUE_WORKFLOWS: frozenset[str] = frozenset(
 LANE_WORKFLOW_HEALS: dict[str, str] = {
     "Trading 212 catalogue stale": "t212-catalogue-refresh.yml",
     "Universe archive pack bottleneck review stale": "universe-filing-archive-pack.yml",
+    "Strategy book observe failed": "strategy-book-forward.yml",
+    "Strategy book pending-fill memo pass": "strategy-book-forward.yml",
 }
 ACTIVE_RUN_STATUSES: tuple[str, ...] = ("in_progress", "queued", "waiting", "pending")
 # Conclusions counted as workflow health failures in workflow_checks (recent / unresolved).

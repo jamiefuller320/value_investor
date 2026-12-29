@@ -186,6 +186,11 @@ def counts_view(summary: dict[str, Any]) -> dict[str, Any]:
                 "spend_enabled",
                 "pending_fill_candidates",
                 "requested",
+                "attempted",
+                "backlog_after_pass",
+                "stopped_reason",
+                "memo_time_budget_seconds",
+                "memo_per_run_cap",
                 "skipped_budget",
                 "skipped_runner",
                 "written_paths",
@@ -476,6 +481,7 @@ def findings_from_state(
                 f"Missed the {slot.isoformat()} slot (last status {seen}). "
                 "The weekday job is strategy-book-forward.yml (17:45 and 21:30 UTC, "
                 "cron-job.org primary); freshness is tested against the 21:30 slot.",
+                auto_fixable=True,
             )
         )
     else:
@@ -587,6 +593,7 @@ def _append_pending_fill_memo_pass(
                 TITLE_PENDING_FILL_MEMO,
                 "Forward status has no pending_fill_memo_pass summary. The after-walk "
                 "memo pass may not have run or its result was not written with the status file.",
+                auto_fixable=True,
             )
         )
         return
@@ -609,6 +616,18 @@ def _append_pending_fill_memo_pass(
                 TITLE_PENDING_FILL_MEMO,
                 f"{candidates} pending_fill signal(s); 0 requested; {skipped_runner} runner skip(s). "
                 "Fill-close memos may stall until the ops-monitor memo job retries.",
+            )
+        )
+    stopped = str(row.get("stopped_reason") or "")
+    backlog = int(row.get("backlog_after_pass") or 0)
+    if stopped == "time_budget" and backlog > 0:
+        attempted = int(row.get("attempted") or 0)
+        findings.append(
+            _finding(
+                "warn",
+                TITLE_PENDING_FILL_MEMO,
+                f"pending_fill memo pass cut short ({stopped}); {attempted} attempted, "
+                f"backlog {backlog}. Ops-monitor memo job continues the queue.",
             )
         )
 
