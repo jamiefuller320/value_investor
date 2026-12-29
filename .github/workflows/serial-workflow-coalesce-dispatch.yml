@@ -55,7 +55,7 @@ jobs:
           esac
           ftse-workflow-dispatch run \
             --workflow "$TARGET_WORKFLOW" \
-            --inputs-json "${INPUTS_JSON:-{}}" \
+            --inputs-json "${INPUTS_JSON-"{}"}" \
             --source "${SOURCE:-cron}" \
             --json | tee /tmp/coalesce_dispatch.json
           python3 - <<'PY'

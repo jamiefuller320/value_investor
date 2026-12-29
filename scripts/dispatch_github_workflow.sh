@@ -25,7 +25,7 @@ source "${SCRIPT_DIR}/resolve_workflow_pat.sh"
 REPO="${REPO:-jamiefuller320/value_investor}"
 WORKFLOW="${WORKFLOW:?WORKFLOW is required (e.g. analysis-review.yml)}"
 REF="${REF:-main}"
-INPUTS_JSON="${INPUTS_JSON:-{}}"
+INPUTS_JSON="${INPUTS_JSON-"{}"}"
 SOURCE="${SOURCE:-dispatch_github_workflow.sh}"
 
 WORKFLOW_PAT="$(resolve_workflow_pat)" || exit 1
