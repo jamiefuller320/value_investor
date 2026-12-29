@@ -14,6 +14,7 @@ from value_investor.engineering_sync import (
     collect_ch_filing_body_parse_quality,
     enrich_gap_fill_ch_refetch_parse_quality,
     resolve_dispatch_task_id,
+    resolve_engineering_agent_dispatch,
     run_engineering_sync,
 )
 from value_investor.engineering_tasks import (
@@ -41,6 +42,35 @@ def test_open_task_ids_not_dropped_after_merge_guard():
     ids = {row["id"] for row in merged if row.get("status") == "open"}
     assert "eng-20260802-02" in ids
     assert "eng-20260803-01" in ids
+
+
+def test_resolve_engineering_agent_dispatch_skips_pr_open(tmp_path: Path):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    task_id = "eng-20261229-06"
+    payload = {
+        "tasks": [
+            {
+                **_task(task_id).to_dict(),
+                "status": "pr_open",
+            }
+        ]
+    }
+    tasks_path.write_text(json.dumps(payload), encoding="utf-8")
+    out = resolve_engineering_agent_dispatch(task_id, tasks_path=tasks_path, open_prs=[])
+    assert out.skip is True
+    assert out.task_id is None
+
+
+def test_resolve_engineering_agent_dispatch_skips_when_pr_branch_open(tmp_path: Path):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    task_id = "eng-20261229-06"
+    tasks_path.write_text(
+        json.dumps({"tasks": [{**_task(task_id).to_dict(), "status": "merged"}]}),
+        encoding="utf-8",
+    )
+    open_prs = [{"headRefName": f"cursor/{task_id}-1de3"}]
+    out = resolve_engineering_agent_dispatch(task_id, tasks_path=tasks_path, open_prs=open_prs)
+    assert out.skip is True
 
 
 def test_resolve_dispatch_task_id_falls_back_when_stale(tmp_path: Path):

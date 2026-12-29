@@ -95,12 +95,26 @@ jobs:
               echo "Rejecting unsafe task_id input" >&2
               exit 1
             fi
-            TASK_ID=$(TASK_ID_INPUT="$TASK_ID_INPUT" python3 - <<'PY'
+            RESOLVE_JSON=$(TASK_ID_INPUT="$TASK_ID_INPUT" python3 - <<'PY'
+          import json
           import os
-          from value_investor.engineering_sync import resolve_dispatch_task_id
-          print(resolve_dispatch_task_id(os.environ.get("TASK_ID_INPUT") or "") or "")
+          from value_investor.engineering_sync import resolve_engineering_agent_dispatch
+          from value_investor.ops_monitor import list_open_pull_requests
+          out = resolve_engineering_agent_dispatch(
+              os.environ.get("TASK_ID_INPUT") or "",
+              open_prs=list_open_pull_requests(),
+          )
+          print(json.dumps({"task_id": out.task_id, "skip": out.skip, "reason": out.reason}))
           PY
           )
+            SKIP=$(python3 -c 'import json,sys; print("true" if json.loads(sys.argv[1])["skip"] else "false")' "$RESOLVE_JSON")
+            if [ "$SKIP" = "true" ]; then
+              echo "skip_agent=true" >> "$GITHUB_OUTPUT"
+              REASON=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["reason"])' "$RESOLVE_JSON")
+              echo "Engineering agent dispatch skipped: $REASON"
+              exit 0
+            fi
+            TASK_ID=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("task_id") or "")' "$RESOLVE_JSON")
           elif [ "${PR_ONLY:-}" = "true" ]; then
             echo "task_id is required when pr_only is true"
             exit 1
@@ -122,6 +136,7 @@ jobs:
         if: >-
           github.event.inputs.compile_only != 'true'
           && github.event.inputs.pr_only != 'true'
+          && steps.task.outputs.skip_agent != 'true'
         env:
           CURSOR_API_KEY_V2: ${{ secrets.CURSOR_API_KEY_V2 }}
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY_V2 || secrets.CURSOR_API_KEY }}

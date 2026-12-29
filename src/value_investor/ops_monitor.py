@@ -711,6 +711,18 @@ def check_workflow_run_health(
     return _check(repo=repo, token=token, data_dir=data_dir)
 
 
+def check_meta_workflow_failures(
+    *,
+    repo: str | None = None,
+    token: str | None = None,
+    data_dir: Path | None = None,
+) -> list[OpsFinding]:
+    """PR7 meta lane: coalesce JSON, eng-agent stale task_id, import-cron 401."""
+    from value_investor.meta_workflow_health import check_meta_workflow_failures as _check
+
+    return _check(repo=repo, token=token, data_dir=data_dir)
+
+
 def check_committed_json(paths: Iterable[Path] = COMMITTED_JSON_PATHS) -> list[OpsFinding]:
     findings: list[OpsFinding] = []
     for path in paths:
@@ -7162,6 +7174,22 @@ def apply_auto_fixes(
                     tasks_path=tasks_path,
                 )
             )
+        from value_investor.meta_workflow_health import (
+            META_FAILURE_PREFIX,
+            apply_meta_workflow_ladder,
+        )
+
+        if any(
+            str(f.title or "").startswith(META_FAILURE_PREFIX) and not f.fixed for f in findings
+        ):
+            results.extend(
+                apply_meta_workflow_ladder(
+                    findings,
+                    apply=True,
+                    data_dir=Path("docs/data"),
+                    tasks_path=tasks_path,
+                )
+            )
 
     return results
 
@@ -7970,6 +7998,7 @@ def collect_ops_findings(
     )
     findings.extend(workflow_findings)
     findings.extend(_guarded_check(check_workflow_run_health, repo=repo, token=token))
+    findings.extend(_guarded_check(check_meta_workflow_failures, repo=repo, token=token))
     findings.extend(engineering_findings)
     findings.extend(sync_findings)
     findings.extend(waste_findings)
