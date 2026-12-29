@@ -737,6 +737,27 @@ overlay_commit_once() {
     exit 0
   fi
 
+  pair_gate_needed=0
+  for path in "${restored[@]}"; do
+    case "$path" in
+      docs/data/strategy_book_observe.json \
+      | docs/data/strategy_book_post_sale_notes.json \
+      | docs/data/ops_status.json)
+        pair_gate_needed=1
+        break
+        ;;
+    esac
+  done
+  if [ "$pair_gate_needed" -eq 1 ]; then
+    paths_file="$WORKDIR/check_pairs_paths.txt"
+    printf '%s\n' "${restored[@]}" >"$paths_file"
+    if ! python3 -m value_investor.committed_data_invariants_cli check-pairs \
+      --paths-file "$paths_file"; then
+      echo "::error::Committed artifact pair gate failed (see check above)" >&2
+      exit 1
+    fi
+  fi
+
   git commit -m "$COMMIT_MESSAGE"
 }
 

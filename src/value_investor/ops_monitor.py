@@ -672,6 +672,30 @@ def check_committed_data_invariants(repo_root: Path | None = None) -> list[OpsFi
     ]
 
 
+def check_committed_artifact_pairs(repo_root: Path | None = None) -> list[OpsFinding]:
+    """Observe↔post_sale notes and ops_status finding lanes on committed main."""
+    from value_investor.committed_artifact_pairs import (
+        COMMITTED_ARTIFACT_PAIR_DRIFT_OPS_TITLE,
+        assess_committed_artifact_pairs,
+    )
+
+    report = assess_committed_artifact_pairs(repo_root=Path(repo_root or Path.cwd()))
+    if report.ok:
+        return []
+    summary_parts = [f"{issue.check}: {issue.detail}" for issue in report.issues[:8]]
+    if len(report.issues) > 8:
+        summary_parts.append(f"+{len(report.issues) - 8} more pair checks failed")
+    return [
+        OpsFinding(
+            severity="fail",
+            category="artifacts",
+            title=COMMITTED_ARTIFACT_PAIR_DRIFT_OPS_TITLE,
+            summary=" ".join(summary_parts),
+            auto_fixable=False,
+        )
+    ]
+
+
 def check_committed_json(paths: Iterable[Path] = COMMITTED_JSON_PATHS) -> list[OpsFinding]:
     findings: list[OpsFinding] = []
     for path in paths:
@@ -7750,6 +7774,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_committed_json))
     findings.extend(_guarded_check(check_ci_pytest_durations))
     findings.extend(_guarded_check(check_committed_data_invariants))
+    findings.extend(_guarded_check(check_committed_artifact_pairs))
     findings.extend(_guarded_check(check_ingest_health_log, health_log_path))
     findings.extend(_guarded_check(check_latest_bundle, latest_path))
     findings.extend(_guarded_check(check_ops_budget))
