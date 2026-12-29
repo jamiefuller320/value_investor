@@ -1,33 +1,15 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-27T08:46:39.193900+01:00",
+    "local_time": "2026-12-29T09:04:35.499288+01:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-27T09:00:00+01:00",
-    "settle_at": "2026-12-27T09:30:00+01:00",
+    "market_open_at": "2026-12-29T09:00:00+01:00",
+    "settle_at": "2026-12-29T09:30:00+01:00",
     "can_act": false,
-    "reason": "before market open"
+    "reason": "waiting for open settle (30 min after 09:00 Europe/Paris)"
   },
-  "trades": [
-    {
-      "id": "ede9f36c-4a25-4200-b72b-947e105defeb",
-      "fund_id": "1f0ebf28-5dd1-44bc-80a4-0c4081403291",
-      "acted_at": "2026-12-27T08:46:39.193900+01:00",
-      "ticker": "VOLV-B.ST",
-      "side": "sell",
-      "sizing_mode": "shares",
-      "shares": 0.219833,
-      "price": 353.2,
-      "gross": 77.65,
-      "cost": 0.02,
-      "net_cash": 77.63,
-      "note": "Automated exit \u2014 left target set",
-      "name": "AB Volvo (publ)",
-      "avg_cost_at_exit": 322.387,
-      "position_closed": true
-    }
-  ],
+  "trades": [],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -41,7 +23,7 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 2617.46,
+    "nav": 2617.79,
     "cash": 141.17,
     "max_positions": 120,
     "min_conviction": 0.0,
@@ -54,7 +36,7 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 79.32,
+    "target_sleeve_value": 79.33,
     "targets": [
       {
         "ticker": "UMI.BR",
@@ -74,7 +56,7 @@
         "ticker": "STR.VI",
         "name": "Strabag SE",
         "signal": "strong_buy",
-        "conviction_score": 0.7973,
+        "conviction_score": 0.788,
         "price": 114.4
       },
       {
@@ -95,15 +77,15 @@
         "ticker": "EG7.IR",
         "name": "FBD Holdings plc",
         "signal": "strong_buy",
-        "conviction_score": 0.7487,
+        "conviction_score": 0.7526,
         "price": 19.75
       },
       {
         "ticker": "SKF-B.ST",
         "name": "AB SKF (publ)",
         "signal": "buy",
-        "conviction_score": 0.7393000000000001,
-        "price": 276.1
+        "conviction_score": 0.7351000000000001,
+        "price": 276.0
       },
       {
         "ticker": "TTE.PA",
@@ -113,6 +95,20 @@
         "price": 78.89
       },
       {
+        "ticker": "ERIC-B.ST",
+        "name": "Telefonaktiebolaget LM Ericsson (publ)",
+        "signal": "strong_buy",
+        "conviction_score": 0.7067,
+        "price": 112.65
+      },
+      {
+        "ticker": "SGO.PA",
+        "name": "Compagnie de Saint-Gobain S.A.",
+        "signal": "strong_buy",
+        "conviction_score": 0.7032,
+        "price": 73.66
+      },
+      {
         "ticker": "AD.AS",
         "name": "Koninklijke Ahold Delhaize N.V.",
         "signal": "strong_buy",
@@ -120,25 +116,11 @@
         "price": 36.52
       },
       {
-        "ticker": "SGO.PA",
-        "name": "Compagnie de Saint-Gobain S.A.",
-        "signal": "strong_buy",
-        "conviction_score": 0.6998000000000001,
-        "price": 73.66
-      },
-      {
-        "ticker": "ERIC-B.ST",
-        "name": "Telefonaktiebolaget LM Ericsson (publ)",
-        "signal": "strong_buy",
-        "conviction_score": 0.6900000000000001,
-        "price": 112.75
-      },
-      {
         "ticker": "BOL.ST",
         "name": "Boliden AB (publ)",
         "signal": "buy",
         "conviction_score": 0.6874,
-        "price": 449.1
+        "price": 453.5
       },
       {
         "ticker": "OIZ.IR",
@@ -148,17 +130,10 @@
         "price": 4.2
       },
       {
-        "ticker": "TEL2-B.ST",
-        "name": "Tele2 AB (publ)",
-        "signal": "buy",
-        "conviction_score": 0.6667000000000001,
-        "price": 171.1
-      },
-      {
         "ticker": "RAND.AS",
         "name": "Randstad N.V.",
         "signal": "buy",
-        "conviction_score": 0.6452,
+        "conviction_score": 0.6391,
         "price": 43.04
       },
       {
@@ -166,13 +141,20 @@
         "name": "Skanska AB (publ)",
         "signal": "buy",
         "conviction_score": 0.6368,
-        "price": 330.3
+        "price": 332.5
+      },
+      {
+        "ticker": "TEL2-B.ST",
+        "name": "Tele2 AB (publ)",
+        "signal": "buy",
+        "conviction_score": 0.625,
+        "price": 169.35
       },
       {
         "ticker": "ANDR.VI",
         "name": "Andritz AG",
         "signal": "strong_buy",
-        "conviction_score": 0.6171000000000001,
+        "conviction_score": 0.6177,
         "price": 85.9
       },
       {
@@ -183,18 +165,18 @@
         "price": 100.8
       },
       {
-        "ticker": "VOE.VI",
-        "name": "Voestalpine AG",
-        "signal": "buy",
-        "conviction_score": 0.6084,
-        "price": 34.84
-      },
-      {
         "ticker": "DHL.DE",
         "name": "DHL AG",
         "signal": "buy",
         "conviction_score": 0.6055,
         "price": 58.56
+      },
+      {
+        "ticker": "VOE.VI",
+        "name": "Voestalpine AG",
+        "signal": "buy",
+        "conviction_score": 0.6018,
+        "price": 34.84
       },
       {
         "ticker": "POST.VI",
@@ -218,6 +200,20 @@
         "price": 39.48
       },
       {
+        "ticker": "OMV.VI",
+        "name": "OMV Aktiengesellschaft",
+        "signal": "buy",
+        "conviction_score": 0.55,
+        "price": 69.5
+      },
+      {
+        "ticker": "MC.PA",
+        "name": "LVMH Mo\u00ebt Hennessy - Louis Vuitton, Soci\u00e9t\u00e9 Europ\u00e9enne",
+        "signal": "buy",
+        "conviction_score": 0.5099,
+        "price": 373.2
+      },
+      {
         "ticker": "WKL.AS",
         "name": "Wolters Kluwer N.V.",
         "signal": "buy",
@@ -232,18 +228,18 @@
         "price": 0.84
       },
       {
-        "ticker": "MC.PA",
-        "name": "LVMH Mo\u00ebt Hennessy - Louis Vuitton, Soci\u00e9t\u00e9 Europ\u00e9enne",
-        "signal": "buy",
-        "conviction_score": 0.4992,
-        "price": 373.2
-      },
-      {
         "ticker": "PRX.AS",
         "name": "Prosus N.V.",
         "signal": "buy",
         "conviction_score": 0.49878,
         "price": 34.63
+      },
+      {
+        "ticker": "MELE.BR",
+        "name": "Melexis NV",
+        "signal": "buy",
+        "conviction_score": 0.46180499999999997,
+        "price": 57.1
       },
       {
         "ticker": "PHIA.AS",
@@ -253,39 +249,25 @@
         "price": 27.11
       },
       {
-        "ticker": "MELE.BR",
-        "name": "Melexis NV",
-        "signal": "buy",
-        "conviction_score": 0.44769499999999995,
-        "price": 57.1
-      },
-      {
         "ticker": "LOGN.SW",
         "name": "Logitech International S.A.",
         "signal": "buy",
-        "conviction_score": 0.4463,
+        "conviction_score": 0.4337,
         "price": 85.54
-      },
-      {
-        "ticker": "OMV.VI",
-        "name": "OMV Aktiengesellschaft",
-        "signal": "buy",
-        "conviction_score": 0.425,
-        "price": 69.5
-      },
-      {
-        "ticker": "EVN.VI",
-        "name": "EVN AG",
-        "signal": "buy",
-        "conviction_score": 0.3629,
-        "price": 28.05
       },
       {
         "ticker": "COR.LS",
         "name": "Corticeira Amorim, S.G.P.S., S.A.",
         "signal": "buy",
-        "conviction_score": 0.36175999999999997,
+        "conviction_score": 0.422025,
         "price": 6.98
+      },
+      {
+        "ticker": "EVN.VI",
+        "name": "EVN AG",
+        "signal": "buy",
+        "conviction_score": 0.4012,
+        "price": 28.05
       }
     ],
     "anticipated_exits": [],
@@ -299,7 +281,7 @@
         "name": "Umicore SA",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 77.42,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.9106000000000001,
         "signal": "strong_buy"
       },
@@ -309,7 +291,7 @@
         "name": "Vinci SA",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 74.33,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.8889,
         "signal": "strong_buy"
       },
@@ -319,8 +301,8 @@
         "name": "Strabag SE",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 70.21,
-        "target_value": 79.32,
-        "conviction_score": 0.7973,
+        "target_value": 79.33,
+        "conviction_score": 0.788,
         "signal": "strong_buy"
       },
       {
@@ -329,7 +311,7 @@
         "name": "Cairn Homes plc",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 70.48,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.7561,
         "signal": "strong_buy"
       },
@@ -339,7 +321,7 @@
         "name": "Deutsche Telekom AG",
         "reason": "Already near equal-weight target",
         "value": 79.26,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.7542000000000001,
         "signal": "strong_buy"
       },
@@ -349,8 +331,8 @@
         "name": "FBD Holdings plc",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 75.96,
-        "target_value": 79.32,
-        "conviction_score": 0.7487,
+        "target_value": 79.33,
+        "conviction_score": 0.7526,
         "signal": "strong_buy"
       },
       {
@@ -358,9 +340,9 @@
         "ticker": "SKF-B.ST",
         "name": "AB SKF (publ)",
         "reason": "Top-up below min trade size (\u00a310)",
-        "value": 78.37,
-        "target_value": 79.32,
-        "conviction_score": 0.7393000000000001,
+        "value": 78.35,
+        "target_value": 79.33,
+        "conviction_score": 0.7351000000000001,
         "signal": "buy"
       },
       {
@@ -369,18 +351,18 @@
         "name": "TotalEnergies SE",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 75.27,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.7083,
         "signal": "buy"
       },
       {
         "action": "hold",
-        "ticker": "AD.AS",
-        "name": "Koninklijke Ahold Delhaize N.V.",
+        "ticker": "ERIC-B.ST",
+        "name": "Telefonaktiebolaget LM Ericsson (publ)",
         "reason": "Top-up below min trade size (\u00a310)",
-        "value": 76.4,
-        "target_value": 79.32,
-        "conviction_score": 0.7015,
+        "value": 78.42,
+        "target_value": 79.33,
+        "conviction_score": 0.7067,
         "signal": "strong_buy"
       },
       {
@@ -389,18 +371,18 @@
         "name": "Compagnie de Saint-Gobain S.A.",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 73.19,
-        "target_value": 79.32,
-        "conviction_score": 0.6998000000000001,
+        "target_value": 79.33,
+        "conviction_score": 0.7032,
         "signal": "strong_buy"
       },
       {
         "action": "hold",
-        "ticker": "ERIC-B.ST",
-        "name": "Telefonaktiebolaget LM Ericsson (publ)",
+        "ticker": "AD.AS",
+        "name": "Koninklijke Ahold Delhaize N.V.",
         "reason": "Top-up below min trade size (\u00a310)",
-        "value": 78.49,
-        "target_value": 79.32,
-        "conviction_score": 0.6900000000000001,
+        "value": 76.4,
+        "target_value": 79.33,
+        "conviction_score": 0.7015,
         "signal": "strong_buy"
       },
       {
@@ -408,8 +390,8 @@
         "ticker": "BOL.ST",
         "name": "Boliden AB (publ)",
         "reason": "Top-up below min trade size (\u00a310)",
-        "value": 71.89,
-        "target_value": 79.32,
+        "value": 72.6,
+        "target_value": 79.33,
         "conviction_score": 0.6874,
         "signal": "buy"
       },
@@ -419,19 +401,9 @@
         "name": "Origin Enterprises plc",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 71.56,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.6734,
         "signal": "strong_buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "TEL2-B.ST",
-        "name": "Tele2 AB (publ)",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 77.73,
-        "target_value": 79.32,
-        "conviction_score": 0.6667000000000001,
-        "signal": "buy"
       },
       {
         "action": "hold",
@@ -439,8 +411,8 @@
         "name": "Randstad N.V.",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 76.56,
-        "target_value": 79.32,
-        "conviction_score": 0.6452,
+        "target_value": 79.33,
+        "conviction_score": 0.6391,
         "signal": "buy"
       },
       {
@@ -448,9 +420,19 @@
         "ticker": "SKA-B.ST",
         "name": "Skanska AB (publ)",
         "reason": "Top-up below min trade size (\u00a310)",
-        "value": 76.96,
-        "target_value": 79.32,
+        "value": 77.47,
+        "target_value": 79.33,
         "conviction_score": 0.6368,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "TEL2-B.ST",
+        "name": "Tele2 AB (publ)",
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 76.94,
+        "target_value": 79.33,
+        "conviction_score": 0.625,
         "signal": "buy"
       },
       {
@@ -459,8 +441,8 @@
         "name": "Andritz AG",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 76.8,
-        "target_value": 79.32,
-        "conviction_score": 0.6171000000000001,
+        "target_value": 79.33,
+        "conviction_score": 0.6177,
         "signal": "strong_buy"
       },
       {
@@ -469,18 +451,8 @@
         "name": "Sanofi",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 73.84,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.6149,
-        "signal": "buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "VOE.VI",
-        "name": "Voestalpine AG",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 75.64,
-        "target_value": 79.32,
-        "conviction_score": 0.6084,
         "signal": "buy"
       },
       {
@@ -489,8 +461,18 @@
         "name": "DHL AG",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 72.54,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.6055,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "VOE.VI",
+        "name": "Voestalpine AG",
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 75.64,
+        "target_value": 79.33,
+        "conviction_score": 0.6018,
         "signal": "buy"
       },
       {
@@ -499,7 +481,7 @@
         "name": "\u00d6sterreichische Post AG",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 76.18,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.5933,
         "signal": "buy"
       },
@@ -509,7 +491,7 @@
         "name": "Kingspan Group plc",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 74.41,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.5829,
         "signal": "buy"
       },
@@ -519,58 +501,8 @@
         "name": "Amrize AG",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 75.15,
-        "target_value": 79.32,
+        "target_value": 79.33,
         "conviction_score": 0.5802,
-        "signal": "buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "MIO.IR",
-        "name": "Mincon Group plc",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 71.82,
-        "target_value": 79.32,
-        "conviction_score": 0.501075,
-        "signal": "buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "MC.PA",
-        "name": "LVMH Mo\u00ebt Hennessy - Louis Vuitton, Soci\u00e9t\u00e9 Europ\u00e9enne",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 69.69,
-        "target_value": 79.32,
-        "conviction_score": 0.4992,
-        "signal": "buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "PHIA.AS",
-        "name": "Koninklijke Philips N.V.",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 73.21,
-        "target_value": 79.32,
-        "conviction_score": 0.4567,
-        "signal": "buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "MELE.BR",
-        "name": "Melexis NV",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 74.78,
-        "target_value": 79.32,
-        "conviction_score": 0.44769499999999995,
-        "signal": "buy"
-      },
-      {
-        "action": "hold",
-        "ticker": "LOGN.SW",
-        "name": "Logitech International S.A.",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 76.23,
-        "target_value": 79.32,
-        "conviction_score": 0.4463,
         "signal": "buy"
       },
       {
@@ -579,18 +511,58 @@
         "name": "OMV Aktiengesellschaft",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 72.91,
-        "target_value": 79.32,
-        "conviction_score": 0.425,
+        "target_value": 79.33,
+        "conviction_score": 0.55,
         "signal": "buy"
       },
       {
         "action": "hold",
-        "ticker": "EVN.VI",
-        "name": "EVN AG",
+        "ticker": "MC.PA",
+        "name": "LVMH Mo\u00ebt Hennessy - Louis Vuitton, Soci\u00e9t\u00e9 Europ\u00e9enne",
         "reason": "Top-up below min trade size (\u00a310)",
-        "value": 69.53,
-        "target_value": 79.32,
-        "conviction_score": 0.3629,
+        "value": 69.69,
+        "target_value": 79.33,
+        "conviction_score": 0.5099,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "MIO.IR",
+        "name": "Mincon Group plc",
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 71.82,
+        "target_value": 79.33,
+        "conviction_score": 0.501075,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "MELE.BR",
+        "name": "Melexis NV",
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 74.78,
+        "target_value": 79.33,
+        "conviction_score": 0.46180499999999997,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "PHIA.AS",
+        "name": "Koninklijke Philips N.V.",
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 73.21,
+        "target_value": 79.33,
+        "conviction_score": 0.4567,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "LOGN.SW",
+        "name": "Logitech International S.A.",
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 76.23,
+        "target_value": 79.33,
+        "conviction_score": 0.4337,
         "signal": "buy"
       },
       {
@@ -599,8 +571,18 @@
         "name": "Corticeira Amorim, S.G.P.S., S.A.",
         "reason": "Top-up below min trade size (\u00a310)",
         "value": 75.81,
-        "target_value": 79.32,
-        "conviction_score": 0.36175999999999997,
+        "target_value": 79.33,
+        "conviction_score": 0.422025,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "EVN.VI",
+        "name": "EVN AG",
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 69.53,
+        "target_value": 79.33,
+        "conviction_score": 0.4012,
         "signal": "buy"
       }
     ],
@@ -615,7 +597,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 112.75,
+      "mark": 112.6500015258789,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "insufficient_data"
@@ -780,7 +762,7 @@
       "source": "paper",
       "severity": "info",
       "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still buy",
-      "mark": 449.1000061035156,
+      "mark": 453.5,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "insufficient_data"
@@ -813,7 +795,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 330.29998779296875,
+      "mark": 332.5,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "insufficient_data"
@@ -857,7 +839,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 171.10000610351562,
+      "mark": 169.35000610351562,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "insufficient_data"
@@ -879,7 +861,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 276.1000061035156,
+      "mark": 276.0,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "insufficient_data"
@@ -7701,42 +7683,78 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-29T08:48:09.064320+01:00",
+        "portfolio_value": 1927.29,
+        "cash": 141.17,
+        "contributed_capital": 2500.0,
+        "positions": 33,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "CHF": 0.9037,
+            "EUR": 0.83491,
+            "SEK": 0.07412
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-29T09:04:35.499288+01:00",
+        "portfolio_value": 1926.97,
+        "cash": 141.17,
+        "contributed_capital": 2500.0,
+        "positions": 33,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "CHF": 0.9037,
+            "EUR": 0.83472,
+            "SEK": 0.07406
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-27T08:46:39.193900+01:00",
+    "last_mark_at": "2026-12-29T09:04:35.499288+01:00",
     "rebalance_state": {
       "exit_streak": {},
-      "reentry_cooldown": {
-        "VOLV-B.ST": 1
-      }
+      "reentry_cooldown": {}
     },
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (1 trade(s)).",
+  "note": "Rebalanced after open settle (0 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "euro_depth",
     "track_id": "buy_tier_level_dca",
-    "generated_at": "2026-12-27T07:46:46.665800+00:00",
+    "generated_at": "2026-12-29T08:04:43.571696+00:00",
     "observe_only": true,
-    "open_count": 49,
-    "closed_count": 9,
+    "open_count": 48,
+    "closed_count": 10,
     "by_exit_kind": {
       "grace": {
         "count": 0,
         "verdicts": {}
       },
       "screen_rotation": {
-        "count": 9,
+        "count": 10,
         "verdicts": {
-          "early_exit": 3,
+          "early_exit": 4,
           "good_exit": 3,
           "neutral": 3
         },
-        "avg_peak_since_exit_pct": 0.1073,
-        "avg_trough_since_exit_pct": -0.0461,
-        "avg_final_return_since_exit_pct": 0.0639
+        "avg_peak_since_exit_pct": 0.1083,
+        "avg_trough_since_exit_pct": -0.0485,
+        "avg_final_return_since_exit_pct": 0.057
       },
       "stop": {
         "count": 0,
@@ -7757,35 +7775,35 @@
         "verdicts": {}
       },
       "screen_rotation_closed": {
-        "count": 9,
+        "count": 10,
         "verdicts": {
-          "early_exit": 3,
+          "early_exit": 4,
           "good_exit": 3,
           "neutral": 3
         },
-        "avg_peak_since_exit_pct": 0.1073,
-        "avg_trough_since_exit_pct": -0.0461,
-        "avg_final_return_since_exit_pct": 0.0639
+        "avg_peak_since_exit_pct": 0.1083,
+        "avg_trough_since_exit_pct": -0.0485,
+        "avg_final_return_since_exit_pct": 0.057
       }
     },
     "first_episode": {
-      "open_count": 32,
-      "closed_count": 9,
+      "open_count": 31,
+      "closed_count": 10,
       "by_exit_kind": {
         "grace": {
           "count": 0,
           "verdicts": {}
         },
         "screen_rotation": {
-          "count": 9,
+          "count": 10,
           "verdicts": {
-            "early_exit": 3,
+            "early_exit": 4,
             "good_exit": 3,
             "neutral": 3
           },
-          "avg_peak_since_exit_pct": 0.1073,
-          "avg_trough_since_exit_pct": -0.0461,
-          "avg_final_return_since_exit_pct": 0.0639
+          "avg_peak_since_exit_pct": 0.1083,
+          "avg_trough_since_exit_pct": -0.0485,
+          "avg_final_return_since_exit_pct": 0.057
         },
         "stop": {
           "count": 0,
@@ -7806,26 +7824,26 @@
           "verdicts": {}
         },
         "screen_rotation_closed": {
-          "count": 9,
+          "count": 10,
           "verdicts": {
-            "early_exit": 3,
+            "early_exit": 4,
             "good_exit": 3,
             "neutral": 3
           },
-          "avg_peak_since_exit_pct": 0.1073,
-          "avg_trough_since_exit_pct": -0.0461,
-          "avg_final_return_since_exit_pct": 0.0639
+          "avg_peak_since_exit_pct": 0.1083,
+          "avg_trough_since_exit_pct": -0.0485,
+          "avg_final_return_since_exit_pct": 0.057
         }
       }
     },
     "note": "Observe-only shadow cohort \u2014 scores post-exit price paths for learning; does not auto-tune momentum grace knobs yet. Tagged by market_id; first-episode strip excludes buy-sell-buy fragments from later stats.",
-    "ingested_this_pass": 1,
+    "ingested_this_pass": 0,
     "checkpoints_added_this_pass": 0
   },
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_dca",
-    "generated_at": "2026-12-27T07:46:46.668868+00:00",
+    "generated_at": "2026-12-29T08:04:43.574959+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -7879,51 +7897,51 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 72,
-      "swap_closed_count": 2,
+      "hold_closed_count": 73,
+      "swap_closed_count": 3,
       "hold_with_data_quality_count": 84,
       "gaps": [
-        "swap_rotation closed rotations=2 (target >=10)"
+        "swap_rotation closed rotations=3 (target >=10)"
       ],
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
     },
     "hold_recovery": {
       "open": {
-        "count": 20,
-        "recovered_to_breakeven": 15,
+        "count": 19,
+        "recovered_to_breakeven": 14,
         "close_reasons": {
-          "open": 20
+          "open": 19
         }
       },
       "closed": {
-        "count": 72,
-        "recovered_to_breakeven": 57,
+        "count": 73,
+        "recovered_to_breakeven": 58,
         "close_reasons": {
           "sold_while_recovered": 43,
           "sold_while_underwater": 14,
-          "recovered_max_window": 14,
+          "recovered_max_window": 15,
           "underwater_max_window": 1
         }
       }
     },
     "swap_rotation": {
       "open": {
-        "count": 26,
+        "count": 25,
         "verdicts": {
-          "open": 26
+          "open": 25
         }
       },
       "closed": {
-        "count": 2,
+        "count": 3,
         "verdicts": {
-          "replacement_outperformed": 1,
+          "replacement_outperformed": 2,
           "exit_outperformed": 1
         }
       }
     },
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
-      "hold_episodes": 1,
+      "hold_episodes": 0,
       "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
@@ -7936,8 +7954,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_dca",
-    "updated_at": "2026-12-27T07:46:46.673756+00:00",
-    "as_of": "2026-12-27T08:46:39.193900+01:00",
+    "updated_at": "2026-12-29T08:04:43.579837+00:00",
+    "as_of": "2026-12-29T09:04:35.499288+01:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -7952,8 +7970,8 @@
     "holding_count": 33,
     "underwater_count": 5,
     "thesis_status_counts": {
-      "intact": 26,
-      "weakening": 7,
+      "intact": 27,
+      "weakening": 6,
       "broken": 0,
       "insufficient_data": 0
     },
@@ -7961,7 +7979,7 @@
       "holding_count": 33,
       "loser_count": 5,
       "loser_share": 0.1515,
-      "loser_nav_share": 0.1491,
+      "loser_nav_share": 0.1494,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
       "within_tolerance": true,
@@ -7999,7 +8017,7 @@
         "avg_cost": 40.2355,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.6084,
+        "conviction_score": 0.6018,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -8017,14 +8035,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 61%"
+          "conviction 60%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 61%"
+          "conviction 60%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -8036,8 +8054,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": true,
         "deep_underwater": false,
-        "unrealized_pct": -0.1093,
-        "mark": 449.1,
+        "unrealized_pct": -0.1006,
+        "mark": 453.5,
         "avg_cost": 504.1989,
         "signal": "buy",
         "timing_signal": "insufficient_data",
@@ -8082,7 +8100,7 @@
         "avg_cost": 30.6797,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.3629,
+        "conviction_score": 0.4012,
         "data_quality_score": 0.9,
         "passed_families": [
           "cheapness",
@@ -8100,14 +8118,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 0.90",
-          "conviction 36%"
+          "conviction 40%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 0.90",
-          "conviction 36%"
+          "conviction 40%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -8124,7 +8142,7 @@
         "avg_cost": 61.4705,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.4477,
+        "conviction_score": 0.4618,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -8145,7 +8163,7 @@
           "still buy",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 45%"
+          "conviction 46%"
         ],
         "weaken_reasons": [
           "research verdict caution"
@@ -8205,7 +8223,7 @@
         "avg_cost": 392.1872,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.4992,
+        "conviction_score": 0.5099,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -8222,14 +8240,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 50%"
+          "conviction 51%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 50%"
+          "conviction 51%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -8237,8 +8255,8 @@
       {
         "ticker": "OMV.VI",
         "name": "OMV Aktiengesellschaft",
-        "thesis_status": "weakening",
-        "recommended_action": "watch_review",
+        "thesis_status": "intact",
+        "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
         "unrealized_pct": -0.039,
@@ -8246,7 +8264,7 @@
         "avg_cost": 72.3211,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.425,
+        "conviction_score": 0.55,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -8257,21 +8275,22 @@
         "failed_families": [
           "quality"
         ],
-        "research_verdict": "caution",
+        "research_verdict": "accumulate",
         "reasons": [
-          "research verdict caution",
           "still buy",
-          "cheapness family still passes"
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 1.00",
+          "conviction 55%"
         ],
         "intact_reasons": [
           "still buy",
+          "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 42%"
+          "conviction 55%"
         ],
-        "weaken_reasons": [
-          "research verdict caution"
-        ],
+        "weaken_reasons": [],
         "broken_reasons": []
       },
       {
@@ -8601,12 +8620,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.023,
-        "mark": 276.1,
+        "unrealized_pct": 0.0226,
+        "mark": 276.0,
         "avg_cost": 269.8956,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.7393,
+        "conviction_score": 0.7351,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -8646,7 +8665,7 @@
         "avg_cost": 83.4267,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.4463,
+        "conviction_score": 0.4337,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -8663,14 +8682,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 45%"
+          "conviction 43%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 45%"
+          "conviction 43%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -8687,7 +8706,7 @@
         "avg_cost": 83.6962,
         "signal": "strong_buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.6171,
+        "conviction_score": 0.6177,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -8728,7 +8747,7 @@
         "avg_cost": 19.176,
         "signal": "strong_buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.7487,
+        "conviction_score": 0.7526,
         "data_quality_score": 0.95,
         "passed_families": [
           "cheapness",
@@ -8768,7 +8787,7 @@
         "avg_cost": 6.77,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.3618,
+        "conviction_score": 0.422,
         "data_quality_score": 0.95,
         "passed_families": [
           "cheapness",
@@ -8789,7 +8808,7 @@
           "still buy",
           "cheapness family still passes",
           "data_quality 0.95",
-          "conviction 36%"
+          "conviction 42%"
         ],
         "weaken_reasons": [
           "research verdict caution"
@@ -8930,7 +8949,7 @@
         "avg_cost": 68.9627,
         "signal": "strong_buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.6998,
+        "conviction_score": 0.7032,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -8966,12 +8985,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0945,
-        "mark": 171.1,
+        "unrealized_pct": 0.0833,
+        "mark": 169.35,
         "avg_cost": 156.3326,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.6667,
+        "conviction_score": 0.625,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -8987,14 +9006,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 67%"
+          "conviction 62%"
         ],
         "intact_reasons": [
           "still buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 67%"
+          "conviction 62%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -9011,7 +9030,7 @@
         "avg_cost": 104.073,
         "signal": "strong_buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.7973,
+        "conviction_score": 0.788,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -9027,14 +9046,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 80%"
+          "conviction 79%"
         ],
         "intact_reasons": [
           "still strong_buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 80%"
+          "conviction 79%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -9087,12 +9106,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.1181,
-        "mark": 112.75,
+        "unrealized_pct": 0.1172,
+        "mark": 112.65,
         "avg_cost": 100.8363,
         "signal": "strong_buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.69,
+        "conviction_score": 0.7067,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -9109,14 +9128,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 69%"
+          "conviction 71%"
         ],
         "intact_reasons": [
           "still strong_buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 69%"
+          "conviction 71%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -9133,7 +9152,7 @@
         "avg_cost": 38.2959,
         "signal": "buy",
         "timing_signal": "insufficient_data",
-        "conviction_score": 0.6452,
+        "conviction_score": 0.6391,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -9153,7 +9172,7 @@
           "still buy",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 65%"
+          "conviction 64%"
         ],
         "weaken_reasons": [
           "research verdict neutral"
@@ -9207,8 +9226,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.1785,
-        "mark": 330.3,
+        "unrealized_pct": 0.1864,
+        "mark": 332.5,
         "avg_cost": 280.2662,
         "signal": "buy",
         "timing_signal": "insufficient_data",
@@ -9330,27 +9349,27 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_dca",
-    "generated_at": "2026-12-27T07:46:46.679495+00:00",
+    "generated_at": "2026-12-29T08:04:43.585680+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 72,
+      "closed_total": 73,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 20,
+      "open_with_thesis": 19,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 51,
-          "recovery_rate": 0.8627,
-          "sold_underwater_rate": 0.1176,
-          "mean_peak_unrealized_pct": 0.0582,
-          "mean_trough_unrealized_pct": -0.0509,
+          "closed_count": 52,
+          "recovery_rate": 0.8654,
+          "sold_underwater_rate": 0.1154,
+          "mean_peak_unrealized_pct": 0.059,
+          "mean_trough_unrealized_pct": -0.0513,
           "outcome_labels": {
-            "recovered": 44,
+            "recovered": 45,
             "sold_underwater": 6,
             "stayed_underwater": 1
           }
@@ -9372,8 +9391,8 @@
       }
     },
     "swap_rotation_by_thesis": {
-      "closed_rotation_count": 2,
-      "sell_legs_total": 9,
+      "closed_rotation_count": 3,
+      "sell_legs_total": 10,
       "sell_legs_unknown_thesis": 0,
       "by_thesis_status": {
         "intact": {
@@ -9383,10 +9402,10 @@
           "leg_count": 0
         },
         "broken": {
-          "leg_count": 9,
-          "replacement_outperformed_rate": 0.1111,
+          "leg_count": 10,
+          "replacement_outperformed_rate": 0.2,
           "verdicts": {
-            "replacement_outperformed": 1,
+            "replacement_outperformed": 2,
             "exit_outperformed": 8
           }
         },
@@ -9397,8 +9416,8 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": true,
-      "hold_closed_with_thesis": 72,
-      "swap_sell_legs_with_thesis": 9,
+      "hold_closed_with_thesis": 73,
+      "swap_sell_legs_with_thesis": 10,
       "gaps": [],
       "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
     },
@@ -9409,7 +9428,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_dca",
     "observe_only": true,
-    "generated_at": "2026-12-27T07:46:46.700305+00:00",
+    "generated_at": "2026-12-29T08:04:43.606582+00:00",
     "open_count": 0,
     "closed_count": 91,
     "scored_count": 62,
@@ -9478,7 +9497,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_dca",
-    "generated_at": "2026-12-27T08:46:39.193900+01:00",
+    "generated_at": "2026-12-29T09:04:35.499288+01:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -9528,13 +9547,13 @@
       "opened": 0,
       "closed": 0,
       "tagged_on_book": 0,
-      "tagged_off_book": 1
+      "tagged_off_book": 0
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_dca",
-    "generated_at": "2026-12-27T08:46:39.193900+01:00",
+    "generated_at": "2026-12-29T09:04:35.499288+01:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -9542,130 +9561,39 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 1,
-    "card_count": 1,
+    "proposal_count": 0,
+    "card_count": 0,
     "verdict_counts": {
-      "agree": 1,
+      "agree": 0,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {
-      "sell": {
-        "agree": 1,
-        "veto": 0,
-        "abstain": 0
-      }
-    },
+    "by_algo_action": {},
     "disagree_vs_heuristic_count": 0,
-    "cards": [
-      {
-        "ticker": "VOLV-B.ST",
-        "name": "AB Volvo (publ)",
-        "algo_action": "sell",
-        "algo_reason": "Automated exit \u2014 left target set",
-        "shadow_verdict": "agree",
-        "reasons": [
-          "still_buyish is false at decision time, so the name is not buy/strong_buy on the screen \u2014 leave-buy-cohort is explicit in the supplied evidence.",
-          "Effective screen_signal is hold, consistent with exiting rather than maintaining a buy cohort position.",
-          "Algo reason is automated exit for leaving the target set, aligned with the non-buyish screen state.",
-          "research_verdict accumulate with overlay_bound does not contradict sell here because still_buyish remains false and screen_signal is not buy/strong_buy in the memo."
-        ],
-        "evidence": [
-          {
-            "kind": "algo_reason",
-            "source": "plan_or_trade",
-            "detail": "Automated exit \u2014 left target set"
-          },
-          {
-            "kind": "screen_signal",
-            "source": "candidates",
-            "detail": "Effective signal at decision time",
-            "value": "hold"
-          },
-          {
-            "kind": "research_verdict",
-            "source": "candidates",
-            "detail": "Research overlay verdict at decision time",
-            "value": "accumulate"
-          },
-          {
-            "kind": "still_buyish",
-            "source": "derived",
-            "detail": "Name remains buy/strong_buy on the decision screen",
-            "value": false
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
-          }
-        ],
-        "judge_backend": "llm",
-        "judge_spec_id": "llm.v1",
-        "influences_live": false,
-        "observe_only": true,
-        "track_id": "buy_tier_level_dca",
-        "logged_at": "2026-12-27T08:46:39.193900+01:00",
-        "proposal_id": "buy_tier_level_dca:VOLV-B.ST:sell:2026-12-27T08:46:39.193900+01:00",
-        "meta": {
-          "still_buyish": false,
-          "rank_drop": null,
-          "rank_drop_exit_min": 3,
-          "research_verdict": "accumulate",
-          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-          "judge_spec_id": "heuristic.v1",
-          "p1_live_inputs": {
-            "fcf_basis_overlay": false,
-            "key_filing_bodies": null,
-            "filings_with_body": null,
-            "overlay_bound": true,
-            "interim_eps_decline_pct": null,
-            "adjusted_eps_growth_pct": null
-          },
-          "heuristic_baseline": {
-            "shadow_verdict": "agree",
-            "reasons": [
-              "Left buy cohort (signal not buy/strong_buy) \u2014 sell looks decisive."
-            ],
-            "judge_spec_id": "heuristic.v1"
-          },
-          "llm_merge": "ok"
-        },
-        "schema_version": 1,
-        "parent_spec_id": "heuristic.v1"
-      }
-    ],
+    "cards": [],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null,
-      "llm_card_count": 1
+      "fallback": null
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_dca",
-      "generated_at": "2026-12-27T08:46:39.193900+01:00",
+      "generated_at": "2026-12-29T09:04:35.499288+01:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 1,
+      "card_count": 0,
       "verdict_counts": {
-        "agree": 1,
+        "agree": 0,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {
-        "sell": {
-          "agree": 1,
-          "veto": 0,
-          "abstain": 0
-        }
-      },
+      "by_algo_action": {},
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -9681,7 +9609,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-27T07:46:54.542427+00:00",
+  "generated_at": "2026-12-29T08:04:43.639693+00:00",
   "track_id": "buy_tier_level_dca",
   "track_label": "Buy-tier level DCA realism (\u00a3500/mo, Suite B costs, cold-start capital epoch)",
   "is_primary_learning_track": false,

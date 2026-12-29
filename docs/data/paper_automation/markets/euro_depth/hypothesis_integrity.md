@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `rules` · updated 2026-12-27T07:46:11.090226+00:00
+Track: `rules` · updated 2026-12-29T08:04:26.381314+00:00
 
 ## Portfolio loser feedback
 
@@ -24,7 +24,7 @@ Track: `rules` · updated 2026-12-27T07:46:11.090226+00:00
 - data_quality 1.00
 - conviction 91%
 
-### TTE.PA — intact / hold_tolerate (+0.0%)
+### TTE.PA — intact / hold_tolerate (-0.0%)
 - still buy
 - research accumulate
 - cheapness family still passes

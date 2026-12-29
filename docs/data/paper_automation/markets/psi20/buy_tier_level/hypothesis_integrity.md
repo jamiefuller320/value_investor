@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-28T14:22:46.018957+00:00
+Track: `buy_tier_level` · updated 2026-12-29T08:03:33.330090+00:00
 
 ## Portfolio loser feedback
 
@@ -10,14 +10,14 @@ Track: `buy_tier_level` · updated 2026-12-28T14:22:46.018957+00:00
 
 ## Holding reviews
 
-### GALP.LS — intact / hold_tolerate (-4.1%)
+### GALP.LS — intact / hold_tolerate (-3.4%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 42%
 
-### COR.LS — weakening / watch_review (+3.7%)
+### COR.LS — weakening / watch_review (+3.3%)
 - research verdict caution
 - still buy
 - cheapness family still passes

@@ -3,8 +3,8 @@
   "scope": "hypothesis_integrity",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "updated_at": "2026-12-28T14:22:49.866970+00:00",
-  "as_of": "2026-12-28T14:22:49.758029+00:00",
+  "updated_at": "2026-12-29T08:03:33.823573+00:00",
+  "as_of": "2026-12-29T08:03:33.711035+00:00",
   "config": {
     "underwater_pct": -0.05,
     "deep_underwater_pct": -0.15,
@@ -17,7 +17,7 @@
     "skip_underwater_urgency_when_intact": true
   },
   "holding_count": 6,
-  "underwater_count": 1,
+  "underwater_count": 0,
   "thesis_status_counts": {
     "intact": 4,
     "weakening": 2,
@@ -26,33 +26,31 @@
   },
   "portfolio_feedback": {
     "holding_count": 6,
-    "loser_count": 1,
-    "loser_share": 0.1667,
-    "loser_nav_share": 0.1667,
+    "loser_count": 0,
+    "loser_share": 0.0,
+    "loser_nav_share": 0.0,
     "loser_share_tolerance": 0.4,
     "loser_nav_tolerance": 0.35,
     "within_tolerance": true,
-    "intact_loser_count": 1,
+    "intact_loser_count": 0,
     "weakening_loser_count": 0,
     "broken_loser_count": 0,
     "family_fail_rate_losers": {
       "cheapness": 0.0,
       "quality": 0.0,
       "dividend": 0.0,
-      "garp": 1.0,
+      "garp": 0.0,
       "risk": 0.0
     },
     "family_fail_rate_non_losers": {
-      "cheapness": 0.2,
-      "quality": 0.4,
-      "dividend": 0.6,
-      "garp": 0.6,
+      "cheapness": 0.1667,
+      "quality": 0.3333,
+      "dividend": 0.5,
+      "garp": 0.6667,
       "risk": 0.0
     },
-    "selection_feedback_flags": [
-      "garp fails more often among losers (100% vs 60%)"
-    ],
-    "balancing_hint": "tolerate_intact_losers",
+    "selection_feedback_flags": [],
+    "balancing_hint": "maintain",
     "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
   },
   "holdings": [
@@ -61,10 +59,10 @@
       "name": "Partners Group Holding AG",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
-      "underwater": true,
+      "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": -0.0515,
-      "mark": 590.0,
+      "unrealized_pct": -0.045,
+      "mark": 594.0,
       "avg_cost": 622.0123,
       "signal": "buy",
       "timing_signal": "accumulate",
@@ -81,7 +79,6 @@
       ],
       "research_verdict": "accumulate",
       "reasons": [
-        "price drawdown alone does not invalidate value thesis",
         "still buy",
         "research accumulate",
         "cheapness family still passes",
@@ -99,56 +96,14 @@
       "broken_reasons": []
     },
     {
-      "ticker": "CFR.SW",
-      "name": "Compagnie Financi\u00e8re Richemont SA",
-      "thesis_status": "weakening",
-      "recommended_action": "watch_review",
-      "underwater": false,
-      "deep_underwater": false,
-      "unrealized_pct": 0.0,
-      "mark": 167.0,
-      "avg_cost": 167.0,
-      "signal": "buy",
-      "timing_signal": "neutral",
-      "conviction_score": 0.2476,
-      "data_quality_score": 1.0,
-      "passed_families": [
-        "quality",
-        "garp",
-        "risk"
-      ],
-      "failed_families": [
-        "cheapness",
-        "dividend"
-      ],
-      "research_verdict": "neutral",
-      "reasons": [
-        "research verdict neutral",
-        "cheapness family no longer passes",
-        "conviction 25% below intact floor",
-        "still buy",
-        "data_quality 1.00"
-      ],
-      "intact_reasons": [
-        "still buy",
-        "data_quality 1.00"
-      ],
-      "weaken_reasons": [
-        "research verdict neutral",
-        "cheapness family no longer passes",
-        "conviction 25% below intact floor"
-      ],
-      "broken_reasons": []
-    },
-    {
       "ticker": "AMRZ.SW",
       "name": "Amrize AG",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0,
-      "mark": 39.48,
+      "unrealized_pct": -0.0003,
+      "mark": 39.47,
       "avg_cost": 39.48,
       "signal": "strong_buy",
       "timing_signal": "neutral",
@@ -182,14 +137,55 @@
       "broken_reasons": []
     },
     {
+      "ticker": "CFR.SW",
+      "name": "Compagnie Financi\u00e8re Richemont SA",
+      "thesis_status": "weakening",
+      "recommended_action": "watch_review",
+      "underwater": false,
+      "deep_underwater": false,
+      "unrealized_pct": 0.0066,
+      "mark": 168.1,
+      "avg_cost": 167.0,
+      "signal": "buy",
+      "timing_signal": "neutral",
+      "conviction_score": 0.3389,
+      "data_quality_score": 1.0,
+      "passed_families": [
+        "quality",
+        "garp",
+        "risk"
+      ],
+      "failed_families": [
+        "cheapness",
+        "dividend"
+      ],
+      "research_verdict": "accumulate",
+      "reasons": [
+        "cheapness family no longer passes",
+        "conviction 34% below intact floor",
+        "still buy",
+        "research accumulate"
+      ],
+      "intact_reasons": [
+        "still buy",
+        "research accumulate",
+        "data_quality 1.00"
+      ],
+      "weaken_reasons": [
+        "cheapness family no longer passes",
+        "conviction 34% below intact floor"
+      ],
+      "broken_reasons": []
+    },
+    {
       "ticker": "LOGN.SW",
       "name": "Logitech International S.A.",
       "thesis_status": "intact",
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0185,
-      "mark": 85.54,
+      "unrealized_pct": 0.0259,
+      "mark": 86.16,
       "avg_cost": 83.988,
       "signal": "buy",
       "timing_signal": "neutral",
@@ -229,8 +225,8 @@
       "recommended_action": "hold_tolerate",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0529,
-      "mark": 130.76,
+      "unrealized_pct": 0.0594,
+      "mark": 131.56,
       "avg_cost": 124.1873,
       "signal": "buy",
       "timing_signal": "neutral",
@@ -270,8 +266,8 @@
       "recommended_action": "watch_review",
       "underwater": false,
       "deep_underwater": false,
-      "unrealized_pct": 0.0688,
-      "mark": 67.64,
+      "unrealized_pct": 0.0735,
+      "mark": 67.94,
       "avg_cost": 63.2862,
       "signal": "buy",
       "timing_signal": "neutral",

@@ -3,27 +3,27 @@
   "scope": "hypothesis_outcome_link",
   "observe_only": true,
   "track_id": "buy_tier_level",
-  "generated_at": "2026-12-28T14:22:43.854932+00:00",
+  "generated_at": "2026-12-29T08:02:35.627500+00:00",
   "stamped_this_pass": {
     "hold_episodes": 0,
     "swap_rotations": 0
   },
   "hold_recovery_by_thesis": {
-    "closed_total": 32,
+    "closed_total": 33,
     "closed_unknown_thesis": 0,
-    "open_with_thesis": 9,
+    "open_with_thesis": 8,
     "by_thesis_status": {
       "intact": {
         "closed_count": 0
       },
       "weakening": {
-        "closed_count": 22,
-        "recovery_rate": 0.8636,
-        "sold_underwater_rate": 0.1364,
-        "mean_peak_unrealized_pct": 0.0436,
-        "mean_trough_unrealized_pct": -0.0065,
+        "closed_count": 23,
+        "recovery_rate": 0.8696,
+        "sold_underwater_rate": 0.1304,
+        "mean_peak_unrealized_pct": 0.0413,
+        "mean_trough_unrealized_pct": -0.0157,
         "outcome_labels": {
-          "recovered": 19,
+          "recovered": 20,
           "sold_underwater": 3
         }
       },
@@ -44,18 +44,19 @@
     }
   },
   "swap_rotation_by_thesis": {
-    "closed_rotation_count": 1,
-    "sell_legs_total": 4,
+    "closed_rotation_count": 2,
+    "sell_legs_total": 10,
     "sell_legs_unknown_thesis": 0,
     "by_thesis_status": {
       "intact": {
         "leg_count": 0
       },
       "weakening": {
-        "leg_count": 4,
-        "replacement_outperformed_rate": 1.0,
+        "leg_count": 10,
+        "replacement_outperformed_rate": 0.4,
         "verdicts": {
-          "replacement_outperformed": 4
+          "replacement_outperformed": 4,
+          "exit_outperformed": 6
         }
       },
       "broken": {
@@ -67,13 +68,11 @@
     }
   },
   "readiness": {
-    "ready_for_thesis_outcome_analysis": false,
-    "hold_closed_with_thesis": 32,
-    "swap_sell_legs_with_thesis": 4,
-    "gaps": [
-      "swap sell legs with thesis=4 (target >=5)"
-    ],
-    "note": "Hypothesis outcome linker collecting \u2014 defer thesis-based exit policy until closed cohorts mature."
+    "ready_for_thesis_outcome_analysis": true,
+    "hold_closed_with_thesis": 33,
+    "swap_sell_legs_with_thesis": 10,
+    "gaps": [],
+    "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
   },
   "learning_hints": [],
   "note": "Links thesis_status_at_start on exit_timing cohorts to hold-recovery and swap-rotation outcomes. Does not auto-apply exit policy.",
@@ -396,7 +395,7 @@
       "ticker": "2628.HK",
       "name": "China Life Insurance Company Limited",
       "started_at": "2026-10-06T09:47:34.645071+01:00",
-      "status": "open",
+      "status": "closed",
       "stress_triggers": [
         "signal_downgrade"
       ],
@@ -450,13 +449,21 @@
           "unrealized_pct": -0.1052,
           "peak_unrealized_pct": -0.0109,
           "trough_unrealized_pct": -0.2192
+        },
+        {
+          "scored_at": "2026-12-29T08:02:35.390034+00:00",
+          "days_after": 84,
+          "price": 23.2,
+          "unrealized_pct": -0.1582,
+          "peak_unrealized_pct": -0.0109,
+          "trough_unrealized_pct": -0.2192
         }
       ],
       "peak_unrealized_pct": -0.0109,
       "trough_unrealized_pct": -0.2192,
       "recovered_to_breakeven": true,
-      "close_reason": null,
-      "closed_at": null,
+      "close_reason": "recovered_max_window",
+      "closed_at": "2026-12-29T08:02:35.390034+00:00",
       "linked_sell_trade_id": null
     },
     {
@@ -1058,7 +1065,7 @@
           "trough_unrealized_pct": 0.0011
         }
       ],
-      "peak_unrealized_pct": 0.156,
+      "peak_unrealized_pct": 0.1593,
       "trough_unrealized_pct": 0.0011,
       "recovered_to_breakeven": true,
       "close_reason": null,
@@ -1290,7 +1297,7 @@
           "trough_unrealized_pct": -0.0196
         }
       ],
-      "peak_unrealized_pct": 0.1322,
+      "peak_unrealized_pct": 0.14,
       "trough_unrealized_pct": -0.0196,
       "recovered_to_breakeven": true,
       "close_reason": null,
@@ -1986,7 +1993,7 @@
           "trough_unrealized_pct": 0.0249
         }
       ],
-      "peak_unrealized_pct": 0.0388,
+      "peak_unrealized_pct": 0.0397,
       "trough_unrealized_pct": 0.0249,
       "recovered_to_breakeven": true,
       "close_reason": null,
@@ -2390,7 +2397,7 @@
       "rotation_id": "buy_tier_level:2026-10-06T09:47:34.645071+01:00",
       "track_id": "buy_tier_level",
       "logged_at": "2026-10-06T09:47:34.645071+01:00",
-      "status": "open",
+      "status": "closed",
       "trade_cost_pct": 0.0019,
       "sells": [
         {
@@ -2611,26 +2618,33 @@
           "avg_sell_return": 0.0117,
           "avg_buy_return": -0.0789,
           "replacement_delta": -0.0906
+        },
+        {
+          "scored_at": "2026-12-29T08:02:35.390034+00:00",
+          "days_after": 84,
+          "avg_sell_return": 0.0092,
+          "avg_buy_return": -0.0542,
+          "replacement_delta": -0.0633
         }
       ],
       "sell_returns_since_rotation": {
         "0883.HK": 0.0,
-        "2318.HK": -0.0087,
-        "0175.HK": -0.0074,
+        "2318.HK": 0.0048,
+        "0175.HK": -0.0236,
         "2331.HK": 0.0,
-        "2020.HK": 0.0887,
+        "2020.HK": 0.0737,
         "0968.HK": 0.0
       },
       "buy_returns_since_rotation": {
-        "1093.HK": -0.146,
-        "6862.HK": 0.156,
+        "1093.HK": -0.1848,
+        "6862.HK": 0.1593,
         "1109.HK": 0.0,
-        "2628.HK": -0.172,
-        "1024.HK": -0.2136,
-        "9961.HK": 0.1274
+        "2628.HK": -0.1582,
+        "1024.HK": -0.2454,
+        "9961.HK": 0.1041
       },
-      "verdict": null,
-      "closed_at": null
+      "verdict": "exit_outperformed",
+      "closed_at": "2026-12-29T08:02:35.390034+00:00"
     },
     {
       "rotation_id": "buy_tier_level:2026-10-07T17:34:51.279878+01:00",
@@ -2824,18 +2838,18 @@
       ],
       "sell_returns_since_rotation": {
         "2331.HK": -0.0246,
-        "2020.HK": 0.0887,
+        "2020.HK": 0.0737,
         "0968.HK": 0.0,
         "1109.HK": 0.0,
-        "9961.HK": 0.1274
+        "9961.HK": 0.1041
       },
       "buy_returns_since_rotation": {
-        "1378.HK": -0.1873,
-        "2382.HK": 0.0277,
-        "2313.HK": 0.2856,
+        "1378.HK": -0.2126,
+        "2382.HK": 0.0238,
+        "2313.HK": 0.3045,
         "0941.HK": 0.0,
-        "2618.HK": -0.0321,
-        "0101.HK": -0.0864
+        "2618.HK": -0.0351,
+        "0101.HK": -0.0773
       },
       "verdict": null,
       "closed_at": null
@@ -3015,13 +3029,13 @@
       ],
       "sell_returns_since_rotation": {
         "0883.HK": -0.0135,
-        "2318.HK": -0.0097,
-        "0175.HK": -0.0206,
-        "6862.HK": 0.1069,
-        "1024.HK": -0.222
+        "2318.HK": 0.0039,
+        "0175.HK": -0.0366,
+        "6862.HK": 0.1101,
+        "1024.HK": -0.2535
       },
       "buy_returns_since_rotation": {
-        "0291.HK": 0.2222,
+        "0291.HK": 0.2296,
         "0001.HK": -0.0375
       },
       "verdict": null,
@@ -3094,7 +3108,7 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "2313.HK": 0.1737
+        "2313.HK": 0.1909
       },
       "buy_returns_since_rotation": {
         "0001.HK": -0.0093
@@ -3169,10 +3183,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "1099.HK": 0.1196
+        "1099.HK": 0.1228
       },
       "buy_returns_since_rotation": {
-        "1113.HK": 0.1322
+        "1113.HK": 0.14
       },
       "verdict": null,
       "closed_at": null
@@ -3251,7 +3265,7 @@
         "0941.HK": 0.0
       },
       "buy_returns_since_rotation": {
-        "1113.HK": 0.1548,
+        "1113.HK": 0.1627,
         "0001.HK": -0.0031
       },
       "verdict": null,
@@ -3602,22 +3616,22 @@
       ],
       "sell_returns_since_rotation": {
         "0883.HK": 0.0112,
-        "1093.HK": 0.0024,
-        "1378.HK": -0.1036,
-        "0762.HK": -0.0183,
-        "2628.HK": -0.0306,
-        "2382.HK": 0.0586,
-        "6862.HK": 0.1441,
-        "2313.HK": 0.1787,
-        "2618.HK": -0.0253,
-        "0101.HK": -0.036,
-        "0291.HK": 0.2039
+        "1093.HK": -0.0431,
+        "1378.HK": -0.1314,
+        "0762.HK": 0.0029,
+        "2628.HK": -0.0144,
+        "2382.HK": 0.0546,
+        "6862.HK": 0.1473,
+        "2313.HK": 0.196,
+        "2618.HK": -0.0283,
+        "0101.HK": -0.0264,
+        "0291.HK": 0.2112
       },
       "buy_returns_since_rotation": {
         "0288.HK": 0.0,
         "0857.HK": 0.0,
-        "6618.HK": -0.0101,
-        "9961.HK": 0.0737
+        "6618.HK": -0.0154,
+        "9961.HK": 0.0515
       },
       "verdict": null,
       "closed_at": null
@@ -3813,19 +3827,19 @@
       "sell_returns_since_rotation": {
         "0288.HK": 0.0,
         "0857.HK": 0.0,
-        "6618.HK": -0.0236,
-        "9961.HK": 0.0737
+        "6618.HK": -0.0289,
+        "9961.HK": 0.0515
       },
       "buy_returns_since_rotation": {
-        "1378.HK": -0.1576,
-        "0175.HK": 0.0636,
-        "1093.HK": 0.0663,
+        "1378.HK": -0.1838,
+        "0175.HK": 0.0463,
+        "1093.HK": 0.0178,
         "0883.HK": -0.0542,
-        "0762.HK": -0.0192,
-        "2628.HK": -0.0436,
-        "1024.HK": -0.1212,
+        "0762.HK": 0.0019,
+        "2628.HK": -0.0277,
+        "1024.HK": -0.1568,
         "0001.HK": -0.0273,
-        "6862.HK": 0.1198
+        "6862.HK": 0.123
       },
       "verdict": null,
       "closed_at": null
@@ -3938,14 +3952,14 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "2318.HK": 0.0294,
-        "2382.HK": 0.0561
+        "2318.HK": 0.0434,
+        "2382.HK": 0.0521
       },
       "buy_returns_since_rotation": {
-        "6690.HK": 0.1258,
-        "6862.HK": 0.1204,
-        "2313.HK": 0.1399,
-        "2618.HK": -0.0248
+        "6690.HK": 0.1268,
+        "6862.HK": 0.1236,
+        "2313.HK": 0.1567,
+        "2618.HK": -0.0278
       },
       "verdict": null,
       "closed_at": null
@@ -4096,16 +4110,16 @@
       ],
       "sell_returns_since_rotation": {
         "0883.HK": -0.0256,
-        "0175.HK": 0.0753,
-        "0762.HK": -0.0431
+        "0175.HK": 0.0577,
+        "0762.HK": -0.0225
       },
       "buy_returns_since_rotation": {
-        "1099.HK": 0.0758,
-        "1113.HK": 0.1115,
-        "0300.HK": 0.0821,
-        "2618.HK": -0.0233,
-        "0101.HK": -0.0375,
-        "0291.HK": 0.1719
+        "1099.HK": 0.0789,
+        "1113.HK": 0.1191,
+        "0300.HK": 0.0852,
+        "2618.HK": -0.0263,
+        "0101.HK": -0.0279,
+        "0291.HK": 0.1789
       },
       "verdict": null,
       "closed_at": null
@@ -4170,10 +4184,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "1099.HK": 0.0262
+        "1099.HK": 0.0292
       },
       "buy_returns_since_rotation": {
-        "2382.HK": 0.0611
+        "2382.HK": 0.0571
       },
       "verdict": null,
       "closed_at": null
@@ -4238,10 +4252,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "2313.HK": 0.0302
+        "2313.HK": 0.0453
       },
       "buy_returns_since_rotation": {
-        "1099.HK": 0.0552
+        "1099.HK": 0.0582
       },
       "verdict": null,
       "closed_at": null
@@ -4340,15 +4354,15 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "0300.HK": 0.0203
+        "0300.HK": 0.0232
       },
       "buy_returns_since_rotation": {
-        "1093.HK": 0.0489,
-        "6690.HK": 0.0246,
+        "1093.HK": 0.0013,
+        "6690.HK": 0.0255,
         "0001.HK": -0.0614,
-        "6862.HK": 0.0134,
-        "2382.HK": 0.073,
-        "1024.HK": -0.0468
+        "6862.HK": 0.0163,
+        "2382.HK": 0.069,
+        "1024.HK": -0.0855
       },
       "verdict": null,
       "closed_at": null
@@ -4413,10 +4427,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "1099.HK": 0.0451
+        "1099.HK": 0.0481
       },
       "buy_returns_since_rotation": {
-        "9961.HK": -0.0214
+        "9961.HK": -0.0417
       },
       "verdict": null,
       "closed_at": null
@@ -4506,11 +4520,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "1093.HK": 0.0078,
-        "6690.HK": 0.0027
+        "1093.HK": -0.038,
+        "6690.HK": 0.0036
       },
       "buy_returns_since_rotation": {
-        "0300.HK": 0.0086
+        "0300.HK": 0.0115
       },
       "verdict": null,
       "closed_at": null
@@ -4572,10 +4586,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "9961.HK": 0.0024
+        "9961.HK": -0.0184
       },
       "buy_returns_since_rotation": {
-        "0300.HK": 0.0086
+        "0300.HK": 0.0115
       },
       "verdict": null,
       "closed_at": null
@@ -4637,10 +4651,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "0300.HK": 0.0233
+        "0300.HK": 0.0262
       },
       "buy_returns_since_rotation": {
-        "6618.HK": 0.1417
+        "6618.HK": 0.1356
       },
       "verdict": null,
       "closed_at": null
@@ -4780,13 +4794,13 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "2382.HK": 0.0861,
+        "2382.HK": 0.082,
         "0001.HK": 0.0,
-        "6862.HK": 0.0864,
-        "6618.HK": 0.0671
+        "6862.HK": 0.0895,
+        "6618.HK": 0.0614
       },
       "buy_returns_since_rotation": {
-        "1099.HK": 0.0408
+        "1099.HK": 0.0438
       },
       "verdict": null,
       "closed_at": null
@@ -4857,11 +4871,11 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "6690.HK": 0.0389
+        "6690.HK": 0.0398
       },
       "buy_returns_since_rotation": {
-        "1099.HK": 0.042,
-        "2618.HK": 0.0849
+        "1099.HK": 0.045,
+        "2618.HK": 0.0816
       },
       "verdict": null,
       "closed_at": null
@@ -4919,7 +4933,7 @@
         "0001.HK": -0.0288
       },
       "buy_returns_since_rotation": {
-        "6690.HK": 0.0293
+        "6690.HK": 0.0302
       },
       "verdict": null,
       "closed_at": null
@@ -5062,13 +5076,13 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "1099.HK": 0.0156,
-        "1113.HK": 0.0322,
-        "1093.HK": -0.0095,
-        "0291.HK": 0.0429
+        "1099.HK": 0.0185,
+        "1113.HK": 0.0393,
+        "1093.HK": -0.0545,
+        "0291.HK": 0.0492
       },
       "buy_returns_since_rotation": {
-        "0300.HK": 0.0394,
+        "0300.HK": 0.0424,
         "0001.HK": -0.0295
       },
       "verdict": null,
@@ -5126,7 +5140,7 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "2382.HK": 0.0636
+        "2382.HK": 0.0597
       },
       "buy_returns_since_rotation": {
         "0001.HK": -0.044
@@ -5187,7 +5201,7 @@
         "0001.HK": -0.0429
       },
       "buy_returns_since_rotation": {
-        "2359.HK": 0.0887
+        "2359.HK": 0.0854
       },
       "verdict": null,
       "closed_at": null
@@ -5242,10 +5256,10 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "0291.HK": -0.0267
+        "0291.HK": -0.0209
       },
       "buy_returns_since_rotation": {
-        "2382.HK": 0.0478
+        "2382.HK": 0.0439
       },
       "verdict": null,
       "closed_at": null
@@ -5340,13 +5354,13 @@
         }
       ],
       "sell_returns_since_rotation": {
-        "1099.HK": 0.0051,
-        "0300.HK": 0.0333
+        "1099.HK": 0.008,
+        "0300.HK": 0.0363
       },
       "buy_returns_since_rotation": {
-        "1113.HK": 0.026,
-        "1093.HK": 0.009,
-        "0316.HK": 0.0728
+        "1113.HK": 0.033,
+        "1093.HK": -0.0368,
+        "0316.HK": 0.0792
       },
       "verdict": null,
       "closed_at": null
@@ -5465,18 +5479,18 @@
       ],
       "checkpoints": [],
       "sell_returns_since_rotation": {
-        "2359.HK": 0.0,
-        "0316.HK": 0.0
+        "2359.HK": -0.003,
+        "0316.HK": 0.0059
       },
       "buy_returns_since_rotation": {
-        "1113.HK": 0.0,
-        "1093.HK": 0.0,
-        "6618.HK": 0.0,
-        "2628.HK": 0.0,
-        "6862.HK": 0.0,
-        "2382.HK": 0.0,
-        "0101.HK": 0.0,
-        "2618.HK": 0.0
+        "1113.HK": 0.0069,
+        "1093.HK": -0.0454,
+        "6618.HK": -0.0054,
+        "2628.HK": 0.0167,
+        "6862.HK": 0.0028,
+        "2382.HK": -0.0037,
+        "0101.HK": 0.01,
+        "2618.HK": -0.0031
       },
       "verdict": null,
       "closed_at": null
