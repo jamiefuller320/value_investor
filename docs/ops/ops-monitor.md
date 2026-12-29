@@ -85,6 +85,26 @@ lane change and readiness gate (see N152 / P1 pin rules).
   (`severity=fail`, `auto_fixable=false`). Drill-down:
   `ftse-committed-data-invariants check-pairs` (full tree) or `check-pairs --paths …`.
 
+- **Tier-0 workflow run health** — `check_workflow_run_health` (daily
+  `collect_ops_findings`) reads each tier-0 workflow on **main** with one bounded
+  GitHub Actions list call per workflow (`ci-main-nightly`, `ci-data-invariants`,
+  `ops-monitor`, `ingest-loop`, `strategy-book-forward`). It persists
+  `docs/data/workflow_run_health.json` (RCA class + signature via
+  `workflow_failure_classifier.classify_workflow_failure`, log excerpt for the latest
+  unresolved failure only, capped log fetches per pass). Findings:
+
+  - **Main workflow failed: {name}** — `severity=fail`, `email_highlight=true` (D1) on
+    the first unresolved main failure since last success (supersedes warn-only
+    `Recent workflow failure` for tier-0 latency).
+  - **Workflow failure streak: {name}** — `fail` when ≥2 unresolved failures share the
+    same signature (24h) or ≥3 main failures land within 6h.
+  - **Nightly CI red on main** — rollup when `ci-main-nightly.yml` is unresolved-red.
+
+  Ops email puts highlighted tier-0 rows above the fold. Recovery runs in flight mark the
+  main-fail finding `fixed=true` for the needs-investigation list but highlights still
+  fire when unfixed. `auto_fixable=false` (T0–T2 heals land in PR4). Store is in
+  ops-monitor `GHA_COMMIT_OPTIONAL`.
+
 - **CI pytest shard durations** — PR CI balances pytest shards using
   `tests/ci_pytest_durations.json`. Nightly full checkout on main runs
   `refresh-ci-pytest-durations` in `ci-main-nightly.yml` after green shards.

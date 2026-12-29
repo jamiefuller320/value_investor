@@ -242,6 +242,7 @@ class OpsFinding:
     action_taken: str | None = None
     lane: str | None = None
     observe_only: bool = False
+    email_highlight: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -257,6 +258,8 @@ class OpsFinding:
             out["lane"] = self.lane
         if self.observe_only:
             out["observe_only"] = True
+        if self.email_highlight:
+            out["email_highlight"] = True
         return out
 
 
@@ -694,6 +697,18 @@ def check_committed_artifact_pairs(repo_root: Path | None = None) -> list[OpsFin
             auto_fixable=False,
         )
     ]
+
+
+def check_workflow_run_health(
+    *,
+    repo: str | None = None,
+    token: str | None = None,
+    data_dir: Path | None = None,
+) -> list[OpsFinding]:
+    """Tier-0 main workflow failures, streaks, and workflow_run_health registry."""
+    from value_investor.workflow_run_health import check_workflow_run_health as _check
+
+    return _check(repo=repo, token=token, data_dir=data_dir)
 
 
 def check_committed_json(paths: Iterable[Path] = COMMITTED_JSON_PATHS) -> list[OpsFinding]:
@@ -7145,6 +7160,15 @@ def _overall_status(findings: list[OpsFinding]) -> str:
     return "ok"
 
 
+def findings_email_highlights(findings: list[OpsFinding]) -> list[OpsFinding]:
+    """Tier-0 main CI failures (D1) — shown above the fold in ops email."""
+    return [
+        row
+        for row in findings
+        if row.email_highlight and row.severity in {"fail", "warn"} and not row.fixed
+    ]
+
+
 def findings_needing_ops_email(findings: list[OpsFinding]) -> list[OpsFinding]:
     """Unfixed ops_warning warn/fail rows for daily SMTP and PM handoff."""
     from value_investor.ops_finding_lanes import (
@@ -7927,6 +7951,7 @@ def collect_ops_findings(
         queue_status=queue_status,
     )
     findings.extend(workflow_findings)
+    findings.extend(_guarded_check(check_workflow_run_health, repo=repo, token=token))
     findings.extend(engineering_findings)
     findings.extend(sync_findings)
     findings.extend(waste_findings)
@@ -8516,6 +8541,14 @@ def format_ops_monitor_text(report: OpsMonitorReport) -> str:
         for reason in report.email_defer_reasons:
             lines.append(f"  • {reason}")
         lines.append("")
+    highlights = findings_email_highlights(report.findings)
+    if highlights:
+        lines.append("TIER-0 MAIN CI (highlight)")
+        lines.append("-" * 40)
+        for row in highlights:
+            lines.append(f"[{row.severity.upper()}] {row.title}")
+            lines.append(f"  {row.summary}")
+            lines.append("")
     needs = findings_needing_investigation(report.findings)
     observe = findings_observe_only_learning(report.findings)
     healed = [row for row in report.findings if row.fixed]
@@ -8607,6 +8640,21 @@ def format_ops_monitor_html(report: OpsMonitorReport) -> str:
     needs = findings_needing_investigation(report.findings)
     observe = findings_observe_only_learning(report.findings)
     healed = [row for row in report.findings if row.fixed]
+    highlights = findings_email_highlights(report.findings)
+    highlight_rows = []
+    for row in highlights:
+        color = severity_colors.get("fail", "#b33a3a")
+        highlight_rows.append(
+            f"<li style='margin-bottom:12px;border-left:4px solid {color};padding-left:10px'>"
+            f"<strong style='color:{color}'>TIER-0</strong> {row.title}"
+            f"<br><span style='color:#555'>{row.summary}</span></li>"
+        )
+    highlight_block = (
+        "<h3 style='color:#b33a3a'>Tier-0 main CI</h3>"
+        f"<ul>{''.join(highlight_rows)}</ul>"
+        if highlight_rows
+        else ""
+    )
     needs_rows = []
     for row in needs:
         color = severity_colors.get(row.severity, "#333")
@@ -8700,6 +8748,7 @@ def format_ops_monitor_html(report: OpsMonitorReport) -> str:
   <p style="color:#666">{report.run_at}</p>
   <p><strong>Overall:</strong> {report.overall.upper()}</p>
   {defer_block}
+  {highlight_block}
   {needs_block}
   {observe_block}
   {healed_block}
