@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from tests.forward_walk_observe_twin import OBSERVE_SRC_PATH, load_observe_twin_module
+from forward_walk_observe_twin import OBSERVE_SRC_PATH, load_observe_twin_module
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
