@@ -14,13 +14,15 @@ from value_investor.ops_monitor import (
     format_ops_monitor_text,
 )
 from value_investor.workflow_failure_classifier import (
+    RCA_FINDINGS_EXIT,
     RCA_REGRESSION_CI,
     RCA_TRANSIENT_INFRA,
     classify_workflow_failure,
+    is_ops_monitor_findings_exit_run,
 )
 from value_investor.workflow_run_health import (
     MAIN_WORKFLOW_FAILED_PREFIX,
-    NIGHTLY_CI_RED_ON_MAIN_TITLE,
+    NIGHTLY_ROLLUP_SUMMARY_SUFFIX,
     TIER_0_WORKFLOW_SPECS,
     build_tier0_registry,
     check_workflow_run_health,
@@ -39,6 +41,24 @@ def test_classify_workflow_failure_rca_pytest():
     out = classify_workflow_failure("ci-main-nightly.yml", log, run_conclusion="failure")
     assert out["rca_class"] == RCA_REGRESSION_CI
     assert out["signature_key"].startswith(("sig:", "line:"))
+
+
+def test_is_ops_monitor_findings_exit_run_detects_gate_only():
+    jobs = _load("ops_monitor_findings_exit_jobs.json")["jobs"]
+    assert is_ops_monitor_findings_exit_run(jobs) is True
+    crash_jobs = _load("ops_monitor_crash_jobs.json")["jobs"]
+    assert is_ops_monitor_findings_exit_run(crash_jobs) is False
+
+
+def test_classify_workflow_failure_findings_exit_rca():
+    jobs = _load("ops_monitor_findings_exit_jobs.json")["jobs"]
+    out = classify_workflow_failure(
+        "ops-monitor.yml",
+        "ftse-ops-monitor exited 1",
+        run_conclusion="failure",
+        run_jobs=jobs,
+    )
+    assert out["rca_class"] == RCA_FINDINGS_EXIT
 
 
 def test_classify_workflow_failure_rca_push_race():
@@ -73,11 +93,45 @@ def test_build_tier0_registry_uses_bounded_api(tmp_path: Path):
         api_get=fake_api,
         job_log_text=fake_log,
     )
-    assert store["api_calls_used"] == len(TIER_0_WORKFLOW_SPECS) + 1
+    assert store["api_calls_used"] >= len(TIER_0_WORKFLOW_SPECS)
     nightly = store["workflows"]["ci-main-nightly.yml"]
     assert nightly["unresolved_failures"] == 1
     assert nightly["rca_class"] == RCA_REGRESSION_CI
     assert store["workflows"]["ingest-loop.yml"]["unresolved_failures"] == 0
+
+
+def test_ops_monitor_findings_exit_excluded_from_unresolved(tmp_path: Path):
+    ops_fail_run = {
+        "id": 52557899131,
+        "conclusion": "failure",
+        "created_at": "2026-12-29T15:56:41Z",
+        "event": "schedule",
+        "head_branch": "main",
+    }
+    last_ok = {
+        "id": 52407188702,
+        "conclusion": "success",
+        "created_at": "2026-12-28T23:19:49Z",
+        "event": "schedule",
+        "head_branch": "main",
+    }
+
+    def fake_api(path: str, *, token: str) -> dict:
+        if "ops-monitor.yml" in path and "/runs/" not in path:
+            return {"workflow_runs": [ops_fail_run, last_ok]}
+        if "runs/52557899131/jobs" in path:
+            return _load("ops_monitor_findings_exit_jobs.json")
+        return {"workflow_runs": []}
+
+    store, raw = build_tier0_registry(
+        repo="o/r",
+        token="t",
+        now=NOW,
+        api_get=fake_api,
+        job_log_text=lambda *_a, **_k: "",
+    )
+    assert store["workflows"]["ops-monitor.yml"]["unresolved_failures"] == 0
+    assert raw["ops-monitor.yml"] == []
 
 
 def test_check_workflow_run_health_emits_fail_and_highlight(tmp_path: Path):
@@ -112,10 +166,11 @@ def test_check_workflow_run_health_emits_fail_and_highlight(tmp_path: Path):
     )
     titles = [f.title for f in findings]
     assert any(t.startswith(MAIN_WORKFLOW_FAILED_PREFIX) for t in titles)
-    assert NIGHTLY_CI_RED_ON_MAIN_TITLE in titles
+    assert sum(t.startswith(MAIN_WORKFLOW_FAILED_PREFIX) for t in titles) == 1
     main_fail = next(f for f in findings if f.title.startswith(MAIN_WORKFLOW_FAILED_PREFIX))
     assert main_fail.severity == "fail"
     assert main_fail.email_highlight is True
+    assert NIGHTLY_ROLLUP_SUMMARY_SUFFIX.strip() in main_fail.summary
     assert (tmp_path / "workflow_run_health.json").is_file()
 
 

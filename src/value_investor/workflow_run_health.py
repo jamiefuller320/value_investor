@@ -39,6 +39,10 @@ FAILURE_BURST_HOURS = 6
 MAX_API_CALLS_PER_PASS = 24
 RUN_LIST_PER_PAGE = 20
 MAX_LOG_FETCHES_PER_PASS = 5
+OPS_MONITOR_FAILURE_JOB_CHECKS = 8
+NIGHTLY_ROLLUP_SUMMARY_SUFFIX = (
+    " Nightly CI red on main — use engineering queue / ci-fix; see workflow_run_health.json."
+)
 
 
 def tier0_display_name(key: str, fallback: str) -> str:
@@ -149,7 +153,21 @@ def _failures_within(
     return failures
 
 
-def fetch_run_log_excerpt(
+def fetch_run_jobs(
+    run_id: int | str,
+    *,
+    repo: str,
+    token: str,
+    budget: _ApiBudget,
+    api_get: Callable[..., Any],
+) -> list[dict[str, Any]]:
+    owner, name = repo.split("/", 1)
+    jobs_path = f"/repos/{owner}/{name}/actions/runs/{run_id}/jobs?per_page=20"
+    payload = budget.get(jobs_path, token=token, api_get=api_get)
+    return [job for job in list((payload or {}).get("jobs") or []) if isinstance(job, dict)]
+
+
+def fetch_run_jobs_and_log(
     run_id: int | str,
     *,
     repo: str,
@@ -158,12 +176,12 @@ def fetch_run_log_excerpt(
     api_get: Callable[..., Any],
     job_log_text: Callable[..., str],
     max_bytes: int = 48_000,
-) -> str:
-
-    owner, name = repo.split("/", 1)
-    jobs_path = f"/repos/{owner}/{name}/actions/runs/{run_id}/jobs?per_page=20"
-    payload = budget.get(jobs_path, token=token, api_get=api_get)
-    for job in list((payload or {}).get("jobs") or []):
+) -> tuple[list[dict[str, Any]], str]:
+    jobs = fetch_run_jobs(
+        run_id, repo=repo, token=token, budget=budget, api_get=api_get
+    )
+    log_text = ""
+    for job in jobs:
         if str(job.get("conclusion") or "") != "failure":
             continue
         job_id = job.get("id")
@@ -172,10 +190,51 @@ def fetch_run_log_excerpt(
         try:
             text = job_log_text(int(job_id), repo=repo, token=token, max_bytes=max_bytes)
             if text:
-                return text
+                log_text = text
+                break
         except OSError as exc:
             logger.warning("workflow_run_health log fetch failed run=%s: %s", run_id, exc)
-    return ""
+    return jobs, log_text
+
+
+def _exclude_ops_monitor_findings_exit_failures(
+    workflow_file: str,
+    failures: list[dict[str, Any]],
+    *,
+    repo: str,
+    token: str,
+    budget: _ApiBudget,
+    api_get: Callable[..., Any],
+) -> list[dict[str, Any]]:
+    from value_investor.workflow_failure_classifier import (
+        OPS_MONITOR_WORKFLOW,
+        is_ops_monitor_findings_exit_run,
+    )
+
+    if workflow_file != OPS_MONITOR_WORKFLOW or not failures:
+        return failures
+    kept: list[dict[str, Any]] = []
+    checked = 0
+    for row in failures:
+        if checked >= OPS_MONITOR_FAILURE_JOB_CHECKS:
+            kept.append(row)
+            continue
+        checked += 1
+        run_id = row.get("id")
+        if run_id is None:
+            kept.append(row)
+            continue
+        try:
+            jobs = fetch_run_jobs(
+                run_id, repo=repo, token=token, budget=budget, api_get=api_get
+            )
+        except RuntimeError:
+            kept.append(row)
+            continue
+        if is_ops_monitor_findings_exit_run(jobs):
+            continue
+        kept.append(row)
+    return kept
 
 
 def build_tier0_registry(
@@ -227,16 +286,32 @@ def build_tier0_registry(
         last_success, last_success_at = _latest_success(runs)
         failures_24h = _failures_within(runs, now=now, within_hours=FAILURE_STREAK_HOURS)
         failures_6h = _failures_within(runs, now=now, within_hours=FAILURE_BURST_HOURS)
+        failures_24h = _exclude_ops_monitor_findings_exit_failures(
+            workflow_file,
+            failures_24h,
+            repo=repo,
+            token=token,
+            budget=budget,
+            api_get=api_get,
+        )
+        failures_6h = _exclude_ops_monitor_findings_exit_failures(
+            workflow_file,
+            failures_6h,
+            repo=repo,
+            token=token,
+            budget=budget,
+            api_get=api_get,
+        )
         unresolved = _filter_unresolved_failures(failures_24h, last_success_at)
         raw_failures[workflow_file] = unresolved
 
         latest_row: dict[str, Any] | None = unresolved[0] if unresolved else None
         log_excerpt = ""
+        run_jobs: list[dict[str, Any]] = []
         classification: dict[str, Any] | None = None
-        signature_keys: list[str] = []
         if latest_row and log_fetches < MAX_LOG_FETCHES_PER_PASS:
             try:
-                log_excerpt = fetch_run_log_excerpt(
+                run_jobs, log_excerpt = fetch_run_jobs_and_log(
                     latest_row.get("id"),
                     repo=repo,
                     token=token,
@@ -247,13 +322,14 @@ def build_tier0_registry(
                 log_fetches += 1
             except RuntimeError:
                 log_excerpt = ""
+                run_jobs = []
             classification = classify_workflow_failure(
                 workflow_file,
                 log_excerpt,
                 run_id=latest_row.get("id"),
                 run_conclusion=str(latest_row.get("conclusion") or ""),
+                run_jobs=run_jobs,
             )
-            signature_keys.append(str(classification.get("signature_key") or "unknown"))
 
         sig_key = (classification or {}).get("signature_key")
         unresolved_with_same_sig = (
@@ -360,7 +436,6 @@ def check_workflow_run_health(
 
         active_runs_fn = lambda wf: active_workflow_runs(wf, repo=repo, token=token)  # noqa: E731
 
-    nightly_red = False
     for workflow_file, row in (store.get("workflows") or {}).items():
         if not isinstance(row, dict):
             continue
@@ -368,8 +443,6 @@ def check_workflow_run_health(
         unresolved = int(row.get("unresolved_failures") or 0)
         if unresolved <= 0:
             continue
-        if workflow_file == "ci-main-nightly.yml":
-            nightly_red = True
 
         run_url = row.get("latest_failure_url") or ""
         rca = row.get("rca_class") or "unknown"
@@ -378,6 +451,8 @@ def check_workflow_run_health(
             f"{unresolved} unresolved main failure(s) since last success; "
             f"latest run {row.get('latest_failure_run_id')} rca={rca} signature={sig}."
         )
+        if workflow_file == "ci-main-nightly.yml":
+            summary += NIGHTLY_ROLLUP_SUMMARY_SUFFIX
         if run_url:
             summary += f" {run_url}"
 
@@ -419,25 +494,6 @@ def check_workflow_run_health(
                     auto_fixable=False,
                 )
             )
-
-    if nightly_red:
-        nightly = (store.get("workflows") or {}).get("ci-main-nightly.yml") or {}
-        findings.append(
-            OpsFinding(
-                severity="fail",
-                category="workflows",
-                title=NIGHTLY_CI_RED_ON_MAIN_TITLE,
-                summary=(
-                    "CI Main Nightly has unresolved failure(s) on main since last success. "
-                    f"run_id={nightly.get('latest_failure_run_id')} "
-                    f"rca={nightly.get('rca_class')}. "
-                    "Use engineering queue / ci-fix for pytest regressions; "
-                    "see workflow_run_health.json."
-                ),
-                auto_fixable=False,
-                email_highlight=True,
-            )
-        )
 
     return findings
 

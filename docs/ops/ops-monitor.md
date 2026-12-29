@@ -98,7 +98,13 @@ lane change and readiness gate (see N152 / P1 pin rules).
     `Recent workflow failure` for tier-0 latency).
   - **Workflow failure streak: {name}** — `fail` when ≥2 unresolved failures share the
     same signature (24h) or ≥3 main failures land within 6h.
-  - **Nightly CI red on main** — rollup when `ci-main-nightly.yml` is unresolved-red.
+  - **CI Main Nightly** — the main-fail summary line includes a nightly rollup hint (no
+    second duplicate finding).
+
+  **Ops-monitor self-lock:** failed runs where the `monitor` job's **Run ops monitor**
+  step succeeded and only **Fail job if ops monitor exited non-zero** failed are
+  classified `findings_exit` and excluded from tier-0 unresolved counts (intentional
+  exit on unfixed findings, not a monitor crash).
 
   Ops email puts highlighted tier-0 rows above the fold. Recovery runs in flight mark the
   main-fail finding `fixed=true` for the needs-investigation list but highlights still

@@ -21,6 +21,9 @@ RCA_REGRESSION_ARTIFACT = "regression_artifact"
 RCA_DATA_STUCK = "data_stuck"
 RCA_META_CONFIG = "meta_config"
 RCA_UNKNOWN = "unknown"
+RCA_FINDINGS_EXIT = "findings_exit"
+
+OPS_MONITOR_WORKFLOW = "ops-monitor.yml"
 
 _PYTEST_FAIL_RE = re.compile(r"\b=F+\b|FAILED tests/|pytest.*failed", re.I)
 _ARTIFACT_RE = re.compile(
@@ -33,6 +36,33 @@ _DATA_STUCK_RE = re.compile(
 )
 _META_JSON_RE = re.compile(r"JSONDecodeError|Expecting.*delimiter", re.I)
 _PUSH_RACE_RE = re.compile(r"failed to push some refs|\[rejected\].*fetch first", re.I)
+_FINDINGS_EXIT_LOG_RE = re.compile(
+    r"ftse-ops-monitor exited [1-9]|monitor_rc=[1-9]",
+    re.I,
+)
+
+
+def is_ops_monitor_findings_exit_run(jobs: list[dict[str, Any]]) -> bool:
+    """True when ops-monitor failed only on the intentional findings gate (not a crash)."""
+    for job in jobs:
+        if str(job.get("name") or "") != "monitor":
+            continue
+        steps = list(job.get("steps") or [])
+        by_name = {str(step.get("name") or ""): str(step.get("conclusion") or "") for step in steps}
+        run_ops = by_name.get("Run ops monitor")
+        fail_gate = by_name.get("Fail job if ops monitor exited non-zero")
+        if run_ops != "success" or fail_gate != "failure":
+            return False
+        for step in steps:
+            name = str(step.get("name") or "")
+            concl = str(step.get("conclusion") or "")
+            if concl != "failure":
+                continue
+            if name == "Fail job if ops monitor exited non-zero":
+                continue
+            return False
+        return True
+    return False
 
 
 def failure_signature_key(workflow_file: str, log_text: str) -> str:
@@ -58,11 +88,37 @@ def classify_workflow_failure(
     *,
     run_id: int | str | None = None,
     run_conclusion: str | None = None,
+    run_jobs: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Classify a failed run for the workflow_run_health registry and fix ladder."""
     workflow_file = str(workflow_file or "").strip()
     text = log_text or ""
     conclusion = str(run_conclusion or "").lower()
+    if workflow_file == OPS_MONITOR_WORKFLOW and run_jobs and is_ops_monitor_findings_exit_run(
+        run_jobs
+    ):
+        return {
+            "rca_class": RCA_FINDINGS_EXIT,
+            "signature_key": "findings_exit:ops_monitor_gate",
+            "run_id": run_id,
+            "dispatch_action": "ignore",
+            "dispatch_kind": "findings_exit",
+            "proposed_solution": (
+                "Intentional non-zero exit after unfixed ops findings — not an ops-monitor crash."
+            ),
+        }
+    if workflow_file == OPS_MONITOR_WORKFLOW and _FINDINGS_EXIT_LOG_RE.search(text):
+        if "check crashed" not in text.lower() and "traceback" not in text.lower():
+            return {
+                "rca_class": RCA_FINDINGS_EXIT,
+                "signature_key": "findings_exit:ops_monitor_log",
+                "run_id": run_id,
+                "dispatch_action": "ignore",
+                "dispatch_kind": "findings_exit",
+                "proposed_solution": (
+                    "Ops monitor exit gate fired; treat as findings-driven failure, not workflow crash."
+                ),
+            }
     signature_key = failure_signature_key(workflow_file, text)
 
     from value_investor.workflow_failure_tasks import classify_workflow_failure_dispatch
@@ -113,7 +169,9 @@ def classify_workflow_failure(
 
 
 __all__ = [
+    "OPS_MONITOR_WORKFLOW",
     "RCA_DATA_STUCK",
+    "RCA_FINDINGS_EXIT",
     "RCA_META_CONFIG",
     "RCA_REGRESSION_ARTIFACT",
     "RCA_REGRESSION_CI",
@@ -121,4 +179,5 @@ __all__ = [
     "RCA_UNKNOWN",
     "classify_workflow_failure",
     "failure_signature_key",
+    "is_ops_monitor_findings_exit_run",
 ]

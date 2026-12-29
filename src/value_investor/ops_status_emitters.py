@@ -17,7 +17,6 @@ OPS_STATUS_EMITTER_CONSTANTS: tuple[tuple[str, str], ...] = (
     ("value_investor.gha_failure_triage", "FINDING_TITLE"),
     ("value_investor.committed_data_invariants", "COMMITTED_DATA_INVARIANTS_OPS_TITLE"),
     ("value_investor.committed_artifact_pairs", "COMMITTED_ARTIFACT_PAIR_DRIFT_OPS_TITLE"),
-    ("value_investor.workflow_run_health", "NIGHTLY_CI_RED_ON_MAIN_TITLE"),
     ("value_investor.complete_names_stalled_trace", "FINDING_TITLE"),
     ("value_investor.hold_period_counterfactual", "FINDING_TITLE"),
     ("value_investor.two_lot_replay", "FINDING_TITLE"),
