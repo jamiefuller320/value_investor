@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-29T16:55:43.263813+00:00",
+  "compiled_at": "2026-12-29T20:57:53.633382+00:00",
   "run_at": null,
-  "task_count": 441,
+  "task_count": 443,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -7508,6 +7508,44 @@
       "merged_at": "2026-09-16T16:11:25.884730+00:00"
     },
     {
+      "id": "eng-20261229-08",
+      "area": "ingest",
+      "title": "Data self-heal 14662d4b3afc2224: library-ingest-sprint-2.yml",
+      "summary": "Data workflow library-ingest-sprint-2.yml failed step unknown. Error: recent workflow failure: library ingest sprint (parallel). unresolved run(s) since last success (failure; runs: , , ).",
+      "priority": "high",
+      "priority_score": 91.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "workflow": "library-ingest-sprint-2.yml",
+        "signature": "14662d4b3afc2224",
+        "step": "unknown",
+        "normalized_error": "recent workflow failure: library ingest sprint (parallel). unresolved run(s) since last success (failure; runs: , , ).",
+        "run_id": null,
+        "run_url": null,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal"
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for .github/workflows/library-ingest-sprint-2.yml",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        ".github/workflows/library-ingest-sprint-2.yml",
+        "src/value_investor/library_ingest_loop.py",
+        "tests/test_library_ingest_sprint.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261229-07",
       "area": "ingest",
       "title": "Data self-heal 7de68329d6ff1e9b: library-ingest-sprint-2.yml",
@@ -8067,6 +8105,88 @@
       "cancelled_reason": "Owner superseded: library-ingest-sprint-2 success runs 51920473001, 51939798867 (26 Dec 2026) post-#1738; transient checkout failure 50365087816.",
       "cancelled_policy": "superseded_owner",
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
+    },
+    {
+      "id": "eng-20261229-09",
+      "area": "ingest",
+      "title": "Finding family 7440e074b2d9fd6d: cron-job.org quota",
+      "summary": "data defect for cron-job.org quota. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "7440e074b2d9fd6d",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20261222-11",
+      "area": "ingest",
+      "title": "Root cause 72fdf11e504e5ab3: Sector headwind gate price chart coverage gap",
+      "summary": "root cause for Sector headwind gate price chart coverage gap. open 3 days. Markets: iseq20. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "72fdf11e504e5ab3",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "supervised",
+        "markets": [
+          "iseq20"
+        ],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/strategy_book_prices.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/strategy_book_prices.py",
+        "src/value_investor/strategy_book_prices_cli.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": false,
+      "status": "merged",
+      "result_path": "output/engineering_result_eng-20261222-11.md",
+      "branch_name": "cursor/eng-20261222-11-1de3",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1694",
+      "pr_number": 1694,
+      "completed_at": "2026-12-22T09:35:51.808658+00:00",
+      "merged_at": "2026-12-22T10:44:02.190584+00:00",
+      "no_diff_count": 0
     },
     {
       "id": "eng-20261229-06",
@@ -9170,52 +9290,6 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1693",
       "pr_number": 1693,
       "merged_at": "2026-12-22T10:06:59.162817+00:00"
-    },
-    {
-      "id": "eng-20261222-11",
-      "area": "ingest",
-      "title": "Root cause 72fdf11e504e5ab3: Sector headwind gate price chart coverage gap",
-      "summary": "root cause for Sector headwind gate price chart coverage gap. open 3 days. Markets: iseq20. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "72fdf11e504e5ab3",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": true,
-        "model": "composer-2.5",
-        "merge_class": "supervised",
-        "markets": [
-          "iseq20"
-        ],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/strategy_book_prices.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/strategy_book_prices.py",
-        "src/value_investor/strategy_book_prices_cli.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": false,
-      "status": "merged",
-      "result_path": "output/engineering_result_eng-20261222-11.md",
-      "branch_name": "cursor/eng-20261222-11-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-22T09:35:51.808658+00:00",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1694",
-      "pr_number": 1694,
-      "merged_at": "2026-12-22T10:44:02.190584+00:00"
     },
     {
       "id": "eng-20261221-12",
@@ -27869,7 +27943,7 @@
   "source_gap_closure_run_id": "igc-20261227-01",
   "source_trial_id": "igc-20261227-01",
   "source_chain_root_id": "igc-20261227-01",
-  "generated_at": "2026-12-29T16:55:43.263813+00:00",
+  "generated_at": "2026-12-29T20:57:53.633382+00:00",
   "data_self_heal_compiled": true,
   "queue_block_notify": {
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
