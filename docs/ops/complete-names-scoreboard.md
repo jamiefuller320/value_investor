@@ -92,10 +92,16 @@ trend line.
 | `repair_complete_7d` | Names that were complete before, **regressed** (dropped), then became complete again in the window. |
 | `runner_hours_per_fresh_complete_7d` | In-scope ingest hours ÷ `fresh_complete_7d` when the count is at least 5. |
 | `runner_hours_per_repair_complete_7d` | In-scope ingest hours ÷ `repair_complete_7d` when the count is at least 5. |
+| `runner_hours_per_fresh_complete_28d` | In-scope ingest hours (28d window from Actions history) ÷ sum of daily `fresh_complete` over 28d when fresh ≥10 and at least 7 measured days. |
+| `runner_hours_per_repair_complete_28d` | Same numerator ÷ sum of daily `repair_complete` over 28d (same denominator rules). |
+| `trend_vs_28d_baseline` | `improving`, `flat`, or `worsening`: 7d fresh ratio vs the 28d baseline (±25%). |
+| `fresh_efficiency_regression_streak` | Consecutive days the 7d fresh ratio was ≥25% above the 28d baseline. |
+| `sustained_regression` | Streak ≥3 — the improvement loop may draft the **ingest schedule** target even when `issues_7d` is low. |
 
 `speed` also carries `fresh_complete_7d` and `repair_complete_7d`. Each `history[]`
-row stores the daily fresh/repair counts and the rolled-up ratios. Catalogue buy-tier
-names are not in the denominators.
+row stores the daily fresh/repair counts, the rolled-up 7d ratios, and the rolling
+28d fresh/repair totals and ratios as of that day. Catalogue buy-tier names are not
+in the denominators.
 
 ## Findings
 
@@ -105,6 +111,7 @@ All `auto_fixable=false`.
 |---|---|---|
 | **Data pillar complete names** | info | Every run: complete names, day and 7-day speed, top gaps, memo delivery, differentiation, accuracy, ingest schedule, cold store, and the active improvement task |
 | **Data pillar runner hours per complete name** | info / warn | Every run: 7d runner hours (total and in-scope ingest), fresh vs repair complete counts, hours per fresh and per repair, per-workflow breakdown. **Warn** when fresh hours/name ≥15 or rises ≥25% vs 7 days ago (needs ≥5 fresh completes). `auto_fixable=false` |
+| **Data pillar fresh ingest efficiency trend** | info / warn | Every run: 7d fresh hours/name vs the **28d baseline**, direction, regression streak, and whether sustained regression (≥3 days ≥25% above baseline) is steering the loop toward the ingest schedule. **Warn** on regression or sustained regression. `auto_fixable=false` |
 | **Data pillar complete names falling** | warn | Complete names more than 5% below 7 days ago. Check which input store went stale before queuing work |
 | **Data pillar improvement target needs owner decision** | warn | A target did not move after two engineering rounds |
 | **Data pillar cold store not retaining packs** | warn | The archive's S3 restore or upload failed on its last run, or at least half the packs compared in 28 days were rewrites of packs an earlier run wrote. Hold stage-ladder widening until it clears |
@@ -176,7 +183,10 @@ appends gap-closure merge rows when those tasks merge.
 ### The ingest schedule target
 
 `ingest_schedule` counts runs (lost plus late scheduled starts over 7 days),
-not names. Its task may edit the ingest workflows' cron slots and timeouts,
+not names. When **fresh ingest efficiency** regresses ≥25% above its 28-day
+baseline for three consecutive days, the loop treats the schedule as stalled
+and may draft this target ahead of completeness gaps (still inputs and timing
+only). Its task may edit the ingest workflows' cron slots and timeouts,
 the cron-job.org import, the euro cron sync and the cascade scheduler and
 budget, and reports runner hours per newly complete name before and after. It
 must keep the owner's P2 cascade order, FTSE-volume maintenance for every

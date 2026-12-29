@@ -704,8 +704,11 @@ def test_runner_hours_finding_emitted_observe_only(tmp_path: Path) -> None:
     findings = cn.ops_findings_from_complete_names(payload)
     titles = [f["title"] for f in findings]
     assert cn.RUNNER_HOURS_PER_COMPLETE_NAME_TITLE in titles
+    assert cn.RUNNER_HOURS_FRESH_EFFICIENCY_TREND_TITLE in titles
     row = next(f for f in findings if f["title"] == cn.RUNNER_HOURS_PER_COMPLETE_NAME_TITLE)
     assert row["auto_fixable"] is False
+    trend = next(f for f in findings if f["title"] == cn.RUNNER_HOURS_FRESH_EFFICIENCY_TREND_TITLE)
+    assert trend["auto_fixable"] is False
     assert payload["runner_hours_per_complete_name"]["available"] is True
 
 
@@ -917,3 +920,71 @@ def test_legacy_history_counts_all_newly_as_fresh() -> None:
     assert speed["newly_complete_7d"] == 14
     assert speed["fresh_complete_7d"] == 14
     assert speed["repair_complete_7d"] == 0
+
+
+def test_fresh_efficiency_28d_baseline_and_trend_warn() -> None:
+    history = []
+    for offset in range(28):
+        day = date(2026, 12, 1) + timedelta(days=offset)
+        history.append(
+            {
+                "date": day.isoformat(),
+                "fresh_complete": 2,
+                "repair_complete": 0,
+                "runner_hours_per_fresh_complete_7d": 6.0,
+            }
+        )
+    schedule = {
+        "available": True,
+        "runner_hours_7d": 200.0,
+        "runner_hours_28d": 800.0,
+        "by_workflow": {
+            "ingest-loop.yml": {"runner_hours": 200.0, "runner_hours_28d": 800.0},
+        },
+    }
+    speed = {
+        "days_measured_7d": 7,
+        "fresh_complete_7d": 10,
+        "repair_complete_7d": 0,
+        "newly_complete_7d": 10,
+    }
+    out = cn.build_runner_hours_per_complete_name(
+        schedule, speed, history, as_of=date(2026, 12, 28)
+    )
+    assert out["fresh_complete_28d"] == 56
+    assert out["runner_hours_per_fresh_complete_28d"] == round(800.0 / 56, 1)
+    assert out["runner_hours_per_fresh_complete_7d"] == 20.0
+    assert out["trend_vs_28d_baseline"] == "worsening"
+    assert out["regression_vs_28d_baseline"] is True
+    trend = cn.runner_hours_fresh_efficiency_trend_finding(
+        {**out, "fresh_efficiency_regression_streak": 3, "sustained_regression": True}
+    )
+    assert trend["title"] == cn.RUNNER_HOURS_FRESH_EFFICIENCY_TREND_TITLE
+    assert trend["severity"] == "warn"
+    assert trend["auto_fixable"] is False
+
+
+def test_sustained_regression_marks_ingest_schedule_stalled() -> None:
+    today = {name: 0 for name in cn.INPUTS}
+    today.update({name: 0 for name in cn.DIFFERENTIATION_FLAGS})
+    today["memo_delivery"] = 0
+    today["ingest_schedule"] = 1
+    efficiency = {"sustained_regression": True}
+    targets = cn._ranked_targets(today, [], as_of=date(2026, 12, 20), efficiency=efficiency)
+    ingest = next(row for row in targets if row["id"] == "ingest_schedule")
+    assert ingest["stalled"] is True
+    assert ingest["count"] >= cn.MIN_TARGET_COUNT
+
+
+def test_regression_streak_resets() -> None:
+    tracking: dict = {
+        "fresh_efficiency_regression_streak": 2,
+        "fresh_efficiency_regression_last_day": "2026-12-27",
+    }
+    assert (
+        cn._update_fresh_efficiency_regression_streak(
+            tracking, as_of=date(2026, 12, 28), regression_today=False
+        )
+        == 0
+    )
+    assert tracking["fresh_efficiency_regression_streak"] == 0
