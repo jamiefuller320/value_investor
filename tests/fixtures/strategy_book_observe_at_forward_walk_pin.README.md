@@ -1,16 +1,10 @@
-# `strategy_book_observe_at_forward_walk_pin.py`
+# Forward-walk observe twin (no committed copy)
 
-Frozen copy of `src/value_investor/strategy_book_observe.py`. Used by
-`tests/test_strategy_book_regime_wait_shadow.py` to prove the live observe module
-matches a vendored twin when `session_hooks` is empty (no `git fetch` on shallow CI
-checkouts). Episode inputs stay pinned via `FORWARD_WALK_PIN_COMMIT` in the test module.
+`tests/test_strategy_book_regime_wait_shadow.py` loads `src/value_investor/strategy_book_observe.py`
+a second time via `importlib` so forward-walk identity compares the installed package module to a
+fresh twin without maintaining a duplicate fixture that drifts when observe changes.
 
-Last synced with main observe: `f0f4dc702959` (2026-12-29; slot-ranking / forward observe
-updates after `1f6d983`).
+Fast PR-CI coverage: `tests/test_strategy_book_observe_forward_walk_twin.py`.
 
-Regenerate only when forward observe semantics intentionally change:
-
-```bash
-cp src/value_investor/strategy_book_observe.py \
-  tests/fixtures/strategy_book_observe_at_forward_walk_pin.py
-```
+Slow forward-walk hash identity (`test_forward_walk_matches_main_observe_at_pin`) is marked
+`committed_data` and runs on **CI Main Nightly** only; PR CI excludes that marker.
