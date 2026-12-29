@@ -26,7 +26,6 @@ from value_investor.engineering_tasks import (
     mark_task_merged_for_branch,
     mark_task_status,
 )
-from value_investor.workflow_pat import is_integration_token, resolve_workflow_dispatch_pat
 
 logger = logging.getLogger(__name__)
 
@@ -110,17 +109,9 @@ _FILING_ALLOWLIST_HINTS = (
 
 
 def _github_token() -> str | None:
-    pat = resolve_workflow_dispatch_pat()
-    if pat:
-        return pat
-    for key in ("GITHUB_TOKEN", "GH_TOKEN"):
-        value = os.environ.get(key)
-        if value and not is_integration_token(value):
-            return value
-        # Actions injects ghs_ as GITHUB_TOKEN and often mirrors it to GH_TOKEN.
-        if value and key in {"GITHUB_TOKEN", "GH_TOKEN"}:
-            return value
-    return None
+    from value_investor.workflow_pat import resolve_github_api_token
+
+    return resolve_github_api_token()
 
 
 def _github_repo_from_git_remote() -> str | None:

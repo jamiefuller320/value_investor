@@ -110,6 +110,9 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=2))
     else:
         print(json.dumps(result))
+    if isinstance(result, dict) and result.get("action") == "skipped":
+        print(result.get("reason") or "workflow_dispatch skipped", file=sys.stderr)
+        return 0
     return 0
 
 

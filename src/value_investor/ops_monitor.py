@@ -60,7 +60,11 @@ from value_investor.ingest_loop import (
 )
 from value_investor.so_what_closure import apply_so_what_auto_queue
 from value_investor.storage import COMMITTED_HISTORY_DIR, read_json, write_json
-from value_investor.workflow_pat import is_integration_token, resolve_workflow_dispatch_pat
+from value_investor.workflow_pat import (
+    require_github_api_token,
+    resolve_github_api_token,
+    workflow_dispatch_blocked_reason,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -286,17 +290,7 @@ class OpsMonitorReport:
 
 
 def _github_token() -> str | None:
-    pat = resolve_workflow_dispatch_pat()
-    if pat:
-        return pat
-    for key in ("GITHUB_TOKEN", "GH_TOKEN"):
-        value = os.environ.get(key)
-        if value and not is_integration_token(value):
-            return value
-        if value and key == "GITHUB_TOKEN":
-            # In GitHub Actions the installation token is valid for repo API reads.
-            return value
-    return None
+    return resolve_github_api_token()
 
 
 def _github_repo() -> str | None:
@@ -393,11 +387,16 @@ def dispatch_workflow(
             exclude_run_id=exclude_run_id,
         )
 
+    blocked = workflow_dispatch_blocked_reason()
+    if blocked:
+        return {"action": "skipped", "workflow": workflow_file, "reason": blocked}
+
     repo = repo or _github_repo() or "jamiefuller320/value_investor"
-    token = resolve_workflow_dispatch_pat() or token or _github_token()
+    token = token or resolve_github_api_token()
     if not token:
-        raise RuntimeError(
-            "GitHub token not configured (WORKFLOW_DISPATCH_PAT / GITHUB_TOKEN / GH_TOKEN)"
+        token = require_github_api_token(
+            purpose="workflow_dispatch",
+            repo=repo,
         )
     owner, name = repo.split("/", 1)
     github_api_post(

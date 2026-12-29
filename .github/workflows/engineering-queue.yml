@@ -136,9 +136,13 @@ jobs:
           PY
 
       - name: Rerun ingest gap-closure after engineering merge
-        if: steps.gap_rerun.outputs.should_rerun_gap_closure == 'true'
+        if: >-
+          steps.gap_rerun.outputs.should_rerun_gap_closure == 'true'
+          && (github.event_name != 'pull_request'
+            || github.event.pull_request.head.repo.full_name == github.repository)
         env:
           GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           WORKFLOW: ${{ steps.gap_rerun.outputs.rerun_workflow }}
           MARKET: ${{ steps.gap_rerun.outputs.market_id }}
           PIN_TICKER: ${{ steps.gap_rerun.outputs.pin_ticker }}
@@ -672,9 +676,13 @@ jobs:
           PY
 
       - name: Dispatch eng-idle ingest gap-closure
-        if: steps.eng_idle_gap.outputs.should_dispatch == 'true'
+        if: >-
+          steps.eng_idle_gap.outputs.should_dispatch == 'true'
+          && (github.event_name != 'pull_request'
+            || github.event.pull_request.head.repo.full_name == github.repository)
         env:
           GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           ftse-workflow-dispatch run --workflow ingest-loop.yml \
             --input max_targets=1 \
