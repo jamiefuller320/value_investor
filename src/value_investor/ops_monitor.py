@@ -8650,8 +8650,7 @@ def format_ops_monitor_html(report: OpsMonitorReport) -> str:
             f"<br><span style='color:#555'>{row.summary}</span></li>"
         )
     highlight_block = (
-        "<h3 style='color:#b33a3a'>Tier-0 main CI</h3>"
-        f"<ul>{''.join(highlight_rows)}</ul>"
+        f"<h3 style='color:#b33a3a'>Tier-0 main CI</h3><ul>{''.join(highlight_rows)}</ul>"
         if highlight_rows
         else ""
     )

@@ -5,12 +5,13 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+
 from value_investor.ops_monitor import (
+    OpsFinding,
+    OpsMonitorReport,
     findings_email_highlights,
     format_ops_monitor_html,
     format_ops_monitor_text,
-    OpsFinding,
-    OpsMonitorReport,
 )
 from value_investor.workflow_failure_classifier import (
     RCA_REGRESSION_CI,
@@ -85,7 +86,17 @@ def test_check_workflow_run_health_emits_fail_and_highlight(tmp_path: Path):
             return _load("ci_main_nightly_runs.json")
         if "runs/9002/jobs" in path:
             return _load("ci_main_nightly_jobs.json")
-        return {"workflow_runs": [{"id": 1, "conclusion": "success", "created_at": NOW.isoformat().replace("+00:00", "Z"), "event": "schedule", "head_branch": "main"}]}
+        return {
+            "workflow_runs": [
+                {
+                    "id": 1,
+                    "conclusion": "success",
+                    "created_at": NOW.isoformat().replace("+00:00", "Z"),
+                    "event": "schedule",
+                    "head_branch": "main",
+                }
+            ]
+        }
 
     def fake_log(*_a, **_k) -> str:
         return "FAILED tests/test_x.py::test_y"

@@ -110,7 +110,9 @@ def fetch_workflow_run_list(
         f"?per_page={per_page}&branch=main"
     )
     payload = budget.get(path, token=token, api_get=api_get)
-    return [row for row in list((payload or {}).get("workflow_runs") or []) if isinstance(row, dict)]
+    return [
+        row for row in list((payload or {}).get("workflow_runs") or []) if isinstance(row, dict)
+    ]
 
 
 def _latest_success(runs: list[dict[str, Any]]) -> tuple[dict[str, Any] | None, datetime | None]:
@@ -157,7 +159,6 @@ def fetch_run_log_excerpt(
     job_log_text: Callable[..., str],
     max_bytes: int = 48_000,
 ) -> str:
-    from value_investor.ops_monitor import github_actions_job_log_text
 
     owner, name = repo.split("/", 1)
     jobs_path = f"/repos/{owner}/{name}/actions/runs/{run_id}/jobs?per_page=20"
@@ -399,7 +400,9 @@ def check_workflow_run_health(
 
         identical = int(row.get("identical_signature_streak") or 0)
         failures_6h = int(row.get("failures_6h") or 0)
-        streak = identical >= FAILURE_STREAK_IDENTICAL_MIN or failures_6h >= FAILURE_STREAK_COUNT_MIN
+        streak = (
+            identical >= FAILURE_STREAK_IDENTICAL_MIN or failures_6h >= FAILURE_STREAK_COUNT_MIN
+        )
         if streak:
             streak_summary = (
                 f"identical_signature_streak={identical} (24h), failures_6h={failures_6h}; "
