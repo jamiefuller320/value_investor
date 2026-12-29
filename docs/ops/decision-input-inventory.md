@@ -48,6 +48,8 @@ A missing research folder, a missing index, or a missing free-cash-flow input ma
 
 On the FTSE screen, `fcf_basis_overlay` is the boolean result of the free-cash-flow divergence check (`enrich_signals_with_fcf_basis_overlay`). The inventory treats any boolean — divergence or not — as bound, because the check ran. Library screen files do not store that flag. None of the current library buy-tier folders carry `sources/fcf_bridge.json`.
 
+Library shards may list the same Yahoo ticker on more than one market. The library inventory joins a **richer sibling research home** when the focus-market folder is only a `sources/` stub or lacks a point-in-time memo: memo, filing bodies, and FCF inputs are read from the best peer on or before the as-of date (observe-only; no copies). This matches the flip→usable sibling join in `buy_tier_flip_lag.py` and prevents cross-listed names (for example `nasdaq100:GM` → `sp500` research, `cac40:TTE.PA` → `euro_stoxx50` memo) from failing overlay or filing-body binds despite committed inputs elsewhere.
+
 Library folders usually have annual statements and, for US names, SEC company facts. A reviewed bridge file is optional. The bind is true only when that same check can be evaluated from files dated on or before the as-of time:
 
 1. A numeric Yahoo trailing free cash flow from the point-in-time screen row's `free_cashflow`, or when that column is empty from `sources/financials_annual.json` `cashflow_metrics.free_cashflow_ttm` dated on or before the as-of time.

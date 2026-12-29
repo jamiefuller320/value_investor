@@ -25,6 +25,7 @@ from value_investor.decision_input_inventory import (
     _overlay_bound,
 )
 from value_investor.paper_fund import BUY_SIGNALS
+from value_investor.research.market_store import library_research_dirs
 from value_investor.research.overlay_refresh import install_gap_fill_peer_manifest_scope_guard
 from value_investor.research.verdict import compute_adjusted_signal
 from value_investor.scoring.fcf import (
@@ -233,25 +234,66 @@ def _csv_buy_rows(path: Path) -> dict[str, dict[str, str]]:
     return _csv_rows(path, buy_only=True)
 
 
+def _folder_research_rank(
+    research_root: Path,
+    ticker: str,
+    *,
+    as_of: datetime,
+) -> tuple[int, int, int]:
+    """Sort key for picking a library research home (memo, key bodies, body count)."""
+    token = str(ticker or "").strip().upper()
+    folder = research_root / token
+    if not folder.is_dir():
+        return (-1, -1, -1)
+    index = _index_as_of(token, research_root=research_root, as_of=as_of)
+    has_memo, _, _ = _memo_as_of(token, research_root=research_root, as_of=as_of)
+    return (
+        1 if has_memo else 0,
+        1 if index["key_bodies"] else 0,
+        int(index["filings_with_body"]),
+    )
+
+
 def resolve_library_research_dir(
     library_root: Path,
     market_id: str,
     ticker: str,
     *,
     graduated_markets: list[str],
+    as_of: datetime | None = None,
 ) -> Path:
-    """Research folder for a library name, including shared tickers in other markets."""
+    """Research folder for a library name, including shared tickers in other markets.
+
+    When ``as_of`` is set, prefers a sibling shard whose memo and filing bodies are
+  usable on that date. A local ``sources/``-only stub must not block a richer peer
+  (observe-only join; does not copy or symlink files).
+    """
     token = str(ticker or "").strip().upper()
     primary = Path(library_root) / "markets" / market_id / "screen" / "research" / token
-    if primary.is_dir():
+    if as_of is None:
+        if primary.is_dir():
+            return primary
+        for root in library_research_dirs(library_root, market_id)[1:]:
+            alt = root / token
+            if alt.is_dir():
+                return alt
         return primary
-    for other in graduated_markets:
-        if other == market_id:
+
+    best_folder = primary
+    best_rank = (
+        _folder_research_rank(primary.parent, token, as_of=as_of) if primary.is_dir() else (-1, -1, -1)
+    )
+    for root in library_research_dirs(library_root, market_id):
+        folder = root / token
+        if not folder.is_dir():
             continue
-        alt = Path(library_root) / "markets" / other / "screen" / "research" / token
-        if alt.is_dir():
-            return alt
-    return primary
+        rank = _folder_research_rank(root, token, as_of=as_of)
+        if rank > best_rank:
+            best_rank = rank
+            best_folder = folder
+    if best_rank[0] < 0:
+        return primary
+    return best_folder
 
 
 def library_screen_free_cashflow(
@@ -447,10 +489,18 @@ def _buy_tier_members(
     if summary_at is not None and summary_at <= as_of:
         members: dict[str, dict[str, Any]] = {}
         for ticker, row in _csv_buy_rows(screen_dir / "latest_signals.csv").items():
+            fcf = _number(row.get("free_cashflow"))
+            if fcf is None:
+                fcf = _number(row.get("free_cashflow_screen_ttm"))
+            if fcf is None:
+                fcf = parse_screen_ttm_from_action_note(str(row.get("action_note") or ""))
+            if fcf is None:
+                run_row = run_rows.get(ticker) or {}
+                fcf = _number(run_row.get("free_cashflow"))
             members[ticker] = {
                 "name": str(row.get("name") or ""),
                 "signal": str(row.get("signal") or ""),
-                "free_cashflow": _number(row.get("free_cashflow")),
+                "free_cashflow": fcf,
                 "adjusted_signal": _clean_text(row.get("adjusted_signal")),
                 "research_verdict": _clean_text(row.get("research_verdict")),
             }
@@ -487,9 +537,18 @@ def _row_for_name(
     library_root: Path | None = None,
     graduated_markets: list[str] | None = None,
 ) -> dict[str, Any]:
+    screen_fcf: float | None = member.get("free_cashflow")  # type: ignore[assignment]
     if library_root is not None and graduated_markets is not None:
+        screen_dir = Path(library_root) / "markets" / market_id / "screen"
+        if screen_fcf is None:
+            probe = library_screen_free_cashflow(screen_dir, ticker, as_of=as_of)
+            screen_fcf = probe.get("free_cashflow")
         research_dir = resolve_library_research_dir(
-            library_root, market_id, ticker, graduated_markets=graduated_markets
+            library_root,
+            market_id,
+            ticker,
+            graduated_markets=graduated_markets,
+            as_of=as_of,
         )
         folder_root = research_dir.parent if research_dir.is_dir() else research_root
     else:
@@ -526,10 +585,13 @@ def _row_for_name(
         elif verdict_source == "screen_run" and not _clean_text(run_payload.get("adjusted_signal")):
             verdict_source = "screen_run_join"
 
+    if screen_fcf is None and run_row:
+        screen_fcf = _number(run_payload.get("free_cashflow"))
+
     overlay = _overlay_bound({"adjusted_signal": adjusted}, research_verdict=verdict)
     fcf = evaluate_library_fcf_basis(
         research_dir,
-        screen_fcf=member.get("free_cashflow"),
+        screen_fcf=screen_fcf,
         as_of=as_of,
     )
 
