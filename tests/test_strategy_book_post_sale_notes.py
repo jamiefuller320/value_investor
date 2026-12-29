@@ -382,7 +382,9 @@ def test_forward_job_rewrites_post_sale_notes_with_the_observe_store() -> None:
     )
     assert refresh_step.get("continue-on-error") is not True
     commit_idx = next(
-        i for i, step in enumerate(steps) if step.get("name") == "Commit strategy-book forward artifacts"
+        i
+        for i, step in enumerate(steps)
+        if step.get("name") == "Commit strategy-book forward artifacts"
     )
     refresh_idx = steps.index(refresh_step)
     assert refresh_idx == commit_idx - 1
