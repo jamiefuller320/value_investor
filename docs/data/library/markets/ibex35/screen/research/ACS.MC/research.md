@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 3 · Updated 2026-12-29T17:52:55.123925+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-29T19:37:01.931012+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.58
 Call63: inline
-Rationale: ESEF still shows pension deficits and ~€2.3bn net debt; the buy screen’s FCF yield uses ~€2.3bn vendor FCF versus ~€1.3bn filing-aligned and near-nil TTM—research does not confirm the gap is closed.
+Rationale: ESEF bodies still flag pension deficits and ~€2.3bn net debt; vendor FY25 FCF ~€2.3bn versus filing-aligned ~€1.3bn and near-nil TTM FCF—research does not confirm the buy screen.
 RiskTags: cyclical, leverage, pension
 
 ## Weekly updates
@@ -24,3 +24,8 @@ ESEF FY25 pension deficits and net debt ~€2.3bn in filing bodies are unchanged
 No new articles in the since-last-run news batch; only financials, filings and macro were re-fetched.  
 FY25 vendor FCF ~€2.30bn, net debt ~€2.31bn and TTM FCF ~€0 are unchanged; the screen’s filing-aligned FCF ~€1.30bn is unchanged on the latest snapshot.  
 ESEF FY25 filing bodies still describe pension underfunding; structured year-in-numbers extraction is empty this run.
+
+### 2026-12-29T19:37:01.931012+00:00
+No new articles in the since-last-run news batch (empty batch since 17:52 UTC); financials and macro were re-fetched at 19:34 UTC.  
+FY25 vendor FCF ~€2.30bn, net debt ~€2.31bn, filing-aligned FCF ~€1.30bn and TTM FCF ~€0 are unchanged.  
+ESEF FY25 filing bodies still describe pension underfunding; structured year-in-numbers extraction remains empty.

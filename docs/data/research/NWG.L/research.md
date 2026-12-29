@@ -1,6 +1,6 @@
 # NatWest Group plc (NWG.L) — Research memo
 
-_Version 16 · Updated 2026-12-29T19:11:46.931674+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-29T20:39:43.429040+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: Empty news batch leaves 30 Oct Q3 IMS as the anchor—still supports the buy on value and yield; elevated impairments, surcharge/tax and incoming CFO handover keep conviction capped.
+Rationale: Empty late-Dec news pull leaves 30 Oct Q3 IMS as anchor—still confirms the buy on value and yield; elevated impairments, surcharge/tax and incoming CFO handover keep conviction capped.
 RiskTags: regulatory, cyclical, leverage, litigation, key_person
 
 ## Weekly updates
@@ -87,5 +87,10 @@ No material change.
 
 ### 2026-12-29T19:11:46.931674+00:00
 No new articles or RNS in the 29 Dec evening batch since the 15:11 refresh.  
+Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
+No material change.
+
+### 2026-12-29T20:39:43.429040+00:00
+No new articles or RNS in the 29 Dec 20:38 batch since the 19:11 refresh.  
 Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
 No material change.

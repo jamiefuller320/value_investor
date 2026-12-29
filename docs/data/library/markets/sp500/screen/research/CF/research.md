@@ -1,6 +1,6 @@
 # CF Industries Holdings, Inc. (CF) — Research memo
 
-_Version 30 · Updated 2026-12-29T18:43:09.298884+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-29T20:12:26.519669+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: On-disk filings and the 18:42 UTC news pull add nothing since the earlier 29 Dec refresh—research remains neutral versus the strong-buy screen.
+Rationale: Filings are unchanged and the lone Yahoo gas-advantage commentary is not a new disclosure—research stays neutral versus the screen's strong buy.
 RiskTags: cyclical, regulatory, litigation, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -158,4 +158,9 @@ No material change.
 ### 2026-12-29T18:43:09.298884+00:00
 On-disk SEC filings are unchanged since the 14:41 UTC refresh; the Q3 2026 10-Q, Faustina acquisition and 7 Dec chief accounting officer 8-K remain the latest anchors.  
 The 18:42 UTC news batch returned no articles since the prior refresh.  
+No material change.
+
+### 2026-12-29T20:12:26.519669+00:00
+On-disk SEC filings are unchanged since the 18:43 UTC refresh; the Q3 2026 10-Q, Faustina acquisition and 7 Dec chief accounting officer 8-K remain the latest anchors.  
+The 20:11 UTC news batch adds one Yahoo piece on 2026 share performance and North American gas cost advantage versus peers; no new issuer disclosures.  
 No material change.

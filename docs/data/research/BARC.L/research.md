@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 39 · Updated 2026-12-29T18:29:39.114088+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-29T20:01:24.615654+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -204,3 +204,8 @@ Regulatory, leverage and litigation concerns are still unresolved; reported Inve
 No new headlines since the 29 Dec afternoon refresh (`articles` is empty).  
 The buy screen remains buy (20 weeks stable; cheapness, dividend, risk) and on-file FY2025/H126 metrics are unchanged.  
 Regulatory, leverage and litigation concerns remain unresolved; Investec deal capital impact is not in issuer accounts in this batch.
+
+### 2026-12-29T20:01:24.615654+00:00
+No new headlines since the 29 Dec afternoon refresh (`articles` is empty in the 19:37 batch).  
+The buy screen remains buy (20 weeks stable; cheapness, dividend, risk) and on-file FY2025/H126 metrics are unchanged.  
+Regulatory, leverage and litigation concerns are still unresolved; reported Investec deal capital impact is not in issuer accounts in this batch.

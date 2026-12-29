@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 31 · Updated 2026-12-29T19:06:54.466039+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-29T20:34:02.859451+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: 29 Dec evening batch adds Seeking Alpha hold-until-durable-growth press and chart levels only; no filings since 2 Dec Q2 10-Q—filed evidence confirms but does not strengthen strong buy.
+Rationale: Empty evening batch; no SEC updates since the 2 Dec Q2 10-Q—filed organic growth and MiniMed separation support accumulate but do not strengthen the strong buy case.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -163,4 +163,9 @@ Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separatio
 ### 2026-12-29T19:06:54.466039+00:00
 No material change since the 15:04 UTC refresh.  
 The 19:06 batch adds a Seeking Alpha hold-until-durable-growth piece, support/resistance chart commentary and an unrelated dividend listicle; no new SEC disclosures.  
+Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.
+
+### 2026-12-29T20:34:02.859451+00:00
+No material change since the 29 Dec 19:06 UTC refresh.  
+The 20:33 UTC news batch is empty; no new filings or company disclosures.  
 Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.

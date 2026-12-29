@@ -1,6 +1,6 @@
 # 4imprint Group plc (FOUR.L) — Research memo
 
-_Version 80 · Updated 2026-12-29T18:52:55.452867+00:00 · Mode: structured_verdict_update_
+_Version 81 · Updated 2026-12-29T20:20:20.573904+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -397,4 +397,9 @@ Quantitative **buy** unchanged (7 models, 19 weeks, stable trend, neutral timing
 ### 2026-12-29T18:52:55.452867+00:00
 No company-specific articles in the 29 December evening news batch since the 14:49 refresh (`articles` empty).  
 No new 4imprint RNS since the 10 November trading update (22 December BlackRock TR-1 already captured).  
+Quantitative **buy** unchanged (7 models, 19 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).
+
+### 2026-12-29T20:20:20.573904+00:00
+No company-specific articles in the 29 December (20:19) news batch since the 18:52 refresh (`articles` empty).
+No new 4imprint RNS since the 10 November trading update (22 December BlackRock TR-1 already captured).
 Quantitative **buy** unchanged (7 models, 19 weeks, stable trend, neutral timing; statutory vs management FCF/dividend cover still unresolved).

@@ -1,6 +1,6 @@
 # Johnson Service Group PLC (JSG.L) — Research memo
 
-_Version 16 · Updated 2026-12-29T19:05:02.843658+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-29T20:32:24.000151+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.70
 Call63: underperform
-Rationale: Indexed disclosure still offers no revision to the 2 December profit downgrade; research continues to weaken the strong buy screen on fundamentals, not valuation alone.
+Rationale: Empty 20:29 news and filings re-indexed without post-24 December RNS leave the December profit downgrade intact; research still weakens the strong buy case on fundamentals, not valuation alone.
 RiskTags: cyclical, competitive, leverage, pension, accounting, liquidity
 
 ## Weekly updates
@@ -88,4 +88,9 @@ No material change versus the 2 December trading update.
 ### 2026-12-29T19:05:02.843658+00:00
 Evening 29 December news batch since the afternoon refresh returned zero articles; filings were re-indexed the same evening (~19:02 UTC).
 Indexed RNS adds nothing after the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.
+No material change versus the 2 December trading update.
+
+### 2026-12-29T20:32:24.000151+00:00
+Late 29 December news batch since the 19:05 refresh returned zero articles; filings were re-indexed the same evening (~20:30 UTC).  
+Indexed RNS adds nothing after the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.  
 No material change versus the 2 December trading update.

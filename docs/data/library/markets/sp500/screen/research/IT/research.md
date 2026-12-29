@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 74 · Updated 2026-12-29T18:56:00.463434+00:00 · Mode: structured_verdict_update_
+_Version 75 · Updated 2026-12-29T20:23:59.533945+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: 29 Dec evening filings add nothing after the 7 Dec EVP 8-K; the 18:55 news pull is IT-ticker noise only—research stays neutral on the strong buy versus filed Q3.
+Rationale: 29 Dec 20:23 filings and news add nothing after the 7 Dec EVP 8-K; IT-ticker noise only—research stays neutral on the strong buy versus filed Q3.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -368,4 +368,9 @@ No material change to filed Q3 economics, guidance, or prior risk themes.
 ### 2026-12-29T18:56:00.463434+00:00
 Filings refreshed at 18:55 UTC on 29 Dec add nothing after the 7 Dec EVP departure 8-K; Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 18:55 news batch has no Gartner-specific items—only generic “IT” ticker noise (Oracle, CrowdStrike, Nvidia, Palantir, and similar).  
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2026-12-29T20:23:59.533945+00:00
+Filings refreshed at 20:23 UTC on 29 Dec add nothing after the 7 Dec EVP departure 8-K; Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 20:23 news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, CrowdStrike).  
 No material change to filed Q3 economics, guidance, or prior risk themes.
