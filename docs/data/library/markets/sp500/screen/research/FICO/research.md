@@ -1,6 +1,6 @@
 # Fair Isaac Corporation (FICO) — Research memo
 
-_Version 45 · Updated 2026-12-29T14:46:09.834560+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-29T18:49:26.615058+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: 14:45 UTC batch adds only valuation commentary on profit versus share weakness; on-file filings still confirm the buy case; leverage, CRA and regulatory risks unchanged.
+Rationale: 18:48 UTC batch adds only hedge-fund sentiment commentary; on-file filings still confirm the buy case; leverage, CRA and regulatory risks unchanged.
 RiskTags: customer_concentration, leverage, regulatory, competitive
 
 ## Weekly updates
@@ -223,4 +223,9 @@ Screen remains **buy**; leverage, CRA concentration and mortgage-score regulator
 ### 2026-12-29T14:46:09.834560+00:00
 The 14:45 UTC batch adds one Simply Wall St headline on a cited ~64% share fall versus rising profit, plus a Yahoo Jun 2027 put option chart page.  
 On-file SEC filings (through FY2026 10-K and Q3 FY2026 10-Q) are unchanged; no new company disclosures in this run.  
+Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.
+
+### 2026-12-29T18:49:26.615058+00:00
+The 18:48 UTC batch adds one Yahoo/Bloomberg headline on 2026 hedge-fund losses amid the October tech selloff; no new SEC disclosures in this run.  
+On-file filings (through FY2026 10-K and Q3 FY2026 10-Q) and the prior earnings narrative are unchanged.  
 Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.

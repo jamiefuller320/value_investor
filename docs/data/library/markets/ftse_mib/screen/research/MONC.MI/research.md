@@ -1,6 +1,6 @@
 # Moncler S.p.A. (MONC.MI) — Research memo
 
-_Version 48 · Updated 2026-12-29T15:08:04.203287+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-29T19:08:34.631424+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -239,5 +239,10 @@ No material change.
 
 ### 2026-12-29T15:08:04.203287+00:00
 News batch since 28 Dec 22:45 UTC is empty; financials and filings re-pulled on 29 Dec add no new disclosure in the pack.  
+Flat Q3 group revenue, Morgan Stanley underweight (Nov) and screen FCF (~€740m) still unverified with empty quarterly cash-flow data remain the drivers.  
+No material change.
+
+### 2026-12-29T19:08:34.631424+00:00
+News batch since 29 Dec 15:08 UTC is empty; financials and filings re-pulled at 19:07 UTC add no new disclosure in the pack.  
 Flat Q3 group revenue, Morgan Stanley underweight (Nov) and screen FCF (~€740m) still unverified with empty quarterly cash-flow data remain the drivers.  
 No material change.

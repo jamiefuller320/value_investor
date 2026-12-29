@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 61 · Updated 2026-12-29T15:04:11.472197+00:00 · Mode: structured_verdict_update_
+_Version 62 · Updated 2026-12-29T19:06:09.553502+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.65
 Call63: inline
-Rationale: 29 Dec news pull empty; research confirms hold as cheapness-only screen still fits FY26 leverage, pension and post-amortisation cash limits versus buy-tier peers.
+Rationale: Empty news pull; FY26 filing still fits a cheapness-only hold as leverage, pension and post-amortisation cash cap upside versus UK buy-tier peers.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -305,4 +305,9 @@ No material change to FY26 trading, leverage or post-amortisation cash flow in s
 ### 2026-12-29T15:04:11.472197+00:00
 29 Dec 15:03 UTC news pull returned no articles since the 28 Dec 22:41 structured refresh.  
 Hold screen unchanged (cheapness-only; stable); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-29T19:06:09.553502+00:00
+29 Dec 19:05 UTC news pull returned no articles since the 15:04 structured refresh.  
+Hold screen unchanged (cheapness-only; stable at two weeks); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
