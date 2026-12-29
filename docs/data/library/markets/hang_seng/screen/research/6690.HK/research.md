@@ -1,14 +1,14 @@
 # Haier Smart Home Co., Ltd. (6690.HK) — Research memo
 
-_Version 1 · Updated 2026-12-28T19:43:17.229175+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-29T00:55:52.406684+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: caution
+Verdict: accumulate
 Risk: medium
-Confidence: 0.70
+Confidence: 0.68
 Call63: inline
-Rationale: FY2025 filings (OCF RMB26,003m, capex RMB8,851m) support trailing FCF yield and dividend cover, but H1/Q3 2026 show revenue and attributable profit down double-digit YoY, 9M operating cash −39%, and no interim dividend—partially weakenin...
-RiskTags: cyclical, competitive, liquidity
+Rationale: FY2025 HKEX results align with cheapness and FY OCF less capex (~RMB17.2bn) covering RMB11.6bn dividends, but screen filing-aligned FCF (~RMB11.9bn) is tight on cover; H1–9M26 profit and operating cash are materially weaker.
+RiskTags: cyclical, competitive, leverage

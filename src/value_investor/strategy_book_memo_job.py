@@ -76,8 +76,14 @@ TITLE_REFRESHED = "Strategy book memo job refreshed"
 TITLE_FAILED = "Strategy book memo job failed"
 TITLE_NOT_RUN = "Strategy book memo job not run on a weekday"
 TITLE_BEHIND = "Strategy book memo routine falling behind"
+TITLE_RUNNER_RETRY = "Strategy book memo runner skip before fill close"
 
 _LOG_KEY = ("market", "ticker", "kind", "session")
+OBSERVE_MEMO_GAP_KINDS = frozenset({"pending_fill", "memo_not_ready", "filled"})
+
+
+def _is_runner_error_skip(reason: Any) -> bool:
+    return str(reason or "").startswith("runner_error:")
 
 
 @dataclass
@@ -142,6 +148,7 @@ def _memo_request_p1_tier(
     *,
     holdings: set[tuple[str, str]],
     now: datetime,
+    imminent_fill: set[tuple[str, str]] | None = None,
 ) -> int:
     """P1 serve order for memo spend (holdings → signal-day → feeders/rest)."""
     from value_investor.complete_names import (
@@ -166,6 +173,8 @@ def _memo_request_p1_tier(
         return P1_TIER_HOLDING
     if reason == REASON_STRATEGY_BOOK_SIGNAL_DAY:
         return P1_TIER_SIGNAL_DAY
+    if imminent_fill and token in imminent_fill:
+        return P1_TIER_SIGNAL_DAY
     return P1_TIER_FEEDER_REST
 
 
@@ -175,11 +184,18 @@ def sort_memo_requests(
     paths: RepoPaths,
     holdings: set[tuple[str, str]],
     now: datetime,
+    imminent_fill: set[tuple[str, str]] | None = None,
 ) -> list[MemoRequest]:
     """Holdings first, signal-day P1 names next, then soonest fill close, then ticker."""
 
     def _key(request: MemoRequest) -> tuple[int, float, str, str]:
-        tier = _memo_request_p1_tier(request.market, request.ticker, holdings=holdings, now=now)
+        tier = _memo_request_p1_tier(
+            request.market,
+            request.ticker,
+            holdings=holdings,
+            now=now,
+            imminent_fill=imminent_fill,
+        )
         deadline = fill_close_for_signal_session(
             request.market, request.session, paths=paths, ticker=request.ticker
         )
@@ -337,7 +353,11 @@ def _row_key(row: dict[str, Any]) -> tuple[str, str, str, str]:
 
 
 def _blocking_row(
-    rows: list[dict[str, Any]], key: tuple[str, str, str, str], *, spend: bool
+    rows: list[dict[str, Any]],
+    key: tuple[str, str, str, str],
+    *,
+    spend: bool,
+    allow_runner_error_retry: bool = False,
 ) -> bool:
     matches = [row for row in rows if _row_key(row) == key]
     if not matches:
@@ -345,9 +365,11 @@ def _blocking_row(
     if any(row.get("action") == "requested" for row in matches):
         return True
     # A budget skip is a deferral. Once weekly_ops headroom allows, a later
-    # run requests the memo. Other skips (a runner error) stay terminal.
+    # run requests the memo. Runner errors may be retried before fill close.
     if any(
-        row.get("action") == "skipped" and row.get("skip_reason") != "memo_not_ready_budget"
+        row.get("action") == "skipped"
+        and row.get("skip_reason") != "memo_not_ready_budget"
+        and not (allow_runner_error_retry and _is_runner_error_skip(row.get("skip_reason")))
         for row in matches
     ):
         return True
@@ -830,6 +852,76 @@ def memo_requests_for_pending_fills(
     return unique
 
 
+def _imminent_fill_pairs(keys: set[tuple[str, str, str]]) -> set[tuple[str, str]]:
+    return {(market, ticker) for market, ticker, _session in keys}
+
+
+def _memo_session_attempted(
+    rows: list[dict[str, Any]], *, market: str, ticker: str, session: str
+) -> bool:
+    token_market = str(market or "").strip()
+    token_ticker = str(ticker or "").strip().upper()
+    session_iso = str(session or "").strip()
+    for row in rows:
+        if str(row.get("market") or "").strip() != token_market:
+            continue
+        if str(row.get("ticker") or "").strip().upper() != token_ticker:
+            continue
+        if str(row.get("session") or "").strip() != session_iso:
+            continue
+        if str(row.get("kind") or "") not in {"signal_day", "call_coverage"}:
+            continue
+        if row.get("action") == "requested":
+            return True
+        if row.get("action") == "skipped":
+            reason = row.get("skip_reason")
+            if reason == "memo_not_ready_budget" or _is_runner_error_skip(reason):
+                continue
+            return True
+    return False
+
+
+def memo_requests_for_observe_memo_gaps(
+    observe: dict[str, Any] | None,
+    *,
+    rows: list[dict[str, Any]],
+    paths: RepoPaths,
+    gate_history: GateHistory,
+) -> list[MemoRequest]:
+    """Memo requests for primary observe outcomes that never reached the memo log."""
+    if not isinstance(observe, dict):
+        return []
+    keys: set[tuple[str, str, str]] = set()
+    for event in observe.get("events") or []:
+        if not isinstance(event, dict) or event.get("column") != COLUMN_PRIMARY:
+            continue
+        if str(event.get("kind") or "") not in OBSERVE_MEMO_GAP_KINDS:
+            continue
+        market = str(event.get("market") or "").strip()
+        ticker = str(event.get("ticker") or "").strip().upper()
+        session = str(event.get("session") or "").strip()
+        if not market or not ticker or not session:
+            continue
+        if _memo_session_attempted(rows, market=market, ticker=ticker, session=session):
+            continue
+        keys.add((market, ticker, session))
+    if not keys:
+        return []
+    gap_observe = {
+        "events": [
+            {
+                "kind": "pending_fill",
+                "column": COLUMN_PRIMARY,
+                "market": market,
+                "ticker": ticker,
+                "session": session,
+            }
+            for market, ticker, session in sorted(keys)
+        ]
+    }
+    return memo_requests_for_pending_fills(gap_observe, paths=paths, gate_history=gate_history)
+
+
 def _budget_skip_retry_batch(
     pending: list[dict[str, str]],
     *,
@@ -1064,6 +1156,95 @@ def _run_past_fill_budget_skip_retries(
     )
 
 
+def _run_runner_error_imminent_retries(
+    *,
+    rows: list[dict[str, Any]],
+    paths: RepoPaths,
+    repo_root: Path,
+    moment: datetime,
+    spend: bool,
+    commit: str,
+    cache: dict[str, str],
+    runner: Any,
+    budget_status: Any,
+    record_spend: Any,
+    reserved: float,
+    written: list[str],
+    summary: dict[str, Any],
+) -> tuple[float, list[dict[str, Any]]]:
+    """Re-request runner-error skips whose fill close is still in the future."""
+    if not spend:
+        return reserved, []
+    pending: list[MemoRequest] = []
+    seen_keys: set[tuple[str, str, str, str]] = set()
+    imminent_pairs: set[tuple[str, str]] = set()
+    for row in rows:
+        if row.get("action") != "skipped" or not _is_runner_error_skip(row.get("skip_reason")):
+            continue
+        key = _row_key(row)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        deadline = fill_close_for_signal_session(
+            str(row.get("market") or ""),
+            str(row.get("session") or ""),
+            paths=paths,
+            ticker=str(row.get("ticker") or ""),
+        )
+        if deadline is None or deadline <= moment:
+            continue
+        imminent_pairs.add(
+            (str(row.get("market") or "").strip(), str(row.get("ticker") or "").strip().upper())
+        )
+        pending.append(
+            MemoRequest(
+                market=str(row.get("market") or ""),
+                ticker=str(row.get("ticker") or ""),
+                kind=str(row.get("kind") or ""),
+                session=str(row.get("session") or ""),
+                review_index=row.get("review_index"),
+                input_paths=[
+                    str(item.get("path") or "")
+                    for item in (row.get("inputs") or [])
+                    if isinstance(item, dict) and item.get("path")
+                ],
+            )
+        )
+    if not pending:
+        return reserved, []
+    holdings = open_primary_holdings(paths)
+    pending = sort_memo_requests(
+        pending,
+        paths=paths,
+        holdings=holdings,
+        now=moment,
+        imminent_fill=imminent_pairs,
+    )
+    new_rows: list[dict[str, Any]] = []
+    for request in pending:
+        logged, reserved = _execute_request(
+            request,
+            spend=spend,
+            rows=rows,
+            repo_root=repo_root,
+            commit=commit,
+            cache=cache,
+            runner=runner,
+            budget_status=budget_status,
+            record_spend=record_spend,
+            reserved=reserved,
+            written=written,
+            allow_runner_error_retry=True,
+        )
+        if logged is None:
+            continue
+        rows.append(logged)
+        new_rows.append(logged)
+        _add_log_action(summary, logged)
+    summary["runner_error_imminent_retries"] = len(new_rows)
+    return reserved, new_rows
+
+
 def run_pending_fill_memo_pass(
     *,
     repo_root: Path | None = None,
@@ -1087,15 +1268,36 @@ def run_pending_fill_memo_pass(
     spend = spend_enabled(paths.registration)
     payload = observe if observe is not None else _load_json(paths.observe)
     gate_history = GateHistory.load(paths.decline, paths.sector)
+    rows = _log_rows(paths.memo_log)
+    pending_keys = _pending_fill_keys(payload if isinstance(payload, dict) else None)
     requests = memo_requests_for_pending_fills(
         payload if isinstance(payload, dict) else None,
         paths=paths,
         gate_history=gate_history,
     )
+    requests.extend(
+        memo_requests_for_observe_memo_gaps(
+            payload if isinstance(payload, dict) else None,
+            rows=rows,
+            paths=paths,
+            gate_history=gate_history,
+        )
+    )
+    seen_req: set[tuple[str, str, str, str]] = set()
+    unique_requests: list[MemoRequest] = []
+    for request in requests:
+        key = (request.market, request.ticker, request.kind, request.session)
+        if key in seen_req:
+            continue
+        seen_req.add(key)
+        unique_requests.append(request)
+    requests = unique_requests
     holdings = open_primary_holdings(paths)
-    requests = sort_memo_requests(requests, paths=paths, holdings=holdings, now=moment)
+    imminent = _imminent_fill_pairs(pending_keys)
+    requests = sort_memo_requests(
+        requests, paths=paths, holdings=holdings, now=moment, imminent_fill=imminent
+    )
     commit = data_commit(root)
-    rows = _log_rows(paths.memo_log)
     cache: dict[str, str] = {}
     call_runner = runner or default_memo_runner
     call_budget = budget_status or _default_budget
@@ -1133,6 +1335,11 @@ def run_pending_fill_memo_pass(
             1
             for row in logged_rows
             if row.get("action") == "skipped" and row.get("skip_reason") == "memo_not_ready_budget"
+        ),
+        "skipped_runner": sum(
+            1
+            for row in logged_rows
+            if row.get("action") == "skipped" and _is_runner_error_skip(row.get("skip_reason"))
         ),
         "logged": logged_rows,
         "written_paths": sorted(set(written)),
@@ -1184,9 +1391,10 @@ def _execute_request(
     record_spend: Any,
     reserved: float,
     written: list[str],
+    allow_runner_error_retry: bool = False,
 ) -> tuple[dict[str, Any] | None, float]:
     key = (request.market, request.ticker, request.kind, request.session)
-    if _blocking_row(rows, key, spend=spend):
+    if _blocking_row(rows, key, spend=spend, allow_runner_error_retry=allow_runner_error_retry):
         return None, reserved
     record: dict[str, Any] = {
         "ticker": request.ticker,
@@ -1287,9 +1495,33 @@ def run_strategy_book_memo_job(
     call_runner = runner or default_memo_runner
     call_budget = budget_status or _default_budget
     call_record = record_spend or _default_record
+    pf_summary = run_pending_fill_memo_pass(
+        repo_root=root,
+        now=moment,
+        persist=persist,
+        observe=observe,
+        runner=call_runner,
+        budget_status=call_budget,
+        record_spend=call_record,
+    )
+    summary["pending_fill_memo_pass"] = {
+        key: pf_summary.get(key)
+        for key in (
+            "pending_fill_candidates",
+            "requested",
+            "skipped_budget",
+            "skipped_runner",
+        )
+        if key in pf_summary
+    }
+    rows = _log_rows(paths.memo_log)
     reserved = 0.0
     new_rows: list[dict[str, Any]] = []
-    written: list[str] = []
+    written: list[str] = list(pf_summary.get("written_paths") or [])
+    for row in pf_summary.get("logged") or []:
+        if isinstance(row, dict):
+            new_rows.append(row)
+            _add_log_action(summary, row)
     holdings = open_primary_holdings(paths)
     reserved, retry_rows = _run_imminent_budget_skip_retries(
         rows=rows,
@@ -1323,6 +1555,23 @@ def run_strategy_book_memo_job(
         summary=summary,
     )
     new_rows.extend(catchup_rows)
+    reserved, runner_retry_rows = _run_runner_error_imminent_retries(
+        rows=rows,
+        paths=paths,
+        repo_root=root,
+        moment=moment,
+        spend=spend,
+        commit=commit,
+        cache=cache,
+        runner=call_runner,
+        budget_status=call_budget,
+        record_spend=call_record,
+        reserved=reserved,
+        written=written,
+        summary=summary,
+    )
+    new_rows.extend(runner_retry_rows)
+    imminent_fill = _imminent_fill_pairs(_pending_fill_keys(observe))
 
     for market in chosen:
         try:
@@ -1409,7 +1658,13 @@ def run_strategy_book_memo_job(
                     )
                 )
                 requests.extend(_review_requests(paths, market, session, observe))
-                requests = sort_memo_requests(requests, paths=paths, holdings=holdings, now=moment)
+                requests = sort_memo_requests(
+                    requests,
+                    paths=paths,
+                    holdings=holdings,
+                    now=moment,
+                    imminent_fill=imminent_fill,
+                )
                 for request in requests:
                     logged, reserved = _execute_request(
                         request,
@@ -1476,9 +1731,43 @@ def run_strategy_book_memo_job(
         stored = dict(summary)
         stored.pop("logged", None)
         write_json(paths.summary, stored, compact=False)
+    open_count, open_preview = _runner_error_imminent_open(rows, paths=paths, moment=moment)
+    summary["runner_error_imminent_open"] = open_count
+    if open_preview:
+        summary["runner_error_imminent_preview"] = open_preview
     summary["memo_log"] = str(paths.memo_log)
     summary["summary_path"] = str(paths.summary)
     return summary
+
+
+def _runner_error_imminent_open(
+    rows: list[dict[str, Any]], *, paths: RepoPaths, moment: datetime
+) -> tuple[int, list[str]]:
+    """Runner-error skips with fill close still ahead and no successful request."""
+    seen: set[tuple[str, str, str, str]] = set()
+    preview: list[str] = []
+    count = 0
+    for row in rows:
+        key = _row_key(row)
+        if key in seen:
+            continue
+        seen.add(key)
+        if any(other.get("action") == "requested" for other in rows if _row_key(other) == key):
+            continue
+        if row.get("action") != "skipped" or not _is_runner_error_skip(row.get("skip_reason")):
+            continue
+        deadline = fill_close_for_signal_session(
+            str(row.get("market") or ""),
+            str(row.get("session") or ""),
+            paths=paths,
+            ticker=str(row.get("ticker") or ""),
+        )
+        if deadline is None or deadline <= moment:
+            continue
+        count += 1
+        if len(preview) < 5:
+            preview.append(f"{row.get('market')}:{row.get('ticker')}")
+    return count, preview
 
 
 # Owner rule (registration section 11). The job writes these memos. Findings
@@ -1618,7 +1907,34 @@ def findings_from_memo_job(
     behind = memo_routine_falling_behind(summary)
     if behind is not None:
         findings.append(behind)
+    findings.extend(_runner_error_imminent_findings(summary, moment=moment))
     return findings
+
+
+def _runner_error_imminent_findings(
+    summary: dict[str, Any], *, moment: datetime
+) -> list[dict[str, Any]]:
+    del moment  # count is precomputed for the job run moment
+    if not summary.get("spend_enabled"):
+        return []
+    open_count = int(summary.get("runner_error_imminent_open") or 0)
+    if open_count <= 0:
+        return []
+    preview = summary.get("runner_error_imminent_preview") or []
+    preview_text = ", ".join(str(item) for item in preview[:5]) or "none"
+    return [
+        {
+            "severity": "warn",
+            "category": "research",
+            "title": TITLE_RUNNER_RETRY,
+            "summary": (
+                f"{open_count} memo log row(s) skipped with runner_error before fill close "
+                f"(first: {preview_text}). Retries run on the next memo job when fill close is "
+                f"still ahead. Check CURSOR_API_KEY on forward and ops-monitor."
+            ),
+            "auto_fixable": False,
+        }
+    ]
 
 
 __all__ = [

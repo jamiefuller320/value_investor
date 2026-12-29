@@ -943,6 +943,43 @@ def _ready_binds(data: Path, ticker: str) -> None:
     )
 
 
+def test_counts_view_embeds_pending_fill_memo_pass() -> None:
+    view = counts_view(
+        {
+            "registration_id": "owner-strategy-book-v0",
+            "generated_at": "2026-12-29T12:00:00+00:00",
+            "start_date": "2026-11-10",
+            "scoring_date": "2026-12-29",
+            "forward_live": True,
+            "dry_run": False,
+            "signals": 0,
+            "entries_that_would_open": 0,
+            "filled": 0,
+            "pending_fill": 1,
+            "late_signal": 0,
+            "memo_not_ready": 0,
+            "memo_blocked": 0,
+            "blocked_reasons": {},
+            "candidates": [],
+            "candidates_session_by_market": {},
+            "sample_tickers": [],
+            "phase_span_sessions": 0,
+            "mature_count": 0,
+            "freshness": {},
+            "errors": [],
+            "provenance_mismatches": 0,
+            "provenance_pending": 0,
+            "pending_fill_memo_pass": {
+                "requested": 1,
+                "pending_fill_candidates": 1,
+                "skipped_runner": 0,
+                "skipped_budget": 0,
+            },
+        }
+    )
+    assert view["pending_fill_memo_pass"]["requested"] == 1
+
+
 def _weekdays_ending(last: date, count: int) -> list[date]:
     days: list[date] = []
     cursor = last
