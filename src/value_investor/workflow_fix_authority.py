@@ -36,6 +36,30 @@ T2_MAX_DISPATCH_PER_SIGNATURE_WEEK = 3
 T0_VERIFY_FAIL_ESCALATE_T2 = 2
 LOG_EXCERPT_MAX = 4000
 
+# Open engineering tasks from any heal path block a duplicate T2 draft.
+HEAL_TASK_SOURCES = frozenset(
+    {
+        "ci_failure",
+        "data_self_heal",
+        "workflow_failure",
+        SOURCE,
+    }
+)
+
+CI_FIX_WORKFLOW_FILES = frozenset(
+    {
+        "ci.yml",
+        "ci-main-nightly.yml",
+    }
+)
+
+_T2_BROAD_ALLOWED_PREFIXES = (
+    "src/value_investor/",
+    "tests/",
+    "scripts/",
+    "docs/ops/",
+)
+
 T1_DISPATCH_ACTIONS = frozenset(
     {
         "dispatch_overdue_workflow",
@@ -244,6 +268,116 @@ def _record_health_ladder_action(
     write_workflow_run_health(store, data_dir)
 
 
+def _normalize_run_id(run_id: Any) -> str | None:
+    if run_id is None or run_id == "":
+        return None
+    return str(run_id)
+
+
+def find_open_heal_task(
+    tasks_path: Path,
+    *,
+    run_id: Any,
+    workflow_file: str,
+) -> str | None:
+    """Return an open task id from ci-fix / data_self_heal / workflow_failure / ladder."""
+    from value_investor.engineering_tasks import TERMINAL_TASK_STATUSES, load_engineering_tasks
+
+    run_s = _normalize_run_id(run_id)
+    workflow = (workflow_file or "").strip()
+    payload = load_engineering_tasks(tasks_path)
+    for row in payload.get("tasks") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("status") or "open") in TERMINAL_TASK_STATUSES:
+            continue
+        if str(row.get("source") or "") not in HEAL_TASK_SOURCES:
+            continue
+        evidence = row.get("evidence") or {}
+        ev_run = _normalize_run_id(evidence.get("run_id"))
+        ev_workflow = str(evidence.get("workflow") or "").strip()
+        if run_s and ev_run and ev_run == run_s:
+            return str(row.get("id") or "")
+        if workflow and ev_workflow and ev_workflow == workflow:
+            return str(row.get("id") or "")
+    return None
+
+
+def deferred_to_ci_fix_recorded(
+    heal_log: dict[str, Any],
+    *,
+    run_id: Any,
+    workflow_file: str,
+) -> bool:
+    run_s = _normalize_run_id(run_id)
+    workflow = (workflow_file or "").strip()
+    for row in _entries(heal_log):
+        if str(row.get("source") or "") != SOURCE:
+            continue
+        if str(row.get("action") or "") != "deferred_to_ci_fix":
+            continue
+        if workflow and str(row.get("workflow_file") or "") != workflow:
+            continue
+        row_run = _normalize_run_id(row.get("run_id"))
+        if run_s and row_run and row_run == run_s:
+            return True
+        if not run_s and not row_run and workflow:
+            return True
+    return False
+
+
+def should_defer_t2_to_ci_fix(rca_class: str, workflow_file: str) -> bool:
+    return rca_class == RCA_REGRESSION_CI and workflow_file in CI_FIX_WORKFLOW_FILES
+
+
+def build_t2_allowed_paths(
+    *,
+    workflow_file: str,
+    log_text: str,
+    rca_class: str,
+) -> list[str]:
+    """Scope supervised T2 tasks so path-guard allows real fixes."""
+    from value_investor.data_self_heal import _allowed_paths_for, workflow_lane
+
+    paths: list[str] = []
+    seen: set[str] = set()
+
+    def add(path: str) -> None:
+        normalized = path.strip().removeprefix("./")
+        if not normalized or normalized in seen:
+            return
+        seen.add(normalized)
+        paths.append(normalized)
+
+    add(f".github/workflows/{workflow_file}")
+    lane_paths = _allowed_paths_for(workflow_file)
+    for path in lane_paths:
+        add(path)
+    if rca_class == RCA_REGRESSION_CI and "FAILED tests/" in (log_text or ""):
+        from value_investor.ci_fix_tasks import (
+            build_allowed_paths_for_failures,
+            parse_pytest_failures_from_log,
+        )
+
+        failures = parse_pytest_failures_from_log(log_text)
+        for path in build_allowed_paths_for_failures(failures):
+            add(path)
+    else:
+        for prefix in _T2_BROAD_ALLOWED_PREFIXES:
+            add(prefix)
+        import re
+
+        for match in re.finditer(
+            r"(?:src/value_investor|tests)/[a-zA-Z0-9_/]+\.py", log_text or ""
+        ):
+            add(match.group(0))
+    if workflow_lane(workflow_file) == "data" and not lane_paths:
+        add(f".github/workflows/{workflow_file}")
+        for prefix in _T2_BROAD_ALLOWED_PREFIXES:
+            add(prefix)
+    return paths[:24]
+
+
 def _record_hub(
     *,
     workflow_file: str,
@@ -289,10 +423,16 @@ def _draft_t2_engineering_task(
     rows = list(payload.get("tasks") or [])
     task_id = allocate_task_id(tasks_path, now=now, log_path=log_path)
     lane = workflow_lane(workflow_file)
-    area = "ci" if workflow_file.startswith("ci") else "ops"
+    area = (
+        "ci" if workflow_file in CI_FIX_WORKFLOW_FILES or workflow_file.startswith("ci") else "ops"
+    )
     if lane == "data":
         area = "ingest"
-    allowed = [f".github/workflows/{workflow_file}"]
+    allowed = build_t2_allowed_paths(
+        workflow_file=workflow_file,
+        log_text=log_text,
+        rca_class=rca_class,
+    )
     task = EngineeringTask(
         id=task_id,
         area=area,
@@ -429,11 +569,44 @@ def _apply_t2(
     heal_log: dict[str, Any],
     now: datetime,
 ) -> tuple[str, dict[str, Any]]:
-    from value_investor.data_self_heal import _open_task_for_signature
-
     sig_key = str(signature.get("signature") or "")
-    if _open_task_for_signature(tasks_path, sig_key, workflow_file):
-        return "skipped", {"reason": "open engineering task for signature"}
+    open_task = find_open_heal_task(
+        tasks_path,
+        run_id=run_id,
+        workflow_file=workflow_file,
+    )
+    if open_task:
+        return "skipped", {"reason": f"open heal task {open_task} (run/workflow dedupe)"}
+
+    if should_defer_t2_to_ci_fix(rca_class, workflow_file):
+        if not deferred_to_ci_fix_recorded(
+            heal_log,
+            run_id=run_id,
+            workflow_file=workflow_file,
+        ):
+            row = {
+                "at": now.isoformat(),
+                "source": SOURCE,
+                "tier": "T2",
+                "action": "deferred_to_ci_fix",
+                "status": "skipped",
+                "workflow_file": workflow_file,
+                "signature": sig_key,
+                "run_id": _normalize_run_id(run_id),
+                "rca_class": rca_class,
+                "reason": "deferred to ci-fix — give ci-fix-responder one ops pass first",
+            }
+            _append_self_heal_row(log_path, row, now=now)
+            _record_health_ladder_action(data_dir, workflow_file, row, now=now)
+            return "skipped", {"reason": row["reason"]}
+        open_task = find_open_heal_task(
+            tasks_path,
+            run_id=run_id,
+            workflow_file=workflow_file,
+        )
+        if open_task:
+            return "skipped", {"reason": f"ci-fix path owns heal task {open_task}"}
+
     if (
         ladder_actions_in_window(
             heal_log,
@@ -800,10 +973,16 @@ __all__ = [
     "T0_MAX_PER_SIGNATURE_24H",
     "T2_MAX_DISPATCH_PER_SIGNATURE_WEEK",
     "T1_DISPATCH_ACTIONS",
+    "HEAL_TASK_SOURCES",
+    "CI_FIX_WORKFLOW_FILES",
     "apply_workflow_fix_authority_ladder",
+    "build_t2_allowed_paths",
     "choose_initial_tier",
+    "deferred_to_ci_fix_recorded",
+    "find_open_heal_task",
     "finalize_t1_dispatches_after_verify",
     "ladder_actions_in_window",
     "requires_t3_hub_only",
+    "should_defer_t2_to_ci_fix",
     "verify_post_heal_committed_artifacts",
 ]

@@ -122,7 +122,11 @@ lane change and readiness gate (see N152 / P1 pin rules).
     on the same signature escalate to **T2**. |
   | **T1** | Existing ops-monitor auto-dispatches (overdue, lane heals, close refresh, …). |
   | **T2** | Supervised engineering task with log excerpt + RCA (`auto_merge=false`; overnight
-    cap unchanged). Max **3** auto-dispatches per signature / **week**, then Daily hub (T3). |
+    cap unchanged). Dedupes against open tasks from **ci_failure**, **data_self_heal**,
+    **workflow_failure**, or ladder (`run_id` or `workflow`). `regression_ci` on **ci.yml** /
+    **ci-main-nightly.yml** defers one ops pass to **ci-fix** before drafting. Allowed paths
+    derive from RCA/lane (`src/`, `tests/`, `scripts/`, workflow, `docs/ops`). Max **3**
+    auto-dispatches per signature / **week**, then Daily hub (T3). |
   | **T3** | Hub only — strategy / live-capital / gate / LLM markers; `strategy-book-forward`,
     sealed-book paths. |
 
