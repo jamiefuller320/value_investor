@@ -173,6 +173,11 @@ def lane_registry_for_status() -> dict[str, Any]:
 
 
 def resolve_lane(*, title: str, category: str, severity: str = "info") -> Lane:
+    # Match strategy_book_memo_ranking_shadow emitter: warn when P1/backlog → ops_warning.
+    if title == "Strategy book memo-ranking memo pass cut short":
+        if str(severity or "info").lower() == "warn":
+            return LANE_OPS_WARNING
+        return LANE_STRATEGY_FINDING
     exact = OPS_FINDING_LANE_REGISTRY.get(title)
     if exact:
         return exact
