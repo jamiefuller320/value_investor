@@ -12,6 +12,7 @@ _OVERLAY_INSTALL_FUNCS: tuple[str, ...] = (
     "install_gap_fill_euro_filing_bodies_refresh_hook",
     "install_gap_fill_asx_filing_bodies_refresh_hook",
     "install_gap_fill_us_filing_bodies_refresh_hook",
+    "install_gap_fill_tsx_asia_filing_bodies_refresh_hook",
     "install_gap_fill_ir_allowlist_filing_bodies_refresh_hook",
     "install_gap_fill_ch_parse_quality_refresh_hook",
     "install_gap_fill_peer_manifest_scope_guard",

@@ -2402,15 +2402,14 @@ def install_gap_fill_tsx_asia_filing_bodies_refresh_hook() -> None:
     ingest loops were behind; Sunday ingest-improvement dry runs can deepen bodies without
     rememo spray.
     """
-    if getattr(install_gap_fill_tsx_asia_filing_bodies_refresh_hook, "_installed", False):
-        return
-    install_gap_fill_tsx_asia_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
-
     from value_investor.research import gap_fill_sources
 
-    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
-    if getattr(original_prepare, "_gap_fill_tsx_asia_filing_bodies_hook", False):
+    prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(prepare, "_gap_fill_tsx_asia_filing_bodies_hook", False):
+        install_gap_fill_tsx_asia_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
         return
+
+    original_prepare = prepare
 
     def _prepare_with_tsx_asia_filing_bodies(**kwargs: Any) -> dict[str, Any]:
         payload = original_prepare(**kwargs)
@@ -2505,6 +2504,7 @@ def install_gap_fill_tsx_asia_filing_bodies_refresh_hook() -> None:
 
     _prepare_with_tsx_asia_filing_bodies._gap_fill_tsx_asia_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_tsx_asia_filing_bodies
+    install_gap_fill_tsx_asia_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
 
 
 def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
