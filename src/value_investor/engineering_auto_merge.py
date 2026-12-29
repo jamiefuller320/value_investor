@@ -12,7 +12,6 @@ from dataclasses import dataclass
 from typing import Any
 
 from value_investor.ci_fix_tasks import task_eligible_for_auto_merge
-from value_investor.pr_green import evaluate_pr_green
 from value_investor.engineering_queue import is_engineering_branch, task_id_from_branch
 from value_investor.engineering_tasks import (
     COMMITTED_TASKS_PATH,
@@ -25,6 +24,7 @@ from value_investor.hunter_auto_merge import (
     is_parked_source_hunter_task,
     validate_hunter_diff_scope,
 )
+from value_investor.pr_green import evaluate_pr_green
 
 GITHUB_API_VERSION = "2022-11-28"
 _RETRYABLE_HTTP_CODES = frozenset({429, 500, 502, 503, 504})

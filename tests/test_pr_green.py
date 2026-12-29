@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+import pytest
+
 from value_investor.pr_green import (
     EXIT_GREEN,
     EXIT_NOT_GREEN,
@@ -99,6 +101,37 @@ def test_one_failure_among_many():
     assert "fail: CI / validate https://example.com/run/1" in output
 
 
+@pytest.mark.parametrize(
+    "conclusion",
+    [
+        "cancelled",
+        "timed_out",
+        "action_required",
+        "stale",
+        "startup_failure",
+    ],
+)
+def test_non_success_conclusions_are_not_green(conclusion: str):
+    gh = _make_gh(
+        check_pages={
+            1: [
+                {"name": "CI / test", "status": "completed", "conclusion": "success"},
+                {
+                    "name": f"check-{conclusion}",
+                    "status": "completed",
+                    "conclusion": conclusion,
+                },
+            ],
+        },
+    )
+    result = evaluate_pr_green(4, repo="o/r", gh_api=gh)
+    assert result.exit_code == EXIT_NOT_GREEN
+    assert not result.is_green
+    assert any(
+        row.name == f"check-{conclusion}" and row.category == "fail" for row in result.checks
+    )
+
+
 def test_skipped_and_neutral_count_as_pass():
     gh = _make_gh(
         check_pages={
@@ -116,7 +149,10 @@ def test_skipped_and_neutral_count_as_pass():
 def test_check_runs_pagination():
     gh = _make_gh(
         check_pages={
-            1: [{"name": f"job-{i}", "status": "completed", "conclusion": "success"} for i in range(100)],
+            1: [
+                {"name": f"job-{i}", "status": "completed", "conclusion": "success"}
+                for i in range(100)
+            ],
             2: [{"name": "job-last", "status": "completed", "conclusion": "success"}],
         },
     )
@@ -245,7 +281,9 @@ def test_wait_timeout_pending():
 
 
 def test_pr_green_result_exit_codes():
-    green = PrGreenResult(pr_number=1, head_sha="x", checks=[UnifiedCheck("a", "pass", "", "check_run")])
+    green = PrGreenResult(
+        pr_number=1, head_sha="x", checks=[UnifiedCheck("a", "pass", "", "check_run")]
+    )
     assert green.exit_code == EXIT_GREEN
     fail = PrGreenResult(
         pr_number=1,

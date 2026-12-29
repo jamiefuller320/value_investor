@@ -11,14 +11,22 @@ import json
 import os
 import subprocess
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Protocol
+from typing import Any, Protocol
 
 # Check-run API (status + conclusion)
 _CHECK_RUN_PENDING = frozenset({"queued", "in_progress", "pending", "waiting"})
 _CHECK_RUN_PASS = frozenset({"success", "skipped", "neutral"})
 _CHECK_RUN_FAIL = frozenset(
-    {"failure", "cancelled", "timed_out", "action_required", "stale"}
+    {
+        "failure",
+        "cancelled",
+        "timed_out",
+        "action_required",
+        "stale",
+        "startup_failure",
+    }
 )
 
 # Legacy commit status API (state)
@@ -94,9 +102,7 @@ class PrGreenResult:
     def detail_lines(self) -> list[str]:
         lines: list[str] = []
         if self.head_moved and self.initial_head_sha and self.initial_head_sha != self.head_sha:
-            lines.append(
-                f"head moved during wait: {self.initial_head_sha} -> {self.head_sha}"
-            )
+            lines.append(f"head moved during wait: {self.initial_head_sha} -> {self.head_sha}")
         if not self.checks:
             lines.append("no check runs or status contexts on head commit yet")
         for row in self.failing_checks + self.pending_checks:
@@ -316,7 +322,6 @@ def evaluate_pr_green(
     initial_head = fetch_pr_head_sha(pr_number, repo=resolved_repo, gh_api=caller)
     head_sha = initial_head
     head_moved = False
-    timed_out = False
 
     while True:
         checks = fetch_checks_for_sha(head_sha, repo=resolved_repo, gh_api=caller)
@@ -334,7 +339,6 @@ def evaluate_pr_green(
             return result
 
         if monotonic_fn() >= deadline:
-            timed_out = True
             result.timed_out = True
             return result
 

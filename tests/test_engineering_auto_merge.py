@@ -12,8 +12,8 @@ from value_investor.engineering_auto_merge import (
     evaluate_auto_merge,
     pr_checks_successful,
 )
-from value_investor.pr_green import PrGreenResult, UnifiedCheck
 from value_investor.engineering_tasks import BLOCKED_PATHS, EngineeringTask
+from value_investor.pr_green import PrGreenResult, UnifiedCheck
 
 
 def _write_task(tmp_path, task: EngineeringTask, **extra: object) -> None:
