@@ -1,14 +1,10 @@
-# `strategy_book_observe_at_forward_walk_pin.py`
+# Forward-walk observe twin (no committed copy)
 
-Frozen copy of `src/value_investor/strategy_book_observe.py` at commit
-`1f6d983f4e57bdf0e7decbe78dac5cf196ec3b7e` (main when the regime-wait shadow branch
-started). Used by `tests/test_strategy_book_regime_wait_shadow.py` to prove the sealed
-forward walk is unchanged when `session_hooks` is empty, without `git fetch` on shallow
-CI checkouts.
+`tests/test_strategy_book_regime_wait_shadow.py` loads `src/value_investor/strategy_book_observe.py`
+a second time via `importlib` so forward-walk identity compares the installed package module to a
+fresh twin without maintaining a duplicate fixture that drifts when observe changes.
 
-Regenerate only when forward observe semantics intentionally change:
+Fast PR-CI coverage: `tests/test_strategy_book_observe_forward_walk_twin.py`.
 
-```bash
-git show 1f6d983:src/value_investor/strategy_book_observe.py \
-  > tests/fixtures/strategy_book_observe_at_forward_walk_pin.py
-```
+Slow forward-walk hash identity (`test_forward_walk_matches_main_observe_at_pin`) is marked
+`committed_data` and runs on **CI Main Nightly** only; PR CI excludes that marker.

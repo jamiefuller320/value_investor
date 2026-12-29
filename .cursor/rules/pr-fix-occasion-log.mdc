@@ -8,5 +8,11 @@ ftse-project-traffic record-fix --pr <N> --kind ci_check|merge_conflict \
   --reason "<short failure reason>" [--failed-checks "…"] [--notes "…"]
 ```
 
+If you (or a prior report) claimed a PR was green but `ftse-project-traffic pr-green`
+later shows failure or a newer head, record `--reason misreported_green` when fixing.
+
+Never claim green without `ftse-project-traffic pr-green --wait` exit `0` and the
+quoted verdict line — see `AGENTS.md` § PR CI green.
+
 Traffic-controller comments append automatically. Review with
 `ftse-project-traffic common-issues`. See `docs/ops/project-traffic.md`.

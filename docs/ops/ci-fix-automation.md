@@ -53,7 +53,7 @@ A task is eligible when **all** of:
 - `auto_merge: true` on the task JSON
 - Status is `pr_open`
 - Branch matches `cursor/eng-YYYYMMDD-NN-1de3`
-- PR checks are green (`gh pr checks`)
+- PR checks are green (`ftse-project-traffic pr-green --pr <N>` exit `0` on current head)
 - Changed files ⊆ `allowed_paths` and ∩ `blocked_paths` = ∅ (`ftse-engineering check-pr-paths`)
 
 `engineering-auto-merge.yml` listens for **CI success** on engineering branches and

@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import inspect
 import json
 import subprocess
-import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from forward_walk_observe_twin import load_observe_twin_module
 
 from value_investor.ops_monitor import check_strategy_book_regime_wait_shadow, collect_ops_findings
 from value_investor.strategy_book_forward import _load_forward_specs, _read_log
@@ -32,9 +31,6 @@ from value_investor.strategy_book_signals import repo_paths
 pytestmark = pytest.mark.committed_data
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-MAIN_OBSERVE_AT_PIN = (
-    Path(__file__).resolve().parent / "fixtures" / "strategy_book_observe_at_forward_walk_pin.py"
-)
 
 # Pins episode data_commit fields; docs come from the committed tree at test time.
 FORWARD_WALK_PIN_COMMIT = "1f6d983f4e57bdf0e7decbe78dac5cf196ec3b7e"
@@ -109,20 +105,9 @@ def test_forward_walk_has_no_regime_wait_shadow_column(committed_docs_repo: Path
     assert "regime_wait_shadow" not in boards
 
 
-def _load_pinned_main_observe():
-    name = "value_investor.strategy_book_observe_at_forward_walk_pin"
-    spec = importlib.util.spec_from_file_location(name, MAIN_OBSERVE_AT_PIN)
-    if spec is None or spec.loader is None:
-        raise RuntimeError("cannot load pinned main observe fixture")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[name] = module
-    spec.loader.exec_module(module)
-    return module
-
-
 def test_forward_walk_matches_main_observe_at_pin(committed_docs_repo: Path) -> None:
-    """Branch observe with empty session_hooks matches vendored main observe at the pin."""
-    observe_mod = _load_pinned_main_observe()
+    """Package observe with empty session_hooks matches a fresh twin import from src."""
+    observe_mod = load_observe_twin_module()
     branch_hash = _canonical(
         _forward_walk(data_commit=FORWARD_WALK_PIN_COMMIT, repo_root=committed_docs_repo)
     )

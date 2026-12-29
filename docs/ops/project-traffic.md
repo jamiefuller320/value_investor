@@ -70,6 +70,9 @@ ftse-project-traffic run --dry-run --open-prs-json /tmp/open_prs.json
 # Digest only from committed artifacts
 ftse-project-traffic digest --write
 
+# Authoritative PR CI verdict on the current head SHA (all check runs + statuses)
+ftse-project-traffic pr-green --pr 123 --wait
+
 # Record a human-requested PR check / merge fix (agents must do this when asked)
 ftse-project-traffic record-fix --pr 123 --kind ci_check \
   --reason "pytest: test_foo failed" --failed-checks "CI / test" --notes "chat request"
@@ -77,6 +80,23 @@ ftse-project-traffic record-fix --pr 123 --kind ci_check \
 # Summarize recurring failure reasons
 ftse-project-traffic common-issues
 ```
+
+### `pr-green`
+
+Single source of truth for whether a PR's CI is green. Agents must run this (with
+`--wait` before claiming ready) and quote the one-line verdict; see `AGENTS.md`.
+
+- Reads the PR head SHA from GitHub, lists every **check run** and legacy **status
+  context** on that commit (`gh api`, paginated across workflows).
+- `--wait` polls until nothing is queued or in progress (default timeout 30 minutes).
+  If the head moves during the wait, evaluation continues on the new SHA.
+- Also waits for the **CI** workflow run on the head, a settle window (default 60s wall
+  clock since the head landed — earliest workflow `created_at` on the SHA, else commit
+  date), and every required PR job name (`validate`, `engineering-path-guard`, `test (0)`–`(3)`) to
+  register on the commit before declaring GREEN. Only **CI** workflow activity blocks green;
+  unrelated workflows on the same SHA are ignored.
+- Prints `GREEN <sha> n/n` or `NOT GREEN <sha>`, then failing/pending rows with URLs.
+- Exit `0` green, `1` failed, `2` pending/timeout. Skipped and neutral conclusions count as pass.
 
 ## Artifacts
 

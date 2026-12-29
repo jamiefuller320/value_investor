@@ -24,6 +24,7 @@ from value_investor.hunter_auto_merge import (
     is_parked_source_hunter_task,
     validate_hunter_diff_scope,
 )
+from value_investor.pr_green import evaluate_pr_green
 
 GITHUB_API_VERSION = "2022-11-28"
 _RETRYABLE_HTTP_CODES = frozenset({429, 500, 502, 503, 504})
@@ -158,55 +159,22 @@ def find_open_pr_for_branch(branch: str, *, repo: str | None = None) -> dict[str
     return rows[0] if rows else None
 
 
-# gh pr checks --json buckets (gh >= ~2.80): pass | fail | pending | skipping | cancel.
-# Older runners asked for a removed "conclusion" field and always skipped auto-merge.
-_PASS_CHECK_BUCKETS = frozenset({"pass", "skipping"})
-_PENDING_CHECK_BUCKETS = frozenset({"pending"})
-_FAIL_CHECK_BUCKETS = frozenset({"fail", "cancel"})
-_PENDING_CHECK_STATES = frozenset(
-    {"PENDING", "IN_PROGRESS", "QUEUED", "REQUESTED", "WAITING", "EXPECTED"}
-)
-_PASS_CHECK_STATES = frozenset({"SUCCESS", "SKIPPED", "NEUTRAL"})
-
-
 def pr_checks_successful(pr_number: int, *, repo: str | None = None) -> tuple[bool, str]:
     repo = repo or _github_repo()
     if not repo:
         return False, "GITHUB_REPOSITORY not set"
-    # Fields must match `gh pr checks --json` (no "conclusion" on modern gh).
-    result = _run_gh(["pr", "checks", str(pr_number), "--json", "name,state,bucket"])
-    if result.returncode != 0:
-        return False, (result.stderr or result.stdout or "gh pr checks failed").strip()
-    checks = json.loads(result.stdout or "[]")
-    if not checks:
-        return False, "no PR checks reported yet"
-
-    pending: list[dict[str, Any]] = []
-    failed: list[dict[str, Any]] = []
-    for row in checks:
-        bucket = str(row.get("bucket") or "").strip().lower()
-        state = str(row.get("state") or "").strip().upper()
-        if bucket in _PENDING_CHECK_BUCKETS or (not bucket and state in _PENDING_CHECK_STATES):
-            pending.append(row)
-        elif bucket in _PASS_CHECK_BUCKETS or (not bucket and state in _PASS_CHECK_STATES):
-            continue
-        elif bucket in _FAIL_CHECK_BUCKETS or bucket:
-            # Known fail/cancel, or any unrecognized bucket → do not auto-merge.
-            failed.append(row)
-        elif state in _PASS_CHECK_STATES:
-            continue
-        elif state in _PENDING_CHECK_STATES:
-            pending.append(row)
-        else:
-            failed.append(row)
-
-    if pending:
-        names = ", ".join(str(row.get("name") or "") for row in pending[:3])
-        return False, f"checks still pending: {names}"
-    if failed:
-        names = ", ".join(str(row.get("name") or "") for row in failed[:3])
-        return False, f"checks not green: {names}"
-    return True, "all checks green"
+    try:
+        verdict = evaluate_pr_green(pr_number, repo=repo, wait=False)
+    except RuntimeError as exc:
+        return False, str(exc)
+    line = verdict.verdict_line()
+    if verdict.is_green:
+        return True, line
+    if verdict.failing_checks:
+        return False, line
+    if verdict.pending_checks or not verdict.checks:
+        return False, line
+    return False, line
 
 
 def changed_files_for_pr(pr_number: int, *, repo: str | None = None) -> list[str]:
