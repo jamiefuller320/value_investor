@@ -114,11 +114,7 @@ def effective_catalogue_overlay_daily_cap(
     memo_usd = float(policy.get("estimated_memo_usd") or DEFAULT_MEMO_USD)
     cap = base
     boost_active = False
-    if (
-        int(catalogue_backlog) >= threshold
-        and higher_tiers_clear(higher_tiers)
-        and boost > base
-    ):
+    if int(catalogue_backlog) >= threshold and higher_tiers_clear(higher_tiers) and boost > base:
         cap = boost
         boost_active = True
     weekly_ceiling = float(policy.get("weekly_llm_cap_usd") or DEFAULT_WEEKLY_LLM_CAP_USD)

@@ -67,7 +67,9 @@ def load_refresh_policy(path: Path = DEFAULT_REFRESH_POLICY) -> dict[str, int]:
         "charts_per_day_backlog_boost": _cap(
             "charts_per_day_backlog_boost", DEFAULT_CHARTS_BACKLOG_BOOST
         ),
-        "charts_backlog_boost_min": _cap("charts_backlog_boost_min", DEFAULT_CHARTS_BACKLOG_BOOST_MIN),
+        "charts_backlog_boost_min": _cap(
+            "charts_backlog_boost_min", DEFAULT_CHARTS_BACKLOG_BOOST_MIN
+        ),
     }
 
 
@@ -81,7 +83,9 @@ def effective_catalogue_charts_per_day(
     loaded = policy or load_refresh_policy()
     base = max(0, int(loaded["charts_per_day"]))
     boost = max(base, int(loaded.get("charts_per_day_backlog_boost") or base))
-    threshold = max(0, int(loaded.get("charts_backlog_boost_min") or DEFAULT_CHARTS_BACKLOG_BOOST_MIN))
+    threshold = max(
+        0, int(loaded.get("charts_backlog_boost_min") or DEFAULT_CHARTS_BACKLOG_BOOST_MIN)
+    )
     if p1_waiting:
         return 0, {
             "base_cap": base,

@@ -1602,6 +1602,8 @@ def test_run_one_handoff_redoes_open_fillable_done_rows(tmp_path: Path) -> None:
         },
     }
     state = {
+        "schema_version": 1,
+        "cursor_epoch": CURSOR_EPOCH,
         "handoffs": [
             {
                 "t212_ticker": "GAP_US_EQ",
@@ -1610,7 +1612,7 @@ def test_run_one_handoff_redoes_open_fillable_done_rows(tmp_path: Path) -> None:
                 "status": "done",
                 "ingest": {"filings_summary": gap_summary},
             }
-        ]
+        ],
     }
     save_state(state, tmp_path)
     picked, depth = select_next_catalogue_handoff_ingest(state, library_root=tmp_path)
@@ -1633,6 +1635,8 @@ def test_run_one_handoff_skips_set_aside_and_no_improve_parked(tmp_path: Path) -
     from value_investor.catalogue_explorer import save_state, select_next_catalogue_handoff_ingest
 
     state = {
+        "schema_version": 1,
+        "cursor_epoch": CURSOR_EPOCH,
         "handoffs": [
             {
                 "t212_ticker": "PARK_US_EQ",

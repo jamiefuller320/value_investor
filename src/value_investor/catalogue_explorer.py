@@ -2071,7 +2071,12 @@ def run_one_handoff(
         idle = {key: value for key, value in row.items() if key != "_unchanged"}
         return {"action": "idle", "reason": "already_finished", **idle}
     save_state(fresh, root)
-    out = {"action": "ran", "improved": body_improved, "deepen": deepen, "deepen_queue": queue_depth}
+    out = {
+        "action": "ran",
+        "improved": body_improved,
+        "deepen": deepen,
+        "deepen_queue": queue_depth,
+    }
     out.update(row)
     return out
 
