@@ -16,10 +16,23 @@ from value_investor.workflow_dispatch_coalesce import (
 
 
 def _parse_inputs_json(raw: str) -> dict[str, Any]:
+    """Parse a JSON object from workflow_dispatch inputs_json.
+
+    Bash ``${VAR:-{}}`` appends a stray ``}`` when ``VAR`` is set (``}}}`` tail).
+    Accept the first decoded object when trailing junk remains (``raw_decode``).
+    """
     text = (raw or "").strip() or "{}"
-    data = json.loads(text)
+    decoder = json.JSONDecoder()
+    try:
+        data, end = decoder.raw_decode(text)
+    except json.JSONDecodeError:
+        data = json.loads(text)
+        end = len(text)
     if not isinstance(data, dict):
         raise ValueError("inputs_json must be a JSON object")
+    trailing = text[end:].strip()
+    if trailing and trailing not in {"}", "}}"}:
+        raise ValueError(f"inputs_json has unexpected trailing data: {trailing!r}")
     return data
 
 
