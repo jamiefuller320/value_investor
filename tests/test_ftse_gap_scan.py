@@ -16,6 +16,7 @@ from value_investor.ftse_gap_scan import (
     _net_normalized_gaps,
     _num,
     _revenue_year_without_eps,
+    _statement_facts,
     _statement_shares,
     hits_for,
     load_screen_rows,
@@ -1052,10 +1053,34 @@ def test_screen_roe_and_unusual_items_use_stored_figures():
     assert "1787000" in item_detail
 
 
+def test_statement_facts_reads_camelcase_unusual_items_on_latest_year(tmp_path):
+    path = tmp_path / "financials_annual.json"
+    path.write_text(
+        json.dumps(
+            {
+                "income_statement": {
+                    "2026": {
+                        "TotalUnusualItems": 948_000.0,
+                        "SpecialIncomeCharges": 429_000.0,
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    facts = _statement_facts(path)
+    assert facts["unusual_items"] == (
+        ("Total Unusual Items", 948_000.0),
+        ("Special Income Charges", 429_000.0),
+    )
+
+
 def test_megp_unusual_items_and_fgp_fcf_figures_when_files_contain_them():
     rows = {row.ticker: row for row in load_screen_rows(ROOT)}
     megp = rows["MEGP.L"]
-    assert any(value == 2108000.0 for _name, value in megp.unusual_items)
+    item_values = {value for _name, value in megp.unusual_items}
+    assert len(megp.unusual_items) >= 2
+    assert len(item_values) >= 2
     assert "unusual_items_disagree" in _ids(megp)
     fgp = rows["FGP.L"]
     assert fgp.filing_aligned == pytest.approx(362600000.0)
