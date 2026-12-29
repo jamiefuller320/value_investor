@@ -2423,7 +2423,9 @@ def install_gap_fill_tsx_asia_filing_bodies_refresh_hook() -> None:
         sources_dir = Path(kwargs["sources_dir"])
         company_name = str(kwargs.get("company_name") or "")
         filings_dir = sources_dir / "filings"
-        refresh_key = "tsx_exchange_body_refresh" if bucket == "tsx" else "asia_exchange_body_refresh"
+        refresh_key = (
+            "tsx_exchange_body_refresh" if bucket == "tsx" else "asia_exchange_body_refresh"
+        )
 
         exchange_refresh: dict[str, Any] | None = None
         try:
