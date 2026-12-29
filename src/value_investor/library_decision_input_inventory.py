@@ -294,9 +294,9 @@ def resolve_library_research_dir(
 ) -> Path:
     """Research folder for a library name, including shared tickers in other markets.
 
-    When ``as_of`` is set, prefers a sibling shard whose memo and filing bodies are
-  usable on that date. A local ``sources/``-only stub must not block a richer peer
-  (observe-only join; does not copy or symlink files).
+      When ``as_of`` is set, prefers a sibling shard whose memo and filing bodies are
+    usable on that date. A local ``sources/``-only stub must not block a richer peer
+    (observe-only join; does not copy or symlink files).
     """
     token = str(ticker or "").strip().upper()
     primary = Path(library_root) / "markets" / market_id / "screen" / "research" / token
@@ -311,7 +311,9 @@ def resolve_library_research_dir(
 
     best_folder = primary
     best_rank = (
-        _folder_research_rank(primary.parent, token, as_of=as_of) if primary.is_dir() else (-1, -1, -1)
+        _folder_research_rank(primary.parent, token, as_of=as_of)
+        if primary.is_dir()
+        else (-1, -1, -1)
     )
     for root in library_research_dirs(library_root, market_id):
         folder = root / token

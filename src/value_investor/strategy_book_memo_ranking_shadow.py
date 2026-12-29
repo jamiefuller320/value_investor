@@ -47,6 +47,7 @@ from value_investor.research.verdict import (
     coerce_research_verdict,
     compute_adjusted_signal,
 )
+from value_investor.sector_headwind_gate import FTSE_MARKET
 from value_investor.storage import read_json, write_json
 from value_investor.strategy_book_forward import latest_forward_slot
 from value_investor.strategy_book_memo_job import (
@@ -65,7 +66,6 @@ from value_investor.strategy_book_rules import (
     session_close,
 )
 from value_investor.strategy_book_score_lab import spearman
-from value_investor.sector_headwind_gate import FTSE_MARKET
 from value_investor.strategy_book_signals import (
     RepoPaths,
     history_dir_for,

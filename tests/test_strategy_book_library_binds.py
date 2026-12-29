@@ -37,7 +37,14 @@ def _write_signals(screen: Path, rows: list[dict[str, str]]) -> None:
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(
             handle,
-            fieldnames=["ticker", "name", "signal", "free_cashflow", "adjusted_signal", "research_verdict"],
+            fieldnames=[
+                "ticker",
+                "name",
+                "signal",
+                "free_cashflow",
+                "adjusted_signal",
+                "research_verdict",
+            ],
         )
         writer.writeheader()
         writer.writerows(rows)
@@ -64,7 +71,9 @@ def _write_index(research: Path, ticker: str, *, fetched_at: str) -> None:
     )
 
 
-def _write_research(research: Path, ticker: str, *, updated_at: str, verdict: str = "accumulate") -> None:
+def _write_research(
+    research: Path, ticker: str, *, updated_at: str, verdict: str = "accumulate"
+) -> None:
     folder = research / ticker
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "research.json").write_text(
@@ -100,7 +109,7 @@ def _write_financials(research: Path, ticker: str, *, fetched_at: str) -> None:
 def _fixture_cross_listed(tmp_path: Path) -> tuple[Path, dict[str, str]]:
     data = tmp_path / "data"
     _write_status(data, ["nasdaq100", "sp500", "cac40", "euro_stoxx50"])
-  # GM: nasdaq stub, sp500 home
+    # GM: nasdaq stub, sp500 home
     nasdaq = _screen(data, "nasdaq100")
     sp500 = _screen(data, "sp500")
     _write_summary(nasdaq, "2026-11-04T12:00:00+00:00")
@@ -114,7 +123,13 @@ def _fixture_cross_listed(tmp_path: Path) -> tuple[Path, dict[str, str]]:
                 "free_cashflow": "90",
                 "adjusted_signal": "buy",
             },
-            {"ticker": "CPRT", "name": "CPRT", "signal": "buy", "free_cashflow": "80", "adjusted_signal": "buy"},
+            {
+                "ticker": "CPRT",
+                "name": "CPRT",
+                "signal": "buy",
+                "free_cashflow": "80",
+                "adjusted_signal": "buy",
+            },
         ],
     )
     peer = sp500 / "research"
