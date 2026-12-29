@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T08:23:19.564139+00:00",
+  "generated_at": "2026-12-29T08:38:49.294609+00:00",
   "title": "Human tasks checklist",
   "summary": "Manual gates for the learning loop, knob calibration, and promotion decisions. Automated weekday runs are listed for context — verify, do not duplicate. Cadence map: docs/ops/ops-review-cadence.md.",
   "runbook_path": "docs/ops/human-tasks-checklist.md",
@@ -8,10 +8,10 @@
   "checklist_updated_at": "2026-12-22",
   "counts": {
     "new_info": 5,
-    "unacked": 13,
+    "unacked": 12,
     "acked": 33,
     "automated": 22,
-    "human": 51,
+    "human": 50,
     "dormant": 8
   },
   "dormant_task_ids": [
@@ -39,16 +39,18 @@
       "approval_gate": false,
       "approval_label": null,
       "analysis": {
-        "headline": "1 attention-parked eng tasks",
-        "updated_at": "2026-12-28T08:23:05.173587+00:00",
-        "fingerprint": "86965dff2220d6f7",
+        "headline": "3 attention-parked eng tasks",
+        "updated_at": "2026-12-29T08:38:36.450299+00:00",
+        "fingerprint": "48c84d74ba3f6450",
         "bullets": [
-          "Parked tasks: 3 (attention ~1)",
-          "Queue-clearing pause active: False — evaluated 2026-12-28T08:06:14.378507+00:00",
+          "Parked tasks: 5 (attention ~3)",
+          "Queue-clearing pause active: False — evaluated 2026-12-29T08:16:36.099781+00:00",
           "Traffic pause active: False",
           "eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
           "eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable",
-          "eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable"
+          "eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable",
+          "eng-20261228-10: Data self-heal 7bc43bf2cfd601c8: ingest-loop.yml",
+          "eng-20261228-12: Data self-heal b36fb2c1d63af0ac: t212-catalogue-refresh.yml"
         ],
         "source_keys": [
           "engineering_tasks"
@@ -83,21 +85,21 @@
       "approval_label": "Approve promotion",
       "analysis": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-28T08:22:11.071464+00:00",
-        "fingerprint": "fccd32e598fc285f",
+        "updated_at": "2026-12-29T08:34:41.432330+00:00",
+        "fingerprint": "8d2a5f99ec12af2c",
         "bullets": [
           "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
-          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6762, 0.2593] · excess at 3% stress -0.1915",
+          "Primary verdict: indistinguishable_from_noise · 90% interval [-0.6653, 0.2354] · excess at 3% stress -0.1915",
           "vs control buy_tier_matched30_fair: difference 0.0265 (common window, not significance)",
           "AI gate binds: False (N189 while it never binds)",
           "twin ai_judgment_matched30_fair: difference -0.0158 over 10 days",
-          "twin buy_tier_matched30_fair: difference -0.0524 over 33 days",
+          "twin buy_tier_matched30_fair: difference -0.0524 over 34 days",
           "Policy changes: significance_gate_v1 (2026-10-06), evidentiary_demotion_ai_judgment_fair_v1 (2026-10-15), stop_ai_judgment_fair_3name_v1 (2026-10-31)",
           "Fork watch (shard epoch-0 · 22 admitted) — nest under this read",
           "euro_depth: phase=3 ai=False knob=False holdings=33",
-          "smi: phase=0 ai=False knob=False holdings=5",
           "aex: phase=0 ai=False knob=False holdings=9",
-          "aim: phase=0 ai=False knob=False holdings=17"
+          "aim: phase=0 ai=False knob=False holdings=17",
+          "atx: phase=0 ai=False knob=False holdings=4"
         ],
         "source_keys": [
           "assessment_scoreboard",
@@ -130,13 +132,13 @@
       "approval_label": null,
       "analysis": {
         "headline": "Horizon scan + monthly ops hygiene",
-        "updated_at": "2026-12-28T00:06:25.399904+00:00",
-        "fingerprint": "ed6f23c2dbb960c5",
+        "updated_at": "2026-12-29T00:37:03.060802+00:00",
+        "fingerprint": "9aae04b4473d8bf5",
         "bullets": [
           "Open fragments: —",
           "Suggested promotes: —",
           "Monthly ops hygiene: triage deferred ideas via ftse-defer; review PR fix common issues; calibrate token_usage_weekly_warning_raw_usd when measuring mode ends.",
-          "PR fix occasions logged: 501",
+          "PR fix occasions logged: 500",
           "Top PR fix reason: validate failed (count 12)"
         ],
         "source_keys": [
@@ -171,7 +173,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Ingest deviations · 3 open",
-        "updated_at": "2026-12-27T17:44:11.391770+00:00",
+        "updated_at": "2026-12-28T08:02:31.724549+00:00",
         "fingerprint": "b5d51361b433b28b",
         "bullets": [
           "Open deviations: 3",
@@ -249,7 +251,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-28T08:06:58.052101+00:00",
+        "updated_at": "2026-12-29T08:17:19.599792+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -292,7 +294,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-28T08:06:58.044964+00:00",
+        "updated_at": "2026-12-29T08:17:19.594740+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -335,7 +337,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Lifecycle queue · 49 active",
-        "updated_at": "2026-12-28T08:06:57.863806+00:00",
+        "updated_at": "2026-12-29T08:17:19.425724+00:00",
         "fingerprint": "b6853ce3cb7050cf",
         "bullets": [
           "Active uncommented cards: 49",
@@ -380,37 +382,6 @@
         "headline": "See runbook for analysis inputs",
         "updated_at": null,
         "fingerprint": "4c00cc22dcbdd251",
-        "bullets": [],
-        "source_keys": []
-      },
-      "ack": {
-        "acked": false,
-        "stale": false,
-        "acked_at": null,
-        "decision": null,
-        "finding_fingerprint": null
-      },
-      "sort_bucket": "unacked",
-      "auto_ackable": false,
-      "ack_sufficient": false
-    },
-    {
-      "id": "adhoc-memo-shadow-comparison-blind-review",
-      "title": "Rate the shadow-pair memo comparison calibration sample",
-      "summary": "Second memo model comparison (L702, owner 2026-11-29): the same blind judge on 24 L703 shadow pairs, with thresholds declared up front (at least 20 complete, grok-4.6 preferred on at least 16 and composer-2.5 on at most 6, calibration sample of at least 6). When ops shows 'Shadow-pair memo model comparison ready for owner calibration', read docs/data/memo_model_comparison_shadow/review.md. Rate each memo 1-5 on evidence, thesis break and verdict justified, plus a preferred memo (A, B or tie), in ratings.json copied from ratings_template.json. Do not open blind_key.json, results.json, judge_results.json, calibration.json, judgements/ or judge_status.json first. Commit ratings.json to main, then run gh workflow run memo-model-comparison.yml -f action=decide_shadow. A switch needs owner approval, an operational_switches row on the registration and its own memo-model PR; otherwise composer-2.5 stays.",
-      "automated": false,
-      "cadence": "ad_hoc",
-      "section_id": "ad_hoc",
-      "section_title": "Ad hoc (when triggered)",
-      "doc_path": "docs/ops/memo-model-comparison.md",
-      "doc_anchor": "second-comparison-l703-shadow-pairs-owner-2026-11-29",
-      "doc_url": "https://github.com/jamiefuller320/value_investor/blob/main/docs/ops/memo-model-comparison.md#second-comparison-l703-shadow-pairs-owner-2026-11-29",
-      "approval_gate": false,
-      "approval_label": null,
-      "analysis": {
-        "headline": "See runbook for analysis inputs",
-        "updated_at": null,
-        "fingerprint": "b85f687e2189d0fe",
         "bullets": [],
         "source_keys": []
       },
@@ -688,11 +659,11 @@
       "approval_label": null,
       "analysis": {
         "headline": "Experiment assessment · review ok (0 blocking)",
-        "updated_at": "2026-12-27T13:27:46.615239+00:00",
-        "fingerprint": "b7a26f9bd0a7910e",
+        "updated_at": "2026-12-28T11:17:22.353807+00:00",
+        "fingerprint": "55220bf09bb7719d",
         "bullets": [
           "Sunday gate = read fail / continue / recommend. Recommend ≠ do-now spray; failed shadows close promote; acked overlays do not inflate urgency.",
-          "ack_sufficient=True reason=acked_and_capacity_only blocking=0 acked_recommend=1 capacity=60 fail_shadows=0 raw_recommend=61",
+          "ack_sufficient=True reason=acked_and_capacity_only blocking=0 acked_recommend=1 capacity=71 fail_shadows=0 raw_recommend=72",
           "acked: entry_dca_overlay at=2026-09-13",
           "capacity/eng|manual: ana-20260921-02 area=scoring",
           "capacity/eng|manual: ana-20260921-04 area=paper_churn",
@@ -709,7 +680,7 @@
           "ack_sufficient": true,
           "reason": "acked_and_capacity_only",
           "failed_shadows": [],
-          "recommend_raw_count": 61,
+          "recommend_raw_count": 72,
           "recommend_acked": [
             {
               "experiment_id": "entry_dca_overlay",
@@ -883,6 +854,38 @@
               "acked_at": null
             },
             {
+              "experiment_id": "ana-20261227-01",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "scoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261227-02",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "scoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261227-04",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ana-20261227-05",
+              "kind": "analysis_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
               "experiment_id": "plr-20261108-01",
               "kind": "paper_learning_task",
               "status": "recommend",
@@ -1051,6 +1054,30 @@
               "acked_at": null
             },
             {
+              "experiment_id": "plr-20261227-01",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "plr-20261227-02",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "plr-20261227-03",
+              "kind": "paper_learning_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
               "experiment_id": "ldr-20261108-02",
               "kind": "learning_director_task",
               "status": "recommend",
@@ -1201,20 +1228,52 @@
               "area": "monitoring",
               "human_acked": false,
               "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261227-01",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261227-02",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261227-03",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "paper_churn",
+              "human_acked": false,
+              "acked_at": null
+            },
+            {
+              "experiment_id": "ldr-20261227-04",
+              "kind": "learning_director_task",
+              "status": "recommend",
+              "area": "monitoring",
+              "human_acked": false,
+              "acked_at": null
             }
           ],
-          "human_ack_pending": 60,
-          "summary_recommend": 61,
+          "human_ack_pending": 71,
+          "summary_recommend": 72,
           "summary_fail": 0,
-          "total_experiments": 92
+          "total_experiments": 105
         }
       },
       "ack": {
         "acked": true,
         "stale": false,
-        "acked_at": "2026-12-21T21:56:08.673887+00:00",
+        "acked_at": "2026-12-29T06:45:38.052203+00:00",
         "decision": "ack_observe",
-        "finding_fingerprint": "b7a26f9bd0a7910e"
+        "finding_fingerprint": "55220bf09bb7719d"
       },
       "sort_bucket": "acked",
       "auto_ackable": true,
@@ -1933,7 +1992,7 @@
       "approval_label": null,
       "analysis": {
         "headline": "Entry DCA adoption · —",
-        "updated_at": "2026-12-27T13:27:46.614048+00:00",
+        "updated_at": "2026-12-28T11:17:22.351592+00:00",
         "fingerprint": "fb1236bc044750bb",
         "bullets": [
           "Adoption stage: —",

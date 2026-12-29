@@ -1,12 +1,22 @@
 {
-  "run_at": "2026-12-28T07:48:27.905528+00:00",
-  "overall": "warn",
+  "run_at": "2026-12-29T07:48:25.040772+00:00",
+  "overall": "fail",
   "findings": [
+    {
+      "severity": "warn",
+      "category": "ingest",
+      "title": "Ingest loop hit runtime cutoff",
+      "summary": "Last run deferred 47 ticker(s) after completing 15 (per_ticker_budget) — previous cutoff deferred 47; this run still deferred 47.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "ops_warning"
+    },
     {
       "severity": "info",
       "category": "budget",
       "title": "Agent token usage (measuring)",
-      "summary": "Week 2026-W53: raw $24.86, charged $0.0000, tokens 38343323 (in 1274499 / out 172696 / cache_read 36896128 / cache_write 0). Top jobs: engineering $24.86 (11 runs). Research memo raw median n/a / p90 n/a vs ledger estimate $0.40 (0 of 0 runs with cost). Estimated-USD ledger this week $13.20. Measuring mode (token_usage_weekly_warning_raw_usd is null).",
+      "summary": "Week 2026-W53: raw $127.67, charged $0.0000, tokens 148102105 (in 14363569 / out 1076520 / cache_read 132662016 / cache_write 0). Top jobs: research_memo $71.22 (376 runs), engineering $47.17 (19 runs), l703_memo_model_shadow $9.29 (12 runs). Research memo raw median $0.17 / p90 $0.36 vs ledger estimate $0.40 (376 of 376 runs with cost). Estimated-USD ledger this week $64.32. Measuring mode (token_usage_weekly_warning_raw_usd is null).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -25,42 +35,35 @@
     {
       "severity": "warn",
       "category": "ingest",
-      "title": "New buy-tier not yet usable",
-      "summary": "1 recent buy-tier flip(s) still missing index / key bodies / first memo after ≥24h (path incomplete) across smi: smi/CFR.SW (no_key_bodies, 32.11h since flip). Blocking: no_key_bodies=1.",
-      "auto_fixable": false,
-      "fixed": false,
-      "action_taken": null,
-      "lane": "ops_warning"
-    },
-    {
-      "severity": "warn",
-      "category": "ingest",
       "title": "FTSE decision-input utilization gap",
       "summary": "Steady-state P1 decision-input gap on holdings ∪ buy-tier: `memo_recent` missing on 8/71 names (e.g. BAG.L, BTRW.L, BWY.L, FGP.L, IAG.L, LRE.L, OSB.L, SHAW.L). Observe-only — do not rememo this holdings ∪ buy-tier gap or ingest from this alert. The strategy-book signed exception (parts 1–3, the other three F9-B binds, memo missing or older than 21 days; review indexes 63, 126, 189) is a separate job. See docs/data/decision_input_inventory.json.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Library decision-input binds (observe)",
-      "summary": "Graduated library buy-tier names: 373; all four binds true: 165. Gaps: key_filing_bodies=6, fcf_basis_bound=6, overlay_bound=10, memo_recent=203. Largest gap: memo_recent. Observe-only — do not rememo, ingest, or open an engineering task from this finding. See docs/data/library_decision_input_inventory.json.",
+      "summary": "Graduated library buy-tier names: 373; all four binds true: 169. Gaps: key_filing_bodies=4, fcf_basis_bound=2, overlay_bound=9, memo_recent=203. Largest gap: memo_recent. Observe-only — do not rememo, ingest, or open an engineering task from this finding. See docs/data/library_decision_input_inventory.json.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Catalogue decision-input binds (observe)",
-      "summary": "Catalogue buy-tier names not set aside: 2825; all four binds true: 0. Gaps: key_filing_bodies=1100, fcf_basis_bound=386, overlay_bound=2825, memo_recent=2825. Largest gap: overlay_bound. Separate from the library inventory and from the strategy book. Observe-only — do not rememo, ingest, or open an engineering task from this finding. See docs/data/catalogue_decision_input_inventory.json.",
+      "summary": "Catalogue buy-tier names not set aside: 2827; all four binds true: 0. Gaps: key_filing_bodies=1101, fcf_basis_bound=385, overlay_bound=2827, memo_recent=2827. Largest gap: overlay_bound. Separate from the library inventory and from the strategy book. Observe-only — do not rememo, ingest, or open an engineering task from this finding. See docs/data/catalogue_decision_input_inventory.json.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -106,31 +109,34 @@
       "severity": "info",
       "category": "ingest",
       "title": "Catalogue explorer",
-      "summary": "Screened 10291 catalogue names, one at a time. Last ABVX_US_EQ (US) took 2.909s, screen 0.98s, signal avoid, outcome saved. Seconds per screen 13.405 over 10291. Signals: avoid 2250, buy 2753, hold 2108, insufficient_data 3128, strong_buy 52. Buys handed off 3175, ingested 3175. Skips 1883. Screened per venue: US 6257, DE 1656, LSE 1062, CA 480, PA 340, MC 126, SW 118, BE 81, AT 74, AS 70, PT 13, BB 13, other 1. Home listings resolved 943 (isin 844, lei 99, library_sibling 0, manual 0). Unresolved 1052. Waiting 106. Catalogue filing: buy-tier key-body parity 1855/3175, open fillable 276, awaiting home listing 694, set aside 350, no_body_after_n_passes 107, no_filing_source_de_domestic 111, no_filing_source_lse 3, no_filing_source_us_otc 129. Rolling re-screen today 0/500 (remaining 500), entered tier 0, left tier 0. Buy-tier screen age: 964/2825 fresher than 14d (34.1%), oldest active buy-tier screen 35.0d.",
+      "summary": "Screened 10301 catalogue names, one at a time. Last ABCL_US_EQ (US) took 2.567s, screen 1.107s, signal avoid, outcome saved. Seconds per screen 13.393 over 10301. Signals: avoid 2255, buy 2755, hold 2108, insufficient_data 3131, strong_buy 52. Buys handed off 3177, ingested 3177. Skips 1883. Screened per venue: US 6261, DE 1658, LSE 1064, CA 481, PA 340, MC 126, SW 119, BE 81, AT 74, AS 70, PT 13, BB 13, other 1. Home listings resolved 945 (isin 846, lei 99, library_sibling 0, manual 0). Unresolved 1053. Waiting 106. Catalogue filing: buy-tier key-body parity 1857/3177, open fillable 276, awaiting home listing 694, set aside 350, no_body_after_n_passes 107, no_filing_source_de_domestic 111, no_filing_source_lse 3, no_filing_source_us_otc 129. Rolling re-screen today 0/500 (remaining 500), entered tier 0, left tier 0. Buy-tier screen age: 966/2827 fresher than 14d (34.2%), oldest active buy-tier screen 36.0d.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "ingest",
       "title": "Ingest post-run review",
-      "summary": "Reviewed catalogue_walker: last ABVX_US_EQ outcome saved; deepen_slot_1: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-27T17:44:42.405057+00:00; deepen_slot_2: smi last run 2026-12-27T17:42:31.745830+00:00, improved 0, stalled False; shared seated rotation last moved on from omxs30 at 2026-12-27T17:44:42.405057+00:00; ftse_ingest_loop: ftse last run 2026-12-27T13:05:52.151124+00:00, improved 0, stalled False; seated_maintenance: smi last run 2026-12-27T17:42:31.745830+00:00, improved 0, stalled False. Shared head euro_depth: euro_depth last run 2026-11-29T14:29:18.702680+00:00, improved 0, stalled False. Seated walk 20 books, last moved on from omxs30. No safe heal pending. Authorisation items: 0. Does not widen rememo; start a new market sprint; build the generic buy-tier pipeline (N280); rememo thin memos that have no new filing bodies; rememo off-buy-tier zero-filing names (N138); open a second clearance backlog; re-run so-what, compile-cap drain, or idle backstop.",
+      "summary": "Reviewed catalogue_walker: last ABCL_US_EQ outcome saved; deepen_slot_1: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-29T02:04:39.984647+00:00; deepen_slot_2: no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-29T02:04:39.984647+00:00; ftse_ingest_loop: ftse last run 2026-12-28T21:45:46.827459+00:00, improved 0, stalled False, runtime cutoff left with the next slot; seated_maintenance: smi last run 2026-12-28T08:00:18.470500+00:00, improved 1, stalled False. Shared head euro_depth: euro_depth last run 2026-11-29T14:29:18.702680+00:00, improved 0, stalled False. Seated walk 21 books, last moved on from omxs30. No safe heal pending. Authorisation items: 0. Authorised already-rememoed admitted names: tsx60:OTEX.TO, asx200:A2M.AX, asx200:BWP.AX, euro_depth:ANDR.VI, aex:PRX.AS, ftse_smallcap:TRI.L, euro_stoxx50:TTE.PA, aim:CAM.L, aim:CRW.L, aim:KETL.L, ibex35:ACS.MC, aex:AKZA.AS, aex:ASM.AS, hang_seng:6690.HK, atx:OMV.VI, atx:STR.VI. Does not widen rememo; start a new market sprint; build the generic buy-tier pipeline (N280); rememo thin memos that have no new filing bodies; rememo off-buy-tier zero-filing names (N138); open a second clearance backlog; re-run so-what, compile-cap drain, or idle backstop.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "warn",
       "category": "paper",
       "title": "Longer holds beat live exit buffer in replay",
-      "summary": "Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.6% over 33 passes (48 vs 118 trades; realised median hold 12.1d). Observe-only: candidate for a cold-start hold-buffer twin, not a knob edit. See docs/ops/hold-period-counterfactual.md.",
+      "summary": "Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.6% over 34 passes (48 vs 118 trades; realised median hold 12.1d). Observe-only: candidate for a cold-start hold-buffer twin, not a knob edit. See docs/ops/hold-period-counterfactual.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -140,7 +146,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -150,7 +157,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -180,7 +188,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -190,7 +199,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -200,7 +210,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -210,33 +221,25 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
-      "severity": "warn",
+      "severity": "info",
       "category": "research",
       "title": "Vendor per-share rows on latest fiscal year (observe)",
-      "summary": "Of 1029 research financials files, the latest fiscal year has vendor EPS/share rows on 931, carried-forward rows only on 42 (0001.HK, A17U.SI, AD.AS, ADBE, AEM.TO, ASY.L, BAG.L, BKNG +34 more), filled from XBRL filings only on 5, and arrived newly reported without them on 1 (OIZ.IR). Older gaps (latest year without rows before this check, earlier years with them): 48; never had them: 2. Carried-forward annual rows (any field): 1871 on 165 files (income_statement 1654, balance_sheet 130, cash_flow 87; oldest fetched year 457); top labels: income_statement:EBITDA 567, income_statement:Basic EPS 195, income_statement:Diluted EPS 194, income_statement:Basic Average Shares 194, income_statement:Diluted Average Shares 194, income_statement:Total Revenue 182, balance_sheet:Working Capital 7, income_statement:Selling And Marketing Expense 6. Bulk drops (>60% of a year's rows at once, likely vendor outage): 0. Years where the vendor returned new labels while others went missing (possible rename, old label kept): 372 (0027.HK income_statement FY2024, 0027.HK income_statement FY2025, 0316.HK income_statement FY2022, 0316.HK income_statement FY2023, 0316.HK income_statement FY2024 +367 more). Ingest keeps prior values per fiscal year for every annual row the vendor drops (carried_forward); a newly reported year is filled from ESEF/UKSEF filings where tagged (docs/ops/xbrl-annual-eps.md). Observe-only: no ingest or rememo from this finding. See docs/ops/vendor-row-carry-forward.md.",
+      "summary": "Of 1043 research financials files, the latest fiscal year has vendor EPS/share rows on 923, carried-forward rows only on 29 (0001.HK, A17U.SI, ASY.L, BAG.L, C6L.SI, CDA.AX, DG.PA, DNLM.L +21 more), filled from XBRL filings only on 5, and arrived newly reported without them on 0. Older gaps (latest year without rows before this check, earlier years with them): 84; never had them: 2. Carried-forward annual rows (any field): 1835 on 164 files (income_statement 1629, balance_sheet 120, cash_flow 86; oldest fetched year 437); top labels: income_statement:EBITDA 564, income_statement:Basic EPS 191, income_statement:Diluted EPS 190, income_statement:Basic Average Shares 190, income_statement:Diluted Average Shares 190, income_statement:Total Revenue 179, income_statement:Selling And Marketing Expense 6, balance_sheet:Working Capital 6. Bulk drops (>60% of a year's rows at once, likely vendor outage): 0. Years where the vendor returned new labels while others went missing (possible rename, old label kept): 371 (0027.HK income_statement FY2024, 0027.HK income_statement FY2025, 0316.HK income_statement FY2022, 0316.HK income_statement FY2023, 0316.HK income_statement FY2024 +366 more). Ingest keeps prior values per fiscal year for every annual row the vendor drops (carried_forward); a newly reported year is filled from ESEF/UKSEF filings where tagged (docs/ops/xbrl-annual-eps.md). Observe-only: no ingest or rememo from this finding. See docs/ops/vendor-row-carry-forward.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "warn",
       "category": "research",
       "title": "Gate fields missing on newly reported fiscal year (holdings / buy tier)",
-      "summary": "2 of 414 holding / buy-tier names have a newly reported latest fiscal year missing a field the gates read (present the year before) from vendor, carry-forward and XBRL: MAB.L FY2026 (holding: capex, free_cash_flow, net_income, operating_cash_flow, operating_income), OIZ.IR FY2026 (library_buy_tier: average_shares, eps). The operating-decline gate, fair value and scoring read the field as missing (fail closed). Check the filing and the next refetch; no rememo or ingest from this finding. See docs/ops/vendor-row-carry-forward.md.",
-      "auto_fixable": false,
-      "fixed": false,
-      "action_taken": null,
-      "lane": "strategy_finding"
-    },
-    {
-      "severity": "info",
-      "category": "research",
-      "title": "Annual EPS sources on holdings and buy tier (observe)",
-      "summary": "161 FTSE + ESEF-market holdings / buy-tier names. Latest fiscal year EPS from vendor 137, vendor carry-forward 19, XBRL tagged 2, XBRL derived 0, results text 2, missing 1. Rows filled from XBRL: 8 on 5 names; carried forward: 790 on 84 names. Observe-only; see docs/ops/xbrl-annual-eps.md.",
+      "summary": "17 of 414 holding / buy-tier names have a newly reported latest fiscal year missing a field the gates read (present the year before) from vendor, carry-forward and XBRL: CAM.L FY2026 (holding: average_shares, capex, free_cash_flow, net_income, operating_cash_flow, shares_outstanding), AEP.L FY2026 (holding: average_shares, capex, free_cash_flow, net_income, operating_cash_flow, shares_outstanding), BGEO.L FY2026 (holding: capex, free_cash_flow, operating_cash_flow), BREE.L FY2026 (holding: average_shares, capex, free_cash_flow, net_income, operating_cash_flow, shares_outstanding), ITV.L FY2026 (holding: average_shares, capex, free_cash_flow, net_income, operating_cash_flow, shares_outstanding), JSG.L FY2026 (holding: average_shares, capex, free_cash_flow, net_income, operating_cash_flow, shares_outstanding), MAB.L FY2026 (holding: capex, free_cash_flow, net_income, operating_cash_flow, operating_income), MEGP.L FY2026 (holding: average_shares, capex, free_cash_flow, net_income, operating_cash_flow, shares_outstanding), MGNS.L FY2026 (holding: average_shares, capex, free_cash_flow, net_income, operating_cash_flow, shares_outstanding), TW.L FY2026 (holding: average_shares, capex, free_cash_flow, net_income, operating_cash_flow, shares_outstanding) and 7 more. The operating-decline gate, fair value and scoring read the field as missing (fail closed). Check the filing and the next refetch; no rememo or ingest from this finding. See docs/ops/vendor-row-carry-forward.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -245,8 +248,39 @@
     {
       "severity": "warn",
       "category": "research",
+      "title": "Annual income gaps for operating-decline (P1)",
+      "summary": "P1 decline_verdict gaps: 1/5 have evaluable annual revenue YoY after supplemental merge. Still blocked: ALK.AX (revenue_stale_or_incomplete), CYL.AX (revenue_stale_or_incomplete), PMV.AX (revenue_stale_or_incomplete), WGX.AX (revenue_stale_or_incomplete).",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "ops_warning"
+    },
+    {
+      "severity": "warn",
+      "category": "research",
+      "title": "Library sector earnings_growth gaps (P1)",
+      "summary": "P1 sector_verdict gaps: 1/13 have earnings_growth on latest_signals when applicable. Still missing: aim:KETL.L:no_earnings_growth, aim:RWS.L:no_earnings_growth, atx:EVN.VI:no_earnings_growth, dax:VOW3.DE:no_earnings_growth, euro_stoxx50:SAN.PA:no_earnings_growth, ftse_mib:FCT.MI:no_earnings_growth.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "ops_warning"
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Annual EPS sources on holdings and buy tier (observe)",
+      "summary": "161 FTSE + ESEF-market holdings / buy-tier names. Latest fiscal year EPS from vendor 135, vendor carry-forward 17, XBRL tagged 2, XBRL derived 0, results text 2, missing 5. Rows filled from XBRL: 8 on 5 names; carried forward: 754 on 83 names. Observe-only; see docs/ops/xbrl-annual-eps.md.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "strategy_finding",
+      "observe_only": true
+    },
+    {
+      "severity": "warn",
+      "category": "research",
       "title": "Annual EPS missing on latest fiscal year (holdings / buy tier)",
-      "summary": "1 holding / buy-tier name(s) have no EPS on their latest fiscal year from vendor, carry-forward, XBRL or results text: OIZ.IR FY2026 (library_buy_tier, xbrl lei_unresolved) — reported basic EPS not validated in stored filing text; XBRL LEI unresolved. Operating-decline gate and fair value read EPS as missing (fail closed). The scheduled XBRL pass (ingest loop / library maintenance) retries daily; no rememo or ingest from this finding. See docs/ops/xbrl-annual-eps.md.",
+      "summary": "5 holding / buy-tier name(s) have no EPS on their latest fiscal year from vendor, carry-forward, XBRL or results text: DHL.DE FY2026 (holding) — reported basic EPS not on file, AD.AS FY2026 (library_buy_tier) — reported basic EPS not on file, ORA.PA FY2026 (library_buy_tier) — reported basic EPS not on file, PST.MI FY2026 (library_buy_tier) — reported basic EPS not on file, AENA.MC FY2026 (library_buy_tier) — reported basic EPS not on file. Operating-decline gate and fair value read EPS as missing (fail closed). The scheduled XBRL pass (ingest loop / library maintenance) retries daily; no rememo or ingest from this finding. See docs/ops/xbrl-annual-eps.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -256,7 +290,7 @@
       "severity": "warn",
       "category": "ingest",
       "title": "Source hosts blocking cloud fetches",
-      "summary": "No holding or buy-tier name is affected. 5 host(s) refuse cloud fetches host-wide: ar.jardines.com: HTTP 403 for 1 days (8 probe(s) in a row); tickers: none on the allowlist | docs.londonstockexchange.com: HTTP 403 for 1 days (8 probe(s) in a row); tickers: none on the allowlist | s202.q4cdn.com/886546970: HTTP 403 for 27 days (77 probe(s) in a row); tickers: none on the allowlist | simplywall.st: HTTP 403 for 2 days (17 probe(s) in a row); tickers: none on the allowlist | www.emarketstorage.it: HTTP 403 for 2 days (18 probe(s) in a row); tickers: none on the allowlist. Ingest skips them without retries and live tests skip with the registry reason; the daily probe clears an entry when the host answers 200. See docs/ops/source-host-health.md.",
+      "summary": "No holding or buy-tier name is affected. 5 host(s) refuse cloud fetches host-wide: ar.jardines.com: HTTP 403 for 2 days (12 probe(s) in a row); tickers: none on the allowlist | docs.londonstockexchange.com: HTTP 403 for 2 days (12 probe(s) in a row); tickers: none on the allowlist | s202.q4cdn.com/886546970: HTTP 403 for 28 days (81 probe(s) in a row); tickers: none on the allowlist | simplywall.st: HTTP 403 for 3 days (21 probe(s) in a row); tickers: none on the allowlist | www.emarketstorage.it: HTTP 403 for 3 days (22 probe(s) in a row); tickers: none on the allowlist. Ingest skips them without retries and live tests skip with the registry reason; the daily probe clears an entry when the host answers 200. See docs/ops/source-host-health.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -276,21 +310,23 @@
       "severity": "info",
       "category": "research",
       "title": "Operating-decline gate refreshed (observe)",
-      "summary": "as_of 2026-12-28: 804 names — clear 556, declining 210, insufficient_data 38; FTSE buy-tier covered 70/70, fund/trust 0 (insufficient_data by rule; 8 across all names), flagged declining 13; interim EPS on 193 names, interim revenue on 203 names, FTSE buy-tier interim revenue 36/70, interim EPS 40/70, latest revenue FY 2026:186, 2025:585: ABDN.L (revenue_two_year_decline); BKG.L (interim_revenue_decline, eps_decline_interim); BT-A.L (revenue_two_year_decline); CKN.L (operating_margin_drop, eps_decline_annual); CNA.L (revenue_two_year_decline, operating_margin_drop, eps_decline_annual, fcf_sharp_fall) (+8 more). Observe-only — influences_live false; no book, knob or signal writes.",
+      "summary": "as_of 2026-12-29: 818 names — clear 337, declining 435, insufficient_data 46; FTSE buy-tier covered 70/70, fund/trust 0 (insufficient_data by rule; 21 across all names), flagged declining 20; interim EPS on 193 names, interim revenue on 203 names, FTSE buy-tier interim revenue 36/70, interim EPS 40/70, latest revenue FY 2026:519, 2025:266: ABDN.L (revenue_two_year_decline); ATYM.L (revenue_decline, eps_decline_annual); BARC.L (revenue_decline, eps_decline_annual); BGEO.L (revenue_decline, eps_decline_annual); BKG.L (interim_revenue_decline, eps_decline_interim) (+15 more). Observe-only — influences_live false; no book, knob or signal writes.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Sector headwind gate refreshed (observe)",
-      "summary": "22 markets, 210 sectors: sound=80, headwind=20, insufficient_data=110; headwind sectors=Energy, Real Estate, aex:Basic Materials, aex:Technology, aim:Consumer Cyclical, aim:Financial Services, aim:Industrials, asx200:Energy, bel20:Basic Materials, cac40:Consumer Cyclical, dax:Basic Materials, euro_stoxx50:Technology, ftse_smallcap:Financial Services, hang_seng:Communication Services, and 6 more library sectors; buy-tier names in headwind sectors=59. Observe-only; influences_live=false; no book or knob edits.",
+      "summary": "22 markets, 210 sectors: sound=59, headwind=50, insufficient_data=101; headwind sectors=Energy, Real Estate, aex:Basic Materials, aex:Technology, aim:Basic Materials, aim:Consumer Cyclical, aim:Financial Services, aim:Technology, asx200:Energy, bel20:Basic Materials, bel20:Financial Services, cac40:Consumer Cyclical, dax:Basic Materials, dax:Consumer Cyclical, and 36 more library sectors; buy-tier names in headwind sectors=215. Observe-only; influences_live=false; no book or knob edits.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "warn",
@@ -306,21 +342,23 @@
       "severity": "warn",
       "category": "research",
       "title": "Sector headwind gate coverage gap",
-      "summary": "Buy-tier sectors lack enough point-in-time gate data: Agriculture/Commodities. Library markets whose buy-tier sectors are mostly insufficient_data: aex (5/7), atx (3/4), cac40 (5/8), euro_stoxx50 (4/7), ftse_mib (3/5), ftse_smallcap (3/5), iseq20 (4/4), omxs30 (5/6), psi20 (2/2). Fail closed; observe-only; no automated ingest, book, signal, or knob action.",
+      "summary": "Buy-tier sectors lack enough point-in-time gate data: Agriculture/Commodities. Library markets whose buy-tier sectors are mostly insufficient_data: aex (5/7), atx (3/4), cac40 (5/8), euro_stoxx50 (4/7), ftse_mib (3/5), iseq20 (4/4), omxs30 (5/6). Fail closed; observe-only; no automated ingest, book, signal, or knob action.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Sector headwind gate fallback reliance (observe)",
-      "summary": "Buy-tier names by sector basis: own_market sound=343 headwind=45 insufficient_data=11; regional sound=28 headwind=14 insufficient_data=2. Buy-tier names by earnings fallback: used sound=300 headwind=57 insufficient_data=7; not_used sound=71 headwind=2 insufficient_data=6. Signal-risk labels for the strategy book; observe-only; influences_live=false; no rememo, ingest, or fetch.",
+      "summary": "Buy-tier names by sector basis: own_market sound=207 headwind=188 insufficient_data=4; regional sound=16 headwind=27 insufficient_data=1. Buy-tier names by earnings fallback: used sound=154 headwind=211 insufficient_data=2; not_used sound=69 headwind=4 insufficient_data=3. Signal-risk labels for the strategy book; observe-only; influences_live=false; no rememo, ingest, or fetch.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -336,11 +374,12 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo spend this week",
-      "summary": "2026-W52: 10 memos requested ($4.00 at $0.40), 0 budget skips, 5 memo needed. Since switch-on 2026-11-10: 308 memos ($123.20). weekly_ops cap $640.00, remaining $640.00. Spend-vs-use review due 2026-12-08. 2026-W52 use: 0 used (0 fill, 0 memo_blocked), 10 unused (1 memo_not_ready, 9 nothing). Since switch-on: 11 used, 297 unused. Used is a memo that fed a fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Observe-only; no rememo, ingest, or fill change from this finding.",
+      "summary": "2026-W53: 1 memos requested ($0.40 at $0.40), 0 budget skips, 0 memo needed. Since switch-on 2026-11-10: 516 memos ($206.40). weekly_ops cap $640.00, remaining $598.48. Spend-vs-use review due 2026-12-08. 2026-W53 use: 0 used (0 fill, 0 memo_blocked), 1 unused (0 memo_not_ready, 1 nothing). Since switch-on: 11 used, 712 unused. Used is a memo that fed a fill or memo_blocked. Unused is memo_not_ready (finished after the close) or nothing (the signal never reached a decision). Observe-only; no rememo, ingest, or fill change from this finding.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -350,17 +389,19 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
-      "title": "Shadow-pair memo model comparison ready for owner calibration",
-      "summary": "0/6 calibration names rated; ready 4 days. Read docs/data/memo_model_comparison_shadow/review.md, copy ratings_template.json to ratings.json and fill it (human task adhoc-memo-model-comparison-blind-review). Observe-only.",
+      "title": "Shadow-pair memo model comparison decided on objective data",
+      "summary": "Outcome keep (composer-2.5 vs grok-4.6); governed objective_data; failed checks: objective_pair_preference, claim_accuracy_not_worse, unsupported_not_worse. Objective 24 pairs: claims checked 729 vs 928; mean accuracy 0.9442 vs 0.9406; unsupported 54 vs 78; gate coverage 19 vs 23; pair wins {'incumbent': 10, 'challenger': 14, 'tie': 0}. Observe-only.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -370,13 +411,14 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Strategy book observe refreshed",
-      "summary": "Signals 378, entries that would open 106. Blocked: already_open_skip 242, cooldown_skip 2, f9 8, gate 166, late_signal 11, memo_not_ready 17. First tickers: FOUR.L, MEGP.L, CRM, FIS, NWSA, 2628.HK, NVDA, BS6.SI.",
+      "summary": "Signals 376, entries that would open 105. Blocked: already_open_skip 242, cooldown_skip 2, f9 1, gate 165, late_signal 11, memo_not_ready 16. First tickers: FOUR.L, MEGP.L, CRM, FIS, NWSA, 2628.HK, NVDA, BS6.SI.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -385,88 +427,40 @@
     {
       "severity": "warn",
       "category": "research",
-      "title": "Strategy book closes stale",
-      "summary": "smi: 5 of 5 buy-tier names are more than one session behind. First tickers: AMRZ.SW, ALC.SW, NOVN.SW, LOGN.SW, PGHN.SW. Ops-monitor dispatches a prices-only close refresh. No rememo or ingest.",
-      "auto_fixable": true,
-      "fixed": true,
-      "action_taken": "dispatched strategy-book-forward.yml recovery run",
-      "lane": "ops_warning"
-    },
-    {
-      "severity": "warn",
-      "category": "research",
-      "title": "Strategy book closes stale",
-      "summary": "atx: 4 of 5 buy-tier names are more than one session behind. First tickers: OMV.VI, STR.VI, ANDR.VI, VOE.VI. Ops-monitor dispatches a prices-only close refresh. No rememo or ingest.",
-      "auto_fixable": true,
-      "fixed": true,
-      "action_taken": "dispatched strategy-book-forward.yml recovery run",
-      "lane": "ops_warning"
-    },
-    {
-      "severity": "warn",
-      "category": "research",
-      "title": "Strategy book closes stale",
-      "summary": "dax: 4 of 7 buy-tier names are more than one session behind. First tickers: DHL.DE, FME.DE, HEI.DE, VOW3.DE. Ops-monitor dispatches a prices-only close refresh. No rememo or ingest.",
-      "auto_fixable": true,
-      "fixed": true,
-      "action_taken": "dispatched strategy-book-forward.yml recovery run",
-      "lane": "ops_warning"
-    },
-    {
-      "severity": "warn",
-      "category": "research",
-      "title": "Strategy book closes stale",
-      "summary": "euro_stoxx50: 3 of 11 buy-tier names are more than one session behind. First tickers: ENI.MI, DHL.DE, DTE.DE. Ops-monitor dispatches a prices-only close refresh. No rememo or ingest.",
-      "auto_fixable": true,
-      "fixed": true,
-      "action_taken": "dispatched strategy-book-forward.yml recovery run",
-      "lane": "ops_warning"
-    },
-    {
-      "severity": "warn",
-      "category": "research",
-      "title": "Strategy book closes stale",
-      "summary": "ftse_mib: 4 of 6 buy-tier names are more than one session behind. First tickers: MONC.MI, ENI.MI, BZU.MI, IG.MI. Ops-monitor dispatches a prices-only close refresh. No rememo or ingest.",
-      "auto_fixable": true,
-      "fixed": true,
-      "action_taken": "dispatched strategy-book-forward.yml recovery run",
-      "lane": "ops_warning"
-    },
-    {
-      "severity": "warn",
-      "category": "research",
-      "title": "Strategy book closes stale",
-      "summary": "omxs30: 11 of 11 buy-tier names are more than one session behind. First tickers: SKF-B.ST, SKA-B.ST, VOLV-B.ST, TEL2-B.ST, ESSITY-B.ST, ERIC-B.ST, NIBE-B.ST, BOL.ST. Ops-monitor dispatches a prices-only close refresh. No rememo or ingest.",
-      "auto_fixable": true,
-      "fixed": true,
-      "action_taken": "dispatched strategy-book-forward.yml recovery run",
+      "title": "Strategy book pending-fill memo pass",
+      "summary": "Forward status has no pending_fill_memo_pass summary. The after-walk memo pass may not have run or its result was not written with the status file.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
       "lane": "ops_warning"
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Data pillar complete names",
-      "summary": "403 of 446 in-scope names complete (90%); +14 newly complete, -5 dropped since 2026-12-27. 7-day: 47 newly complete, net 40, 6.71/day over 7 measured day(s). Top gaps: sector_verdict=13, decline_verdict=10, research_overlay=10. Memo delivery (28d): 11 not ready vs 36 primary fills. Differentiation: sector_earnings_fallback=366, sector_regional_basis=45, decline_annual_only=226. Accuracy: screen FCF disagrees with filings on 184 of 367. Ingest schedule (7d): 340 runs, 200.1 runner hours, 34 lost, 98 scheduled starts over 60 min late, 4.3 runner hours per newly complete name. Cold store: last run budget_reached at stage 4, 18 apply runs seen in 28d, packs retained: yes, S3 ok (396 indexes restored, 9 files uploaded), buy-tier entry miss rate 26%. Improvement task(s): eng-20261221-10 on memo_delivery (round 1); eng-20261228-01 on fcf_basis (round 1). Catalogue buy-tier, separate from the book: 0 of 2825 complete (0%); 0 newly complete. Gaps: price_chart=2825, research_overlay=2825, screen_row=2024. Observe-only; the improvement loop queues engineering in the apply pass. See docs/data/complete_names.json.",
+      "summary": "419 of 446 in-scope names complete (94%); +16 newly complete, -0 dropped since 2026-12-28. 7-day: 31 newly complete, net 26, 4.43/day over 7 measured day(s). Top gaps: research_overlay=9, decline_verdict=5, sector_verdict=5. Memo delivery (28d): 10 not ready vs 34 primary fills. Differentiation: sector_earnings_fallback=369, sector_regional_basis=45, decline_annual_only=226. Accuracy: screen FCF disagrees with filings on 187 of 371. Ingest schedule (7d): 308 runs, 196.0 runner hours, 20 lost, 102 scheduled starts over 60 min late, 6.3 runner hours per newly complete name. Cold store: last run budget_reached at stage 4, 19 apply runs seen in 28d, packs retained: yes, S3 ok (399 indexes restored, 6 files uploaded), buy-tier entry miss rate 26%. Improvement task(s): eng-20261229-02 on memo_delivery (round 2). Catalogue buy-tier, separate from the book: 0 of 2827 complete (0%); 0 newly complete. Gaps: price_chart=2827, research_overlay=2827, screen_row=2024. Observe-only; the improvement loop queues engineering in the apply pass. See docs/data/complete_names.json.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
-      "severity": "info",
+      "severity": "warn",
       "category": "research",
       "title": "Data pillar runner hours per complete name",
-      "summary": "7d in-scope ingest runner hours 194.5 (200.1 total incl. archive). Fresh first-time completes: 46; 4.2 h per fresh. Repairs (regressed gap closed): 1; n/a (need >=5 repairs in 7d) h per repair. By workflow: euro-ingest-loop.yml=2.4h, ingest-loop.yml=42.4h, library-ingest-maintenance.yml=31.0h, library-ingest-sprint-2.yml=6.4h, library-ingest-sprint.yml=112.3h, universe-filing-archive-pack.yml=5.6h. Observe-only. See docs/ops/complete-names-scoreboard.md#runner-hours-per-complete-name.",
+      "summary": "7d in-scope ingest runner hours 190.5 (196.0 total incl. archive). Fresh first-time completes: 14; 13.6 h per fresh. Repairs (regressed gap closed): 17; 11.2 h per repair. By workflow: euro-ingest-loop.yml=2.4h, ingest-loop.yml=39.0h, library-ingest-maintenance.yml=33.1h, library-ingest-sprint-2.yml=6.1h, library-ingest-sprint.yml=109.9h, universe-filing-archive-pack.yml=5.5h. Observe-only. See docs/ops/complete-names-scoreboard.md#runner-hours-per-complete-name.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "ops_warning",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "data_pillar",
       "title": "Data pillar P1 complete-names ingest pins",
-      "summary": "P1 ingest / gap-closure pin order from the complete-names scoreboard (40 names, 0 open, 0 signal-day, head: nasdaq100:GM (filing_bodies+fcf_basis+research_overlay), asx200:IMD.AX (filing_bodies), hang_seng:1109.HK (filing_bodies), smi:CFR.SW (filing_bodies), tsx60:MRU.TO (filing_bodies)). Store: docs/data/complete_names_p1_ingest_pins.json. Pins filing/overlay/FCF binds first; library ingest and gap-closure merges prepend these tickers.",
+      "summary": "P1 ingest / gap-closure pin order from the complete-names scoreboard (25 names, 0 open, 0 signal-day, head: asx200:IMD.AX (filing_bodies), atx:EVN.VI (filing_bodies), hang_seng:1109.HK (filing_bodies), tsx60:MRU.TO (filing_bodies), atx:VOE.VI (research_overlay)). Store: docs/data/complete_names_p1_ingest_pins.json. Pins filing/overlay/FCF binds first; library ingest and gap-closure merges prepend these tickers.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -476,17 +470,18 @@
       "severity": "warn",
       "category": "research",
       "title": "Data pillar stalled name trace",
-      "summary": "Traced 3 name(s): psi20:COR.LS (P1 2, 18d, blockers=['sector_verdict']); smi:ALC.SW (P1 2, 18d, blockers=['research_overlay']); sp500:LEN (P1 2, 18d, blockers=['fcf_basis']). Loop hint targets: ['sector_verdict', 'research_overlay', 'fcf_basis']. Observe-only; no gate changes and no engineering from this trace. Store: docs/data/complete_names_stalled_trace.json.",
+      "summary": "Traced 3 name(s): euro_stoxx50:BAS.DE (P1 2, 19d, blockers=['research_overlay']); euro_stoxx50:SAN.PA (P1 2, 19d, blockers=['sector_verdict']); ftse350:AEP.L (P1 2, 19d, blockers=['sector_verdict']). Loop hint targets: ['research_overlay', 'sector_verdict']. Observe-only; no gate changes and no engineering from this trace. Store: docs/data/complete_names_stalled_trace.json.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Strategy book reviews queued",
-      "summary": "Strategy book reviews: closed=276 primary=35 companion=241 open_skipped=353 provenance_missing=0. Primary closes are the attention list. Comparison, control, shadow and bench closes are queued beside them. influences_live=false. Opinion model off. Evidence for the version review only. Post-sale notes: notes=35 grounded=35 fail_closed=0. One note per closed primary episode. A missing input has no learning point. influences_live=false.",
+      "summary": "Strategy book reviews: closed=282 primary=35 companion=247 open_skipped=354 provenance_missing=0. Primary closes are the attention list. Comparison, control, shadow and bench closes are queued beside them. influences_live=false. Opinion model off. Evidence for the version review only. Post-sale notes: notes=35 grounded=35 fail_closed=0. One note per closed primary episode. A missing input has no learning point. influences_live=false.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -516,17 +511,18 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book post-exit counterfactual refreshed",
-      "summary": "35 early primary closes, 35 still open, 0 frozen at session 63. generated_at 2026-12-28T08:19:11.529213+00:00. Observe-only; influences_live is false. The sealed exit is unchanged and no position is reopened.",
+      "summary": "35 early primary closes, 35 still open, 0 frozen at session 63. generated_at 2026-12-29T08:30:38.827729+00:00. Observe-only; influences_live is false. The sealed exit is unchanged and no position is reopened.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Strategy book demo period",
-      "summary": "Period 2 since 2026-12-02T18:00:00+00:00 (account_reset), opening cash about 10000.0 GBP (first read 9922.79 after 1 fill(s)). Period 1 (2026-11-11T10:36:29.850000+00:00 to 2026-12-02T18:00:00+00:00, account_reset): 65 fill(s), median slippage -1.07%, on-time entry fill rate 69.05%, last reconciliation match at 2026-12-02T17:53:37.365903+00:00. Archive docs/data/strategy_book_demo_periods/period_1.json. Paper tracking of the 58 position(s) held at the reset: 23 closed at the book's exit price, 35 open (35 marked); period P&L GBP +259.66 (includes marks). Entries stake GBP 100.0 at the signal-day FX rate. Stats above are per period and do not mix. See docs/ops/strategy-book-demo-mirror.md.",
+      "summary": "Period 2 since 2026-12-02T18:00:00+00:00 (account_reset), opening cash about 10000.0 GBP (first read 9922.79 after 1 fill(s)). Period 1 (2026-11-11T10:36:29.850000+00:00 to 2026-12-02T18:00:00+00:00, account_reset): 65 fill(s), median slippage -1.07%, on-time entry fill rate 69.05%, last reconciliation match at 2026-12-02T17:53:37.365903+00:00. Archive docs/data/strategy_book_demo_periods/period_1.json. Paper tracking of the 58 position(s) held at the reset: 23 closed at the book's exit price, 35 open (35 marked); period P&L GBP +255.43 (includes marks). Entries stake GBP 100.0 at the signal-day FX rate. Stats above are per period and do not mix. See docs/ops/strategy-book-demo-mirror.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -546,11 +542,12 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book FX rates refreshed",
-      "summary": "Observe-only USD closes: CHF 2026-10-01 to 2026-12-25 (63); SEK 2026-10-01 to 2026-12-26 (66); HKD 2026-10-01 to 2026-12-26 (66); SGD 2026-10-01 to 2026-12-26 (66). influences_live is false. The fair-cost formula is unchanged.",
+      "summary": "Observe-only USD closes: CHF 2026-10-01 to 2026-12-28 (64); SEK 2026-10-01 to 2026-12-28 (67); HKD 2026-10-01 to 2026-12-28 (67); SGD 2026-10-01 to 2026-12-28 (67). influences_live is false. The fair-cost formula is unchanged.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -566,11 +563,12 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book fair value",
-      "summary": "Primary episodes with a range 12 of 106, insufficient_data 94, primary median margin -0.586. All columns: 80 with a range, 549 insufficient_data. Scoring verdict insufficient_data. Observe-only; it does not change the book.",
+      "summary": "Primary episodes with a range 8 of 105, insufficient_data 97, primary median margin -1.277. All columns: 63 with a range, 573 insufficient_data. Scoring verdict insufficient_data. Observe-only; it does not change the book.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -590,7 +588,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -600,7 +599,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -610,7 +610,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -620,13 +621,14 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo-free shadow refreshed",
-      "summary": "Shadow episodes 122 (open 83, mature 0, pending fill 0). Markets: aex 1, aim 2, asx200 11, bel20 1, cac40 1, dax 2, ftse350 35, ftse_mib 1. Failed-bind labels: fcf_basis_bound 1, memo_recent 80, none 42. Early-outcome board ok (minimum 8). Report-only. It does not open book episodes.",
+      "summary": "Shadow episodes 120 (open 81, mature 0, pending fill 0). Markets: aex 1, aim 2, asx200 11, bel20 1, cac40 1, dax 2, ftse350 35, ftse_mib 1. Failed-bind labels: fcf_basis_bound 1, memo_recent 78, none 42. Early-outcome board ok (minimum 8). Report-only. It does not open book episodes.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -636,7 +638,7 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book regime-wait shadow refreshed",
-      "summary": "Regime-wait shadow: 515 episodes (primary mature 0, recovery mature 0, expired re-arms 0). Paired below-regime n=0; median wait−primary fair-cost n/a. Report-only; does not count toward bench promotion.",
+      "summary": "Regime-wait shadow: 511 episodes (primary mature 0, recovery mature 0, expired re-arms 0). Paired below-regime n=0; median wait−primary fair-cost n/a. Report-only; does not count toward bench promotion.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -646,17 +648,18 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo-ranking shadow refreshed",
-      "summary": "Candidates 301 (filled 83, skipped for a slot 23, gate-rejected 195, scored 0). Signal markets with no buy: atx, euro_stoxx50, ftse_smallcap, omxs30. Readout awaiting_closed_outcomes; counts_as_evidence False. Observe-only.",
+      "summary": "Candidates 301 (filled 82, skipped for a slot 23, gate-rejected 196, scored 123). Signal markets with no buy: atx, euro_stoxx50, ftse_smallcap, omxs30. Readout awaiting_closed_outcomes; counts_as_evidence False. Observe-only.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo-ranking cost",
-      "summary": "Full width is $0.4 a candidate a day, about $20.07 a weekday week, inside the $640 safety ceiling (practical cap lifted 2026-11-22 because Composer credit is spare; kept at review 2026-12-09). The weekday job requests missing or stale observe memos. influences_live stays false. This does not turn on live capital.",
+      "summary": "Full width is $0.4 a candidate a day, about $19.42 a weekday week, inside the $640 safety ceiling (practical cap lifted 2026-11-22 because Composer credit is spare; kept at review 2026-12-09). The weekday job requests missing or stale observe memos. influences_live stays false. This does not turn on live capital.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -666,17 +669,48 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo-ranking input gaps",
-      "summary": "P1 cite rank on strategy-book candidates, top overlay_bound. 1.overlay_bound unlocks 128, 2.memo_recent unlocks 0, 3.key_filing_bodies unlocks 0, 4.fcf_basis_bound unlocks 0. No ingest. Names outside this candidate set are not counted.",
+      "summary": "P1 cite rank on strategy-book candidates, top memo_recent. 1.memo_recent unlocks 71, 2.key_filing_bodies unlocks 52, 3.overlay_bound unlocks 0, 4.fcf_basis_bound unlocks 0, 5.memo_cited_sources unlocks 0. Scored 123/301; no_score reasons {'missing_evidence': 107, 'stale_inputs': 71}. No ingest. Names outside this candidate set are not counted.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
       "lane": "strategy_finding"
     },
     {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book memo-ranking readout (observe)",
+      "summary": "L694 memo-ranking readout status=awaiting_closed_outcomes; No promotion claim: pool 5/48 closed scored offered (half A 5/12, half B 0/12); scored candidates 123; rank-vs-fair-cost n=5 rho=0.289 (companion only). influences_live=false. Dashboard: Automation → Observe utilization · store docs/data/strategy_book_memo_ranking_shadow.json.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "strategy_finding",
+      "observe_only": true
+    },
+    {
       "severity": "warn",
       "category": "research",
-      "title": "Strategy book slot-ranking bench missing",
-      "summary": "docs/data/strategy_book_slot_ranking_bench.json is missing. The weekday forward workflow writes it after the book walk.",
+      "title": "Strategy book memo-ranking memo pass cut short",
+      "summary": "Observe memo pass ended as time_budget (Candidates due 133, selected 133, requested 60, backlog end 73. P1 still unmemoed: 72. Backlog grew since the last pass. Attention streak 2. The 90-minute time budget is the primary stop; per-run cap 120 is a safety ceiling only. No rememo or ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "ops_warning"
+    },
+    {
+      "severity": "warn",
+      "category": "research",
+      "title": "Memo cited sources not reproducible from git",
+      "summary": "118 cited source gap(s) across 231 memos (519 cites). By job: strategy_book_forward_pending_fill=118. Examples: SCT.L (missing_at_commit), SCT.L (missing_at_commit), ASY.L (missing_at_commit), ASY.L (missing_at_commit), NWS.AX (missing_at_commit), NWS.AX (missing_at_commit), CRM (hash_mismatch), CRM (hash_mismatch).",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "ops_warning"
+    },
+    {
+      "severity": "warn",
+      "category": "research",
+      "title": "Strategy book slot-ranking bench stale",
+      "summary": "Slot-ranking bench store is older than the 2026-12-28T21:30:00+00:00 slot (generated_at 2026-12-28T09:33:47.701100+00:00).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -686,17 +720,18 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo calls refreshed",
-      "summary": "candidates 301 with_call 8 coverage 0.026578073089700997 readout awaiting_data. Observe-only; influences_live is false.",
+      "summary": "candidates 300 with_call 7 coverage 0.023333333333333334 readout awaiting_data. Observe-only; influences_live is false.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Strategy book leading board refreshed",
-      "summary": "primary n=106 fair_cost@63 n=0 median=None matched@63 n=0 median=None Call63 spread@20=None launch_share=0.20754716981132076 demo_slippage_median_pct=-0.0027209714404836105 top_quintile_matched@63 n=0. Leading-only observe; not a promotion gate.",
+      "summary": "primary n=105 fair_cost@63 n=0 median=None matched@63 n=0 median=None Call63 spread@20=None launch_share=0.20952380952380953 demo_slippage_median_pct=-0.0027209714404836105 top_quintile_matched@63 n=0. Leading-only observe; not a promotion gate.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -706,31 +741,45 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book candidate counterfactual ledger refreshed",
-      "summary": "candidates 301 by_disposition {'gate_rejected': 195, 'filled': 89, 'skipped_no_slot': 17} matured@63 0 skipped_minus_filled@63 None gate_reject_median@63 None. Observe-only counterfactual ledger; influences_live is false.",
+      "summary": "candidates 300 by_disposition {'gate_rejected': 195, 'filled': 88, 'skipped_no_slot': 17} matured@63 0 skipped_minus_filled@63 None gate_reject_median@63 None. Observe-only counterfactual ledger; influences_live is false.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Strategy book cash-limited FTL sibling pair refreshed",
-      "summary": "signals 3 A taken 2 B taken 2 TWR A -0.00015436089576237322 B -0.00015436089576237322 ΔTWR 0 ΔCDR 0 idle A 0.010616951916256195 B 0.010616951916256195. Observe-only cash-limited FTL pair; influences_live false.",
+      "summary": "signals 2 A taken 2 B taken 2 TWR A 0.0 B 0.0 ΔTWR 0 ΔCDR 0 idle A 0.016737462401787934 B 0.016737462401787934. Observe-only cash-limited FTL pair; influences_live false.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
+    },
+    {
+      "severity": "info",
+      "category": "research",
+      "title": "Strategy book idle-cash tracker twin refreshed",
+      "summary": "episodes 0 cash TWR 0.0 tracker TWR -3.970231537642199e-06 ΔTWR -3.97e-06 ΔCDR n/a ΔM2Mdd -7.94044731255994e-06. Observe-only; influences_live false.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "Strategy book memo model shadow refreshed",
-      "summary": "Signals 280. composer-2.5 scored 0 hits 0 hit_rate n/a; grok-4.6 scored 0 hits 0 hit_rate n/a. Early marks with s10 83; 63-session outcomes 35. Decision inconclusive_keep (recorded). Live model composer-2.5 unchanged. Observe-only. It does not feed the book or rememo live names.",
+      "summary": "Signals 288. composer-2.5 scored 0 hits 0 hit_rate n/a; grok-4.6 scored 0 hits 0 hit_rate n/a. Early marks with s10 86; 63-session outcomes 35. Decision inconclusive_keep (recorded). Live model composer-2.5 unchanged. Observe-only. It does not feed the book or rememo live names.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -740,7 +789,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -756,11 +806,12 @@
       "severity": "info",
       "category": "research",
       "title": "N201 value-mom observe refreshed",
-      "summary": "strand-c-short-horizon-value-mom-v0: 251 completed episodes over 23 weeks; entries/week=10.913; smooth_ret_cohort_median=0.001258 (fair costs primary; fixed-stake %; independent of fund NAV); patient_hold_excess_report_only=-0.007577; stress_3pct_report_only=-0.045472; skipped_missing_entry_fields=135693. Observe-only — launch-queue waiter; no live writes (F8).",
+      "summary": "strand-c-short-horizon-value-mom-v0: 249 completed episodes over 23 weeks; entries/week=10.826; smooth_ret_cohort_median=0.001258 (fair costs primary; fixed-stake %; independent of fund NAV); patient_hold_excess_report_only=-0.010302; stress_3pct_report_only=-0.04494; skipped_missing_entry_fields=135781. Observe-only — launch-queue waiter; no live writes (F8).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -780,7 +831,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -790,7 +842,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
@@ -810,27 +863,41 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "N215 reentry observe (WARN+×R1) refreshed",
-      "summary": "n215-reentry-warn-r1-v0: thickened; N200 closed=150; WARN+ gated=42 (large=4 deep=5 posFC=19); large re-admit=4/4 never=0/4; full-gate reentered=21/40 never=19/40; posFC re-admit=13/18; loser_abandon=5/5; path_Δ_med=-0.09543635385334424; N206 holdout WARN+=64 large re-admit=4/5. salvages_sketch=True. Observe-only — no live writes (F8).",
+      "summary": "n215-reentry-warn-r1-v0: thickened; N200 closed=150; WARN+ gated=42 (large=4 deep=5 posFC=19); large re-admit=4/4 never=0/4; full-gate reentered=21/40 never=19/40; posFC re-admit=13/18; loser_abandon=5/5; path_Δ_med=-0.09543635385334424; N206 holdout WARN+=63 large re-admit=4/5. salvages_sketch=True. Observe-only — no live writes (F8).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "warn",
       "category": "paper",
       "title": "Two-lot retention beats full exit in replay",
-      "summary": "buy_tier_level: core_kept beats full exit by +1.2% over 60 passes (2026-09-07 to 2026-12-25; core value £923.59, rank exits 26 vs full exit). Observe-only. Do not edit buy_tier_level. See docs/ops/two-lot-replay.md.",
+      "summary": "buy_tier_level: core_kept beats full exit by +1.2% over 61 passes (2026-09-07 to 2026-12-28; core value £923.58, rank exits 26 vs full exit). Observe-only. Do not edit buy_tier_level. See docs/ops/two-lot-replay.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
+    },
+    {
+      "severity": "warn",
+      "category": "paper",
+      "title": "Tactical timing overlay beats replay baseline on two-lot sleeve",
+      "summary": "buy_tier_level: overlay dca_2x_weekly median fair-cost episode % beats replay baseline by +1.4% on 64 tactical episodes (baseline -0.0051, dca_2x_weekly 0.0088). Observe-only; core lot untouched. See docs/ops/two-lot-tactical-timing.md.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "warn",
@@ -840,7 +907,8 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "warn",
@@ -850,13 +918,14 @@
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
-      "lane": "strategy_finding"
+      "lane": "strategy_finding",
+      "observe_only": true
     },
     {
       "severity": "info",
       "category": "research",
       "title": "SEC fill-only twin would fill missing Yahoo cash-flow rows on US buy-tier",
-      "summary": "32 US buy-tier memo name(s) lack the Yahoo OCF or capex row for SEC's latest fiscal year (26 year not yet in Yahoo, 6 row missing); the sealed fill-only arm would change policy FCF/basis on 27: AAPL (year absent) Yahoo 98,767M → SEC 136,056M; ADI (year absent) Yahoo 4,279M → SEC 5,453M; AMAT (year absent) Yahoo 5,698M → SEC 6,196M; SBUX (year absent) Yahoo 2,442M → SEC 3,725M; ACN (year absent) Yahoo 10,874M → SEC 11,621M. Fill ledger vs later Yahoo rows: 3 agreed, 0 disagreed, 30 open. Sealed twin sec-fill-only-twin-v0 (influences_live=false); live scoring still reads Yahoo. See docs/ops/sec-companyfacts.md.",
+      "summary": "32 US buy-tier memo name(s) lack the Yahoo OCF or capex row for SEC's latest fiscal year (26 year not yet in Yahoo, 6 row missing); the sealed fill-only arm would change policy FCF/basis on 27: AAPL (year absent) Yahoo 98,767M → SEC 136,056M; ADI (year absent) Yahoo 4,279M → SEC 5,453M; AMAT (year absent) Yahoo 5,698M → SEC 6,196M; SBUX (year absent) Yahoo 2,442M → SEC 3,725M; ACN (year absent) Yahoo 10,874M → SEC 11,621M. Fill ledger vs later Yahoo rows: 4 agreed, 0 disagreed, 29 open. Sealed twin sec-fill-only-twin-v0 (influences_live=false); live scoring still reads Yahoo. See docs/ops/sec-companyfacts.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -866,7 +935,7 @@
       "severity": "info",
       "category": "research",
       "title": "Trading 212 catalogue fresh",
-      "summary": "Catalogue age 6.81 days (fetched 2026-12-21T12:51:06.004990+00:00; limit 14d). Weekly refresh via t212-catalogue-refresh.yml. See docs/ops/t212-catalogue-refresh.md.",
+      "summary": "Catalogue age 0.11 days (fetched 2026-12-29T05:52:19.533066+00:00; limit 14d). Weekly refresh via t212-catalogue-refresh.yml. See docs/ops/t212-catalogue-refresh.md.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -876,7 +945,7 @@
       "severity": "info",
       "category": "research",
       "title": "Chart highs and lows complete",
-      "summary": "1597 of 1606 charts (99%) store daily highs and lows. Channel columns (N254) use closes in place of missing highs/lows and label them hl_basis=closes. Charts gain highs/lows on their next rebuild (publish schema refresh or the strategy-book close refresh).",
+      "summary": "1600 of 1609 charts (99%) store daily highs and lows. Channel columns (N254) use closes in place of missing highs/lows and label them hl_basis=closes. Charts gain highs/lows on their next rebuild (publish schema refresh or the strategy-book close refresh).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -886,7 +955,7 @@
       "severity": "warn",
       "category": "workflows",
       "title": "GHA failure needs Daily-hub triage",
-      "summary": "5 distinct unmatched workflow/CI failure type(s) on 2026-12-28: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solutions (auto_fixable=False).",
+      "summary": "5 distinct unmatched workflow/CI failure type(s) on 2026-12-29: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solutions (auto_fixable=False).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -905,8 +974,18 @@
     {
       "severity": "warn",
       "category": "workflows",
-      "title": "cron-job.org import jobId map incomplete",
-      "summary": "16 import spec key(s) in pending_keys lack committed jobIds (analysis-review, ci-data-invariants, ci-main-nightly, engineering-queue, gha-secret-hygiene, ingest-loop-afternoon, ingest-loop-saturday-evening, ingest-loop-saturday-late (+8 more)). Push-triggered import-ingest-crons may call GET /jobs once when any selected key is pending. Harvest ids from GHA logs and clear pending_keys; see docs/ops/dashboard-bridge.md.",
+      "title": "cron-job.org quota",
+      "summary": "1 spec key(s) in pending_keys lack committed jobIds (ci-data-invariants). Import may call GET /jobs when a selected key is pending. See docs/ops/dashboard-bridge.md.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "ops_warning"
+    },
+    {
+      "severity": "warn",
+      "category": "workflows",
+      "title": "Scheduled run lost to push race",
+      "summary": "1 scheduled run(s) in the last 7 days failed on a commit/push step (19 scheduled failure(s) checked). Main commits per UTC day: 2026-12-23 1346, 2026-12-24 1470, 2026-12-25 1598, 2026-12-26 1332, 2026-12-27 705, 2026-12-28 810, 2026-12-29 368. Examples: CI committed data invariants #52336674630 (Committed data invariant tests).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -1024,9 +1103,19 @@
     },
     {
       "severity": "warn",
+      "category": "paper",
+      "title": "Core learning tracks did not act",
+      "summary": "Post-settle paper-auto left acted=false for ai_judgment_matched30_fair, buy_tier_matched30_fair, buy_tier_level.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "strategy_finding"
+    },
+    {
+      "severity": "warn",
       "category": "observe",
       "title": "Deferred idea triggers met",
-      "summary": "8 open deferred idea(s) have met their structured trigger: L569 (2026-12-26), L702 (2026-12-24), N278 (2026-12-24), L733 (2026-12-21), N289 (2026-12-24), L761 (2026-12-28), L763 (2026-12-28), N309 (2026-12-26). Pick up, retarget, or close each with ftse-defer (docs/ops/deferred-triggers.md).",
+      "summary": "1 open deferred idea(s) have met their structured trigger: L701 (2026-12-29). Pick up, retarget, or close each with ftse-defer (docs/ops/deferred-triggers.md).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -1045,9 +1134,29 @@
     {
       "severity": "warn",
       "category": "workflows",
-      "title": "Recent workflow failure: CI main nightly",
-      "summary": "1 unresolved run(s) since last success (failure; runs: 52248455087).",
+      "title": "Recent workflow failure: FTSE Engineering Queue",
+      "summary": "17 unresolved run(s) since last success (failure; runs: 52479887532, 52471234244, 52467064390).",
       "auto_fixable": false,
+      "fixed": true,
+      "action_taken": "Recovery run in flight (#47899803274); suppressed from alert",
+      "lane": "ops_warning"
+    },
+    {
+      "severity": "warn",
+      "category": "workflows",
+      "title": "Recent workflow failure: CI main nightly",
+      "summary": "1 unresolved run(s) since last success (failure; runs: 52473417930).",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "ops_warning"
+    },
+    {
+      "severity": "fail",
+      "category": "workflows",
+      "title": "Workflow overdue: CI main nightly",
+      "summary": "No successful run within 28h (last: 2026-12-26T14:20:39+00:00).",
+      "auto_fixable": true,
       "fixed": false,
       "action_taken": null,
       "lane": "ops_warning"
@@ -1055,18 +1164,38 @@
     {
       "severity": "warn",
       "category": "workflows",
-      "title": "Workflow overdue: Trading 212 catalogue refresh",
-      "summary": "No successful run started since the 2026-12-28 05:00 UTC slot (0 5 * * 1; last success: 2026-12-21T12:48:11+00:00). Check the cron-job.org primary trigger exists and the run was not cancelled. See docs/ops/ops-monitor.md#scheduled-workflow-watch.",
+      "title": "Recent workflow failure: CI committed data invariants",
+      "summary": "1 unresolved run(s) since last success (failure; runs: 52480029267).",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
       "lane": "ops_warning"
     },
     {
+      "severity": "fail",
+      "category": "workflows",
+      "title": "Workflow overdue: CI committed data invariants",
+      "summary": "No successful run within 28h (last: 2026-12-27T13:04:30+00:00).",
+      "auto_fixable": true,
+      "fixed": true,
+      "action_taken": "dispatched ci-data-invariants.yml recovery run",
+      "lane": "ops_warning"
+    },
+    {
+      "severity": "warn",
+      "category": "workflows",
+      "title": "Recent workflow failure: FTSE Ops Monitor",
+      "summary": "1 unresolved run(s) since last success (failure; runs: 52433587669).",
+      "auto_fixable": false,
+      "fixed": true,
+      "action_taken": "Recovery run in flight (#52475504921); suppressed from alert",
+      "lane": "ops_warning"
+    },
+    {
       "severity": "warn",
       "category": "engineering",
       "title": "Parked engineering tasks need manual review",
-      "summary": "1 parked task(s): eng-20261226-02",
+      "summary": "3 parked task(s): eng-20261228-12, eng-20261228-10, eng-20261226-02",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -1076,27 +1205,47 @@
       "severity": "info",
       "category": "research",
       "title": "Strategy book closes short of session",
-      "summary": "22 market(s) (ftse350, smi, aex, aim, atx, bel20, cac40, dax, euro_stoxx50, ftse_mib, ftse_smallcap, hang_seng, ibex35, iseq20, nasdaq100, omxs30, psi20, sp500, asx200, tsx60, sti, us_adr_asia): charts still end before session closes_through after refresh (~384 name(s) short across markets). The next forward slot retries. No rememo or ingest. Example: ftse350: 68 of 68 buy-tier charts end before 2026-12-25 after the fetch.",
+      "summary": "5 market(s) (ftse350, aim, ftse_smallcap, iseq20, tsx60): charts still end before session closes_through after refresh (~100 name(s) short across markets). The next forward slot retries. No rememo or ingest. Example: ftse350: 69 of 70 buy-tier charts end before 2026-12-28 after the fetch.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
       "lane": "strategy_finding"
+    },
+    {
+      "severity": "warn",
+      "category": "research",
+      "title": "Strategy book closes stale",
+      "summary": "5 market(s) (ftse350, aim, ftse_smallcap, iseq20, tsx60): more than a tenth of each market's buy tier is more than one session behind (~100 name(s) behind across markets). Ops-monitor dispatches one prices-only close refresh. No rememo or ingest. Example: ftse350: 69 of 70 buy-tier names are more than one session behind.",
+      "auto_fixable": true,
+      "fixed": true,
+      "action_taken": "dispatched strategy-book-forward.yml recovery run",
+      "lane": "ops_warning"
+    },
+    {
+      "severity": "fail",
+      "category": "workflows",
+      "title": "Automation scheduling needs attention",
+      "summary": "Factory scheduling needs attention: Scheduled run lost to push race; CI main nightly; CI committed data invariants; ingest schedule 7d: 20 lost, 122 issues (ingest-loop.yml: 12 lost, 11 late of 109 runs; euro-ingest-loop.yml: 0 lost, 21 late of 30 runs; library-ingest-sprint.yml: 1 lost, 21 late of 48 runs; library-ingest-sprint-2.yml: 0 lost, 21 late of 48 runs; library-ingest-maintenance.yml: 0 lost, 21 late of 47 runs; universe-filing-archive-pack.yml: 7 lost, 7 late of 26 runs). Harvest cron-job.org jobIds (docs/ops/cron_job_org_job_ids.json), verify primaries, and triage ingest-loop / forward lost runs before widening parallel ingest.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "ops_warning"
     },
     {
       "severity": "info",
       "category": "ops",
       "title": "Data self-heal finding families",
-      "summary": "101 families on the last ops run: 8 data-input, 2 strategy proposals.",
+      "summary": "113 families on the last ops run: 15 data-input, 2 strategy proposals.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
       "lane": "strategy_finding"
     },
     {
-      "severity": "fail",
+      "severity": "warn",
       "category": "ops",
       "title": "Overnight auto-review",
-      "summary": "20 failed GHA run(s); 12 open ops_warning warn/fail; 4 eng task(s) open/parked/pr_open. Window from 2026-12-27T18:00:00Z. Mode=observe_only.",
+      "summary": "22 failed GHA run(s); 21 open ops_warning warn/fail; 10 eng task(s) open/parked/pr_open. Window from 2026-12-28T18:00:00Z. Mode=observe_only.",
       "auto_fixable": false,
       "fixed": false,
       "action_taken": null,
@@ -1155,6 +1304,7 @@
       "Catalogue decision-input binds (observe)": "strategy_finding",
       "Longer holds beat live exit buffer in replay": "strategy_finding",
       "Two-lot retention beats full exit in replay": "strategy_finding",
+      "Tactical timing overlay beats replay baseline on two-lot sleeve": "strategy_finding",
       "Sector headwind gate coverage gap": "strategy_finding",
       "Deferred idea triggers met": "strategy_finding",
       "Deferred idea triggers name frozen books": "strategy_finding",
@@ -1168,7 +1318,13 @@
       "Sector headwind gate price chart coverage gap": "ops_warning",
       "Strategy book memo-ranking shadow stale": "ops_warning",
       "Strategy book memo-ranking memo pass cut short": "strategy_finding",
+      "Strategy book memo-ranking readout (observe)": "strategy_finding",
+      "Memo cited sources not reproducible from git": "ops_warning",
+      "Memo cited sources provenance (observe)": "strategy_finding",
       "Strategy book closes stale": "ops_warning",
+      "Automation scheduling needs attention": "ops_warning",
+      "cron-job.org quota": "ops_warning",
+      "cron-job.org import jobId map incomplete": "ops_warning",
       "UI state reconciliation drift": "ops_warning",
       "Committed dashboard data invariants failed": "ops_warning"
     },
@@ -1205,6 +1361,21 @@
         "prefix": "Automation waste",
         "lane": "ops_warning"
       }
+    ],
+    "observe_only_titles": [
+      "Catalogue decision-input binds (observe)",
+      "Catalogue explorer",
+      "Combined tagged learning (observe)",
+      "Data pillar complete names",
+      "FTSE decision-input utilization gap",
+      "Ingest post-run review",
+      "Library decision-input binds (observe)",
+      "Longer holds beat live exit buffer in replay",
+      "SEC filed FCF diverges from Yahoo basis on US buy-tier",
+      "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier",
+      "Strategy book memo-ranking readout (observe)",
+      "Two-lot retention beats full exit in replay",
+      "Vendor per-share rows on latest fiscal year (observe)"
     ]
   },
   "auto_fixes": [
@@ -1213,28 +1384,34 @@
       "detail": "PXA.AX: landed promote_alternate https://www.pexa-group.com/staticly-media/2026/02/ASX-Release-1H26-results-27.2.26-sm-1772151035.pdf; HLN.L: landed promote_alternate https://www.rns-pdf.londonstockexchange.com/rns/2433U_1-2026-2-24.pdf"
     },
     {
+      "action": "dispatch_overdue_workflow",
+      "workflow": "ci-data-invariants.yml",
+      "detail": "dispatched ci-data-invariants.yml recovery run"
+    },
+    {
       "action": "dispatch_closes_refresh",
       "workflow": "strategy-book-forward.yml",
       "detail": "dispatched strategy-book-forward.yml prices-only close refresh"
     },
     {
       "action": "complete_names_drafted",
-      "detail": "target_id=filing_bodies, task_id=eng-20261228-07, round=1, reused_existing=False, slot=filing_bodies"
+      "detail": "target_id=memo_delivery, task_id=eng-20261229-02, round=2, reused_existing=False, slot=memo_delivery"
     }
   ],
   "drafted_task_ids": [
-    "eng-20261228-07"
+    "eng-20261229-01",
+    "eng-20261229-02"
   ],
   "workflow_checks": [
     {
       "workflow": "ingest-loop.yml",
       "name": "FTSE Ingest Loop",
-      "expected_today": true,
+      "expected_today": false,
       "past_email_ready": true,
       "max_age_hours": 30,
-      "last_success_at": "2026-12-27T12:58:56+00:00",
-      "last_success_run_id": 52112085237,
-      "age_hours": 19.4,
+      "last_success_at": "2026-12-28T20:43:46+00:00",
+      "last_success_run_id": 52381774087,
+      "age_hours": 11.8,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1245,9 +1422,9 @@
       "expected_today": true,
       "past_email_ready": true,
       "max_age_hours": 28,
-      "last_success_at": "2026-12-27T18:05:52+00:00",
-      "last_success_run_id": 52149691566,
-      "age_hours": 14.3,
+      "last_success_at": "2026-12-29T08:25:22+00:00",
+      "last_success_run_id": 52481362288,
+      "age_hours": 0.2,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1257,13 +1434,13 @@
       "name": "FTSE Engineering Queue",
       "expected_today": true,
       "past_email_ready": true,
-      "max_age_hours": 3,
-      "last_success_at": "2026-12-28T07:26:41+00:00",
-      "last_success_run_id": 52247824747,
-      "age_hours": 0.9,
+      "max_age_hours": 26,
+      "last_success_at": "2026-12-28T12:36:20+00:00",
+      "last_success_run_id": 52296310451,
+      "age_hours": 20.0,
       "stale": false,
-      "recent_failures_24h": 6,
-      "unresolved_failures_12h": 0
+      "recent_failures_24h": 17,
+      "unresolved_failures_12h": 17
     },
     {
       "workflow": "dashboard-bridge.yml",
@@ -1271,9 +1448,9 @@
       "expected_today": true,
       "past_email_ready": true,
       "max_age_hours": 1,
-      "last_success_at": "2026-12-28T08:20:40+00:00",
-      "last_success_run_id": 52255688427,
-      "age_hours": 0.0,
+      "last_success_at": "2026-12-29T08:31:00+00:00",
+      "last_success_run_id": 52482225406,
+      "age_hours": 0.1,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1282,12 +1459,12 @@
       "workflow": "ci-main-nightly.yml",
       "name": "CI main nightly",
       "expected_today": true,
-      "past_email_ready": false,
+      "past_email_ready": true,
       "max_age_hours": 28,
       "last_success_at": "2026-12-26T14:20:39+00:00",
       "last_success_run_id": 51960345427,
-      "age_hours": 42.0,
-      "stale": false,
+      "age_hours": 66.2,
+      "stale": true,
       "recent_failures_24h": 1,
       "unresolved_failures_12h": 1
     },
@@ -1299,10 +1476,10 @@
       "max_age_hours": 28,
       "last_success_at": "2026-12-27T13:04:30+00:00",
       "last_success_run_id": 52112769131,
-      "age_hours": 19.3,
-      "stale": false,
-      "recent_failures_24h": 0,
-      "unresolved_failures_12h": 0
+      "age_hours": 43.5,
+      "stale": true,
+      "recent_failures_24h": 1,
+      "unresolved_failures_12h": 1
     },
     {
       "workflow": "analysis-review.yml",
@@ -1312,7 +1489,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-27T15:29:04+00:00",
       "last_success_run_id": 52130322652,
-      "age_hours": 16.9,
+      "age_hours": 41.1,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1323,9 +1500,9 @@
       "expected_today": false,
       "past_email_ready": true,
       "max_age_hours": 36,
-      "last_success_at": "2026-12-27T06:23:48+00:00",
-      "last_success_run_id": 52068466770,
-      "age_hours": 26.0,
+      "last_success_at": "2026-12-29T06:53:37+00:00",
+      "last_success_run_id": 52468106143,
+      "age_hours": 1.7,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1338,7 +1515,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-27T07:53:13+00:00",
       "last_success_run_id": 52077712019,
-      "age_hours": 24.5,
+      "age_hours": 48.7,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1351,7 +1528,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-27T07:53:14+00:00",
       "last_success_run_id": 52077713710,
-      "age_hours": 24.5,
+      "age_hours": 48.7,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1364,7 +1541,7 @@
       "max_age_hours": 36,
       "last_success_at": "2026-12-27T18:08:28+00:00",
       "last_success_run_id": 52150012280,
-      "age_hours": 14.2,
+      "age_hours": 38.4,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1375,9 +1552,9 @@
       "expected_today": true,
       "past_email_ready": false,
       "max_age_hours": 28,
-      "last_success_at": "2026-12-25T11:28:48+00:00",
-      "last_success_run_id": 51777937455,
-      "age_hours": 68.9,
+      "last_success_at": "2026-12-29T08:28:59+00:00",
+      "last_success_run_id": 52481907139,
+      "age_hours": 0.1,
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_12h": 0
@@ -1388,12 +1565,12 @@
       "expected_today": true,
       "past_email_ready": true,
       "max_age_hours": 28,
-      "last_success_at": "2026-12-28T02:30:27+00:00",
-      "last_success_run_id": 52209972093,
-      "age_hours": 5.9,
+      "last_success_at": "2026-12-28T23:19:49+00:00",
+      "last_success_run_id": 52407188702,
+      "age_hours": 9.2,
       "stale": false,
-      "recent_failures_24h": 0,
-      "unresolved_failures_12h": 0
+      "recent_failures_24h": 1,
+      "unresolved_failures_12h": 1
     },
     {
       "workflow": "data-self-heal.yml",
@@ -1403,8 +1580,8 @@
         "17 * * * *",
         "47 * * * *"
       ],
-      "last_due_at": "2026-12-28T05:17:00+00:00",
-      "last_success_at": "2026-12-28T07:24:14+00:00",
+      "last_due_at": "2026-12-29T05:17:00+00:00",
+      "last_success_at": "2026-12-29T07:41:53+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1419,8 +1596,8 @@
         "15 13 * * *",
         "15 16 * * *"
       ],
-      "last_due_at": "2026-12-27T16:15:00+00:00",
-      "last_success_at": "2026-12-28T07:15:30+00:00",
+      "last_due_at": "2026-12-28T16:15:00+00:00",
+      "last_success_at": "2026-12-29T00:37:53+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1432,8 +1609,8 @@
       "crons": [
         "20 6 * * *"
       ],
-      "last_due_at": "2026-12-27T06:20:00+00:00",
-      "last_success_at": "2026-12-28T06:49:02+00:00",
+      "last_due_at": "2026-12-28T06:20:00+00:00",
+      "last_success_at": "2026-12-29T06:20:30+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1472,8 +1649,8 @@
         "45 4 * * *",
         "15 */3 * * *"
       ],
-      "last_due_at": "2026-12-28T04:45:00+00:00",
-      "last_success_at": "2026-12-28T06:00:40+00:00",
+      "last_due_at": "2026-12-29T04:45:00+00:00",
+      "last_success_at": "2026-12-29T06:58:06+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1488,8 +1665,8 @@
         "15 14 * * 1-5",
         "15 15 * * 1-5"
       ],
-      "last_due_at": "2026-12-28T00:45:00+00:00",
-      "last_success_at": "2026-12-28T07:21:09+00:00",
+      "last_due_at": "2026-12-29T00:45:00+00:00",
+      "last_success_at": "2026-12-29T07:38:53+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1504,8 +1681,8 @@
         "30 13 * * *",
         "30 16 * * *"
       ],
-      "last_due_at": "2026-12-27T16:30:00+00:00",
-      "last_success_at": "2026-12-27T20:53:56+00:00",
+      "last_due_at": "2026-12-28T16:30:00+00:00",
+      "last_success_at": "2026-12-29T00:44:44+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1520,8 +1697,8 @@
         "15 14 * * *",
         "15 17 * * *"
       ],
-      "last_due_at": "2026-12-27T17:15:00+00:00",
-      "last_success_at": "2026-12-27T21:26:29+00:00",
+      "last_due_at": "2026-12-28T17:15:00+00:00",
+      "last_success_at": "2026-12-29T01:04:37+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1536,8 +1713,8 @@
         "45 13 * * *",
         "45 16 * * *"
       ],
-      "last_due_at": "2026-12-27T16:45:00+00:00",
-      "last_success_at": "2026-12-27T21:02:25+00:00",
+      "last_due_at": "2026-12-28T16:45:00+00:00",
+      "last_success_at": "2026-12-29T00:47:59+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1549,8 +1726,8 @@
       "crons": [
         "40 10 * * 1-5"
       ],
-      "last_due_at": "2026-12-25T10:40:00+00:00",
-      "last_success_at": "2026-12-25T17:22:34+00:00",
+      "last_due_at": "2026-12-28T10:40:00+00:00",
+      "last_success_at": "2026-12-28T21:05:45+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1562,8 +1739,8 @@
       "crons": [
         "45 2 * * *"
       ],
-      "last_due_at": "2026-12-28T02:45:00+00:00",
-      "last_success_at": "2026-12-28T02:45:47+00:00",
+      "last_due_at": "2026-12-29T02:45:00+00:00",
+      "last_success_at": "2026-12-29T02:45:52+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1589,8 +1766,8 @@
         "30 12 * * 1-5",
         "30 17 * * 1-5"
       ],
-      "last_due_at": "2026-12-25T17:30:00+00:00",
-      "last_success_at": "2026-12-25T22:02:02+00:00",
+      "last_due_at": "2026-12-28T17:30:00+00:00",
+      "last_success_at": "2026-12-29T01:11:26+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1603,8 +1780,8 @@
         "40 4,5,19,20 * * 1-5",
         "10 15,16 * * 1-5"
       ],
-      "last_due_at": "2026-12-28T04:40:00+00:00",
-      "last_success_at": "2026-12-28T05:40:41+00:00",
+      "last_due_at": "2026-12-29T04:40:00+00:00",
+      "last_success_at": "2026-12-29T05:40:41+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1617,8 +1794,8 @@
         "45 17 * * 1-5",
         "30 21 * * 1-5"
       ],
-      "last_due_at": "2026-12-25T21:30:00+00:00",
-      "last_success_at": "2026-12-28T08:06:16+00:00",
+      "last_due_at": "2026-12-28T21:30:00+00:00",
+      "last_success_at": "2026-12-29T08:16:40+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
@@ -1631,8 +1808,8 @@
         "0 5 * * 1"
       ],
       "last_due_at": "2026-12-28T05:00:00+00:00",
-      "last_success_at": "2026-12-21T12:48:11+00:00",
-      "stale": true,
+      "last_success_at": "2026-12-29T05:06:34+00:00",
+      "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
     },
@@ -1643,22 +1820,22 @@
       "crons": [
         "0 22 * * *"
       ],
-      "last_due_at": "2026-12-27T22:00:00+00:00",
-      "last_success_at": "2026-12-28T01:59:18+00:00",
+      "last_due_at": "2026-12-28T22:00:00+00:00",
+      "last_success_at": "2026-12-29T04:09:58+00:00",
       "stale": false,
       "recent_failures_24h": 0,
       "unresolved_failures_24h": 0
     }
   ],
   "queue_status": {
-    "open_count": 1,
-    "pr_open_count": 1,
-    "parked_count": 3,
-    "merged_count": 342,
+    "open_count": 0,
+    "pr_open_count": 0,
+    "parked_count": 5,
+    "merged_count": 343,
     "failed_count": 0,
-    "next_task_id": "eng-20261228-02",
-    "in_flight_branch": "cursor/eng-20261228-01-1de3",
-    "in_flight_pr": 1778,
+    "next_task_id": null,
+    "in_flight_branch": null,
+    "in_flight_pr": null,
     "spend_since_checkpoint_usd": 10.4,
     "spend_checkpoint_usd": 60.0,
     "spend_blocked": false

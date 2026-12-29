@@ -1,34 +1,32 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-28T08:06:45.440947+00:00",
+  "evaluated_at": "2026-12-29T08:17:08.781599+00:00",
   "streams": [
     {
       "id": "catalogue_walker",
-      "detail": "last ABVX_US_EQ outcome saved",
-      "last_run_at": "2026-12-27T21:03:46.846048+00:00"
+      "detail": "last ABCL_US_EQ outcome saved",
+      "last_run_at": "2026-12-29T04:30:05.490917+00:00"
     },
     {
       "id": "deepen_slot_1",
       "markets": [],
-      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-27T17:44:42.405057+00:00"
+      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-29T02:04:39.984647+00:00"
     },
     {
       "id": "deepen_slot_2",
-      "markets": [
-        "smi"
-      ],
-      "detail": "smi last run 2026-12-27T17:42:31.745830+00:00, improved 0, stalled False; shared seated rotation last moved on from omxs30 at 2026-12-27T17:44:42.405057+00:00"
+      "markets": [],
+      "detail": "no pinned market; shared seated rotation last moved on from omxs30 at 2026-12-29T02:04:39.984647+00:00"
     },
     {
       "id": "ftse_ingest_loop",
-      "detail": "ftse last run 2026-12-27T13:05:52.151124+00:00, improved 0, stalled False"
+      "detail": "ftse last run 2026-12-28T21:45:46.827459+00:00, improved 0, stalled False, runtime cutoff left with the next slot"
     },
     {
       "id": "seated_maintenance",
       "markets": [
         "smi"
       ],
-      "detail": "smi last run 2026-12-27T17:42:31.745830+00:00, improved 0, stalled False"
+      "detail": "smi last run 2026-12-28T08:00:18.470500+00:00, improved 1, stalled False"
     }
   ],
   "head_claim": {
@@ -38,7 +36,7 @@
   },
   "seated_walk": {
     "last_completed": "omxs30",
-    "updated_at": "2026-12-27T17:44:42.405057+00:00",
+    "updated_at": "2026-12-29T02:04:39.984647+00:00",
     "books": [
       "sp500",
       "asx200",
@@ -58,6 +56,7 @@
       "sti",
       "atx",
       "psi20",
+      "smi",
       "omxs30",
       "iseq20"
     ],
@@ -135,6 +134,10 @@
         "detail": "psi20 last run 2026-11-18T13:36:00.908129+00:00, improved 0, stalled False"
       },
       {
+        "market_id": "smi",
+        "detail": "smi last run 2026-12-28T08:00:18.470500+00:00, improved 1, stalled False"
+      },
+      {
         "market_id": "omxs30",
         "detail": "omxs30 last run 2026-11-18T10:38:56.516142+00:00, improved 0, stalled False"
       },
@@ -147,7 +150,44 @@
   },
   "pending_heals": [],
   "authorisation": [],
-  "authorised": [],
+  "authorised": [
+    {
+      "kind": "rememo_widening",
+      "stream": "admitted_rememo",
+      "detail": "rememoed 16 names, above the cap of 3",
+      "authorisation_id": "auth-20261130-admitted-rememo",
+      "authorised_by": "James Fuller",
+      "names": [
+        "tsx60:OTEX.TO"
+      ],
+      "apply": "already_rememoed"
+    },
+    {
+      "kind": "rememo_widening",
+      "stream": "admitted_rememo",
+      "detail": "rememoed 16 names, above the cap of 3",
+      "authorisation_id": "auth-20261212-overlay-stale-rememo",
+      "authorised_by": "James Fuller",
+      "names": [
+        "asx200:A2M.AX",
+        "asx200:BWP.AX",
+        "euro_depth:ANDR.VI",
+        "aex:PRX.AS",
+        "ftse_smallcap:TRI.L",
+        "euro_stoxx50:TTE.PA",
+        "aim:CAM.L",
+        "aim:CRW.L",
+        "aim:KETL.L",
+        "ibex35:ACS.MC",
+        "aex:AKZA.AS",
+        "aex:ASM.AS",
+        "hang_seng:6690.HK",
+        "atx:OMV.VI",
+        "atx:STR.VI"
+      ],
+      "apply": "already_rememoed"
+    }
+  ],
   "lane_notes": [
     "Lane A keeps the next slot. A runtime cutoff is not a new task.",
     "Lane B micro-compile stays one ingest task. Sunday clearance and daily so-what are not re-run.",

@@ -270,6 +270,8 @@ def _f9_facts(
             memo_as_of = session_close(market, day)
         except UnknownMarketClose:
             memo_as_of = datetime.min.replace(tzinfo=UTC)
+        from value_investor.strategy_book_signals import repo_paths_from_data
+
         binds, _paths = _binds(
             market=market,
             ticker=ticker,
@@ -277,6 +279,7 @@ def _f9_facts(
             research_root=research,
             session=day,
             memo_as_of=memo_as_of,
+            repo=repo_paths_from_data(root),
         )
         bodies = bool(binds["key_filing_bodies"].passed)
         fcf = bool(binds["fcf_basis_bound"].passed)

@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-28T14:22:45.670689+00:00
+Track: `buy_tier_level` · updated 2026-12-29T08:03:32.693619+00:00
 
 ## Portfolio loser feedback
 
@@ -10,28 +10,30 @@ Track: `buy_tier_level` · updated 2026-12-28T14:22:45.670689+00:00
 
 ## Holding reviews
 
-### VOE.VI — intact / hold_tolerate (-2.6%)
+### VOE.VI — intact / hold_tolerate (-2.2%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 53%
 
-### OMV.VI — weakening / watch_review (-1.1%)
-- research verdict caution
-- still strong_buy
-- cheapness family still passes
-
-### STR.VI — intact / hold_tolerate (+0.0%)
+### OMV.VI — intact / hold_tolerate (+0.3%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 49%
+- conviction 68%
 
-### ANDR.VI — intact / hold_tolerate (+3.6%)
+### STR.VI — intact / hold_tolerate (+1.4%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 51%
+- conviction 46%
+
+### ANDR.VI — intact / hold_tolerate (+4.4%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 54%

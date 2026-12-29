@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-27T07:45:46.058609+00:00
+Track: `buy_tier_level_native` · updated 2026-12-29T08:03:58.509816+00:00
 
 ## Portfolio loser feedback
 
@@ -22,7 +22,7 @@ Track: `buy_tier_level_native` · updated 2026-12-27T07:45:46.058609+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 68%
+- conviction 67%
 
 ### MIO.IR — weakening / watch_review (+0.0%)
 - research verdict caution
@@ -34,4 +34,4 @@ Track: `buy_tier_level_native` · updated 2026-12-27T07:45:46.058609+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 41%
+- conviction 47%
