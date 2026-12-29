@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-29T12:49:21.092031+00:00",
+  "compiled_at": "2026-12-29T14:10:05.454785+00:00",
   "run_at": null,
-  "task_count": 439,
+  "task_count": 440,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -8028,6 +8028,42 @@
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
     },
     {
+      "id": "eng-20261229-06",
+      "area": "ingest",
+      "title": "Finding family afa8f40f7e8d96df: Automation scheduling needs attention",
+      "summary": "data defect for Automation scheduling needs attention. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "afa8f40f7e8d96df",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20261229-05",
       "area": "ingest",
       "title": "Finding family 106863a1d493d9f9: Annual income gaps for operating-decline (P1)",
@@ -8069,12 +8105,11 @@
       "status": "merged",
       "result_path": "output/engineering_result_eng-20261229-05.md",
       "branch_name": "cursor/eng-20261229-05-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-29T13:11:32.424931+00:00",
-      "merge_class": "data_self_heal",
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1808",
       "pr_number": 1808,
-      "merged_at": "2026-12-29T13:25:25.383702+00:00"
+      "completed_at": "2026-12-29T13:11:32.424931+00:00",
+      "merged_at": "2026-12-29T13:25:25.383702+00:00",
+      "no_diff_count": 0
     },
     {
       "id": "eng-20261229-04",
@@ -8113,12 +8148,11 @@
       "status": "merged",
       "result_path": "output/engineering_result_eng-20261229-04.md",
       "branch_name": "cursor/eng-20261229-04-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2026-12-29T13:47:08.391499+00:00",
-      "merge_class": "data_self_heal",
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1809",
       "pr_number": 1809,
-      "merged_at": "2026-12-29T13:58:22.163894+00:00"
+      "completed_at": "2026-12-29T13:47:08.391499+00:00",
+      "merged_at": "2026-12-29T13:58:22.163894+00:00",
+      "no_diff_count": 0
     },
     {
       "id": "eng-20261229-03",
@@ -27769,7 +27803,7 @@
   "source_gap_closure_run_id": "igc-20261227-01",
   "source_trial_id": "igc-20261227-01",
   "source_chain_root_id": "igc-20261227-01",
-  "generated_at": "2026-12-29T12:49:21.092031+00:00",
+  "generated_at": "2026-12-29T14:10:05.454785+00:00",
   "data_self_heal_compiled": true,
   "queue_block_notify": {
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
