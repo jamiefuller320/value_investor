@@ -1662,7 +1662,7 @@ def test_run_one_handoff_skips_set_aside_and_no_improve_parked(tmp_path: Path) -
                     }
                 },
             },
-        ]
+        ],
     }
     save_state(state, tmp_path)
     picked, depth = select_next_catalogue_handoff_ingest(state, library_root=tmp_path)
