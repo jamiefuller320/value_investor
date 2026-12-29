@@ -7,6 +7,7 @@ import json
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+from value_investor.gate_store_history import GateHistory
 from value_investor.strategy_book_memo_job import (
     TITLE_BEHIND,
     TITLE_NOT_RUN,
@@ -21,7 +22,6 @@ from value_investor.strategy_book_memo_job import (
     run_strategy_book_memo_job,
     sort_memo_requests,
 )
-from value_investor.gate_store_history import GateHistory
 from value_investor.strategy_book_rules import COLUMN_PRIMARY
 from value_investor.strategy_book_signals import (
     ALT_RSI_LEVEL,
