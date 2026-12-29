@@ -19,6 +19,7 @@ from value_investor.strategy_book_forward import (
     TITLE_INTERIM,
     TITLE_LATE,
     TITLE_PENDING,
+    TITLE_PENDING_FILL_MEMO,
     TITLE_REFRESHED,
     TITLE_T212,
     TITLE_THICKNESS,
@@ -593,7 +594,8 @@ def test_observe_findings_are_not_auto_fixable(tmp_path: Path) -> None:
     live_titles = {row.title for row in live}
     assert TITLE_PENDING not in live_titles
     assert TITLE_THICKNESS in live_titles
-    assert all(row.auto_fixable is (row.title == TITLE_CLOSES_STALE) for row in live)
+    healable = {TITLE_CLOSES_STALE, TITLE_FAILED, TITLE_PENDING_FILL_MEMO}
+    assert all(row.auto_fixable is (row.title in healable) for row in live)
 
     _write(
         data / "strategy_book_forward_status.json",
