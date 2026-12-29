@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
 from typing import Any
+from unittest.mock import patch
 
 import pytest
 
@@ -22,8 +24,18 @@ from value_investor.pr_green import (
 )
 
 
-def _ci_run(*, status: str = "completed", conclusion: str = "success") -> dict[str, Any]:
-    return {"name": CI_WORKFLOW_NAME, "status": status, "conclusion": conclusion}
+def _ci_run(
+    *,
+    status: str = "completed",
+    conclusion: str = "success",
+    created_at: str = "2020-01-01T00:00:00Z",
+) -> dict[str, Any]:
+    return {
+        "name": CI_WORKFLOW_NAME,
+        "status": status,
+        "conclusion": conclusion,
+        "created_at": created_at,
+    }
 
 
 def _required_success_pages(
@@ -49,12 +61,15 @@ def _make_gh(
     check_pages: dict[int, list[dict[str, Any]]] | None = None,
     status_pages: dict[int, list[dict[str, Any]]] | None = None,
     workflow_runs: list[dict[str, Any]] | None = None,
+    workflow_created_at: str = "2020-01-01T00:00:00Z",
+    commit_date: str | None = None,
 ) -> Any:
     heads = list(head_sha_sequence or [head_sha])
     pull_index = {"i": 0}
     runs = workflow_runs
     if runs is None and check_pages is not None:
-        runs = [_ci_run()]
+        runs = [_ci_run(created_at=workflow_created_at)]
+    commit_stamp = commit_date or workflow_created_at
 
     def gh_api(path: str, *, paginate: bool = False) -> Any:
         if "/pulls/" in path:
@@ -73,6 +88,13 @@ def _make_gh(
             if "page=" in path:
                 page = int(path.rsplit("page=", 1)[-1])
             return (status_pages or {}).get(page, [])
+        if "/commits/" in path:
+            return {
+                "commit": {
+                    "committer": {"date": commit_stamp},
+                    "author": {"date": commit_stamp},
+                }
+            }
         raise AssertionError(f"unexpected path: {path}")
 
     return gh_api
@@ -192,6 +214,8 @@ def test_check_runs_pagination():
 
 def test_just_pushed_one_quick_check_is_not_green():
     """Regression: do not GREEN on the first fast check before CI registers."""
+    land = datetime(2026, 12, 29, 12, 0, 0, tzinfo=UTC)
+    now = land + timedelta(seconds=10)
     gh = _make_gh(
         check_pages={
             1: [
@@ -203,11 +227,89 @@ def test_just_pushed_one_quick_check_is_not_green():
             ]
         },
         workflow_runs=[],
+        workflow_created_at=land.strftime("%Y-%m-%dT%H:%M:%SZ"),
     )
-    result = evaluate_pr_green(2, repo="o/r", gh_api=gh, min_settle_seconds=0, wait=False)
+    result = evaluate_pr_green(
+        2,
+        repo="o/r",
+        gh_api=gh,
+        min_settle_seconds=60,
+        wait=False,
+        now_fn=lambda: now,
+    )
     assert not result.is_green
     assert result.exit_code == EXIT_PENDING
-    assert any("no CI workflow" in note for note in result.coverage_notes)
+    assert any(
+        "no CI workflow" in note or "settle window" in note for note in result.coverage_notes
+    )
+
+
+def test_no_wait_returns_green_when_head_settled():
+    land = datetime(2026, 12, 29, 10, 0, 0, tzinfo=UTC)
+    now = land + timedelta(minutes=10)
+    gh = _make_gh(
+        check_pages=_required_success_pages(),
+        workflow_runs=[_ci_run(created_at=land.strftime("%Y-%m-%dT%H:%M:%SZ"))],
+    )
+    result = evaluate_pr_green(
+        11,
+        repo="o/r",
+        gh_api=gh,
+        min_settle_seconds=60,
+        wait=False,
+        now_fn=lambda: now,
+    )
+    assert result.is_green
+    assert result.exit_code == EXIT_GREEN
+
+
+def test_unrelated_active_workflow_does_not_block_green():
+    land = datetime(2026, 12, 29, 8, 0, 0, tzinfo=UTC)
+    now = land + timedelta(hours=1)
+    gh = _make_gh(
+        check_pages=_required_success_pages(),
+        workflow_runs=[
+            _ci_run(created_at=land.strftime("%Y-%m-%dT%H:%M:%SZ")),
+            {
+                "name": "Verify Observer",
+                "status": "in_progress",
+                "conclusion": None,
+                "created_at": land.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            },
+        ],
+    )
+    result = evaluate_pr_green(
+        12,
+        repo="o/r",
+        gh_api=gh,
+        min_settle_seconds=60,
+        wait=False,
+        now_fn=lambda: now,
+    )
+    assert result.is_green
+
+
+def test_auto_merge_path_passes_settled_head_no_wait():
+    from value_investor.engineering_auto_merge import pr_checks_successful
+
+    land = datetime(2026, 12, 29, 9, 0, 0, tzinfo=UTC)
+    gh = _make_gh(
+        check_pages=_required_success_pages(),
+        workflow_runs=[_ci_run(created_at=land.strftime("%Y-%m-%dT%H:%M:%SZ"))],
+    )
+
+    def api_router(path: str, *, paginate: bool = False) -> Any:
+        if "/pulls/" in path:
+            return {"head": {"sha": "a" * 40}}
+        return gh(path, paginate=paginate)
+
+    with (
+        patch("value_investor.engineering_auto_merge._github_repo", return_value="o/r"),
+        patch("value_investor.pr_green._run_gh_api", side_effect=api_router),
+    ):
+        ok, reason = pr_checks_successful(99)
+    assert ok
+    assert reason.startswith("GREEN")
 
 
 def test_assess_ci_coverage_rejects_active_workflow_run():
@@ -241,7 +343,7 @@ def test_wait_until_green():
         poll_calls.append(seconds)
         Clock.value += seconds
         state["pages"] = _required_success_pages()
-        state["runs"] = [_ci_run()]
+        state["runs"] = [_ci_run(created_at="2020-01-01T00:00:00Z")]
 
     def gh_api(path: str, *, paginate: bool = False) -> Any:
         if "/pulls/" in path:
@@ -252,6 +354,8 @@ def test_wait_until_green():
             return {"check_runs": state["pages"].get(1, [])}
         if "/statuses" in path:
             return []
+        if "/commits/" in path:
+            return {"commit": {"committer": {"date": "2020-01-01T00:00:00Z"}}}
         raise AssertionError(path)
 
     result = evaluate_pr_green(
@@ -289,7 +393,7 @@ def test_wait_detects_head_move():
             pull_calls["n"] += 1
             return {"head": {"sha": old_sha if pull_calls["n"] == 1 else new_sha}}
         if "actions/runs" in path:
-            return {"workflow_runs": [_ci_run()]}
+            return {"workflow_runs": [_ci_run(created_at="2020-01-01T00:00:00Z")]}
         if "/check-runs" in path:
             if pull_calls["n"] <= 1:
                 return {
@@ -300,6 +404,8 @@ def test_wait_detects_head_move():
             return {"check_runs": _required_success_pages()[1]}
         if "/statuses" in path:
             return []
+        if "/commits/" in path:
+            return {"commit": {"committer": {"date": "2020-01-01T00:00:00Z"}}}
         raise AssertionError(path)
 
     result = evaluate_pr_green(

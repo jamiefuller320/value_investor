@@ -13,6 +13,7 @@ import subprocess
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Any, Protocol
 
 # Check-run API (status + conclusion)
@@ -340,6 +341,63 @@ def fetch_workflow_runs_for_sha(
     )
 
 
+def fetch_commit_for_sha(
+    sha: str,
+    *,
+    repo: str,
+    gh_api: GhApiCaller | None = None,
+) -> dict[str, Any]:
+    caller = gh_api or _run_gh_api
+    owner, name = repo.split("/", 1)
+    payload = caller(f"/repos/{owner}/{name}/commits/{sha}", paginate=False)
+    return payload if isinstance(payload, dict) else {}
+
+
+def _parse_utc_datetime(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(UTC)
+    except ValueError:
+        return None
+
+
+def head_landed_at_utc(
+    *,
+    workflow_runs: list[dict[str, Any]],
+    commit: dict[str, Any] | None,
+) -> datetime | None:
+    """When the head commit landed: earliest workflow run on the SHA, else committer date."""
+    earliest: datetime | None = None
+    for row in workflow_runs:
+        ts = _parse_utc_datetime(str(row.get("created_at") or ""))
+        if ts is not None and (earliest is None or ts < earliest):
+            earliest = ts
+    if earliest is not None:
+        return earliest
+    commit_body = (commit or {}).get("commit")
+    if isinstance(commit_body, dict):
+        for key in ("committer", "author"):
+            block = commit_body.get(key)
+            if not isinstance(block, dict):
+                continue
+            ts = _parse_utc_datetime(str(block.get("date") or ""))
+            if ts is not None:
+                return ts
+    return None
+
+
+def settle_ok_for_head(
+    *,
+    landed_at: datetime | None,
+    now_utc: datetime,
+    settle_required: float,
+) -> bool:
+    if landed_at is None:
+        return False
+    return (now_utc - landed_at).total_seconds() >= settle_required
+
+
 def _min_settle_seconds(override: float | None) -> float:
     if override is not None:
         return max(0.0, float(override))
@@ -374,12 +432,12 @@ def assess_ci_coverage(
 
     active = [
         row
-        for row in workflow_runs
+        for row in ci_runs
         if str(row.get("status") or "").strip().lower() in _ACTIVE_WORKFLOW_RUN_STATUSES
     ]
     if active:
-        names = ", ".join(str(row.get("name") or "workflow") for row in active[:4])
-        notes.append(f"workflow run(s) still active on head: {names}")
+        names = ", ".join(str(row.get("name") or CI_WORKFLOW_NAME) for row in active[:4])
+        notes.append(f"CI workflow run(s) still active on head: {names}")
         return False, notes
 
     present = {row.name for row in checks}
@@ -403,6 +461,7 @@ def evaluate_pr_green(
     expected_job_names: frozenset[str] | None = None,
     sleep_fn: Callable[[float], None] = time.sleep,
     monotonic_fn: Callable[[], float] = time.monotonic,
+    now_fn: Callable[[], datetime] | None = None,
 ) -> PrGreenResult:
     """Return CI verdict for ``pr_number`` pinned to the current head SHA."""
     resolved_repo = repo or _default_repo()
@@ -415,16 +474,19 @@ def evaluate_pr_green(
     head_sha = initial_head
     head_moved = False
     settle_required = _min_settle_seconds(min_settle_seconds)
-    head_first_seen: dict[str, float] = {}
+    current_time = now_fn or (lambda: datetime.now(UTC))
 
     while True:
-        now = monotonic_fn()
-        if head_sha not in head_first_seen:
-            head_first_seen[head_sha] = now
-        settle_ok = (now - head_first_seen[head_sha]) >= settle_required
-
+        now_utc = current_time()
         checks = fetch_checks_for_sha(head_sha, repo=resolved_repo, gh_api=caller)
         workflow_runs = fetch_workflow_runs_for_sha(head_sha, repo=resolved_repo, gh_api=caller)
+        commit = fetch_commit_for_sha(head_sha, repo=resolved_repo, gh_api=caller)
+        landed_at = head_landed_at_utc(workflow_runs=workflow_runs, commit=commit)
+        settle_ok = settle_ok_for_head(
+            landed_at=landed_at,
+            now_utc=now_utc,
+            settle_required=settle_required,
+        )
         coverage_ready, coverage_notes = assess_ci_coverage(
             checks,
             workflow_runs,
