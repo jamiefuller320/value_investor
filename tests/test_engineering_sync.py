@@ -73,15 +73,11 @@ def test_resolve_engineering_agent_dispatch_branch_skip_only_when_open_prs_known
         encoding="utf-8",
     )
     open_prs = [{"headRefName": f"cursor/{task_id}-1de3"}]
-    out = resolve_engineering_agent_dispatch(
-        task_id, tasks_path=tasks_path, open_prs=open_prs
-    )
+    out = resolve_engineering_agent_dispatch(task_id, tasks_path=tasks_path, open_prs=open_prs)
     assert out.skip is True
     assert "matching engineering PR" in out.reason
 
-    out_unknown = resolve_engineering_agent_dispatch(
-        task_id, tasks_path=tasks_path, open_prs=None
-    )
+    out_unknown = resolve_engineering_agent_dispatch(task_id, tasks_path=tasks_path, open_prs=None)
     assert out_unknown.skip is True
     assert "closed" in out_unknown.reason
 
