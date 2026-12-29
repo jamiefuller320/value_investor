@@ -2,5 +2,7 @@
   "schema_version": 1,
   "sector_labels_per_day": 40,
   "charts_per_day": 40,
-  "note": "Yahoo sector/industry labels refresh in the ops-monitor sector check, 40 names a day, cached once a sector is stored. Catalogue price charts refresh at the end of the weekday strategy-book close refresh, 40 names a day, and only when that refresh has no names still waiting on its budget. Neither batch is a research-model call."
+  "charts_per_day_backlog_boost": 80,
+  "charts_backlog_boost_min": 500,
+  "note": "Yahoo sector/industry labels refresh in the ops-monitor sector check, 40 names a day, cached once a sector is stored. Catalogue price charts refresh at the end of the weekday strategy-book close refresh. Base batch 40 names a day when the book close refresh has no names still waiting on its budget. When stale-chart backlog is at least charts_backlog_boost_min, the batch rises to charts_per_day_backlog_boost (80). Neither batch is a research-model call."
 }

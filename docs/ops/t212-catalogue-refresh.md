@@ -148,8 +148,16 @@ Resolutions, including misses, are cached in
 edit, not a review cadence.
 
 Filings follow the home issuer. When that ticker already has a library
-filings index, the handoff reuses it and does not copy bodies. Otherwise
-ingest runs under the home ticker.
+filings index, the handoff reuses it and does not copy bodies, but still
+links `catalogue_explorer/research/<yahoo>/sources` (symlink to library
+filings plus `screening_snapshot.json`) so FCF and overlay binds read the
+same files. Otherwise ingest runs under the home ticker.
+
+Stream 2 does not stop when every first-pass handoff is `done`. The handoff
+lane keeps selecting **open_fillable** buy-tier names (key-body gaps, not
+set aside, respecting `ingest_no_improve_passes`) in the same order as the
+catalogue overlay tier (key bodies first, then `strong_buy`). Pending rows
+from a fresh screen still run before deepen passes.
 
 Names already screened as `insufficient_data`, and buy-tier names with no
 filings, are re-screened once a home listing resolves. The cursor epoch is

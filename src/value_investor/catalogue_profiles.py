@@ -35,6 +35,8 @@ DEFAULT_REFRESH_POLICY = Path("docs/data/catalogue_refresh_policy.json")
 HOME_LISTINGS_NAME = "catalogue_home_listings.json"
 DEFAULT_LABELS_PER_DAY = 40
 DEFAULT_CHARTS_PER_DAY = 40
+DEFAULT_CHARTS_BACKLOG_BOOST = 80
+DEFAULT_CHARTS_BACKLOG_BOOST_MIN = 500
 LABEL_RETRY_DAYS = 7
 
 SectorFetcher = Callable[[str], dict[str, str | None]]
@@ -62,6 +64,48 @@ def load_refresh_policy(path: Path = DEFAULT_REFRESH_POLICY) -> dict[str, int]:
     return {
         "sector_labels_per_day": _cap("sector_labels_per_day", DEFAULT_LABELS_PER_DAY),
         "charts_per_day": _cap("charts_per_day", DEFAULT_CHARTS_PER_DAY),
+        "charts_per_day_backlog_boost": _cap(
+            "charts_per_day_backlog_boost", DEFAULT_CHARTS_BACKLOG_BOOST
+        ),
+        "charts_backlog_boost_min": _cap("charts_backlog_boost_min", DEFAULT_CHARTS_BACKLOG_BOOST_MIN),
+    }
+
+
+def effective_catalogue_charts_per_day(
+    policy: dict[str, int] | None = None,
+    *,
+    backlog: int,
+    p1_waiting: bool,
+) -> tuple[int, dict[str, Any]]:
+    """Raise the chart batch only when P1 is green and the catalogue backlog is high."""
+    loaded = policy or load_refresh_policy()
+    base = max(0, int(loaded["charts_per_day"]))
+    boost = max(base, int(loaded.get("charts_per_day_backlog_boost") or base))
+    threshold = max(0, int(loaded.get("charts_backlog_boost_min") or DEFAULT_CHARTS_BACKLOG_BOOST_MIN))
+    if p1_waiting:
+        return 0, {
+            "base_cap": base,
+            "boost_cap": boost,
+            "boost_active": False,
+            "yielded": True,
+            "blocked_by": "strategy_book_close_refresh",
+            "backlog": int(backlog),
+            "effective_cap": 0,
+        }
+    cap = base
+    boost_active = False
+    if int(backlog) >= threshold and boost > base:
+        cap = boost
+        boost_active = True
+    return cap, {
+        "base_cap": base,
+        "boost_cap": boost,
+        "boost_active": boost_active,
+        "yielded": False,
+        "blocked_by": None,
+        "backlog": int(backlog),
+        "backlog_boost_min": threshold,
+        "effective_cap": cap,
     }
 
 
@@ -341,7 +385,7 @@ def plan_catalogue_charts(
     this batch is empty so that refresh keeps the Yahoo time.
     """
     moment = now or datetime.now(UTC)
-    limit = load_refresh_policy()["charts_per_day"] if cap is None else max(0, int(cap))
+    due_backlog = 0
     key_bodies = {
         str(row.get("ticker") or "") for row in inventory_rows or [] if row.get("key_filing_bodies")
     }
@@ -361,13 +405,28 @@ def plan_catalogue_charts(
             }
         )
     due.sort(key=lambda row: (0 if row["key_filing_bodies"] else 1, row["ticker"]))
+    due_backlog = len(due)
+    if cap is None:
+        limit, cap_detail = effective_catalogue_charts_per_day(
+            backlog=due_backlog,
+            p1_waiting=p1_waiting,
+        )
+    else:
+        limit = max(0, int(cap))
+        cap_detail = {
+            "effective_cap": limit,
+            "boost_active": False,
+            "yielded": bool(p1_waiting),
+            "blocked_by": "strategy_book_close_refresh" if p1_waiting else None,
+        }
     selected = [] if p1_waiting else due[:limit]
     return {
         "yielded": bool(p1_waiting),
         "blocked_by": "strategy_book_close_refresh" if p1_waiting else None,
         "selected": selected,
-        "backlog": len(due),
+        "backlog": due_backlog,
         "daily_cap": limit,
+        "cap_resolution": cap_detail,
     }
 
 
@@ -417,6 +476,7 @@ __all__ = [
     "DEFAULT_LABEL_CACHE",
     "apply_sector_labels",
     "catalogue_identities",
+    "effective_catalogue_charts_per_day",
     "load_home_yahoo_by_t212",
     "load_refresh_policy",
     "load_sector_labels",

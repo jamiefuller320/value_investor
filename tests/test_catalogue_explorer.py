@@ -16,6 +16,7 @@ from value_investor.catalogue_explorer import (
     catalogue_buy_tier_rows,
     complete_one,
     count_skipped_held,
+    default_full_ingest,
     default_walk,
     explore_one,
     finding_summary,
@@ -1579,3 +1580,123 @@ def _empty_totals_for_test() -> dict:
         "screen_seconds_n": 1,
         "outcomes": {"miss": 1},
     }
+
+
+def test_run_one_handoff_redoes_open_fillable_done_rows(tmp_path: Path) -> None:
+    from value_investor.catalogue_explorer import save_state, select_next_catalogue_handoff_ingest
+
+    gap_summary = {
+        "total": 2,
+        "with_body": 1,
+        "period_coverage": {
+            "annual": {"total": 1, "with_body": 0},
+            "interim": {"total": 1, "with_body": 1},
+        },
+    }
+    complete_summary = {
+        "total": 2,
+        "with_body": 2,
+        "period_coverage": {
+            "annual": {"total": 1, "with_body": 1},
+            "interim": {"total": 1, "with_body": 1},
+        },
+    }
+    state = {
+        "handoffs": [
+            {
+                "t212_ticker": "GAP_US_EQ",
+                "yahoo": "GAP",
+                "signal": "buy",
+                "status": "done",
+                "ingest": {"filings_summary": gap_summary},
+            }
+        ]
+    }
+    save_state(state, tmp_path)
+    picked, depth = select_next_catalogue_handoff_ingest(state, library_root=tmp_path)
+    assert depth == 1
+    assert picked is not None
+    assert picked["t212_ticker"] == "GAP_US_EQ"
+
+    def ingest(inst: dict, _screen: dict, _root: Path) -> dict:
+        assert inst["ticker"] == "GAP_US_EQ"
+        assert inst.get("home_yahoo") in (None, "GAP")
+        return {"filings_summary": complete_summary, "financial_years": 2}
+
+    out = run_one_handoff(tmp_path, ingest=ingest)
+    assert out["action"] == "ran"
+    assert out["deepen"] is True
+    assert out["filing_parity"] is True
+
+
+def test_run_one_handoff_skips_set_aside_and_no_improve_parked(tmp_path: Path) -> None:
+    from value_investor.catalogue_explorer import save_state, select_next_catalogue_handoff_ingest
+
+    state = {
+        "handoffs": [
+            {
+                "t212_ticker": "PARK_US_EQ",
+                "yahoo": "PARK",
+                "signal": "buy",
+                "status": "done",
+                "set_aside": {"reason": "no_filing_source_us_otc"},
+                "ingest": {"filings_summary": {"total": 0, "with_body": 0}},
+            },
+            {
+                "t212_ticker": "OPEN_US_EQ",
+                "yahoo": "OPEN",
+                "signal": "strong_buy",
+                "status": "done",
+                "ingest": {
+                    "filings_summary": {
+                        "total": 2,
+                        "with_body": 1,
+                        "period_coverage": {
+                            "annual": {"total": 1, "with_body": 0},
+                            "interim": {"total": 1, "with_body": 1},
+                        },
+                    }
+                },
+            },
+        ]
+    }
+    save_state(state, tmp_path)
+    picked, depth = select_next_catalogue_handoff_ingest(state, library_root=tmp_path)
+    assert depth == 1
+    assert picked is not None
+    assert picked["t212_ticker"] == "OPEN_US_EQ"
+
+
+def test_default_full_ingest_links_catalogue_sources_when_reusing_library(tmp_path: Path) -> None:
+    from value_investor.catalogue_universe import catalogue_sources_dir
+
+    lib_root = tmp_path / "library"
+    filings = (
+        lib_root / "markets" / "sp500" / "screen" / "research" / "REUSE" / "sources" / "filings"
+    )
+    filings.mkdir(parents=True)
+    (filings / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "summary": {
+                    "total": 2,
+                    "with_body": 2,
+                    "period_coverage": {
+                        "annual": {"total": 1, "with_body": 1},
+                        "interim": {"total": 1, "with_body": 1},
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    raw = default_full_ingest(
+        {"ticker": "REUSE_US_EQ", "shortName": "Reuse Co", "home_yahoo": "REUSE"},
+        {"signal": "buy"},
+        lib_root,
+    )
+    assert raw["reused_library_filings"] is True
+    sources = catalogue_sources_dir(lib_root, "REUSE")
+    assert (sources / "screening_snapshot.json").is_file()
+    assert (sources / "filings").is_symlink()
+    assert (sources / "filings" / "filings_index.json").is_file()

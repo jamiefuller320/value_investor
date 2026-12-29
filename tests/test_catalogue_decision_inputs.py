@@ -12,6 +12,7 @@ from value_investor.catalogue_decision_input_inventory import (
 )
 from value_investor.catalogue_profiles import (
     apply_home_listing,
+    effective_catalogue_charts_per_day,
     load_resolved_home_rows,
     plan_catalogue_charts,
     quote_yahoo,
@@ -19,6 +20,8 @@ from value_investor.catalogue_profiles import (
 )
 from value_investor.catalogue_research_queue import (
     catalogue_overlay_sort_key,
+    effective_catalogue_overlay_daily_cap,
+    load_overlay_policy,
     plan_research_overlay_day,
     rank_catalogue_overlay_rows,
 )
@@ -431,6 +434,71 @@ def test_overlay_queue_is_last_and_capped() -> None:
     assert blocked["catalogue"] == []
     assert blocked["yielded"] is True
     assert blocked["blocked_by"] == ["weekday_rememo"]
+
+
+def test_overlay_cap_boost_when_backlog_high_and_higher_tiers_green() -> None:
+    policy = load_overlay_policy()
+    cap, detail = effective_catalogue_overlay_daily_cap(
+        policy,
+        catalogue_backlog=600,
+        higher_tiers=[{"name": "weekday_rememo", "picks": [], "unfilled": False}],
+        remaining_weekly_ops_usd=100.0,
+    )
+    assert cap == 80
+    assert detail["boost_active"] is True
+    rows = [
+        {
+            "ticker": f"T{i}",
+            "signal": "buy",
+            "key_filing_bodies": True,
+            "overlay_bound": False,
+            "decline_verdict": "clear",
+            "sector_verdict": "sound",
+        }
+        for i in range(90)
+    ]
+    filled = plan_research_overlay_day(
+        [{"name": "admitted_rememo", "picks": [], "unfilled": False}],
+        rows,
+        daily_cap=cap,
+    )
+    assert filled["yielded"] is False
+    assert len(filled["catalogue"]) == 80
+
+
+def test_overlay_yield_still_blocks_boosted_cap_when_higher_tier_open() -> None:
+    policy = load_overlay_policy()
+    cap, detail = effective_catalogue_overlay_daily_cap(
+        policy,
+        catalogue_backlog=900,
+        higher_tiers=[{"name": "weekday_rememo", "picks": [], "unfilled": False}],
+        remaining_weekly_ops_usd=200.0,
+    )
+    assert detail["boost_active"] is True
+    assert cap == 80
+    rows = [
+        {
+            "ticker": "ONLY",
+            "signal": "buy",
+            "key_filing_bodies": True,
+            "overlay_bound": False,
+            "decline_verdict": "clear",
+            "sector_verdict": "sound",
+        }
+    ]
+    blocked = plan_research_overlay_day(
+        [{"name": "weekday_rememo", "picks": [], "unfilled": True}],
+        rows,
+        daily_cap=cap,
+    )
+    assert blocked["yielded"] is True
+    assert blocked["catalogue"] == []
+
+
+def test_catalogue_charts_cap_boost_when_backlog_high_and_p1_green() -> None:
+    cap, detail = effective_catalogue_charts_per_day(backlog=600, p1_waiting=False)
+    assert cap == 80
+    assert detail["boost_active"] is True
 
 
 def _book_side(root: Path) -> Path:

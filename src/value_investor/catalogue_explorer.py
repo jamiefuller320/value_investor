@@ -702,6 +702,55 @@ def _ingest_yahoo(instrument: dict[str, Any]) -> str:
     return yahoo_ticker(ticker, instrument.get("shortName")) or ticker
 
 
+def link_catalogue_research_to_library_filings(
+    library_root: Path,
+    yahoo: str,
+    *,
+    library_index: Path,
+    screening_snapshot: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Point catalogue research ``sources`` at library filings without copying bodies."""
+    from value_investor.catalogue_universe import catalogue_sources_dir
+    from value_investor.storage import write_json
+
+    sources = catalogue_sources_dir(Path(library_root), yahoo)
+    sources.mkdir(parents=True, exist_ok=True)
+    linked: list[str] = []
+    snapshot = dict(screening_snapshot or {})
+    snap_path = sources / "screening_snapshot.json"
+    if not snap_path.is_file():
+        write_json(snap_path, snapshot, compact=False)
+        linked.append("screening_snapshot.json")
+    lib_sources = library_index.parent.parent
+    lib_filings = library_index.parent.resolve()
+    cat_filings = sources / "filings"
+    if not cat_filings.exists():
+        cat_filings.symlink_to(lib_filings, target_is_directory=True)
+        linked.append("filings")
+    for name in ("financials_annual.json", "fcf_bridge.json", "sec_companyfacts.json"):
+        src = lib_sources / name
+        dst = sources / name
+        if src.is_file() and not dst.exists():
+            dst.symlink_to(src.resolve())
+            linked.append(name)
+    pointer = sources / "library_filings_pointer.json"
+    if not pointer.is_file():
+        write_json(
+            pointer,
+            {
+                "library_filings_index": str(library_index.resolve()),
+                "read_only": True,
+            },
+            compact=False,
+        )
+        linked.append("library_filings_pointer.json")
+    return {
+        "catalogue_sources": str(sources),
+        "linked": linked,
+        "library_filings_index": str(library_index),
+    }
+
+
 def default_full_ingest(
     instrument: dict[str, Any],
     screen: dict[str, Any],
@@ -720,10 +769,21 @@ def default_full_ingest(
     company = str(instrument.get("shortName") or instrument.get("name") or yahoo)
     existing = library_filings_index(Path(library_root), yahoo)
     if existing is not None:
+        link_meta = link_catalogue_research_to_library_filings(
+            library_root,
+            yahoo,
+            library_index=existing,
+            screening_snapshot={
+                "ticker": yahoo,
+                "signal": screen.get("signal"),
+                "fits": True,
+            },
+        )
         return {
             "filings_summary": filings_summary_from_index(existing),
             "snapshot_path": str(existing),
             "reused_library_filings": True,
+            "catalogue_research_link": link_meta,
             "financial_years": None,
             "error": None,
         }
@@ -1880,6 +1940,57 @@ def apply_completion(
     return queued
 
 
+def _handoff_ingest_eligible(
+    row: dict[str, Any],
+    *,
+    library_root: Path | None = None,
+) -> bool:
+    if not catalogue_handoff_in_parity_scope(row):
+        return False
+    status = str(row.get("status") or "")
+    if status == "pending":
+        return True
+    if status not in {"done", "error"}:
+        return False
+    summary = filings_summary_of(row)
+    passes = int(row.get("ingest_no_improve_passes") or 0)
+    if classify_catalogue_set_aside_reason(
+        row, summary, no_improve_passes=passes, library_root=library_root
+    ):
+        return False
+    return catalogue_handoff_bucket(row, summary, library_root=library_root) == "open_fillable"
+
+
+def _handoff_ingest_sort_key(
+    row: dict[str, Any],
+    *,
+    library_root: Path | None = None,
+) -> tuple[Any, ...]:
+    from value_investor.catalogue_research_queue import catalogue_overlay_sort_key
+
+    summary = filings_summary_of(row)
+    pending_first = 0 if str(row.get("status") or "") == "pending" else 1
+    pseudo = {
+        "key_filing_bodies": catalogue_key_bodies_parity(summary),
+        "signal": row.get("signal"),
+        "ticker": str(row.get("t212_ticker") or ""),
+    }
+    return (pending_first, catalogue_overlay_sort_key(pseudo))
+
+
+def select_next_catalogue_handoff_ingest(
+    state: dict[str, Any] | None,
+    *,
+    library_root: Path | None = None,
+) -> tuple[dict[str, Any] | None, int]:
+    handoffs = [row for row in (state or {}).get("handoffs") or [] if isinstance(row, dict)]
+    eligible = [row for row in handoffs if _handoff_ingest_eligible(row, library_root=library_root)]
+    if not eligible:
+        return None, 0
+    eligible.sort(key=lambda row: _handoff_ingest_sort_key(row, library_root=library_root))
+    return eligible[0], len(eligible)
+
+
 def run_one_handoff(
     library_root: Path | None = None,
     *,
@@ -1892,10 +2003,10 @@ def run_one_handoff(
     """
     root = Path(library_root) if library_root is not None else DEFAULT_LIBRARY_ROOT
     state = _load_ready_state(root)
-    handoffs = [row for row in (state.get("handoffs") or []) if isinstance(row, dict)]
-    pending = next((row for row in handoffs if row.get("status") == "pending"), None)
+    pending, queue_depth = select_next_catalogue_handoff_ingest(state, library_root=root)
     if pending is None:
-        return {"action": "idle", "reason": "no_handoff", "pending": 0}
+        return {"action": "idle", "reason": "no_handoff", "pending": 0, "deepen_queue": 0}
+    deepen = str(pending.get("status") or "") != "pending"
     ticker = str(pending.get("t212_ticker") or "")
     instrument = _handoff_instrument(pending)
     screen = {"signal": pending.get("signal"), "fits": True}
@@ -1922,9 +2033,22 @@ def run_one_handoff(
     ingest_row["seconds"] = round(time.perf_counter() - started, 3)
     update["finished_at"] = datetime.now(UTC).isoformat()
     fresh = _load_ready_state(root)
+    row = next(
+        (
+            item
+            for item in (fresh.get("handoffs") or [])
+            if isinstance(item, dict)
+            and str(item.get("t212_ticker") or "").upper() == ticker.upper()
+        ),
+        None,
+    )
+    if row is None:
+        return {"action": "idle", "reason": "no_handoff", "pending": 0, "deepen_queue": queue_depth}
+    if deepen:
+        row["status"] = "pending"
     row, changed = _apply_handoff_update(fresh, ticker, update)
     if row is None:
-        return {"action": "idle", "reason": "no_handoff", "pending": 0}
+        return {"action": "idle", "reason": "no_handoff", "pending": 0, "deepen_queue": queue_depth}
     body_improved = 0
     if changed and update.get("status") == "done":
         ingest_summary = (
@@ -1947,7 +2071,9 @@ def run_one_handoff(
         idle = {key: value for key, value in row.items() if key != "_unchanged"}
         return {"action": "idle", "reason": "already_finished", **idle}
     save_state(fresh, root)
-    return {"action": "ran", "improved": body_improved, **row}
+    out = {"action": "ran", "improved": body_improved, "deepen": deepen, "deepen_queue": queue_depth}
+    out.update(row)
+    return out
 
 
 def _summary_int(summary: dict[str, Any], key: str) -> int:

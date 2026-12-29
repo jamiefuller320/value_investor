@@ -512,7 +512,9 @@ def _attach_catalogue_overlay(
     from value_investor.catalogue_research_queue import (
         annotate_overlay_verdicts,
         build_higher_tiers,
+        effective_catalogue_overlay_daily_cap,
         load_overlay_policy,
+        rank_catalogue_overlay_rows,
         select_catalogue_overlay,
     )
     from value_investor.library_maintenance import _company_report_from_snapshot
@@ -553,17 +555,29 @@ def _attach_catalogue_overlay(
         admitted_rememoed=admitted_rememoed,
         admitted_dry_run=dry_run,
     )
+    catalogue_backlog = len(rank_catalogue_overlay_rows(list(rows or [])))
+    ops_budget = weekly_ops_budget_status(estimated_memo_usd=float(policy["estimated_memo_usd"]))
+    effective_cap, cap_resolution = effective_catalogue_overlay_daily_cap(
+        policy,
+        catalogue_backlog=catalogue_backlog,
+        higher_tiers=higher,
+        remaining_weekly_ops_usd=float(ops_budget.get("remaining_weekly_ops_usd") or 0.0),
+        min_headroom_usd=DEFAULT_MIN_HEADROOM_USD,
+    )
     plan = select_catalogue_overlay(
         list(rows or []),
         higher,
-        daily_cap=int(policy["daily_cap"]),
+        daily_cap=int(effective_cap),
     )
     block: dict[str, Any] = {
         "yielded": plan["yielded"],
         "blocked_by": plan["blocked_by"],
         "daily_cap": plan["daily_cap"],
+        "cap_resolution": cap_resolution,
         "estimated_memo_usd": policy["estimated_memo_usd"],
-        "estimated_daily_usd_at_cap": policy["estimated_daily_usd_at_cap"],
+        "estimated_daily_usd_at_cap": round(
+            max(0, int(plan["daily_cap"])) * float(policy["estimated_memo_usd"]), 2
+        ),
         "backlog": plan["catalogue_backlog"],
         "selected": [str(row.get("ticker") or "") for row in plan["catalogue"]],
         "evidence": plan["evidence"],
