@@ -727,9 +727,7 @@ def ingest_schedule_stats(
     examples: list[str] = []
     for workflow in INGEST_WORKFLOWS:
         runs_28 = [
-            run
-            for run in runs_by_workflow.get(workflow) or []
-            if _run_created(run) >= start_28
+            run for run in runs_by_workflow.get(workflow) or [] if _run_created(run) >= start_28
         ]
         runs = [run for run in runs_28 if _run_created(run) >= start_7]
         minutes_28 = 0.0
@@ -783,9 +781,7 @@ def ingest_schedule_stats(
         "late_start_minutes": LATE_START_MINUTES,
         "runs_7d": sum(row["runs"] for row in by_workflow.values()),
         "runner_hours_7d": round(sum(row["runner_hours"] for row in by_workflow.values()), 1),
-        "runner_hours_28d": round(
-            sum(row["runner_hours_28d"] for row in by_workflow.values()), 1
-        ),
+        "runner_hours_28d": round(sum(row["runner_hours_28d"] for row in by_workflow.values()), 1),
         "lost_7d": sum(row["lost"] for row in by_workflow.values()),
         "late_scheduled_starts_7d": sum(
             row["late_scheduled_starts"] for row in by_workflow.values()
@@ -1234,7 +1230,9 @@ def _update_fresh_efficiency_regression_streak(
     else:
         streak = 0
     tracking["fresh_efficiency_regression_streak"] = streak
-    tracking["fresh_efficiency_regression_last_day"] = as_of.isoformat() if regression_today else None
+    tracking["fresh_efficiency_regression_last_day"] = (
+        as_of.isoformat() if regression_today else None
+    )
     return streak
 
 
@@ -1420,11 +1418,7 @@ def runner_hours_fresh_efficiency_trend_finding(efficiency: dict[str, Any]) -> d
             + " Observe-only. "
             "See docs/ops/complete-names-scoreboard.md#runner-hours-per-complete-name."
         )
-        severity = (
-            "warn"
-            if efficiency.get("regression_vs_28d_baseline") or sustained
-            else "info"
-        )
+        severity = "warn" if efficiency.get("regression_vs_28d_baseline") or sustained else "info"
     return {
         "severity": severity,
         "category": "research",
