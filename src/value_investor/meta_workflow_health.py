@@ -284,7 +284,7 @@ def check_meta_workflow_failures(
         logs_by_run_id=logs_by_run_id,
         now=now,
     )
-  # Daily dedupe: at most one finding per signature per local_date unless new run_id
+    # Daily dedupe: at most one finding per signature per local_date unless new run_id
     deduped: list[MetaFailureMatch] = []
     sigs = store.get("signatures") or {}
     for row in matches:
@@ -327,11 +327,7 @@ def _fetch_meta_failure_runs(
             )
         except RuntimeError:
             rows = []
-        failures = [
-            r
-            for r in rows
-            if str(r.get("conclusion") or "") in {"failure", "timed_out"}
-        ]
+        failures = [r for r in rows if str(r.get("conclusion") or "") in {"failure", "timed_out"}]
         runs_by_workflow[workflow_file] = failures
         for run in failures[:2]:
             if log_budget <= 0:

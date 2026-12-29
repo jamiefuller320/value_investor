@@ -34,9 +34,7 @@ def test_classify_coalesce_json_and_excludes_pat():
 
 
 def test_classify_eng_agent_and_import_cron():
-    assert classify_meta_failure_log(
-        "engineering-agent.yml", "No open engineering tasks in queue"
-    )
+    assert classify_meta_failure_log("engineering-agent.yml", "No open engineering tasks in queue")
     assert classify_meta_failure_log("import-ingest-crons.yml", "HTTPError 401 Unauthorized")
 
 
