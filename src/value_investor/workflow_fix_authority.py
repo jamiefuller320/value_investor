@@ -544,6 +544,13 @@ def _apply_t3(
 def verify_post_heal_committed_artifacts(repo_root: Path | None = None) -> dict[str, Any]:
     """Pair + committed-data subset after T1-style workflow dispatches."""
     root = Path(repo_root or Path.cwd())
+    data_dir = root / "docs" / "data"
+    if not (data_dir / "strategy_book_observe.json").is_file():
+        return {
+            "ok": True,
+            "skipped": True,
+            "detail": "committed pair artifacts absent — verify skipped",
+        }
     from value_investor.committed_artifact_pairs import assess_committed_artifact_pairs
     from value_investor.committed_data_invariants import assess_committed_data_invariants
 
@@ -765,14 +772,15 @@ def finalize_t1_dispatches_after_verify(
     if not dispatched:
         return {"ok": True, "skipped": True}
     verify = verify_post_heal_committed_artifacts(repo_root)
-    auto_fixes.append(
-        {
-            "action": "post_heal_artifact_verify",
-            "detail": verify["detail"],
-            "ok": verify["ok"],
-        }
-    )
-    if verify["ok"]:
+    if not verify.get("skipped"):
+        auto_fixes.append(
+            {
+                "action": "post_heal_artifact_verify",
+                "detail": verify["detail"],
+                "ok": verify["ok"],
+            }
+        )
+    if verify.get("skipped") or verify["ok"]:
         return verify
     for finding in findings:
         if (

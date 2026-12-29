@@ -127,7 +127,7 @@ lane change and readiness gate (see N152 / P1 pin rules).
     sealed-book paths. |
 
   Every automated step appends to `self_heal_log.json` (`source=workflow_fix_authority`) and
-  `workflow_run_health.json` → `ladder_actions`. After T1 dispatches, **post-heal verify**
+  `workflow_run_health.json` → `ladder_actions`.   After T1 dispatches in **`run_ops_monitor`** (apply pass), **post-heal verify**
   runs committed pair + `committed_data` invariants; failures unmark `fixed:true` on dispatch
   findings. Store is in ops-monitor `GHA_COMMIT_OPTIONAL`.
 
