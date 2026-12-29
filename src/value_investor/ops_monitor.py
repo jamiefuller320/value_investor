@@ -7148,7 +7148,6 @@ def apply_auto_fixes(
     if apply:
         from value_investor.workflow_fix_authority import (
             apply_workflow_fix_authority_ladder,
-            finalize_t1_dispatches_after_verify,
         )
 
         has_tier0_main_fail = any(
