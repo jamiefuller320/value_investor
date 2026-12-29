@@ -2400,7 +2400,8 @@ def install_gap_fill_tsx_asia_filing_bodies_refresh_hook() -> None:
     ``afa8f40f7e8d96df`` (Automation scheduling needs attention): P1 ``filing_bodies``
     gaps on ``MRU.TO`` and ``1109.HK`` skipped the regional hook chain while factory
     ingest loops were behind; Sunday ingest-improvement dry runs can deepen bodies without
-    rememo spray.
+    rememo spray. Re-wraps ``prepare`` when autouse test isolation reloads the module but
+    leaves ``_installed`` set (eng-20261229-06).
     """
     from value_investor.research import gap_fill_sources
 
