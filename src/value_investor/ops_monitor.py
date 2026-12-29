@@ -7145,6 +7145,25 @@ def apply_auto_fixes(
                     finding.fixed = True
                     finding.action_taken = action
 
+    if apply:
+        from value_investor.workflow_fix_authority import (
+            apply_workflow_fix_authority_ladder,
+            finalize_t1_dispatches_after_verify,
+        )
+
+        ladder_results = apply_workflow_fix_authority_ladder(
+            findings,
+            apply=True,
+            data_dir=Path("docs/data"),
+            tasks_path=tasks_path,
+        )
+        results.extend(ladder_results)
+        finalize_t1_dispatches_after_verify(
+            findings,
+            results,
+            repo_root=Path(__file__).resolve().parents[2],
+        )
+
     return results
 
 
