@@ -16,6 +16,8 @@ from value_investor.engineering_sync import (
     resolve_dispatch_task_id,
     resolve_engineering_agent_dispatch,
     run_engineering_sync,
+    safe_open_pull_requests_for_agent,
+    should_skip_supervised_agent_dispatch,
 )
 from value_investor.engineering_tasks import (
     EngineeringTask,
@@ -59,6 +61,40 @@ def test_resolve_engineering_agent_dispatch_skips_pr_open(tmp_path: Path):
     out = resolve_engineering_agent_dispatch(task_id, tasks_path=tasks_path, open_prs=[])
     assert out.skip is True
     assert out.task_id is None
+
+
+def test_resolve_engineering_agent_dispatch_branch_skip_only_when_open_prs_known(
+    tmp_path: Path,
+):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    task_id = "eng-20261229-06"
+    tasks_path.write_text(
+        json.dumps({"tasks": [{**_task(task_id).to_dict(), "status": "merged"}]}),
+        encoding="utf-8",
+    )
+    open_prs = [{"headRefName": f"cursor/{task_id}-1de3"}]
+    out = resolve_engineering_agent_dispatch(
+        task_id, tasks_path=tasks_path, open_prs=open_prs
+    )
+    assert out.skip is True
+    assert "matching engineering PR" in out.reason
+
+    out_unknown = resolve_engineering_agent_dispatch(
+        task_id, tasks_path=tasks_path, open_prs=None
+    )
+    assert out_unknown.skip is True
+    assert "closed" in out_unknown.reason
+
+
+def test_should_skip_supervised_agent_dispatch_pr_only():
+    assert should_skip_supervised_agent_dispatch(skip=True, pr_only=True) is False
+    assert should_skip_supervised_agent_dispatch(skip=True, pr_only=False) is True
+    assert should_skip_supervised_agent_dispatch(skip=False, pr_only=True) is False
+
+
+@patch("value_investor.ops_monitor.list_open_pull_requests", side_effect=RuntimeError("api down"))
+def test_safe_open_pull_requests_for_agent_returns_none_on_error(_mock):
+    assert safe_open_pull_requests_for_agent() is None
 
 
 def test_resolve_engineering_agent_dispatch_skips_when_pr_branch_open(tmp_path: Path):

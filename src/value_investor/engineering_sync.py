@@ -182,6 +182,25 @@ def resolve_dispatch_task_id(
     return tasks[0].id if tasks else None
 
 
+def safe_open_pull_requests_for_agent() -> list[dict[str, Any]] | None:
+    """Best-effort open PR list for eng-agent resolve; None on API failure."""
+    try:
+        from value_investor.ops_monitor import list_open_pull_requests
+
+        return list_open_pull_requests()
+    except Exception as exc:
+        logger.warning(
+            "engineering-agent resolve: list_open_pull_requests failed: %s",
+            exc,
+        )
+        return None
+
+
+def should_skip_supervised_agent_dispatch(*, skip: bool, pr_only: bool) -> bool:
+    """True when the workflow should skip the supervised agent job (not pr_only PR step)."""
+    return bool(skip and not pr_only)
+
+
 def open_engineering_pr_for_task(
     task_id: str,
     open_prs: list[dict[str, Any]] | None,
@@ -230,7 +249,7 @@ def resolve_engineering_agent_dispatch(
             True,
             f"task {wanted} pr_open — skip agent dispatch",
         )
-    if open_engineering_pr_for_task(wanted, open_prs):
+    if open_prs is not None and open_engineering_pr_for_task(wanted, open_prs):
         return EngineeringAgentDispatchResolution(
             None,
             True,
