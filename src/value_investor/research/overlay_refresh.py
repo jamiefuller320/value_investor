@@ -1259,6 +1259,155 @@ def _refresh_gate_fields_on_sources(
     return out
 
 
+def _annual_income_decline_revenue_gap(financials: dict[str, Any]) -> dict[str, Any] | None:
+    """Return a gap dict when operating-decline annual revenue YoY is not evaluable after merge.
+
+    Finding family ``106863a1d493d9f9`` (Annual income gaps for operating-decline P1):
+    ASX library names such as ALK.AX often ship the latest FY with EPS only; gate-field
+    carry-forward does not run without ``fiscal_years_first_fetched``, but decline still
+    needs two revenue years.
+    """
+    from datetime import UTC, datetime
+
+    from value_investor.operating_decline_gate import (
+        REVENUE_LABELS,
+        _label_candidates,
+        _select_series,
+    )
+    from value_investor.research.annual_income_statement_merge import (
+        merge_supplemental_annual_income_statement,
+    )
+
+    merged = merge_supplemental_annual_income_statement(
+        _coerce_total_revenue_for_decline(financials)
+    )
+    income = merged.get("income_statement") or {}
+    if not income:
+        return {"why": "no_income_statement"}
+    as_of = datetime.now(UTC).date()
+    picked = _select_series(_label_candidates(income, REVENUE_LABELS, as_of), as_of)
+    if picked is not None and picked[1][1] is not None:
+        return None
+    return {"why": "revenue_yoy_not_evaluable"}
+
+
+def _coerce_total_revenue_for_decline(financials: dict[str, Any]) -> dict[str, Any]:
+    """Copy ``Operating Revenue`` onto ``Total Revenue`` when the latter is missing.
+
+    Yahoo ASX rows often use operating revenue on older FY keys while the latest year
+    lands on ``Total Revenue`` only after refetch; decline ``_select_series`` needs one
+    label across both years. Finding family ``106863a1d493d9f9``.
+    """
+    income = financials.get("income_statement")
+    if not isinstance(income, dict):
+        return financials
+
+    def _usable(value: Any) -> bool:
+        return isinstance(value, (int, float)) and value == value
+
+    changed = False
+    updated_income: dict[str, Any] = {}
+    for year, row in income.items():
+        if not isinstance(row, dict):
+            updated_income[str(year)] = row
+            continue
+        patched = dict(row)
+        if not _usable(patched.get("Total Revenue")) and _usable(patched.get("Operating Revenue")):
+            patched["Total Revenue"] = float(patched["Operating Revenue"])
+            changed = True
+        updated_income[str(year)] = patched
+    if not changed:
+        return financials
+    out = dict(financials)
+    out["income_statement"] = updated_income
+    return out
+
+
+def _persist_annual_income_merge_if_changed(
+    financials_path: Path,
+    financials: dict[str, Any],
+) -> dict[str, Any]:
+    from value_investor.quarterly_history_backfill import load_financials_dict
+    from value_investor.research.annual_income_statement_merge import (
+        merge_supplemental_annual_income_statement,
+    )
+    from value_investor.storage import write_json
+
+    financials = _coerce_total_revenue_for_decline(financials)
+    merged = merge_supplemental_annual_income_statement(financials)
+    prior = load_financials_dict(financials_path) or financials
+    if merged.get("income_statement") != prior.get("income_statement") or (
+        merged.get("annual_income_merged")
+        and merged.get("annual_income_merged") != prior.get("annual_income_merged")
+    ):
+        write_json(financials_path, merged, compact=True, compress=False)
+        return merged
+    return financials
+
+
+def _refresh_annual_income_decline_on_sources(
+    *,
+    ticker: str,
+    sources_dir: Path,
+) -> dict[str, Any]:
+    """Re-fetch Yahoo annual rows when supplemental merge still lacks revenue YoY.
+
+    Runs on ASX gap-closure batching; does not rememo or run the UK/ESEF gate ladder.
+    Finding family ``106863a1d493d9f9`` (Annual income gaps for operating-decline P1).
+    """
+    from value_investor.quarterly_history_backfill import load_financials_dict
+
+    sources_dir = Path(sources_dir)
+    financials_path = sources_dir / "financials_annual.json"
+    financials = load_financials_dict(financials_path)
+    if not financials:
+        return {"skipped": True, "note": "no_financials", "ticker": ticker}
+
+    gap_before = _annual_income_decline_revenue_gap(financials)
+    if gap_before is None:
+        return {"skipped": True, "note": "no_annual_income_decline_gap", "ticker": ticker}
+
+    out: dict[str, Any] = {
+        "ticker": ticker,
+        "skipped": False,
+        "gap_before": gap_before,
+        "note": "annual_income_decline_refresh",
+    }
+
+    financials = _persist_annual_income_merge_if_changed(financials_path, financials)
+    gap_before = _annual_income_decline_revenue_gap(financials)
+    if gap_before is None:
+        out["gap_after"] = None
+        out["merge_only"] = True
+        return out
+
+    statement_refresh: dict[str, Any] | None = None
+    try:
+        from value_investor.ftse_statement_fetch import fetch_one_annual_statement
+
+        fetched = fetch_one_annual_statement(
+            ticker,
+            sources_dir=sources_dir,
+        )
+        statement_refresh = {
+            "dry_run": fetched.dry_run,
+            "written": str(fetched.written) if fetched.written else None,
+        }
+    except Exception as exc:  # noqa: BLE001
+        logger.warning(
+            "Yahoo annual statement annual-income gap-fill refresh failed for %s: %s",
+            ticker,
+            exc,
+        )
+        statement_refresh = {"written": None, "note": str(exc)}
+    out["yahoo_annual_statement_refresh"] = statement_refresh
+
+    financials = load_financials_dict(financials_path) or financials
+    _persist_annual_income_merge_if_changed(financials_path, financials)
+    out["gap_after"] = _annual_income_decline_revenue_gap(load_financials_dict(financials_path))
+    return out
+
+
 def install_gap_fill_library_cold_filing_bodies_hydrate_hook() -> None:
     """Copy cold-store filing bodies into gap-fill packs before regional refetch ladders.
 
@@ -1406,9 +1555,22 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
                     company_name=str(kwargs.get("company_name") or ""),
                     sources_dir=sources_dir,
                 )
-                if not gate_refresh.get("skipped"):
+                annual_income_refresh: dict[str, Any] | None = None
+                if bucket == "asx":
+                    annual_income_refresh = _refresh_annual_income_decline_on_sources(
+                        ticker=ticker,
+                        sources_dir=sources_dir,
+                    )
+                if not gate_refresh.get("skipped") or (
+                    annual_income_refresh is not None and not annual_income_refresh.get("skipped")
+                ):
                     payload = dict(payload)
-                    payload["gate_fields_refresh"] = gate_refresh
+                    if not gate_refresh.get("skipped"):
+                        payload["gate_fields_refresh"] = gate_refresh
+                    if annual_income_refresh is not None and not annual_income_refresh.get(
+                        "skipped"
+                    ):
+                        payload["annual_income_decline_refresh"] = annual_income_refresh
                     payload["inventory"] = gap_fill_sources.inspect_local_sources(sources_dir)
                     map_path = sources_dir / "gap_fill_source_map.json"
                     resolved = resolve_json_path(map_path)
@@ -1419,15 +1581,33 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
                             source_map = dict(payload)
                         else:
                             source_map = dict(source_map)
-                        source_map["gate_fields_refresh"] = gate_refresh
+                        if not gate_refresh.get("skipped"):
+                            source_map["gate_fields_refresh"] = gate_refresh
+                        if annual_income_refresh is not None and not annual_income_refresh.get(
+                            "skipped"
+                        ):
+                            source_map["annual_income_decline_refresh"] = annual_income_refresh
                         source_map["inventory"] = payload["inventory"]
                         instructions = str(source_map.get("instructions") or "")
-                        if "gate_fields_refresh" not in instructions:
-                            source_map["instructions"] = (
-                                instructions.rstrip()
-                                + " Review gate_fields_refresh.gap_after when the vendor "
+                        extra = ""
+                        if "gate_fields_refresh" not in instructions and not gate_refresh.get(
+                            "skipped"
+                        ):
+                            extra += (
+                                " Review gate_fields_refresh.gap_after when the vendor "
                                 "left gate-read rows empty on a newly reported fiscal year."
                             )
+                        if (
+                            "annual_income_decline_refresh" not in instructions
+                            and annual_income_refresh is not None
+                            and not annual_income_refresh.get("skipped")
+                        ):
+                            extra += (
+                                " Review annual_income_decline_refresh.gap_after when ASX "
+                                "Yahoo annual rows still lack evaluable revenue YoY for decline."
+                            )
+                        if extra:
+                            source_map["instructions"] = instructions.rstrip() + extra
                         write_json(map_path, source_map, compact=False, compress=False)
             return payload
         companyfacts_refresh: dict[str, Any] | None = None
