@@ -162,6 +162,7 @@ def _cmd_pr_green(args: argparse.Namespace) -> int:
         wait=args.wait,
         timeout_seconds=args.timeout,
         poll_interval_seconds=args.poll,
+        min_settle_seconds=args.min_settle,
     )
     output = format_pr_green_output(result)
     if args.json:
@@ -307,6 +308,12 @@ def main(argv: list[str] | None = None) -> int:
         type=float,
         default=15.0,
         help="Seconds between polls with --wait (default: 15)",
+    )
+    pr_green_p.add_argument(
+        "--min-settle",
+        type=float,
+        default=None,
+        help="Seconds after first seeing head before coverage can pass (default: 60, env PR_GREEN_MIN_SETTLE_SECONDS)",
     )
     pr_green_p.add_argument("--json", action="store_true")
     pr_green_p.set_defaults(func=_cmd_pr_green)

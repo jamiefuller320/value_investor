@@ -40,6 +40,22 @@ EXIT_PENDING = 2
 
 DEFAULT_WAIT_TIMEOUT_SECONDS = 1800.0
 DEFAULT_POLL_INTERVAL_SECONDS = 15.0
+DEFAULT_MIN_SETTLE_SECONDS = 60.0
+CI_WORKFLOW_NAME = "CI"
+# PR CI job names as reported on check runs (see .github/workflows/ci.yml).
+DEFAULT_EXPECTED_PR_JOB_CHECKS = frozenset(
+    {
+        "validate",
+        "engineering-path-guard",
+        "test (0)",
+        "test (1)",
+        "test (2)",
+        "test (3)",
+    }
+)
+_ACTIVE_WORKFLOW_RUN_STATUSES = frozenset(
+    {"queued", "in_progress", "waiting", "pending", "requested"}
+)
 
 
 @dataclass(frozen=True)
@@ -60,6 +76,8 @@ class PrGreenResult:
     head_moved: bool = False
     timed_out: bool = False
     initial_head_sha: str | None = None
+    coverage_ready: bool = True
+    coverage_notes: list[str] = field(default_factory=list)
 
     @property
     def total_count(self) -> int:
@@ -71,7 +89,11 @@ class PrGreenResult:
 
     @property
     def is_green(self) -> bool:
-        return bool(self.checks) and all(row.category == "pass" for row in self.checks)
+        return (
+            self.coverage_ready
+            and bool(self.checks)
+            and all(row.category == "pass" for row in self.checks)
+        )
 
     @property
     def has_pending(self) -> bool:
@@ -111,6 +133,8 @@ class PrGreenResult:
             lines.append(f"{tag}: {row.name}{suffix}")
         if self.timed_out and self.has_pending:
             lines.append("timed out waiting for checks to finish")
+        for note in self.coverage_notes:
+            lines.append(f"coverage: {note}")
         return lines
 
 
@@ -301,6 +325,72 @@ def fetch_checks_for_sha(
     return _merge_checks(unified)
 
 
+def fetch_workflow_runs_for_sha(
+    sha: str,
+    *,
+    repo: str,
+    gh_api: GhApiCaller | None = None,
+) -> list[dict[str, Any]]:
+    caller = gh_api or _run_gh_api
+    owner, name = repo.split("/", 1)
+    return _paginate_list(
+        f"/repos/{owner}/{name}/actions/runs?head_sha={sha}&per_page=100&page={{page}}",
+        "workflow_runs",
+        gh_api=caller,
+    )
+
+
+def _min_settle_seconds(override: float | None) -> float:
+    if override is not None:
+        return max(0.0, float(override))
+    raw = os.environ.get("PR_GREEN_MIN_SETTLE_SECONDS", "").strip()
+    if raw:
+        try:
+            return max(0.0, float(raw))
+        except ValueError:
+            pass
+    return DEFAULT_MIN_SETTLE_SECONDS
+
+
+def assess_ci_coverage(
+    checks: list[UnifiedCheck],
+    workflow_runs: list[dict[str, Any]],
+    *,
+    settle_ok: bool,
+    expected_job_names: frozenset[str] | None = None,
+) -> tuple[bool, list[str]]:
+    """Return whether required CI jobs/workflows registered and settled on the head."""
+    expected = expected_job_names or DEFAULT_EXPECTED_PR_JOB_CHECKS
+    notes: list[str] = []
+
+    if not settle_ok:
+        notes.append("settle window not elapsed for head")
+        return False, notes
+
+    ci_runs = [row for row in workflow_runs if str(row.get("name") or "") == CI_WORKFLOW_NAME]
+    if not ci_runs:
+        notes.append("no CI workflow run registered for head yet")
+        return False, notes
+
+    active = [
+        row
+        for row in workflow_runs
+        if str(row.get("status") or "").strip().lower() in _ACTIVE_WORKFLOW_RUN_STATUSES
+    ]
+    if active:
+        names = ", ".join(str(row.get("name") or "workflow") for row in active[:4])
+        notes.append(f"workflow run(s) still active on head: {names}")
+        return False, notes
+
+    present = {row.name for row in checks}
+    missing = sorted(name for name in expected if name not in present)
+    if missing:
+        notes.append("checks not registered yet: " + ", ".join(missing))
+        return False, notes
+
+    return True, notes
+
+
 def evaluate_pr_green(
     pr_number: int,
     *,
@@ -309,6 +399,8 @@ def evaluate_pr_green(
     wait: bool = False,
     timeout_seconds: float = DEFAULT_WAIT_TIMEOUT_SECONDS,
     poll_interval_seconds: float = DEFAULT_POLL_INTERVAL_SECONDS,
+    min_settle_seconds: float | None = None,
+    expected_job_names: frozenset[str] | None = None,
     sleep_fn: Callable[[float], None] = time.sleep,
     monotonic_fn: Callable[[], float] = time.monotonic,
 ) -> PrGreenResult:
@@ -322,15 +414,31 @@ def evaluate_pr_green(
     initial_head = fetch_pr_head_sha(pr_number, repo=resolved_repo, gh_api=caller)
     head_sha = initial_head
     head_moved = False
+    settle_required = _min_settle_seconds(min_settle_seconds)
+    head_first_seen: dict[str, float] = {}
 
     while True:
+        now = monotonic_fn()
+        if head_sha not in head_first_seen:
+            head_first_seen[head_sha] = now
+        settle_ok = (now - head_first_seen[head_sha]) >= settle_required
+
         checks = fetch_checks_for_sha(head_sha, repo=resolved_repo, gh_api=caller)
+        workflow_runs = fetch_workflow_runs_for_sha(head_sha, repo=resolved_repo, gh_api=caller)
+        coverage_ready, coverage_notes = assess_ci_coverage(
+            checks,
+            workflow_runs,
+            settle_ok=settle_ok,
+            expected_job_names=expected_job_names,
+        )
         result = PrGreenResult(
             pr_number=pr_number,
             head_sha=head_sha,
             checks=checks,
             head_moved=head_moved,
             initial_head_sha=initial_head,
+            coverage_ready=coverage_ready,
+            coverage_notes=coverage_notes,
         )
         if result.is_green or result.failing_checks:
             return result
