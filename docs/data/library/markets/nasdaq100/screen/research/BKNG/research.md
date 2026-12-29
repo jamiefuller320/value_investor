@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 72 · Updated 2026-12-28T22:15:53.572844+00:00 · Mode: structured_verdict_update_
+_Version 73 · Updated 2026-12-29T14:36:58.728052+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: On-file ~$9.09bn FCF and unchanged screen metrics still confirm the buy case; the lone rebound headline is price colour, not new issuer disclosures.
+Rationale: On-file ~$9.09bn FCF and unchanged buy-screen metrics still confirm the case; Cuba-linked travel selloff headlines are cyclical sentiment, not new disclosures.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -360,4 +360,9 @@ Filing-backed fundamentals and the buy screen are unchanged.
 ### 2026-12-28T22:15:53.572844+00:00
 Since the 18:35 UTC verdict, one Yahoo piece cites a ~29% one-year decline (including dividends) and a rebound setup near ~$153; the summary adds no fundamentals.  
 EDGAR re-fetch at 22:15 UTC still shows 23 filings, all with bodies; no new extracts.  
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-29T14:36:58.728052+00:00
+Since the 28 Dec 22:15 UTC verdict, two items are a Yahoo travel-sector dip piece after the Cuba attack and a Simply Wall St undervaluation headline; summaries add no issuer fundamentals.  
+EDGAR re-fetch at 14:36 UTC on 29 Dec still shows 23 filings and 22 bodies; the 13 Nov 8-K remains without a body extract.  
 Filing-backed fundamentals and the buy screen are unchanged.

@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 27 · Updated 2026-12-28T22:16:14.804393+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-29T14:37:13.984520+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.62
 Call63: inline
-Rationale: An empty late-Dec news pull leaves milvexian and Eliquis LOE/IRA overhangs intact, so research still only partly supports the screen’s strong buy.
+Rationale: Late-Dec commentary recycles milvexian and cliff overhangs alongside FCF/value pieces, so research still only partly supports the screen’s strong buy.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -123,4 +123,9 @@ Milvexian LIBREXIA Stroke miss and Eliquis patent-cliff/IRA overhang are unchang
 
 ### 2026-12-28T22:16:14.804393+00:00
 Since 18:35 UTC, the 22:15 news batch returned no articles; milvexian and Eliquis-cliff/IRA overhang are unchanged.  
+No new issuer SEC filings in supplied sources; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-29T14:37:13.984520+00:00
+Since 28 Dec, the 29 Dec batch adds GuruFocus DCF undervaluation and Seeking Alpha noting milvexian setback with solid FCF; a Jan 2027 call-option page is noise only.  
+Milvexian LIBREXIA Stroke miss and Eliquis patent-cliff/IRA overhang are unchanged.  
 No new issuer SEC filings in supplied sources; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.

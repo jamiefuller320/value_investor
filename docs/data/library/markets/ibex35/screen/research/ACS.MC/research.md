@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 1 · Updated 2026-12-29T00:48:25.219366+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2026-12-29T14:04:07.064499+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,5 +10,12 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.58
 Call63: inline
-Rationale: ESEF FY25 notes show pension gaps and leverage strain; the screen’s FCF-yield/GARP case still rests on ~€1.3bn filing-aligned FCF and 35.5% Yahoo growth, unreconciled in bodies to ~€2.3bn FY25 FCF (Yahoo) or ~14% FY25/FY24 EPS.
+Rationale: Filings still show pension underfunding and leverage; the buy screen’s FCF-yield case leans on ~€1.3bn filing-aligned FCF vs ~€2.3bn Yahoo FY25 and near-nil TTM FCF—research neither confirms nor clears that gap.
 RiskTags: cyclical, leverage, pension, governance, key_person
+
+## Weekly updates
+
+### 2026-12-29T14:04:07.064499+00:00
+No new articles in the since-last-run news batch; only macro and financials were re-fetched.  
+FY25 Yahoo FCF ~€2.3bn versus filing-aligned ~€1.3bn is unchanged; the quarterly roll-up still shows TTM FCF ~€0.  
+ESEF FY25 pension deficits and net debt ~€2.3bn in filing bodies are unchanged.
