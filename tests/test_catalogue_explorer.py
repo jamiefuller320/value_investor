@@ -1680,6 +1680,141 @@ def test_run_one_handoff_skips_set_aside_and_no_improve_parked(tmp_path: Path) -
     assert picked["t212_ticker"] == "OPEN_US_EQ"
 
 
+def test_handoff_selector_deprioritises_no_improve_passes(tmp_path: Path) -> None:
+    from value_investor.catalogue_explorer import save_state, select_next_catalogue_handoff_ingest
+
+    gap = {
+        "total": 2,
+        "with_body": 1,
+        "period_coverage": {
+            "annual": {"total": 1, "with_body": 0},
+            "interim": {"total": 1, "with_body": 1},
+        },
+    }
+    state = {
+        "schema_version": 1,
+        "cursor_epoch": CURSOR_EPOCH,
+        "handoffs": [
+            {
+                "t212_ticker": "STUCK_BE_EQ",
+                "yahoo": "STUCK",
+                "signal": "strong_buy",
+                "status": "done",
+                "ingest_no_improve_passes": 2,
+                "ingest": {"filings_summary": gap},
+            },
+            {
+                "t212_ticker": "FRESH_US_EQ",
+                "yahoo": "FRESH",
+                "signal": "buy",
+                "status": "done",
+                "ingest": {"filings_summary": gap},
+            },
+        ],
+    }
+    save_state(state, tmp_path)
+    picked, depth = select_next_catalogue_handoff_ingest(state, library_root=tmp_path)
+    assert depth == 2
+    assert picked is not None
+    assert picked["t212_ticker"] == "FRESH_US_EQ"
+
+
+def test_deepen_handoff_records_no_improve_passes(tmp_path: Path) -> None:
+    from value_investor.catalogue_explorer import save_state, select_next_catalogue_handoff_ingest
+
+    stuck_summary = {"total": 0, "with_body": 0}
+    state = {
+        "schema_version": 1,
+        "cursor_epoch": CURSOR_EPOCH,
+        "handoffs": [
+            {
+                "t212_ticker": "GIMB_BE_EQ",
+                "yahoo": "GIMB.BR",
+                "signal": "buy",
+                "status": "done",
+                "ingest": {"filings_summary": stuck_summary},
+            }
+        ],
+    }
+    save_state(state, tmp_path)
+
+    def ingest(inst: dict, _screen: dict, _root: Path) -> dict:
+        return {"filings_summary": stuck_summary, "financial_years": 0}
+
+    out = run_one_handoff(tmp_path, ingest=ingest)
+    assert out["action"] == "ran"
+    assert out["deepen"] is True
+    assert out["improved"] == 0
+
+    saved = json.loads((tmp_path / "catalogue_explorer.json").read_text(encoding="utf-8"))
+    row = saved["handoffs"][0]
+    assert row["ingest_no_improve_passes"] == 1
+
+    picked, depth = select_next_catalogue_handoff_ingest(saved, library_root=tmp_path)
+    assert depth == 1
+    assert picked is not None
+    assert picked["t212_ticker"] == "GIMB_BE_EQ"
+
+
+def test_no_filing_after_n_passes_set_aside(tmp_path: Path) -> None:
+    from value_investor.catalogue_explorer import (
+        SET_ASIDE_NO_IMPROVE_PASSES,
+        classify_catalogue_set_aside_reason,
+        refresh_catalogue_handoff_fields,
+    )
+
+    row = {
+        "t212_ticker": "GIMB_BE_EQ",
+        "yahoo": "GIMB.BR",
+        "signal": "buy",
+        "status": "done",
+    }
+    summary = {"total": 0, "with_body": 0}
+    assert (
+        classify_catalogue_set_aside_reason(
+            row, summary, no_improve_passes=SET_ASIDE_NO_IMPROVE_PASSES
+        )
+        == "no_filing_after_n_passes"
+    )
+    row["ingest_no_improve_passes"] = SET_ASIDE_NO_IMPROVE_PASSES
+    row["ingest"] = {"filings_summary": summary}
+    refresh_catalogue_handoff_fields(row)
+    assert row["set_aside"]["reason"] == "no_filing_after_n_passes"
+
+
+def test_handoff_no_progress_ops_finding(tmp_path: Path) -> None:
+    from value_investor.catalogue_explorer import save_state
+
+    gap = {
+        "total": 1,
+        "with_body": 0,
+        "period_coverage": {"annual": {"total": 1, "with_body": 0}},
+    }
+    state = {
+        "schema_version": 1,
+        "cursor_epoch": CURSOR_EPOCH,
+        "handoffs": [
+            {
+                "t212_ticker": "GIMB_BE_EQ",
+                "yahoo": "GIMB.BR",
+                "signal": "buy",
+                "status": "done",
+                "ingest_no_improve_passes": 2,
+                "ingest": {"filings_summary": gap},
+            }
+        ],
+    }
+    path = tmp_path / "catalogue_explorer.json"
+    save_state(state, tmp_path)
+    found = check_catalogue_explorer(state_path=path)
+    titles = [row.title for row in found]
+    assert "Catalogue handoff deepen no-progress" in titles
+    warn = next(row for row in found if row.title == "Catalogue handoff deepen no-progress")
+    assert warn.severity == "warn"
+    assert warn.auto_fixable is False
+    assert "GIMB_BE_EQ" in warn.summary
+
+
 def test_default_full_ingest_links_catalogue_sources_when_reusing_library(tmp_path: Path) -> None:
     from value_investor.catalogue_universe import catalogue_sources_dir
 
