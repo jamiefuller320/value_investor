@@ -207,21 +207,6 @@ jobs:
             ftse-strategy-book-slot-ranking-bench --repo-root . --apply
           fi
 
-      # Close reviews and post-sale notes are rebuilt from the observe store just
-      # written, so the committed notes name the same observe generation (L735).
-      # Ops-monitor still refreshes them daily. A failure must not block the commit.
-      - name: Refresh strategy book close reviews and post-sale notes
-        continue-on-error: true
-        env:
-          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
-        run: |
-          set -euo pipefail
-          if [ "${DRY_RUN}" = "true" ]; then
-            ftse-strategy-book-reviews --data-dir docs/data --no-persist
-          else
-            ftse-strategy-book-reviews --data-dir docs/data
-          fi
-
       # Observe-only post-exit path for early primary closes. Does not change
       # the sealed exit, post-sale notes, or reopen a position.
       # See docs/ops/strategy-book-post-exit-counterfactual.md.
@@ -399,6 +384,41 @@ jobs:
           else
             ftse-strategy-book-fair-value --repo-root .
           fi
+
+      # Close reviews and post-sale notes must match the observe store in the same
+      # commit (test_committed_notes_match_the_observe_store). Rebuild immediately
+      # before the artifact commit so a mid-job reviews failure cannot leave stale
+      # notes on main. Ops-monitor still refreshes them daily.
+      - name: Refresh strategy book close reviews and post-sale notes
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            ftse-strategy-book-reviews --data-dir docs/data --no-persist
+            exit 0
+          fi
+          ftse-strategy-book-reviews --data-dir docs/data
+          python3 - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          observe = json.loads(
+              Path("docs/data/strategy_book_observe.json").read_text(encoding="utf-8")
+          )
+          notes = json.loads(
+              Path("docs/data/strategy_book_post_sale_notes.json").read_text(encoding="utf-8")
+          )
+          og = observe.get("generated_at")
+          ng = notes.get("observe_generated_at")
+          if og != ng:
+              print(
+                  f"::error::post-sale notes observe_generated_at {ng!r} "
+                  f"does not match strategy_book_observe.json {og!r}",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          PY
 
       # This workflow is the single writer for the strategy-book JSON stores.
       # Email-report excludes them. Charts stay shared with publish.

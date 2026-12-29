@@ -359,12 +359,30 @@ def test_notes_lag_tolerates_only_settling_closes() -> None:
 
 
 def test_forward_job_rewrites_post_sale_notes_with_the_observe_store() -> None:
-    workflow = (REPO / ".github/workflows/strategy-book-forward.yml").read_text(encoding="utf-8")
+    import yaml
+
+    path = REPO / ".github/workflows/strategy-book-forward.yml"
+    workflow = path.read_text(encoding="utf-8")
     walk = workflow.index("ftse-strategy-book-forward --repo-root . --apply")
-    refresh = workflow.index("ftse-strategy-book-reviews --data-dir docs/data\n")
-    assert walk < refresh
+    commit_name = workflow.index("Commit strategy-book forward artifacts")
+    refresh = workflow.rindex("ftse-strategy-book-reviews --data-dir docs/data\n")
+    assert walk < refresh < commit_name
     owned = workflow[workflow.index('export GHA_COMMIT_OWNED="') :]
     owned = owned[: owned.index("gha_commit_artifacts.sh")]
     assert "docs/data/strategy_book_observe.json" in owned
     assert "docs/data/strategy_book_post_sale_notes.json" in owned
     assert "docs/data/strategy_book_review_queue.json" in owned
+    assert "observe_generated_at" in workflow[refresh:commit_name]
+
+    steps = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"]["forward"]["steps"]
+    refresh_step = next(
+        step
+        for step in steps
+        if step.get("name") == "Refresh strategy book close reviews and post-sale notes"
+    )
+    assert refresh_step.get("continue-on-error") is not True
+    commit_idx = next(
+        i for i, step in enumerate(steps) if step.get("name") == "Commit strategy-book forward artifacts"
+    )
+    refresh_idx = steps.index(refresh_step)
+    assert refresh_idx == commit_idx - 1
