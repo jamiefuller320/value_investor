@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 45 · Updated 2026-12-28T22:40:52.588804+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-29T19:05:32.572274+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: outperform
-Rationale: Evening batch: Kalkine cites QSST A Trust stake headline only; strong_buy and ~$2.4bn TTM FCF unchanged—Q3 10-Q themes still support accumulate, not full strong_buy.
+Rationale: 29 Dec evening batch is technical-only; strong_buy and ~$2.4bn TTM FCF unchanged—July filing themes still favour accumulate over full strong_buy alignment.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -226,3 +226,13 @@ No material change to filing-backed hold, capex or leverage since the 25 Dec ref
 28 Dec evening batch: Kalkine cites QSST A Trust initial ownership of ~63.2m shares—not corroborated in supplied SEC filing extracts.  
 Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
 No material change to filing-backed hold, capex or leverage since the 18:58 UTC refresh.
+
+### 2026-12-29T15:03:24.085855+00:00
+News batch since the 28 Dec 22:40 UTC refresh is empty; no new headlines or SEC filings in this pull.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change.
+
+### 2026-12-29T19:05:32.572274+00:00
+29 Dec 19:05 UTC batch: Stock Traders Daily cites a break below $35.48 support—technical commentary not corroborated in supplied filings.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change to filing-backed hold, capex or leverage since the 15:03 UTC refresh.

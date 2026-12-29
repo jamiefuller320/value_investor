@@ -1,6 +1,6 @@
 # Jack Henry & Associates, Inc. (JKHY) — Research memo
 
-_Version 27 · Updated 2026-12-28T22:37:21.614458+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2026-12-29T19:01:45.403675+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Empty 28 Dec evening news batch; unchanged ~$507m FCF buy and Q1 FY27 filings—research confirms the screen; 15 Dec Barclays cyber cut still uncorroborated in SEC extracts.
+Rationale: Empty 19:01 UTC news batch; unchanged ~$507m FCF buy and Q1 FY27 filings—research confirms the screen; 15 Dec Barclays cyber cut still uncorroborated in SEC extracts.
 RiskTags: competitive, regulatory, litigation
 
 ## Weekly updates
@@ -141,4 +141,14 @@ Filings and screen inputs are unchanged; Q1 FY27, FY26 10-K and the ~$507m FCF *
 ### 2026-12-28T22:37:21.614458+00:00
 No material change since the 18:56 UTC run on 28 Dec.  
 The 22:37 UTC news batch is empty, with no new SEC or operational detail.  
+Filings and screen inputs are unchanged; Q1 FY27, FY26 10-K and the ~$507m FCF **buy** signal stand.
+
+### 2026-12-29T15:00:31.276024+00:00
+No material change since the 28 Dec 22:37 UTC run.  
+The 29 Dec 15:00 UTC news batch is empty, with no new SEC or operational detail.  
+Filings and screen inputs are unchanged; Q1 FY27, FY26 10-K and the ~$507m FCF **buy** signal stand.
+
+### 2026-12-29T19:01:45.403675+00:00
+No material change since the 29 Dec 15:00 UTC run.  
+The 19:01 UTC news batch is empty, with no new SEC or operational detail.  
 Filings and screen inputs are unchanged; Q1 FY27, FY26 10-K and the ~$507m FCF **buy** signal stand.

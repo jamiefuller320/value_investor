@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 89 · Updated 2026-12-28T22:22:44.280261+00:00 · Mode: structured_verdict_update_
+_Version 91 · Updated 2026-12-29T18:44:47.074821+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
+Confidence: 0.66
 Call63: underperform
-Rationale: Filing-backed FY26 FCF still fits the screen, but softer cRPO/Q4 guidance, 10-Q leverage and debt-per-share commentary weaken the Strong Buy overlay; no new filings since the 3 Dec 10-Q.
+Rationale: FY26 FCF still fits the screen, but softer cRPO/Q4 guidance, 10-Q leverage and unverified M&A/pricing headlines weaken the Strong Buy overlay; support-break chatter adds timing risk.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -440,4 +440,14 @@ Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze context are unchange
 ### 2026-12-28T22:22:44.280261+00:00
 28 Dec FourWeekMBA cites per-share debt rising from about $9 to $50 in coverage—not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
+Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged.
+
+### 2026-12-29T14:43:32.888115+00:00
+29 Dec coverage reports completion of the US$3.6bn Fin acquisition and a pivot toward usage- and outcome-based pricing; that is not corroborated by a new primary filing in the pack.  
+Headlines mix Meta/Anthropic enterprise-agent rivalry, “dead money” and further-drawdown concern with Agentforce anecdotes, fresh analyst backing and cheapness commentary—not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.
+
+### 2026-12-29T18:44:47.074821+00:00
+29 Dec afternoon headlines add a reported break below ~$159.83 support, ~40% drawdown/dividend commentary and Anthropic-takeover speculation—not issuer disclosures.
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.
 Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged.

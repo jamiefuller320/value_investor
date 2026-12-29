@@ -137,6 +137,7 @@ CURSOR_RESET_REASON = (
 STATE_NAME = "catalogue_explorer.json"
 EXPLORER_TITLE = "Catalogue explorer"
 EXPLORER_UNREADABLE_TITLE = "Catalogue explorer state unreadable"
+HANDOFF_NO_PROGRESS_STALL_TITLE = "Catalogue handoff deepen no-progress"
 
 
 class CatalogueStateUnreadable(ValueError):
@@ -161,6 +162,7 @@ SET_ASIDE_REASONS = frozenset(
         "no_filing_source_de_domestic",
         "no_filing_source_lse",
         "no_body_after_n_passes",
+        "no_filing_after_n_passes",
     }
 )
 # ISIN issuer country (first two chars) treated as home for a T212 listing venue.
@@ -1941,12 +1943,13 @@ def _handoff_ingest_sort_key(
 
     summary = filings_summary_of(row)
     pending_first = 0 if str(row.get("status") or "") == "pending" else 1
+    no_improve = int(row.get("ingest_no_improve_passes") or 0)
     pseudo = {
         "key_filing_bodies": catalogue_key_bodies_parity(summary),
         "signal": row.get("signal"),
         "ticker": str(row.get("t212_ticker") or ""),
     }
-    return (pending_first, catalogue_overlay_sort_key(pseudo))
+    return (pending_first, no_improve, catalogue_overlay_sort_key(pseudo))
 
 
 def select_next_catalogue_handoff_ingest(
@@ -2015,6 +2018,7 @@ def run_one_handoff(
     )
     if row is None:
         return {"action": "idle", "reason": "no_handoff", "pending": 0, "deepen_queue": queue_depth}
+    before_summary = filings_summary_of(row)
     if deepen:
         row["status"] = "pending"
     row, changed = _apply_handoff_update(fresh, ticker, update)
@@ -2028,7 +2032,6 @@ def run_one_handoff(
             else None
         )
         summary = dict(ingest_summary) if isinstance(ingest_summary, dict) else {}
-        before_summary = filings_summary_of(row)
         before_bodies = _summary_int(before_summary, "with_body")
         after_bodies = _summary_int(summary, "with_body")
         body_improved = max(0, after_bodies - before_bodies)
@@ -2037,6 +2040,7 @@ def run_one_handoff(
             before_summary=before_summary,
             after_summary=summary,
             improved=body_improved,
+            library_root=root,
         )
     if not changed:
         idle = {key: value for key, value in row.items() if key != "_unchanged"}
@@ -2181,6 +2185,13 @@ def classify_catalogue_set_aside_reason(
         and not catalogue_key_bodies_parity(summary)
     ):
         return "no_body_after_n_passes"
+    if (
+        no_improve_passes >= SET_ASIDE_NO_IMPROVE_PASSES
+        and total <= 0
+        and _catalogue_ingest_attempted(row)
+        and not catalogue_is_second_listing(row, summary, library_root=library_root)
+    ):
+        return "no_filing_after_n_passes"
     return None
 
 
@@ -2192,6 +2203,8 @@ def _revisit_trigger_for_set_aside(reason: str) -> str:
     if reason == "no_filing_source_lse":
         return "new_lse_filing_fetcher_or_catalogue_refresh"
     if reason == "no_body_after_n_passes":
+        return "catalogue_refresh_or_ingest_source_improvement"
+    if reason == "no_filing_after_n_passes":
         return "catalogue_refresh_or_ingest_source_improvement"
     return "catalogue_refresh"
 
@@ -2888,6 +2901,46 @@ def _stamp(value: Any) -> datetime | None:
     if parsed.tzinfo is None:
         return parsed.replace(tzinfo=UTC)
     return parsed
+
+
+def handoff_no_progress_stall_summary(
+    state: dict[str, Any] | None,
+    *,
+    library_root: Path | None = None,
+    warn_passes: int = 2,
+) -> str | None:
+    """Warn when open_fillable deepen rows keep recording no body progress."""
+    if warn_passes < 1:
+        return None
+    stalled: list[str] = []
+    for row in (state or {}).get("handoffs") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("signal") or "") not in BUY_SIGNALS:
+            continue
+        if str(row.get("status") or "") == "left_tier":
+            continue
+        passes = int(row.get("ingest_no_improve_passes") or 0)
+        if passes < warn_passes:
+            continue
+        summary = filings_summary_of(row)
+        if catalogue_handoff_bucket(row, summary, library_root=library_root) != "open_fillable":
+            continue
+        token = str(row.get("t212_ticker") or "").upper()
+        if token:
+            stalled.append(f"{token}({passes})")
+    if not stalled:
+        return None
+    sample = ", ".join(stalled[:8])
+    extra = len(stalled) - 8
+    if extra > 0:
+        sample = f"{sample}, +{extra} more"
+    return (
+        f"{len(stalled)} open fillable handoff(s) have ≥{warn_passes} deepen passes "
+        f"without new filing bodies ({sample}). The handoff selector deprioritises "
+        f"them and sets aside after {SET_ASIDE_NO_IMPROVE_PASSES} passes; investigate "
+        f"stale fetchers or venue gaps."
+    )
 
 
 def home_rescreen_stall_summary(

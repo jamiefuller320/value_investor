@@ -1,6 +1,6 @@
 # Johnson Service Group PLC (JSG.L) — Research memo
 
-_Version 14 · Updated 2026-12-28T22:40:22.132576+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-29T19:05:02.843658+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.70
 Call63: underperform
-Rationale: Indexed disclosure is still the 2 December profit downgrade and weaker FY27 outlook; research weakens the strong buy screen on fundamentals, not valuation alone.
+Rationale: Indexed disclosure still offers no revision to the 2 December profit downgrade; research continues to weaken the strong buy screen on fundamentals, not valuation alone.
 RiskTags: cyclical, competitive, leverage, pension, accounting, liquidity
 
 ## Weekly updates
@@ -78,4 +78,14 @@ No material change versus the 2 December trading update.
 ### 2026-12-28T22:40:22.132576+00:00
 Later 28 December news batch (since the morning refresh) returned zero articles; filings were re-indexed the same evening with no RNS after the 24 December routine CFO PDMR notice.  
 No trading update or revision to the 2 December FY26/FY27 profit outlook.  
+No material change versus the 2 December trading update.
+
+### 2026-12-29T15:02:57.931474+00:00
+29 December news batch since the 28 December evening refresh returned zero articles; filings were re-indexed the same day.
+Indexed RNS adds nothing after the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.
+No material change versus the 2 December trading update.
+
+### 2026-12-29T19:05:02.843658+00:00
+Evening 29 December news batch since the afternoon refresh returned zero articles; filings were re-indexed the same evening (~19:02 UTC).
+Indexed RNS adds nothing after the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.
 No material change versus the 2 December trading update.

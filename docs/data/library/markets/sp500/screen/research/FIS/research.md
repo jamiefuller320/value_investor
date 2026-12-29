@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 85 · Updated 2026-12-28T22:25:49.128149+00:00 · Mode: structured_verdict_update_
+_Version 87 · Updated 2026-12-29T18:49:58.808958+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.72
 Call63: underperform
-Rationale: No new issuer disclosure this refresh; on-file Q3 leverage, paused buybacks, trimmed outlook and litigation still weaken the strong buy screen.
+Rationale: No new disclosure since the 21 Dec CFO 8-K; the 18:49 UTC batch is generic hedge-fund commentary only—on-file Q3 leverage, paused buybacks, trimmed outlook and litigation still weaken the strong buy screen.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -422,4 +422,14 @@ No material change: Q3 leverage, paused buybacks, trimmed outlook and litigation
 ### 2026-12-28T22:25:49.128149+00:00
 No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
 The incremental news batch since the 18:43 UTC refresh on 28 Dec has no articles.  
+No material change: Q3 leverage, paused buybacks, trimmed outlook and litigation are unchanged.
+
+### 2026-12-29T14:46:41.576813+00:00
+No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
+Incremental news is one listed-options chart page with no issuer-specific disclosure.  
+No material change: Q3 leverage, paused buybacks, trimmed outlook and litigation are unchanged.
+
+### 2026-12-29T18:49:58.808958+00:00
+No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
+Incremental news is one Yahoo hedge-fund bets round-up with no issuer-specific disclosure in the supplied summary.  
 No material change: Q3 leverage, paused buybacks, trimmed outlook and litigation are unchanged.

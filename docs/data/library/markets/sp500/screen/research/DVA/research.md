@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 77 · Updated 2026-12-28T22:25:07.897279+00:00 · Mode: structured_verdict_update_
+_Version 79 · Updated 2026-12-29T18:48:46.560203+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: outperform
-Rationale: On-file FCF and screen cheapness mildly support strong_buy; unchanged reimbursement, leverage, litigation and holder-liquidity risks keep the overlay only partly aligned.
+Rationale: Filing-backed cash generation supports the strong_buy screen, but persistent reimbursement, leverage, litigation and holder-liquidity risks keep research only partly aligned.
 RiskTags: regulatory, leverage, litigation, liquidity
 
 ## Weekly updates
@@ -383,4 +383,14 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 ### 2026-12-28T22:25:07.897279+00:00
 No material change since the 18:42 UTC refresh on 28 December.  
 The 22:24 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.
+
+### 2026-12-29T14:45:43.458863+00:00
+No material change since the 28 December 22:25 UTC refresh.  
+The 29 December news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.
+
+### 2026-12-29T18:48:46.560203+00:00
+No material change since the 29 December 14:45 UTC refresh.  
+The 18:48 UTC news batch adds no articles; the filing pack is unchanged.  
 HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong buy**.

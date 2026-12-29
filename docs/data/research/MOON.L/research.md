@@ -1,6 +1,6 @@
 # Moonpig Group PLC (MOON.L) — Research memo
 
-_Version 26 · Updated 2026-12-28T22:46:02.304578+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2026-12-29T19:09:28.197541+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Empty 28 Dec evening news batch; no RNS since 23 Dec—8 Dec H1 still confirms the buy screen while leverage, liquidity and softer orders keep accumulate timing.
+Rationale: 29 Dec evening batch is one off-topic hit only; no RNS since 23 Dec—8 Dec H1 still modestly confirms buy while leverage, liquidity and demand caveats favour accumulate.
 RiskTags: leverage, liquidity, competitive, cyclical
 
 ## Weekly updates
@@ -137,5 +137,15 @@ Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity 
 
 ### 2026-12-28T22:46:02.304578+00:00
 No new articles in the 28 Dec (22:45 UTC) news batch since the 19:03 refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-29T15:08:42.684121+00:00
+No new articles in the 29 Dec news batch since the 28 Dec refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-29T19:09:28.197541+00:00
+29 Dec (19:08 UTC) news batch adds one off-topic SpaceX/moon article only; nothing Moonpig-specific since the 15:08 refresh.  
 No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
 Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.

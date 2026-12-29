@@ -1,6 +1,6 @@
 # Fresenius Medical Care AG (FME.DE) — Research memo
 
-_Version 74 · Updated 2026-12-28T22:28:01.385987+00:00 · Mode: structured_verdict_update_
+_Version 76 · Updated 2026-12-29T18:51:56.934410+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.45
 Call63: underperform
-Rationale: Research still weakens strong_buy: Q3 US reimbursement and sceptical broker targets persist; mis-indexed Investegate bodies and an empty annual extract cap confidence.
+Rationale: Research still weakens strong_buy: sceptical broker targets and Q3 US reimbursement remain unresolved; mis-indexed Investegate filings and an empty annual extract cap conviction.
 RiskTags: regulatory, leverage, competitive, pension, governance, key_person, other
 
 ## Weekly updates
@@ -369,3 +369,13 @@ Q3 US reimbursement and broker caution persist; Investegate bodies remain Future
 No material change since the 18:46 UTC refresh: the 22:25 UTC news batch adds no articles.  
 28 Dec financials refetch is unchanged in substance (Q3 revenue ~€4.9bn; vendor TTM FCF ~€1.72bn).  
 Q3 US reimbursement and broker caution persist; Investegate bodies remain Future Metals NL (AIM FME) and the annual company-numbers extract is still empty.
+
+### 2026-12-29T14:48:53.741968+00:00
+One AktienCheck piece (29 Dec) cites only six cents of YTD gains and analyst targets still below the share; no new operating figures.
+29 Dec financials refetch is unchanged in substance (Q3 revenue ~€4.9bn; vendor TTM FCF ~€1.79bn).
+Investegate filing bodies remain Future Metals NL (AIM FME); the annual company-numbers extract is still empty.
+
+### 2026-12-29T18:51:56.934410+00:00
+No material change since the 14:48 UTC refresh: the 18:50 UTC news batch adds no articles.  
+29 Dec financials refetch is unchanged in substance (Q3 revenue ~€4.9bn; vendor TTM FCF ~€1.72bn).  
+Q3 US reimbursement and broker caution persist; Investegate bodies remain Future Metals NL and the annual company-numbers extract is still empty.

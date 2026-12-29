@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 31 · Updated 2026-12-28T22:20:28.851367+00:00 · Mode: structured_verdict_update_
+_Version 33 · Updated 2026-12-29T18:42:41.092532+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Research stays neutral on Hold: filing-aligned cash supports quality, but stretched metrics, empty Yahoo quarterly cashflow and absent VES filing detail leave valuation/FCF-yield concerns only partly resolved.
+Rationale: Research stays neutral on Hold: filing-aligned cash supports quality, but stretched valuation, empty Yahoo quarterly cashflow and undisclosed VES terms leave FCF-yield concerns unresolved.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -163,4 +163,14 @@ Screen signal remains Hold; VES deal terms are still absent from supplied filing
 ### 2026-12-28T22:20:28.851367+00:00
 No new articles in the 22:20 UTC news batch since the 18:38 refresh.  
 Yahoo annuals re-fetched 28 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; VES deal terms are still absent from supplied filings.
+
+### 2026-12-29T14:41:29.552561+00:00
+Since the 28 Dec refresh, the news batch adds two Kalkine items (29 Dec) on defence-sector share attention and the US defence software/VES narrative; no new filing text.
+Yahoo annuals re-fetched 29 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).
+Screen signal remains Hold; VES deal terms are still absent from supplied filings.
+
+### 2026-12-29T18:42:41.092532+00:00
+No new articles in the 18:42 UTC news batch since the 14:41 refresh.  
+Yahoo annuals re-fetched 29 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; VES deal terms are still absent from supplied filings.
