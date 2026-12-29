@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `still_in_buy_set` · updated 2026-12-27T07:47:01.788604+00:00
+Track: `still_in_buy_set` · updated 2026-12-29T08:04:51.416742+00:00
 
 ## Portfolio loser feedback
 

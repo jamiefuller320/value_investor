@@ -374,8 +374,8 @@ def test_each_bind_path_and_market_rules(tmp_path: Path) -> None:
     assert future_fcf["key_filing_bodies"] is True
 
     no_screen_fcf = _row(payload, "alpha", "EEE")
-    assert no_screen_fcf["fcf_basis_bound"] is False
-    assert no_screen_fcf["fcf_screen_ttm"] is None
+    assert no_screen_fcf["fcf_basis_bound"] is True
+    assert no_screen_fcf["fcf_screen_ttm"] == 10.0
 
     diverges = _row(payload, "alpha", "FFF")
     assert diverges["fcf_basis_bound"] is True
@@ -642,6 +642,75 @@ def test_cross_market_research_dir_resolves_shared_ticker(tmp_path: Path) -> Non
     assert row["has_research_folder"] is True
     assert row["fcf_basis_bound"] is True
     assert row["fcf_screen_ttm"] == 90.0
+
+
+def test_stub_local_research_folder_joins_sibling_memo_and_bodies(tmp_path: Path) -> None:
+    """A local sources-only stub must not hide a richer peer shard (overlay + filing bodies)."""
+    status = tmp_path / "market_status.json"
+    _write_status(status, graduated=["cac40", "euro_stoxx50"], skipped=[])
+    cac = _screen(tmp_path, "cac40")
+    peer = _screen(tmp_path, "euro_stoxx50")
+    _write_summary(cac, "2026-11-04T00:00:00+00:00")
+    _write_signals(
+        cac,
+        [
+            {
+                "ticker": "TTE.PA",
+                "name": "TotalEnergies",
+                "signal": "strong_buy",
+                "free_cashflow": "100",
+            },
+        ],
+    )
+    _write_run(
+        cac,
+        "20261101_120000",
+        "2026-11-01T12:00:00+00:00",
+        [_signal("TTE.PA", "strong_buy", "100", adjusted="strong_buy", verdict="")],
+    )
+    stub = cac / "research" / "TTE.PA" / "sources" / "filings"
+    stub.mkdir(parents=True)
+    (stub / "filings_index.json").write_text(
+        json.dumps(
+            {
+                "fetched_at": BEFORE,
+                "summary": {
+                    "total": 1,
+                    "with_body": 0,
+                    "period_coverage": {
+                        "annual": {"total": 1, "with_body": 0},
+                        "interim": {"total": 0, "with_body": 0},
+                    },
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    shared = peer / "research"
+    _write_index(shared, "TTE.PA", fetched_at=BEFORE, annual_bodies=2)
+    _write_research(shared, "TTE.PA", updated_at=FRESH, verdict="accumulate")
+    _write_financials(
+        shared,
+        "TTE.PA",
+        fetched_at=BEFORE,
+        operating_cashflow=200.0,
+        capital_expenditure=-50.0,
+    )
+
+    payload = run_library_decision_input_inventory(
+        library_root=tmp_path,
+        market_status_path=status,
+        store_path=tmp_path / "store.json",
+        as_of=AS_OF,
+        persist=False,
+    )
+    row = _row(payload, "cac40", "TTE.PA")
+    assert row["key_filing_bodies"] is True
+    assert row["overlay_bound"] is True
+    assert row["research_verdict"] == "accumulate"
+    assert row["memo_recent"] is True
+    assert "overlay_bound" not in row["gaps"]
+    assert "key_filing_bodies" not in row["gaps"]
 
 
 def test_undated_bridge_does_not_bind(tmp_path: Path) -> None:

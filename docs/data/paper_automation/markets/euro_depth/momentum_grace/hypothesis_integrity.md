@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `momentum_grace` · updated 2026-12-27T07:47:16.428627+00:00
+Track: `momentum_grace` · updated 2026-12-29T08:05:10.870151+00:00
 
 ## Portfolio loser feedback
 
@@ -24,7 +24,7 @@ Track: `momentum_grace` · updated 2026-12-27T07:47:16.428627+00:00
 - data_quality 1.00
 - conviction 91%
 
-### TTE.PA — intact / hold_tolerate (+0.0%)
+### TTE.PA — intact / hold_tolerate (-0.0%)
 - still buy
 - research accumulate
 - cheapness family still passes

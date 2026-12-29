@@ -1,13 +1,13 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-27T08:46:54.738514+01:00",
+    "local_time": "2026-12-29T09:04:43.989343+01:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-27T09:00:00+01:00",
-    "settle_at": "2026-12-27T09:30:00+01:00",
+    "market_open_at": "2026-12-29T09:00:00+01:00",
+    "settle_at": "2026-12-29T09:30:00+01:00",
     "can_act": false,
-    "reason": "before market open"
+    "reason": "waiting for open settle (30 min after 09:00 Europe/Paris)"
   },
   "trades": [],
   "plan": {
@@ -65,7 +65,7 @@
         "ticker": "EG7.IR",
         "name": "FBD Holdings plc",
         "signal": "strong_buy",
-        "conviction_score": 0.7487,
+        "conviction_score": 0.7526,
         "price": 19.75
       },
       {
@@ -140,7 +140,7 @@
         "name": "FBD Holdings plc",
         "reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
         "target_value": 220.88,
-        "conviction_score": 0.7487,
+        "conviction_score": 0.7526,
         "signal": "strong_buy"
       }
     ],
@@ -2241,9 +2241,43 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-29T08:48:17.180059+01:00",
+        "portfolio_value": 997.19,
+        "cash": 455.12,
+        "contributed_capital": 1000.0,
+        "positions": 3,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.8349
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-29T09:04:43.989343+01:00",
+        "portfolio_value": 997.06,
+        "cash": 455.12,
+        "contributed_capital": 1000.0,
+        "positions": 3,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.8347
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-27T08:46:54.738514+01:00",
+    "last_mark_at": "2026-12-29T09:04:43.989343+01:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {},
@@ -2273,7 +2307,7 @@
     "schema_version": 2,
     "market_id": "euro_depth",
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-12-27T07:47:01.786302+00:00",
+    "generated_at": "2026-12-29T08:04:51.414389+00:00",
     "observe_only": true,
     "open_count": 13,
     "closed_count": 0,
@@ -2352,7 +2386,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-12-27T07:47:01.787425+00:00",
+    "generated_at": "2026-12-29T08:04:51.415545+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -2406,27 +2440,28 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 13,
+      "hold_closed_count": 14,
       "swap_closed_count": 0,
       "hold_with_data_quality_count": 15,
       "gaps": [
-        "hold_recovery closed episodes=13 (target >=15)",
+        "hold_recovery closed episodes=14 (target >=15)",
         "swap_rotation closed rotations=0 (target >=10)"
       ],
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
     },
     "hold_recovery": {
       "open": {
-        "count": 2,
-        "recovered_to_breakeven": 2,
+        "count": 1,
+        "recovered_to_breakeven": 1,
         "close_reasons": {
-          "open": 2
+          "open": 1
         }
       },
       "closed": {
-        "count": 13,
-        "recovered_to_breakeven": 9,
+        "count": 14,
+        "recovered_to_breakeven": 10,
         "close_reasons": {
+          "recovered_max_window": 1,
           "sold_while_underwater": 4,
           "sold_while_recovered": 9
         }
@@ -2458,8 +2493,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "still_in_buy_set",
-    "updated_at": "2026-12-27T07:47:01.788604+00:00",
-    "as_of": "2026-12-27T08:46:54.738514+01:00",
+    "updated_at": "2026-12-29T08:04:51.416742+00:00",
+    "as_of": "2026-12-29T09:04:43.989343+01:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2638,28 +2673,28 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-12-27T07:47:01.790125+00:00",
+    "generated_at": "2026-12-29T08:04:51.418298+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 13,
+      "closed_total": 14,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 2,
+      "open_with_thesis": 1,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 12,
-          "recovery_rate": 0.6667,
-          "sold_underwater_rate": 0.3333,
-          "mean_peak_unrealized_pct": 0.0281,
-          "mean_trough_unrealized_pct": 0.0137,
+          "closed_count": 13,
+          "recovery_rate": 0.6923,
+          "sold_underwater_rate": 0.3077,
+          "mean_peak_unrealized_pct": 0.0359,
+          "mean_trough_unrealized_pct": 0.0116,
           "outcome_labels": {
-            "sold_underwater": 4,
-            "recovered": 8
+            "recovered": 9,
+            "sold_underwater": 4
           }
         },
         "broken": {
@@ -2698,7 +2733,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
-      "hold_closed_with_thesis": 13,
+      "hold_closed_with_thesis": 14,
       "swap_sell_legs_with_thesis": 0,
       "gaps": [
         "hold thesis buckets thin (broken=1; target >=3 each)",
@@ -2713,7 +2748,7 @@
     "schema_version": 1,
     "track_id": "still_in_buy_set",
     "observe_only": true,
-    "generated_at": "2026-12-27T07:47:01.794595+00:00",
+    "generated_at": "2026-12-29T08:04:51.422643+00:00",
     "open_count": 1,
     "closed_count": 15,
     "scored_count": 15,
@@ -2782,7 +2817,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-12-27T08:46:54.738514+01:00",
+    "generated_at": "2026-12-29T09:04:43.989343+01:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2806,17 +2841,17 @@
       },
       "evidence_validity": "Additive observe store \u2014 does not invalidate prior NAV / decision-review / exit_shadow marks. Those remain valid for what they measured. Do not back-label historical NAV as dual-path sleeve evidence."
     },
-    "open_count": 40,
-    "closed_count": 26,
+    "open_count": 39,
+    "closed_count": 27,
     "open_by_capital_status": {
       "on_book": 3,
       "off_book": 11,
-      "never_funded": 26
+      "never_funded": 25
     },
     "closed_by_capital_status": {
       "on_book": 0,
       "off_book": 1,
-      "never_funded": 25
+      "never_funded": 26
     },
     "readiness": {
       "ready_for_sleeve_timing_analysis": false,
@@ -2838,7 +2873,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "still_in_buy_set",
-    "generated_at": "2026-12-27T08:46:54.738514+01:00",
+    "generated_at": "2026-12-29T09:04:43.989343+01:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -2869,9 +2904,9 @@
         "algo_reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
         "shadow_verdict": "agree",
         "reasons": [
-          "Explicit still-in-candidates rebuy block matches algo_reason: name never left the buy pool since exit.",
-          "still_buyish true with strong_buy screen_signal and accumulate research_verdict supports low-churn skip over immediate rebuy.",
-          "rank_drop 0 with conviction_rank equal to entry_rank (1) shows no leave-buy-cohort deterioration under the hold gate."
+          "Explicit still-in-candidates rebuy block matches never having left the buy pool since exit.",
+          "still_buyish true with strong_buy screen signal and accumulate research verdict; overlay_bound true.",
+          "rank_drop 0 with entry_rank equal to conviction_rank (1); no material rank deterioration versus hold gate."
         ],
         "evidence": [
           {
@@ -2927,8 +2962,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "still_in_buy_set",
-        "logged_at": "2026-12-27T08:46:54.738514+01:00",
-        "proposal_id": "still_in_buy_set:UMI.BR:rebuy_skip:2026-12-27T08:46:54.738514+01:00",
+        "logged_at": "2026-12-29T09:04:43.989343+01:00",
+        "proposal_id": "still_in_buy_set:UMI.BR:rebuy_skip:2026-12-29T09:04:43.989343+01:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -2963,9 +2998,9 @@
         "algo_reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
         "shadow_verdict": "agree",
         "reasons": [
-          "Still-in-candidates rebuy block per algo_reason is coherent while the name remains in the candidate pool.",
-          "still_buyish true, strong_buy signal, and accumulate overlay align skip-rebuy with sustained buyish status.",
-          "rank_drop 0 at conviction_rank 4 matching entry_rank indicates insufficient deterioration to force rebuy churn."
+          "Rebuy skip is consistent with still-in-candidates block while name remained in the buy candidate pool.",
+          "still_buyish true, strong_buy signal, accumulate verdict; rank_drop 0 at conviction_rank 4 unchanged from entry_rank.",
+          "Skipping rebuy reduces churn when leave-buy-cohort is not indicated by screen or rank evidence."
         ],
         "evidence": [
           {
@@ -3021,8 +3056,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "still_in_buy_set",
-        "logged_at": "2026-12-27T08:46:54.738514+01:00",
-        "proposal_id": "still_in_buy_set:C5H.IR:rebuy_skip:2026-12-27T08:46:54.738514+01:00",
+        "logged_at": "2026-12-29T09:04:43.989343+01:00",
+        "proposal_id": "still_in_buy_set:C5H.IR:rebuy_skip:2026-12-29T09:04:43.989343+01:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -3057,9 +3092,9 @@
         "algo_reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
         "shadow_verdict": "agree",
         "reasons": [
-          "Rebuy_skip follows the documented still-in-candidates block in algo_reason.",
-          "still_buyish with strong_buy and accumulate research verdict favors holding the skip versus capacity-bump rebuy.",
-          "rank_drop 0 and stable rank (5 at entry and now) satisfy hold-gate logic for agree."
+          "Algo_reason documents still-in-candidates rebuy block; action aligns with sustained candidacy since exit.",
+          "still_buyish with strong_buy and accumulate; conviction_rank 5 unchanged from entry_rank (rank_drop 0).",
+          "No decisive signal to leave buy cohort; rebuy_skip agrees with low-churn policy on this evidence."
         ],
         "evidence": [
           {
@@ -3102,12 +3137,6 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
           }
         ],
         "judge_backend": "llm",
@@ -3115,8 +3144,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "still_in_buy_set",
-        "logged_at": "2026-12-27T08:46:54.738514+01:00",
-        "proposal_id": "still_in_buy_set:DTE.DE:rebuy_skip:2026-12-27T08:46:54.738514+01:00",
+        "logged_at": "2026-12-29T09:04:43.989343+01:00",
+        "proposal_id": "still_in_buy_set:DTE.DE:rebuy_skip:2026-12-29T09:04:43.989343+01:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -3151,9 +3180,9 @@
         "algo_reason": "Still-in-candidates rebuy block \u2014 name never left the buy candidate pool since exit",
         "shadow_verdict": "agree",
         "reasons": [
-          "algo_reason states name never left buy candidates since exit; rebuy_skip is consistent with that policy.",
-          "still_buyish true with strong_buy screen_signal and accumulate research overlay supports agree.",
-          "rank_drop 0 with entry_rank and conviction_rank both 6 shows no decisive leave-buy-cohort signal."
+          "Still-in-candidates rebuy block applies; rebuy_skip avoids re-entry churn while still_buyish remains true.",
+          "strong_buy screen_signal, accumulate research_verdict, rank_drop 0 with rank 6 stable versus entry_rank.",
+          "Evidence does not support treating exit as leave-buy-cohort; agree with skip rebuy."
         ],
         "evidence": [
           {
@@ -3196,12 +3225,6 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
           }
         ],
         "judge_backend": "llm",
@@ -3209,8 +3232,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "still_in_buy_set",
-        "logged_at": "2026-12-27T08:46:54.738514+01:00",
-        "proposal_id": "still_in_buy_set:EG7.IR:rebuy_skip:2026-12-27T08:46:54.738514+01:00",
+        "logged_at": "2026-12-29T09:04:43.989343+01:00",
+        "proposal_id": "still_in_buy_set:EG7.IR:rebuy_skip:2026-12-29T09:04:43.989343+01:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -3249,7 +3272,7 @@
     "review": {
       "schema_version": 1,
       "track_id": "still_in_buy_set",
-      "generated_at": "2026-12-27T08:46:54.738514+01:00",
+      "generated_at": "2026-12-29T09:04:43.989343+01:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
@@ -3284,7 +3307,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-27T07:47:10.488771+00:00",
+  "generated_at": "2026-12-29T08:05:02.549232+00:00",
   "track_id": "still_in_buy_set",
   "track_label": "Still-in-buy-set hold twin (rank-drop<3, never-left-candidates, CD2; Suite A)",
   "is_primary_learning_track": false,

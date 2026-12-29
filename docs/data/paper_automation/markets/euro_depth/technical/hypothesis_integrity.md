@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `technical` · updated 2026-12-27T07:46:03.556736+00:00
+Track: `technical` · updated 2026-12-29T08:04:17.577776+00:00
 
 ## Portfolio loser feedback
 
@@ -15,14 +15,14 @@ Track: `technical` · updated 2026-12-27T07:46:03.556736+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 45%
+- conviction 43%
 
-### ERIC-B.ST — intact / hold_tolerate (+15.5%)
+### ERIC-B.ST — intact / hold_tolerate (+15.4%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 69%
+- conviction 71%
 
 ### AD.AS — intact / hold_tolerate (+17.2%)
 - still strong_buy
