@@ -157,7 +157,14 @@ def test_buy_screen_hit_is_handed_off_before_the_next_name(tmp_path: Path):
         (target / "screening_snapshot.json").write_text("{}", encoding="utf-8")
         return {
             "financial_years": 4,
-            "filings_summary": {"with_body": 2},
+            "filings_summary": {
+                "total": 2,
+                "with_body": 2,
+                "period_coverage": {
+                    "annual": {"total": 1, "with_body": 1},
+                    "interim": {"total": 1, "with_body": 1},
+                },
+            },
             "snapshot_path": str(target / "screening_snapshot.json"),
         }
 
