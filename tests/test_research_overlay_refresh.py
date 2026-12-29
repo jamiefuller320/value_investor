@@ -11,7 +11,7 @@ from unittest.mock import patch
 import pytest
 
 from value_investor.research import gap_fill_sources
-from value_investor.storage import write_json
+from value_investor.storage import read_json, write_json
 
 
 def _fresh_gap_fill_prepare():
@@ -1389,6 +1389,84 @@ def test_maybe_refresh_strategy_book_slot_ranking_bench_skips_when_fresh(
     out = maybe_refresh_strategy_book_slot_ranking_bench(repo_root=tmp_path, now=slot)
     assert out.get("skipped") is True
     mock_refresh.assert_not_called()  # type: ignore[attr-defined]
+
+
+@patch("value_investor.strategy_book_memo_job.run_pending_fill_memo_pass")
+def test_maybe_refresh_strategy_book_pending_fill_memo_pass_when_missing(
+    mock_run: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261229-04 / a176f8190a2ac0e0: backfill missing pending_fill_memo_pass on forward status."""
+    from value_investor.research.overlay_refresh import (
+        maybe_refresh_strategy_book_pending_fill_memo_pass,
+    )
+    from value_investor.strategy_book_rules import FORWARD_STATUS_NAME, forward_live
+    from value_investor.strategy_book_signals import repo_paths
+
+    paths = repo_paths(tmp_path)
+    paths.data.mkdir(parents=True, exist_ok=True)
+    paths.registration.write_text(
+        json.dumps(
+            {
+                "registration_id": "owner-strategy-book-v0",
+                "signed_at": "2026-01-01T00:00:00+00:00",
+                "forward_live": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    slot = datetime(2026, 12, 29, 21, 30, tzinfo=UTC)
+    write_json(
+        paths.data / FORWARD_STATUS_NAME,
+        {
+            "generated_at": slot.isoformat(),
+            "forward_live": True,
+            "pending_fill": 2,
+        },
+        compact=True,
+    )
+    mock_run.return_value = {  # type: ignore[attr-defined]
+        "spend_enabled": True,
+        "pending_fill_candidates": 2,
+        "requested": 1,
+        "attempted": 1,
+        "observe_only": True,
+    }
+    assert forward_live(paths.registration)
+    out = maybe_refresh_strategy_book_pending_fill_memo_pass(repo_root=tmp_path, now=slot)
+    assert out["refreshed"] is True
+    mock_run.assert_called_once()  # type: ignore[attr-defined]
+    stored = read_json(paths.data / FORWARD_STATUS_NAME)
+    assert isinstance(stored.get("pending_fill_memo_pass"), dict)
+    assert stored["pending_fill_memo_pass"]["requested"] == 1
+
+
+@patch("value_investor.strategy_book_memo_job.run_pending_fill_memo_pass")
+def test_maybe_refresh_strategy_book_pending_fill_memo_pass_skips_when_present(
+    mock_run: object,
+    tmp_path: Path,
+) -> None:
+    from value_investor.research.overlay_refresh import (
+        maybe_refresh_strategy_book_pending_fill_memo_pass,
+    )
+    from value_investor.strategy_book_rules import FORWARD_STATUS_NAME
+    from value_investor.strategy_book_signals import repo_paths
+
+    paths = repo_paths(tmp_path)
+    paths.data.mkdir(parents=True, exist_ok=True)
+    paths.registration.write_text("{}", encoding="utf-8")
+    slot = datetime(2026, 12, 29, 21, 30, tzinfo=UTC)
+    write_json(
+        paths.data / FORWARD_STATUS_NAME,
+        {
+            "generated_at": slot.isoformat(),
+            "pending_fill_memo_pass": {"pending_fill_candidates": 0, "requested": 0},
+        },
+        compact=True,
+    )
+    out = maybe_refresh_strategy_book_pending_fill_memo_pass(repo_root=tmp_path, now=slot)
+    assert out.get("skipped") is True
+    mock_run.assert_not_called()  # type: ignore[attr-defined]
 
 
 def test_gap_fill_library_cold_hydrate_materializes_cold_only_bodies(
