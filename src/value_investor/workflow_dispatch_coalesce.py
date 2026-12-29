@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from value_investor.storage import read_json, write_json
+from value_investor.workflow_pat import resolve_github_api_token, workflow_dispatch_blocked_reason
 
 logger = logging.getLogger(__name__)
 
@@ -533,6 +534,17 @@ def coalesced_dispatch_workflow(
     """Dispatch when idle; otherwise persist the request without creating a GHA run."""
     workflow_file = workflow_file.strip()
     normalized = normalize_workflow_inputs(inputs)
+    blocked = workflow_dispatch_blocked_reason()
+    if blocked:
+        logger.info("Skipping coalesced workflow dispatch: %s", blocked)
+        return {
+            "action": "skipped",
+            "workflow": workflow_file,
+            "coalesced": uses_dispatch_coalesce(workflow_file),
+            "reason": blocked,
+            "source": source,
+        }
+    token = token or resolve_github_api_token()
     if not uses_dispatch_coalesce(workflow_file):
         _raw_dispatch_workflow(workflow_file, normalized, ref=ref, repo=repo, token=token)
         return {
@@ -585,6 +597,16 @@ def flush_pending_workflow_dispatch(
 ) -> dict[str, Any]:
     """Dispatch the queue head when the lane is idle; remaining rows stay queued."""
     workflow_file = workflow_file.strip()
+    blocked = workflow_dispatch_blocked_reason()
+    if blocked:
+        logger.info("Skipping flush workflow dispatch: %s", blocked)
+        return {
+            "action": "skipped",
+            "workflow": workflow_file,
+            "reason": blocked,
+            "source": source,
+        }
+    token = token or resolve_github_api_token()
     if workflow_dispatch_busy(workflow_file, repo=repo, token=token, exclude_run_id=exclude_run_id):
         queue = list_pending_queue(workflow_file, path=pending_path)
         active = active_or_queued_runs(

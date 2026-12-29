@@ -225,6 +225,28 @@ def test_coalesced_dispatch_queues_when_lane_busy(tmp_path: Path, monkeypatch):
     assert pending_path.exists()
 
 
+def test_coalesced_dispatch_uses_actions_gh_token(monkeypatch):
+    monkeypatch.delenv("WORKFLOW_DISPATCH_PAT", raising=False)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.setenv("GH_TOKEN", "ghs_actions_only")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/value_investor")
+    monkeypatch.setattr(
+        "value_investor.workflow_dispatch_coalesce.active_or_queued_runs",
+        lambda *a, **k: [],
+    )
+    posted: list[str] = []
+
+    def _fake_post(path, *, body, token=None):
+        posted.append(token or "")
+        return None
+
+    monkeypatch.setattr("value_investor.ops_monitor.github_api_post", _fake_post)
+    result = coalesced_dispatch_workflow("ingest-loop.yml", {"force": "true"}, source="gha-test")
+    assert result["action"] == "dispatched"
+    assert posted == ["ghs_actions_only"]
+
+
 def test_coalesced_dispatch_runs_when_idle(tmp_path: Path, monkeypatch):
     pending_path = tmp_path / "pending.json"
     monkeypatch.setattr(
