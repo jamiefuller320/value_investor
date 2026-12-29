@@ -15,7 +15,6 @@ from value_investor.workflow_fix_authority import (
     choose_initial_tier,
     ladder_actions_in_window,
     requires_t3_hub_only,
-    t0_verify_failures_for_signature,
     verify_post_heal_committed_artifacts,
 )
 from value_investor.workflow_run_health import MAIN_WORKFLOW_FAILED_PREFIX, tier0_display_name

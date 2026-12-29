@@ -8,7 +8,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from value_investor.storage import read_json, write_json
+from value_investor.storage import write_json
 from value_investor.workflow_failure_classifier import (
     RCA_DATA_STUCK,
     RCA_FINDINGS_EXIT,
@@ -21,7 +21,6 @@ from value_investor.workflow_failure_classifier import (
 )
 from value_investor.workflow_run_health import (
     MAIN_WORKFLOW_FAILED_PREFIX,
-    STORE_FILENAME,
     TIER_0_WORKFLOW_SPECS,
     WORKFLOW_FAILURE_STREAK_PREFIX,
     load_workflow_run_health,
@@ -179,7 +178,10 @@ def choose_initial_tier(
 ) -> str:
     if requires_t3_hub_only(workflow_file, log_text, rca_class=rca_class):
         return "T3"
-    if streak_finding or t0_verify_failures_for_signature(log, signature, now=now) >= T0_VERIFY_FAIL_ESCALATE_T2:
+    if (
+        streak_finding
+        or t0_verify_failures_for_signature(log, signature, now=now) >= T0_VERIFY_FAIL_ESCALATE_T2
+    ):
         return "T2"
     if rca_class == RCA_TRANSIENT_INFRA:
         return "T0"
@@ -355,14 +357,17 @@ def _apply_t0(
         return "skipped", {"reason": "workflow not eligible for T0 rerun"}
     if open_entry_for_signature(heal_log, sig_key):
         return "skipped", {"reason": "open self_heal entry for signature"}
-    if ladder_actions_in_window(
-        heal_log,
-        tier="T0",
-        signature=sig_key,
-        workflow_file=workflow_file,
-        now=now,
-        hours=24,
-    ) >= T0_MAX_PER_SIGNATURE_24H:
+    if (
+        ladder_actions_in_window(
+            heal_log,
+            tier="T0",
+            signature=sig_key,
+            workflow_file=workflow_file,
+            now=now,
+            hours=24,
+        )
+        >= T0_MAX_PER_SIGNATURE_24H
+    ):
         return "skipped", {"reason": "T0 cap (2 per signature / 24h)"}
 
     playbook = choose_playbook(signature, kind="failure", log_text=log_text)
@@ -429,14 +434,17 @@ def _apply_t2(
     sig_key = str(signature.get("signature") or "")
     if _open_task_for_signature(tasks_path, sig_key, workflow_file):
         return "skipped", {"reason": "open engineering task for signature"}
-    if ladder_actions_in_window(
-        heal_log,
-        tier="T2",
-        signature=sig_key,
-        workflow_file=workflow_file,
-        now=now,
-        days=7,
-    ) >= T2_MAX_DISPATCH_PER_SIGNATURE_WEEK:
+    if (
+        ladder_actions_in_window(
+            heal_log,
+            tier="T2",
+            signature=sig_key,
+            workflow_file=workflow_file,
+            now=now,
+            days=7,
+        )
+        >= T2_MAX_DISPATCH_PER_SIGNATURE_WEEK
+    ):
         kind = f"{SOURCE}:hub_weekly_cap"
         solution = (
             f"T2 auto-dispatch cap ({T2_MAX_DISPATCH_PER_SIGNATURE_WEEK}/week) for signature "
@@ -722,10 +730,7 @@ def apply_workflow_fix_authority_ladder(
                 )
             continue
 
-        reason = (
-            "Live-capital / strategy / gate / LLM path — hub only (T3). "
-            f"rca={rca_class}."
-        )
+        reason = f"Live-capital / strategy / gate / LLM path — hub only (T3). rca={rca_class}."
         status, meta = _apply_t3(
             workflow_file=workflow_file,
             signature=signature,
@@ -770,8 +775,10 @@ def finalize_t1_dispatches_after_verify(
     if verify["ok"]:
         return verify
     for finding in findings:
-        if getattr(finding, "fixed", False) and finding.action_taken and "dispatched" in str(
-            finding.action_taken
+        if (
+            getattr(finding, "fixed", False)
+            and finding.action_taken
+            and "dispatched" in str(finding.action_taken)
         ):
             finding.fixed = False
             finding.action_taken = (
