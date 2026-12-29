@@ -32,6 +32,19 @@ _SHARE_FIELDS = (
     "Basic Average Shares",
 )
 
+# Yahoo annual income rows may use spaced labels or camelCase on newer periods.
+_UNUSUAL_ITEM_SPECS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("Total Unusual Items", ("Total Unusual Items", "TotalUnusualItems")),
+    (
+        "Total Unusual Items Excluding Goodwill",
+        (
+            "Total Unusual Items Excluding Goodwill",
+            "TotalUnusualItemsExcludingGoodwill",
+        ),
+    ),
+    ("Special Income Charges", ("Special Income Charges", "SpecialIncomeCharges")),
+)
+
 _ROSTER_SECTION = "## FTSE 350 order"
 _ROSTER_ROW = re.compile(r"^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|")
 
@@ -205,6 +218,14 @@ def _latest_statement_row(block: Any) -> dict[str, Any] | None:
     return row if isinstance(row, dict) else None
 
 
+def _statement_row_value(row: dict[str, Any], labels: tuple[str, ...]) -> float | None:
+    for label in labels:
+        number = _optional_float(row.get(label))
+        if number is not None:
+            return number
+    return None
+
+
 def _statement_facts(path: Path | None) -> dict[str, Any]:
     """Figures already stored on one annual statement. Missing lines stay missing."""
 
@@ -259,16 +280,10 @@ def _statement_facts(path: Path | None) -> dict[str, Any]:
         if "Diluted EPS" in latest_income:
             facts["diluted_eps"] = _optional_float(latest_income.get("Diluted EPS"))
         unusual: list[tuple[str, float]] = []
-        for field in (
-            "Total Unusual Items",
-            "Total Unusual Items Excluding Goodwill",
-            "Special Income Charges",
-        ):
-            if field not in latest_income:
-                continue
-            number = _optional_float(latest_income.get(field))
+        for display_name, labels in _UNUSUAL_ITEM_SPECS:
+            number = _statement_row_value(latest_income, labels)
             if number is not None:
-                unusual.append((field, number))
+                unusual.append((display_name, number))
         facts["unusual_items"] = tuple(unusual)
     if isinstance(income, dict):
         for year in sorted(income, reverse=True):
