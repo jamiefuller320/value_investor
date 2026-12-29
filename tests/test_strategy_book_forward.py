@@ -1000,9 +1000,7 @@ def test_findings_warn_when_pending_fill_pass_cut_short_by_time_budget(tmp_path:
         "blocked_reasons": {},
         "sample_tickers": [],
     }
-    (data / "strategy_book_forward_status.json").write_text(
-        json.dumps(status), encoding="utf-8"
-    )
+    (data / "strategy_book_forward_status.json").write_text(json.dumps(status), encoding="utf-8")
     (data / "strategy_book_registration.json").write_text(
         json.dumps({"signed": True, "forward_live": True, "spend_enabled": True}),
         encoding="utf-8",
@@ -1014,8 +1012,7 @@ def test_findings_warn_when_pending_fill_pass_cut_short_by_time_budget(tmp_path:
     cut_short = [
         row
         for row in rows
-        if row["title"] == "Strategy book pending-fill memo pass"
-        and "cut short" in row["summary"]
+        if row["title"] == "Strategy book pending-fill memo pass" and "cut short" in row["summary"]
     ]
     assert len(cut_short) == 1
 
