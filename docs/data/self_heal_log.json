@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T14:10:15.721130+00:00",
-  "updated_at": "2026-12-29T14:10:15.721130+00:00",
+  "generated_at": "2026-12-29T14:26:36.855998+00:00",
+  "updated_at": "2026-12-29T14:26:36.855998+00:00",
   "entries": [
     {
       "id": "ff-6af4f82691395cc2-024143-closed",
@@ -9313,8 +9313,8 @@
       "playbook": "",
       "task_id": "eng-20261229-03",
       "model": "composer-2.5",
-      "status": "dispatched",
-      "reason": "no safe playbook; composer-2.5 data task",
+      "status": "parked",
+      "reason": "preflight blocked PR open — path_guard: outside allowed_paths: tests/ci_pytest_durations.json",
       "at": "2026-12-29T12:49:21.092031+00:00",
       "family_opened_at": "2026-12-29T12:49:21.092031+00:00",
       "workflow_file": "",
@@ -9837,16 +9837,18 @@
       "merged": false,
       "merge_sha": null,
       "merged_at": null,
-      "verify_result": null,
+      "verify_result": "pass",
       "reverted": false,
-      "status": "playbook",
+      "status": "verified",
       "reason": "playbook redispatch_missed_slot",
       "at": "2026-12-29T14:09:57.897990+00:00",
       "counts_as_failed_attempt": false,
       "agent_dispatched": null,
       "cooloff_until": null,
       "cooloff_retried": false,
-      "signature_opened_at": "2026-12-26T16:04:07.261464+00:00"
+      "signature_opened_at": "2026-12-26T16:04:07.261464+00:00",
+      "verified_at": "2026-12-29T14:26:36.855998+00:00",
+      "fix_latency_seconds": 253349
     },
     {
       "id": "sh-f8c8e2d0a6dd50f2-140957",
@@ -10909,32 +10911,6 @@
         "pr_number": 1778
       },
       {
-        "id": "ff-6b6e419465941688-124921",
-        "kind": "finding",
-        "signature": "6b6e419465941688",
-        "title": "Strategy book memo-ranking memo pass cut short",
-        "classification": "data_input",
-        "markets": [
-          "time_budget"
-        ],
-        "names": [],
-        "count": 1,
-        "action": "dispatch",
-        "playbook": "",
-        "task_id": "eng-20261229-03",
-        "model": "composer-2.5",
-        "status": "dispatched",
-        "reason": "no safe playbook; composer-2.5 data task",
-        "at": "2026-12-29T12:49:21.092031+00:00",
-        "family_opened_at": "2026-12-29T12:49:21.092031+00:00",
-        "workflow_file": "",
-        "owner_job": null,
-        "owner_label": null,
-        "due_by": null,
-        "pin_ticker": null,
-        "agent_dispatched": true
-      },
-      {
         "id": "ff-a176f8190a2ac0e0-124921",
         "kind": "finding",
         "signature": "a176f8190a2ac0e0",
@@ -10996,36 +10972,6 @@
         "merged_at": "2026-12-29T13:25:27.554406+00:00",
         "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1808",
         "pr_number": 1808
-      },
-      {
-        "id": "sh-2ab8e2673383ea36-140957",
-        "signature": "2ab8e2673383ea36",
-        "workflow_file": "euro-ingest-loop.yml",
-        "step": "unknown",
-        "normalized_error": "workflow overdue: euro library ingest loop. no successful run started since the - - : utc slot ( * * - , * * - , * * *, * * *; last success: + : ). check the cron-job.org primary t",
-        "run_id": null,
-        "run_url": null,
-        "action": "playbook",
-        "playbook": "redispatch_missed_slot",
-        "task_id": null,
-        "model": "",
-        "caps": null,
-        "pr_url": null,
-        "pr_number": null,
-        "merge_class": "",
-        "merged": false,
-        "merge_sha": null,
-        "merged_at": null,
-        "verify_result": null,
-        "reverted": false,
-        "status": "playbook",
-        "reason": "playbook redispatch_missed_slot",
-        "at": "2026-12-29T14:09:57.897990+00:00",
-        "counts_as_failed_attempt": false,
-        "agent_dispatched": null,
-        "cooloff_until": null,
-        "cooloff_retried": false,
-        "signature_opened_at": "2026-12-26T16:04:07.261464+00:00"
       },
       {
         "id": "sh-f8c8e2d0a6dd50f2-140957",
@@ -11135,12 +11081,12 @@
         "agent_dispatched": true
       }
     ],
-    "success_rate": 0.963,
+    "success_rate": 0.964,
     "fix_latency_seconds": 33528,
-    "verified": 26,
+    "verified": 27,
     "reverted": 0,
     "escalated": 1,
-    "decided": 27,
+    "decided": 28,
     "caps": {
       "scope": "global",
       "max_dispatches_per_day": 12,
