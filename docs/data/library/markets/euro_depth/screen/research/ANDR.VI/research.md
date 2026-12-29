@@ -1,6 +1,6 @@
 # Andritz AG (ANDR.VI) — Research memo
 
-_Version 1 · Updated 2026-12-28T19:20:06.398828+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-29T00:35:03.037253+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,7 +8,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.74
+Confidence: 0.68
 Call63: outperform
-Rationale: FY2025 filings align screen cash/quality (OCF €652.7m, net liquidity €713m, DPS €2.70) but FY2025 revenue/EPS fell while backlog hit €10,458m—partially confirms the strong-buy case, with cyclical timing risk.
-RiskTags: cyclical, competitive, pension
+Rationale: FY2025 filings match operating cash flow (€652.7m) and dividend headroom, but EPS/revenue fell vs 2024 and screen FCF (~€701m) exceeds FY OCF less capex (~€455m), mildly tempering the strong-buy case.
+RiskTags: cyclical, regulatory, pension
