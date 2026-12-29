@@ -178,6 +178,23 @@ def counts_view(summary: dict[str, Any]) -> dict[str, Any]:
         "wrote_gate_log": bool(summary.get("wrote_gate_log")),
         "wrote_status": bool(summary.get("wrote_status")),
     }
+    pass_summary = summary.get("pending_fill_memo_pass")
+    if isinstance(pass_summary, dict):
+        view["pending_fill_memo_pass"] = {
+            key: pass_summary[key]
+            for key in (
+                "spend_enabled",
+                "pending_fill_candidates",
+                "requested",
+                "skipped_budget",
+                "skipped_runner",
+                "written_paths",
+                "observe_only",
+            )
+            if key in pass_summary
+        }
+        if pass_summary.get("error"):
+            view["pending_fill_memo_pass"]["error"] = str(pass_summary["error"])
     _reject_scores(view)
     return view
 
@@ -338,6 +355,17 @@ def run_forward_job(
     summary["wrote_gate_log"] = wrote_log
     summary["gate_logged_through"] = _logged_through(log_rows)
     summary["wrote_status"] = False
+    if live and apply and should_persist and spend_enabled(paths.registration):
+        try:
+            summary["pending_fill_memo_pass"] = run_pending_fill_memo_pass(
+                repo_root=paths.root,
+                now=moment,
+                persist=should_persist,
+                observe=observe_payload or prior_observe,
+            )
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            summary["errors"].append(f"pending_fill_memo_pass: {exc}")
+            summary["pending_fill_memo_pass"] = {"error": str(exc)}
     public = counts_view(summary)
     if should_persist:
         stored = {**public, "gate_logged_through": summary["gate_logged_through"]}
@@ -346,17 +374,6 @@ def run_forward_job(
         dest.parent.mkdir(parents=True, exist_ok=True)
         write_json(dest, stored, compact=False)
         public["wrote_status"] = True
-    if live and apply and should_persist and spend_enabled(paths.registration):
-        try:
-            public["pending_fill_memo_pass"] = run_pending_fill_memo_pass(
-                repo_root=paths.root,
-                now=moment,
-                persist=should_persist,
-                observe=observe_payload or prior_observe,
-            )
-        except (OSError, ValueError, TypeError, KeyError) as exc:
-            summary["errors"].append(f"pending_fill_memo_pass: {exc}")
-            public["pending_fill_memo_pass"] = {"error": str(exc)}
     return public
 
 
@@ -515,6 +532,7 @@ def findings_from_state(
             )
         _append_memo_share(findings, status)
         _append_late(findings, status)
+        _append_pending_fill_memo_pass(findings, status, live=live)
 
     for row in _stale_closes(closes):
         names = ", ".join(str(item) for item in row.get("sample_tickers") or []) or "none"
@@ -551,6 +569,48 @@ def findings_from_state(
             )
         )
     return findings
+
+
+TITLE_PENDING_FILL_MEMO = "Strategy book pending-fill memo pass"
+
+
+def _append_pending_fill_memo_pass(
+    findings: list[dict[str, Any]], status: dict[str, Any], *, live: bool
+) -> None:
+    if not live:
+        return
+    row = status.get("pending_fill_memo_pass")
+    if not isinstance(row, dict):
+        findings.append(
+            _finding(
+                "warn",
+                TITLE_PENDING_FILL_MEMO,
+                "Forward status has no pending_fill_memo_pass summary. The after-walk "
+                "memo pass may not have run or its result was not written with the status file.",
+            )
+        )
+        return
+    if row.get("error"):
+        findings.append(
+            _finding(
+                "warn",
+                TITLE_PENDING_FILL_MEMO,
+                f"pending_fill_memo_pass failed: {row.get('error')}",
+            )
+        )
+        return
+    skipped_runner = int(row.get("skipped_runner") or 0)
+    candidates = int(row.get("pending_fill_candidates") or 0)
+    requested = int(row.get("requested") or 0)
+    if candidates > 0 and requested == 0 and skipped_runner > 0:
+        findings.append(
+            _finding(
+                "warn",
+                TITLE_PENDING_FILL_MEMO,
+                f"{candidates} pending_fill signal(s); 0 requested; {skipped_runner} runner skip(s). "
+                "Fill-close memos may stall until the ops-monitor memo job retries.",
+            )
+        )
 
 
 def _append_memo_share(findings: list[dict[str, Any]], status: dict[str, Any]) -> None:

@@ -249,6 +249,8 @@ def test_email_and_library_workflows_use_shared_commit_helper() -> None:
     assert "continue-on-error: true" in forward[max(0, proof_at - 400) : proof_at]
     assert "docs/data/charts" in forward
     assert "scripts/gha_commit_artifacts.sh" in forward
+    assert "strategy_book_memo_log.jsonl" in forward
+    assert "PENDING_FILL_MEMO_WRITTEN" in forward
     exclude = email.split("GHA_COMMIT_EXCLUDE:", 1)[1].split("run:", 1)[0]
     assert "docs/data/charts" not in exclude
     assert "docs/data/strategy_book_fx_rates.json" in exclude
