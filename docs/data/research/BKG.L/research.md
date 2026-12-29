@@ -1,6 +1,6 @@
 # The Berkeley Group Holdings plc (BKG.L) — Research memo
 
-_Version 30 · Updated 2026-12-28T19:34:16.769347+00:00 · Mode: structured_verdict_update_
+_Version 31 · Updated 2026-12-29T23:03:48.239179+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.70
 Call63: inline
-Rationale: 28 Dec batch adds no UK disclosure; on-file H1 weakness and cut FY27 PBT guidance still weaken the buy screen despite net-cash sub-NAV cheapness in supplied sources.
+Rationale: Empty 29 Dec news batch adds no UK disclosure; on-file H1 weakness and cut FY27 PBT guidance still weaken the buy screen despite sub-NAV net-cash cheapness in supplied sources.
 RiskTags: cyclical, regulatory, litigation, competitive, leverage, governance
 
 ## Weekly updates
@@ -155,5 +155,10 @@ No material change.
 
 ### 2026-12-28T19:34:16.769347+00:00
 Since 25 Dec 18:45 UTC, the 28 Dec news batch has one LSE quote page only; no new RNS or filings in supplied sources.  
+On-file H1 declines, cut FY27 PBT guidance, June housebuilder litigation and the April land-buy pause are unchanged.  
+No material change.
+
+### 2026-12-29T23:03:48.239179+00:00
+No articles in the 29 Dec news batch; no new RNS or filings since the 28 Dec update in supplied sources.  
 On-file H1 declines, cut FY27 PBT guidance, June housebuilder litigation and the April land-buy pause are unchanged.  
 No material change.

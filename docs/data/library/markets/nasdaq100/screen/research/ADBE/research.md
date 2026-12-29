@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 78 · Updated 2026-12-28T19:33:29.088712+00:00 · Mode: structured_verdict_update_
+_Version 79 · Updated 2026-12-29T23:03:02.687653+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.60
 Call63: inline
-Rationale: Research confirms hold: the 28 Dec batch is peer, options and macro AI-disruption noise only; the 9 Dec 8-K still pairs record revenue with softer ARR and a lighter FY2027 outlook.
+Rationale: Research confirms hold: the 29 Dec batch is AI-disruption and value-trap commentary only; the 9 Dec 8-K still pairs record revenue with softer ARR and a lighter FY2027 outlook.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -385,5 +385,10 @@ Quantitative screen signal remains **hold**.
 
 ### 2026-12-28T19:33:29.088712+00:00
 Since the 25 Dec refresh, the 28 Dec batch adds Figma peer-valuation context, two ADBE options-chart headlines, and a macro piece citing Photoshop AI-disruption risk; no filing-backed fundamentals.  
+No new SEC filings; the 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q pack remain the latest disclosures.  
+Quantitative screen signal remains **hold**.
+
+### 2026-12-29T23:03:02.687653+00:00
+Since the 28 Dec refresh, the 29 Dec batch adds post–Q4 sentiment (value-trap versus bargain, Eisman and Lemkin AI-growth scepticism, stealth SaaSpocalypse macro) and heavy options noise.  
 No new SEC filings; the 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q pack remain the latest disclosures.  
 Quantitative screen signal remains **hold**.

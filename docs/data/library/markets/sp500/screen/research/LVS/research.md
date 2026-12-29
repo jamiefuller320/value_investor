@@ -1,6 +1,6 @@
 # Las Vegas Sands Corp. (LVS) — Research memo
 
-_Version 48 · Updated 2026-12-29T20:32:37.578705+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-29T22:31:21.849805+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: outperform
-Rationale: Empty 29 Dec batch; strong_buy and ~$2.4bn TTM FCF unchanged—July filing themes still favour accumulate over full strong_buy alignment.
+Rationale: Uncorroborated Yahoo lodging tone is mildly supportive; strong_buy and ~$2.4bn TTM FCF unchanged—July hold, capex and leverage still favour accumulate over full strong_buy alignment.
 RiskTags: regulatory, cyclical, competitive, leverage, governance, litigation
 
 ## Weekly updates
@@ -241,3 +241,8 @@ No material change to filing-backed hold, capex or leverage since the 15:03 UTC 
 News batch since the 29 Dec 19:05 UTC refresh is empty; no new headlines or SEC filings in this pull.  
 Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
 No material change.
+
+### 2026-12-29T22:31:21.849805+00:00
+29 Dec 22:31 batch: Yahoo cites a positive 2027 lodging outlook and limited supply support—not corroborated in supplied SEC filing extracts.  
+Screen signal remains **strong_buy**; Yahoo TTM free cash flow ~$2.4bn unchanged in the screening snapshot.  
+No material change to July filing-backed hold, capex or leverage since the 20:32 UTC refresh.

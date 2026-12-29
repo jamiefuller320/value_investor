@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 76 · Updated 2026-12-29T20:15:36.303471+00:00 · Mode: structured_verdict_update_
+_Version 77 · Updated 2026-12-29T22:15:15.732270+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Screen cheapness and nine-month filing cash flow still support the case, but missing split economics and an empty headline batch leave research only partly confirming strong buy.
+Rationale: Screen cheapness and nine-month filing cash flow still support accumulation, but undisclosed split economics and sector regulatory noise leave research only partly confirming strong buy.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -379,3 +379,8 @@ No material change to the accumulate overlay versus the 14:45 refresh.
 Since 18:48 UTC on 29 Dec the supplied news batch is empty; no new CVS headlines in the pack.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 18:48 refresh.
+
+### 2026-12-29T22:15:15.732270+00:00
+Since 20:15 UTC on 29 Dec, the batch adds one UnitedHealth-only Mark Cuban/FTC Surgery Partners headline; CVS is not named (news only).  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 20:15 refresh.

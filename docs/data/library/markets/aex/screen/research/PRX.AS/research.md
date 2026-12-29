@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 4 · Updated 2026-12-29T20:51:05.010401+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-29T22:45:18.864400+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.58
 Call63: outperform
-Rationale: Empty 20:49 news; FY26 OCF US$1.6bn fits the screen but 1H26 ex-Tencent FCF of US$59m and heavy Tencent dividends only partly confirm the buy case.
+Rationale: Empty 22:43 news; FY26 OCF US$1.6bn fits the screen but 1H26 ex-Tencent FCF of US$59m and heavy Tencent dividends only partly confirm the buy case.
 RiskTags: customer_concentration, governance, accounting, leverage
 
 ## Weekly updates
@@ -27,5 +27,10 @@ Screen cashflow inputs are still US$1.6bn OCF and US$1.4bn FCF; Yahoo quarterly 
 
 ### 2026-12-29T20:51:05.010401+00:00
 No material change: the 20:49 news batch has no headlines since the 19:20 verdict refresh.  
+Screen cashflow inputs remain US$1.6bn OCF and US$1.4bn FCF; Yahoo quarterly cashflow is still empty.  
+1H26 interim still shows US$59m free cash flow excluding the Tencent dividend; Tencent reliance in filings is unchanged.
+
+### 2026-12-29T22:45:18.864400+00:00
+No material change: the 22:43 news batch has no headlines since the 20:51 verdict refresh.  
 Screen cashflow inputs remain US$1.6bn OCF and US$1.4bn FCF; Yahoo quarterly cashflow is still empty.  
 1H26 interim still shows US$59m free cash flow excluding the Tencent dividend; Tencent reliance in filings is unchanged.

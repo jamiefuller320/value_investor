@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 75 · Updated 2026-12-29T20:06:52.916870+00:00 · Mode: structured_verdict_update_
+_Version 76 · Updated 2026-12-29T22:08:01.128514+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -375,4 +375,9 @@ No material change.
 ### 2026-12-29T20:06:52.916870+00:00
 No articles in the 20:06 UTC news batch since the 18:36 UTC structured verdict.  
 EDGAR re-fetch at 20:06 UTC still shows 23 filings and 22 bodies; the 13 Nov 8-K remains without a body extract.  
+No material change.
+
+### 2026-12-29T22:08:01.128514+00:00
+No articles in the 22:07 UTC news batch since the 20:06 UTC structured verdict.  
+EDGAR re-fetch at 22:07 UTC still shows 23 filings and 22 bodies; the 13 Nov 8-K remains without a body extract.  
 No material change.

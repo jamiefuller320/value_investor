@@ -1,6 +1,6 @@
 # China Life Insurance Company Limited (2628.HK) — Research memo
 
-_Version 88 · Updated 2026-12-29T19:33:27.611904+00:00 · Mode: structured_verdict_update_
+_Version 89 · Updated 2026-12-29T21:36:01.462690+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.46
 Call63: underperform
-Rationale: Research still weakens strong buy: HKEX 2026 Q3 cites 9M equity-adjusted profit +15.8% y/y while Yahoo’s 30 Sep quarter shows statutory loss and negative revenue; year-in-numbers extract remains empty.
+Rationale: Research still weakens strong buy: HKEX 2026 Q3 cites 9M adjusted profit +15.8% y/y while Yahoo’s 30 Sep quarter shows statutory loss and negative revenue; year-in-numbers extract remains empty.
 RiskTags: regulatory, cyclical, accounting, governance
 
 ## Weekly updates
@@ -441,3 +441,8 @@ Sources refreshed ~17:50 UTC on 29 Dec—HKEX 2026 Q3 still cites 9M profit up 1
 News batch since the 17:50 UTC memo returned no articles; no discrete China Life developments in supplied sources.  
 Sources refreshed ~19:33 UTC on 29 Dec—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% y/y; Yahoo’s 30 Sep negative revenue and Q3 statutory loss are unchanged.  
 `ch_annual_year_in_numbers` remains empty; screen–Yahoo earnings divergences versus the strong-buy signal are unchanged.
+
+### 2026-12-29T21:36:01.462690+00:00
+News batch since the 19:33 UTC memo returned no articles; no discrete China Life developments in supplied sources.  
+Sources refreshed ~21:35 UTC on 29 Dec—HKEX 2026 Q3 still cites 9M equity-adjusted net profit up 15.8% y/y; Yahoo’s 30 Sep negative revenue and Q3 statutory loss are unchanged.  
+HKEX index now lists eleven filing bodies; `ch_annual_year_in_numbers` remains empty; screen–Yahoo earnings divergences versus the strong-buy signal are unchanged.

@@ -1,6 +1,6 @@
 # Aberdeen Group Plc (ABDN.L) — Research memo
 
-_Version 55 · Updated 2026-12-28T19:32:23.214652+00:00 · Mode: structured_verdict_update_
+_Version 56 · Updated 2026-12-29T23:01:49.632004+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: Research partly confirms the buy case via ongoing £200m buyback execution, but Q3 flows remain the latest update and December AT1 redemption is still unconfirmed in supplied filings.
+Rationale: Buy case partly supported by ongoing £200m buyback execution, yet Q3 flows are still the last update and £210m AT1 redemption remains unconfirmed in supplied filings.
 RiskTags: regulatory, cyclical, competitive, pension, leverage, governance, other
 
 ## Weekly updates
@@ -276,3 +276,8 @@ News batch since then is empty; the 25 December afternoon filings pull adds no s
 No material change since the 25 December structured verdict refresh.  
 News batch since then is empty; the 28 December filings pull adds no new substantive company RNS beyond the 22 December Form 8.3 (Rotork) already noted.  
 £210m AT1 redemption due 14 December (per the 2 December RNS) remains unconfirmed in supplied filings; flows and dividend cover are still undisclosed since the 21 October Q3 AUMA and flows RNS.
+
+### 2026-12-29T23:01:49.632004+00:00
+29 December RNS: Transaction in Own Shares for 21–24 December under the £200m programme—routine buyback execution only.  
+29 December press is syndicated TipRanks/Kalkine on buyback progress and platform-inflow themes—no primary disclosure on flows, leverage or dividend cover.  
+No trading update since 21 October Q3 AUMA and flows; £210m AT1 redemption (due 14 December per the 2 December RNS) remains unconfirmed in supplied filings.

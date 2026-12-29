@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 67 · Updated 2026-12-28T19:27:44.388965+00:00 · Mode: structured_verdict_update_
+_Version 68 · Updated 2026-12-29T22:57:43.165282+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.75
 Call63: underperform
-Rationale: HitGen and bullish FCF-yield press add colour only; the 15 Dec filed below-Street 2027 outlook and patent-cliff or litigation risks still weaken the screen buy case.
+Rationale: Filed below-Street 2027 guidance and thin dividend–FCF cover still dominate; December oncology press is supportive but unverified in new filings and does not offset the patent-cliff story.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -329,3 +329,8 @@ Below-Street 2027 outlook, dividend–FCF strain and Japan/Canada LNP litigation
 The 28 Dec batch adds press on a HitGen molecular-glue collaboration and mixed FCF or valuation commentary; not corroborated in new SEC filings.  
 Most other items are options quote pages, generic dividend portfolios, or sector-only pieces (J&J, Merck, Moderna).  
 No new SEC filings since the 15 Dec 2026 8-K; below-Street 2027 outlook and Japan/Canada LNP litigation are unchanged.
+
+### 2026-12-29T22:57:43.165282+00:00
+The 29 Dec batch adds press on expanded EC marketing authorisation for TALZENNA plus XTANDI and Phase 3 ELREXFIO data; not corroborated in new SEC filings since the 15 Dec 8-K.  
+Commentary mixes patent-cliff and revenue-at-risk themes with pieces on faster-growing medicines; a Seeking Alpha downgrade headline and mostly options pages.  
+Moderna’s US appeals-court LNP win is sector litigation colour only; below-Street 2027 outlook and Japan/Canada LNP actions are unchanged in the file set.
