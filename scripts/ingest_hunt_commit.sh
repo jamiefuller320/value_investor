@@ -119,6 +119,11 @@ from pathlib import Path
 payload = json.loads(Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
 print(payload.get("action") or "idle")
 print(payload.get("t212_ticker") or payload.get("reason") or "")
+improved = payload.get("improved")
+if improved is None:
+    print("")
+else:
+    print(improved)
 PY
 }
 
@@ -195,6 +200,7 @@ run_catalogue_loop() {
   fi
   deadline=$((start + window))
   previous=""
+  previous_improved=""
   PENDING=0
   LAST_PUSH_EPOCH=0
   rm -f "$catalogue_early_stop_state"
@@ -239,10 +245,15 @@ run_catalogue_loop() {
     fi
     if [ -n "$previous" ] && [ "$ticker" = "$previous" ]; then
       flush_pending
+      if [ "$CATALOGUE_MODE" = "handoff" ] && [ "${previous_improved:-1}" = "0" ]; then
+        echo "ingest_hunt_commit: catalogue handoff no progress on ${ticker} — recorded, ending loop"
+        break
+      fi
       echo "ingest_hunt_commit: catalogue repeated ${ticker} — stopping" >&2
       exit 1
     fi
     previous="$ticker"
+    previous_improved="${lines[2]:-}"
     echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} ${ticker}"
     note_finished
     stop_signal="$(update_catalogue_early_stop "$CATALOGUE_MODE")"
