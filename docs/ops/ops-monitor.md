@@ -64,6 +64,27 @@ lane change and readiness gate (see N152 / P1 pin rules).
   invariants failed** (`severity=warn`, `auto_fixable=false`) when checks fail on
   committed main.
 
+- **Committed artifact pair gate** — Jobs that push via `scripts/gha_commit_artifacts.sh`
+  run `python3 -m value_investor.committed_data_invariants_cli check-pairs
+  --paths-file …` only when the commit touches `strategy_book_observe.json`,
+  `strategy_book_post_sale_notes.json`, or `ops_status.json` (fail-closed on mismatch;
+  other ingest paths skip the gate entirely). The gate reads the **working tree** for
+  pair content (same as nightly); it does not require observe and post_sale notes in
+  the same commit when notes lag within tolerance. ``restored`` in
+  ``gha_commit_artifacts.sh`` is the job’s **changed** owned paths from ``git status``,
+  not the full ``GHA_COMMIT_OWNED`` list. Writers of ``strategy_book_observe.json`` on
+  main: ``strategy-book-forward.yml`` forward job (#1811 rebuilds post_sale in that
+  job); ``email-report.yml`` may overlay it when changed; ``prices_only`` close refresh
+  does not. Pairs today:
+  `strategy_book_observe.json` ↔ `strategy_book_post_sale_notes.json` (same rules as
+  nightly `test_committed_notes_match_the_observe_store`; forward rebuild is in
+  [#1811](https://github.com/jamiefuller320/value_investor/pull/1811)) and
+  `ops_status.json` finding `lane` fields. Forward-walk module pin identity stays on
+  nightly `committed_data` pytest — not in this gate. Daily
+  `check_committed_artifact_pairs` emits **Committed artifact pair drift**
+  (`severity=fail`, `auto_fixable=false`). Drill-down:
+  `ftse-committed-data-invariants check-pairs` (full tree) or `check-pairs --paths …`.
+
 - **CI pytest shard durations** — PR CI balances pytest shards using
   `tests/ci_pytest_durations.json`. Nightly full checkout on main runs
   `refresh-ci-pytest-durations` in `ci-main-nightly.yml` after green shards.
