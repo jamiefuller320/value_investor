@@ -69,6 +69,8 @@ INGEST_WORKFLOWS = (
     "universe-filing-archive-pack.yml",
 )
 SCHEDULE_WINDOW_DAYS = 7
+INGEST_RUN_FETCH_DAYS = 28
+FRESH_EFFICIENCY_BASELINE_DAYS = 28
 LATE_START_MINUTES = 60
 LOST_CONCLUSIONS = frozenset({"failure", "cancelled", "timed_out", "startup_failure"})
 
@@ -123,10 +125,14 @@ ESCALATION_TITLE = "Data pillar improvement target needs owner decision"
 STORE_FAILED_TITLE = "Data pillar complete names scoreboard failed"
 COLD_STORE_TITLE = "Data pillar cold store not retaining packs"
 RUNNER_HOURS_PER_COMPLETE_NAME_TITLE = "Data pillar runner hours per complete name"
+RUNNER_HOURS_FRESH_EFFICIENCY_TREND_TITLE = "Data pillar fresh ingest efficiency trend"
 ARCHIVE_INGEST_WORKFLOW = "universe-filing-archive-pack.yml"
 MIN_RUNNER_HOURS_EFFICIENCY_DENOMINATOR = 5
+MIN_FRESH_COMPLETES_28D = 10
 RUNNER_HOURS_PER_FRESH_WARN = 15.0
 RUNNER_HOURS_PER_FRESH_WARN_RISE = 0.25
+FRESH_EFFICIENCY_REGRESSION_VS_BASELINE = 0.25
+FRESH_EFFICIENCY_SUSTAINED_REGRESSION_DAYS = 3
 
 GUIDING_OBJECTIVE = (
     "Produce complete, usable names for the strategy. Supporting goals: speed "
@@ -329,10 +335,15 @@ TARGETS: dict[str, dict[str, Any]] = {
             "stagger slots that collide, move a lane whose GitHub schedule drifts onto "
             "the external cron path, gate or drop a GitHub backup that fires hours "
             "after its external primary already ran, merge slots that find nothing to "
-            "do, or resize slot timeouts. Keep the owner's P2 cascade order, FTSE-volume maintenance "
+            "do, or resize slot timeouts. When fresh runner-hours per first-time complete "
+            f"regresses ≥{int(FRESH_EFFICIENCY_REGRESSION_VS_BASELINE * 100)}% above its "
+            f"{FRESH_EFFICIENCY_BASELINE_DAYS}d baseline for "
+            f"{FRESH_EFFICIENCY_SUSTAINED_REGRESSION_DAYS} consecutive days, the improvement "
+            "loop picks this schedule lever (timing only). Keep the owner's P2 cascade order, "
+            "FTSE-volume maintenance "
             "for every admitted slice, the cold-store quiet window and single archive "
             "run, and no fourth equal sprint stream. Re-import cron-job.org once after "
-            "merge and respect its 429 cool-off. Report runner hours per newly complete "
+            "merge and respect its 429 cool-off. Report fresh runner hours per complete "
             "name before and after."
         ),
         "paths": [
@@ -706,15 +717,27 @@ def ingest_schedule_stats(
             "reason": "GitHub Actions run history not fetched (no token, or a local run)",
             "window_days": SCHEDULE_WINDOW_DAYS,
         }
-    start = now - timedelta(days=SCHEDULE_WINDOW_DAYS)
+    start_7 = now - timedelta(days=SCHEDULE_WINDOW_DAYS)
+    start_28 = now - timedelta(days=INGEST_RUN_FETCH_DAYS)
+
+    def _run_created(run: dict[str, Any]) -> datetime:
+        return _parse_time(run.get("created_at")) or datetime.min.replace(tzinfo=UTC)
+
     by_workflow: dict[str, dict[str, Any]] = {}
     examples: list[str] = []
     for workflow in INGEST_WORKFLOWS:
-        runs = [
+        runs_28 = [
             run
             for run in runs_by_workflow.get(workflow) or []
-            if (_parse_time(run.get("created_at")) or datetime.min.replace(tzinfo=UTC)) >= start
+            if _run_created(run) >= start_28
         ]
+        runs = [run for run in runs_28 if _run_created(run) >= start_7]
+        minutes_28 = 0.0
+        for run in runs_28:
+            started = _parse_time(run.get("run_started_at") or run.get("created_at"))
+            ended = _parse_time(run.get("updated_at"))
+            if run.get("status") == "completed" and started and ended and ended >= started:
+                minutes_28 += (ended - started).total_seconds() / 60
         crons = crons_by_workflow.get(workflow) or []
         minutes = 0.0
         lost = 0
@@ -742,6 +765,7 @@ def ingest_schedule_stats(
         by_workflow[workflow] = {
             "runs": len(runs),
             "runner_hours": round(minutes / 60, 1),
+            "runner_hours_28d": round(minutes_28 / 60, 1),
             "lost": lost,
             "superseded_cancellations": superseded,
             "late_scheduled_starts": late,
@@ -759,6 +783,9 @@ def ingest_schedule_stats(
         "late_start_minutes": LATE_START_MINUTES,
         "runs_7d": sum(row["runs"] for row in by_workflow.values()),
         "runner_hours_7d": round(sum(row["runner_hours"] for row in by_workflow.values()), 1),
+        "runner_hours_28d": round(
+            sum(row["runner_hours_28d"] for row in by_workflow.values()), 1
+        ),
         "lost_7d": sum(row["lost"] for row in by_workflow.values()),
         "late_scheduled_starts_7d": sum(
             row["late_scheduled_starts"] for row in by_workflow.values()
@@ -779,7 +806,7 @@ def fetch_ingest_workflow_runs(*, now: datetime | None = None) -> dict[str, Any]
     token = _github_token()
     if not repo or not token:
         return None
-    since = ((now or datetime.now(UTC)) - timedelta(days=SCHEDULE_WINDOW_DAYS)).date()
+    since = ((now or datetime.now(UTC)) - timedelta(days=INGEST_RUN_FETCH_DAYS)).date()
     out: dict[str, Any] = {"_errors": {}}
     for workflow in INGEST_WORKFLOWS:
         runs: list[dict[str, Any]] = []
@@ -967,6 +994,7 @@ def _ranked_targets(
     *,
     as_of: date,
     gap_min_p1_tier: dict[str, int] | None = None,
+    efficiency: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     week_ago = _history_entry_on_or_before(history, as_of - timedelta(days=STALL_DAYS))
     before = target_counts(week_ago) if week_ago else None
@@ -975,6 +1003,14 @@ def _ranked_targets(
     rows: list[dict[str, Any]] = []
     for target_id, spec in TARGETS.items():
         count = int(today.get(target_id) or 0)
+        ingest_efficiency_stalled = (
+            target_id == "ingest_schedule"
+            and efficiency
+            and efficiency.get("sustained_regression")
+            and today.get("ingest_schedule") is not None
+        )
+        if ingest_efficiency_stalled:
+            count = max(count, MIN_TARGET_COUNT)
         if count < MIN_TARGET_COUNT:
             continue
         prior = before.get(target_id) if before is not None else None
@@ -982,6 +1018,8 @@ def _ranked_targets(
         if target_id == "memo_delivery":
             p1_tier = P1_TIER_SIGNAL_DAY
         stalled = prior is not None and count >= prior
+        if ingest_efficiency_stalled:
+            stalled = True
         if (
             not stalled
             and complete_flat >= STALL_DAYS
@@ -1141,6 +1179,65 @@ def _runner_hours_ratio(
     return round(hours / count, 1)
 
 
+def _daily_fresh_repair_totals(
+    history: list[dict[str, Any]], *, as_of: date, window_days: int
+) -> tuple[int, int, int]:
+    """Sum daily fresh/repair completes over ``window_days`` through ``as_of``."""
+    start = as_of - timedelta(days=window_days - 1)
+    fresh = repair = measured = 0
+    for entry in history:
+        day = _as_date(entry.get("date"))
+        if day is None or day < start or day > as_of:
+            continue
+        if entry.get("fresh_complete") is None:
+            continue
+        measured += 1
+        fresh += int(entry.get("fresh_complete") or 0)
+        repair += int(entry.get("repair_complete") or 0)
+    return fresh, repair, measured
+
+
+def _fresh_efficiency_trend(
+    per_fresh_7d: float | None,
+    baseline_28d: float | None,
+) -> tuple[str | None, bool]:
+    """Direction vs the 28d baseline and whether the 7d ratio regressed past threshold."""
+    if per_fresh_7d is None or baseline_28d is None or baseline_28d <= 0:
+        return None, False
+    delta = (per_fresh_7d - baseline_28d) / baseline_28d
+    warn = delta >= FRESH_EFFICIENCY_REGRESSION_VS_BASELINE
+    if delta <= -FRESH_EFFICIENCY_REGRESSION_VS_BASELINE:
+        direction = "improving"
+    elif warn:
+        direction = "worsening"
+    else:
+        direction = "flat"
+    return direction, warn
+
+
+def _update_fresh_efficiency_regression_streak(
+    tracking: dict[str, Any],
+    *,
+    as_of: date,
+    regression_today: bool,
+) -> int:
+    """Consecutive days the 7d fresh ratio regressed vs the 28d baseline."""
+    last_day = tracking.get("fresh_efficiency_regression_last_day")
+    prior_streak = int(tracking.get("fresh_efficiency_regression_streak") or 0)
+    if regression_today:
+        if last_day == as_of.isoformat():
+            streak = prior_streak
+        elif last_day == (as_of - timedelta(days=1)).isoformat():
+            streak = prior_streak + 1
+        else:
+            streak = 1
+    else:
+        streak = 0
+    tracking["fresh_efficiency_regression_streak"] = streak
+    tracking["fresh_efficiency_regression_last_day"] = as_of.isoformat() if regression_today else None
+    return streak
+
+
 def build_runner_hours_per_complete_name(
     schedule: dict[str, Any],
     speed: dict[str, Any],
@@ -1157,9 +1254,14 @@ def build_runner_hours_per_complete_name(
             "window_days": SCHEDULE_WINDOW_DAYS,
         }
     rh_total = float(schedule.get("runner_hours_7d") or 0)
+    rh_total_28 = float(schedule.get("runner_hours_28d") or rh_total)
     by_wf_raw = schedule.get("by_workflow") or {}
     rh_archive = float((by_wf_raw.get(ARCHIVE_INGEST_WORKFLOW) or {}).get("runner_hours") or 0)
+    rh_archive_28 = float(
+        (by_wf_raw.get(ARCHIVE_INGEST_WORKFLOW) or {}).get("runner_hours_28d") or rh_archive
+    )
     rh_in_scope = round(rh_total - rh_archive, 1)
+    rh_in_scope_28 = round(rh_total_28 - rh_archive_28, 1)
     by_workflow: dict[str, Any] = {}
     for wf, row in by_wf_raw.items():
         hours = float(row.get("runner_hours") or 0)
@@ -1181,6 +1283,22 @@ def build_runner_hours_per_complete_name(
     per_all = _runner_hours_ratio(
         rh_total, newly_7d, min_denominator=min_d, days_measured=days_measured
     )
+    fresh_28d, repair_28d, days_measured_28d = _daily_fresh_repair_totals(
+        history, as_of=as_of, window_days=FRESH_EFFICIENCY_BASELINE_DAYS
+    )
+    per_fresh_28d = _runner_hours_ratio(
+        rh_in_scope_28,
+        fresh_28d,
+        min_denominator=MIN_FRESH_COMPLETES_28D,
+        days_measured=days_measured_28d if days_measured_28d >= 7 else None,
+    )
+    per_repair_28d = _runner_hours_ratio(
+        rh_in_scope_28,
+        repair_28d,
+        min_denominator=MIN_FRESH_COMPLETES_28D,
+        days_measured=days_measured_28d if days_measured_28d >= 7 else None,
+    )
+    trend_direction, warn_vs_baseline = _fresh_efficiency_trend(per_fresh, per_fresh_28d)
     week_ago = _history_entry_on_or_before(history, as_of - timedelta(days=STALL_DAYS))
     per_fresh_7d_ago = (week_ago or {}).get("runner_hours_per_fresh_complete_7d")
     warn_fresh_high = per_fresh is not None and per_fresh >= RUNNER_HOURS_PER_FRESH_WARN
@@ -1192,17 +1310,29 @@ def build_runner_hours_per_complete_name(
     return {
         "available": True,
         "window_days": SCHEDULE_WINDOW_DAYS,
+        "baseline_window_days": FRESH_EFFICIENCY_BASELINE_DAYS,
         "min_denominator": min_d,
+        "min_fresh_completes_28d": MIN_FRESH_COMPLETES_28D,
         "runner_hours_7d": rh_total,
         "runner_hours_7d_in_scope_ingest": rh_in_scope,
+        "runner_hours_28d": rh_total_28,
+        "runner_hours_28d_in_scope_ingest": rh_in_scope_28,
         "by_workflow": by_workflow,
         "fresh_complete_7d": fresh_7d,
         "repair_complete_7d": repair_7d,
         "newly_complete_7d": newly_7d,
+        "fresh_complete_28d": fresh_28d,
+        "repair_complete_28d": repair_28d,
+        "days_measured_28d": days_measured_28d,
         "runner_hours_per_fresh_complete_7d": per_fresh,
         "runner_hours_per_repair_complete_7d": per_repair,
         "runner_hours_per_newly_complete_7d": per_all,
+        "runner_hours_per_fresh_complete_28d": per_fresh_28d,
+        "runner_hours_per_repair_complete_28d": per_repair_28d,
         "runner_hours_per_fresh_complete_7d_ago": per_fresh_7d_ago,
+        "trend_vs_28d_baseline": trend_direction,
+        "regression_vs_28d_baseline": warn_vs_baseline,
+        "sustained_regression": False,
         "warn": warn_fresh_high or warn_fresh_rise,
         "warn_reasons": [
             *(["fresh_ratio_above_threshold"] if warn_fresh_high else []),
@@ -1248,6 +1378,57 @@ def runner_hours_per_complete_name_finding(efficiency: dict[str, Any]) -> dict[s
         "severity": severity,
         "category": "research",
         "title": RUNNER_HOURS_PER_COMPLETE_NAME_TITLE,
+        "summary": summary,
+        "auto_fixable": False,
+    }
+
+
+def runner_hours_fresh_efficiency_trend_finding(efficiency: dict[str, Any]) -> dict[str, Any]:
+    """Trend line for fresh-only ingest efficiency vs the 28d baseline (observe-only)."""
+    if not efficiency.get("available"):
+        summary = (
+            "Fresh ingest efficiency trend: ingest workflow history not available "
+            f"({efficiency.get('reason')}). See docs/ops/complete-names-scoreboard.md."
+        )
+        severity = "info"
+    else:
+        per_7 = efficiency.get("runner_hours_per_fresh_complete_7d")
+        per_28 = efficiency.get("runner_hours_per_fresh_complete_28d")
+        direction = efficiency.get("trend_vs_28d_baseline") or "not_enough_history"
+        min_7 = int(efficiency.get("min_denominator") or MIN_RUNNER_HOURS_EFFICIENCY_DENOMINATOR)
+        min_28 = int(efficiency.get("min_fresh_completes_28d") or MIN_FRESH_COMPLETES_28D)
+        ratio_7 = str(per_7) if per_7 is not None else f"n/a (need >={min_7} fresh in 7d)"
+        ratio_28 = (
+            str(per_28)
+            if per_28 is not None
+            else f"n/a (need >={min_28} fresh in {FRESH_EFFICIENCY_BASELINE_DAYS}d)"
+        )
+        streak = int(efficiency.get("fresh_efficiency_regression_streak") or 0)
+        sustained = efficiency.get("sustained_regression")
+        summary = (
+            f"7d fresh: {ratio_7} h/name ({efficiency.get('fresh_complete_7d')} completes); "
+            f"28d baseline: {ratio_28} h/name ({efficiency.get('fresh_complete_28d')} fresh, "
+            f"{efficiency.get('repair_complete_28d')} repairs). "
+            f"Direction vs 28d baseline: {direction}. "
+            f"Regression streak: {streak} day(s)"
+            + (
+                f" (sustained ≥{FRESH_EFFICIENCY_SUSTAINED_REGRESSION_DAYS} — improvement loop "
+                "may pick the ingest schedule)."
+                if sustained
+                else "."
+            )
+            + " Observe-only. "
+            "See docs/ops/complete-names-scoreboard.md#runner-hours-per-complete-name."
+        )
+        severity = (
+            "warn"
+            if efficiency.get("regression_vs_28d_baseline") or sustained
+            else "info"
+        )
+    return {
+        "severity": severity,
+        "category": "research",
+        "title": RUNNER_HOURS_FRESH_EFFICIENCY_TREND_TITLE,
         "summary": summary,
         "auto_fixable": False,
     }
@@ -1489,11 +1670,24 @@ def run_complete_names(
 
     week_ago = _history_entry_on_or_before(history, day - timedelta(days=STALL_DAYS))
     gap_min_p1_tier = _gap_min_p1_tier_from_rows(rows)
-    targets = _ranked_targets(
-        target_counts(snapshot), history, as_of=day, gap_min_p1_tier=gap_min_p1_tier
-    )
     speed = _speed(history, tracking["completions"], as_of=day)
     efficiency = build_runner_hours_per_complete_name(schedule, speed, history, as_of=day)
+    regression_streak = _update_fresh_efficiency_regression_streak(
+        tracking,
+        as_of=day,
+        regression_today=bool(efficiency.get("regression_vs_28d_baseline")),
+    )
+    efficiency["fresh_efficiency_regression_streak"] = regression_streak
+    efficiency["sustained_regression"] = (
+        regression_streak >= FRESH_EFFICIENCY_SUSTAINED_REGRESSION_DAYS
+    )
+    targets = _ranked_targets(
+        target_counts(snapshot),
+        history,
+        as_of=day,
+        gap_min_p1_tier=gap_min_p1_tier,
+        efficiency=efficiency,
+    )
     if schedule.get("available"):
         schedule["newly_complete_7d"] = efficiency.get("newly_complete_7d")
         schedule["runner_hours_per_newly_complete_7d"] = efficiency.get(
@@ -1516,6 +1710,14 @@ def run_complete_names(
                 ),
                 "fresh_complete_7d": efficiency.get("fresh_complete_7d"),
                 "repair_complete_7d": efficiency.get("repair_complete_7d"),
+                "fresh_complete_28d": efficiency.get("fresh_complete_28d"),
+                "repair_complete_28d": efficiency.get("repair_complete_28d"),
+                "runner_hours_per_fresh_complete_28d": efficiency.get(
+                    "runner_hours_per_fresh_complete_28d"
+                ),
+                "runner_hours_per_repair_complete_28d": efficiency.get(
+                    "runner_hours_per_repair_complete_28d"
+                ),
             }
         )
 
@@ -1788,9 +1990,9 @@ def ops_findings_from_complete_names(payload: dict[str, Any]) -> list[dict[str, 
                 "auto_fixable": False,
             }
         )
-    findings.append(
-        runner_hours_per_complete_name_finding(payload.get("runner_hours_per_complete_name") or {})
-    )
+    efficiency_block = payload.get("runner_hours_per_complete_name") or {}
+    findings.append(runner_hours_per_complete_name_finding(efficiency_block))
+    findings.append(runner_hours_fresh_efficiency_trend_finding(efficiency_block))
     return findings
 
 
@@ -2290,10 +2492,17 @@ def draft_complete_names_improvement_task(
         for row in payload.get("targets") or []
         if row.get("stalled") and row["id"] not in escalated
     ]
-    stalled_ordered = order_stalled_for_draft(
-        stalled_rows,
-        load_loop_trace_target_hints(as_of=day),
-    )
+    trace_hints = load_loop_trace_target_hints(as_of=day)
+    efficiency_block = payload.get("runner_hours_per_complete_name") or {}
+    if efficiency_block.get("sustained_regression"):
+        ingest_row = targets_map.get("ingest_schedule")
+        if (
+            ingest_row is not None
+            and ingest_row.get("stalled")
+            and "ingest_schedule" not in escalated
+        ):
+            trace_hints = ["ingest_schedule", *trace_hints]
+    stalled_ordered = order_stalled_for_draft(stalled_rows, trace_hints)
 
     candidate_specs: list[tuple[dict[str, Any], int]] = []
     seen_targets: set[str] = set()
@@ -2306,6 +2515,16 @@ def draft_complete_names_improvement_task(
         if target["id"] not in seen_targets:
             candidate_specs.append((target, 1))
             seen_targets.add(target["id"])
+    if efficiency_block.get("sustained_regression"):
+        ingest_row = targets_map.get("ingest_schedule")
+        if (
+            ingest_row is not None
+            and ingest_row.get("stalled")
+            and ingest_row["id"] not in escalated
+            and ingest_row["id"] not in seen_targets
+        ):
+            candidate_specs.insert(0, (ingest_row, 1))
+            seen_targets.add(ingest_row["id"])
 
     tasks_written = False
     while (
@@ -2483,9 +2702,11 @@ __all__ = [
     "FINDING_TITLE",
     "REGRESSION_TITLE",
     "RUNNER_HOURS_PER_COMPLETE_NAME_TITLE",
+    "RUNNER_HOURS_FRESH_EFFICIENCY_TREND_TITLE",
     "STORE_FAILED_TITLE",
     "build_runner_hours_per_complete_name",
     "runner_hours_per_complete_name_finding",
+    "runner_hours_fresh_efficiency_trend_finding",
     "TARGETS",
     "build_improvement_task",
     "clear_escalation",

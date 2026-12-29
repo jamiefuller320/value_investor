@@ -138,6 +138,8 @@ OPS_FINDING_OBSERVE_ONLY_REGISTRY: frozenset[str] = frozenset(
         "Catalogue explorer",
         "Strategy book memo-ranking readout (observe)",
         "Data pillar complete names",
+        "Data pillar runner hours per complete name",
+        "Data pillar fresh ingest efficiency trend",
         "Vendor per-share rows on latest fiscal year (observe)",
         "SEC filed FCF diverges from Yahoo basis on US buy-tier",
         "SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier",
