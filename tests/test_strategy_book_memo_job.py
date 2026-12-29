@@ -11,14 +11,17 @@ from value_investor.strategy_book_memo_job import (
     TITLE_BEHIND,
     TITLE_NOT_RUN,
     TITLE_REFRESHED,
+    TITLE_RUNNER_RETRY,
     MemoRequest,
     findings_from_memo_job,
+    memo_requests_for_observe_memo_gaps,
     memo_routine_falling_behind,
     plan_sessions,
     run_pending_fill_memo_pass,
     run_strategy_book_memo_job,
     sort_memo_requests,
 )
+from value_investor.gate_store_history import GateHistory
 from value_investor.strategy_book_rules import COLUMN_PRIMARY
 from value_investor.strategy_book_signals import (
     ALT_RSI_LEVEL,
@@ -1351,3 +1354,99 @@ def test_sort_memo_requests_prefers_holdings_then_soonest_fill(tmp_path: Path) -
     )
     ordered = sort_memo_requests([soon, held], paths=paths, holdings=holdings, now=now)
     assert [row.ticker for row in ordered] == ["HL.L", "LL.L"]
+
+
+def test_runner_error_imminent_retry_requests_again(tmp_path: Path) -> None:
+    _green(tmp_path)
+    _write_json(
+        tmp_path / "docs" / "data" / "strategy_book_registration.json",
+        {"signed": True, "spend_enabled": True},
+    )
+    fill_day = date(2026, 10, 31)
+    _extend_signal_chart(tmp_path, [fill_day], [38.5])
+    log = tmp_path / "docs" / "data" / "strategy_book_memo_log.jsonl"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(
+        json.dumps(
+            {
+                "market": "ftse350",
+                "ticker": TICKER,
+                "kind": "call_coverage",
+                "session": SESSION.isoformat(),
+                "action": "skipped",
+                "skip_reason": "runner_error: auth",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    calls: list[str] = []
+
+    def runner(**_kwargs):
+        calls.append("ok")
+        return {"verdict": "hold", "finished_at": "2026-10-31T16:00:00+00:00"}
+
+    summary = run_strategy_book_memo_job(
+        repo_root=tmp_path,
+        now=datetime(2026, 10, 30, 14, tzinfo=UTC),
+        markets=[],
+        persist=True,
+        runner=runner,
+        budget_status=lambda: {"constraining": False, "remaining_weekly_ops_usd": 640.0},
+        record_spend=lambda _amount: None,
+    )
+    assert calls == ["ok"]
+    assert any(row.get("action") == "requested" for row in summary["logged"])
+
+
+def test_observe_memo_gap_builds_pending_fill_request(tmp_path: Path) -> None:
+    _green(tmp_path)
+    paths = repo_paths(tmp_path)
+    gate_history = GateHistory.load(paths.decline, paths.sector)
+    observe = {
+        "events": [
+            {
+                "kind": "memo_not_ready",
+                "column": COLUMN_PRIMARY,
+                "market": "ftse350",
+                "ticker": TICKER,
+                "session": SESSION.isoformat(),
+                "fill_session": "2026-10-31",
+            }
+        ]
+    }
+    requests = memo_requests_for_observe_memo_gaps(
+        observe, rows=[], paths=paths, gate_history=gate_history
+    )
+    assert len(requests) == 1
+    assert requests[0].kind == "signal_day"
+    assert requests[0].ticker == TICKER
+
+
+def test_findings_warn_on_open_runner_error_before_fill(tmp_path: Path) -> None:
+    _green(tmp_path)
+    paths = repo_paths(tmp_path)
+    log = paths.memo_log
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(
+        json.dumps(
+            {
+                "market": "ftse350",
+                "ticker": TICKER,
+                "kind": "signal_day",
+                "session": SESSION.isoformat(),
+                "action": "skipped",
+                "skip_reason": "runner_error: auth",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    _extend_signal_chart(tmp_path, [date(2026, 10, 31)], [38.0])
+    summary = {
+        "spend_enabled": True,
+        "runner_error_imminent_open": 1,
+        "runner_error_imminent_preview": ["ftse350:AAA.L"],
+    }
+    rows = findings_from_memo_job(summary, now=datetime(2026, 10, 30, 12, tzinfo=UTC))
+    assert any(row["title"] == TITLE_RUNNER_RETRY for row in rows)
