@@ -1,39 +1,37 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T08:19:10.141246+00:00",
-  "as_of": "2026-12-28",
+  "generated_at": "2026-12-29T06:35:38.009439+00:00",
+  "as_of": "2026-12-29",
   "observe_only": true,
   "influences_live": false,
   "runbook": "docs/ops/complete-names-scoreboard.md",
   "names_per_day": 3,
-  "complete_names_as_of": "2026-12-28",
+  "complete_names_as_of": "2026-12-29",
   "traces": [
     {
-      "key": "psi20:COR.LS",
-      "market": "psi20",
-      "ticker": "COR.LS",
+      "key": "asx200:IMD.AX",
+      "market": "asx200",
+      "ticker": "IMD.AX",
       "p1_tier": 2,
       "complete": false,
       "gaps": [
-        "sector_verdict"
+        "filing_bodies"
       ],
-      "gaps_fingerprint": "sector_verdict",
+      "gaps_fingerprint": "filing_bodies",
       "blockers": [
-        "sector_verdict"
+        "filing_bodies"
       ],
-      "primary_blocker": "sector_verdict",
-      "loop_hint_target_id": "sector_verdict",
+      "primary_blocker": "filing_bodies",
+      "loop_hint_target_id": "filing_bodies",
       "blocking_inputs": [
         {
-          "input_id": "sector_verdict",
+          "input_id": "filing_bodies",
           "usable": false,
           "blocking": true,
-          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
-          "source": "docs/data/sector_headwind_gate.json",
+          "step": "key_filing_bodies=false",
+          "source": "decision-input inventory bind row (key_filing_bodies)",
           "detail": {
-            "sector_verdict": "insufficient_data",
-            "sector_basis": "own_market",
-            "earnings_fallback_used": false
+            "key_filing_bodies": false
           }
         }
       ],
@@ -45,8 +43,8 @@
           "step": "Inventory row present",
           "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
           "detail": {
-            "market": "psi20",
-            "ticker": "COR.LS"
+            "market": "asx200",
+            "ticker": "IMD.AX"
           }
         },
         {
@@ -72,14 +70,14 @@
         },
         {
           "input_id": "sector_verdict",
-          "usable": false,
-          "blocking": true,
-          "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+          "usable": true,
+          "blocking": false,
+          "step": "sector_verdict=sound",
           "source": "docs/data/sector_headwind_gate.json",
           "detail": {
-            "sector_verdict": "insufficient_data",
+            "sector_verdict": "sound",
             "sector_basis": "own_market",
-            "earnings_fallback_used": false
+            "earnings_fallback_used": true
           }
         },
         {
@@ -87,19 +85,19 @@
           "usable": true,
           "blocking": false,
           "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/COR.LS.json",
+          "source": "docs/data/charts/IMD.AX.json",
           "detail": {
-            "path": "docs/data/charts/COR.LS.json"
+            "path": "docs/data/charts/IMD.AX.json"
           }
         },
         {
           "input_id": "filing_bodies",
-          "usable": true,
-          "blocking": false,
-          "step": "key_filing_bodies=true",
+          "usable": false,
+          "blocking": true,
+          "step": "key_filing_bodies=false",
           "source": "decision-input inventory bind row (key_filing_bodies)",
           "detail": {
-            "key_filing_bodies": true
+            "key_filing_bodies": false
           }
         },
         {
@@ -134,36 +132,37 @@
         }
       ],
       "differentiation_flags": [
+        "sector_earnings_fallback",
         "decline_annual_only"
       ],
-      "traced_on": "2026-12-28",
-      "days_stuck": 18,
+      "traced_on": "2026-12-29",
+      "days_stuck": 19,
       "skipped_rotation_same_gaps": false
     },
     {
-      "key": "smi:ALC.SW",
-      "market": "smi",
-      "ticker": "ALC.SW",
+      "key": "asx200:PMV.AX",
+      "market": "asx200",
+      "ticker": "PMV.AX",
       "p1_tier": 2,
       "complete": false,
       "gaps": [
-        "research_overlay"
+        "decline_verdict"
       ],
-      "gaps_fingerprint": "research_overlay",
+      "gaps_fingerprint": "decline_verdict",
       "blockers": [
-        "research_overlay"
+        "decline_verdict"
       ],
-      "primary_blocker": "research_overlay",
-      "loop_hint_target_id": "research_overlay",
+      "primary_blocker": "decline_verdict",
+      "loop_hint_target_id": "decline_verdict",
       "blocking_inputs": [
         {
-          "input_id": "research_overlay",
+          "input_id": "decline_verdict",
           "usable": false,
           "blocking": true,
-          "step": "overlay_bound=false",
-          "source": "decision-input inventory bind row (overlay_bound)",
+          "step": "verdict='insufficient_data' (need clear or declining)",
+          "source": "docs/data/operating_decline_gate.json",
           "detail": {
-            "overlay_bound": false
+            "verdict": "insufficient_data"
           }
         }
       ],
@@ -175,8 +174,8 @@
           "step": "Inventory row present",
           "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
           "detail": {
-            "market": "smi",
-            "ticker": "ALC.SW"
+            "market": "asx200",
+            "ticker": "PMV.AX"
           }
         },
         {
@@ -186,18 +185,18 @@
           "step": "Fresh screen row with signal",
           "source": "inventory screen_run_at / signal_as_of and bind signal",
           "detail": {
-            "signal": "buy",
+            "signal": "strong_buy",
             "screen_at": "2026-12-27"
           }
         },
         {
           "input_id": "decline_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "verdict=clear",
+          "usable": false,
+          "blocking": true,
+          "step": "verdict='insufficient_data' (need clear or declining)",
           "source": "docs/data/operating_decline_gate.json",
           "detail": {
-            "verdict": "clear"
+            "verdict": "insufficient_data"
           }
         },
         {
@@ -217,9 +216,9 @@
           "usable": true,
           "blocking": false,
           "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/ALC.SW.json",
+          "source": "docs/data/charts/PMV.AX.json",
           "detail": {
-            "path": "docs/data/charts/ALC.SW.json"
+            "path": "docs/data/charts/PMV.AX.json"
           }
         },
         {
@@ -240,136 +239,6 @@
           "source": "decision-input inventory bind row (fcf_basis_bound)",
           "detail": {
             "fcf_basis_bound": true
-          }
-        },
-        {
-          "input_id": "research_overlay",
-          "usable": false,
-          "blocking": true,
-          "step": "overlay_bound=false",
-          "source": "decision-input inventory bind row (overlay_bound)",
-          "detail": {
-            "overlay_bound": false
-          }
-        },
-        {
-          "input_id": "memo_recent",
-          "usable": false,
-          "blocking": false,
-          "step": "memo not marked recent on bind (complete names do not require it)",
-          "source": "decision-input inventory bind row (memo_recent)",
-          "detail": {
-            "memo_recent": false
-          }
-        }
-      ],
-      "differentiation_flags": [
-        "sector_earnings_fallback"
-      ],
-      "traced_on": "2026-12-28",
-      "days_stuck": 18,
-      "skipped_rotation_same_gaps": false
-    },
-    {
-      "key": "sp500:LEN",
-      "market": "sp500",
-      "ticker": "LEN",
-      "p1_tier": 2,
-      "complete": false,
-      "gaps": [
-        "fcf_basis"
-      ],
-      "gaps_fingerprint": "fcf_basis",
-      "blockers": [
-        "fcf_basis"
-      ],
-      "primary_blocker": "fcf_basis",
-      "loop_hint_target_id": "fcf_basis",
-      "blocking_inputs": [
-        {
-          "input_id": "fcf_basis",
-          "usable": false,
-          "blocking": true,
-          "step": "fcf_basis_bound=false",
-          "source": "decision-input inventory bind row (fcf_basis_bound)",
-          "detail": {
-            "fcf_basis_bound": false
-          }
-        }
-      ],
-      "inputs": [
-        {
-          "input_id": "bind_inventory_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Inventory row present",
-          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
-          "detail": {
-            "market": "sp500",
-            "ticker": "LEN"
-          }
-        },
-        {
-          "input_id": "screen_row",
-          "usable": true,
-          "blocking": false,
-          "step": "Fresh screen row with signal",
-          "source": "inventory screen_run_at / signal_as_of and bind signal",
-          "detail": {
-            "signal": "strong_buy",
-            "screen_at": "2026-12-27"
-          }
-        },
-        {
-          "input_id": "decline_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "verdict=declining",
-          "source": "docs/data/operating_decline_gate.json",
-          "detail": {
-            "verdict": "declining"
-          }
-        },
-        {
-          "input_id": "sector_verdict",
-          "usable": true,
-          "blocking": false,
-          "step": "sector_verdict=sound",
-          "source": "docs/data/sector_headwind_gate.json",
-          "detail": {
-            "sector_verdict": "sound",
-            "sector_basis": "own_market",
-            "earnings_fallback_used": true
-          }
-        },
-        {
-          "input_id": "price_chart",
-          "usable": true,
-          "blocking": false,
-          "step": "chart usable (>= 30 sessions, last close within 5d)",
-          "source": "docs/data/charts/LEN.json",
-          "detail": {
-            "path": "docs/data/charts/LEN.json"
-          }
-        },
-        {
-          "input_id": "filing_bodies",
-          "usable": true,
-          "blocking": false,
-          "step": "key_filing_bodies=true",
-          "source": "decision-input inventory bind row (key_filing_bodies)",
-          "detail": {
-            "key_filing_bodies": true
-          }
-        },
-        {
-          "input_id": "fcf_basis",
-          "usable": false,
-          "blocking": true,
-          "step": "fcf_basis_bound=false",
-          "source": "decision-input inventory bind row (fcf_basis_bound)",
-          "detail": {
-            "fcf_basis_bound": false
           }
         },
         {
@@ -394,44 +263,173 @@
         }
       ],
       "differentiation_flags": [
-        "sector_earnings_fallback"
+        "sector_earnings_fallback",
+        "decline_annual_only"
       ],
-      "traced_on": "2026-12-28",
-      "days_stuck": 18,
+      "traced_on": "2026-12-29",
+      "days_stuck": 19,
+      "skipped_rotation_same_gaps": false
+    },
+    {
+      "key": "asx200:WGX.AX",
+      "market": "asx200",
+      "ticker": "WGX.AX",
+      "p1_tier": 2,
+      "complete": false,
+      "gaps": [
+        "decline_verdict"
+      ],
+      "gaps_fingerprint": "decline_verdict",
+      "blockers": [
+        "decline_verdict"
+      ],
+      "primary_blocker": "decline_verdict",
+      "loop_hint_target_id": "decline_verdict",
+      "blocking_inputs": [
+        {
+          "input_id": "decline_verdict",
+          "usable": false,
+          "blocking": true,
+          "step": "verdict='insufficient_data' (need clear or declining)",
+          "source": "docs/data/operating_decline_gate.json",
+          "detail": {
+            "verdict": "insufficient_data"
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "input_id": "bind_inventory_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Inventory row present",
+          "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
+          "detail": {
+            "market": "asx200",
+            "ticker": "WGX.AX"
+          }
+        },
+        {
+          "input_id": "screen_row",
+          "usable": true,
+          "blocking": false,
+          "step": "Fresh screen row with signal",
+          "source": "inventory screen_run_at / signal_as_of and bind signal",
+          "detail": {
+            "signal": "buy",
+            "screen_at": "2026-12-27"
+          }
+        },
+        {
+          "input_id": "decline_verdict",
+          "usable": false,
+          "blocking": true,
+          "step": "verdict='insufficient_data' (need clear or declining)",
+          "source": "docs/data/operating_decline_gate.json",
+          "detail": {
+            "verdict": "insufficient_data"
+          }
+        },
+        {
+          "input_id": "sector_verdict",
+          "usable": true,
+          "blocking": false,
+          "step": "sector_verdict=sound",
+          "source": "docs/data/sector_headwind_gate.json",
+          "detail": {
+            "sector_verdict": "sound",
+            "sector_basis": "own_market",
+            "earnings_fallback_used": true
+          }
+        },
+        {
+          "input_id": "price_chart",
+          "usable": true,
+          "blocking": false,
+          "step": "chart usable (>= 30 sessions, last close within 5d)",
+          "source": "docs/data/charts/WGX.AX.json",
+          "detail": {
+            "path": "docs/data/charts/WGX.AX.json"
+          }
+        },
+        {
+          "input_id": "filing_bodies",
+          "usable": true,
+          "blocking": false,
+          "step": "key_filing_bodies=true",
+          "source": "decision-input inventory bind row (key_filing_bodies)",
+          "detail": {
+            "key_filing_bodies": true
+          }
+        },
+        {
+          "input_id": "fcf_basis",
+          "usable": true,
+          "blocking": false,
+          "step": "fcf_basis_bound=true",
+          "source": "decision-input inventory bind row (fcf_basis_bound)",
+          "detail": {
+            "fcf_basis_bound": true
+          }
+        },
+        {
+          "input_id": "research_overlay",
+          "usable": true,
+          "blocking": false,
+          "step": "overlay_bound=true",
+          "source": "decision-input inventory bind row (overlay_bound)",
+          "detail": {
+            "overlay_bound": true
+          }
+        },
+        {
+          "input_id": "memo_recent",
+          "usable": false,
+          "blocking": false,
+          "step": "memo not marked recent on bind (complete names do not require it)",
+          "source": "decision-input inventory bind row (memo_recent)",
+          "detail": {
+            "memo_recent": false
+          }
+        }
+      ],
+      "differentiation_flags": [
+        "sector_earnings_fallback",
+        "decline_annual_only"
+      ],
+      "traced_on": "2026-12-29",
+      "days_stuck": 19,
       "skipped_rotation_same_gaps": false
     }
   ],
   "loop_hint_target_ids": [
-    "sector_verdict",
-    "research_overlay",
-    "fcf_basis"
+    "filing_bodies",
+    "decline_verdict"
   ],
   "current": {
-    "key": "psi20:COR.LS",
-    "market": "psi20",
-    "ticker": "COR.LS",
+    "key": "asx200:IMD.AX",
+    "market": "asx200",
+    "ticker": "IMD.AX",
     "p1_tier": 2,
     "complete": false,
     "gaps": [
-      "sector_verdict"
+      "filing_bodies"
     ],
-    "gaps_fingerprint": "sector_verdict",
+    "gaps_fingerprint": "filing_bodies",
     "blockers": [
-      "sector_verdict"
+      "filing_bodies"
     ],
-    "primary_blocker": "sector_verdict",
-    "loop_hint_target_id": "sector_verdict",
+    "primary_blocker": "filing_bodies",
+    "loop_hint_target_id": "filing_bodies",
     "blocking_inputs": [
       {
-        "input_id": "sector_verdict",
+        "input_id": "filing_bodies",
         "usable": false,
         "blocking": true,
-        "step": "sector_verdict='insufficient_data' (need sound or headwind)",
-        "source": "docs/data/sector_headwind_gate.json",
+        "step": "key_filing_bodies=false",
+        "source": "decision-input inventory bind row (key_filing_bodies)",
         "detail": {
-          "sector_verdict": "insufficient_data",
-          "sector_basis": "own_market",
-          "earnings_fallback_used": false
+          "key_filing_bodies": false
         }
       }
     ],
@@ -443,8 +441,8 @@
         "step": "Inventory row present",
         "source": "docs/data/decision_input_inventory.json and docs/data/library_decision_input_inventory.json",
         "detail": {
-          "market": "psi20",
-          "ticker": "COR.LS"
+          "market": "asx200",
+          "ticker": "IMD.AX"
         }
       },
       {
@@ -470,14 +468,14 @@
       },
       {
         "input_id": "sector_verdict",
-        "usable": false,
-        "blocking": true,
-        "step": "sector_verdict='insufficient_data' (need sound or headwind)",
+        "usable": true,
+        "blocking": false,
+        "step": "sector_verdict=sound",
         "source": "docs/data/sector_headwind_gate.json",
         "detail": {
-          "sector_verdict": "insufficient_data",
+          "sector_verdict": "sound",
           "sector_basis": "own_market",
-          "earnings_fallback_used": false
+          "earnings_fallback_used": true
         }
       },
       {
@@ -485,19 +483,19 @@
         "usable": true,
         "blocking": false,
         "step": "chart usable (>= 30 sessions, last close within 5d)",
-        "source": "docs/data/charts/COR.LS.json",
+        "source": "docs/data/charts/IMD.AX.json",
         "detail": {
-          "path": "docs/data/charts/COR.LS.json"
+          "path": "docs/data/charts/IMD.AX.json"
         }
       },
       {
         "input_id": "filing_bodies",
-        "usable": true,
-        "blocking": false,
-        "step": "key_filing_bodies=true",
+        "usable": false,
+        "blocking": true,
+        "step": "key_filing_bodies=false",
         "source": "decision-input inventory bind row (key_filing_bodies)",
         "detail": {
-          "key_filing_bodies": true
+          "key_filing_bodies": false
         }
       },
       {
@@ -532,10 +530,11 @@
       }
     ],
     "differentiation_flags": [
+      "sector_earnings_fallback",
       "decline_annual_only"
     ],
-    "traced_on": "2026-12-28",
-    "days_stuck": 18,
+    "traced_on": "2026-12-29",
+    "days_stuck": 19,
     "skipped_rotation_same_gaps": false
   },
   "history": [
@@ -1100,6 +1099,52 @@
         "sector_verdict",
         "research_overlay",
         "fcf_basis"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "keys": [
+        "asx200:ALK.AX",
+        "asx200:CDA.AX",
+        "asx200:CYL.AX"
+      ],
+      "blockers": [
+        [
+          "decline_verdict"
+        ],
+        [
+          "bind_inventory_row"
+        ],
+        [
+          "decline_verdict"
+        ]
+      ],
+      "loop_hint_target_ids": [
+        "decline_verdict",
+        "bind_inventory_row"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "keys": [
+        "asx200:IMD.AX",
+        "asx200:PMV.AX",
+        "asx200:WGX.AX"
+      ],
+      "blockers": [
+        [
+          "filing_bodies"
+        ],
+        [
+          "decline_verdict"
+        ],
+        [
+          "decline_verdict"
+        ]
+      ],
+      "loop_hint_target_ids": [
+        "filing_bodies",
+        "decline_verdict"
       ]
     }
   ]
