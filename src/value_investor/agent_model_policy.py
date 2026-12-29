@@ -239,6 +239,7 @@ def default_policy() -> dict[str, Any]:
             "token_usage_weekly_warning_raw_usd": None,
             "enforce_weekly_ops_cap": True,
             "estimated_spend_weekly_ops_usd_this_week": 0.0,
+            "estimated_spend_catalogue_overlay_usd_this_week": 0.0,
             "note": (
                 "Cursor subscription (plan_monthly_usd) is metadata only. "
                 "weekly_ops_cap_usd ring-fences the orchestrator Sunday bundle "
@@ -501,6 +502,9 @@ def normalize_budget(budget: dict[str, Any] | None) -> dict[str, Any]:
     budget["estimated_spend_weekly_ops_usd_this_week"] = round(
         float(budget.get("estimated_spend_weekly_ops_usd_this_week") or 0.0), 4
     )
+    budget["estimated_spend_catalogue_overlay_usd_this_week"] = round(
+        float(budget.get("estimated_spend_catalogue_overlay_usd_this_week") or 0.0), 4
+    )
     for legacy_key in (
         "allocation_basis",
         "weekly_usage_gbp",
@@ -699,6 +703,7 @@ def _sync_week_rollover(budget: dict[str, Any]) -> None:
         budget["week_id"] = week_id
         budget["estimated_spend_usd_this_week"] = 0.0
         budget["estimated_spend_weekly_ops_usd_this_week"] = 0.0
+        budget["estimated_spend_catalogue_overlay_usd_this_week"] = 0.0
 
 
 def estimate_agent_spend_usd(agent_calls: int, *, memo_usd: float = 0.4) -> float:

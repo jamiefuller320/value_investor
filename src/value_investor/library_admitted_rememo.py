@@ -512,9 +512,11 @@ def _attach_catalogue_overlay(
     from value_investor.catalogue_research_queue import (
         annotate_overlay_verdicts,
         build_higher_tiers,
+        catalogue_overlay_spent_usd_this_week,
         effective_catalogue_overlay_daily_cap,
         load_overlay_policy,
         rank_catalogue_overlay_rows,
+        record_catalogue_overlay_spend_usd,
         select_catalogue_overlay,
     )
     from value_investor.library_maintenance import _company_report_from_snapshot
@@ -557,11 +559,13 @@ def _attach_catalogue_overlay(
     )
     catalogue_backlog = len(rank_catalogue_overlay_rows(list(rows or [])))
     ops_budget = weekly_ops_budget_status(estimated_memo_usd=float(policy["estimated_memo_usd"]))
+    overlay_spent = catalogue_overlay_spent_usd_this_week()
     effective_cap, cap_resolution = effective_catalogue_overlay_daily_cap(
         policy,
         catalogue_backlog=catalogue_backlog,
         higher_tiers=higher,
         remaining_weekly_ops_usd=float(ops_budget.get("remaining_weekly_ops_usd") or 0.0),
+        catalogue_overlay_spent_usd=overlay_spent,
         min_headroom_usd=DEFAULT_MIN_HEADROOM_USD,
     )
     plan = select_catalogue_overlay(
@@ -625,11 +629,12 @@ def _attach_catalogue_overlay(
             errors.append(f"{ticker}: {exc}")
     block["errors"] = errors
     if record_spend and rememoed:
-        record_estimated_spend(
-            estimate_agent_spend_usd(len(rememoed), memo_usd=memo_usd),
-            pool=SPEND_POOL_WEEKLY_OPS,
+        recorded = estimate_agent_spend_usd(len(rememoed), memo_usd=memo_usd)
+        record_estimated_spend(recorded, pool=SPEND_POOL_WEEKLY_OPS)
+        block["recorded_usd"] = recorded
+        block["catalogue_overlay_spent_usd_this_week"] = record_catalogue_overlay_spend_usd(
+            recorded
         )
-        block["recorded_usd"] = estimate_agent_spend_usd(len(rememoed), memo_usd=memo_usd)
 
 
 __all__ = [

@@ -106,6 +106,7 @@ def build_catalogue_rows(
             research_root=research_root,
             as_of=moment,
             memo_max_age_days=memo_max_age_days,
+            library_root=root,
         )
         sources = catalogue_sources_dir(root, str(identity.get("yahoo") or ticker))
         row.update(

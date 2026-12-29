@@ -25,6 +25,7 @@ MAX_ATTEMPTS="${MAX_ATTEMPTS:-4}"
 RACE_MAX_ATTEMPTS="${RACE_MAX_ATTEMPTS:-60}"
 
 # Only these paths may be restored from the stash and committed.
+# Includes catalogue_explorer/research symlinks (relative links + pointer JSON).
 LIBRARY_INGEST_ARTIFACT_PATHS=(
   docs/data/library
   docs/data/engineering_tasks.json

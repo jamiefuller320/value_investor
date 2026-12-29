@@ -710,45 +710,16 @@ def link_catalogue_research_to_library_filings(
     screening_snapshot: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Point catalogue research ``sources`` at library filings without copying bodies."""
+    from value_investor.catalogue_research_sources import link_catalogue_sources_to_library
     from value_investor.catalogue_universe import catalogue_sources_dir
-    from value_investor.storage import write_json
 
     sources = catalogue_sources_dir(Path(library_root), yahoo)
-    sources.mkdir(parents=True, exist_ok=True)
-    linked: list[str] = []
-    snapshot = dict(screening_snapshot or {})
-    snap_path = sources / "screening_snapshot.json"
-    if not snap_path.is_file():
-        write_json(snap_path, snapshot, compact=False)
-        linked.append("screening_snapshot.json")
-    lib_sources = library_index.parent.parent
-    lib_filings = library_index.parent.resolve()
-    cat_filings = sources / "filings"
-    if not cat_filings.exists():
-        cat_filings.symlink_to(lib_filings, target_is_directory=True)
-        linked.append("filings")
-    for name in ("financials_annual.json", "fcf_bridge.json", "sec_companyfacts.json"):
-        src = lib_sources / name
-        dst = sources / name
-        if src.is_file() and not dst.exists():
-            dst.symlink_to(src.resolve())
-            linked.append(name)
-    pointer = sources / "library_filings_pointer.json"
-    if not pointer.is_file():
-        write_json(
-            pointer,
-            {
-                "library_filings_index": str(library_index.resolve()),
-                "read_only": True,
-            },
-            compact=False,
-        )
-        linked.append("library_filings_pointer.json")
-    return {
-        "catalogue_sources": str(sources),
-        "linked": linked,
-        "library_filings_index": str(library_index),
-    }
+    return link_catalogue_sources_to_library(
+        library_root,
+        sources,
+        library_index=library_index,
+        screening_snapshot=screening_snapshot,
+    )
 
 
 def default_full_ingest(

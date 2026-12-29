@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -1710,4 +1712,103 @@ def test_default_full_ingest_links_catalogue_sources_when_reusing_library(tmp_pa
     sources = catalogue_sources_dir(lib_root, "REUSE")
     assert (sources / "screening_snapshot.json").is_file()
     assert (sources / "filings").is_symlink()
+    assert not os.path.isabs(os.readlink(sources / "filings"))
     assert (sources / "filings" / "filings_index.json").is_file()
+    pointer = json.loads((sources / "library_filings_pointer.json").read_text(encoding="utf-8"))
+    assert pointer["path_basis"] == "library_root"
+    assert not str(pointer["library_filings_index"]).startswith("/")
+    assert pointer["library_filings_index"].startswith("markets/")
+
+
+def test_catalogue_library_links_survive_repo_copy_for_binds(tmp_path: Path) -> None:
+    from datetime import UTC, datetime
+
+    from value_investor.catalogue_research_sources import link_catalogue_sources_to_library
+    from value_investor.catalogue_universe import catalogue_research_root, catalogue_sources_dir
+    from value_investor.library_decision_input_inventory import _row_for_name
+
+    root_a = tmp_path / "repo_a"
+    lib_a = root_a / "docs" / "data" / "library"
+    filings = lib_a / "markets" / "sp500" / "screen" / "research" / "MOVE" / "sources" / "filings"
+    filings.mkdir(parents=True)
+    summary = {
+        "total": 2,
+        "with_body": 2,
+        "period_coverage": {
+            "annual": {"total": 1, "with_body": 1},
+            "interim": {"total": 1, "with_body": 1},
+        },
+    }
+    index_path = filings / "filings_index.json"
+    index_path.write_text(
+        json.dumps(
+            {
+                "summary": summary,
+                "fetched_at": "2026-01-01T00:00:00+00:00",
+            }
+        ),
+        encoding="utf-8",
+    )
+    fcf_path = filings.parent / "financials_annual.json"
+    fcf_path.write_text(
+        json.dumps(
+            {
+                "ticker": "MOVE",
+                "fetched_at": "2026-01-01T00:00:00+00:00",
+                "cash_flow": {
+                    "2024": {
+                        "Operating Cash Flow": 100.0,
+                        "Capital Expenditure": -40.0,
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    sources_a = catalogue_sources_dir(lib_a, "MOVE")
+    link_catalogue_sources_to_library(
+        lib_a,
+        sources_a,
+        library_index=index_path,
+        screening_snapshot={"ticker": "MOVE", "signal": "buy", "free_cashflow": 10.0},
+    )
+    root_b = tmp_path / "repo_b"
+    shutil.copytree(root_a, root_b, symlinks=True)
+    lib_b = root_b / "docs" / "data" / "library"
+    research_b = catalogue_research_root(lib_b)
+    folder = research_b / sources_a.parent.name
+    as_of = datetime(2026, 6, 1, tzinfo=UTC)
+    row = _row_for_name(
+        market_id="",
+        ticker=folder.name,
+        member={"name": "Move", "signal": "buy", "free_cashflow": 10.0},
+        run_row={"signal": "buy", "free_cashflow": 10.0},
+        run_at=as_of,
+        run_name="screening_snapshot.json",
+        signal_as_of=as_of,
+        signal_source="screening_snapshot",
+        research_root=research_b,
+        as_of=as_of,
+        memo_max_age_days=30,
+        library_root=lib_b,
+    )
+    assert row["key_filing_bodies"] is True
+    assert row["fcf_basis_bound"] is True
+
+    sources_b = folder / "sources"
+    (sources_b / "filings").unlink()
+    row_from_pointer = _row_for_name(
+        market_id="",
+        ticker=folder.name,
+        member={"name": "Move", "signal": "buy", "free_cashflow": 10.0},
+        run_row={"signal": "buy", "free_cashflow": 10.0},
+        run_at=as_of,
+        run_name="screening_snapshot.json",
+        signal_as_of=as_of,
+        signal_source="screening_snapshot",
+        research_root=research_b,
+        as_of=as_of,
+        memo_max_age_days=30,
+        library_root=lib_b,
+    )
+    assert row_from_pointer["key_filing_bodies"] is True

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -499,6 +500,39 @@ def test_catalogue_charts_cap_boost_when_backlog_high_and_p1_green() -> None:
     cap, detail = effective_catalogue_charts_per_day(backlog=600, p1_waiting=False)
     assert cap == 80
     assert detail["boost_active"] is True
+
+
+def test_overlay_weekly_ceiling_accounts_for_week_to_date_spend(tmp_path: Path) -> None:
+    from value_investor.agent_model_policy import load_policy, save_policy
+    from value_investor.catalogue_research_queue import (
+        DEFAULT_WEEKLY_LLM_CAP_USD,
+        record_catalogue_overlay_spend_usd,
+    )
+
+    policy_path = tmp_path / "policy.json"
+    save_policy(load_policy(), policy_path)
+    policy = load_overlay_policy()
+    memo = float(policy["estimated_memo_usd"])
+    boost_cap = 80
+    spent_days = 3
+    record_catalogue_overlay_spend_usd(
+        spent_days * boost_cap * memo,
+        policy_path=policy_path,
+    )
+    week_spent = spent_days * boost_cap * memo
+    remaining_week = max(0.0, DEFAULT_WEEKLY_LLM_CAP_USD - week_spent)
+    cap, detail = effective_catalogue_overlay_daily_cap(
+        policy,
+        catalogue_backlog=900,
+        higher_tiers=[{"name": "weekday_rememo", "picks": [], "unfilled": False}],
+        remaining_weekly_ops_usd=500.0,
+        catalogue_overlay_spent_usd=week_spent,
+    )
+    assert detail["boost_active"] is True
+    assert detail["catalogue_overlay_week_remaining_usd"] == round(remaining_week, 4)
+    affordable = int(math.floor((remaining_week - 5.0) / memo))
+    assert cap == max(0, min(boost_cap, affordable))
+    assert cap < boost_cap
 
 
 def _book_side(root: Path) -> Path:
