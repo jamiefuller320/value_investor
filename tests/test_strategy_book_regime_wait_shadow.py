@@ -10,8 +10,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-
 from forward_walk_observe_twin import load_observe_twin_module
+
 from value_investor.ops_monitor import check_strategy_book_regime_wait_shadow, collect_ops_findings
 from value_investor.strategy_book_forward import _load_forward_specs, _read_log
 from value_investor.strategy_book_observe import options_for, walk_book
