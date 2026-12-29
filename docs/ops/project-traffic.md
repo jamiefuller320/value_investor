@@ -90,9 +90,11 @@ Single source of truth for whether a PR's CI is green. Agents must run this (wit
   context** on that commit (`gh api`, paginated across workflows).
 - `--wait` polls until nothing is queued or in progress (default timeout 30 minutes).
   If the head moves during the wait, evaluation continues on the new SHA.
-- Also waits for the **CI** workflow run on the head, a settle window (default 60s), and
-  every required PR job name (`validate`, `engineering-path-guard`, `test (0)`–`(3)`) to
-  register on the commit before declaring GREEN.
+- Also waits for the **CI** workflow run on the head, a settle window (default 60s wall
+  clock since the head landed — earliest workflow `created_at` on the SHA, else commit
+  date), and every required PR job name (`validate`, `engineering-path-guard`, `test (0)`–`(3)`) to
+  register on the commit before declaring GREEN. Only **CI** workflow activity blocks green;
+  unrelated workflows on the same SHA are ignored.
 - Prints `GREEN <sha> n/n` or `NOT GREEN <sha>`, then failing/pending rows with URLs.
 - Exit `0` green, `1` failed, `2` pending/timeout. Skipped and neutral conclusions count as pass.
 
