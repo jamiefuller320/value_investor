@@ -65,6 +65,7 @@ from value_investor.strategy_book_rules import (
     session_close,
 )
 from value_investor.strategy_book_score_lab import spearman
+from value_investor.sector_headwind_gate import FTSE_MARKET
 from value_investor.strategy_book_signals import (
     RepoPaths,
     history_dir_for,
@@ -1390,22 +1391,26 @@ def load_facts(
     """Point-in-time cites. A file dated after the session is left unused."""
     paths = repo_paths(repo_root)
     market = str(candidate.get("market") or "")
-    root = research_root_for(paths, market)
     ticker = str(candidate.get("ticker") or "")
-    # The memo job writes a name in its research home, which can differ from
-    # the market that signalled it (VOE.VI is atx on the book and euro_depth
-    # at home). Read that home when this market has no memo file.
-    if ticker and not (root / ticker / "research.json").is_file():
-        from value_investor.library_dedupe import research_home_market
-
-        home = research_home_market(paths.library, ticker)
-        if home and home != market:
-            home_root = paths.library / "markets" / home / "screen" / "research"
-            if (home_root / ticker / "research.json").is_file():
-                root = home_root
-    facts = MemoFacts(adjusted_signal=candidate.get("adjusted_signal"))
     session = parse_day(candidate.get("session"))
-    cutoff = session_end(session) if session is not None else None
+    bind_as_of = session_end(session) if session is not None else None
+    if market and ticker and bind_as_of is not None and market != FTSE_MARKET:
+        from value_investor.library_decision_input_inventory import (
+            graduated_market_ids,
+            library_bind_research_root,
+        )
+
+        root = library_bind_research_root(
+            paths.library,
+            market,
+            ticker,
+            as_of=bind_as_of,
+            graduated_markets=graduated_market_ids(paths.market_status),
+        )
+    else:
+        root = research_root_for(paths, market)
+    facts = MemoFacts(adjusted_signal=candidate.get("adjusted_signal"))
+    cutoff = bind_as_of
     index_path = root / ticker / "sources" / "filings" / "filings_index.json"
     if index_path.is_file():
         try:

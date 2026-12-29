@@ -1019,6 +1019,7 @@ def _session_verdict(
         research_root=research_root_for(paths, market),
         session=scored,
         memo_as_of=memo_as_of,
+        repo=paths,
     )
     gaps = [name for name, check in binds.items() if not check.passed]
     f9 = F9Fact(

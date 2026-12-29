@@ -254,6 +254,36 @@ def _folder_research_rank(
     )
 
 
+def library_bind_research_root(
+    library_root: Path,
+    market_id: str,
+    ticker: str,
+    *,
+    as_of: datetime,
+    graduated_markets: list[str] | None = None,
+    market_status_path: Path = DEFAULT_MARKET_STATUS_PATH,
+) -> Path:
+    """``markets/<id>/screen/research`` used for F9-B file binds (sibling-aware).
+
+    Screen CSV/FCF stays on the focus market; filing bodies, memo, and filing-side
+    FCF read from the richest peer folder on or before ``as_of``.
+    """
+    markets = (
+        list(graduated_markets)
+        if graduated_markets is not None
+        else graduated_market_ids(market_status_path)
+    )
+    folder = resolve_library_research_dir(
+        library_root,
+        market_id,
+        ticker,
+        graduated_markets=markets,
+        as_of=as_of,
+    )
+    default = Path(library_root) / "markets" / market_id / "screen" / "research"
+    return folder.parent if folder.is_dir() else default
+
+
 def resolve_library_research_dir(
     library_root: Path,
     market_id: str,
@@ -494,9 +524,6 @@ def _buy_tier_members(
                 fcf = _number(row.get("free_cashflow_screen_ttm"))
             if fcf is None:
                 fcf = parse_screen_ttm_from_action_note(str(row.get("action_note") or ""))
-            if fcf is None:
-                run_row = run_rows.get(ticker) or {}
-                fcf = _number(run_row.get("free_cashflow"))
             members[ticker] = {
                 "name": str(row.get("name") or ""),
                 "signal": str(row.get("signal") or ""),
@@ -823,6 +850,7 @@ __all__ = [
     "graduated_market_ids",
     "library_screen_free_cashflow",
     "ops_finding_from_library_decision_input_inventory",
+    "library_bind_research_root",
     "resolve_library_research_dir",
     "run_library_decision_input_inventory",
 ]
