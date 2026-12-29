@@ -177,9 +177,7 @@ def fetch_run_jobs_and_log(
     job_log_text: Callable[..., str],
     max_bytes: int = 48_000,
 ) -> tuple[list[dict[str, Any]], str]:
-    jobs = fetch_run_jobs(
-        run_id, repo=repo, token=token, budget=budget, api_get=api_get
-    )
+    jobs = fetch_run_jobs(run_id, repo=repo, token=token, budget=budget, api_get=api_get)
     log_text = ""
     for job in jobs:
         if str(job.get("conclusion") or "") != "failure":
@@ -225,9 +223,7 @@ def _exclude_ops_monitor_findings_exit_failures(
             kept.append(row)
             continue
         try:
-            jobs = fetch_run_jobs(
-                run_id, repo=repo, token=token, budget=budget, api_get=api_get
-            )
+            jobs = fetch_run_jobs(run_id, repo=repo, token=token, budget=budget, api_get=api_get)
         except RuntimeError:
             kept.append(row)
             continue

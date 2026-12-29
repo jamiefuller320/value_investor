@@ -94,8 +94,10 @@ def classify_workflow_failure(
     workflow_file = str(workflow_file or "").strip()
     text = log_text or ""
     conclusion = str(run_conclusion or "").lower()
-    if workflow_file == OPS_MONITOR_WORKFLOW and run_jobs and is_ops_monitor_findings_exit_run(
-        run_jobs
+    if (
+        workflow_file == OPS_MONITOR_WORKFLOW
+        and run_jobs
+        and is_ops_monitor_findings_exit_run(run_jobs)
     ):
         return {
             "rca_class": RCA_FINDINGS_EXIT,
