@@ -2475,9 +2475,7 @@ def check_catalogue_explorer(
                 auto_fixable=False,
             )
         )
-    no_progress = explorer.handoff_no_progress_stall_summary(
-        state, library_root=path.parent
-    )
+    no_progress = explorer.handoff_no_progress_stall_summary(state, library_root=path.parent)
     if no_progress:
         findings.append(
             OpsFinding(
