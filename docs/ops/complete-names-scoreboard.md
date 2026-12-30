@@ -40,9 +40,13 @@ in-flight PRs, the traffic pause and the ad-hoc spend checkpoint.
 - `ingest_schedule`: per ingest workflow over the last 7 days, from GitHub
   Actions run history: runs, runner hours, runs lost (failed, cancelled, timed
   out), scheduled starts more than 60 minutes after their cron slot, and the
-  median schedule delay. Totals, `issues_7d` (lost plus late) and runner hours
-  per newly complete name. Marked unavailable when the history could not be
-  fetched (no token, or a local `--refresh`).
+  median schedule delay. **`lost`** excludes dispatch-coalesce cancellations
+  on serial ingest lanes and cancelled runs that see a **successful replacement**
+  in the same workflow within 24 hours (preemptible archive dispatches,
+  concurrency-group supersede). Those land in `superseded_cancellations` instead.
+  Totals, `issues_7d` (lost plus late) and runner hours per newly complete name.
+  Marked unavailable when the history could not be fetched (no token, or a local
+  `--refresh`). Triage playbook: [`ingest-schedule-lost-triage.md`](ingest-schedule-lost-triage.md).
 - `cold_store`: the archive's last run, the buy-tier entry miss rate, the last
   S3 restore and upload, and pack retention. Each apply run's written (ISO week unit, ticker) pairs go into a
   ledger; a pair written again by a later run was not kept. `retained` is

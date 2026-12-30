@@ -175,7 +175,7 @@ jobs:
 
       - name: Commit pack run + bottleneck review + status panel
         if: always() && steps.pack.outcome == 'success'
-        timeout-minutes: 10
+        timeout-minutes: 30
         env:
           COMMIT_MESSAGE: "chore: universe filing archive pack run [skip ci]"
           GHA_COMMIT_OWNED: >-

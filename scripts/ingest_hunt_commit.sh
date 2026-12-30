@@ -249,8 +249,9 @@ run_catalogue_loop() {
         echo "ingest_hunt_commit: catalogue handoff no progress on ${ticker} — recorded, ending loop"
         break
       fi
-      echo "ingest_hunt_commit: catalogue repeated ${ticker} — stopping" >&2
-      exit 1
+      echo "ingest_hunt_commit: catalogue ${CATALOGUE_MODE} repeated ${ticker} — ending loop without failure"
+      update_catalogue_early_stop "$CATALOGUE_MODE" >/dev/null || true
+      break
     fi
     previous="$ticker"
     previous_improved="${lines[2]:-}"
