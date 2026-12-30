@@ -1,24 +1,80 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2026-12-30T02:48:40.398944Z",
+  "generated_at": "2026-12-30T08:49:51.190094Z",
   "local_date": "2026-12-30",
   "timezone": "Europe/London",
   "window_start_utc": "2026-12-29T18:00:00Z",
-  "headline": "10 failed GHA run(s); 22 open ops_warning warn/fail; 8 eng task(s) open/parked/pr_open",
+  "headline": "7 failed GHA run(s); 18 open ops_warning warn/fail; 8 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
       "runs_in_window": 200,
-      "scheduled_runs": 20,
-      "failure_runs": 10,
+      "scheduled_runs": 8,
+      "failure_runs": 7,
       "failures_by_lane": {
-        "meta": 9,
-        "strategy": 1
+        "meta": 6,
+        "data": 1
       },
       "failures_by_suggested_tier": {
-        "T3": 10
+        "T3": 7
       },
       "failures": [
+        {
+          "run_id": 52712577958,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52712577958",
+          "workflow_file": "pages.yml",
+          "workflow_name": "Deploy GitHub Pages",
+          "event": "workflow_dispatch",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-30T08:32:26Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 52698355543,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52698355543",
+          "workflow_file": "library-grow.yml",
+          "workflow_name": "FTSE Library Ladder",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-30T06:53:40Z",
+          "lane": "data",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `library-grow.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 52697209060,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52697209060",
+          "workflow_file": "ci.yml",
+          "workflow_name": "CI",
+          "event": "push",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-30T06:45:20Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 52663348723,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52663348723",
+          "workflow_file": "ops-monitor.yml",
+          "workflow_name": "FTSE Ops Monitor",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2026-12-30T02:30:26Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `ops-monitor.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
         {
           "run_id": 52662131246,
           "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52662131246",
@@ -60,109 +116,11 @@
           "suggested_action": "daily_hub",
           "suggested_reason": "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
           "log_excerpt": ""
-        },
-        {
-          "run_id": 52648797755,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52648797755",
-          "workflow_file": "ci.yml",
-          "workflow_name": "CI",
-          "event": "push",
-          "conclusion": "failure",
-          "created_at": "2026-12-30T00:47:06Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "daily_hub",
-          "suggested_reason": "Hard failure (failure) on `ci.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 52648771027,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52648771027",
-          "workflow_file": "pages.yml",
-          "workflow_name": "Deploy GitHub Pages",
-          "event": "push",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-30T00:46:55Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 52648770856,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52648770856",
-          "workflow_file": "ci.yml",
-          "workflow_name": "CI",
-          "event": "push",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-30T00:46:55Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 52625858627,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52625858627",
-          "workflow_file": "data-self-heal.yml",
-          "workflow_name": "Data self-heal",
-          "event": "workflow_run",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-29T22:17:49Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 52620909101,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52620909101",
-          "workflow_file": "strategy-book-demo-near-close.yml",
-          "workflow_name": "Strategy book demo near-close",
-          "event": "schedule",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-29T21:47:57Z",
-          "lane": "strategy",
-          "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 52614690691,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52614690691",
-          "workflow_file": "data-self-heal.yml",
-          "workflow_name": "Data self-heal",
-          "event": "workflow_run",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-29T21:11:23Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 52612347961,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52612347961",
-          "workflow_file": "engineering-agent.yml",
-          "workflow_name": "FTSE Engineering Agent",
-          "event": "workflow_dispatch",
-          "conclusion": "failure",
-          "created_at": "2026-12-29T20:58:01Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "daily_hub",
-          "suggested_reason": "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-          "log_excerpt": ""
         }
       ]
     },
     "ops_warns": {
-      "open_count": 22,
+      "open_count": 18,
       "top": [
         {
           "severity": "warn",
@@ -208,19 +166,7 @@
         },
         {
           "severity": "warn",
-          "title": "Strategy book memo-free shadow stale",
-          "category": "research",
-          "lane": "ops_warning"
-        },
-        {
-          "severity": "warn",
-          "title": "Strategy book regime-wait shadow stale",
-          "category": "research",
-          "lane": "ops_warning"
-        },
-        {
-          "severity": "warn",
-          "title": "Strategy book memo-ranking shadow stale",
+          "title": "Strategy book memo-ranking memo pass cut short",
           "category": "research",
           "lane": "ops_warning"
         },
@@ -238,20 +184,32 @@
         },
         {
           "severity": "warn",
-          "title": "Strategy book memo model shadow stale",
-          "category": "research",
-          "lane": "ops_warning"
-        },
-        {
-          "severity": "warn",
           "title": "GHA failure needs Daily-hub triage",
           "category": "workflows",
           "lane": "ops_warning"
         },
         {
           "severity": "warn",
+          "title": "Overnight auto-review",
+          "category": "ops",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
           "title": "Data self-heal needs a human",
           "category": "ops",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "cron-job.org quota",
+          "category": "workflows",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "Scheduled run lost to push race",
+          "category": "workflows",
           "lane": "ops_warning"
         }
       ]
@@ -285,9 +243,9 @@
           "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml"
         },
         {
-          "id": "eng-20261230-03",
-          "status": "open",
-          "title": "Finding family 9a35e3633b34cb6f: Catalogue handoff deepen no-progress"
+          "id": "eng-20261228-06",
+          "status": "parked",
+          "title": "Finding family b678c7c2443e9810: New buy-tier not yet usable"
         }
       ]
     },
@@ -302,17 +260,16 @@
       ]
     },
     "self_heal": {
-      "open_entries": 377
+      "open_entries": 371
     }
   },
   "owner_decisions_pending": [
     "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Hard failure (failure) on `library-grow.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Hard failure (failure) on `ops-monitor.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
     "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-    "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-    "Hard failure (failure) on `ci.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-    "Run cancelled (superseded or manual); overnight pass skips log fetch."
+    "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake."
   ]
 }
