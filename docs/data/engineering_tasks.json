@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-30T02:03:53.170228+00:00",
+  "compiled_at": "2026-12-30T02:22:40.044998+00:00",
   "run_at": null,
-  "task_count": 444,
+  "task_count": 445,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -8108,6 +8108,42 @@
       "cancelled_reason": "Owner superseded: library-ingest-sprint-2 success runs 51920473001, 51939798867 (26 Dec 2026) post-#1738; transient checkout failure 50365087816.",
       "cancelled_policy": "superseded_owner",
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
+    },
+    {
+      "id": "eng-20261230-03",
+      "area": "ingest",
+      "title": "Finding family 9a35e3633b34cb6f: Catalogue handoff deepen no-progress",
+      "summary": "data defect for Catalogue handoff deepen no-progress. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "9a35e3633b34cb6f",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
     },
     {
       "id": "eng-20261229-06",
@@ -27991,7 +28027,7 @@
   "source_gap_closure_run_id": "igc-20261227-01",
   "source_trial_id": "igc-20261227-01",
   "source_chain_root_id": "igc-20261227-01",
-  "generated_at": "2026-12-30T02:03:53.170228+00:00",
+  "generated_at": "2026-12-30T02:22:40.044998+00:00",
   "data_self_heal_compiled": true,
   "queue_block_notify": {
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
