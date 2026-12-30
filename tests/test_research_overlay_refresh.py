@@ -1976,9 +1976,7 @@ def test_gap_fill_library_sources_dir_prefers_sibling_bind_root(
         compact=True,
     )
     ticker = "TTE.PA"
-    stub_sources = (
-        lib / "markets" / "cac40" / "screen" / "research" / ticker / "sources"
-    )
+    stub_sources = lib / "markets" / "cac40" / "screen" / "research" / ticker / "sources"
     stub_filings = stub_sources / "filings"
     stub_filings.mkdir(parents=True)
     write_json(
@@ -1995,15 +1993,7 @@ def test_gap_fill_library_sources_dir_prefers_sibling_bind_root(
         },
         compact=True,
     )
-    peer_sources = (
-        lib
-        / "markets"
-        / "euro_stoxx50"
-        / "screen"
-        / "research"
-        / ticker
-        / "sources"
-    )
+    peer_sources = lib / "markets" / "euro_stoxx50" / "screen" / "research" / ticker / "sources"
     peer_filings = peer_sources / "filings" / "bodies"
     peer_filings.mkdir(parents=True)
     row_id = "peer-annual"
