@@ -3,9 +3,9 @@
   "last_run": {
     "schema_version": 1,
     "trigger": "post_run_review_email",
-    "evaluated_at": "2026-12-27T13:42:34.823215+00:00",
+    "evaluated_at": "2026-12-30T16:46:10.731789+00:00",
     "review_source": "output/post_run_review.md",
-    "fingerprint": "db630afca7d168f28f0e",
+    "fingerprint": "903ac5ae7cd141bf510a",
     "skipped": false,
     "skip_reason": null,
     "applied": true,
@@ -16,30 +16,34 @@
     "lane_c_recommended": false,
     "actions": [],
     "queue_before": {
-      "open_count": 3,
+      "open_count": 1,
       "pr_open_count": 0
     },
     "compile_cap_audit": {
-      "candidate_count": 2,
+      "candidate_count": 3,
       "truncated_count": 0,
       "post_run_plan_beyond_cap": []
     },
     "plan_alignment": {
       "unlinked_plan_titles": [
-        "Standardize Investegate/LSE direct fetch for indexed RNS (FY/H1/ARD headlines), rejecting Google News wrapper URLs and persisting PDF/HTML into `filings/bodies/`",
-        "Companies House filed-accounts PDF download + text extract (and OCR fallback when document-api returns empty), keyed off `filings_index.json` CH URLs",
-        "Backfill `CompanyMetrics.operating_cashflow` from Yahoo cash-flow statements when `financials_annual.json` already has OCF"
+        "Standardize Investegate/LSE direct HTML/PDF body fetch and strip Google News redirect URLs from `filings_index` ingestion",
+        "Companies House document-api PDF download + text extract (with OCR fallback) wired into filing ingest",
+        "Sector classification overrides for non-standard issuers (e.g. plantations/agriculture, healthcare generics)",
+        "Reconcile the 2 `wired_missing_committed_verdicts` and add a publish-time check that committed overlay verdict equals latest memo `research_verdict`"
       ],
-      "terminal_only_titles": []
+      "terminal_only_titles": [
+        "Sector classification overrides for non-standard issuers (e.g. plantations/agriculture, healthcare generics)",
+        "Reconcile the 2 `wired_missing_committed_verdicts` and add a publish-time check that committed overlay verdict equals latest memo `research_verdict`"
+      ]
     },
     "compile_cap_drain_skipped": "priority engineering queue not empty",
     "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
     "queue_after": {
-      "open_count": 3,
+      "open_count": 1,
       "pr_open_count": 0
     },
     "tasks_added_estimate": 0,
-    "dispatch_reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
+    "dispatch_reason": "queue ready — dispatch next open task"
   },
   "runs": [
     {
@@ -1362,6 +1366,51 @@
       },
       "tasks_added_estimate": 0,
       "dispatch_reason": "queue ready — dispatch 2 open task(s) (slots=2, max_parallel=2)"
+    },
+    {
+      "schema_version": 1,
+      "trigger": "post_run_review_email",
+      "evaluated_at": "2026-12-30T16:46:10.731789+00:00",
+      "review_source": "output/post_run_review.md",
+      "fingerprint": "903ac5ae7cd141bf510a",
+      "skipped": false,
+      "skip_reason": null,
+      "applied": true,
+      "lanes": {
+        "a_note": "ingest factory unchanged — weekday ingest-loop owns Lane A"
+      },
+      "should_dispatch_engineering": true,
+      "lane_c_recommended": false,
+      "actions": [],
+      "queue_before": {
+        "open_count": 1,
+        "pr_open_count": 0
+      },
+      "compile_cap_audit": {
+        "candidate_count": 3,
+        "truncated_count": 0,
+        "post_run_plan_beyond_cap": []
+      },
+      "plan_alignment": {
+        "unlinked_plan_titles": [
+          "Standardize Investegate/LSE direct HTML/PDF body fetch and strip Google News redirect URLs from `filings_index` ingestion",
+          "Companies House document-api PDF download + text extract (with OCR fallback) wired into filing ingest",
+          "Sector classification overrides for non-standard issuers (e.g. plantations/agriculture, healthcare generics)",
+          "Reconcile the 2 `wired_missing_committed_verdicts` and add a publish-time check that committed overlay verdict equals latest memo `research_verdict`"
+        ],
+        "terminal_only_titles": [
+          "Sector classification overrides for non-standard issuers (e.g. plantations/agriculture, healthcare generics)",
+          "Reconcile the 2 `wired_missing_committed_verdicts` and add a publish-time check that committed overlay verdict equals latest memo `research_verdict`"
+        ]
+      },
+      "compile_cap_drain_skipped": "priority engineering queue not empty",
+      "idle_backstop_skipped": "skip_idle_backstop (fresh post-run compile)",
+      "queue_after": {
+        "open_count": 1,
+        "pr_open_count": 0
+      },
+      "tasks_added_estimate": 0,
+      "dispatch_reason": "queue ready — dispatch next open task"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Pets at Home Group Plc (PETS.L) — Research memo
 
-_Version 8 · Updated 2026-12-20T11:01:02.969226+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-30T16:23:06.375267+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: H1 RNS supports the recovery narrative, but company-adjusted FCF still diverges from the filing basis and weak liquidity leave research neutral on the hold case, not an upgrade.
+Rationale: FY27 H1 supports recovery, but the unresolved FCF basis gap and weak liquidity keep research neutral on the hold screen, with no new operating fundamentals since mid-December.
 RiskTags: cyclical, competitive, governance, leverage, liquidity, other
 
 ## Weekly updates
@@ -49,3 +49,8 @@ Screen remains hold (22w, stable); FCF basis mismatch and weak current-ratio fla
 RNS since 6 December: second £25m buy-back tranche (9 December) and routine transaction in own shares (14 December); no trading or results release.  
 Press is syndicated only (capital return, cash-flow valuation, options)—not verified against RNS.  
 Screen remains hold but relabelled new (1w, improving conviction); RSI ~62; FCF definition divergence and weak liquidity unchanged.
+
+### 2026-12-30T16:23:06.375267+00:00
+Since 20 December, RNS is limited to a 21 December transaction in own shares (441,000 shares bought 14–18 December under the 9 December buy-back tranche); no trading or results release.  
+Press is syndicated only (29 December cycle-income commentary)—not verified against filings.  
+Screen remains hold (building, ~2w, stable); RSI ~56; FCF definition divergence and weak liquidity on the quantitative snapshot are unchanged.

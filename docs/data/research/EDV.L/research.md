@@ -1,6 +1,6 @@
 # Endeavour Mining plc (EDV.L) — Research memo
 
-_Version 8 · Updated 2026-12-20T10:46:13.907833+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-30T16:18:45.385615+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: Vindaloo Deeps RNS supports the cash and exploration case, but FCF screen mismatch and Mana stoppage keep research at accumulate, not a full buy overlay.
+Rationale: Q3 filing cash and resource RNS support quality, but company-adjusted FCF gap and Mana to Q2-2027 keep research at accumulate versus the screen buy.
 RiskTags: regulatory, cyclical, governance, competitive, accounting, other
 
 ## Weekly updates
@@ -48,3 +48,8 @@ Dec coverage is largely discovery/Jefferies commentary; Burkina in-country refin
 ### 2026-12-20T10:46:13.907833+00:00
 15 Dec RNS: maiden 1.3 Moz indicated Vindaloo Deeps at Houndé (+50% M&I resources); follows Dec buybacks and TR-1 holder notices, no new results.  
 Mid‑Dec coverage is largely Stifel/third‑party and options noise; Mana pause to Q2‑2027 and FCF‑basis screen mismatch unchanged.
+
+### 2026-12-30T16:18:45.385615+00:00
+No operational RNS or results since 15 Dec Vindaloo Deeps; 22–23 Dec filings are TR-1 holder notices only.  
+20–30 Dec coverage is Yahoo options/chart noise and third-party price commentary—no company disclosures.  
+Mana pause to Q2-2027, FCF-basis screen mismatch and lower-half FY output guidance unchanged.

@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 48 · Updated 2026-12-25T01:26:02.809311+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-30T03:35:38.497131+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.62
 Call63: outperform
-Rationale: Cheapness and cash still fit the strong-buy screen, but the Oct ~£84m profit guide on soft Heating leaves research neutral on fully confirming the signal.
+Rationale: No post-Oct RNS in the files; cheapness and FCF back the screen, but the ~£84m profit guide on soft Heating leaves research neutral on a full strong-buy read.
 RiskTags: cyclical, competitive, leverage, accounting, other
 
 ## Weekly updates
@@ -241,3 +241,38 @@ The Oct ~£84m underlying profit guide on soft Heating is unchanged.
 No material change: the 25 Dec news batch since the 24 Dec evening refresh is empty and there is still no trading or results RNS after the 20 Oct update.  
 Screen remains **strong buy** (10/22, ~46% conviction, 18w stable); timing **neutral**; price ~8% below the 200-day MA per the latest snapshot.  
 The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-28T19:23:01.304732+00:00
+No trading or results RNS since the 20 Oct trading update; the 28 Dec news batch is a Next-Gen index false positive and third-party Simply Wall St commentary only.  
+Filings re-indexed at 19:22 UTC add nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 19w stable); timing **neutral**; price ~6% below the 200-day MA—the Oct ~£84m underlying profit guide is unchanged.
+
+### 2026-12-28T23:05:09.097379+00:00
+No material change: the 28 Dec evening news batch since the 19:23 refresh is empty and there is still no trading or results RNS after the 20 Oct update.  
+Filings re-indexed at 23:04 UTC add nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 19w stable); timing **neutral**; price ~6% below the 200-day MA—the Oct ~£84m underlying profit guide is unchanged.
+
+### 2026-12-29T15:27:27.947068+00:00
+No material change: the 29 Dec news batch since the 28 Dec refresh is empty and there is still no trading or results RNS after the 20 Oct update.  
+Filings re-indexed at 15:27 UTC add nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 19w stable); timing **neutral**; price ~6% below the 200-day MA—the Oct ~£84m underlying profit guide is unchanged.
+
+### 2026-12-29T20:58:12.450216+00:00
+No trading or results RNS since the 20 Oct update; the 29 Dec evening batch is a Gen Digital false positive only, and filings re-indexed at 20:57 UTC add nothing beyond routine items on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 19w stable); timing **neutral**; price ~6% below the 200-day MA.  
+The Oct ~£84m underlying profit guide on soft Heating is unchanged.
+
+### 2026-12-29T22:52:30.977995+00:00
+No material change: the 29 Dec 22:51 news batch since the 20:58 refresh is empty; there is still no trading or results RNS after the 20 Oct update.  
+Filings re-indexed at 22:52 UTC add nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 19w stable); timing **neutral**; price ~6% below the 200-day MA—the Oct ~£84m underlying profit guide is unchanged.
+
+### 2026-12-30T00:56:24.349563+00:00
+No material change: the 30 Dec news batch since the 29 Dec refresh is empty; there is still no trading or results RNS after the 20 Oct update.  
+Filings re-indexed at 00:56 UTC add nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 19w stable); timing **neutral**; price ~6% below the 200-day MA—the Oct ~£84m underlying profit guide is unchanged.
+
+### 2026-12-30T03:35:38.497131+00:00
+No material change: the 30 Dec 03:34 news batch since the 00:56 refresh is empty; there is still no trading or results RNS after the 20 Oct update.  
+Filings re-indexed at 03:35 UTC add nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 19w stable); timing **neutral**; price ~6% below the 200-day MA—the Oct ~£84m underlying profit guide is unchanged.

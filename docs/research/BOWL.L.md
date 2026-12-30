@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 47 · Updated 2026-12-25T18:48:16.498447+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-30T02:50:18.860896+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: Buy screen holds; on-file FY26 finals and the 22 Dec annual report support value and cash return, but warned UK H1 LFL weakness and no fresh trading data cap conviction.
+Rationale: Research still confirms the buy case on FY26 cash, yield and screen metrics; no new disclosures, with guided UK H1 FY27 LFL weakness the main near-term drag.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -236,3 +236,43 @@ Buy screen and accumulate timing unchanged; UK H1 LFL risk remains as flagged.
 No material change: the 25 Dec 18:47 news pull adds no articles since the 02:27 refresh.  
 Filings re-fetched at 18:48 show no new trading, results or material RNS beyond the 22 Dec annual report and 2 Dec FY26 finals.  
 Buy screen and accumulate timing unchanged; UK H1 LFL risk remains as flagged.
+
+### 2026-12-28T18:36:22.953138+00:00
+No material change: the 28 Dec news pull adds no articles since the 25 Dec refresh.  
+Filings re-fetched at 18:35 show no new trading, results or material RNS beyond the 22 Dec annual report and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 LFL risk remains as flagged.
+
+### 2026-12-28T22:17:04.379282+00:00
+No material change: the 28 Dec 22:16 news pull adds no articles since the 18:36 refresh.  
+Filings show no new trading, results or material RNS beyond the 22 Dec annual report and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 LFL risk remains as flagged.
+
+### 2026-12-29T14:38:23.121362+00:00
+No material change: the 29 Dec news pull adds no articles since the 28 Dec 22:17 refresh.  
+Filings re-fetched at 14:37 show no new trading, results or material RNS beyond the 22 Dec annual report and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 FY27 LFL risk remains as flagged.
+
+### 2026-12-29T18:39:02.218684+00:00
+No material change: the 29 Dec 18:37 news pull adds no articles since the 14:38 refresh.  
+Filings re-fetched at 18:38 show no new trading, results or material RNS beyond the 22 Dec annual report and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 FY27 LFL risk remains as flagged.
+
+### 2026-12-29T20:08:12.871767+00:00
+No material change: the 29 Dec 20:07 news pull adds no articles since the 18:39 refresh.  
+Filings re-fetched at 20:07 show no new trading, results or material RNS beyond the 22 Dec annual report and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 FY27 LFL risk remains as flagged.
+
+### 2026-12-29T22:08:57.731030+00:00
+No material change: the 29 Dec 22:08 news pull adds no articles since the 20:08 refresh.  
+Filings re-fetched at 22:08 show no new trading, results or material RNS beyond the 22 Dec annual report and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 FY27 LFL risk remains as flagged.
+
+### 2026-12-30T00:07:35.735693+00:00
+No material change: the 30 Dec news pull adds no articles since the 29 Dec 22:08 refresh.  
+Filings re-fetched at 00:07 show no new trading, results or material RNS beyond the 22 Dec annual report and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 FY27 LFL risk remains as flagged.
+
+### 2026-12-30T02:50:18.860896+00:00
+No material change: the 30 Dec 02:49 news pull adds no articles since the 00:07 refresh.  
+Filings re-fetched at 02:49 show no new trading, results or material RNS beyond the 22 Dec annual report and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 FY27 LFL risk remains as flagged.

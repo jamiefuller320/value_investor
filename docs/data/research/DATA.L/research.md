@@ -1,6 +1,6 @@
 # GlobalData Plc (DATA.L) — Research memo
 
-_Version 70 · Updated 2026-12-25T01:24:44.261745+00:00 · Mode: structured_verdict_update_
+_Version 71 · Updated 2026-12-30T12:17:35.383026+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.67
+Confidence: 0.68
 Call63: outperform
-Rationale: No material disclosures since 24 December; research stays neutral on Strong Buy—cheapness intact while filing FCF vs TTM gap and governance, leverage and accounting flags still cap conviction.
+Rationale: Filing–screen FCF now aligned at £40M with no new disclosures; research stays neutral on Strong Buy while leverage, liquidity, governance and earnings-basis flags still cap conviction.
 RiskTags: cyclical, competitive, governance, leverage, key_person, accounting, other
 
 ## Weekly updates
@@ -349,3 +349,8 @@ Screen remains **Strong Buy** (10/22, five weeks, stable); filing FCF £40M vs s
 No new GlobalData RNS since the 2 November total voting-rights notice; the 25 December filing pull adds no results or trading update.  
 News batch since the 24 December evening refresh is empty—no DATA.L-specific coverage.  
 Screen remains **Strong Buy** (10/22, five weeks, stable); filing FCF £40M vs screen TTM £30.6M mismatch unchanged.
+
+### 2026-12-30T12:17:35.383026+00:00
+No new GlobalData RNS since the 2 November total voting-rights notice; the 30 December filing pull adds no results or trading update.  
+News batch since the 25 December refresh is empty—no DATA.L-specific coverage.  
+Screen remains **Strong Buy** (10/22, seven weeks, stable); filing and screen FCF are aligned at £40M (`filing_screen_mismatch`: false).

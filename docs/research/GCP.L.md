@@ -1,6 +1,6 @@
 # GCP Infrastructure Investments Limited (GCP.L) — Research memo
 
-_Version 8 · Updated 2026-12-20T10:59:59.362128+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-30T16:22:16.896766+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
+Confidence: 0.67
 Call63: outperform
-Rationale: Research is neutral on hold: FY26 filing confirms 99.39p NAV, nil LTV and sub-NAV buybacks, but thin IFRS dividend cover and revaluation drag keep fundamentals mixed versus a hold screen.
+Rationale: Research stays neutral on hold: sub-NAV buybacks continue near ~80p, but no post–20 December NAV or disposal-completion RNS and Kepler note adds no new fundamentals.
 RiskTags: regulatory, cyclical, governance, liquidity, competitive, customer_concentration, accounting, other
 
 ## Weekly updates
@@ -47,3 +47,7 @@ No new NAV or disposal-completion RNS in the batch; syndicated items are buyback
 11 December annual report RNS: 30 September NAV 99.39p, portfolio £739.6m, nil LTV after ~£180m disposals, 7.0p dividend target retained, £130m disposal pipeline still in progress.  
 14 December: Caldecote solar disposal completed for ~£5.7m; buybacks continued at ~79–80p VWAP through 17 December (treasury ~53.5m shares, 742.5m voting rights).  
 No post–30 September NAV RNS; syndicated items recap annual results and buybacks.
+
+### 2026-12-30T16:22:16.896766+00:00
+23 December Kepler Trust Intelligence RNS is promotional only (no new NAV, portfolio or dividend data); buybacks continued at ~80.1–80.6p VWAP through 24 December (treasury ~54.3m, 741.7m voting rights).  
+No further disposal or NAV RNS since the 14 December Caldecote completion and 11 December annual report; syndicated news is buyback recaps and generic dividend-risk commentary.

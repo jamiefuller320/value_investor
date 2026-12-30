@@ -1,6 +1,6 @@
 # Bytes Technology Group plc (BYIT.L) — Research memo
 
-_Version 51 · Updated 2026-12-25T01:23:10.766069+00:00 · Mode: structured_verdict_update_
+_Version 58 · Updated 2026-12-30T03:34:06.466046+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Audited HY27 and upgraded FY27 guidance on file still support the buy screen; empty news since 24 December and no RNS or guidance change after 14 December.
+Rationale: Audited HY27 and on-file upgraded FY27 guidance still confirm the buy screen; empty 03:33 UTC news batch and no RNS or guidance change since 14 December.
 RiskTags: competitive, cyclical, customer_concentration, key_person, governance
 
 ## Weekly updates
@@ -255,3 +255,38 @@ No trading statement or FY27 guidance change since 14 December; last substantive
 No material change since the 24 December refresh.  
 The 25 December news batch is empty; no new trading statement, guidance change or RNS since the 14 December AGM voting-results update.  
 Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus the 7 December CFO appointment).
+
+### 2026-12-28T19:21:36.574018+00:00
+No material change since the 25 December refresh.  
+The 28 December news batch is one syndicated Simply Wall St stock-analysis link only; filings show no new trading statement or guidance change since 14 December.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded FY27 guidance (plus the 7 December CFO appointment).
+
+### 2026-12-28T23:03:23.438061+00:00
+No material change since the 19:21 UTC refresh on 28 December.  
+The 23:02 UTC news batch is empty; the refreshed filings index shows no trading statement or FY27 guidance change since 14 December.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded guidance (plus 7 December CFO appointment).
+
+### 2026-12-29T15:25:59.284989+00:00
+No material change since the 28 December refresh.  
+The 29 December news batch is empty; the refreshed filings index shows no trading statement or FY27 guidance change since 14 December.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded guidance (plus the 7 December CFO appointment).
+
+### 2026-12-29T20:56:46.117480+00:00
+No material change since the 15:25 UTC refresh on 29 December.  
+The 20:56 UTC news batch is empty; the refreshed filings index shows no trading statement or FY27 guidance change since 14 December.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded guidance (plus the 7 December CFO appointment).
+
+### 2026-12-29T22:51:11.905567+00:00
+No material change since the 20:56 UTC refresh on 29 December.  
+The 22:50 UTC news batch is empty; the refreshed filings index shows no trading statement or FY27 guidance change since 14 December.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded guidance (plus the 7 December CFO appointment).
+
+### 2026-12-30T00:55:00.571877+00:00
+No material change since the 29 December refresh.  
+The 30 December 00:54 UTC news batch is empty; the refreshed filings index shows no trading statement or FY27 guidance change since 14 December.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded guidance (plus the 7 December CFO appointment).
+
+### 2026-12-30T03:34:06.466046+00:00
+No material change since the 00:55 UTC refresh on 30 December.  
+The 03:33 UTC news batch is empty; the refreshed filings index shows no trading statement or FY27 guidance change since 14 December.  
+Last substantive disclosure remains 13 October audited HY27, CyberOne and upgraded guidance (plus the 7 December CFO appointment).

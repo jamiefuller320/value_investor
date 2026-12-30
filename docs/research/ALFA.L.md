@@ -1,6 +1,6 @@
 # Alfa Financial Software Holdings PLC (ALFA.L) — Research memo
 
-_Version 8 · Updated 2026-12-27T10:57:12.140479+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-30T15:22:23.048660+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: Q3 RNS still supports subscription, TCV and slightly ahead FY profit; empty post-22 Dec news leaves premium P/B and governance tempering full alignment with the strong-buy screen.
+Rationale: Q3 RNS still supports subscription, TCV and slightly ahead FY profit; rich P/B and governance/key-person risks keep research neutral versus the strong-buy screen.
 RiskTags: cyclical, competitive, governance, customer_concentration, key_person, regulatory, other
 
 ## Weekly updates
@@ -48,4 +48,9 @@ Thesis unchanged.
 ### 2026-12-27T10:57:12.140479+00:00
 No new company RNS since the 12 Nov Q3 trading update; the disclosure set is unchanged since the 22 Dec refresh.  
 The 22–27 Dec news batch is empty; no profit warnings or regulatory actions identified.  
+No material change.
+
+### 2026-12-30T15:22:23.048660+00:00
+No new company RNS since the 12 Nov Q3 trading update; the disclosure set is unchanged since the 27 Dec refresh.  
+The 27–30 Dec news batch is empty; no profit warnings or regulatory actions identified.  
 No material change.

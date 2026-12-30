@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 46 · Updated 2026-12-25T19:07:35.620286+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-30T03:06:26.906872+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: No disclosures after 14 Dec; empty 25 Dec news and unchanged £486m FCF with buy screen and accumulate timing modestly confirm the case; regulatory, EPS-basis and Jersey governance watches remain.
+Rationale: Empty 30 Dec news and the latest filing pull add nothing after 14 Dec; buy screen, £486m FCF and accumulate timing modestly confirm; EPS-basis and Jersey governance watches remain.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -231,3 +231,43 @@ Buy screen unchanged on filing-backed FCF £486m (21 weeks, accumulate timing); 
 No new trading statements, accounts, or RNS since the 02:50 refresh; the 25 Dec filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
 The post–02:50 news batch (`news_batch_20261225_190641.json`) is empty.  
 Buy screen unchanged on filing-backed FCF £486m (21 weeks, accumulate timing); EPS-basis and Jersey governance watches persist.
+
+### 2026-12-28T18:49:57.508580+00:00
+No new trading statements, accounts, or RNS since the 25 Dec refresh; the 28 Dec filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–19:07 news batch (`news_batch_20261228_184900.json`) is empty.  
+Buy screen unchanged on filing-backed FCF £486m (22 weeks, accumulate timing); EPS-basis and Jersey governance watches persist.
+
+### 2026-12-28T22:31:26.619707+00:00
+No new trading statements, accounts, or RNS since the 28 Dec refresh; the 28 Dec filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–18:49 news batch (`news_batch_20261228_223017.json`) is empty.  
+Buy screen unchanged on filing-backed FCF £486m (22 weeks, accumulate timing); EPS-basis and Jersey governance watch items persist.
+
+### 2026-12-29T14:53:40.561498+00:00
+No new trading statements, accounts, or RNS since the 28 Dec refresh; the 29 Dec filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–22:31 news batch (`news_batch_20261229_145233.json`) is empty.  
+Buy screen unchanged on filing-backed FCF £486m (22 weeks, accumulate timing); EPS-basis and Jersey governance watch items persist.
+
+### 2026-12-29T18:55:16.215576+00:00
+No new trading statements, accounts, or RNS since the 14:53 refresh; the 18:54 filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–14:53 news batch (`news_batch_20261229_185408.json`) is empty.  
+Buy screen unchanged on filing-backed FCF £486m (22 weeks, accumulate timing); EPS-basis and Jersey governance watch items persist.
+
+### 2026-12-29T20:23:31.211456+00:00
+No new trading statements, accounts, or RNS since the 18:55 refresh; the 20:23 filing re-fetch adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–18:55 news batch (`news_batch_20261229_202244.json`) is empty.  
+Buy screen unchanged on filing-backed FCF £486m (22 weeks, accumulate timing); EPS-basis and Jersey governance watch items persist.
+
+### 2026-12-29T22:22:20.485757+00:00
+No new trading statements, accounts, or RNS since the 20:23 refresh; the 29 Dec 22:22 filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–20:23 news batch (`news_batch_20261229_222139.json`) is empty.  
+Buy screen unchanged on filing-backed FCF £486m (22 weeks, accumulate timing); EPS-basis and Jersey governance watch items persist.
+
+### 2026-12-30T00:23:41.695814+00:00
+No new trading statements, accounts, or RNS since the 29 Dec refresh; the 30 Dec filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–22:22 news batch is empty.  
+Buy screen unchanged (22 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.
+
+### 2026-12-30T03:06:26.906872+00:00
+No new trading statements, accounts, or RNS since the 00:23 refresh; the 03:06 filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–00:23 news batch (`news_batch_20261230_030526.json`) is empty.  
+Buy screen unchanged (22 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.

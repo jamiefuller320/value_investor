@@ -1,6 +1,6 @@
 # NatWest Group plc (NWG.L) — Research memo
 
-_Version 12 · Updated 2026-12-27T11:29:21.427311+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-30T03:22:06.830145+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: Research still confirms the buy screen on value and yield; only generic press since 22 Dec and no new RNS, so Q3 impairment, surcharge tax and CFO transition risks unchanged.
+Rationale: Empty 03:21 UTC batch; 30 Oct Q3 IMS still confirms buy on value and yield; impairments, surcharge/tax and CFO transition cap conviction.
 RiskTags: regulatory, cyclical, leverage, litigation, key_person
 
 ## Weekly updates
@@ -69,3 +69,43 @@ Quant screen remains **buy** (12w, stable); timing **neutral**, RSI ~50, price ~
 Since 22 Dec the batch has only a 24 Dec Simply Wall St stock-analysis item—no new RNS or trading disclosure.  
 Quant screen remains **buy** (13w, stable); timing **neutral**, RSI ~55, price ~5% below the 200-day MA (MACD improving).  
 30 Oct Q3 IMS narrative—elevated impairments, surcharge/tax and rate overhang—is unchanged.
+
+### 2026-12-28T19:05:39.345087+00:00
+No new articles or RNS in the 28 Dec batch since the 27 Dec refresh.  
+Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
+30 Oct Q3 IMS narrative—elevated impairments, surcharge/tax and rate overhang—is unchanged.
+
+### 2026-12-28T22:48:48.143298+00:00
+No new articles or RNS in the late 28 Dec news batch since the 19:05 refresh.  
+Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
+No material change.
+
+### 2026-12-29T15:11:40.429860+00:00
+No new articles or RNS in the 29 Dec news batch since the late 28 Dec refresh.  
+Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
+No material change.
+
+### 2026-12-29T19:11:46.931674+00:00
+No new articles or RNS in the 29 Dec evening batch since the 15:11 refresh.  
+Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
+No material change.
+
+### 2026-12-29T20:39:43.429040+00:00
+No new articles or RNS in the 29 Dec 20:38 batch since the 19:11 refresh.  
+Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
+No material change.
+
+### 2026-12-29T22:37:32.810804+00:00
+No new articles or RNS in the 29 Dec 22:36 batch since the 20:39 refresh.  
+Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
+No material change.
+
+### 2026-12-30T00:40:53.574898+00:00
+No new articles or RNS in the 30 Dec news batch since the 29 Dec refresh.  
+Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
+No material change.
+
+### 2026-12-30T03:22:06.830145+00:00
+No new articles or RNS in the 30 Dec 03:21 news batch since the 00:40 refresh.  
+Quant screen remains **buy** (13w, stable); timing **neutral**, price ~5% below the 200-day MA (RSI not in snapshot).  
+No material change.

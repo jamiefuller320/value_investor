@@ -1,6 +1,6 @@
 # Moonpig Group PLC (MOON.L) — Research memo
 
-_Version 24 · Updated 2026-12-25T19:21:12.982548+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-30T03:19:40.394223+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: 25 Dec evening refresh adds no news or RNS since 23 Dec; 8 Dec H1 still supports the buy screen but leverage, liquidity and softer orders keep conviction at accumulate.
+Rationale: Quiet 30 Dec news and no RNS after 23 Dec leave 8 Dec H1 modestly supporting the buy screen; leverage, liquidity and softer-demand risks still favour accumulate over full conviction.
 RiskTags: leverage, liquidity, competitive, cyclical
 
 ## Weekly updates
@@ -129,3 +129,43 @@ Screen remains **buy** (5w, stable) with accumulate timing; leverage, liquidity 
 No new articles in the 25 Dec (19:20 UTC) news batch since the 03:08 refresh.  
 No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
 Screen remains **buy** (5w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-28T19:03:09.027167+00:00
+No new articles in the 28 Dec news batch since the 25 Dec refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-28T22:46:02.304578+00:00
+No new articles in the 28 Dec (22:45 UTC) news batch since the 19:03 refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-29T15:08:42.684121+00:00
+No new articles in the 29 Dec news batch since the 28 Dec refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-29T19:09:28.197541+00:00
+29 Dec (19:08 UTC) news batch adds one off-topic SpaceX/moon article only; nothing Moonpig-specific since the 15:08 refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-29T20:36:51.112838+00:00
+No new articles in the 29 Dec (20:35 UTC) news batch since the 19:09 refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-29T22:35:34.099740+00:00
+No new articles in the 29 Dec (22:34 UTC) news batch since the 20:36 refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-30T00:38:21.313682+00:00
+No new articles in the 30 Dec news batch since the 29 Dec refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2026-12-30T03:19:40.394223+00:00
+No new articles in the 30 Dec (03:19 UTC) news batch since the 00:38 refresh.  
+No new RNS since the 23 Dec Baillie Gifford 10% holding notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (6w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.

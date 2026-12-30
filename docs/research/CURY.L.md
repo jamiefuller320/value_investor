@@ -1,6 +1,6 @@
 # Currys plc (CURY.L) — Research memo
 
-_Version 38 · Updated 2026-12-25T18:55:20.057409+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2026-12-30T02:56:19.137156+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.77
 Call63: outperform
-Rationale: Filing-backed H1 profit, cash and unchanged FY outlook support the screen, but moderated post-Oct sales and the update-day sell-off keep research at accumulate versus strong buy.
+Rationale: 30 Dec filings add no RNS since 18 Dec; 17 Dec unaudited H1 profit and £152m net cash still support the screen—cyclical demand and lease leverage keep the overlay at accumulate.
 RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, other
 
 ## Weekly updates
@@ -198,4 +198,44 @@ No material change to filing-backed fundamentals since the 17 Dec unaudited “H
 ### 2026-12-25T18:55:20.057409+00:00
 Strong buy screen holds (22nd week; trend stable); filings index refreshed 25 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
 News batch since the 02:36 UTC refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-28T18:41:50.580070+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 28 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 25 Dec refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-28T22:24:29.837746+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 28 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 18:41 UTC refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.
+
+### 2026-12-29T14:45:04.403751+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 29 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 28 Dec refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited Higher profits and stronger cash flow RNS.
+
+### 2026-12-29T18:47:33.370220+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 29 Dec (evening) with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the afternoon refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited Higher profits and stronger cash flow RNS.
+
+### 2026-12-29T20:15:22.148718+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 29 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 18:47 UTC refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited Higher profits and stronger cash flow RNS.
+
+### 2026-12-29T22:14:46.761825+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 29 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 20:15 UTC refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited Higher profits and stronger cash flow RNS.
+
+### 2026-12-30T00:15:01.552988+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 30 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 29 Dec evening refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited Higher profits and stronger cash flow RNS.
+
+### 2026-12-30T02:56:19.137156+00:00
+Strong buy screen holds (23rd week; trend stable); filings index refreshed 30 Dec with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 00:15 UTC refresh is empty.  
 No material change to filing-backed fundamentals since the 17 Dec unaudited “Higher profits and stronger cash flow” RNS.

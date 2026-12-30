@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 54 · Updated 2026-12-25T18:48:52.454472+00:00 · Mode: structured_verdict_update_
+_Version 62 · Updated 2026-12-30T02:51:06.057650+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.71
 Call63: outperform
-Rationale: Research still confirms the buy screen on cheapness and FCF; with no new disclosure, the 19 Nov low-end FY26 EBITDA guide and H2 energy-cost pressure remain the main offsets.
+Rationale: Filings still support the buy screen on asset backing and FCF; with no disclosure since 19 Nov, low-end FY26 EBITDA and H2 energy costs remain the main offsets.
 RiskTags: cyclical, regulatory, leverage, competitive, key_person, governance, other
 
 ## Weekly updates
@@ -270,4 +270,44 @@ No material change.
 ### 2026-12-25T18:48:52.454472+00:00
 The 18:48 news batch since the 02:28 refresh has no new articles; no indexed RNS since the 11 Dec GLG Partners holding notice.  
 Filings re-fetched at 18:48 show no trading update or new accounts; the 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-28T18:37:06.235871+00:00
+The 18:36 news batch since the 25 Dec refresh has no new articles; no indexed RNS since the 11 Dec GLG Partners holding notice.  
+Filings re-fetched at 18:36 show no trading update or new accounts; the 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-28T22:17:50.812853+00:00
+The 22:17 news batch since the 18:37 refresh has no new articles; no indexed RNS since the 11 Dec GLG Partners holding notice.  
+Filings re-fetched at 22:17 show no trading update or new accounts; the 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-29T14:39:05.983152+00:00
+The 14:38 news batch since the 28 Dec refresh has no new articles; no indexed RNS since the 11 Dec GLG Partners holding notice.  
+Filings re-fetched at 14:38 show no trading update or new accounts; the 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-29T18:39:47.049068+00:00
+The 18:39 news batch since the 14:39 refresh has no new articles; no indexed RNS since the 11 Dec GLG Partners holding notice.  
+Filings re-fetched at 18:39 show no trading update or new accounts; the 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-29T20:09:09.113883+00:00
+The 20:08 news batch since the 18:39 refresh has no new articles; no indexed RNS since the 11 Dec GLG Partners holding notice.  
+Filings re-fetched at 20:08 show no trading update or new accounts; the 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-29T22:09:35.884171+00:00
+The 22:08 news batch since the 20:09 refresh has no new articles; no indexed RNS since the 11 Dec GLG Partners holding notice.  
+Filings re-fetched at 22:09 show no trading update or new accounts; the 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
+No material change.
+
+### 2026-12-30T00:08:18.429021+00:00
+The 00:07 news batch since the 29 Dec refresh has no new articles; no indexed RNS since the 11 Dec GLG Partners holding notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest financial disclosure.  
+No material change.
+
+### 2026-12-30T02:51:06.057650+00:00
+The 02:50 news batch since the 00:08 refresh has no new articles; filings re-fetched at 02:50 show no indexed RNS since the 11 Dec GLG Partners holding notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest financial disclosure.  
 No material change.
