@@ -13928,6 +13928,36 @@ def test_filing_lacks_material_body_excludes_barc_l_dealer_disclosure_noise():
     assert classify_filing_entity_type(rows[2]) == "holding_disclosure"
 
 
+def test_filing_lacks_material_body_excludes_barc_l_investegate_compact_holding_slugs():
+    """eng-20261230-04: BARC.L igc-20261230-01 — mangled Form8.5 / IrishForm38.5 Investegate headlines."""
+    from value_investor.research.filings import (
+        classify_filing_entity_type,
+        filing_counts_toward_body_penetration,
+        filing_lacks_material_body,
+    )
+
+    rows = [
+        {
+            "headline": "Form8.5EPT/NonRIRHIMAGNESITAN.V.ANDRHIMAGNESITAHOL",
+            "url": "https://www.investegate.co.uk/announcement/rns/barclays--barc/form8-5ept-nonrirhimagnesitan-v-andrhimagnesitahol/9944644",
+            "source": "investegate_direct",
+            "period": "other",
+            "has_body": False,
+        },
+        {
+            "headline": "IrishForm38.5BIRISHRESIDENTIALPROPERTIESREITPLC",
+            "url": "https://www.investegate.co.uk/announcement/rns/barclays--barc/irishform38-5birishresidentialpropertiesreitplc/9944630",
+            "source": "investegate_direct",
+            "period": "other",
+            "has_body": False,
+        },
+    ]
+    for row in rows:
+        assert classify_filing_entity_type(row) == "holding_disclosure"
+        assert filing_lacks_material_body(row) is False
+        assert filing_counts_toward_body_penetration(row) is False
+
+
 def test_filing_lacks_material_body_excludes_pinewood_holding_disclosures():
     """eng-20260923-01: PINE.L Form 8.3/8.5 and major-holding RNS are not IWB gaps."""
     from value_investor.research.filings import filing_lacks_material_body
