@@ -12,9 +12,9 @@ from value_investor.ui_state_reconciliation import local_date_for_timezone
 from value_investor.workflow_run_health import (
     MAIN_WORKFLOW_FAILED_PREFIX,
     WORKFLOW_FAILURE_STREAK_PREFIX,
-    STORE_FILENAME as REGISTRY_FILENAME,
     load_workflow_run_health,
 )
+from value_investor.workflow_run_health import STORE_FILENAME as REGISTRY_FILENAME
 
 HUB_STORE_FILENAME = "workflow_run_health_hub.json"
 SOURCE = "workflow_run_health"
@@ -100,8 +100,10 @@ def build_registry_hub_items_from_store(
         fixed = bool(main_f and _row_fixed(main_f)) or bool(streak_f and _row_fixed(streak_f))
         action = None
         if main_f is not None:
-            action = main_f.action_taken if hasattr(main_f, "action_taken") else main_f.get(
-                "action_taken"
+            action = (
+                main_f.action_taken
+                if hasattr(main_f, "action_taken")
+                else main_f.get("action_taken")
             )
         status = "fixed_in_pass" if fixed else "open"
         items.append(
@@ -213,9 +215,7 @@ def _recommendation_for_hub(
     ]
     for i, opt in enumerate(options, start=1):
         discuss_lines.append(f"{i}) {opt}")
-    discuss_lines.append(
-        f"Context: docs/data/{HUB_STORE_FILENAME} + docs/data/{REGISTRY_FILENAME}"
-    )
+    discuss_lines.append(f"Context: docs/data/{HUB_STORE_FILENAME} + docs/data/{REGISTRY_FILENAME}")
     summary = (
         "Review tier-0 main workflow failures from workflow_run_health. "
         f"{open_n} still open on the registry snapshot."
@@ -304,9 +304,7 @@ def build_workflow_run_health_hub_items(
         "workflow_run_health": {
             "local_date": local_date,
             "open_count": open_n,
-            "fixed_in_pass_count": sum(
-                1 for r in items if r.get("status") == "fixed_in_pass"
-            ),
+            "fixed_in_pass_count": sum(1 for r in items if r.get("status") == "fixed_in_pass"),
             "items": items,
         },
     }
