@@ -552,7 +552,12 @@ def _gap_fill_retry_us_exchange_body_refresh(payload: dict[str, Any]) -> bool:
     return True
 
 
-def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
+def _gap_fill_retry_euro_primary_body_refresh(
+    payload: dict[str, Any],
+    *,
+    market: str | None = None,
+    ticker: str = "",
+) -> bool:
     """True when gap-closure should run ``refetch_euro_filings_primary_bodies`` after ``prepare``.
 
     ``prepare_gap_fill_source_pack`` often stops after IR allowlist or a thin missing-body
@@ -563,6 +568,9 @@ def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
     guard as UK when scheduled ingest-loop crons are not yet committed.
     Finding family ``7440e074b2d9fd6d`` (cron-job.org quota): same when API quota blocks
     scheduled ingest-loop runs.
+    Finding family ``9a35e3633b34cb6f`` (Catalogue handoff deepen no-progress): T212 handoffs
+    with ``market=None`` must still run the euro primary ladder after a partial
+    ``refetch_missing_filing_bodies`` pass that does not add key statutory bodies.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -573,7 +581,11 @@ def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
         return False
     if int(body.get("fetched") or 0) <= 0:
         return True
-    return note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH
+    if note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH:
+        return True
+    if _gap_fill_euro_catalogue_handoff(market, ticker) and note == "refetch_missing_filing_bodies":
+        return True
+    return False
 
 
 def _gap_fill_retry_exchange_filing_bodies_refresh(
@@ -1955,7 +1967,8 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
     ``b1066e93dab98831`` (euro library ingest loop overdue): same ladder batching.
     Finding family ``3914be657a107a3a`` (T212 catalogue refresh workflow failure):
     suffix/class-share bucket inference keeps handoffs on this path when the weekly
-    catalogue workflow fails.
+    catalogue workflow fails. Finding family ``9a35e3633b34cb6f`` (Catalogue handoff deepen
+    no-progress): retry euro primary after partial missing-body prepare on catalogue handoffs.
     """
     if getattr(install_gap_fill_euro_filing_bodies_refresh_hook, "_installed", False):
         return
@@ -1986,7 +1999,11 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
                 refresh_sources_yahoo_cashflow_metrics,
             )
 
-            if _gap_fill_retry_euro_primary_body_refresh(payload):
+            if _gap_fill_retry_euro_primary_body_refresh(
+                payload,
+                market=market,
+                ticker=ticker,
+            ):
                 euro_refresh = refetch_euro_filings_primary_bodies(
                     filings_dir,
                     ticker=ticker,

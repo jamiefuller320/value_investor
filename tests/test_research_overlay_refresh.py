@@ -815,7 +815,9 @@ def test_gap_fill_retry_euro_primary_body_refresh_after_ir_allowlist_only() -> N
                 "fetched": 4,
                 "note": "refetch_missing_filing_bodies",
             }
-        }
+        },
+        market="euro_depth",
+        ticker="BN.PA",
     )
     assert not _gap_fill_retry_euro_primary_body_refresh(
         {
@@ -825,6 +827,71 @@ def test_gap_fill_retry_euro_primary_body_refresh_after_ir_allowlist_only() -> N
             }
         }
     )
+
+
+def test_gap_fill_retry_euro_primary_after_partial_missing_on_catalogue_handoff() -> None:
+    """eng-20261230-03 / 9a35e3633b34cb6f: T212 deepen must run euro primary after thin missing refetch."""
+    from value_investor.research.overlay_refresh import _gap_fill_retry_euro_primary_body_refresh
+
+    thin_missing = {
+        "body_refetch": {
+            "fetched": 2,
+            "note": "refetch_missing_filing_bodies",
+            "ticker": "GIMB.BR",
+        }
+    }
+    assert _gap_fill_retry_euro_primary_body_refresh(
+        thin_missing,
+        market=None,
+        ticker="GIMB.BR",
+    )
+
+
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.filings.refetch_euro_filings_primary_bodies")
+def test_gap_fill_euro_catalogue_handoff_retries_primary_after_partial_missing_prepare(
+    mock_euro: object,
+    mock_yahoo: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261230-03: catalogue handoff gap-fill deepens euro bodies when prepare only missing-refetch."""
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_euro_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_euro_filing_bodies_refresh_hook()
+    mock_euro.return_value = {  # type: ignore[attr-defined]
+        "fetched": 2,
+        "with_body_after": 4,
+        "note": "refetch_euro_filings_primary_bodies",
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "GIMB.BR"}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches()
+    patches = stubs + (
+        patch(
+            "value_investor.research.gap_fill_sources.refetch_missing_filing_bodies",
+            return_value={"fetched": 1, "with_body_after": 1, "note": "refetch_missing_filing_bodies"},
+        ),
+    )
+    for stub in patches:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="GIMB.BR",
+            company_name="Gimbernat SA",
+            sources_dir=tmp_path,
+            open_questions=["ESEF annual statutory filing bodies"],
+            market=None,
+        )
+    finally:
+        for stub in reversed(patches):
+            stub.stop()
+
+    mock_euro.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["euro_primary_body_refresh"]["fetched"] == 2
+    assert pack["body_refetch"]["fetched"] == 2
 
 
 @patch("value_investor.research.filings.reconcile_filings_index_body_flags")
