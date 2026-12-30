@@ -1617,9 +1617,18 @@ def check_workflow_freshness(
         max_age_hours = _workflow_max_age_hours(spec, queue_status=queue_status)
         max_age = timedelta(hours=max_age_hours)
         if workflow == "ops-monitor.yml":
-            last_success, last_run_at = latest_workflow_freshness_anchor(
-                workflow, repo=repo, token=token
-            )
+            try:
+                last_success, last_run_at = latest_workflow_freshness_anchor(
+                    workflow, repo=repo, token=token
+                )
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as exc:
+                logger.warning("ops-monitor freshness anchor failed: %s", exc)
+                last_success, last_run_at = None, None
+            if last_run_at is None:
+                last_success = latest_workflow_run(
+                    workflow, repo=repo, token=token, status="success"
+                )
+                last_run_at = _parse_github_time(str((last_success or {}).get("created_at") or ""))
         else:
             last_success = latest_workflow_run(workflow, repo=repo, token=token, status="success")
             last_run_at = _parse_github_time(str((last_success or {}).get("created_at") or ""))
