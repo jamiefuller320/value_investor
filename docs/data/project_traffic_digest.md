@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-30T12:37:03.492157+00:00`
+Generated: `2026-12-30T14:14:20.324915+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -25,7 +25,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=active; headline=Agent lane active. _(source: docs/data/queue_health.json)_
+- [ok] Queue health overall=idle; headline=Queue and hunter idle. _(source: docs/data/queue_health.json)_
 - [ok] Ops monitor overall=fail at 2026-12-30T09:40:36.101589+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
@@ -33,6 +33,8 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
+- `human`/human PR #1824 `eng-20261230-05` — Close stubborn ingest gaps for HLN.L (chain 2/3: 0/0 bodies, run igc-20261230-01)
+- `ingest_narrow`/verified PR #1823 `eng-20261230-04` — Close stubborn ingest gaps for BARC.L (chain 1/3: 0/0 bodies, run igc-20261230-01)
 - `data_self_heal`/verified PR #1821 `eng-20261230-03` — Finding family 9a35e3633b34cb6f: Catalogue handoff deepen no-progress
 - `data_self_heal`/verified PR #1820 `eng-20261230-01` — Finding family f9f4e6d1d9416aa7: Strategy book slot-ranking bench stale
 - `data_self_heal`/verified PR #1819 `eng-20261229-03` — Finding family 6b6e419465941688: Strategy book memo-ranking memo pass cut short
@@ -49,6 +51,22 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `merge conflict with main` — 3×
 - `Ruff F841 unused dismissable in market_warning_triage.propose_triage` — 2×
 - `CI validate failed` — 2×
+
+## Ops-monitor email handoff
+- Email subject: `FTSE Ops Monitor — FAIL`
+- Findings: 15 (open=15, resolved=0)
+- [open] WARN Catalogue handoff deepen no-progress — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Annual income gaps for operating-decline (P1) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Library sector earnings_growth gaps (P1) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN IR allowlist sources unreachable — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Sector headwind gate price chart coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Strategy book memo-ranking memo pass cut short — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Memo cited sources not reproducible from git — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN GHA failure needs Daily-hub triage — planned: `cancel_recovered_workflow_failure` (PM v1: cancel open workflow_failure eng tasks when the workflow has succeeded after the minting failure; else rerun/dispatch / eng draft; no recovered workflow_failure rows to cancel — keep rerun/eng path)
+- [open] WARN Data self-heal needs a human — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
+- [open] WARN Recent workflow failure: FTSE Library Ladder — planned: `cancel_recovered_workflow_failure` (PM v1: cancel open workflow_failure eng tasks when the workflow has succeeded after the minting failure; else rerun/dispatch / eng draft; no recovered workflow_failure rows to cancel — keep rerun/eng path)
+- [open] WARN Parked engineering tasks need manual review — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 
 ## Merge authority
 - Status: **scoped_auto_merge**
