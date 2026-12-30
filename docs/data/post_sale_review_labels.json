@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:33:42.500026+00:00",
+  "updated_at": "2026-12-30T12:04:08.643922+00:00",
   "influences_live": false,
   "observe_only": true,
   "package": "M",
@@ -14948,6 +14948,43 @@
         "geometry_readable": false,
         "geometry_unread_banner": null
       }
+    },
+    {
+      "event_id": "91fc2b17-615d-479f-a96e-492fb4dc9059",
+      "review_id": "i75721-queue-check",
+      "parent_event_id": null,
+      "kind": "comment",
+      "tag_at_action": "new",
+      "text": "Premature sell. Before I Accept I want to confirm we are on the same factory state, because this reply does not match the queue card I am looking at.\n\nCan you check the checkout you are running in and quote these in your reply:\n1. the short commit you have checked out: `git rev-parse --short HEAD`, plus `git log -1 --format='%h %ci'`;\n2. `generated_at` and the counts `active_count`, `actioned_count`, `reply_count`, `new_count` from the top of docs/data/post_sale_review_queue.json;\n3. the byte size of docs/data/post_sale_review_queue.json (`wc -c docs/data/post_sale_review_queue.json`).\n\nNo edits are needed — this is only so I can confirm which version of the queue I am reading. If something is not readable from the repo, say so, then give me your usual dual-horizon read on this exit.",
+      "acted_at": "2026-12-30T12:04:08.643765+00:00",
+      "acted_by": "dashboard",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_review_id": "reply:5bf08ea056747142",
+      "snapshot": {}
+    },
+    {
+      "event_id": "73c989d3-8aa4-4bb0-8e66-b4b3765ea9d0",
+      "review_id": "reply:5bf08ea056747142",
+      "parent_event_id": "91fc2b17-615d-479f-a96e-492fb4dc9059",
+      "parent_review_id": "i75721-queue-check",
+      "kind": "reply",
+      "tag_at_action": "reply",
+      "text": "Factory alignment check (observe-only; influences_live false; Package M — no fills, knobs, or live capital changes).\n\nCheckout in this session:\n1. `git rev-parse --short HEAD` → 604ec4cf; `git log -1 --format='%h %ci'` → 604ec4cf 2026-12-30 11:59:06 +0000.\n2. From docs/data/post_sale_review_queue.json: generated_at = 2026-12-30T11:33:42.709491+00:00; active_count = 45; actioned_count = 141; reply_count = 0; new_count = 45.\n3. File size: 561549 bytes (`wc -c docs/data/post_sale_review_queue.json`).\n\nIf your card differs, compare those four counters and generated_at first — the queue artifact is newer than HEAD by ~26 minutes on the same calendar day, which can happen if you are on a different commit or an older generated snapshot.\n\nOn your “premature sell” label vs this memo’s episode payload: structured decision_reasons.buy and decision_reasons.sell are both unknown — unjoinable (join_ok false; no structured trail). I cannot cite buy/sell trigger codes, filing facts, range percentiles, ticker, entry/exit dates, hold length, return_pct, or exit_kind from decision_reasons here; anything beyond that is unknown in this bundle, not something I will invent. Without a joinable sell reason I also cannot contrast your timing critique against a mechanical identity exit (e.g. leave_buy_tier) or a chart tech trigger — that weighing needs a join_ok sell trail.\n\nDual-horizon read (framing only, no chart levels invented; no post_hoc_human_geometry in this memo):\n• Narrow / just-sold window (~14d per queue clocks): “premature” usually means price or narrative still looked like the buy thesis shortly after exit; with unjoinable reasons we cannot test whether exit matched a sealed rule vs discretionary unease.\n• Wider before/after window (~180d before / ~90d after per clocks): premature sells often look fine in the narrow slice but costly if the name later revisits strengths you bought for; losses ≤ −5% or post-sale attention rules may have put this exit on the active queue even when the short window felt early.\n\nFactory stance: your missed-pattern note is recorded as owner critique overlay; it does not change Package M tuning or live state. When decision trails are joinable on a future card, we can reconcile “premature sell” against the actual sell code explicitly.\n\nAccept this alignment reply, or Comment with the queue card’s review_id / book_tag / ticker if you want us to verify the same row — still observe-only.",
+      "acted_at": "2026-12-30T12:04:08.643778+00:00",
+      "acted_by": "factory_llm",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_kind": "llm",
+      "llm_attempted": true,
+      "llm_ok": true,
+      "human_comment_consideration": {
+        "stance": "partial",
+        "why": "Comment recorded and considered against structured buy/sell reasons; factory does not treat Comment as a sealed-knob order.",
+        "influences_live": false,
+        "geometry_readable": false,
+        "geometry_unread_banner": null
+      }
     }
   ],
   "actioned_review_ids": [
@@ -15091,7 +15128,8 @@
     "f1d123737369264d7d56",
     "82039d7b5a0ffd876791",
     "i75591-inj-probe",
-    "i75671-inj-probe2"
+    "i75671-inj-probe2",
+    "i75721-queue-check"
   ],
   "active_replies": []
 }
