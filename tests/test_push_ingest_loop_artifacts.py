@@ -210,7 +210,12 @@ def test_push_restores_untracked_filing_body_from_stash(tmp_path: Path):
     assert "pathspec" not in (result.stdout + result.stderr).lower()
     _git(work, "fetch", "origin")
     health = _git(work, "show", "origin/main:docs/data/ingest_health_log.json").stdout
-    on_main = _git(work, "show", "origin/main:docs/data/research/BT-A.L/sources/filings/bodies/53a58f03dbad7866.txt", check=False)
+    on_main = _git(
+        work,
+        "show",
+        "origin/main:docs/data/research/BT-A.L/sources/filings/bodies/53a58f03dbad7866.txt",
+        check=False,
+    )
     assert '"ok":true' in health.replace(" ", "") or '"ok": true' in health
     assert on_main.returncode == 0, on_main.stderr
     assert "new filing body" in on_main.stdout
