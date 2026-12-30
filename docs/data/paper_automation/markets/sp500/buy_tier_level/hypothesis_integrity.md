@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-29T07:59:21.611649+00:00
+Track: `buy_tier_level` · updated 2026-12-30T15:19:02.734664+00:00
 
 ## Portfolio loser feedback
 
@@ -477,12 +477,36 @@ Track: `buy_tier_level` · updated 2026-12-29T07:59:21.611649+00:00
 - still buy
 - cheapness family still passes
 
-### BDX — intact / hold_tolerate (+0.3%)
+### VLO — intact / hold_tolerate (+0.0%)
 - still buy
 - research accumulate
 - cheapness family still passes
-- data_quality 0.90
-- conviction 35%
+- data_quality 1.00
+- conviction 52%
+
+### CVX — weakening / watch_review (+0.0%)
+- research verdict neutral
+- still buy
+- cheapness family still passes
+
+### EQT — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 41%
+
+### TGT — intact / hold_tolerate (+0.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 39%
+
+### PNR — weakening / watch_review (+0.0%)
+- research verdict caution
+- still strong_buy
+- cheapness family still passes
 
 ### HST — intact / hold_tolerate (+0.5%)
 - still buy
@@ -504,16 +528,6 @@ Track: `buy_tier_level` · updated 2026-12-29T07:59:21.611649+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 58%
-
-### REGN — weakening / watch_review (+1.0%)
-- cheapness family no longer passes
-- still buy
-- research accumulate
-
-### STLD — weakening / watch_review (+1.1%)
-- left buy tier (hold)
-- research accumulate
-- cheapness family still passes
 
 ### NUE — intact / hold_tolerate (+1.2%)
 - still buy
@@ -630,12 +644,6 @@ Track: `buy_tier_level` · updated 2026-12-29T07:59:21.611649+00:00
 - data_quality 1.00
 - conviction 90%
 
-### UNH — weakening / watch_review (+4.0%)
-- research verdict caution
-- conviction 29% below intact floor
-- still buy
-- cheapness family still passes
-
 ### TXT — intact / hold_tolerate (+4.2%)
 - still strong_buy
 - research accumulate
@@ -684,11 +692,6 @@ Track: `buy_tier_level` · updated 2026-12-29T07:59:21.611649+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 44%
-
-### COP — weakening / watch_review (+6.0%)
-- left buy tier (hold)
-- research accumulate
-- cheapness family still passes
 
 ### TEL — intact / hold_tolerate (+6.0%)
 - still buy
