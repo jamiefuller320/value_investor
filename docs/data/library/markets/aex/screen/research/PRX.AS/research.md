@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 3 · Updated 2026-12-30T19:54:59.051037+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-30T22:52:59.664588+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -22,5 +22,10 @@ No material change to the filing-backed FCF or Tencent-concentration picture.
 
 ### 2026-12-30T19:54:59.051037+00:00
 Empty 19:53 UTC news batch; no headlines since the 18:07 memo refresh.  
+Buy screen unchanged with zero quantitative families passing; Yahoo `quarterly_cashflow` still empty.  
+No material change to filing-backed ~US$1.4bn group FCF or Tencent-concentration risks.
+
+### 2026-12-30T22:52:59.664588+00:00
+Empty 22:51 UTC news batch; no headlines since the 19:54 memo refresh.  
 Buy screen unchanged with zero quantitative families passing; Yahoo `quarterly_cashflow` still empty.  
 No material change to filing-backed ~US$1.4bn group FCF or Tencent-concentration risks.

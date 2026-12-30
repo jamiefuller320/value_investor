@@ -1,6 +1,6 @@
 # Travis Perkins plc (TPK.L) — Research memo
 
-_Version 19 · Updated 2026-12-30T19:59:19.302936+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-30T22:56:23.528218+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -104,3 +104,8 @@ No trading RNS since 15 Oct Q3; filing-backed cyclical, leverage, pension and go
 19:58 news batch is empty since the 18:11 refresh; no RNS since the 30 Dec Benelux completion notice (already captured).  
 Buy screen remains **buy** (cheapness/risk, ~7 weeks stable) with **accumulate** timing per snapshot.  
 19:59 filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks are unchanged.
+
+### 2026-12-30T22:56:23.528218+00:00
+30 Dec 22:55 news batch is empty since the 19:59 refresh; no RNS since the Benelux completion notice already captured at 18:11.  
+Buy screen remains **buy** (cheapness/risk, ~7 weeks stable) with **accumulate** timing per snapshot.  
+22:56 filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks are unchanged.

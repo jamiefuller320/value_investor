@@ -1,6 +1,6 @@
 # Wickes Group plc (WIX.L) — Research memo
 
-_Version 15 · Updated 2026-12-30T20:00:45.139644+00:00 · Mode: structured_verdict_update_
+_Version 16 · Updated 2026-12-30T22:57:29.436496+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -83,3 +83,8 @@ News since 27 Dec is mis-indexed Wix.com (NASDAQ) options and Yahoo quote pages 
 Quantitative screen remains **buy** (cheapness, quality, dividend, risk; neutral timing; seven weeks stable; price ~3% above the 200-day average).  
 No Wickes trading or results RNS since the 20 Oct Q3 statement.  
 News batch since the 18:13 refresh is empty; no material change.
+
+### 2026-12-30T22:57:29.436496+00:00
+Quantitative screen remains **buy** (cheapness, quality, dividend, risk; neutral timing; seven weeks stable; RSI ~36; price ~3% above the 200-day average).  
+No Wickes trading or results RNS since the 20 Oct Q3 statement.  
+News batch since the 20:00 refresh is empty; no material change.

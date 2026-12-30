@@ -1,6 +1,6 @@
 # Barrick Mining Corporation (ABX.TO) — Research memo
 
-_Version 79 · Updated 2026-12-29T23:02:24.315686+00:00 · Mode: structured_verdict_update_
+_Version 80 · Updated 2026-12-30T23:08:15.029536+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: Q2 MD&A and Yahoo Q3 diluted EPS ($0.80) still support accumulate on the buy screen; 29 Dec fund-buying press adds no fundamentals; Reko Diq force majeure and Pascua Lama litigation still weaken project visibility.
+Rationale: Q2 MD&A and Yahoo Q3 diluted EPS ($0.80) still support accumulate on the buy screen; 30 Dec batch adds no fundamentals; Reko Diq force majeure and Pascua Lama litigation still weaken project visibility.
 RiskTags: cyclical, governance, litigation, other
 
 ## Weekly updates
@@ -395,4 +395,9 @@ Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unch
 ### 2026-12-29T23:02:24.315686+00:00
 The 29 Dec batch adds a Yahoo piece on Stanley Druckenmiller and other funds buying Barrick amid recent share weakness; the summary discloses no new operating or financial data.  
 Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged.  
+21 Dec Reko Diq force majeure remains the latest operating headline; no new Barrick regulatory filings with fundamentals.
+
+### 2026-12-30T23:08:15.029536+00:00
+No material change: the 30 Dec news batch since the 29 Dec refresh returned zero Barrick articles.  
+Verified Q2 MD&A, three filing bodies, and Yahoo Q3 diluted EPS ($0.80) are unchanged on this pull.  
 21 Dec Reko Diq force majeure remains the latest operating headline; no new Barrick regulatory filings with fundamentals.
