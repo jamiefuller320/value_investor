@@ -109,6 +109,51 @@ def _run_script(
     )
 
 
+def test_artifact_commit_owned_path_adds_brand_new_untracked_file(tmp_path: Path):
+    """Owned overlay must land a path that does not yet exist on origin/main."""
+    remote, work = _seed_repo(tmp_path)
+    path = work / "docs" / "data" / "brand_new_owned.json"
+    _write(path, json.dumps({"schema_version": 1, "generated_at": "2026-12-30T00:00:00Z"}) + "\n")
+    result = _run_script(work, owned="docs/data/brand_new_owned.json")
+    assert result.returncode == 0, result.stderr
+    latest = tmp_path / "brand-new-clone"
+    _git(tmp_path, "clone", str(remote), str(latest))
+    assert (
+        json.loads((latest / "docs" / "data" / "brand_new_owned.json").read_text())[
+            "schema_version"
+        ]
+        == 1
+    )
+
+
+def test_artifact_owned_snapshot_omits_paths_also_listed_as_optional(tmp_path: Path):
+    """Dual-listed paths are skipped in the owned collector (`if path in optional: continue`)."""
+    remote, work = _seed_repo(tmp_path)
+    rel = "docs/data/dual_listed.json"
+    _write(work / rel, json.dumps({"x": 1}) + "\n")
+    env = {
+        **os.environ,
+        "GHA_COMMIT_OWNED": rel,
+        "GHA_COMMIT_OPTIONAL": rel,
+        "COMMIT_MESSAGE": "chore: dual list test [skip ci]",
+        "GHA_COMMIT_LABEL": "Test dual",
+        "GHA_COMMIT_ATTEMPTS": "3",
+        "GHA_COMMIT_SLEEP_BASE": "0",
+        "GIT_AUTHOR_NAME": "test",
+        "GIT_AUTHOR_EMAIL": "test@example.com",
+    }
+    result = subprocess.run(
+        ["bash", "scripts/gha_commit_artifacts.sh"],
+        cwd=work,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "0 changed owned" in result.stdout
+
+
 def test_artifact_commit_preserves_untracked_files_across_main_sync(tmp_path: Path):
     """Email-report Sep-8 mode: untracked research bodies must survive reset+push."""
     remote, work = _seed_repo(tmp_path)
