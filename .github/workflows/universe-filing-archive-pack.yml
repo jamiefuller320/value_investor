@@ -77,9 +77,9 @@ jobs:
     needs: backup_guard
     if: needs.backup_guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    # Checkout (~2m) + 24m pack step + persist + a commit that can race main.
-    # 30 minutes cut off the commit of run 50616476455 after a full pack.
-    timeout-minutes: 40
+    # Checkout (~2m) + 24m pack step + persist (15m) + up to 30m commit during
+    # main push races. Run 51963570399 timed out at 10m on the commit step.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
 
