@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T02:03:53.170228+00:00",
-  "updated_at": "2026-12-30T02:03:53.170228+00:00",
+  "generated_at": "2026-12-30T02:04:02.257747+00:00",
+  "updated_at": "2026-12-30T02:04:02.257747+00:00",
   "entries": [
     {
       "id": "ff-de987dd083ae4499-170222",
@@ -9966,7 +9966,7 @@
       "owner_label": null,
       "due_by": null,
       "pin_ticker": null,
-      "agent_dispatched": false
+      "agent_dispatched": true
     },
     {
       "id": "ff-106863a1d493d9f9-020353",
@@ -9986,8 +9986,8 @@
       "playbook": "",
       "task_id": "eng-20261230-02",
       "model": "composer-2.5",
-      "status": "dispatched",
-      "reason": "no safe playbook; composer-2.5 data task",
+      "status": "dispatch_failed",
+      "reason": "engineering task eng-20261230-02 is not on origin/main",
       "at": "2026-12-30T02:03:53.170228+00:00",
       "family_opened_at": "2026-12-29T12:49:21.092031+00:00",
       "workflow_file": "",
@@ -9995,7 +9995,9 @@
       "owner_label": null,
       "due_by": null,
       "pin_ticker": null,
-      "agent_dispatched": false
+      "agent_dispatched": false,
+      "counts_as_failed_attempt": true,
+      "failed_at": "2026-12-30T02:04:00.552868+00:00"
     },
     {
       "id": "ff-afa8f40f7e8d96df-020353",
@@ -10010,8 +10012,8 @@
       "playbook": "",
       "task_id": "eng-20261230-02",
       "model": "composer-2.5",
-      "status": "dispatched",
-      "reason": "no safe playbook; composer-2.5 data task",
+      "status": "dispatch_failed",
+      "reason": "engineering task eng-20261230-02 is not on origin/main",
       "at": "2026-12-30T02:03:53.170228+00:00",
       "family_opened_at": "2026-12-29T12:49:21.092031+00:00",
       "workflow_file": "",
@@ -10019,7 +10021,9 @@
       "owner_label": null,
       "due_by": null,
       "pin_ticker": null,
-      "agent_dispatched": false
+      "agent_dispatched": false,
+      "counts_as_failed_attempt": true,
+      "failed_at": "2026-12-30T02:04:00.552868+00:00"
     },
     {
       "id": "ff-9a35e3633b34cb6f-020353",
@@ -11091,77 +11095,24 @@
         "owner_label": null,
         "due_by": null,
         "pin_ticker": null,
-        "agent_dispatched": false
-      },
-      {
-        "id": "ff-106863a1d493d9f9-020353",
-        "kind": "finding",
-        "signature": "106863a1d493d9f9",
-        "title": "Annual income gaps for operating-decline (P1)",
-        "classification": "data_input",
-        "markets": [],
-        "names": [
-          "ALK.AX",
-          "CYL.AX",
-          "PMV.AX",
-          "WGX.AX"
-        ],
-        "count": 1,
-        "action": "dispatch",
-        "playbook": "",
-        "task_id": "eng-20261230-02",
-        "model": "composer-2.5",
-        "status": "dispatched",
-        "reason": "no safe playbook; composer-2.5 data task",
-        "at": "2026-12-30T02:03:53.170228+00:00",
-        "family_opened_at": "2026-12-29T12:49:21.092031+00:00",
-        "workflow_file": "",
-        "owner_job": null,
-        "owner_label": null,
-        "due_by": null,
-        "pin_ticker": null,
-        "agent_dispatched": false
-      },
-      {
-        "id": "ff-afa8f40f7e8d96df-020353",
-        "kind": "finding",
-        "signature": "afa8f40f7e8d96df",
-        "title": "Automation scheduling needs attention",
-        "classification": "data_input",
-        "markets": [],
-        "names": [],
-        "count": 1,
-        "action": "dispatch",
-        "playbook": "",
-        "task_id": "eng-20261230-02",
-        "model": "composer-2.5",
-        "status": "dispatched",
-        "reason": "no safe playbook; composer-2.5 data task",
-        "at": "2026-12-30T02:03:53.170228+00:00",
-        "family_opened_at": "2026-12-29T12:49:21.092031+00:00",
-        "workflow_file": "",
-        "owner_job": null,
-        "owner_label": null,
-        "due_by": null,
-        "pin_ticker": null,
-        "agent_dispatched": false
+        "agent_dispatched": true
       }
     ],
-    "success_rate": 0.967,
+    "success_rate": 0.958,
     "fix_latency_seconds": 33528,
-    "verified": 29,
+    "verified": 23,
     "reverted": 0,
     "escalated": 1,
-    "decided": 30,
+    "decided": 24,
     "caps": {
       "scope": "global",
       "max_dispatches_per_day": 12,
       "max_family_dispatches_per_sweep": 3,
       "workflow_dispatch_reserve": 4,
-      "family_dispatches_today": 3,
+      "family_dispatches_today": 1,
       "max_merges_per_day": 6,
       "max_playbook_actions_per_signature_per_day": 2,
-      "dispatches_today": 3,
+      "dispatches_today": 1,
       "merges_today": 5,
       "dispatch_cap_reached": false,
       "merge_cap_reached": false
