@@ -1269,7 +1269,8 @@ def test_eng_20261230_02_ingest_refresh_then_fetch_backfills_megp_cashflow(
 
 
 def test_eng_20261230_02_supplement_uses_richest_annual_when_caller_passes_thin_financials(
-    tmp_path: Path, monkeypatch,
+    tmp_path: Path,
+    monkeypatch,
 ):
     """Prefer merged committed annual JSON when ingest hands in a thin ``financials`` payload."""
     monkeypatch.chdir(tmp_path)
