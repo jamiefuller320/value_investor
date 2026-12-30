@@ -73,6 +73,34 @@ INGEST_RUN_FETCH_DAYS = 28
 FRESH_EFFICIENCY_BASELINE_DAYS = 28
 LATE_START_MINUTES = 60
 LOST_CONCLUSIONS = frozenset({"failure", "cancelled", "timed_out", "startup_failure"})
+# Cancelled ingest runs superseded by concurrency coalesce or preemptible dispatch
+# usually see a successful sibling within one schedule slot.
+SUPERSEDE_REPLACEMENT_HOURS = 24
+
+
+def ingest_run_superseded_by_later_success(
+    run: dict[str, Any],
+    runs_chronological: list[dict[str, Any]],
+    run_index: int,
+    *,
+    replacement_hours: float = SUPERSEDE_REPLACEMENT_HOURS,
+) -> bool:
+    """True when a cancelled run was replaced by a later success in the same workflow."""
+    if str(run.get("conclusion") or "") != "cancelled":
+        return False
+    created = _parse_time(run.get("created_at"))
+    if created is None:
+        return False
+    deadline = created + timedelta(hours=replacement_hours)
+    for later in runs_chronological[run_index + 1 :]:
+        later_created = _parse_time(later.get("created_at"))
+        if later_created is None:
+            continue
+        if later_created > deadline:
+            break
+        if str(later.get("conclusion") or "") == "success":
+            return True
+    return False
 
 
 def ingest_run_counts_as_lost(run: dict[str, Any], workflow_file: str) -> bool:
@@ -748,7 +776,8 @@ def ingest_schedule_stats(
         superseded = 0
         late = 0
         lateness: list[float] = []
-        for run in runs:
+        runs_chrono = sorted(runs, key=_run_created)
+        for idx, run in enumerate(runs_chrono):
             started = _parse_time(run.get("run_started_at") or run.get("created_at"))
             ended = _parse_time(run.get("updated_at"))
             if run.get("status") == "completed" and started and ended and ended >= started:
@@ -757,7 +786,10 @@ def ingest_schedule_stats(
             if conclusion == "cancelled" and not ingest_run_counts_as_lost(run, workflow):
                 superseded += 1
             elif ingest_run_counts_as_lost(run, workflow):
-                lost += 1
+                if ingest_run_superseded_by_later_success(run, runs_chrono, idx):
+                    superseded += 1
+                else:
+                    lost += 1
             created = _parse_time(run.get("created_at"))
             if run.get("event") == "schedule" and created is not None:
                 if workflow == "euro-ingest-loop.yml" and not euro_sprint_cron_slots_promised(
@@ -2722,7 +2754,10 @@ __all__ = [
     "target_allowed_paths",
     "evaluate_name",
     "fetch_ingest_workflow_runs",
+    "ingest_run_counts_as_lost",
+    "ingest_run_superseded_by_later_success",
     "ingest_schedule_stats",
+    "SUPERSEDE_REPLACEMENT_HOURS",
     "memo_delivery",
     "ops_findings_from_complete_names",
     "GAP_CLOSURE_TASK_SOURCES",

@@ -59,29 +59,61 @@ register_catalogue_merge_drivers() {
   fi
 }
 
-# Paths from <list> that are blobs in <ref>, one per line, in list order.
-# A path missing from <ref> is left out, as a per-path checkout used to skip it.
+# Paths from <list> that can be restored from <ref>, one per line, in list order.
+# Stash untracked paths live on stash^3, not stash^0 (ingest-loop run 51839567592).
 paths_present_in_ref() {
   local ref="$1" list="$2"
+  local path
   [ -s "$list" ] || return 0
-  paste -d '\t' "$list" <(sed "s|^|${ref}:|" "$list" | git cat-file --batch-check='%(objecttype)') |
-    awk -F '\t' '$2 == "blob" { print $1 }'
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    if git cat-file -e "${ref}:${path}" 2>/dev/null; then
+      printf '%s\n' "$path"
+      continue
+    fi
+    if [[ "$ref" == stash@* ]] && git cat-file -e "${ref}^3:${path}" 2>/dev/null; then
+      printf '%s\n' "$path"
+    fi
+  done <"$list"
 }
 
-# One checkout and one add for every listed path. A per-path git call rewrites
-# the ~216k-entry index each time: a 488-file overlay took ~5 minutes per push
-# attempt (run 50532576876), so main always moved before the push.
-restore_paths_from_ref() {
-  local ref="$1" list="$2" present
-  present="$(mktemp)"
-  paths_present_in_ref "$ref" "$list" >"$present"
-  if [ -s "$present" ] &&
-    ! GIT_LITERAL_PATHSPECS=1 git checkout "$ref" --pathspec-from-file="$present" 2>/dev/null; then
-    while IFS= read -r path; do
-      git checkout "$ref" -- "$path" 2>/dev/null || true
-    done <"$present"
+# Checkout many paths from one ref; batch first, then per-path (missing pathspec tolerant).
+_restore_paths_batch_from_ref() {
+  local ref="$1" list="$2" path
+  [ -s "$list" ] || return 0
+  if GIT_LITERAL_PATHSPECS=1 git checkout "$ref" --pathspec-from-file="$list" 2>/dev/null; then
+    return 0
   fi
-  rm -f "$present"
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    if git checkout "$ref" -- "$path" 2>/dev/null; then
+      continue
+    fi
+    echo "restore_paths_from_ref: skip unavailable path in ${ref}: ${path}" >&2
+  done <"$list"
+}
+
+# Batch restore keeps library ingest overlays fast (test_overlay_fallback_…); stash^3
+# paths are restored in a second batch so untracked bodies do not break stash^0 batch
+# checkout (ingest-loop runs 51839567592–51872240549).
+restore_paths_from_ref() {
+  local ref="$1" list="$2"
+  local present0 present3 path
+  present0="$(mktemp)"
+  present3="$(mktemp)"
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    if git cat-file -e "${ref}:${path}" 2>/dev/null; then
+      printf '%s\n' "$path" >>"$present0"
+    elif [[ "$ref" == stash@* ]] && git cat-file -e "${ref}^3:${path}" 2>/dev/null; then
+      printf '%s\n' "$path" >>"$present3"
+    fi
+  done <"$list"
+  _restore_paths_batch_from_ref "$ref" "$present0"
+  if [[ "$ref" == stash@* ]]; then
+    _restore_paths_batch_from_ref "${ref}^3" "$present3"
+  fi
+  rm -f "$present0" "$present3"
 }
 
 stage_listed_paths() {
@@ -99,7 +131,10 @@ stage_listed_paths() {
   if [ -s "$existing" ] &&
     ! GIT_LITERAL_PATHSPECS=1 git add --pathspec-from-file="$existing" 2>/dev/null; then
     while IFS= read -r path; do
-      git add -- "$path" 2>/dev/null || true
+      [ -n "$path" ] || continue
+      if [ -e "$path" ] || [ -L "$path" ]; then
+        git add -- "$path" 2>/dev/null || true
+      fi
     done <"$existing"
   fi
   while IFS= read -r path; do
@@ -180,11 +215,33 @@ stash_push_path_list() {
   done <"$list_file"
 
   _dedupe_bash_array stash_args
+  _prune_nested_stash_specs stash_args
   if [ "${#stash_args[@]}" -eq 0 ]; then
     echo "stash_push_path_list: empty stash set from $list_file" >&2
     return 1
   fi
-  git stash push -u -m "$label" -- "${stash_args[@]}"
+  if ! git stash push -u -m "$label" -- "${stash_args[@]}"; then
+    echo "stash_push_path_list: git stash push failed for: ${stash_args[*]}" >&2
+    return 1
+  fi
+}
+
+# Drop pathspecs shadowed by a parent directory spec (stale narrow + wide stash args).
+_prune_nested_stash_specs() {
+  local -n _specs=$1
+  local -a pruned=()
+  local spec other skip
+  for spec in "${_specs[@]}"; do
+    skip=0
+    for other in "${_specs[@]}"; do
+      [ "$spec" = "$other" ] && continue
+      case "$spec" in
+        "$other"/*) skip=1; break ;;
+      esac
+    done
+    [ "$skip" -eq 0 ] && pruned+=("$spec")
+  done
+  _specs=("${pruned[@]}")
 }
 
 # Replay HEAD onto <onto>. Prints ok, conflict, or empty on stdout.

@@ -712,6 +712,58 @@ def test_runner_hours_finding_emitted_observe_only(tmp_path: Path) -> None:
     assert payload["runner_hours_per_complete_name"]["available"] is True
 
 
+def test_ingest_schedule_stats_excludes_superseded_cancelled_schedule() -> None:
+    now = datetime(2026, 12, 30, 12, tzinfo=UTC)
+    runs = {
+        "library-ingest-sprint.yml": [
+            _run(
+                "2026-12-28T23:30:48+00:00",
+                event="schedule",
+                conclusion="cancelled",
+                minutes=0,
+            ),
+            _run("2026-12-29T00:47:59+00:00", event="schedule", minutes=90),
+        ],
+        "_errors": {},
+    }
+    stats = cn.ingest_schedule_stats(
+        runs,
+        crons_by_workflow={"library-ingest-sprint.yml": ["30 23 * * *"]},
+        now=now,
+    )
+    row = stats["by_workflow"]["library-ingest-sprint.yml"]
+    assert row["lost"] == 0
+    assert row["superseded_cancellations"] == 1
+
+
+def test_ingest_schedule_stats_excludes_archive_preempt_cancel_with_success() -> None:
+    now = datetime(2026, 12, 30, 12, tzinfo=UTC)
+    runs = {
+        "universe-filing-archive-pack.yml": [
+            _run(
+                "2026-12-27T10:35:18+00:00",
+                event="workflow_dispatch",
+                conclusion="cancelled",
+                minutes=0,
+            ),
+            _run(
+                "2026-12-27T10:37:44+00:00",
+                event="workflow_dispatch",
+                minutes=20,
+            ),
+        ],
+        "_errors": {},
+    }
+    stats = cn.ingest_schedule_stats(
+        runs,
+        crons_by_workflow={"universe-filing-archive-pack.yml": ["0 22 * * *"]},
+        now=now,
+    )
+    row = stats["by_workflow"]["universe-filing-archive-pack.yml"]
+    assert row["lost"] == 0
+    assert row["superseded_cancellations"] == 1
+
+
 def test_ingest_schedule_stats_excludes_coalesce_cancelled_dispatch() -> None:
     now = datetime(2026, 12, 9, 12, tzinfo=UTC)
     runs = {

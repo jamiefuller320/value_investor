@@ -174,6 +174,39 @@ exit 9
     assert "so the job can commit" in proc.stdout
 
 
+def test_repeated_catalogue_screen_exits_cleanly(tmp_path: Path):
+    _bin(
+        tmp_path,
+        """#!/bin/bash
+printf '%s\\n' "$*" >> "$CALLS"
+json=""
+prev=""
+for arg in "$@"; do
+  if [ "$prev" = "--json-path" ]; then json="$arg"; fi
+  prev="$arg"
+done
+printf '%s\\n' '{"action":"ran","t212_ticker":"GIMB_BE_EQ","improved":1}' > "$json"
+""",
+    )
+    env = _env(tmp_path)
+    proc = _run(
+        tmp_path,
+        "--catalogue",
+        "screen",
+        "--job-seconds",
+        "6600",
+        "--commit-reserve",
+        "0",
+        "--commit-message",
+        "chore: catalogue explorer one name [skip ci]",
+        env=env,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "repeated GIMB_BE_EQ" in proc.stdout
+    pushes = (tmp_path / "pushes").read_text(encoding="utf-8").strip().splitlines()
+    assert len(pushes) == 1
+
+
 def test_repeated_catalogue_name_stops_the_loop(tmp_path: Path):
     _bin(
         tmp_path,
