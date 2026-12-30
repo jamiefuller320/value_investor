@@ -22,16 +22,16 @@ sprint-2, 7 archive). After supersession reclassification: **16** real losses
 
 | Run | Workflow | Created (UTC) | Event | Conclusion | One-line cause | Bucket |
 |-----|----------|---------------|-------|------------|----------------|--------|
-| [51839567592](https://github.com/jamiefuller320/value_investor/actions/runs/51839567592) | ingest-loop | 2026-12-25 19:54 | dispatch | failure | Commit overlay: `pathspec` missing filing body after main moved | Real — push/stash race (rollup elsewhere) |
+| [51839567592](https://github.com/jamiefuller320/value_investor/actions/runs/51839567592) | ingest-loop | 2026-12-25 19:54 | dispatch | failure | Stash overlay: `pathspec` on `BT-A.L` filing body (batch restore / `stash^3`) | Real — **fixed** `gha_fast_push.sh` |
 | [51840864026](https://github.com/jamiefuller320/value_investor/actions/runs/51840864026) | ingest-loop | 2026-12-25 20:05 | dispatch | failure | Git fetch `fatal: early EOF` / invalid index-pack during sync | Real — infra/transient fetch |
-| [51843056946](https://github.com/jamiefuller320/value_investor/actions/runs/51843056946) | ingest-loop | 2026-12-25 20:24 | dispatch | failure | Same pathspec missing `BT-A.L` filing body on commit | Real — push/stash race |
-| [51850439685](https://github.com/jamiefuller320/value_investor/actions/runs/51850439685) | ingest-loop | 2026-12-25 21:27 | dispatch | failure | Same pathspec pattern on artifact commit | Real — push/stash race |
-| [51857001490](https://github.com/jamiefuller320/value_investor/actions/runs/51857001490) | ingest-loop | 2026-12-25 22:24 | dispatch | failure | Same pathspec pattern on artifact commit | Real — push/stash race |
-| [51858733049](https://github.com/jamiefuller320/value_investor/actions/runs/51858733049) | ingest-loop | 2026-12-25 22:39 | dispatch | failure | Same pathspec pattern on artifact commit | Real — push/stash race |
-| [51863787717](https://github.com/jamiefuller320/value_investor/actions/runs/51863787717) | ingest-loop | 2026-12-25 23:24 | dispatch | failure | Same pathspec pattern on artifact commit | Real — push/stash race |
-| [51865011143](https://github.com/jamiefuller320/value_investor/actions/runs/51865011143) | ingest-loop | 2026-12-25 23:35 | dispatch | failure | Same pathspec pattern on artifact commit | Real — push/stash race |
-| [51871324807](https://github.com/jamiefuller320/value_investor/actions/runs/51871324807) | ingest-loop | 2026-12-26 00:32 | dispatch | failure | Same pathspec pattern on artifact commit | Real — push/stash race |
-| [51872240549](https://github.com/jamiefuller320/value_investor/actions/runs/51872240549) | ingest-loop | 2026-12-26 00:40 | dispatch | failure | Same pathspec pattern on artifact commit | Real — push/stash race |
+| [51843056946](https://github.com/jamiefuller320/value_investor/actions/runs/51843056946) | ingest-loop | 2026-12-25 20:24 | dispatch | failure | Same stash overlay pathspec on filing body | Real — **fixed** |
+| [51850439685](https://github.com/jamiefuller320/value_investor/actions/runs/51850439685) | ingest-loop | 2026-12-25 21:27 | dispatch | failure | Same stash overlay pathspec on filing body | Real — **fixed** |
+| [51857001490](https://github.com/jamiefuller320/value_investor/actions/runs/51857001490) | ingest-loop | 2026-12-25 22:24 | dispatch | failure | Same stash overlay pathspec on filing body | Real — **fixed** |
+| [51858733049](https://github.com/jamiefuller320/value_investor/actions/runs/51858733049) | ingest-loop | 2026-12-25 22:39 | dispatch | failure | Same stash overlay pathspec on filing body | Real — **fixed** |
+| [51863787717](https://github.com/jamiefuller320/value_investor/actions/runs/51863787717) | ingest-loop | 2026-12-25 23:24 | dispatch | failure | Same stash overlay pathspec on filing body | Real — **fixed** |
+| [51865011143](https://github.com/jamiefuller320/value_investor/actions/runs/51865011143) | ingest-loop | 2026-12-25 23:35 | dispatch | failure | Same stash overlay pathspec on filing body | Real — **fixed** |
+| [51871324807](https://github.com/jamiefuller320/value_investor/actions/runs/51871324807) | ingest-loop | 2026-12-26 00:32 | dispatch | failure | Same stash overlay pathspec on filing body | Real — **fixed** |
+| [51872240549](https://github.com/jamiefuller320/value_investor/actions/runs/51872240549) | ingest-loop | 2026-12-26 00:40 | dispatch | failure | Same stash overlay pathspec on filing body | Real — **fixed** |
 | [52281706283](https://github.com/jamiefuller320/value_investor/actions/runs/52281706283) | ingest-loop | 2026-12-28 11:05 | dispatch | failure | Partial ingest finished but commit/push step failed (main race) | Real — push race (rollup elsewhere) |
 | [52408860520](https://github.com/jamiefuller320/value_investor/actions/runs/52408860520) | library-ingest-sprint | 2026-12-28 23:30 | schedule | cancelled | Concurrency supersede; [52419822250](https://github.com/jamiefuller320/value_investor/actions/runs/52419822250) succeeded 00:47 | **Not a loss** — replacement success |
 | [52509322431](https://github.com/jamiefuller320/value_investor/actions/runs/52509322431) | library-ingest-sprint-2 | 2026-12-29 11:18 | dispatch | failure | `ingest_hunt_commit`: catalogue repeated `GIMB_BE_EQ` (exit 1) | Real — fixed: graceful loop end |
@@ -52,6 +52,11 @@ sprint-2, 7 archive). After supersession reclassification: **16** real losses
 | Superseded cancels | `ingest_run_superseded_by_later_success` in `complete_names.py` |
 | Sprint-2 catalogue repeat | `ingest_hunt_commit.sh` ends loop without failing the job |
 | Archive commit timeout | `universe-filing-archive-pack.yml` commit step 10→30 minutes |
+| Ingest-loop pathspec overlay | `gha_fast_push.sh`: stash `^3` restore, per-path checkout with skip, prune nested stash specs, tolerant `git add` |
 
-Out of scope here (other workers): ingest-loop push-race rollup, Euro cron
-triggers, `gha_fast_push` pathspec hardening for Christmas cluster.
+**Recurrence:** `gh run list` on ingest-loop since **2026-12-26 UTC** shows
+**no further pathspec failures** after runs `51871324807` / `51872240549` (early
+26 Dec). Later ingest-loop reds are push-race / partial-run commit retries.
+
+Out of scope here (other workers): ingest-loop push-race **metric** rollup
+(PR #1825), Euro cron triggers.

@@ -41,6 +41,56 @@ def test_fast_push_sleep_zero_base_is_instant():
     assert proc.returncode == 0
 
 
+def test_paths_present_in_ref_includes_stash_untracked_blob(tmp_path: Path):
+    work = tmp_path / "work"
+    work.mkdir()
+    subprocess.run(["git", "init", "-b", "main"], cwd=work, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.email", "t@example.com"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "t"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+    )
+    (work / "docs").mkdir()
+    (work / "docs" / "ingest_health_log.json").write_text("{}\n", encoding="utf-8")
+    subprocess.run(["git", "add", "docs"], cwd=work, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "s"], cwd=work, check=True, capture_output=True)
+    body = (
+        work
+        / "docs"
+        / "data"
+        / "research"
+        / "BT-A.L"
+        / "sources"
+        / "filings"
+        / "bodies"
+        / "53a58f03dbad7866.txt"
+    )
+    body.parent.mkdir(parents=True)
+    body.write_text("new body\n", encoding="utf-8")
+    subprocess.run(
+        ["git", "stash", "push", "-u", "-m", "t", "--", "docs/data/research"],
+        cwd=work,
+        check=True,
+        capture_output=True,
+    )
+    path = "docs/data/research/BT-A.L/sources/filings/bodies/53a58f03dbad7866.txt"
+    list_file = tmp_path / "paths.txt"
+    list_file.write_text(f"{path}\n", encoding="utf-8")
+    proc = _bash_snippet(
+        f'cd "{work}"; ref=$(git stash list --format="%gd %s" | awk \'/t/{{print $1; exit}}\'); '
+        f'paths_present_in_ref "$ref" "{list_file}"'
+    )
+    assert proc.returncode == 0
+    assert proc.stdout.strip() == path
+
+
 def test_stash_pathspec_for_deleted_body_uses_bodies_dir(tmp_path: Path):
     work = tmp_path / "work"
     work.mkdir()
