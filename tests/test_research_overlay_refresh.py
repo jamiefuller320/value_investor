@@ -1952,6 +1952,98 @@ def test_gap_fill_library_sources_candidate_dirs_uk_ticker_without_market(
     assert ftse_sources.resolve() in [path.resolve() for path in candidates]
 
 
+def test_gap_fill_library_sources_dir_prefers_sibling_bind_root(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """eng-20261229-03 / 6b6e419465941688: gap-closure hydrates memo-ranking sibling sources."""
+    from value_investor.research.overlay_refresh import (
+        _gap_fill_hydrate_library_cold_filing_bodies,
+        _gap_fill_library_sources_dir,
+    )
+
+    monkeypatch.chdir(tmp_path)
+    lib = tmp_path / "docs" / "data" / "library"
+    status = tmp_path / "docs" / "data" / "market_status.json"
+    write_json(
+        status,
+        {
+            "markets": [
+                {"market_id": "cac40", "is_graduated": True},
+                {"market_id": "euro_stoxx50", "is_graduated": True},
+            ]
+        },
+        compact=True,
+    )
+    ticker = "TTE.PA"
+    stub_sources = lib / "markets" / "cac40" / "screen" / "research" / ticker / "sources"
+    stub_filings = stub_sources / "filings"
+    stub_filings.mkdir(parents=True)
+    write_json(
+        stub_filings / "filings_index.json",
+        {
+            "summary": {
+                "total": 1,
+                "with_body": 0,
+                "period_coverage": {
+                    "annual": {"total": 1, "with_body": 0},
+                    "interim": {"total": 0, "with_body": 0},
+                },
+            }
+        },
+        compact=True,
+    )
+    peer_sources = lib / "markets" / "euro_stoxx50" / "screen" / "research" / ticker / "sources"
+    peer_filings = peer_sources / "filings" / "bodies"
+    peer_filings.mkdir(parents=True)
+    row_id = "peer-annual"
+    (peer_filings / f"{row_id}.txt").write_text(
+        "Peer shard annual filing body text for statutory accounts and disclosures.",
+        encoding="utf-8",
+    )
+    write_json(
+        peer_sources / "filings" / "filings_index.json",
+        {
+            "filings": [{"id": row_id, "has_body": True, "headline": "Annual"}],
+            "summary": {
+                "total": 1,
+                "with_body": 1,
+                "period_coverage": {
+                    "annual": {"total": 1, "with_body": 1},
+                    "interim": {"total": 0, "with_body": 0},
+                },
+            },
+        },
+        compact=True,
+    )
+
+    gap_sources = tmp_path / "gap" / "sources"
+    gap_filings = gap_sources / "filings"
+    gap_filings.mkdir(parents=True)
+    write_json(
+        gap_filings / "filings_index.json",
+        {
+            "filings": [{"id": row_id, "has_body": False, "headline": "Annual"}],
+            "summary": {"with_body": 0, "total": 1},
+        },
+        compact=True,
+    )
+
+    picked = _gap_fill_library_sources_dir(gap_sources, ticker=ticker, market="cac40")
+    assert picked is not None
+    assert picked.resolve() == peer_sources.resolve()
+
+    out = _gap_fill_hydrate_library_cold_filing_bodies(
+        sources_dir=gap_sources,
+        ticker=ticker,
+        company_name="TotalEnergies",
+        market="cac40",
+    )
+    assert out.get("skipped") is False
+    assert out["materialized"] == 1
+    assert (gap_filings / "bodies" / f"{row_id}.txt").is_file()
+
+
 def test_gap_fill_library_sources_dir_resolves_warm_bodies_without_index(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
