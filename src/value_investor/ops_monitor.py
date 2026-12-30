@@ -7207,12 +7207,11 @@ def _overall_status(findings: list[OpsFinding]) -> str:
 
 
 def findings_email_highlights(findings: list[OpsFinding]) -> list[OpsFinding]:
-    """Tier-0 main CI failures (D1) — shown above the fold in ops email."""
-    return [
-        row
-        for row in findings
-        if row.email_highlight and row.severity in {"fail", "warn"} and not row.fixed
-    ]
+    """Tier-0 main CI failures (D1) — unfixed registry rows above the fold in ops email."""
+    from value_investor.workflow_run_health_surfacing import split_registry_open_and_fixed
+
+    open_rows, _fixed = split_registry_open_and_fixed(findings)
+    return list(open_rows)
 
 
 def findings_needing_ops_email(findings: list[OpsFinding]) -> list[OpsFinding]:
@@ -8403,6 +8402,13 @@ def run_ops_monitor(
     except Exception:  # noqa: BLE001 — digest must not fail the monitor
         logger.exception("overnight auto-review refresh failed")
 
+    try:
+        from value_investor.workflow_run_health_surfacing import refresh_workflow_run_health_hub
+
+        refresh_workflow_run_health_hub(findings, data_dir=status_path.parent)
+    except Exception:  # noqa: BLE001 — hub snapshot must not fail the monitor
+        logger.exception("workflow_run_health hub refresh failed")
+
     report = OpsMonitorReport(
         run_at=run_at,
         overall=_overall_status(findings),
@@ -8596,14 +8602,26 @@ def format_ops_monitor_text(report: OpsMonitorReport) -> str:
         for reason in report.email_defer_reasons:
             lines.append(f"  • {reason}")
         lines.append("")
-    highlights = findings_email_highlights(report.findings)
-    if highlights:
-        lines.append("TIER-0 MAIN CI (highlight)")
+    from value_investor.workflow_run_health_surfacing import split_registry_open_and_fixed
+
+    reg_open, reg_fixed = split_registry_open_and_fixed(report.findings)
+    if reg_open or reg_fixed:
+        lines.append("TIER-0 MAIN CI (workflow_run_health registry)")
         lines.append("-" * 40)
-        for row in highlights:
-            lines.append(f"[{row.severity.upper()}] {row.title}")
-            lines.append(f"  {row.summary}")
-            lines.append("")
+        if reg_open:
+            lines.append("Still open:")
+            for row in reg_open:
+                lines.append(f"[{row.severity.upper()}] {row.title}")
+                lines.append(f"  {row.summary}")
+                lines.append("")
+        if reg_fixed:
+            lines.append("Fixed during this ops pass (registry may still show unresolved):")
+            for row in reg_fixed:
+                lines.append(f"[FIXED] {row.title}")
+                lines.append(f"  {row.summary}")
+                if row.action_taken:
+                    lines.append(f"  Action: {row.action_taken}")
+                lines.append("")
     needs = findings_needing_investigation(report.findings)
     observe = findings_observe_only_learning(report.findings)
     healed = [row for row in report.findings if row.fixed]
@@ -8695,20 +8713,38 @@ def format_ops_monitor_html(report: OpsMonitorReport) -> str:
     needs = findings_needing_investigation(report.findings)
     observe = findings_observe_only_learning(report.findings)
     healed = [row for row in report.findings if row.fixed]
-    highlights = findings_email_highlights(report.findings)
-    highlight_rows = []
-    for row in highlights:
-        color = severity_colors.get("fail", "#b33a3a")
-        highlight_rows.append(
-            f"<li style='margin-bottom:12px;border-left:4px solid {color};padding-left:10px'>"
-            f"<strong style='color:{color}'>TIER-0</strong> {row.title}"
-            f"<br><span style='color:#555'>{row.summary}</span></li>"
-        )
-    highlight_block = (
-        f"<h3 style='color:#b33a3a'>Tier-0 main CI</h3><ul>{''.join(highlight_rows)}</ul>"
-        if highlight_rows
-        else ""
-    )
+    from value_investor.workflow_run_health_surfacing import split_registry_open_and_fixed
+
+    reg_open, reg_fixed = split_registry_open_and_fixed(report.findings)
+    highlight_bits: list[str] = []
+    if reg_open or reg_fixed:
+        highlight_bits.append("<h3 style='color:#b33a3a'>Tier-0 main CI (registry)</h3>")
+        if reg_open:
+            open_lis = []
+            for row in reg_open:
+                open_lis.append(
+                    "<li style='margin-bottom:12px;border-left:4px solid #b33a3a;"
+                    "padding-left:10px'><strong style='color:#b33a3a'>OPEN</strong> "
+                    f"{row.title}<br><span style='color:#555'>{row.summary}</span></li>"
+                )
+            highlight_bits.append(f"<p><strong>Still open</strong></p><ul>{''.join(open_lis)}</ul>")
+        if reg_fixed:
+            fixed_lis = []
+            for row in reg_fixed:
+                action = (
+                    f"<br><span style='color:#666;font-size:12px'>Action: {row.action_taken}</span>"
+                    if row.action_taken
+                    else ""
+                )
+                fixed_lis.append(
+                    "<li style='margin-bottom:12px;border-left:4px solid #1b7f3a;"
+                    "padding-left:10px'><strong style='color:#1b7f3a'>FIXED THIS PASS</strong> "
+                    f"{row.title}<br><span style='color:#555'>{row.summary}</span>{action}</li>"
+                )
+            highlight_bits.append(
+                f"<p><strong>Fixed during this pass</strong></p><ul>{''.join(fixed_lis)}</ul>"
+            )
+    highlight_block = "".join(highlight_bits)
     needs_rows = []
     for row in needs:
         color = severity_colors.get(row.severity, "#333")

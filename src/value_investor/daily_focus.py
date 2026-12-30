@@ -527,6 +527,7 @@ def work_class_for_source(source: str, *, tags: list[str] | None = None) -> str:
         "ui_reconcile",
         "market_warning_triage",
         "gha_failure_triage",
+        "workflow_run_health",
     }:
         return "surface"
     return "routine_auto"
@@ -1114,6 +1115,28 @@ def _observe_for_market_warn(task: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _observe_for_workflow_run_health(task: dict[str, Any]) -> dict[str, Any]:
+    bundle = (
+        task.get("workflow_run_health") if isinstance(task.get("workflow_run_health"), dict) else {}
+    )
+    open_n = int(bundle.get("open_count") or 0)
+    fixed_n = int(bundle.get("fixed_in_pass_count") or 0)
+    where = (
+        f"Tier-0 workflow_run_health registry: {open_n} still open, "
+        f"{fixed_n} fixed/healing this ops pass (task_ref gha:main-ci-red)."
+    )
+    return {
+        "where_we_are": where,
+        "stage_label": "tier0:registry",
+        "waiting_for": (
+            "operator review when open_count > 0; otherwise confirm recovery on next green main run"
+        ),
+        "how_achieved": (
+            "Surfaced from docs/data/workflow_run_health.json after each ops-monitor collect"
+        ),
+    }
+
+
 def _observe_for_gha_failure(task: dict[str, Any]) -> dict[str, Any]:
     bundle = task.get("gha_failure") if isinstance(task.get("gha_failure"), dict) else {}
     n = int(bundle.get("failure_count") or 0)
@@ -1591,6 +1614,31 @@ def build_daily_focus(
     recommendations.extend(mwarn_recs)
 
     from value_investor.gha_failure_triage import build_gha_failure_hub_items
+    from value_investor.workflow_run_health_surfacing import (
+        build_workflow_run_health_hub_items,
+    )
+
+    wrh_tasks, wrh_recs = build_workflow_run_health_hub_items(
+        data_dir=data_dir,
+        closed_ids=closed_ids,
+        local_date=local_date,
+        priority_start=5,
+        generated_at=generated_at,
+    )
+    for task in wrh_tasks:
+        status = derive_ready_status(
+            dict(task.get("status") or {}),
+            recommendation_present=True,
+            closed=False,
+        )
+        if task.get("prefer_discuss"):
+            status["ready"] = False
+            if status.get("state") in {"proposed", "ready"}:
+                status["state"] = "waiting"
+            status["label"] = status.get("label") or "Discuss preferred"
+        task["status"] = status
+        tasks.append(task)
+    recommendations.extend(wrh_recs)
 
     gha_tasks, gha_recs = build_gha_failure_hub_items(
         data_dir=data_dir,
@@ -1873,6 +1921,8 @@ def build_daily_focus(
             seed_row = task
         elif source == "gha_failure_triage":
             observe = _observe_for_gha_failure(task)
+        elif source == "workflow_run_health":
+            observe = _observe_for_workflow_run_health(task)
             notes_block = ""
             seed_row = task
         elif source == "human_tasks":

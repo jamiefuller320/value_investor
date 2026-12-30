@@ -489,6 +489,7 @@ def check_workflow_run_health(
                     title=_workflow_failure_streak_title(display),
                     summary=streak_summary,
                     auto_fixable=False,
+                    email_highlight=True,
                 )
             )
 

@@ -189,5 +189,5 @@ def test_email_highlight_section():
         ],
     )
     assert findings_email_highlights(report.findings)
-    assert "TIER-0 MAIN CI" in format_ops_monitor_text(report)
+    assert "workflow_run_health registry" in format_ops_monitor_text(report)
     assert "Tier-0 main CI" in format_ops_monitor_html(report)
