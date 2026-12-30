@@ -11,6 +11,7 @@ from value_investor.euro_depth_ingest_dispatch import (
     MODE_SPRINT,
     apply_library_maintenance_schedule,
     cron_enabled_for_dispatch,
+    euro_sprint_cron_slots_promised,
     evaluate_euro_ingest_dispatch,
     ingest_parity_met,
     snapshot_library_buy_tier_filing_health,
@@ -142,6 +143,28 @@ def test_evaluate_dispatch_sprint_when_filing_gaps_remain():
         "maintenance_midafternoon": True,
         "maintenance_evening": True,
     }
+
+
+def test_euro_sprint_cron_slots_promised_follows_dispatch_cron_flags():
+    assert euro_sprint_cron_slots_promised(
+        {
+            "mode": MODE_SPRINT,
+            "cron_morning": True,
+            "cron_afternoon": False,
+            "cron_midafternoon": False,
+            "cron_evening": False,
+        }
+    )
+    assert not euro_sprint_cron_slots_promised(
+        {
+            "mode": MODE_MAINTENANCE,
+            "cron_morning": False,
+            "cron_afternoon": False,
+            "cron_midafternoon": False,
+            "cron_evening": False,
+        }
+    )
+    assert euro_sprint_cron_slots_promised({}) is True
 
 
 def test_focus_sprint_keeps_shared_maintenance_crons_when_admitted_markets_need_them():

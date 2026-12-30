@@ -723,6 +723,12 @@ def ingest_schedule_stats(
     def _run_created(run: dict[str, Any]) -> datetime:
         return _parse_time(run.get("created_at")) or datetime.min.replace(tzinfo=UTC)
 
+    from value_investor.library_ingest_dispatch import (
+        euro_sprint_cron_slots_promised,
+        load_euro_ingest_dispatch,
+    )
+
+    euro_dispatch = load_euro_ingest_dispatch()
     by_workflow: dict[str, dict[str, Any]] = {}
     examples: list[str] = []
     for workflow in INGEST_WORKFLOWS:
@@ -754,6 +760,10 @@ def ingest_schedule_stats(
                 lost += 1
             created = _parse_time(run.get("created_at"))
             if run.get("event") == "schedule" and created is not None:
+                if workflow == "euro-ingest-loop.yml" and not euro_sprint_cron_slots_promised(
+                    euro_dispatch
+                ):
+                    continue
                 slot = _last_cron_slot(crons, created)
                 if slot is not None:
                     delay = (created - slot).total_seconds() / 60

@@ -13,6 +13,7 @@ import yaml
 GUARD = Path("scripts/schedule_backup_guard.js").resolve()
 WORKFLOWS = Path(".github/workflows")
 GUARDED = {
+    "euro-ingest-loop.yml": ("euro-ingest-loop", "check"),
     "library-ingest-sprint.yml": ("library-ingest-sprint", "check"),
     "library-ingest-sprint-2.yml": ("library-ingest-sprint-2", "check"),
     "library-ingest-maintenance.yml": ("library-ingest-maintenance", "check"),
@@ -158,8 +159,16 @@ def test_backups_use_their_own_group_and_guard_first(workflow: str) -> None:
     guard_steps = jobs["backup_guard"]["steps"]
     assert guard_steps[0]["with"]["sparse-checkout"] == "scripts/schedule_backup_guard.js"
     assert f"workflowId: '{workflow}'" in guard_steps[1]["with"]["script"]
-    assert jobs[first_job]["needs"] == "backup_guard"
-    assert jobs[first_job]["if"] == "needs.backup_guard.outputs.skip != 'true'"
+    if workflow == "euro-ingest-loop.yml":
+        assert jobs["backup_guard"]["needs"] == "schedule_promise"
+        assert jobs[first_job]["needs"] == ["schedule_promise", "backup_guard"]
+        assert (
+            jobs[first_job]["if"] == "needs.schedule_promise.outputs.skip_workflow != 'true' && "
+            "needs.backup_guard.outputs.skip != 'true'"
+        )
+    else:
+        assert jobs[first_job]["needs"] == "backup_guard"
+        assert jobs[first_job]["if"] == "needs.backup_guard.outputs.skip != 'true'"
     perms = data["permissions"]
     assert perms.get("actions") in {"read", "write"}
 

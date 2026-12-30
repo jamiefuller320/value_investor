@@ -1149,6 +1149,12 @@ reviews. A new scheduled workflow is watched with no list to edit.
   promise, with a reason. It is empty.
 - `tests/test_workflow_schedule_watch.py` fails if a cron-job.org job in
   `scripts/import_cron_jobs.py` targets a workflow with no watch.
+- **Euro ingest loop** — when `euro_ingest_dispatch.json` has all sprint cron
+  flags off (maintenance / exhausted focus), the watch does **not** treat
+  `euro-ingest-loop.yml` GitHub `schedule` slots as due (`schedule_promise`:
+  false). Deepen is on `library-ingest-maintenance.yml` instead. When sprint
+  crons should be on but `cron_job_import_state.json` → `enabled_applied` is
+  off, **`Euro ingest cron-job.org primary drift`** (warn) names the gap.
 - The same pass covers budget stops in the memo comparisons:
   `check_memo_model_comparison` raises **Memo model comparison judge retry
   blocked by cap** (warn, prefixed per comparison) when a settled judge owes an

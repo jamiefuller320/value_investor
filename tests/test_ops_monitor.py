@@ -22,6 +22,7 @@ from value_investor.ops_monitor import (
     check_backtest_history,
     check_committed_json,
     check_engineering_queue,
+    check_euro_ingest_cron_primary_drift,
     check_ingest_health_log,
     check_latest_bundle,
     check_overnight_auto_review,
@@ -2718,3 +2719,48 @@ def test_runner_hours_finding_reaches_ops_status_via_run_ops_monitor(
     payload = json.loads(status_path.read_text(encoding="utf-8"))
     titles = [row["title"] for row in payload.get("findings") or []]
     assert RUNNER_HOURS_PER_COMPLETE_NAME_TITLE in titles
+
+
+def test_euro_ingest_cron_primary_drift_when_sprint_wants_enabled_jobs(monkeypatch):
+    monkeypatch.setattr(
+        "value_investor.library_ingest_dispatch.load_euro_ingest_dispatch",
+        lambda: {
+            "mode": "sprint",
+            "cron_morning": True,
+            "cron_afternoon": True,
+            "cron_midafternoon": True,
+            "cron_evening": True,
+        },
+    )
+    monkeypatch.setattr(
+        "value_investor.cron_job_org_state.enabled_applied_map",
+        lambda: {
+            "euro-ingest-loop-morning": False,
+            "euro-ingest-loop-afternoon": False,
+        },
+    )
+    findings = check_euro_ingest_cron_primary_drift()
+    assert len(findings) == 1
+    assert findings[0].title == "Euro ingest cron-job.org primary drift"
+    assert "euro-ingest-loop-morning" in findings[0].summary
+
+
+def test_euro_ingest_cron_primary_drift_quiet_when_exhausted_synced(monkeypatch):
+    monkeypatch.setattr(
+        "value_investor.library_ingest_dispatch.load_euro_ingest_dispatch",
+        lambda: {
+            "mode": "exhausted",
+            "cron_morning": False,
+            "cron_afternoon": False,
+            "cron_midafternoon": False,
+            "cron_evening": False,
+        },
+    )
+    monkeypatch.setattr(
+        "value_investor.cron_job_org_state.enabled_applied_map",
+        lambda: {
+            "euro-ingest-loop-morning": False,
+            "euro-ingest-loop-afternoon": False,
+        },
+    )
+    assert check_euro_ingest_cron_primary_drift() == []
