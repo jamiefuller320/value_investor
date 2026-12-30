@@ -2738,10 +2738,13 @@ def drop_index_noise_filing_rows(
     return kept, dropped
 
 
+_ROUTINE_OWN_SHARE_HEADLINE_RE = re.compile(r"\btransactions? in own shares\b", re.I)
+
+
 def _is_routine_own_share_or_pdmr_row(row: dict[str, Any]) -> bool:
     """Daily buyback / PDMR RNS — not a statutory or material financing gap."""
     headline = _headline_blob(row)
-    return "transaction in own shares" in headline or "director/pdmr" in headline
+    return bool(_ROUTINE_OWN_SHARE_HEADLINE_RE.search(headline)) or "director/pdmr" in headline
 
 
 def _is_routine_governance_rns_row(row: dict[str, Any]) -> bool:
@@ -3158,7 +3161,7 @@ def _is_material_financing_or_programme_row(row: dict[str, Any]) -> bool:
     headline = _headline_blob(row)
     if any(re.search(pat, headline) for pat in _MATERIAL_FINANCING_PATTERNS):
         return True
-    if "transaction in own shares" in headline or "director/pdmr" in headline:
+    if _ROUTINE_OWN_SHARE_HEADLINE_RE.search(headline) or "director/pdmr" in headline:
         return False
     return any(re.search(pat, headline) for pat in _BUYBACK_PROGRAMME_PATTERNS)
 
@@ -4282,7 +4285,7 @@ def classify_rns_headline(
     # Dividends / buybacks / exchange offers are not results packs.
     if re.search(
         r"\b(interim dividend|final dividend|dividend timetable|equivalent dividend payments?|"
-        r"transaction in own shares|director/?pdmr|exchange offers?|total voting rights|"
+        r"transactions? in own shares|director/?pdmr|exchange offers?|total voting rights|"
         r"block listing)\b",
         blob,
     ):
@@ -4978,7 +4981,7 @@ def _priority_score(
         score += 65
     if any(re.search(pat, lower) for pat in _PRIORITY_PATTERNS):
         score += 20
-    if "transaction in own shares" in lower or "director/pdmr" in lower:
+    if _ROUTINE_OWN_SHARE_HEADLINE_RE.search(lower) or "director/pdmr" in lower:
         score -= 50
     if entity_type == "s838_holding":
         score -= 40

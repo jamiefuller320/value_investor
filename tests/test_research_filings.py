@@ -13764,6 +13764,24 @@ def test_filing_lacks_material_body_excludes_routine_own_shares():
     )
 
 
+def test_filing_lacks_material_body_excludes_hln_l_plural_own_shares_headline():
+    """eng-20261230-05: HLN.L igc-20261230-01 — plural Transactions in Own Shares blocked gap closure."""
+    from value_investor.research.filings import (
+        filing_counts_toward_body_penetration,
+        filing_lacks_material_body,
+    )
+
+    row = {
+        "headline": "Transactions in Own Shares",
+        "url": "https://www.investegate.co.uk/announcement/rns/haleon--hln/transactions-in-own-shares/9944824",
+        "source": "investegate_direct",
+        "period": "other",
+        "has_body": False,
+    }
+    assert filing_lacks_material_body(row) is False
+    assert filing_counts_toward_body_penetration(row) is False
+
+
 def test_filing_lacks_material_body_excludes_kgf_ceo_appointment():
     """eng-20261023-03: KGF.L CEO appointment RNS must not block gap-closure verification."""
     from value_investor.research.filings import (
