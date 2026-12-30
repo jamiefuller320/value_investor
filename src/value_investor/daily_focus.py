@@ -1921,6 +1921,8 @@ def build_daily_focus(
             seed_row = task
         elif source == "gha_failure_triage":
             observe = _observe_for_gha_failure(task)
+            notes_block = ""
+            seed_row = task
         elif source == "workflow_run_health":
             observe = _observe_for_workflow_run_health(task)
             notes_block = ""
