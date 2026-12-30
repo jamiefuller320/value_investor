@@ -898,6 +898,13 @@ def maybe_refresh_strategy_book_regime_wait_shadow(
     }
 
 
+def _maybe_refresh_strategy_book_instruments(repo_root: Path) -> None:
+    """Observe-only strategy-book stores after ingest-improvement / gap-closure batching."""
+    maybe_refresh_strategy_book_regime_wait_shadow(repo_root=repo_root)
+    maybe_refresh_strategy_book_slot_ranking_bench(repo_root=repo_root)
+    maybe_refresh_strategy_book_pending_fill_memo_pass(repo_root=repo_root)
+
+
 def maybe_refresh_strategy_book_slot_ranking_bench(
     *,
     repo_root: Path | None = None,
@@ -905,10 +912,11 @@ def maybe_refresh_strategy_book_slot_ranking_bench(
 ) -> dict[str, Any]:
     """Backfill ``strategy_book_slot_ranking_bench.json`` when forward workflow skipped it.
 
-    Finding family ``2b91556412762f79`` (slot-ranking bench missing): ingest-improvement
-    already calls ``refresh_dashboard_bundle`` after gap-closure. Derives the instrument
-    store from the committed observe walk only; does not change live signals or paper-fund
-    behaviour.
+    Finding families ``2b91556412762f79`` (missing) and ``f9f4e6d1d9416aa7`` (stale):
+    ingest-improvement already calls ``refresh_dashboard_bundle`` after gap-closure.
+    Derives the instrument store from the committed observe walk only; stamps
+    ``generated_at`` at or after the current forward slot so morning backfill clears
+    ops staleness. Does not change live signals or paper-fund behaviour.
     """
     from value_investor.strategy_book_forward import latest_forward_slot
     from value_investor.strategy_book_slot_ranking_bench import load_store, refresh_store
@@ -930,8 +938,9 @@ def maybe_refresh_strategy_book_slot_ranking_bench(
             "slot": slot.isoformat(),
         }
 
+    stamped_at = moment if moment >= slot else slot
     try:
-        summary = refresh_store(repo_root=root, apply=True, generated_at=moment)
+        summary = refresh_store(repo_root=root, apply=True, generated_at=stamped_at)
     except Exception as exc:  # noqa: BLE001 — overlay refresh must still succeed
         logger.warning("Slot-ranking bench backfill failed for %s: %s", root, exc)
         return {"refreshed": False, "error": str(exc)}
@@ -1063,50 +1072,50 @@ def refresh_dashboard_bundle(
     # was not imported in-process.
     install_gap_fill_peer_manifest_scope_guard()
     bundle_path = Path(bundle_path)
-    bundle = read_json(bundle_path)
-    if not isinstance(bundle, dict):
-        raise ValueError(f"Expected object JSON at {bundle_path}")
-
-    raw_reports = bundle.get("reports")
-    if not isinstance(raw_reports, list) or not raw_reports:
-        logger.warning("No reports in dashboard bundle — skipping overlay refresh")
-        return 0
-
-    output_dir = Path(output_dir or Path("output"))
-    inferred = bundle_path.parent / "research"
-    resolved_committed = committed_dir
-    if resolved_committed is None and inferred.is_dir():
-        resolved_committed = inferred
-    documents = _load_research_documents(output_dir, bundle, committed_dir=resolved_committed)
-    if not documents:
-        logger.warning("No research documents available — skipping overlay refresh")
-        return 0
-
-    originals = [item for item in raw_reports if isinstance(item, dict)]
-    reports = [_company_report_from_dict(item) for item in originals]
-    updated = apply_research_overlay(reports, documents)
-    research_root = resolved_committed if resolved_committed is not None else inferred
-    stamped: list[dict[str, Any]] = []
-    for original, report in zip(originals, updated, strict=False):
-        payload = report.to_dict()
-        stamped.append(
-            stamp_p1_live_inputs(
-                original,
-                payload,
-                research_root=research_root if Path(research_root).is_dir() else None,
-            )
-        )
-    bundle["reports"] = stamped
-    # Ops freshness uses updated_at before run_at; overlay reconcile should not
-    # leave latest.json looking a week stale after ingest-improvement.
-    bundle["updated_at"] = datetime.now(UTC).isoformat()
-    write_json(bundle_path, bundle, compact=True)
     repo_root = _repo_root_from_dashboard_bundle(bundle_path)
-    if repo_root is not None:
-        maybe_refresh_strategy_book_regime_wait_shadow(repo_root=repo_root)
-        maybe_refresh_strategy_book_slot_ranking_bench(repo_root=repo_root)
-        maybe_refresh_strategy_book_pending_fill_memo_pass(repo_root=repo_root)
-    return len(documents)
+    try:
+        bundle = read_json(bundle_path)
+        if not isinstance(bundle, dict):
+            raise ValueError(f"Expected object JSON at {bundle_path}")
+
+        raw_reports = bundle.get("reports")
+        if not isinstance(raw_reports, list) or not raw_reports:
+            logger.warning("No reports in dashboard bundle — skipping overlay refresh")
+            return 0
+
+        output_dir = Path(output_dir or Path("output"))
+        inferred = bundle_path.parent / "research"
+        resolved_committed = committed_dir
+        if resolved_committed is None and inferred.is_dir():
+            resolved_committed = inferred
+        documents = _load_research_documents(output_dir, bundle, committed_dir=resolved_committed)
+        if not documents:
+            logger.warning("No research documents available — skipping overlay refresh")
+            return 0
+
+        originals = [item for item in raw_reports if isinstance(item, dict)]
+        reports = [_company_report_from_dict(item) for item in originals]
+        updated = apply_research_overlay(reports, documents)
+        research_root = resolved_committed if resolved_committed is not None else inferred
+        stamped: list[dict[str, Any]] = []
+        for original, report in zip(originals, updated, strict=False):
+            payload = report.to_dict()
+            stamped.append(
+                stamp_p1_live_inputs(
+                    original,
+                    payload,
+                    research_root=research_root if Path(research_root).is_dir() else None,
+                )
+            )
+        bundle["reports"] = stamped
+        # Ops freshness uses updated_at before run_at; overlay reconcile should not
+        # leave latest.json looking a week stale after ingest-improvement.
+        bundle["updated_at"] = datetime.now(UTC).isoformat()
+        write_json(bundle_path, bundle, compact=True)
+        return len(documents)
+    finally:
+        if repo_root is not None:
+            _maybe_refresh_strategy_book_instruments(repo_root)
 
 
 def refresh_paper_auto_reports(

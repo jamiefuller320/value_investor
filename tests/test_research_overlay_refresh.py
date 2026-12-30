@@ -1520,6 +1520,71 @@ def test_maybe_refresh_strategy_book_slot_ranking_bench_skips_when_fresh(
     mock_refresh.assert_not_called()  # type: ignore[attr-defined]
 
 
+@patch("value_investor.strategy_book_slot_ranking_bench.refresh_store")
+def test_maybe_refresh_strategy_book_slot_ranking_bench_when_stale(
+    mock_refresh: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261230-01 / f9f4e6d1d9416aa7: backfill stale slot-ranking bench store."""
+    from value_investor.research.overlay_refresh import (
+        maybe_refresh_strategy_book_slot_ranking_bench,
+    )
+    from value_investor.strategy_book_signals import repo_paths
+
+    paths = repo_paths(tmp_path)
+    paths.data.mkdir(parents=True, exist_ok=True)
+    paths.registration.write_text("{}", encoding="utf-8")
+    slot = datetime(2026, 12, 29, 21, 30, tzinfo=UTC)
+    stale_morning = datetime(2026, 12, 29, 8, 31, 45, tzinfo=UTC)
+    write_json(
+        paths.data / "strategy_book_slot_ranking_bench.json",
+        {
+            "generated_at": stale_morning.isoformat(),
+            "kept_entries": 10,
+            "primary_entries": 12,
+            "bench_promotion": {},
+        },
+        compact=True,
+    )
+    mock_refresh.return_value = {  # type: ignore[attr-defined]
+        "ok": True,
+        "wrote": True,
+        "kept_entries": 10,
+        "primary_entries": 12,
+    }
+    now = datetime(2026, 12, 30, 2, 0, tzinfo=UTC)
+    out = maybe_refresh_strategy_book_slot_ranking_bench(repo_root=tmp_path, now=now)
+    assert out["refreshed"] is True
+    mock_refresh.assert_called_once()  # type: ignore[attr-defined]
+    assert mock_refresh.call_args.kwargs["apply"] is True  # type: ignore[attr-defined]
+    stamped = mock_refresh.call_args.kwargs["generated_at"]  # type: ignore[attr-defined]
+    assert stamped >= slot
+
+
+@patch(
+    "value_investor.research.overlay_refresh.maybe_refresh_strategy_book_slot_ranking_bench",
+    return_value={"refreshed": True},
+)
+def test_refresh_dashboard_bundle_refreshes_slot_ranking_bench_without_documents(
+    mock_bench: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261230-01: gap-closure entry must backfill bench even when overlay docs are absent."""
+    from value_investor.research.overlay_refresh import refresh_dashboard_bundle
+
+    data_dir = tmp_path / "docs" / "data"
+    data_dir.mkdir(parents=True)
+    (data_dir / "strategy_book_registration.json").write_text("{}", encoding="utf-8")
+    bundle_path = data_dir / "latest.json"
+    write_json(
+        bundle_path,
+        {"reports": [{"ticker": "AAA.L", "signal": "buy"}]},
+        compact=True,
+    )
+    assert refresh_dashboard_bundle(bundle_path, output_dir=tmp_path / "output") == 0
+    mock_bench.assert_called_once()  # type: ignore[attr-defined]
+
+
 @patch("value_investor.strategy_book_memo_job.run_pending_fill_memo_pass")
 def test_maybe_refresh_strategy_book_pending_fill_memo_pass_when_missing(
     mock_run: object,
