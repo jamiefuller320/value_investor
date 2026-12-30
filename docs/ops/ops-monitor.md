@@ -130,10 +130,18 @@ lane change and readiness gate (see N152 / P1 pin rules).
   | **T3** | Hub only — strategy / live-capital / gate / LLM markers; `strategy-book-forward`,
     sealed-book paths. |
 
+- **Meta lane (PR7)** — `check_meta_workflow_failures` scans **`serial-workflow-coalesce-dispatch.yml`**
+  (coalesce `JSONDecodeError`), **`engineering-agent.yml`** (stale `task_id` / empty queue when work is
+  already `pr_open`), and **`import-ingest-crons.yml`** (HTTP **401** flakes). **Excludes** PAT/token
+  rollups resolved **#1804**. One **warn** finding per signature per **local day**; registry
+  `docs/data/meta_workflow_health.json`. **`apply_auto_fixes`** runs **`apply_meta_workflow_ladder`**
+  (T2 via fix-authority dedupe, narrow `allowed_paths`). **Engineering agent** skips dispatch exit 0 when
+  the requested task is closed / `pr_open` or a matching `cursor/<task_id>-*` PR is open (29 Dec group E).
+
   Every automated step appends to `self_heal_log.json` (`source=workflow_fix_authority`) and
-  `workflow_run_health.json` → `ladder_actions`.   After T1 dispatches in **`run_ops_monitor`** (apply pass), **post-heal verify**
+  `workflow_run_health.json` → `ladder_actions`. After T1 dispatches in **`run_ops_monitor`** (apply pass), **post-heal verify**
   runs committed pair + `committed_data` invariants; failures unmark `fixed:true` on dispatch
-  findings. Store is in ops-monitor `GHA_COMMIT_OPTIONAL`.
+  findings. Store is in ops-monitor `GHA_COMMIT_OPTIONAL` (includes `meta_workflow_health.json`).
 
 - **CI pytest shard durations** — PR CI balances pytest shards using
   `tests/ci_pytest_durations.json`. Nightly full checkout on main runs

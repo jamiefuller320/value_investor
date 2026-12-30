@@ -62,7 +62,9 @@ jobs:
           import json
           import os
           from pathlib import Path
-          data = json.loads(Path("/tmp/coalesce_dispatch.json").read_text())
+          text = Path("/tmp/coalesce_dispatch.json").read_text()
+          decoder = json.JSONDecoder()
+          data, _end = decoder.raw_decode(text.lstrip())
           out = Path(os.environ["GITHUB_OUTPUT"])
           out.write_text(
               f"action={data.get('action', '')}\n"

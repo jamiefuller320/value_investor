@@ -410,6 +410,7 @@ def _draft_t2_engineering_task(
     tasks_path: Path,
     log_path: Path,
     now: datetime,
+    allowed_paths_override: list[str] | None = None,
 ) -> str | None:
     from value_investor.data_self_heal import BLOCKED_PATHS, allocate_task_id, workflow_lane
     from value_investor.engineering_tasks import (
@@ -428,10 +429,14 @@ def _draft_t2_engineering_task(
     )
     if lane == "data":
         area = "ingest"
-    allowed = build_t2_allowed_paths(
-        workflow_file=workflow_file,
-        log_text=log_text,
-        rca_class=rca_class,
+    allowed = (
+        list(allowed_paths_override)
+        if allowed_paths_override
+        else build_t2_allowed_paths(
+            workflow_file=workflow_file,
+            log_text=log_text,
+            rca_class=rca_class,
+        )
     )
     task = EngineeringTask(
         id=task_id,
@@ -568,6 +573,7 @@ def _apply_t2(
     data_dir: Path,
     heal_log: dict[str, Any],
     now: datetime,
+    allowed_paths_override: list[str] | None = None,
 ) -> tuple[str, dict[str, Any]]:
     sig_key = str(signature.get("signature") or "")
     open_task = find_open_heal_task(
@@ -655,6 +661,7 @@ def _apply_t2(
         tasks_path=tasks_path,
         log_path=log_path,
         now=now,
+        allowed_paths_override=allowed_paths_override,
     )
     if not task_id:
         return "skipped", {"reason": "T2 draft declined"}
@@ -712,6 +719,38 @@ def _apply_t3(
     _append_self_heal_row(log_path, row, now=now)
     _record_health_ladder_action(data_dir, workflow_file, row, now=now)
     return "hub", {"reason": reason}
+
+
+def apply_t2_workflow_heal(
+    *,
+    workflow_file: str,
+    signature: dict[str, str],
+    log_text: str,
+    rca_class: str,
+    run_id: Any,
+    run_url: str | None,
+    tasks_path: Path,
+    log_path: Path,
+    data_dir: Path,
+    heal_log: dict[str, Any],
+    now: datetime,
+    allowed_paths_override: list[str] | None = None,
+) -> tuple[str, dict[str, Any]]:
+    """Public T2 entry for meta lane and other supervised heal callers."""
+    return _apply_t2(
+        workflow_file=workflow_file,
+        signature=signature,
+        log_text=log_text,
+        rca_class=rca_class,
+        run_id=run_id,
+        run_url=run_url,
+        tasks_path=tasks_path,
+        log_path=log_path,
+        data_dir=data_dir,
+        heal_log=heal_log,
+        now=now,
+        allowed_paths_override=allowed_paths_override,
+    )
 
 
 def verify_post_heal_committed_artifacts(repo_root: Path | None = None) -> dict[str, Any]:
@@ -975,6 +1014,7 @@ __all__ = [
     "T1_DISPATCH_ACTIONS",
     "HEAL_TASK_SOURCES",
     "CI_FIX_WORKFLOW_FILES",
+    "apply_t2_workflow_heal",
     "apply_workflow_fix_authority_ladder",
     "build_t2_allowed_paths",
     "choose_initial_tier",

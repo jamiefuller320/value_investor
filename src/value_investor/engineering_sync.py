@@ -182,6 +182,100 @@ def resolve_dispatch_task_id(
     return tasks[0].id if tasks else None
 
 
+def safe_open_pull_requests_for_agent() -> list[dict[str, Any]] | None:
+    """Best-effort open PR list for eng-agent resolve; None on API failure."""
+    try:
+        from value_investor.ops_monitor import list_open_pull_requests
+
+        return list_open_pull_requests()
+    except Exception as exc:
+        logger.warning(
+            "engineering-agent resolve: list_open_pull_requests failed: %s",
+            exc,
+        )
+        return None
+
+
+def should_skip_supervised_agent_dispatch(*, skip: bool, pr_only: bool) -> bool:
+    """True when the workflow should skip the supervised agent job (not pr_only PR step)."""
+    return bool(skip and not pr_only)
+
+
+def open_engineering_pr_for_task(
+    task_id: str,
+    open_prs: list[dict[str, Any]] | None,
+) -> bool:
+    """True when an open GitHub PR exists for ``cursor/<task_id>-*``."""
+    prefix = f"cursor/{task_id.strip()}-"
+    for row in open_prs or []:
+        branch = str(row.get("headRefName") or row.get("head_branch") or "")
+        if branch.startswith(prefix):
+            return True
+    return False
+
+
+@dataclass(frozen=True)
+class EngineeringAgentDispatchResolution:
+    task_id: str | None
+    skip: bool
+    reason: str
+
+
+def resolve_engineering_agent_dispatch(
+    task_id_input: str | None,
+    *,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+    open_prs: list[dict[str, Any]] | None = None,
+) -> EngineeringAgentDispatchResolution:
+    """Resolve eng-agent task_id; exit-0 skip when work is already pr_open / closed with live PR."""
+    from value_investor.engineering_tasks import TERMINAL_TASK_STATUSES, load_engineering_tasks
+
+    wanted = str(task_id_input or "").strip()
+    if not wanted:
+        tid = resolve_dispatch_task_id(None, tasks_path=tasks_path)
+        return EngineeringAgentDispatchResolution(tid, False, "")
+
+    payload = load_engineering_tasks(tasks_path)
+    row = next(
+        (r for r in (payload.get("tasks") or []) if str(r.get("id") or "") == wanted),
+        None,
+    )
+    if row and str(row.get("status") or "open") == "open":
+        return EngineeringAgentDispatchResolution(wanted, False, "")
+
+    if row and str(row.get("status") or "") == "pr_open":
+        return EngineeringAgentDispatchResolution(
+            None,
+            True,
+            f"task {wanted} pr_open — skip agent dispatch",
+        )
+    if open_prs is not None and open_engineering_pr_for_task(wanted, open_prs):
+        return EngineeringAgentDispatchResolution(
+            None,
+            True,
+            f"task {wanted} not open; matching engineering PR still open",
+        )
+    if row and str(row.get("status") or "") in TERMINAL_TASK_STATUSES:
+        return EngineeringAgentDispatchResolution(
+            None,
+            True,
+            f"task {wanted} closed — skip agent dispatch",
+        )
+
+    fallback = resolve_dispatch_task_id(None, tasks_path=tasks_path)
+    if fallback:
+        return EngineeringAgentDispatchResolution(
+            fallback,
+            False,
+            f"stale task_id {wanted}; using {fallback}",
+        )
+    return EngineeringAgentDispatchResolution(
+        None,
+        False,
+        "no open engineering tasks in queue",
+    )
+
+
 def task_id_still_open(
     task_id: str | None,
     *,
