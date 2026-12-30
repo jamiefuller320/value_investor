@@ -1164,9 +1164,20 @@ healed by rememo or another ingest.
 Over the last 7 days it counts failed **scheduled** workflow runs whose failing
 step is a commit or push (Library Ladder, strategy-book forward, epoch-0
 weekday marks, library ingest, the ingest loop, hunter-fix). A sync, skip, or
-“check committed” step does not count. The summary includes that count and
+“check committed” step does not count.
+
+A failure is **not counted** (and does not keep **Automation scheduling needs
+attention** open on push race) once the **same workflow** has a **later
+successful** Actions run—typical when a retry or the next scheduled slot
+landed its commit after a one-off push race. Those **recovered** runs are listed
+separately in the summary (`N older push-step failure(s) … recovered after a
+later success, not counted`) so they stay visible without blocking the rollup.
+**Scheduled push race retries exhausted** still inspects only **unrecovered**
+push-step failures.
+
+The summary’s primary count is **unrecovered** failures only. It also includes
 main commits per UTC day (GitHub search `total_count`; a day that cannot be
-read is `?`). The finding is omitted when the count is zero.
+read is `?`). The finding is omitted when the unrecovered count is zero.
 
 The push scripts rebase the commit that already exists instead of rebuilding
 it, and the per-name ingest loops commit in batches
@@ -1271,7 +1282,7 @@ Assignment runs at the end of `collect_ops_findings` (`finalize_ops_findings` in
 | Roll-up | Stable title | Notes |
 |---------|----------------|-------|
 | Per-market close crumbs | **Strategy book closes short of session** / **Strategy book closes stale** | One row listing affected markets (emitters still walk markets in `strategy_book_forward.py`). |
-| Factory scheduling | **Automation scheduling needs attention** | Rolls up unfixed **Workflow overdue:** rows, **Scheduled run lost to push race**, ingest 7d lost/issue counts from `complete_names.json`, and **cron-job.org quota** / legacy **cron-job.org import jobId map incomplete**. Severity is **`fail`** when a P1 factory path is affected (ingest loop, forward closes, catalogue refresh, push race, or pending cron keys). Constituent scheduling rows are suppressed from daily SMTP while the banner is open. |
+| Factory scheduling | **Automation scheduling needs attention** | Rolls up unfixed **Workflow overdue:** rows, **Scheduled run lost to push race** (unrecovered push-step failures only; same-workflow successes since clear the count), ingest 7d lost/issue counts from `complete_names.json`, and **cron-job.org quota** / legacy **cron-job.org import jobId map incomplete**. Severity is **`fail`** when a P1 factory path is affected (ingest loop, forward closes, catalogue refresh, push race, or pending cron keys). Constituent scheduling rows are suppressed from daily SMTP while the banner is open. |
 | Observe replay | `observe_only: true` on the finding | Registered replay/scoreboard titles (e.g. **Longer holds beat live exit buffer in replay**) and `(observe)` / `observe-only` prose. Daily email uses a separate **Observe / learning (no action)** section; Dashboard v2 Inputs classifies these as **observe (no action)**. |
 
 Overnight auto-review thresholds and the daily hub status strip count **`ops_warning`**

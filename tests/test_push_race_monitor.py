@@ -148,8 +148,10 @@ def test_a_failed_commit_step_is_a_warn_and_other_failures_are_not(monkeypatch):
 
     def fake_get(path: str, *, token: str | None = None):
         assert token == "token"
-        if "/actions/runs?" in path:
+        if "/actions/runs?" in path and "status=failure" in path:
             return {"workflow_runs": runs}
+        if "/actions/workflows/" in path and "status=success" in path:
+            return {"workflow_runs": []}
         if "/jobs" in path:
             run_id = int(path.split("/runs/")[1].split("/")[0])
             return jobs[run_id]
@@ -166,12 +168,147 @@ def test_a_failed_commit_step_is_a_warn_and_other_failures_are_not(monkeypatch):
     assert row.category == "workflows"
     assert row.auto_fixable is False
     assert "1 scheduled run" in row.summary
+    assert "Unrecovered examples" in row.summary
     assert "Library Ladder #11" in row.summary
     assert "Main commits per UTC day" in row.summary
     assert " 40" in row.summary
     assert "Old ladder" not in row.summary
     assert "#12" not in row.summary
     assert "#13" not in row.summary
+
+
+def test_ci_data_invariants_dec28_push_failure_recovered_after_later_success(monkeypatch):
+    """Run 52336674630: scheduled push-step failure, success since → not counted (Dec 2026)."""
+    failure_at = datetime(2026, 12, 28, 16, 26, 46, tzinfo=UTC)
+    success_at = datetime(2026, 12, 30, 14, 10, 45, tzinfo=UTC)
+    workflow_id = 991002
+    runs = [
+        {
+            "id": 52336674630,
+            "workflow_id": workflow_id,
+            "path": ".github/workflows/ci-data-invariants.yml",
+            "name": "CI committed data invariants",
+            "display_title": "CI committed data invariants",
+            "event": "schedule",
+            "conclusion": "failure",
+            "created_at": _stamp(failure_at),
+        },
+    ]
+    jobs = {
+        52336674630: {
+            "jobs": [
+                {
+                    "id": 9001,
+                    "steps": [
+                        {"name": "Committed data invariant tests", "conclusion": "failure"},
+                    ],
+                }
+            ]
+        },
+    }
+    successes = {
+        workflow_id: [
+            {
+                "id": 52766998023,
+                "conclusion": "success",
+                "created_at": _stamp(success_at),
+            },
+        ],
+    }
+
+    def fake_get(path: str, *, token: str | None = None):
+        if "/actions/runs?" in path and "status=failure" in path:
+            return {"workflow_runs": runs}
+        if f"/actions/workflows/{workflow_id}/runs" in path and "status=success" in path:
+            return {"workflow_runs": successes[workflow_id]}
+        if "/jobs" in path:
+            run_id = int(path.split("/runs/")[1].split("/")[0])
+            return jobs[run_id]
+        raise AssertionError(path)
+
+    monkeypatch.setattr("value_investor.ops_monitor.github_api_get", fake_get)
+    assert check_scheduled_push_race(repo="acme/value", token="token") == []
+    assert check_scheduled_push_race_exhaustion(repo="acme/value", token="token") == []
+
+
+def test_push_race_summary_lists_recovered_separately_from_unrecovered(monkeypatch):
+    now = datetime.now(UTC)
+    fresh = _stamp(now)
+    workflow_open = 101
+    workflow_recovered = 202
+    runs = [
+        {
+            "id": 501,
+            "workflow_id": workflow_open,
+            "name": "Library Ladder",
+            "event": "schedule",
+            "conclusion": "failure",
+            "created_at": fresh,
+        },
+        {
+            "id": 52336674630,
+            "workflow_id": workflow_recovered,
+            "name": "CI committed data invariants",
+            "event": "schedule",
+            "conclusion": "failure",
+            "created_at": _stamp(now - timedelta(days=2)),
+        },
+    ]
+    jobs = {
+        501: {
+            "jobs": [
+                {
+                    "id": 5011,
+                    "steps": [
+                        {"name": "Commit library ladder artifacts", "conclusion": "failure"},
+                    ],
+                }
+            ]
+        },
+        52336674630: {
+            "jobs": [
+                {
+                    "id": 523366746301,
+                    "steps": [
+                        {"name": "Committed data invariant tests", "conclusion": "failure"},
+                    ],
+                }
+            ]
+        },
+    }
+
+    def fake_get(path: str, *, token: str | None = None):
+        if "/actions/runs?" in path and "status=failure" in path:
+            return {"workflow_runs": runs}
+        if f"/actions/workflows/{workflow_open}/runs" in path:
+            return {"workflow_runs": []}
+        if f"/actions/workflows/{workflow_recovered}/runs" in path:
+            return {
+                "workflow_runs": [
+                    {
+                        "id": 999,
+                        "conclusion": "success",
+                        "created_at": fresh,
+                    }
+                ]
+            }
+        if "/jobs" in path:
+            run_id = int(path.split("/runs/")[1].split("/")[0])
+            return jobs[run_id]
+        if path.startswith("/search/commits"):
+            return {"total_count": 5}
+        raise AssertionError(path)
+
+    monkeypatch.setattr("value_investor.ops_monitor.github_api_get", fake_get)
+    findings = check_scheduled_push_race(repo="acme/value", token="token")
+    assert len(findings) == 1
+    summary = findings[0].summary
+    assert "1 scheduled run" in summary
+    assert "1 older push-step failure" in summary
+    assert "recovered after a later success" in summary
+    assert "52336674630" in summary
+    assert "Unrecovered examples" in summary
+    assert "Library Ladder #501" in summary
 
 
 def test_zero_lost_runs_emit_nothing(monkeypatch):
@@ -258,8 +395,10 @@ def test_exhaustion_finding_when_job_log_shows_retry_cap(monkeypatch):
     }
 
     def fake_get(path: str, *, token: str | None = None):
-        if "/actions/runs?" in path:
+        if "/actions/runs?" in path and "status=failure" in path:
             return {"workflow_runs": runs}
+        if "/actions/workflows/" in path and "status=success" in path:
+            return {"workflow_runs": []}
         if "/jobs?" in path:
             run_id = int(path.split("/runs/")[1].split("/")[0])
             return jobs[run_id]
@@ -288,7 +427,7 @@ def test_exhaustion_finding_omitted_without_retry_cap_line(monkeypatch):
     now = _stamp(datetime.now(UTC))
 
     def fake_get(path: str, *, token: str | None = None):
-        if "/actions/runs?" in path:
+        if "/actions/runs?" in path and "status=failure" in path:
             return {
                 "workflow_runs": [
                     {
@@ -300,6 +439,8 @@ def test_exhaustion_finding_omitted_without_retry_cap_line(monkeypatch):
                     }
                 ]
             }
+        if "/actions/workflows/" in path and "status=success" in path:
+            return {"workflow_runs": []}
         if "/jobs?" in path:
             return {
                 "jobs": [
