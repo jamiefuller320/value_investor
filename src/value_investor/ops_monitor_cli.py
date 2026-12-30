@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from value_investor.ops_finding_lanes import github_actions_job_should_fail
+from value_investor.ops_finding_lanes import ops_monitor_github_actions_exit_code
 from value_investor.ops_monitor import (
     DEFAULT_MONITOR_LOG_PATH,
     DEFAULT_STATUS_PATH,
@@ -139,14 +139,15 @@ def _report_from_status(payload: dict) -> OpsMonitorReport:
 
 
 def _resolve_run_exit_code(report: OpsMonitorReport, args: argparse.Namespace) -> int:
-    if not github_actions_job_should_fail(report.findings):
+    exit_rc = ops_monitor_github_actions_exit_code(report.findings)
+    if exit_rc == 0:
         return 0
     if args.allow_workflow_stale_exit_zero and workflow_stale_only_failures(report.findings):
         return 0
     if report.email_deferred:
         # Pending today's slots — do not fail the Actions job; catch-up will re-check.
         return 0
-    return 1
+    return exit_rc
 
 
 def _cmd_run(args: argparse.Namespace) -> int:

@@ -106,9 +106,18 @@ lane change and readiness gate (see N152 / P1 pin rules).
   classified `findings_exit` and excluded from tier-0 unresolved counts (intentional
   exit on unfixed findings, not a monitor crash).
 
-  Ops email puts highlighted tier-0 rows above the fold. Recovery runs in flight mark the
-  main-fail finding `fixed=true` for the needs-investigation list but highlights still
-  fire when unfixed. `auto_fixable=false`.
+  Ops email puts tier-0 **registry** rows above the fold (**PR8**): **Still open** vs
+  **Fixed during this pass** (recovery run / ladder action). Recovery runs in flight mark the
+  main-fail finding `fixed=true` for the needs-investigation list; the highlight block still
+  lists them under fixed-in-pass until the registry clears. `auto_fixable=false`.
+
+- **Owner surfacing (PR8)** — After each collect/apply pass, `refresh_workflow_run_health_hub`
+  writes `docs/data/workflow_run_health_hub.json` (open vs `fixed_in_pass` per tier-0 workflow).
+  Daily hub task **`gha:main-ci-red`** (`workflow_run_health_surfacing.build_workflow_run_health_hub_items`)
+  ranks above the generic GHA failure bundle. **D3:** `ftse-ops-monitor run` exits **0** when every
+  `ops_warning` **fail** / **critical** row is `fixed=true`; any unfixed fail still exits **1**
+  (`ops_monitor_github_actions_exit_code`), except existing deferrals (`email_deferred`,
+  `--allow-workflow-stale-exit-zero`).
 
 - **Fix-authority ladder (PR4)** — `apply_auto_fixes` runs
   `workflow_fix_authority.apply_workflow_fix_authority_ladder` on **Main workflow failed**

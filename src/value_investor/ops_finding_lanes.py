@@ -308,6 +308,13 @@ def github_actions_job_should_fail(findings: list[_LaneFinding | dict[str, Any]]
     return any(_open_ops_warning_fail(row) for row in findings)
 
 
+def ops_monitor_github_actions_exit_code(
+    findings: list[_LaneFinding | dict[str, Any]],
+) -> int:
+    """D3 (PR8): exit 0 when every ops_warning fail/critical was fixed during the pass."""
+    return 1 if github_actions_job_should_fail(findings) else 0
+
+
 def _merge_per_market_rows(
     findings: list[Any],
     *,
