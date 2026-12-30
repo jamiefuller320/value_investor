@@ -201,6 +201,44 @@ def test_ops_monitor_commit_keeps_queue_edits_when_main_unchanged(tmp_path: Path
     assert ids == ["eng-1", "eng-2"]
 
 
+def test_ops_monitor_commit_persists_workflow_run_health_hub_owned_only(tmp_path: Path):
+    """Hub must be OWNED-only; listing it in OPTIONAL skips the owned overlay entirely."""
+    remote, work = _seed_repo(tmp_path)
+    hub = {
+        "schema_version": 1,
+        "updated_at": "2026-12-30T08:49:57Z",
+        "open_count": 0,
+        "items": [],
+    }
+    _write_json(work / "docs" / "data" / "workflow_run_health_hub.json", hub)
+    _write_json(
+        work / "docs" / "data" / "ops_status.json", {"run_at": "hub-run", "overall": "fail"}
+    )
+    result = _run_script(work)
+    assert result.returncode == 0, result.stderr
+    latest = tmp_path / "hub-clone"
+    _git(tmp_path, "clone", str(remote), str(latest))
+    committed = _read_json(latest / "docs" / "data" / "workflow_run_health_hub.json")
+    assert committed["updated_at"] == "2026-12-30T08:49:57Z"
+
+
+def test_ops_monitor_workflow_health_stores_owned_not_optional() -> None:
+    text = SCRIPT.read_text(encoding="utf-8")
+    owned_line = next(
+        line for line in text.splitlines() if "GHA_COMMIT_OWNED" in line and ":-" in line
+    )
+    optional_line = next(
+        line for line in text.splitlines() if "GHA_COMMIT_OPTIONAL" in line and ":-" in line
+    )
+    for path in (
+        "docs/data/workflow_run_health_hub.json",
+        "docs/data/workflow_run_health.json",
+        "docs/data/meta_workflow_health.json",
+    ):
+        assert path in owned_line
+        assert path not in optional_line
+
+
 def test_ops_monitor_commit_adds_new_optional_store(tmp_path: Path):
     remote, work = _seed_repo(tmp_path)
     _write_json(work / "docs" / "data" / "ops_status.json", {"run_at": "fresh", "overall": "ok"})

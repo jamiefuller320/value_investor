@@ -119,16 +119,56 @@ def fetch_workflow_run_list(
     ]
 
 
-def _latest_success(runs: list[dict[str, Any]]) -> tuple[dict[str, Any] | None, datetime | None]:
+def _latest_success(
+    runs: list[dict[str, Any]],
+    *,
+    workflow_file: str = "",
+    repo: str | None = None,
+    token: str | None = None,
+    budget: _ApiBudget | None = None,
+    api_get: Callable[..., Any] | None = None,
+) -> tuple[dict[str, Any] | None, datetime | None]:
+    from value_investor.workflow_failure_classifier import (
+        OPS_MONITOR_WORKFLOW,
+        STOPPED_RUN_CONCLUSIONS_FOR_ALIVE,
+        run_counts_as_workflow_schedule_success,
+    )
+
+    failure_job_checks = 0
     for row in runs:
         if not _workflow_failure_actionable(row):
-            continue
-        if str(row.get("conclusion") or "") != "success":
             continue
         created = _parse_github_time(str(row.get("created_at") or ""))
         if created is None:
             continue
-        return row, created
+        conclusion = str(row.get("conclusion") or "")
+        jobs: list[dict[str, Any]] | None = None
+        if (
+            workflow_file == OPS_MONITOR_WORKFLOW
+            and conclusion in STOPPED_RUN_CONCLUSIONS_FOR_ALIVE
+            and budget is not None
+            and api_get is not None
+            and repo
+            and token
+        ):
+            if failure_job_checks >= OPS_MONITOR_FAILURE_JOB_CHECKS:
+                continue
+            failure_job_checks += 1
+            run_id = row.get("id")
+            if run_id is None:
+                continue
+            try:
+                jobs = fetch_run_jobs(
+                    run_id,
+                    repo=repo,
+                    token=token,
+                    budget=budget,
+                    api_get=api_get,
+                )
+            except RuntimeError:
+                continue
+        if run_counts_as_workflow_schedule_success(workflow_file, row, run_jobs=jobs):
+            return row, created
     return None, None
 
 
@@ -279,7 +319,14 @@ def build_tier0_registry(
             }
             continue
 
-        last_success, last_success_at = _latest_success(runs)
+        last_success, last_success_at = _latest_success(
+            runs,
+            workflow_file=workflow_file,
+            repo=repo,
+            token=token,
+            budget=budget,
+            api_get=api_get,
+        )
         failures_24h = _failures_within(runs, now=now, within_hours=FAILURE_STREAK_HOURS)
         failures_6h = _failures_within(runs, now=now, within_hours=FAILURE_BURST_HOURS)
         failures_24h = _exclude_ops_monitor_findings_exit_failures(

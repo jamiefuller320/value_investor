@@ -130,7 +130,9 @@ def test_ops_monitor_findings_exit_excluded_from_unresolved(tmp_path: Path):
         api_get=fake_api,
         job_log_text=lambda *_a, **_k: "",
     )
-    assert store["workflows"]["ops-monitor.yml"]["unresolved_failures"] == 0
+    ops_row = store["workflows"]["ops-monitor.yml"]
+    assert ops_row["unresolved_failures"] == 0
+    assert ops_row["last_success_run_id"] == 52557899131
     assert raw["ops-monitor.yml"] == []
 
 

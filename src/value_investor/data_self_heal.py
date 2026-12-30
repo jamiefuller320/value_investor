@@ -1945,7 +1945,7 @@ def pending_dispatch_entries(log: dict[str, Any]) -> list[dict[str, Any]]:
     for row in _entries(log):
         if str(row.get("action") or "") != "dispatch":
             continue
-        if str(row.get("status") or "") != "dispatched":
+        if str(row.get("status") or "") not in {"dispatched", "root_cause"}:
             continue
         if row.get("agent_dispatched") is True:
             continue
@@ -2003,6 +2003,11 @@ def prepare_dispatch(
                 persisted = False
                 reason = f"could not confirm {task_id} on origin/main"
             elif task_id not in remote_ids:
+                if task_id in local_ids:
+                    row["reason"] = (
+                        f"engineering task {task_id} awaiting origin/main commit; retry next sweep"
+                    )
+                    continue
                 persisted = False
                 reason = f"engineering task {task_id} is not on origin/main"
             else:

@@ -104,7 +104,10 @@ lane change and readiness gate (see N152 / P1 pin rules).
   **Ops-monitor self-lock:** failed runs where the `monitor` job's **Run ops monitor**
   step succeeded and only **Fail job if ops monitor exited non-zero** failed are
   classified `findings_exit` and excluded from tier-0 unresolved counts (intentional
-  exit on unfixed findings, not a monitor crash).
+  exit on unfixed findings, not a monitor crash). The same runs count as the workflow's
+  last fresh anchor for **Workflow overdue: FTSE Ops Monitor** and for
+  `workflow_run_health.json` `last_success_at` (schedule ran and committed findings;
+  only missed slots and real monitor crashes stay overdue).
 
   Ops email puts tier-0 **registry** rows above the fold (**PR8**): **Still open** vs
   **Fixed during this pass** (recovery run / ladder action). Recovery runs in flight mark the
@@ -113,6 +116,14 @@ lane change and readiness gate (see N152 / P1 pin rules).
 
 - **Owner surfacing (PR8)** — After each collect/apply pass, `refresh_workflow_run_health_hub`
   writes `docs/data/workflow_run_health_hub.json` (open vs `fixed_in_pass` per tier-0 workflow).
+  **`workflow_run_health.json`**, **`workflow_run_health_hub.json`**, and
+  **`meta_workflow_health.json`** are **`GHA_COMMIT_OWNED`** only. Do not also list them under
+  **`GHA_COMMIT_OPTIONAL`**: `gha_commit_artifacts.sh` drops optional paths from the owned
+  snapshot (`if path in optional: continue`), so a dual-listed path never uses the owned overlay.
+  Optional paths overlay only when `origin/main`'s blob at checkout equals the blob now (file
+  unchanged on main since `START_SHA`); otherwise the optional restore is skipped so ingest /
+  engineering-queue commits are not clobbered. New optional files can still land when both blobs
+  are absent (see `test_ops_monitor_commit_adds_new_optional_store`).
   Daily hub task **`gha:main-ci-red`** (`workflow_run_health_surfacing.build_workflow_run_health_hub_items`)
   ranks above the generic GHA failure bundle. **D3:** `ftse-ops-monitor run` exits **0** when every
   `ops_warning` **fail** / **critical** row is `fixed=true`; any unfixed fail still exits **1**
@@ -150,7 +161,8 @@ lane change and readiness gate (see N152 / P1 pin rules).
   Every automated step appends to `self_heal_log.json` (`source=workflow_fix_authority`) and
   `workflow_run_health.json` → `ladder_actions`. After T1 dispatches in **`run_ops_monitor`** (apply pass), **post-heal verify**
   runs committed pair + `committed_data` invariants; failures unmark `fixed:true` on dispatch
-  findings. Store is in ops-monitor `GHA_COMMIT_OPTIONAL` (includes `meta_workflow_health.json`).
+  findings. Registry stores are **`GHA_COMMIT_OWNED`** (`meta_workflow_health.json`,
+  `workflow_run_health.json`, `workflow_run_health_hub.json`).
 
 - **CI pytest shard durations** — PR CI balances pytest shards using
   `tests/ci_pytest_durations.json`. Nightly full checkout on main runs

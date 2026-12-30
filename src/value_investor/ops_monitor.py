@@ -501,6 +501,114 @@ def latest_workflow_run(
     return rows[0] if rows else None
 
 
+OPS_MONITOR_FRESHNESS_RUN_CHECKS = 8
+
+
+def latest_workflow_freshness_anchor(
+    workflow_file: str,
+    *,
+    repo: str | None = None,
+    token: str | None = None,
+    per_page: int = 15,
+) -> tuple[dict[str, Any] | None, datetime | None]:
+    """Newest main run that counts for schedule freshness (success or ops findings gate)."""
+    from value_investor.workflow_failure_classifier import (
+        OPS_MONITOR_WORKFLOW,
+        STOPPED_RUN_CONCLUSIONS_FOR_ALIVE,
+        run_counts_as_workflow_schedule_success,
+    )
+    from value_investor.workflow_run_health import _ApiBudget, fetch_run_jobs
+
+    repo = repo or _github_repo()
+    token = token or _github_token()
+    if not repo or not token:
+        return None, None
+    owner, name = repo.split("/", 1)
+    payload = github_api_get(
+        f"/repos/{owner}/{name}/actions/workflows/{workflow_file}/runs"
+        f"?per_page={per_page}&branch=main&status=completed",
+        token=token,
+    )
+    runs = list((payload or {}).get("workflow_runs") or [])
+    failure_job_checks = 0
+    budget = _ApiBudget(limit=OPS_MONITOR_FRESHNESS_RUN_CHECKS)
+    for row in runs:
+        if not workflow_failure_actionable(row):
+            continue
+        conclusion = str(row.get("conclusion") or "")
+        run_at = _parse_github_time(str(row.get("created_at") or ""))
+        if run_at is None:
+            continue
+        jobs: list[dict[str, Any]] | None = None
+        if (
+            workflow_file == OPS_MONITOR_WORKFLOW
+            and conclusion in STOPPED_RUN_CONCLUSIONS_FOR_ALIVE
+        ):
+            if failure_job_checks >= OPS_MONITOR_FRESHNESS_RUN_CHECKS:
+                continue
+            failure_job_checks += 1
+            run_id = row.get("id")
+            if run_id is None:
+                continue
+            try:
+                jobs = fetch_run_jobs(
+                    run_id,
+                    repo=repo,
+                    token=token,
+                    budget=budget,
+                    api_get=github_api_get,
+                )
+            except (OSError, RuntimeError, urllib.error.HTTPError):
+                continue
+        if run_counts_as_workflow_schedule_success(workflow_file, row, run_jobs=jobs):
+            return row, run_at
+    return None, None
+
+
+def _exclude_ops_monitor_findings_exit_from_failures(
+    workflow_file: str,
+    failures: list[dict[str, Any]],
+    *,
+    repo: str,
+    token: str,
+) -> list[dict[str, Any]]:
+    from value_investor.workflow_failure_classifier import (
+        OPS_MONITOR_WORKFLOW,
+        is_ops_monitor_findings_exit_run,
+    )
+    from value_investor.workflow_run_health import _ApiBudget, fetch_run_jobs
+
+    if workflow_file != OPS_MONITOR_WORKFLOW or not failures:
+        return failures
+    kept: list[dict[str, Any]] = []
+    checked = 0
+    budget = _ApiBudget(limit=OPS_MONITOR_FRESHNESS_RUN_CHECKS)
+    for row in failures:
+        if checked >= OPS_MONITOR_FRESHNESS_RUN_CHECKS:
+            kept.append(row)
+            continue
+        checked += 1
+        run_id = row.get("id")
+        if run_id is None:
+            kept.append(row)
+            continue
+        try:
+            jobs = fetch_run_jobs(
+                run_id,
+                repo=repo,
+                token=token,
+                budget=budget,
+                api_get=github_api_get,
+            )
+        except (OSError, RuntimeError, urllib.error.HTTPError):
+            kept.append(row)
+            continue
+        if is_ops_monitor_findings_exit_run(jobs):
+            continue
+        kept.append(row)
+    return kept
+
+
 def active_workflow_runs(
     workflow_file: str,
     *,
@@ -1508,8 +1616,22 @@ def check_workflow_freshness(
         expected_today = weekday in set(spec.get("weekdays") or set())
         max_age_hours = _workflow_max_age_hours(spec, queue_status=queue_status)
         max_age = timedelta(hours=max_age_hours)
-        last_success = latest_workflow_run(workflow, repo=repo, token=token, status="success")
-        last_run_at = _parse_github_time(str((last_success or {}).get("created_at") or ""))
+        if workflow == "ops-monitor.yml":
+            try:
+                last_success, last_run_at = latest_workflow_freshness_anchor(
+                    workflow, repo=repo, token=token
+                )
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as exc:
+                logger.warning("ops-monitor freshness anchor failed: %s", exc)
+                last_success, last_run_at = None, None
+            if last_run_at is None:
+                last_success = latest_workflow_run(
+                    workflow, repo=repo, token=token, status="success"
+                )
+                last_run_at = _parse_github_time(str((last_success or {}).get("created_at") or ""))
+        else:
+            last_success = latest_workflow_run(workflow, repo=repo, token=token, status="success")
+            last_run_at = _parse_github_time(str((last_success or {}).get("created_at") or ""))
         age = (now - last_run_at) if last_run_at else None
         past_ready = _workflow_past_email_ready(key, now)
         # Age alone is not overdue until the day's first expected fire window.
@@ -1521,6 +1643,10 @@ def check_workflow_freshness(
             within_hours=12,
             conclusions=STOPPED_RUN_CONCLUSIONS,
         )
+        if workflow == "ops-monitor.yml" and repo and token:
+            failures = _exclude_ops_monitor_findings_exit_from_failures(
+                workflow, failures, repo=repo, token=token
+            )
         unresolved = filter_unresolved_workflow_failures(failures, last_run_at)
 
         row = {
