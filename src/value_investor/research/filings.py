@@ -15069,15 +15069,6 @@ def supplement_company_metrics_cashflow(
         supplement_company_metrics_cashflow as _ingest_supplement,
     )
 
-    filled = _ingest_supplement(
-        metrics,
-        financials=financials,
-        ticker=ticker,
-        output_dir=output_dir,
-        sources_dir=sources_dir,
-        allow_live_fetch=allow_live_fetch,
-    )
-
     resolved_ticker = ticker or getattr(metrics, "ticker", None)
     payload = _pick_financials_for_cashflow_backfill(
         metrics,
@@ -15085,6 +15076,16 @@ def supplement_company_metrics_cashflow(
         ticker=str(resolved_ticker) if resolved_ticker else None,
         output_dir=output_dir,
         sources_dir=sources_dir,
+    )
+    preferred_financials = payload if isinstance(payload, dict) else financials
+
+    filled = _ingest_supplement(
+        metrics,
+        financials=preferred_financials,
+        ticker=ticker,
+        output_dir=output_dir,
+        sources_dir=sources_dir,
+        allow_live_fetch=allow_live_fetch,
     )
     still_missing = [
         key for key in CASHFLOW_METRIC_KEYS if company_metrics_cashflow_field_missing(metrics, key)
