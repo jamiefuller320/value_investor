@@ -104,7 +104,10 @@ lane change and readiness gate (see N152 / P1 pin rules).
   **Ops-monitor self-lock:** failed runs where the `monitor` job's **Run ops monitor**
   step succeeded and only **Fail job if ops monitor exited non-zero** failed are
   classified `findings_exit` and excluded from tier-0 unresolved counts (intentional
-  exit on unfixed findings, not a monitor crash).
+  exit on unfixed findings, not a monitor crash). The same runs count as the workflow's
+  last fresh anchor for **Workflow overdue: FTSE Ops Monitor** and for
+  `workflow_run_health.json` `last_success_at` (schedule ran and committed findings;
+  only missed slots and real monitor crashes stay overdue).
 
   Ops email puts tier-0 **registry** rows above the fold (**PR8**): **Still open** vs
   **Fixed during this pass** (recovery run / ladder action). Recovery runs in flight mark the
@@ -113,6 +116,8 @@ lane change and readiness gate (see N152 / P1 pin rules).
 
 - **Owner surfacing (PR8)** — After each collect/apply pass, `refresh_workflow_run_health_hub`
   writes `docs/data/workflow_run_health_hub.json` (open vs `fixed_in_pass` per tier-0 workflow).
+  The ops-monitor commit step lists this file under **`GHA_COMMIT_OWNED`** (not optional overlay)
+  so every pass persists the hub snapshot even when other optional artifacts race main.
   Daily hub task **`gha:main-ci-red`** (`workflow_run_health_surfacing.build_workflow_run_health_hub_items`)
   ranks above the generic GHA failure bundle. **D3:** `ftse-ops-monitor run` exits **0** when every
   `ops_warning` **fail** / **critical** row is `fixed=true`; any unfixed fail still exits **1**

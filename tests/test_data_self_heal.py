@@ -800,6 +800,58 @@ def test_task_id_allocation_uses_log_ids(tmp_path: Path):
     assert task_id == "eng-20261218-02"
 
 
+def test_dispatch_ready_defers_when_task_local_but_not_on_main_yet(tmp_path: Path):
+    paths = _paths(tmp_path)
+    task_id = "eng-20261230-05"
+    paths["tasks"].write_text(
+        json.dumps(
+            {
+                "tasks": [
+                    {
+                        "id": task_id,
+                        "status": "open",
+                        "title": "Finding family",
+                        "summary": "x",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    paths["log"].write_text(
+        json.dumps(
+            {
+                "entries": [
+                    {
+                        "kind": "finding",
+                        "action": "dispatch",
+                        "status": "dispatched",
+                        "task_id": task_id,
+                        "model": "composer-2.5",
+                        "agent_dispatched": False,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    prepared = prepare_dispatch(
+        log_path=paths["log"],
+        tasks_path=paths["tasks"],
+        config_path=paths["config"],
+        now=NOW,
+        require_on_main=True,
+        origin_ids=set(),
+    )
+    assert prepared["commands"] == []
+    assert prepared["failed"] == []
+    assert prepared["ready"] == []
+    log = json.loads(paths["log"].read_text(encoding="utf-8"))
+    row = log["entries"][0]
+    assert row["status"] == "dispatched"
+    assert "awaiting origin/main commit" in row["reason"]
+
+
 def test_dispatch_ready_requires_persisted_task(tmp_path: Path):
     result = _handle(
         tmp_path,
@@ -810,6 +862,8 @@ def test_dispatch_ready_requires_persisted_task(tmp_path: Path):
     )
     assert result["action"] == "dispatch"
     paths = _paths(tmp_path)
+    task_payload = json.loads(paths["tasks"].read_text(encoding="utf-8"))
+    paths["tasks"].write_text(json.dumps({"tasks": []}), encoding="utf-8")
     missing = prepare_dispatch(
         log_path=paths["log"],
         tasks_path=paths["tasks"],
@@ -825,6 +879,8 @@ def test_dispatch_ready_requires_persisted_task(tmp_path: Path):
     assert row["status"] == "dispatch_failed"
     assert row["counts_as_failed_attempt"] is True
     assert log["summary"]["caps"]["dispatches_today"] == 0
+
+    paths["tasks"].write_text(json.dumps(task_payload), encoding="utf-8")
 
     retry = handle_findings(
         [

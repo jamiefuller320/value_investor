@@ -42,6 +42,11 @@ _FINDINGS_EXIT_LOG_RE = re.compile(
 )
 
 
+STOPPED_RUN_CONCLUSIONS_FOR_ALIVE = frozenset(
+    {"failure", "timed_out", "action_required", "startup_failure"}
+)
+
+
 def is_ops_monitor_findings_exit_run(jobs: list[dict[str, Any]]) -> bool:
     """True when ops-monitor failed only on the intentional findings gate (not a crash)."""
     for job in jobs:
@@ -170,8 +175,29 @@ def classify_workflow_failure(
     }
 
 
+def run_counts_as_workflow_schedule_success(
+    workflow_file: str,
+    run: dict[str, Any],
+    *,
+    run_jobs: list[dict[str, Any]] | None = None,
+) -> bool:
+    """True when a completed main run satisfies schedule freshness (not a missed slot)."""
+    conclusion = str(run.get("conclusion") or "")
+    if conclusion == "success":
+        return True
+    if (
+        workflow_file == OPS_MONITOR_WORKFLOW
+        and conclusion in STOPPED_RUN_CONCLUSIONS_FOR_ALIVE
+        and run_jobs
+        and is_ops_monitor_findings_exit_run(run_jobs)
+    ):
+        return True
+    return False
+
+
 __all__ = [
     "OPS_MONITOR_WORKFLOW",
+    "STOPPED_RUN_CONCLUSIONS_FOR_ALIVE",
     "RCA_DATA_STUCK",
     "RCA_FINDINGS_EXIT",
     "RCA_META_CONFIG",
@@ -182,4 +208,5 @@ __all__ = [
     "classify_workflow_failure",
     "failure_signature_key",
     "is_ops_monitor_findings_exit_run",
+    "run_counts_as_workflow_schedule_success",
 ]

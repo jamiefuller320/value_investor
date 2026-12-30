@@ -219,8 +219,54 @@ def test_check_workflow_freshness_engineering_queue_active_requires_hourly():
     assert any("Engineering Queue" in row.title for row in findings)
 
 
+def test_check_workflow_freshness_ops_monitor_findings_exit_not_overdue():
+    """Findings-gate exits count as a fresh ops-monitor run (no self-lock overdue)."""
+    anchor_at = weekday_noon_utc() - timedelta(hours=3)
+    anchor_run = {
+        "id": 52705668628,
+        "created_at": anchor_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "conclusion": "failure",
+        "event": "schedule",
+        "head_branch": "main",
+    }
+    idle_queue = {
+        "open_count": 0,
+        "pr_open_count": 0,
+        "in_flight_branch": None,
+        "in_flight_pr": None,
+    }
+
+    def fake_latest(workflow_file, **kwargs):
+        if workflow_file == "ops-monitor.yml" and kwargs.get("status") == "success":
+            return None
+        return {"id": 2, "created_at": weekday_noon_utc().strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+    with (
+        patch("value_investor.ops_monitor._github_token", return_value="test-token"),
+        patch(
+            "value_investor.ops_monitor.latest_workflow_freshness_anchor",
+            return_value=(anchor_run, anchor_at),
+        ),
+        patch("value_investor.ops_monitor.latest_workflow_run", side_effect=fake_latest),
+        patch("value_investor.ops_monitor.recent_workflow_failures", return_value=[]),
+        patch("value_investor.ops_monitor.recovery_bundle_in_flight", return_value=(False, [])),
+        patch(
+            "value_investor.ops_monitor._running_inside_ops_monitor_workflow",
+            return_value=False,
+        ),
+    ):
+        findings, checks = check_workflow_freshness(queue_status=idle_queue, now=weekday_noon_utc())
+
+    ops_overdue = [row for row in findings if row.title == "Workflow overdue: FTSE Ops Monitor"]
+    assert ops_overdue == []
+    ops_checks = [row for row in checks if row["workflow"] == "ops-monitor.yml"]
+    assert ops_checks and ops_checks[0]["stale"] is False
+    assert ops_checks[0]["last_success_run_id"] == 52705668628
+
+
 def test_check_workflow_freshness_suppresses_ops_monitor_self_when_running_in_actions():
     thirty_hours_ago = (weekday_noon_utc() - timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stale_at = datetime.fromisoformat(thirty_hours_ago.replace("Z", "+00:00"))
     idle_queue = {
         "open_count": 0,
         "pr_open_count": 0,
@@ -233,8 +279,17 @@ def test_check_workflow_freshness_suppresses_ops_monitor_self_when_running_in_ac
             return {"id": 1, "created_at": thirty_hours_ago}
         return {"id": 2, "created_at": weekday_noon_utc().strftime("%Y-%m-%dT%H:%M:%SZ")}
 
+    def fake_anchor(workflow_file, **kwargs):
+        if workflow_file == "ops-monitor.yml":
+            return (
+                {"id": 1, "created_at": thirty_hours_ago, "conclusion": "success"},
+                stale_at,
+            )
+        return None, None
+
     with (
         patch("value_investor.ops_monitor._github_token", return_value="test-token"),
+        patch("value_investor.ops_monitor.latest_workflow_freshness_anchor", side_effect=fake_anchor),
         patch("value_investor.ops_monitor.latest_workflow_run", side_effect=fake_latest),
         patch("value_investor.ops_monitor.recent_workflow_failures", return_value=[]),
         patch("value_investor.ops_monitor.recovery_bundle_in_flight", return_value=(False, [])),
@@ -256,6 +311,7 @@ def test_check_workflow_freshness_suppresses_ops_monitor_self_when_running_in_ac
 
 def test_check_workflow_freshness_suppresses_ops_monitor_overdue_when_recovery_active():
     thirty_hours_ago = (weekday_noon_utc() - timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stale_at = datetime.fromisoformat(thirty_hours_ago.replace("Z", "+00:00"))
     idle_queue = {
         "open_count": 0,
         "pr_open_count": 0,
@@ -268,6 +324,14 @@ def test_check_workflow_freshness_suppresses_ops_monitor_overdue_when_recovery_a
             return {"id": 1, "created_at": thirty_hours_ago}
         return {"id": 2, "created_at": weekday_noon_utc().strftime("%Y-%m-%dT%H:%M:%SZ")}
 
+    def fake_anchor(workflow_file, **kwargs):
+        if workflow_file == "ops-monitor.yml":
+            return (
+                {"id": 1, "created_at": thirty_hours_ago, "conclusion": "success"},
+                stale_at,
+            )
+        return None, None
+
     def fake_active(workflow_file, **kwargs):
         if workflow_file == "ops-monitor.yml":
             return [{"id": 34225171185, "status": "in_progress"}]
@@ -275,6 +339,7 @@ def test_check_workflow_freshness_suppresses_ops_monitor_overdue_when_recovery_a
 
     with (
         patch("value_investor.ops_monitor._github_token", return_value="test-token"),
+        patch("value_investor.ops_monitor.latest_workflow_freshness_anchor", side_effect=fake_anchor),
         patch("value_investor.ops_monitor.latest_workflow_run", side_effect=fake_latest),
         patch("value_investor.ops_monitor.active_workflow_runs", side_effect=fake_active),
         patch("value_investor.ops_monitor.recent_workflow_failures", return_value=[]),
