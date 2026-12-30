@@ -1,6 +1,6 @@
 # The Sage Group plc (SGE.L) — Research memo
 
-_Version 8 · Updated 2026-12-20T10:45:13.649424+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-30T16:17:32.520238+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.72
+Confidence: 0.71
 Call63: underperform
-Rationale: FY26 cash and growth are intact but screen still fails on leverage and yield; December RNS/news is governance-only—partially weakens avoid, does not overturn it.
+Rationale: Research confirms avoid—no new trading disclosure; screen at 1/22 and lower conviction; FY26 cash story intact but leverage and rich-multiple failures unchanged.
 RiskTags: competitive, leverage, key_person, regulatory, accounting, governance
 
 ## Weekly updates
@@ -49,3 +49,8 @@ December headlines are Kalkine/TipRanks commentary and routine governance items�
 Screen **avoid** (17 weeks, stable, conviction ~15%); timing **neutral**, RSI ~53—still extended above the 200-day MA.  
 No operational RNS since 19 November FY26; since 6 December only AGM notice, PDMR vesting/tax sales and one discretionary GC sale (~50k shares).  
 Screen now 2/22 models (Piotroski 4/9); December headlines are Kalkine/Yahoo commentary—leverage and rich-multiple gaps unchanged.
+
+### 2026-12-30T16:17:32.520238+00:00
+Screen **avoid** (21 weeks, stable, conviction ~7%); timing **neutral**, RSI ~59—still extended above the 200-day MA.  
+No operational RNS since the 19 November FY26 results or 1 December annual report; filings after 20 December are not in the supplied set.  
+Headlines since 20 December are Kalkine, Yahoo and Simply Wall St commentary only—leverage and valuation screen gaps unchanged.

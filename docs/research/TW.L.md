@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 54 · Updated 2026-12-25T03:28:37.867833+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-30T03:32:31.495176+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,9 +8,9 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.66
+Confidence: 0.65
 Call63: outperform
-Rationale: Empty 03:28 UTC news since 01:20; annual-only filings unchanged—Strong Buy and accumulate timing hold; H1 trading and distributions still unverified from primary sources.
+Rationale: Strong Buy (13 models) holds after empty 03:31 news and annual-only filings reconcile; ~0.38× statutory FCF cover still only partly confirms the screen; H1 trading remains unverified.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -270,4 +270,39 @@ No filing-verified change to trading, completions or distributions.
 ### 2026-12-25T03:28:37.867833+00:00
 Since the 01:20 refresh, the 03:28 news batch is empty and the filings reconcile remains annual-only (no interim or trading-update RNS).  
 Strong Buy screen holds with 13 models; filing vs screen TTM FCF gap and ~0.38× statutory dividend cover unchanged; price ~11% below the 200-day MA.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-28T19:20:14.192389+00:00
+Since the 25 Dec refresh, unindexed press (26 Dec) quotes the CEO on Labour solar-panel rules and new-build viability—no indexed RNS bodies.  
+28 Dec filings reconcile is still annual-only; Strong Buy holds (13 models), ~0.38× statutory FCF cover and ~10% below the 200-day MA unchanged.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-28T23:01:38.454565+00:00
+Since the 19:20 refresh, the 23:01 news batch is empty and the 28 Dec filings reconcile is still annual-only (no interim or trading-update RNS).  
+Strong Buy screen holds with 13 models; statutory FCF dividend cover ~0.38× and price ~10% below the 200-day MA are unchanged.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-29T15:24:52.371481+00:00
+Since the 28 Dec refresh, the 29 Dec news batch is empty and the filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy holds with 13 models; statutory FCF dividend cover ~0.38× and price ~10% below the 200-day MA are unchanged.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-29T20:55:32.017198+00:00
+Since the 15:24 refresh, the 29 Dec evening news batch is empty and the 20:55 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy holds with 13 models; statutory FCF dividend cover ~0.38× and price ~10% below the 200-day MA are unchanged.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-29T22:49:46.722552+00:00
+Since the 20:55 refresh, the 29 Dec 22:49 news batch is empty and the filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy holds with 13 models; statutory FCF dividend cover ~0.38× and price ~10% below the 200-day MA are unchanged.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-30T00:53:34.676489+00:00
+Since the 29 Dec refresh, the 30 Dec news batch is empty and filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy holds with 13 models; ~0.38× statutory FCF dividend cover and price ~10% below the 200-day MA are unchanged.  
+No filing-verified change to trading, completions or distributions.
+
+### 2026-12-30T03:32:31.495176+00:00
+Since the 00:53 refresh, the 03:31 incremental news batch is empty and the evening filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy holds with 13 models; ~0.38× statutory FCF dividend cover and price ~10% below the 200-day MA are unchanged.  
 No filing-verified change to trading, completions or distributions.

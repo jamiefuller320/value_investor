@@ -1,6 +1,6 @@
 # Johnson Service Group PLC (JSG.L) — Research memo
 
-_Version 12 · Updated 2026-12-25T19:16:47.050053+00:00 · Mode: structured_verdict_update_
+_Version 20 · Updated 2026-12-30T03:15:20.699205+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.70
 Call63: underperform
-Rationale: December profit downgrades and cyclical HORECA pressure persist; attractive screen valuation does not repair the earnings path, so research still weakens the strong buy case.
+Rationale: Empty 30 December news and no RNS after 24 December leave the 2 December profit downgrade intact; research still weakens the strong buy case on fundamentals, not valuation alone.
 RiskTags: cyclical, competitive, leverage, pension, accounting, liquidity
 
 ## Weekly updates
@@ -68,4 +68,44 @@ No material change versus the 2 December trading update.
 ### 2026-12-25T19:16:47.050053+00:00
 24 December RNS: routine CFO PDMR notice for nil-cost LTIP exercises and tax-related share sales on 23 December; secondary press echoed the filing.  
 Indexed RNS since 22 December is routine only (22 December buybacks and the PDMR notice)—no trading update or revised FY26/FY27 guidance.  
+No material change versus the 2 December trading update.
+
+### 2026-12-28T18:58:12.094168+00:00
+News batch since 25 December returned zero articles; filings re-indexed 28 December with no RNS after the 24 December routine CFO PDMR notice.  
+Indexed disclosure adds no trading update or revision to the 2 December FY26/FY27 profit outlook.  
+No material change versus the 2 December trading update.
+
+### 2026-12-28T22:40:22.132576+00:00
+Later 28 December news batch (since the morning refresh) returned zero articles; filings were re-indexed the same evening with no RNS after the 24 December routine CFO PDMR notice.  
+No trading update or revision to the 2 December FY26/FY27 profit outlook.  
+No material change versus the 2 December trading update.
+
+### 2026-12-29T15:02:57.931474+00:00
+29 December news batch since the 28 December evening refresh returned zero articles; filings were re-indexed the same day.
+Indexed RNS adds nothing after the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.
+No material change versus the 2 December trading update.
+
+### 2026-12-29T19:05:02.843658+00:00
+Evening 29 December news batch since the afternoon refresh returned zero articles; filings were re-indexed the same evening (~19:02 UTC).
+Indexed RNS adds nothing after the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.
+No material change versus the 2 December trading update.
+
+### 2026-12-29T20:32:24.000151+00:00
+Late 29 December news batch since the 19:05 refresh returned zero articles; filings were re-indexed the same evening (~20:30 UTC).  
+Indexed RNS adds nothing after the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.  
+No material change versus the 2 December trading update.
+
+### 2026-12-29T22:30:58.741825+00:00
+22:28 UTC news batch since the 20:32 refresh returned zero articles; filings were re-indexed ~22:30 UTC the same evening.  
+Indexed RNS still ends with the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.  
+No material change versus the 2 December trading update.
+
+### 2026-12-30T00:32:46.067551+00:00
+30 December news batch since the 29 December 22:30 refresh returned zero articles; filings were re-indexed ~00:31 UTC the same day.  
+Indexed RNS still ends with the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.  
+No material change versus the 2 December trading update.
+
+### 2026-12-30T03:15:20.699205+00:00
+30 December news batch since the 00:32 refresh returned zero articles; filings were re-indexed ~03:13 UTC the same day.  
+Indexed RNS still ends with the 24 December routine CFO PDMR notice—no trading update or revision to the 2 December FY26/FY27 outlook.  
 No material change versus the 2 December trading update.

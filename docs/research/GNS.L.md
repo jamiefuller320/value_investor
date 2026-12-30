@@ -1,6 +1,6 @@
 # Genus plc (GNS.L) — Research memo
 
-_Version 48 · Updated 2026-12-25T01:29:40.514128+00:00 · Mode: structured_verdict_update_
+_Version 55 · Updated 2026-12-30T03:38:48.443283+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: No new disclosure since the 18 November AGM update; supplied sources modestly confirm the buy on unchanged FY27 guidance, with regulatory, cyclical, accounting and litigation risks still in view.
+Rationale: No new disclosure in the morning batch; sources still modestly confirm the buy on unchanged November FY27 guidance, with standing regulatory, cyclical, accounting and litigation risks.
 RiskTags: regulatory, cyclical, accounting, litigation
 
 ## Weekly updates
@@ -238,4 +238,39 @@ No material change to FY27 outlook or screen inputs in the supplied sources.
 ### 2026-12-25T01:29:40.514128+00:00
 The 25 December news batch (since the 24 December evening refresh) has no company-specific articles.  
 Filings refetched on 25 December add no RNS after completion of the £60m share buyback programme on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-28T19:25:18.250146+00:00
+The 28 December news batch (since the 25 December refresh) has no company-specific articles.  
+Filings refetched on 28 December add no RNS after completion of the £60m share buyback on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-28T23:08:21.601570+00:00
+The 28 December evening news batch (since the 19:25 UTC refresh) contains no company-specific articles.  
+Filings refetched on 28 December add no RNS after completion of the £60m share buyback on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-29T15:30:18.814423+00:00
+The 29 December news batch (since the 28 December evening refresh) has no company-specific articles.  
+Filings refetched on 29 December add no RNS after completion of the £60m share buyback programme on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-29T21:01:01.292493+00:00
+The 29 December evening news batch (since 15:30 UTC) has no company-specific articles.  
+Filings refetched on 29 December include no RNS after completion of the £60m share buyback programme on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-29T22:55:29.487704+00:00
+The 29 December late-evening news batch (since 21:01 UTC) has no company-specific articles.  
+Filings refetched on 29 December add no RNS after completion of the £60m share buyback on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-30T00:59:23.077037+00:00
+The 30 December news batch (since the 29 December late-evening refresh) has no company-specific articles.  
+Filings refetched on 30 December add no RNS after completion of the £60m share buyback on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-30T03:38:48.443283+00:00
+The 30 December morning news batch (since the 00:59 UTC refresh) has no company-specific articles.  
+Filings refetched on 30 December include no RNS after completion of the £60m share buyback on 2 December.  
 No material change to FY27 outlook or screen inputs in the supplied sources.

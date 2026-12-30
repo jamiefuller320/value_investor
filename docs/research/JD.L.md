@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 63 · Updated 2026-12-25T19:13:37.024493+00:00 · Mode: structured_verdict_update_
+_Version 71 · Updated 2026-12-30T03:12:15.605871+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.69
 Call63: inline
-Rationale: Empty afternoon news and no new filings; cheap cash profile and accumulate timing modestly support the screen buy, but narrowed FY PBT guidance, broker Holds and FCF definitions cap conviction.
+Rationale: Pre-dawn 30 Dec batch is empty and filings re-index unchanged; Buy screen value/cash traits remain, but absent FY27 Nov Q3 RNS and broker caution still neutralise near-term buy conviction.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -316,3 +316,43 @@ Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overla
 No material change since the 02:57 UTC refresh.  
 News batch since then (19:13 UTC) is empty; filings re-index at 19:13 UTC adds nothing—still no indexed Q3 trading RNS on the allowlist.  
 Buy screen (6 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-28T18:55:39.669976+00:00
+No material change since the 25 Dec 19:13 UTC refresh.  
+News batch since then (28 Dec) is empty; filings re-index at 18:55 UTC adds nothing new—still no indexed Nov 2026 Q3 trading RNS on the allowlist.  
+Buy screen (7 weeks; neutral timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-28T22:37:03.449080+00:00
+No material change since the 18:55 UTC refresh.  
+Evening news batch (22:36 UTC) is empty; filings re-index (22:36 UTC) adds nothing—still no indexed Nov 2026 Q3 trading RNS on the allowlist.  
+Buy screen (7 weeks; neutral timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-29T14:59:59.608951+00:00
+No material change since the 28 Dec refresh.  
+29 Dec news batch is empty; filings re-index (14:59 UTC) adds nothing—still no FY27 Nov Q3 trading RNS on the IR allowlist (indexed Q325 is Nov 2024).  
+Buy screen (7 weeks; neutral timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-29T19:01:16.445645+00:00
+No material change since the 14:59 UTC refresh.  
+Evening news batch (19:00 UTC) is empty; filings re-index (19:01 UTC) adds nothing—still no indexed FY27 Nov Q3 trading RNS on the allowlist (indexed Q325 is Nov 2024).  
+Buy screen (7 weeks; neutral timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-29T20:29:00.817075+00:00
+No material change since the 19:01 UTC refresh.  
+News batch since then (20:28 UTC) is empty; filings re-index (20:28 UTC) adds nothing—still no indexed FY27 Nov Q3 trading RNS on the allowlist (indexed Q325 is Nov 2024).  
+Buy screen (7 weeks; neutral timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-29T22:27:50.973381+00:00
+No material change since the 20:29 UTC refresh.  
+News batch since then (22:27 UTC) is empty; filings re-index (22:27 UTC) adds nothing—still no indexed FY27 Nov Q3 trading RNS on the allowlist (indexed Q325 is Nov 2024).  
+Buy screen (7 weeks; neutral timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-30T00:29:28.083395+00:00
+No material change since the 29 Dec 22:27 UTC refresh.  
+30 Dec news batch (00:28 UTC) is empty; filings re-index (00:28 UTC) adds nothing—still no indexed FY27 Nov Q3 trading RNS on the allowlist (indexed Q325 is Nov 2024).  
+Buy screen (7 weeks; neutral timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2026-12-30T03:12:15.605871+00:00
+No material change since the 00:29 UTC refresh.  
+03:11 UTC news batch is empty; filings re-index (03:11 UTC) adds nothing—still no indexed FY27 Nov Q3 trading RNS on the allowlist (indexed Q325 is Nov 2024).  
+Buy screen (7 weeks; neutral timing; stable trend); FCF basis mismatch overlay unchanged.

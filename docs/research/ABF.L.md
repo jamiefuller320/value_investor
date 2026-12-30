@@ -1,6 +1,6 @@
 # Associated British Foods plc (ABF.L) — Research memo
 
-_Version 10 · Updated 2026-12-27T13:17:43.560296+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-30T02:10:41.019143+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.70
 Call63: underperform
-Rationale: Research still weakens the buy screen: FY2027 adjusted profit/EPS guided below FY2026 on Sugar; no trading RNS since September; statutory vs management FCF gap unresolved.
+Rationale: Research weakens the buy case: screen cheapness is outweighed by filed FY2027 earnings below FY2026 (mainly Sugar), no trading RNS since September, and unresolved statutory vs management FCF.
 RiskTags: cyclical, competitive, regulatory, pension, accounting, governance, other
 
 ## Weekly updates
@@ -58,4 +58,44 @@ FY2027 Sugar-led outlook cautions and the statutory vs management FCF gap are un
 ### 2026-12-27T13:17:43.560296+00:00
 News batch since 20 December is empty; no new secondary coverage in the supplied set.  
 21 December RNS: CEO PDMR nominee transfer (nil price, no change in beneficial ownership)—not a trading or outlook signal.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.
+
+### 2026-12-28T18:05:33.119722+00:00
+News batch since 27 December is empty; no new secondary coverage in the supplied set.  
+Filings index refreshed 28 December; no trading or results RNS after the 21 December CEO PDMR nominee notice.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.
+
+### 2026-12-28T21:39:06.150764+00:00
+News batch since the 18:05 UTC refresh is empty; no new secondary coverage in the supplied set.  
+Filings index refreshed again on 28 December; no trading or results RNS after the 21 December CEO PDMR nominee notice.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.
+
+### 2026-12-29T14:02:24.183457+00:00
+News batch since 28 December is empty; no new secondary coverage in the supplied set.  
+Filings index refreshed 29 December; no trading or results RNS after the 21 December CEO PDMR nominee notice.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF gap are unchanged.
+
+### 2026-12-29T17:51:25.907724+00:00
+News batch since the 14:02 UTC refresh is empty; no new secondary coverage in the supplied set.  
+Filings index refreshed 29 December; no trading or results RNS after the 21 December CEO PDMR nominee notice.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF gap are unchanged.
+
+### 2026-12-29T19:34:02.200368+00:00
+News batch since the 17:51 UTC refresh is empty; no new secondary coverage in the supplied set.  
+Filings index refreshed 29 December; no trading or results RNS after the 21 December CEO PDMR nominee notice.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.
+
+### 2026-12-29T21:36:58.818070+00:00
+News batch since the 19:34 UTC refresh is empty; no new secondary coverage in the supplied set.  
+Filings index refreshed 29 December; no trading or results RNS after the 21 December CEO PDMR nominee notice.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.
+
+### 2026-12-29T23:30:36.638140+00:00
+News batch since the 21:36 UTC refresh on 29 December is empty; no new secondary coverage in the supplied set.  
+Filings index refreshed again on 29 December; still no trading or results RNS after the 21 December CEO PDMR nominee notice.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.
+
+### 2026-12-30T02:10:41.019143+00:00
+News batch since the 29 December refresh is empty; no new secondary coverage in the supplied set.  
+Filings index refreshed on 30 December; still no trading or results RNS after the 21 December CEO PDMR nominee notice.  
 FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.

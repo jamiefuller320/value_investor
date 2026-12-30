@@ -1,6 +1,6 @@
 # Haleon plc (HLN.L) — Research memo
 
-_Version 8 · Updated 2026-12-27T10:55:30.503116+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-30T15:20:37.031446+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: inline
-Rationale: Buy screen aligns with filing-backed FCF, buybacks and Piotroski strength; unchanged Q3 organic-growth guide and press-only FDA/HQ items keep research a measured confirm, not a chase.
+Rationale: The buy screen still fits filing-backed FCF, buybacks and Piotroski strength; routine buyback RNS and press-only FDA/valuation items mildly confirm without offsetting sub-ambition organic growth.
 RiskTags: cyclical, competitive, governance, leverage, accounting, regulatory, other
 
 ## Weekly updates
@@ -48,3 +48,8 @@ Quantitative screen remains hold (3/22, ROE and FCF-basis gaps); filing-backed Q
 Since 9 Dec, disclosures are routine only (1 Dec total voting rights, buyback RNS through 21 Dec); no trading update or results RNS.  
 Press reports FDA approval for two Advil products and the New Jersey HQ opening—not corroborated in new filings beyond buybacks.  
 The quantitative screen is now buy (5/22, persistent); the filing-backed Q3 slowdown and cash-return story is unchanged.
+
+### 2026-12-30T15:20:37.031446+00:00
+Since 27 Dec, the only new disclosure is a 29 Dec routine **Transactions in Own Shares** RNS (plus matching 6-K); no trading update or results.
+Press repeats Advil FDA-approval and undervaluation pieces (28 Dec) and flags self-care demand, brand mix and channel inventory (29 Dec)—not corroborated in filings beyond buybacks.
+The persistent buy screen (5/22) and the filing-backed Q3 slowdown and cash-return story are unchanged.

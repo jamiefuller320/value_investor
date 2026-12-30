@@ -1,6 +1,6 @@
 # Travis Perkins plc (TPK.L) — Research memo
 
-_Version 10 · Updated 2026-12-25T19:39:57.444115+00:00 · Mode: structured_verdict_update_
+_Version 17 · Updated 2026-12-30T03:31:45.764569+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: Five-week buy screen and accumulate timing fit cheapness/risk, but with no trading RNS since Q3 research stays neutral on near-term Merchanting upside.
+Rationale: Cheapness/risk and accumulate timing fit the buy screen, but empty 03:31 news and no trading RNS since Q3 leave research neutral on Merchanting volumes and UK construction.
 RiskTags: cyclical, competitive, accounting, leverage, pension, governance
 
 ## Weekly updates
@@ -59,3 +59,38 @@ No change to post–Q3 volumes, Benelux divestment, or filing-backed cyclical, l
 No RNS since the 4 Dec 2026 directorate changes; the 25 Dec batch is two third-party Kalkine pieces (Benelux exit/board refresh; subdued UK construction) only.  
 Buy screen still **buy** (cheapness/risk, ~5 weeks stable); timing overlay **accumulate** with favourable entry per snapshot.  
 Filing re-fetch on 25 Dec adds no new disclosures; post–Q3 trading, Benelux exit and balance-sheet risks unchanged.
+
+### 2026-12-28T19:19:36.990166+00:00
+28 Dec news batch is empty; no RNS since the 4 Dec 2026 directorate changes.  
+Buy screen still **buy** (~6 weeks stable); timing overlay **accumulate** with favourable entry per snapshot.  
+Filing re-fetch on 28 Dec adds no new disclosures; post–Q3 trading and balance-sheet risks unchanged.
+
+### 2026-12-28T23:01:05.875646+00:00
+No material change since the earlier 28 Dec refresh.  
+22:59 news batch is empty; no RNS since 4 Dec directorate changes; filing re-fetch adds no new disclosures.  
+Buy screen still **buy** (~6 weeks, stable) with **accumulate** timing; post–Q3 and balance-sheet risks unchanged.
+
+### 2026-12-29T15:24:27.790950+00:00
+29 Dec news batch is empty; no RNS since the 4 Dec 2026 directorate and committee changes.  
+Buy screen remains **buy** (cheapness/risk, ~6 weeks stable) with **accumulate** timing per snapshot.  
+29 Dec filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks unchanged.
+
+### 2026-12-29T20:54:58.044727+00:00
+29 Dec 20:54 news batch is empty since the 15:24 refresh; no RNS since the 4 Dec directorate and committee changes.  
+Buy screen remains **buy** (cheapness/risk, ~6 weeks stable) with **accumulate** timing per snapshot.  
+Filing re-fetch at 20:54 adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks unchanged.
+
+### 2026-12-29T22:49:16.233329+00:00
+29 Dec 22:48 news batch is empty since the 20:54 refresh; no RNS since the 4 Dec directorate and committee changes.  
+Buy screen remains **buy** (cheapness/risk, ~6 weeks stable) with **accumulate** timing per snapshot.  
+Filing re-fetch at 22:48 adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks unchanged.
+
+### 2026-12-30T00:53:00.302884+00:00
+30 Dec 00:52 news batch is empty since the 29 Dec 22:49 refresh; no RNS since the 4 Dec directorate and committee changes.  
+Buy screen remains **buy** (cheapness/risk, ~6 weeks stable) with **accumulate** timing per snapshot.  
+30 Dec filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks are unchanged.
+
+### 2026-12-30T03:31:45.764569+00:00
+30 Dec 03:31 news batch is empty since the 00:53 refresh; no RNS since the 4 Dec directorate and committee changes.  
+Buy screen remains **buy** (cheapness/risk, ~6 weeks stable) with **accumulate** timing per snapshot.  
+03:31 filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks unchanged.

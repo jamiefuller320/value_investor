@@ -1,6 +1,6 @@
 # Rathbones Group Plc (RAT.L) — Research memo
 
-_Version 5 · Updated 2026-12-20T10:50:37.495338+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-30T16:19:49.775137+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.63
 Call63: inline
-Rationale: No new company disclosure since October; screen FCF alignment eases one gap, but unresolved Skilled Person/Vision issues leave research neutral on the hold screen.
+Rationale: No operating RNS since 22 October; routine Form 8.3 filings and third-party dividend/valuation pieces do not alter the October regulatory story—research neutral on hold.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -34,3 +34,8 @@ Screen **hold** remains stable (13 weeks); filing vs screen TTM FCF mismatch and
 No operating or regulatory RNS since the 22 October Q3 update; since 6 December, filings are routine (total voting rights, 3 December; PDMR, 8 December; Form 8.3 holding disclosures).
 News since 6 December is unrelated third-party noise; nothing material on Rathbones Group Plc.
 Screen **hold** remains stable (17 weeks); the supplied screen shows filing-aligned FCF with no filing vs TTM mismatch; October regulatory narrative is unchanged.
+
+### 2026-12-30T16:19:49.775137+00:00
+No operating or regulatory RNS since the 22 October Q3 update; since 20 December, filings are Form 8.3 holding disclosures only.  
+News is third-party only (dividend/catalyst and valuation commentary), not company disclosure.  
+Screen **hold** is stable (21 weeks); filing-aligned FCF and the October regulatory narrative are unchanged.

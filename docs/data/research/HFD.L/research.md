@@ -1,6 +1,6 @@
 # Halfords Group plc (HFD.L) — Research memo
 
-_Version 8 · Updated 2026-12-20T10:41:51.110081+00:00 · Mode: structured_verdict_update_
+_Version 9 · Updated 2026-12-30T16:16:19.972147+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: inline
-Rationale: HY27 cash, net cash and raised FY27 guidance still partly confirm the buy screen, but no new trading filing and persistent FCF-definition and liquidity gaps cap conviction.
+Rationale: HY27 cash and raised guidance still partly support the buy screen, but no post-interim filing and persistent company-adjusted vs filing FCF and liquidity gaps limit conviction.
 RiskTags: cyclical, competitive, leverage, accounting, governance, liquidity
 
 ## Weekly updates
@@ -47,3 +47,8 @@ Post-interim news is mainly major-holder notifications and executive share award
 No trading update or results since the 26 Nov HY27 interim.  
 14 Dec RNS: chair Jock Lennox bought 17,500 shares; later items are PDMR/holder notices and third-party commentary only.  
 Buy screen is 14 weeks at buy (neutral timing); FCF basis gap and current ratio below 1.0 are unchanged on the latest run.
+
+### 2026-12-30T16:16:19.972147+00:00
+No trading update or results since the 26 Nov HY27 interim.  
+29 Dec RNS trail reflects Morgan Stanley’s holding falling below 5% voting rights (4.91% remaining); no new operating disclosure.  
+Buy screen is 18 weeks at buy (neutral timing); FCF basis gap and current ratio below 1.0 are unchanged on the latest run.

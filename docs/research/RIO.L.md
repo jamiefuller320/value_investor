@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 42 · Updated 2026-12-25T19:37:51.736342+00:00 · Mode: structured_verdict_update_
+_Version 49 · Updated 2026-12-30T03:30:05.970357+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Strong-buy screen and 13 passes support cheapness; statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails still cap full alignment with the signal.
+Rationale: Thirteen-pass buy screen still supports cheapness; unchanged ~0.73× statutory FCF dividend cover and FCF-yield/earnings-quality fails leave filings only partly aligned with the signal.
 RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
@@ -211,3 +211,38 @@ Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earn
 No articles or RNS in `news_batch_20261225_193553.json` since the 25 Dec 03:24 verdict run.  
 Strong buy screen unchanged: 13 model passes, three weeks at signal, stable trend (`screening_snapshot.json`).  
 Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-28T19:17:59.159001+00:00
+Screen relabelled **buy** (13 model passes, 1w, new, deteriorating) from three weeks at **strong buy** (`screening_snapshot.json`).  
+No articles or RNS in `news_batch_20261228_191628.json` since the 25 Dec verdict run.  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-28T22:58:43.971417+00:00
+No articles or RNS in `news_batch_20261228_225644.json` since the 28 Dec 19:17 verdict run.  
+Buy screen unchanged: 13 model passes, one week at signal, deteriorating/new (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-29T15:22:51.458892+00:00
+No articles or RNS in `news_batch_20261229_152053.json` since the 28 Dec evening verdict run.  
+Buy screen unchanged: 13 model passes, one week at signal, deteriorating/new (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-29T20:53:35.810275+00:00
+No articles or RNS in `news_batch_20261229_205201.json` since the 29 Dec afternoon verdict run.  
+Buy screen unchanged: 13 model passes, one week at signal, deteriorating/new (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-29T22:47:56.716853+00:00
+No articles or RNS in `news_batch_20261229_224605.json` since the 29 Dec afternoon verdict run.  
+Buy screen unchanged: 13 model passes, one week at signal, deteriorating/new (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield/earnings-quality screen fails.
+
+### 2026-12-30T00:51:23.438031+00:00
+No articles or RNS in `news_batch_20261230_004925.json` since the 29 Dec verdict run.  
+Buy screen unchanged: 13 model passes, one week at signal, deteriorating/new (`screening_snapshot.json`).  
+Filing view unchanged: statutory ~0.73× FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-30T03:30:05.970357+00:00
+No articles or RNS in `news_batch_20261230_032805.json` since the 30 Dec 00:51 verdict run.  
+Buy screen unchanged: 13 model passes, one week at signal, deteriorating/new (`screening_snapshot.json`).  
+Filing view unchanged: ~0.73× statutory FCF dividend cover and FCF-yield/earnings-quality screen fails.

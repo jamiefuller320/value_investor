@@ -1,6 +1,6 @@
 # Tesco PLC (TSCO.L) — Research memo
 
-_Version 7 · Updated 2026-12-20T10:34:02.516672+00:00 · Mode: structured_verdict_update_
+_Version 8 · Updated 2026-12-30T16:13:36.803840+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,10 +8,10 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: neutral
 Risk: medium
-Confidence: 0.71
+Confidence: 0.70
 Call63: inline
-Rationale: Routine buyback flow and drone-trial press leave Oct guidance intact; leverage, pension and litigation keep research neutral on the persistent hold screen.
-RiskTags: competitive, regulatory, cyclical, pension, litigation, leverage
+Rationale: Succession commentary and nudged analyst targets are third-party only; no new RNS and unchanged Oct guidance keep research neutral on the persistent hold screen.
+RiskTags: competitive, regulatory, cyclical, pension, litigation, leverage, key_person
 
 ## Weekly updates
 
@@ -44,3 +44,8 @@ Third-party items report continued £950m buyback purchases (~545p); otherwise f
 Since the 2 Dec memo there is no new trading or results RNS; FY adjusted operating profit guidance remains £3.15–3.30bn versus the 8 Oct interim.  
 December RNS is mainly continuation of the £950m buyback, total voting rights, routine own-share purchases and a 2 Dec PDMR sale; 17 Dec press covers a Wing drone-delivery trial only.  
 Third-party items cite a move toward the yearly high and valuation commentary; the screen shows neutral timing (RSI ~43).
+
+### 2026-12-30T16:13:36.803840+00:00
+Since the 20 Dec memo there is no new trading or results RNS; FY adjusted operating profit guidance remains £3.15–3.30bn versus the 8 Oct interim.  
+RNS flow is routine own-share purchases under the £950m buyback; third-party items cover CEO succession themes and a modest lift in consensus price targets.  
+The hold screen and neutral timing (RSI ~43) are unchanged; leverage, pension and litigation risks are unaltered in the supplied pack.

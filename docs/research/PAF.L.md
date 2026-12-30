@@ -1,6 +1,6 @@
 # Pan African Resources PLC (PAF.L) — Research memo
 
-_Version 53 · Updated 2026-12-25T19:29:03.391546+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2026-12-30T03:24:19.104922+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Empty batch to 19:28; ten-week strong buy and filing-aligned FCF support the screen, but unresolved Nov AGM dissent keeps research below full strong-buy alignment.
+Rationale: Eleven-week strong buy and ~£341m filing FCF confirm screen metrics; empty news and unresolved Nov AGM dissent keep research supportive but below full strong-buy alignment.
 RiskTags: regulatory, cyclical, governance, pension, competitive, leverage, accounting, key_person
 
 ## Weekly updates
@@ -265,4 +265,44 @@ Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-ali
 ### 2026-12-25T19:29:03.391546+00:00
 No company RNS or news since the 25 Dec 03:15 refresh; the incremental news batch to 19:28 is empty.  
 Strong buy screen unchanged (16/22 models, ten weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-28T19:07:40.593925+00:00
+No company RNS or news since the 25 Dec refresh; the incremental news batch to 28 Dec is empty.  
+Strong buy screen unchanged (16/22 models, eleven weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-28T22:50:53.004702+00:00
+No company RNS or news since the 28 Dec afternoon refresh; the incremental news batch to 22:50 is empty.  
+Strong buy screen unchanged (16/22 models, eleven weeks, neutral timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-29T15:13:44.292100+00:00
+No company RNS or news since the 28 Dec refresh; the incremental news batch to 29 Dec is empty.  
+Strong buy screen unchanged (16/22 models, eleven weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-29T19:14:02.340087+00:00
+No company RNS or incremental news since the 29 Dec afternoon refresh; the batch to 19:13 is empty.  
+Strong buy screen unchanged (16/22 models, eleven weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-29T20:46:58.165712+00:00
+No company RNS or incremental news since the 29 Dec afternoon refresh; the evening news batch to 20:41 is empty.  
+Strong buy screen unchanged (16/22 models, eleven weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-29T22:40:04.740991+00:00
+No company RNS or incremental news since the 29 Dec evening refresh; the news batch to 22:39 is empty.  
+Strong buy screen unchanged (16/22 models, eleven weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-30T00:43:04.260648+00:00
+No company RNS or incremental news since the 29 Dec refresh; the news batch to 00:42 is empty.  
+Strong buy screen unchanged (16/22 models, eleven weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2026-12-30T03:24:19.104922+00:00
+No company RNS or incremental news since the 30 Dec 00:43 refresh; the news batch to 03:23 is empty.  
+Strong buy screen unchanged (16/22 models, eleven weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
 19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
