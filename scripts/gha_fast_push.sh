@@ -77,30 +77,43 @@ paths_present_in_ref() {
   done <"$list"
 }
 
-# Restore one path from a ref (stash untracked fallback on ^3). Never fails the caller.
-restore_one_path_from_ref() {
-  local ref="$1" path="$2"
-  if git checkout "$ref" -- "$path" 2>/dev/null; then
+# Checkout many paths from one ref; batch first, then per-path (missing pathspec tolerant).
+_restore_paths_batch_from_ref() {
+  local ref="$1" list="$2" path
+  [ -s "$list" ] || return 0
+  if GIT_LITERAL_PATHSPECS=1 git checkout "$ref" --pathspec-from-file="$list" 2>/dev/null; then
     return 0
   fi
-  if [[ "$ref" == stash@* ]] && git checkout "${ref}^3" -- "$path" 2>/dev/null; then
-    return 0
-  fi
-  echo "restore_paths_from_ref: skip unavailable path in ${ref}: ${path}" >&2
-  return 0
-}
-
-# One checkout per listed path. Batch pathspec-from-file aborts the whole overlay when
-# one filing body moved on main between stash and restore (runs 51839567592–51872240549).
-restore_paths_from_ref() {
-  local ref="$1" list="$2" present path
-  present="$(mktemp)"
-  paths_present_in_ref "$ref" "$list" >"$present"
   while IFS= read -r path; do
     [ -n "$path" ] || continue
-    restore_one_path_from_ref "$ref" "$path"
-  done <"$present"
-  rm -f "$present"
+    if git checkout "$ref" -- "$path" 2>/dev/null; then
+      continue
+    fi
+    echo "restore_paths_from_ref: skip unavailable path in ${ref}: ${path}" >&2
+  done <"$list"
+}
+
+# Batch restore keeps library ingest overlays fast (test_overlay_fallback_…); stash^3
+# paths are restored in a second batch so untracked bodies do not break stash^0 batch
+# checkout (ingest-loop runs 51839567592–51872240549).
+restore_paths_from_ref() {
+  local ref="$1" list="$2"
+  local present0 present3 path
+  present0="$(mktemp)"
+  present3="$(mktemp)"
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    if git cat-file -e "${ref}:${path}" 2>/dev/null; then
+      printf '%s\n' "$path" >>"$present0"
+    elif [[ "$ref" == stash@* ]] && git cat-file -e "${ref}^3:${path}" 2>/dev/null; then
+      printf '%s\n' "$path" >>"$present3"
+    fi
+  done <"$list"
+  _restore_paths_batch_from_ref "$ref" "$present0"
+  if [[ "$ref" == stash@* ]]; then
+    _restore_paths_batch_from_ref "${ref}^3" "$present3"
+  fi
+  rm -f "$present0" "$present3"
 }
 
 stage_listed_paths() {
@@ -115,7 +128,8 @@ stage_listed_paths() {
       printf '%s\n' "$path" >>"$missing"
     fi
   done <"$list"
-  if [ -s "$existing" ]; then
+  if [ -s "$existing" ] &&
+    ! GIT_LITERAL_PATHSPECS=1 git add --pathspec-from-file="$existing" 2>/dev/null; then
     while IFS= read -r path; do
       [ -n "$path" ] || continue
       if [ -e "$path" ] || [ -L "$path" ]; then
