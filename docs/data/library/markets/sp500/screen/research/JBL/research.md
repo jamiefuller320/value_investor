@@ -1,6 +1,6 @@
 # Jabil Inc. (JBL) — Research memo
 
-_Version 69 · Updated 2026-12-30T03:39:34.151156+00:00 · Mode: structured_verdict_update_
+_Version 70 · Updated 2026-12-30T20:07:26.625607+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Empty 03:38 news pull; refreshed financials unchanged and no new filings—the 16 Dec Q1 beat-and-raise still confirms the screen buy, with leverage, cyclicality, concentration and governance capping conviction.
+Rationale: Commentary-only 30 Dec batch favours JBL on AI guidance; unchanged financials and no new filings—the 16 Dec Q1 beat-and-raise still confirms the screen buy, with leverage, cyclicality, concentration and governance capping conviction.
 RiskTags: cyclical, leverage, customer_concentration, governance
 
 ## Weekly updates
@@ -346,3 +346,8 @@ Screen–filing earnings reconciliation remains unresolved; no new SEC bodies in
 Since the 30 Dec 01:00 UTC refresh, the 03:38 news batch is empty—no new Jabil-specific headlines.  
 03:38 financial pull unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; leverage and negative tangible book per the 16 Dec Q1 8-K.  
 Screen–filing earnings reconciliation remains unresolved; no new SEC bodies in the supplied index.
+
+### 2026-12-30T20:07:26.625607+00:00
+Since the 30 Dec 03:39 UTC refresh, one commentary-only Zacks/Yahoo piece pairs JBL with CLS on beaten-down AI EMS names citing strong guidance; listed-options and quote-comparison pages fill the rest.  
+20:06 financial pull unchanged: TTM operating cash flow ~$2.0bn and free cash flow ~$1.37bn; net debt ~$1.64bn and negative tangible book per prior pulls.  
+No new SEC filing bodies in the supplied index; screen–filing earnings reconciliation remains unresolved.

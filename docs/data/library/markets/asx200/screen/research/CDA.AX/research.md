@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 38 · Updated 2026-12-30T17:29:08.956856+00:00 · Mode: structured_verdict_update_
+_Version 39 · Updated 2026-12-30T19:18:15.091845+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Research stays neutral on Hold: unchanged filing cash and Kalkine-only VES/rally headlines add no terms; stretched valuation and unverified TTM FCF still temper the case.
+Rationale: Research stays neutral on Hold: unchanged filing cash and rally-only headlines; VES terms still absent and unverified screen TTM FCF leave valuation concerns vs buy-tier peers.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -197,5 +197,10 @@ Screen signal remains Hold; VES deal terms are still absent from supplied filing
 
 ### 2026-12-30T17:29:08.956856+00:00
 Since the 02:52 UTC refresh, the 17:28 news batch adds two Kalkine headlines (VES/software acquisition and 151% rally / 2027 comms demand); no new filing text.  
+Yahoo annuals re-fetched 30 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; VES deal terms are still absent from supplied filings.
+
+### 2026-12-30T19:18:15.091845+00:00
+Since the 17:29 UTC refresh, the 19:17 news batch adds one TheBull.com.au headline on Codan among top ASX stocks after further highs; no new filing text.  
 Yahoo annuals re-fetched 30 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; VES deal terms are still absent from supplied filings.

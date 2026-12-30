@@ -1,6 +1,6 @@
 # Otis Worldwide Corporation (OTIS) — Research memo
 
-_Version 41 · Updated 2026-12-30T18:01:35.383739+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-30T19:49:36.144118+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.70
 Call63: outperform
-Rationale: Q4 preview cites modest bottom-line growth; filings still end at 29 Oct Q3—research confirms the buy on nine-month Service trends, neutral on uncorroborated Q4 margin pressure.
+Rationale: Filings still end at 29 Oct Q3 with stronger nine-month Service; no new news—research confirms the buy screen, neutral on unresolved Q4 service-margin commentary.
 RiskTags: cyclical, competitive, leverage, pension, litigation, regulatory
 
 ## Weekly updates
@@ -214,3 +214,8 @@ Q3 Service strength versus early-December Q4 service-margin commentary is unchan
 30 Dec 18:00 batch: Yahoo Q4 earnings preview—analysts expect single-digit bottom-line growth; only headline/summary in the pack.
 30 Dec filing re-fetch unchanged; latest interim remains the 29 Oct Q3 10-Q.
 Q3 Service strength vs early-December Q4 service-margin commentary unchanged ahead of results.
+
+### 2026-12-30T19:49:36.144118+00:00
+No OTIS-specific company news in the 30 Dec 19:49 batch since the 18:01 refresh—the news batch is empty.  
+30 Dec filing re-fetch (19:49 UTC) unchanged; latest interim remains the 29 Oct Q3 10-Q.  
+Q3 Service strength versus early-December Q4 service-margin commentary is unchanged ahead of results.

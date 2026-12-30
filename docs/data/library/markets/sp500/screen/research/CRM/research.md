@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 96 · Updated 2026-12-30T17:31:04.466474+00:00 · Mode: structured_verdict_update_
+_Version 97 · Updated 2026-12-30T19:19:49.882457+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: FY26 FCF still fits the screen, but 30 Dec coverage on ~21% monthly falls, price pushback and SaaSpocalypse sentiment further weakens the Strong Buy overlay.
+Rationale: Filing-backed FY26 FCF still fits the strong-buy screen, but drawdown headlines, soft Q4 guidance and leverage keep research only partially supportive versus the signal.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -475,4 +475,8 @@ No material change.
 ### 2026-12-30T17:31:04.466474+00:00
 30 Dec headlines stack roughly 21% one-month weakness, weak Q4 guidance and reported customer price pushback, against pieces still naming CRM among durable 2027 SaaS platforms.  
 Coverage extends SaaSpocalypse 2.0 “winner versus laggard” framing versus cyber/analytics peers and AI-agent bargain debates; no issuer filings.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.
+
+### 2026-12-30T19:19:49.882457+00:00
+Since the 17:31 UTC refresh, Yahoo frames a ~38.5% 2026 drawdown against record Q3 revenue in a sell-versus-load-up debate; GuruFocus options put/call coverage is not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.

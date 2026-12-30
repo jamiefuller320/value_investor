@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 80 · Updated 2026-12-30T17:33:25.462918+00:00 · Mode: structured_verdict_update_
+_Version 81 · Updated 2026-12-30T19:21:50.286167+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Nine-month filing cash flow and screen cheapness still support accumulation, but undisclosed split economics and insurer breakup headlines leave research only partly confirming strong buy.
+Rationale: Nine-month Q3 filing cash flow and screen cheapness still support accumulation, but undisclosed H1 2028 split economics and sector breakup rhetoric leave research only partly confirming strong buy.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -399,3 +399,8 @@ No material change to the accumulate overlay versus the 00:15 refresh.
 Since 02:56 UTC on 30 Dec, headlines rehash 2027 Aetna margin and pharmacy growth targets and ask whether the planned retail–insurance split changes the bull case (news only, not filings).
 Mark Cuban’s insurer-breakup rhetoric and a UnitedHealth-only volatility piece add sector regulatory noise; Zacks search-interest is commentary only.
 No new SEC extracts beyond the 4 Nov Q3 10-Q; H1 2028 split economics remain undisclosed in filings.
+
+### 2026-12-30T19:21:50.286167+00:00
+Since the 17:33 UTC refresh the supplied news batch is empty; no new CVS headlines in the pack.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.  
+No material change.

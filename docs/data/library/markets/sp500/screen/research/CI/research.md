@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 85 · Updated 2026-12-30T17:30:19.741814+00:00 · Mode: structured_verdict_update_
+_Version 86 · Updated 2026-12-30T19:18:51.455371+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -424,4 +424,9 @@ Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/C
 ### 2026-12-30T17:30:19.741814+00:00
 No material change since the 02:53 UTC refresh on 30 Dec.  
 The 17:29 UTC batch is a UnitedHealth peer volatility piece and a Pluang CI price headline only; no new The Cigna Group SEC disclosures.  
+Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/CMS themes are unchanged.
+
+### 2026-12-30T19:18:51.455371+00:00
+No material change since the 17:30 UTC refresh on 30 Dec.  
+The 19:18 UTC batch is a Seeking Alpha sub-1x PEG and FCF-dividend value piece only; no new The Cigna Group SEC disclosures in supplied sources.  
 Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/CMS themes are unchanged.

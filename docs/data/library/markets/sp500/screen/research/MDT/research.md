@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 36 · Updated 2026-12-30T17:53:12.486421+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-30T19:41:25.599241+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Peer J&J MedTech slowdown press only since last refresh; filed Q2 organic growth and MiniMed separation still support accumulate while recall, leverage and litigation only partly align with strong_buy.
+Rationale: Empty 19:40 news pull; latest filed Q2 organic growth and separation still support accumulate while recall, leverage and litigation leave the strong_buy screen only partly confirmed.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -188,4 +188,9 @@ Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separatio
 ### 2026-12-30T17:53:12.486421+00:00
 No material change since the 30 Dec 03:17 UTC refresh.  
 The 17:52 UTC batch adds only a Yahoo peer piece on Johnson & Johnson MedTech sales growth; not a Medtronic disclosure and not in new filings.  
+Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.
+
+### 2026-12-30T19:41:25.599241+00:00
+No material change since the 30 Dec 17:53 UTC refresh.  
+The 19:40 UTC news batch is empty; no new filings or company disclosures.  
 Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.

@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 84 · Updated 2026-12-30T17:34:20.958818+00:00 · Mode: structured_verdict_update_
+_Version 85 · Updated 2026-12-30T19:22:51.742061+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: outperform
-Rationale: Filing-backed cash generation still supports the strong_buy screen, but reimbursement, leverage, litigation and Berkshire liquidity risks keep research only partly aligned.
+Rationale: No new filings or news; filing-backed FCF still supports strong_buy, while reimbursement, leverage, litigation and liquidity risks keep research only partly aligned.
 RiskTags: regulatory, leverage, litigation, liquidity
 
 ## Weekly updates
@@ -419,3 +419,8 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 No material change since the 30 December 02:56 UTC refresh.  
 The 17:34 UTC batch adds a Yahoo piece on DaVita backing the 2028 K-LEAD value-based kidney-care model; filings still omit economics (similar to the 22 December headline).  
 No new SEC filings; HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-30T19:22:51.742061+00:00
+No material change since the 30 December 17:34 UTC refresh.  
+The 19:22 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.

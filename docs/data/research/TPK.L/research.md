@@ -1,6 +1,6 @@
 # Travis Perkins plc (TPK.L) — Research memo
 
-_Version 18 · Updated 2026-12-30T18:11:45.992687+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2026-12-30T19:59:19.302936+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: Cheapness/risk and accumulate timing fit the buy screen; Benelux completion is execution-only with no new trading data, so research stays neutral on Merchanting volumes and UK construction.
+Rationale: Screen cheapness/risk and accumulate timing still fit buy; no new trading or filings since Benelux completion, so research is neutral on Merchanting volumes and UK construction.
 RiskTags: cyclical, competitive, accounting, leverage, pension, governance
 
 ## Weekly updates
@@ -99,3 +99,8 @@ Buy screen remains **buy** (cheapness/risk, ~6 weeks stable) with **accumulate**
 30 Dec RNS confirms completion of the 10 Nov Toolstation Benelux sale to Fidelium Partners; the notice gives no value, P&L, proceeds or revised guidance.  
 The 18:10 news batch is one Kalkine piece on that completion; the buy screen remains **buy** (~6 weeks stable) with **accumulate** timing.  
 No trading RNS since 15 Oct Q3; filing-backed cyclical, leverage, pension and governance risks are unchanged.
+
+### 2026-12-30T19:59:19.302936+00:00
+19:58 news batch is empty since the 18:11 refresh; no RNS since the 30 Dec Benelux completion notice (already captured).  
+Buy screen remains **buy** (cheapness/risk, ~7 weeks stable) with **accumulate** timing per snapshot.  
+19:59 filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks are unchanged.

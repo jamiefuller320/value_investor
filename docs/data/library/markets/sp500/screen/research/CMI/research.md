@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 88 · Updated 2026-12-30T17:30:47.718697+00:00 · Mode: structured_verdict_update_
+_Version 89 · Updated 2026-12-30T19:19:17.690263+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -441,3 +441,8 @@ Raymond James, Barclays and Morgan Stanley Equal Weight themes and filing risk t
 The 30 Dec 17:30 UTC news batch adds six items since 02:54 UTC: a syndicated Seeking Alpha rating-upgrade piece on AI power, a GuruFocus DCF headline, and mis-tagged options quotes.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a buy.  
 No new verified SEC disclosure; Raymond James, Barclays and Morgan Stanley Equal Weight themes and filing risk tags are unchanged.
+
+### 2026-12-30T19:19:17.690263+00:00
+No material change since the 30 Dec 17:30 UTC refresh.  
+The 30 Dec 19:18 UTC news batch adds no articles; refreshed financials still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn.  
+Raymond James, Barclays and Morgan Stanley Equal Weight themes and filing risk tags are unchanged; no new verified SEC disclosure.

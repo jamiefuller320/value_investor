@@ -1,6 +1,6 @@
 # Genuit Group plc (GEN.L) — Research memo
 
-_Version 56 · Updated 2026-12-30T18:16:29.451754+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2026-12-30T20:03:38.804666+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -281,3 +281,8 @@ Screen remains **strong buy** (10/22, ~45% conviction, 19w stable); timing **neu
 No material change: the 30 Dec afternoon news batch since the 03:35 refresh is empty; there is still no trading or results RNS after the 20 Oct update.  
 Filings re-indexed at 18:16 UTC add nothing beyond routine items already on file.  
 Screen remains **strong buy** (10/22, ~45% conviction, 19w stable); timing **neutral**; price ~6% below the 200-day MA—the Oct ~£84m underlying profit guide is unchanged.
+
+### 2026-12-30T20:03:38.804666+00:00
+No material change: the 30 Dec evening news batch since the 18:16 refresh is empty; there is still no trading or results RNS after the 20 Oct update.  
+Filings re-indexed at 20:03 UTC add nothing beyond routine items already on file.  
+Screen remains **strong buy** (10/22, ~45% conviction, 20w stable); timing **neutral**; price ~5% below the 200-day MA—the Oct ~£84m underlying profit guide is unchanged.
