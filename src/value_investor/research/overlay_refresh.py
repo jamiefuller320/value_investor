@@ -154,6 +154,16 @@ def _gap_fill_library_sources_candidate_dirs(
         home = research_home_market(root, ticker)
         if home and home != mid:
             _append_research_market(home)
+        if not is_ftse_market(mid):
+            from value_investor.research.market_store import library_research_dirs
+
+            # Finding family ``6b6e419465941688`` (Strategy book memo-ranking memo pass cut
+            # short): L694 binds key filing bodies from sibling library research shards.
+            # Gap-closure hydrate must see every peer ``sources/`` tree, not only the focus market.
+            for research_dir in library_research_dirs(root, mid):
+                sibling_sources = research_dir / ticker / "sources"
+                if sibling_sources.is_dir():
+                    ordered.append(sibling_sources)
     else:
         if _gap_fill_market_bucket(market, ticker) == "uk":
             from value_investor.research.market_store import DEFAULT_DATA_DIR
@@ -205,14 +215,26 @@ def _gap_fill_library_sources_dir(
     except ValueError:
         pass
 
+    best_candidate: Path | None = None
+    best_score = (-1, -1, -1)
     for candidate in _gap_fill_library_sources_candidate_dirs(ticker=ticker, market=market):
         filings_index = candidate / "filings" / "filings_index.json"
-        if filings_index.is_file() or library_path_available(filings_index):
-            return candidate
+        has_index = filings_index.is_file() or library_path_available(filings_index)
         bodies_dir = candidate / "filings" / "bodies"
-        if bodies_dir.is_dir() and any(bodies_dir.glob("*.txt")):
-            return candidate
-    return None
+        has_warm_bodies = bodies_dir.is_dir() and any(bodies_dir.glob("*.txt"))
+        if not has_index and not has_warm_bodies:
+            continue
+        research_root = candidate.parent.parent
+        meta = _index_meta(ticker, research_root=research_root)
+        score = (
+            1 if meta.get("key_bodies") else 0,
+            int(meta.get("filings_with_body") or 0),
+            1 if has_warm_bodies else 0,
+        )
+        if score > best_score:
+            best_score = score
+            best_candidate = candidate
+    return best_candidate
 
 
 def _gap_fill_hydrate_library_cold_filing_bodies(
@@ -1550,6 +1572,8 @@ def install_gap_fill_library_cold_filing_bodies_hydrate_hook() -> None:
     Finding family ``3640c156c660adda`` (library cold dual-write workflow overdue).
     Finding family ``b19065ad1a3c35bb`` (library cold dual-write workflow failure).
     Finding family ``1c855b1331d7883f`` (Universe filing archive pack workflow failure).
+    Finding family ``6b6e419465941688`` (Strategy book memo-ranking memo pass cut short):
+    sibling library bind roots must hydrate before regional refetch on ingest-improvement.
     """
     if getattr(install_gap_fill_library_cold_filing_bodies_hydrate_hook, "_installed", False):
         return
