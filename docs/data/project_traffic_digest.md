@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2026-12-30T17:41:07.925051+00:00`
+Generated: `2026-12-30T19:59:42.131024+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -30,8 +30,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
-- `remediate_queue_merge_sync` — detected merge sync lag for 1 task(s): eng-20261230-02 (not applied)
-- `remediate_queue_merge_sync` — PM remediated queue merge sync: fixed=['eng-20261230-02']; remaining=['none'] (applied)
+- _(none)_
 
 ## Merges today (monitor independent verify)
 - `human`/human PR #1828 `eng-20261230-02` — Backfill `CompanyMetrics` cash-flow fields from `financials_annual.json` when Yahoo fetch returns null
