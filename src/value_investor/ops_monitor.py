@@ -7817,6 +7817,107 @@ def _scheduled_commit_push_failures(
     return lost, looked
 
 
+def _push_race_workflow_key(row: dict[str, Any]) -> int | str | None:
+    workflow_id = row.get("workflow_id")
+    if workflow_id is not None:
+        return int(workflow_id)
+    path = str(row.get("path") or "").strip()
+    return path or None
+
+
+def _successful_run_created_times(
+    *,
+    owner: str,
+    name: str,
+    token: str,
+    workflow_key: int | str,
+    since: datetime,
+    end: str,
+) -> list[datetime]:
+    """Success run start times for one workflow in the push-race window."""
+    if isinstance(workflow_key, int):
+        base = f"/repos/{owner}/{name}/actions/workflows/{workflow_key}/runs"
+    else:
+        wf_path = str(workflow_key).lstrip("/")
+        if "/" in wf_path:
+            wf_path = wf_path.rsplit("/", 1)[-1]
+        if not wf_path.endswith(".yml"):
+            return []
+        base = f"/repos/{owner}/{name}/actions/workflows/{wf_path}/runs"
+    times: list[datetime] = []
+    page = 1
+    while page <= 3:
+        payload = github_api_get(
+            f"{base}?status=success&per_page=100&page={page}&created={since.date().isoformat()}..{end}",
+            token=token,
+        )
+        batch = list((payload or {}).get("workflow_runs") or [])
+        if not batch:
+            break
+        for row in batch:
+            if not isinstance(row, dict):
+                continue
+            if str(row.get("conclusion") or "") != "success":
+                continue
+            created = _parse_github_time(str(row.get("created_at") or ""))
+            if created is not None and created >= since:
+                times.append(created)
+        if len(batch) < 100:
+            break
+        page += 1
+    return times
+
+
+def _partition_recovered_push_race_failures(
+    lost: list[tuple[dict[str, Any], str, int | None]],
+    *,
+    repo: str,
+    token: str,
+    within_days: int = PUSH_RACE_WINDOW_DAYS,
+) -> tuple[
+    list[tuple[dict[str, Any], str, int | None]],
+    list[tuple[dict[str, Any], str, int | None]],
+]:
+    """Split push-race failures recovered by a later success on the same workflow."""
+    if not lost:
+        return [], []
+    owner, name = repo.split("/", 1)
+    since = datetime.now(UTC) - timedelta(days=within_days)
+    end = datetime.now(UTC).date().isoformat()
+    keys = {_push_race_workflow_key(row) for row, _, _ in lost}
+    keys.discard(None)
+    success_by_key: dict[int | str, list[datetime]] = {}
+    for key in keys:
+        if key is None:
+            continue
+        success_by_key[key] = _successful_run_created_times(
+            owner=owner,
+            name=name,
+            token=token,
+            workflow_key=key,
+            since=since,
+            end=end,
+        )
+    unrecovered: list[tuple[dict[str, Any], str, int | None]] = []
+    recovered: list[tuple[dict[str, Any], str, int | None]] = []
+    for item in lost:
+        row, step_name, job_id = item
+        failure_at = _parse_github_time(str(row.get("created_at") or ""))
+        key = _push_race_workflow_key(row)
+        successes = success_by_key.get(key, []) if key is not None else []
+        if failure_at is not None and any(ts > failure_at for ts in successes):
+            recovered.append(item)
+        else:
+            unrecovered.append(item)
+    return unrecovered, recovered
+
+
+def _push_race_run_example(row: dict[str, Any], step_name: str) -> str:
+    run_name = str(row.get("name") or row.get("display_title") or "run")
+    run_id = row.get("id")
+    return f"{run_name} #{run_id} ({step_name})"
+
+
 def check_scheduled_push_race(
     *,
     repo: str | None = None,
@@ -7836,23 +7937,35 @@ def check_scheduled_push_race(
     lost, looked = _scheduled_commit_push_failures(repo=repo, token=token, within_days=within_days)
     if not lost:
         return []
+    unrecovered, recovered = _partition_recovered_push_race_failures(
+        lost, repo=repo, token=token, within_days=within_days
+    )
+    if not unrecovered:
+        return []
     day_counts = _commit_counts_by_day(owner, name, token=token, days=within_days)
     day_text = ", ".join(
         f"{day} {count if count is not None else '?'}" for day, count in day_counts
     )
-    examples: list[str] = []
-    for row, step_name, _job_id in lost[:8]:
-        run_name = str(row.get("name") or row.get("display_title") or "run")
-        run_id = row.get("id")
-        examples.append(f"{run_name} #{run_id} ({step_name})")
+    examples = [_push_race_run_example(row, step_name) for row, step_name, _ in unrecovered[:8]]
+    recovered_clause = ""
+    if recovered:
+        recovered_examples = [
+            _push_race_run_example(row, step_name) for row, step_name, _ in recovered[:6]
+        ]
+        recovered_clause = (
+            f" {len(recovered)} older push-step failure(s) on the same workflow "
+            f"recovered after a later success (not counted): "
+            f"{'; '.join(recovered_examples)}."
+        )
     extra = ""
     if looked >= PUSH_RACE_RUN_CAP:
         extra = f" Looked at the newest {PUSH_RACE_RUN_CAP} failed scheduled runs."
     summary = (
-        f"{len(lost)} scheduled run(s) in the last {within_days} days failed on a "
-        f"commit/push step ({looked} scheduled failure(s) checked). "
+        f"{len(unrecovered)} scheduled run(s) in the last {within_days} days failed on a "
+        f"commit/push step without a later success on the same workflow "
+        f"({looked} scheduled failure(s) checked).{recovered_clause} "
         f"Main commits per UTC day: {day_text}. "
-        f"Examples: {'; '.join(examples)}.{extra}"
+        f"Unrecovered examples: {'; '.join(examples)}.{extra}"
     )
     return [
         OpsFinding(
@@ -7880,8 +7993,13 @@ def check_scheduled_push_race_exhaustion(
     lost, looked = _scheduled_commit_push_failures(repo=repo, token=token, within_days=within_days)
     if not lost:
         return []
+    unrecovered, _recovered = _partition_recovered_push_race_failures(
+        lost, repo=repo, token=token, within_days=within_days
+    )
+    if not unrecovered:
+        return []
     exhausted: list[tuple[dict[str, Any], str]] = []
-    for row, step_name, job_id in lost[:log_sample_cap]:
+    for row, step_name, job_id in unrecovered[:log_sample_cap]:
         if job_id is None:
             continue
         try:
