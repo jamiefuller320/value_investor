@@ -17,6 +17,7 @@ from value_investor.ops_finding_lanes import (
     LANE_STRATEGY_FINDING,
     OPS_FINDING_LANE_REGISTRY,
     SCHEDULING_ROLLUP_TITLE,
+    append_scheduling_rollup_finding,
     apply_lane_to_finding,
     count_actionable_findings,
     finalize_ops_findings,
@@ -392,3 +393,34 @@ def test_finalize_ops_findings_idempotent_lane() -> None:
     ]
     out = finalize_ops_findings(rows)
     assert out[0].lane == LANE_OPS_WARNING
+
+
+def test_scheduling_rollup_warn_when_ingest_open_without_cron_pending() -> None:
+    """With a complete jobId map, ingest-only scheduling rollup stays warn (GHA exit 0)."""
+    with patch(
+        "value_investor.ops_finding_lanes._ingest_schedule_bits",
+        return_value=(16, 102, ["ingest-loop.yml: 1 lost"]),
+    ):
+        rolled = append_scheduling_rollup_finding([])
+    rollup = [r for r in rolled if r.title == SCHEDULING_ROLLUP_TITLE]
+    assert len(rollup) == 1
+    assert rollup[0].severity == "warn"
+
+
+def test_scheduling_rollup_fail_when_ingest_open_and_cron_pending_warn() -> None:
+    findings = [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title="cron-job.org quota",
+            summary="1 spec key(s) in pending_keys lack committed jobIds (ci-data-invariants).",
+            auto_fixable=False,
+        ),
+    ]
+    with patch(
+        "value_investor.ops_finding_lanes._ingest_schedule_bits",
+        return_value=(16, 102, ["ingest-loop.yml: 1 lost"]),
+    ):
+        rolled = append_scheduling_rollup_finding(findings)
+    rollup = [r for r in rolled if r.title == SCHEDULING_ROLLUP_TITLE]
+    assert rollup[0].severity == "fail"
