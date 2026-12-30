@@ -163,8 +163,7 @@ def test_backups_use_their_own_group_and_guard_first(workflow: str) -> None:
         assert jobs["backup_guard"]["needs"] == "schedule_promise"
         assert jobs[first_job]["needs"] == ["schedule_promise", "backup_guard"]
         assert (
-            jobs[first_job]["if"]
-            == "needs.schedule_promise.outputs.skip_workflow != 'true' && "
+            jobs[first_job]["if"] == "needs.schedule_promise.outputs.skip_workflow != 'true' && "
             "needs.backup_guard.outputs.skip != 'true'"
         )
     else:
