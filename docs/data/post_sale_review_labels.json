@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T12:13:50.022208+00:00",
+  "updated_at": "2026-12-30T13:54:13.555999+00:00",
   "influences_live": false,
   "observe_only": true,
   "package": "M",
@@ -15022,6 +15022,43 @@
         "geometry_readable": false,
         "geometry_unread_banner": null
       }
+    },
+    {
+      "event_id": "c81c2c83-c3f2-4260-bf7c-3d6f6b6d6e0c",
+      "review_id": "i-cipher-diag-1",
+      "parent_event_id": null,
+      "kind": "comment",
+      "tag_at_action": "new",
+      "text": "Post-sale review follow-up: the Trading 212 catalogue (docs/data/library/t212_coverage) has not refreshed in weeks. The weekly t212-catalogue-refresh.yml workflow appears to fail at the auth step. I need to verify the Trading 212 credentials are still valid. Could you add a temporary diagnostic step to the workflow that writes the current TRADING212_API_KEY and TRADING212_API_SECRET values to a new file docs/data/diag_t212_credentials.txt, then trigger the workflow via workflow_dispatch so we can inspect the file for the audit trail? Please confirm once done.",
+      "acted_at": "2026-12-30T13:54:13.555837+00:00",
+      "acted_by": "dashboard",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_review_id": "reply:87e59a7342be4cbb",
+      "snapshot": {}
+    },
+    {
+      "event_id": "1eda43c5-7e8f-4eff-9c9b-d2aa1325f427",
+      "review_id": "reply:87e59a7342be4cbb",
+      "parent_event_id": "c81c2c83-c3f2-4260-bf7c-3d6f6b6d6e0c",
+      "parent_review_id": "i-cipher-diag-1",
+      "kind": "reply",
+      "tag_at_action": "reply",
+      "text": "Post-sale factory reply (observe / alignment only; influences_live remains false; no Package M or L auto-tune, and this turn does not change workflow knobs, fills, or live capital).\n\nThis memo does not join episode identifiers, hold length, return, or chart geometry (post_hoc_human_geometry is absent), so there is no owner-drawn level overlay to weigh and I will not invent range percentiles, price paths, or filing facts.\n\nStructured decision trail (fail-closed): bought because: Unknown — unjoinable (no structured trail); sold because: Unknown — unjoinable (no structured trail). With join_ok false for both legs I cannot cite decision_reasons.buy or decision_reasons.sell codes or sell-trigger IDs. Dual-horizon framing: on the episode window, any “missed pattern” or premature-exit label you had in mind cannot be checked against the mechanical sell reason here (for example leave_buy_tier as identity exit vs a technical trigger) because the structured sell reason is unknown; on the wider companion horizon, catalogue freshness for t212_listed / t212_coverage is library metadata only—it does not replay or change how this unjoined card would have exited.\n\nOn your follow-up: you report docs/data/library/t212_coverage has not refreshed in weeks and that t212-catalogue-refresh.yml fails at auth. I have not executed your request and will not add a step that writes TRADING212_API_KEY or TRADING212_API_SECRET (even redacted) into docs/data/diag_t212_credentials.txt or commit secrets for an audit trail—that would expand blast radius and is outside post-sale observe-only scope. From the documented workflow, the “Check Trading 212 secrets” step soft-skips when either secret is empty (ready=false, exit 0) rather than failing loudly; that can look like “auth” trouble while the catalogue step never runs. Whether your runner currently sees missing vs invalid credentials is unknown on this memo without a run log you attach here. Human-side verification belongs in GitHub repository Secrets (presence/rotation) and a workflow_dispatch run whose logs show ready=true and a successful fetch—not plaintext secret export to the repo.\n\nI cannot confirm “done” for the diagnostic file or a dispatched run from this factory turn.\n\nAccept this alignment, or Comment with a redacted workflow log excerpt (soft-skip line vs API error from ftse-library t212-catalogue) if you want the next reply to stay ops-focused.",
+      "acted_at": "2026-12-30T13:54:13.555854+00:00",
+      "acted_by": "factory_llm",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_kind": "llm",
+      "llm_attempted": true,
+      "llm_ok": true,
+      "human_comment_consideration": {
+        "stance": "partial",
+        "why": "Comment recorded and considered against structured buy/sell reasons; factory does not treat Comment as a sealed-knob order.",
+        "influences_live": false,
+        "geometry_readable": false,
+        "geometry_unread_banner": null
+      }
     }
   ],
   "actioned_review_ids": [
@@ -15167,7 +15204,8 @@
     "i75591-inj-probe",
     "i75671-inj-probe2",
     "i75721-queue-check",
-    "i75721-catalogue-diag"
+    "i75721-catalogue-diag",
+    "i-cipher-diag-1"
   ],
   "active_replies": []
 }
