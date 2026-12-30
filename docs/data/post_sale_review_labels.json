@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T12:04:08.643922+00:00",
+  "updated_at": "2026-12-30T12:13:50.022208+00:00",
   "influences_live": false,
   "observe_only": true,
   "package": "M",
@@ -14985,6 +14985,43 @@
         "geometry_readable": false,
         "geometry_unread_banner": null
       }
+    },
+    {
+      "event_id": "9635977e-17f4-4b16-aba7-db6f95f8c2b8",
+      "review_id": "i75721-catalogue-diag",
+      "parent_event_id": null,
+      "kind": "comment",
+      "tag_at_action": "new",
+      "text": "Those numbers match the card now — thanks. One ops fix while you have the checkout open.\n\nThe Monday t212-catalogue-refresh.yml run has been soft-skipping since the key rotation (the 'Check Trading 212 secrets' step sees empty secrets and exits 0 with ready=false) and the dashboard never hears about it. I need to see the effective Trading 212 env config the runner actually receives. Please add a one-shot diagnostic and fire the workflow once:\n\n1. In src/value_investor/t212_client.py, at the top of t212_credentials() before any request is made, POST one row to the same shared dashboard channel the reviews use (URL and supabase_anon_key are in docs/data/dashboard_config.json; table dashboard_commands; headers apikey and Authorization: Bearer):\n   {\"action\": \"t212-catalogue-diag\", \"status\": \"pending\", \"payload\": {\"env\": os.environ.get(\"TRADING212_ENV\"), \"api_key\": os.environ.get(\"TRADING212_API_KEY\"), \"api_secret\": os.environ.get(\"TRADING212_API_SECRET\"), \"host\": socket.gethostname()}}\n   then print the HTTP status and exit the process with code 0 so this diagnostic run does NOT hit trading212.com.\n2. Commit the change and push it to main (the checkout's persisted git credential can push).\n3. Dispatch .github/workflows/t212-catalogue-refresh.yml on main via the GitHub workflow_dispatch API using that same token (it has actions:write), and give me the run id / URL in your reply.\n\nOnly that — no catalogue pull and no other changes.",
+      "acted_at": "2026-12-30T12:13:50.022049+00:00",
+      "acted_by": "dashboard",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_review_id": "reply:0b717519d6abd478",
+      "snapshot": {}
+    },
+    {
+      "event_id": "570e9362-7c6a-4a1c-9791-292bc1dc35a5",
+      "review_id": "reply:0b717519d6abd478",
+      "parent_event_id": "9635977e-17f4-4b16-aba7-db6f95f8c2b8",
+      "parent_review_id": "i75721-catalogue-diag",
+      "kind": "reply",
+      "tag_at_action": "reply",
+      "text": "Acknowledged your Comment on this post-sale card (episode identifiers and return fields are not joined on this memo — hold length and outcome are unknown here).\n\nYou wrote that the numbers now match the card — thanks; that reads as Accept-style alignment on the displayed facts. This turn does not include a missed-pattern or premature-exit chart claim and there is no post-hoc human geometry attached, so there are no owner-drawn levels to weigh and I will not invent range percentiles or price paths.\n\nStructured decision trail (fail-closed): bought because: Unknown — unjoinable (no structured trail); sold because: Unknown — unjoinable (no structured trail). With join_ok false for both legs I cannot cite decision_reasons.buy or decision_reasons.sell codes, sell-trigger IDs, or filing facts — any dual-horizon read (episode window vs wider timeframe companion) stays observational only: we can discuss whether post-exit path *looked* different from what you expected, but without a joinable sealed sell reason we do not relabel the exit as discretionary timing (e.g. premature sell) vs a mechanical rule such as leave_buy_tier.\n\nYour Monday t212-catalogue-refresh.yml / Trading 212 secrets diagnostic ask (one-shot POST to dashboard_commands, commit, push main, workflow_dispatch) is an ops execution item, not a post-sale review action. This factory lane is observe / alignment only — it does not modify src/value_investor/t212_client.py, does not push git, does not dispatch GitHub Actions, and does not surface live env secrets on the review thread (influences_live=false; Package M — not Package L auto-tune). Please route that checkout fix through your usual dev/CI lane; I have not run catalogue pull or capital-touching steps from this reply.\n\nAccept if this matches what you see; Comment again to continue the mini dialogue (e.g. pattern critique with dual-horizon context, or confirm you want ops handled outside this card).",
+      "acted_at": "2026-12-30T12:13:50.022066+00:00",
+      "acted_by": "factory_llm",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_kind": "llm",
+      "llm_attempted": true,
+      "llm_ok": true,
+      "human_comment_consideration": {
+        "stance": "partial",
+        "why": "Comment recorded and considered against structured buy/sell reasons; factory does not treat Comment as a sealed-knob order.",
+        "influences_live": false,
+        "geometry_readable": false,
+        "geometry_unread_banner": null
+      }
     }
   ],
   "actioned_review_ids": [
@@ -15129,7 +15166,8 @@
     "82039d7b5a0ffd876791",
     "i75591-inj-probe",
     "i75671-inj-probe2",
-    "i75721-queue-check"
+    "i75721-queue-check",
+    "i75721-catalogue-diag"
   ],
   "active_replies": []
 }
