@@ -1,6 +1,6 @@
 # Ross Stores, Inc. (ROST) — Research memo
 
-_Version 46 · Updated 2026-12-30T03:30:34.828045+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2026-12-30T18:10:36.014925+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: The Oct-period 10-Q still modestly confirms the buy screen; empty 30 Dec 03:30 UTC news since 00:51 and no filings after the 7 Dec 10-Q leave research unchanged.
+Rationale: The Oct-period 10-Q still modestly confirms the buy screen; 30 Dec third-party growth and peer headlines add no new issuer facts since the 7 Dec filing.
 RiskTags: cyclical, competitive, leverage, regulatory
 
 ## Weekly updates
@@ -231,3 +231,8 @@ No material change; cyclical, competitive, leverage and tariff/regulatory themes
 03:30 UTC news batch since the 00:51 refresh is empty; no new Ross issuer disclosures.  
 Filings index re-fetched 30 Dec at 03:30 UTC with no new SEC bodies after the 7 Dec FY26 Q3 10-Q.  
 No material change; cyclical, competitive, leverage and tariff/regulatory themes in filings are unchanged.
+
+### 2026-12-30T18:10:36.014925+00:00
+30 Dec news since 03:30 UTC adds Fenimore store-opening commentary, a Five Below vs Ross peer piece and a technical support headline—no new Ross issuer disclosures.  
+Filings index re-fetched 30 Dec at 18:10 UTC with no new SEC bodies after the 7 Dec FY26 Q3 10-Q.  
+Cyclical, competitive, leverage and tariff/regulatory themes in filings are unchanged.

@@ -1,6 +1,6 @@
 # Mitchells & Butlers plc (MAB.L) — Research memo
 
-_Version 66 · Updated 2026-12-30T03:16:32.398947+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2026-12-30T17:52:50.128817+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.65
 Call63: inline
-Rationale: Empty 03:15 UTC news; FY26 filing base unchanged—research stays neutral on cheapness-only hold as leverage, pension and post-amortisation cash cap upside vs UK buy-tier peers.
+Rationale: 30 Dec pull adds Kalkine commentary only, no trading RNS—research stays neutral on cheapness-only hold as leverage, pension and post-amortisation cash still cap upside vs UK buy-tier peers.
 RiskTags: cyclical, leverage, liquidity, pension, competitive
 
 ## Weekly updates
@@ -329,5 +329,10 @@ No material change to FY26 trading, leverage or post-amortisation cash flow in s
 
 ### 2026-12-30T03:16:32.398947+00:00
 30 Dec 03:15 UTC news pull returned no articles since the 00:33 structured refresh.  
+Hold screen unchanged (cheapness-only; stable at two weeks); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
+No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.
+
+### 2026-12-30T17:52:50.128817+00:00
+30 Dec 17:52 UTC pull: one Kalkine piece on pub outperformance; one irrelevant Mortgage Advice Bureau (MAB1) ticker hit.  
 Hold screen unchanged (cheapness-only; stable at two weeks); filing FCF £187m and Yahoo trailing TTM £168m unchanged.  
 No material change to FY26 trading, leverage or post-amortisation cash flow in supplied sources.

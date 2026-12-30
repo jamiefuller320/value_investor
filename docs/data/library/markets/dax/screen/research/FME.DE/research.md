@@ -1,6 +1,6 @@
 # Fresenius Medical Care AG (FME.DE) — Research memo
 
-_Version 80 · Updated 2026-12-30T03:01:53.108931+00:00 · Mode: structured_verdict_update_
+_Version 81 · Updated 2026-12-30T17:37:33.695971+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.45
 Call63: underperform
-Rationale: Research weakens strong_buy: empty 30 Dec news batch, broker targets below the share, unresolved US Q3 reimbursement, and mis-indexed Investegate filings with an empty annual extract.
+Rationale: Research weakens strong_buy: empty afternoon news batch, broker targets still below the share, unresolved US Q3 reimbursement, and mis-indexed Investegate filings with an empty annual extract.
 RiskTags: regulatory, leverage, competitive, pension, governance, key_person, other
 
 ## Weekly updates
@@ -397,5 +397,10 @@ Q3 US reimbursement and broker caution persist; Investegate bodies remain Future
 
 ### 2026-12-30T03:01:53.108931+00:00
 No material change since the 30 December 00:20 UTC refresh: the 02:58 UTC news batch adds no articles.  
+30 December financials refetch is unchanged in substance (Q3 revenue ~€4.9bn; vendor TTM FCF ~€1.79bn).  
+Q3 US reimbursement and broker caution persist; Investegate bodies remain Future Metals NL (AIM FME) and the annual company-numbers extract is still empty.
+
+### 2026-12-30T17:37:33.695971+00:00
+No material change since the 30 December 03:01 UTC refresh: the 17:35 UTC news batch adds no articles.  
 30 December financials refetch is unchanged in substance (Q3 revenue ~€4.9bn; vendor TTM FCF ~€1.79bn).  
 Q3 US reimbursement and broker caution persist; Investegate bodies remain Future Metals NL (AIM FME) and the annual company-numbers extract is still empty.
