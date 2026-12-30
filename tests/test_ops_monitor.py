@@ -21,6 +21,7 @@ from value_investor.ops_monitor import (
     apply_auto_fixes,
     check_backtest_history,
     check_committed_json,
+    check_cron_job_org_import_job_id_gaps,
     check_engineering_queue,
     check_euro_ingest_cron_primary_drift,
     check_ingest_health_log,
@@ -649,6 +650,23 @@ def test_apply_auto_fixes_dispatches_overdue_ingest_and_paper():
     assert {row["action"] for row in fixes} == {"dispatch_overdue_workflow"}
     assert all(row.fixed for row in findings)
     assert all("dispatched" in (row.action_taken or "") for row in findings)
+
+
+def test_check_cron_job_org_import_job_id_gaps_no_pending_pending_keys(tmp_path: Path) -> None:
+    job_ids = tmp_path / "cron_job_org_job_ids.json"
+    job_ids.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "pending_keys": [],
+                "job_ids": {"ci-data-invariants": 9194304, "ci-main-nightly": 8211777},
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    findings = check_cron_job_org_import_job_id_gaps(job_ids_path=job_ids)
+    assert not any("pending_keys" in (row.summary or "").lower() for row in findings)
 
 
 def test_apply_auto_fixes_dispatches_stale_catalogue_and_quiet_archive():
