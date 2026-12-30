@@ -289,7 +289,9 @@ def test_check_workflow_freshness_suppresses_ops_monitor_self_when_running_in_ac
 
     with (
         patch("value_investor.ops_monitor._github_token", return_value="test-token"),
-        patch("value_investor.ops_monitor.latest_workflow_freshness_anchor", side_effect=fake_anchor),
+        patch(
+            "value_investor.ops_monitor.latest_workflow_freshness_anchor", side_effect=fake_anchor
+        ),
         patch("value_investor.ops_monitor.latest_workflow_run", side_effect=fake_latest),
         patch("value_investor.ops_monitor.recent_workflow_failures", return_value=[]),
         patch("value_investor.ops_monitor.recovery_bundle_in_flight", return_value=(False, [])),
@@ -339,7 +341,9 @@ def test_check_workflow_freshness_suppresses_ops_monitor_overdue_when_recovery_a
 
     with (
         patch("value_investor.ops_monitor._github_token", return_value="test-token"),
-        patch("value_investor.ops_monitor.latest_workflow_freshness_anchor", side_effect=fake_anchor),
+        patch(
+            "value_investor.ops_monitor.latest_workflow_freshness_anchor", side_effect=fake_anchor
+        ),
         patch("value_investor.ops_monitor.latest_workflow_run", side_effect=fake_latest),
         patch("value_investor.ops_monitor.active_workflow_runs", side_effect=fake_active),
         patch("value_investor.ops_monitor.recent_workflow_failures", return_value=[]),
