@@ -574,7 +574,9 @@ def test_gap_fill_retry_exchange_ladder_after_partial_prepare_with_empty_ch_stub
     ticker: str,
 ) -> None:
     """eng-20261229-09 / 7440e074b2d9fd6d: cron quota thin packs must not skip exchange ladder."""
-    from value_investor.research.overlay_refresh import _gap_fill_retry_exchange_filing_bodies_refresh
+    from value_investor.research.overlay_refresh import (
+        _gap_fill_retry_exchange_filing_bodies_refresh,
+    )
 
     thin_prepare = {
         "ch_refetch": {},
