@@ -1428,8 +1428,31 @@ def _check_schedule_derived_workflows(
     if workflows_dir is None or not Path(workflows_dir).is_dir():
         return
     covered = {str(spec["workflow"]) for spec in MONITORED_WORKFLOWS}
+    from value_investor.library_ingest_dispatch import (
+        euro_sprint_cron_slots_promised,
+        load_euro_ingest_dispatch,
+    )
+
+    euro_dispatch = load_euro_ingest_dispatch()
     for scheduled in schedule_watch.scheduled_workflows(Path(workflows_dir)):
         if scheduled.workflow in covered or scheduled.workflow in schedule_watch.EXEMPT:
+            continue
+        if scheduled.workflow == "euro-ingest-loop.yml" and not euro_sprint_cron_slots_promised(
+            euro_dispatch
+        ):
+            checks.append(
+                {
+                    "workflow": scheduled.workflow,
+                    "name": scheduled.name,
+                    "source": "schedule",
+                    "crons": list(scheduled.crons),
+                    "stale": False,
+                    "schedule_promise": False,
+                    "dispatch_mode": (euro_dispatch or {}).get("mode"),
+                    "recent_failures_24h": 0,
+                    "unresolved_failures_24h": 0,
+                }
+            )
             continue
         last_success = latest_workflow_run(
             scheduled.workflow, repo=repo, token=token, status="success"
@@ -1480,6 +1503,55 @@ def _check_schedule_derived_workflows(
                     ),
                 )
             )
+
+
+def check_euro_ingest_cron_primary_drift() -> list[OpsFinding]:
+    """Warn when sprint cron-job.org jobs are disabled while dispatch still wants them."""
+    from value_investor.cron_job_org_state import enabled_applied_map
+    from value_investor.euro_ingest_cron_sync import EURO_DISPATCH_TO_SPEC_KEY
+    from value_investor.library_ingest_dispatch import (
+        cron_enabled_for_dispatch,
+        load_euro_ingest_dispatch,
+    )
+
+    evaluation = load_euro_ingest_dispatch()
+    if not evaluation:
+        return []
+    desired = cron_enabled_for_dispatch(evaluation)
+    applied = enabled_applied_map()
+    sprint_keys = (
+        "morning",
+        "afternoon",
+        "midafternoon",
+        "evening",
+    )
+    drift: list[str] = []
+    for slot in sprint_keys:
+        spec_key = EURO_DISPATCH_TO_SPEC_KEY[slot]
+        want = bool(desired.get(slot))
+        have = applied.get(spec_key)
+        if want and have is False:
+            drift.append(spec_key)
+        if want and have is None:
+            drift.append(f"{spec_key} (never synced)")
+    if not drift:
+        return []
+    mode = str(evaluation.get("mode") or "")
+    return [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title="Euro ingest cron-job.org primary drift",
+            summary=(
+                f"Dispatch mode={mode} expects cron-job.org euro sprint jobs enabled, "
+                f"but committed enabled_applied is off for: {', '.join(drift)}. "
+                "Only late GitHub schedule backups will run until "
+                "`euro-ingest-dispatch --sync-cron` re-enables them (or import-ingest-crons). "
+                "See docs/ops/euro-depth-sprint.md."
+            ),
+            auto_fixable=False,
+        )
+    ]
 
 
 def check_cron_job_org_import_job_id_gaps(
@@ -7817,6 +7889,107 @@ def _scheduled_commit_push_failures(
     return lost, looked
 
 
+def _push_race_workflow_key(row: dict[str, Any]) -> int | str | None:
+    workflow_id = row.get("workflow_id")
+    if workflow_id is not None:
+        return int(workflow_id)
+    path = str(row.get("path") or "").strip()
+    return path or None
+
+
+def _successful_run_created_times(
+    *,
+    owner: str,
+    name: str,
+    token: str,
+    workflow_key: int | str,
+    since: datetime,
+    end: str,
+) -> list[datetime]:
+    """Success run start times for one workflow in the push-race window."""
+    if isinstance(workflow_key, int):
+        base = f"/repos/{owner}/{name}/actions/workflows/{workflow_key}/runs"
+    else:
+        wf_path = str(workflow_key).lstrip("/")
+        if "/" in wf_path:
+            wf_path = wf_path.rsplit("/", 1)[-1]
+        if not wf_path.endswith(".yml"):
+            return []
+        base = f"/repos/{owner}/{name}/actions/workflows/{wf_path}/runs"
+    times: list[datetime] = []
+    page = 1
+    while page <= 3:
+        payload = github_api_get(
+            f"{base}?status=success&per_page=100&page={page}&created={since.date().isoformat()}..{end}",
+            token=token,
+        )
+        batch = list((payload or {}).get("workflow_runs") or [])
+        if not batch:
+            break
+        for row in batch:
+            if not isinstance(row, dict):
+                continue
+            if str(row.get("conclusion") or "") != "success":
+                continue
+            created = _parse_github_time(str(row.get("created_at") or ""))
+            if created is not None and created >= since:
+                times.append(created)
+        if len(batch) < 100:
+            break
+        page += 1
+    return times
+
+
+def _partition_recovered_push_race_failures(
+    lost: list[tuple[dict[str, Any], str, int | None]],
+    *,
+    repo: str,
+    token: str,
+    within_days: int = PUSH_RACE_WINDOW_DAYS,
+) -> tuple[
+    list[tuple[dict[str, Any], str, int | None]],
+    list[tuple[dict[str, Any], str, int | None]],
+]:
+    """Split push-race failures recovered by a later success on the same workflow."""
+    if not lost:
+        return [], []
+    owner, name = repo.split("/", 1)
+    since = datetime.now(UTC) - timedelta(days=within_days)
+    end = datetime.now(UTC).date().isoformat()
+    keys = {_push_race_workflow_key(row) for row, _, _ in lost}
+    keys.discard(None)
+    success_by_key: dict[int | str, list[datetime]] = {}
+    for key in keys:
+        if key is None:
+            continue
+        success_by_key[key] = _successful_run_created_times(
+            owner=owner,
+            name=name,
+            token=token,
+            workflow_key=key,
+            since=since,
+            end=end,
+        )
+    unrecovered: list[tuple[dict[str, Any], str, int | None]] = []
+    recovered: list[tuple[dict[str, Any], str, int | None]] = []
+    for item in lost:
+        row, step_name, job_id = item
+        failure_at = _parse_github_time(str(row.get("created_at") or ""))
+        key = _push_race_workflow_key(row)
+        successes = success_by_key.get(key, []) if key is not None else []
+        if failure_at is not None and any(ts > failure_at for ts in successes):
+            recovered.append(item)
+        else:
+            unrecovered.append(item)
+    return unrecovered, recovered
+
+
+def _push_race_run_example(row: dict[str, Any], step_name: str) -> str:
+    run_name = str(row.get("name") or row.get("display_title") or "run")
+    run_id = row.get("id")
+    return f"{run_name} #{run_id} ({step_name})"
+
+
 def check_scheduled_push_race(
     *,
     repo: str | None = None,
@@ -7836,23 +8009,35 @@ def check_scheduled_push_race(
     lost, looked = _scheduled_commit_push_failures(repo=repo, token=token, within_days=within_days)
     if not lost:
         return []
+    unrecovered, recovered = _partition_recovered_push_race_failures(
+        lost, repo=repo, token=token, within_days=within_days
+    )
+    if not unrecovered:
+        return []
     day_counts = _commit_counts_by_day(owner, name, token=token, days=within_days)
     day_text = ", ".join(
         f"{day} {count if count is not None else '?'}" for day, count in day_counts
     )
-    examples: list[str] = []
-    for row, step_name, _job_id in lost[:8]:
-        run_name = str(row.get("name") or row.get("display_title") or "run")
-        run_id = row.get("id")
-        examples.append(f"{run_name} #{run_id} ({step_name})")
+    examples = [_push_race_run_example(row, step_name) for row, step_name, _ in unrecovered[:8]]
+    recovered_clause = ""
+    if recovered:
+        recovered_examples = [
+            _push_race_run_example(row, step_name) for row, step_name, _ in recovered[:6]
+        ]
+        recovered_clause = (
+            f" {len(recovered)} older push-step failure(s) on the same workflow "
+            f"recovered after a later success (not counted): "
+            f"{'; '.join(recovered_examples)}."
+        )
     extra = ""
     if looked >= PUSH_RACE_RUN_CAP:
         extra = f" Looked at the newest {PUSH_RACE_RUN_CAP} failed scheduled runs."
     summary = (
-        f"{len(lost)} scheduled run(s) in the last {within_days} days failed on a "
-        f"commit/push step ({looked} scheduled failure(s) checked). "
+        f"{len(unrecovered)} scheduled run(s) in the last {within_days} days failed on a "
+        f"commit/push step without a later success on the same workflow "
+        f"({looked} scheduled failure(s) checked).{recovered_clause} "
         f"Main commits per UTC day: {day_text}. "
-        f"Examples: {'; '.join(examples)}.{extra}"
+        f"Unrecovered examples: {'; '.join(examples)}.{extra}"
     )
     return [
         OpsFinding(
@@ -7880,8 +8065,13 @@ def check_scheduled_push_race_exhaustion(
     lost, looked = _scheduled_commit_push_failures(repo=repo, token=token, within_days=within_days)
     if not lost:
         return []
+    unrecovered, _recovered = _partition_recovered_push_race_failures(
+        lost, repo=repo, token=token, within_days=within_days
+    )
+    if not unrecovered:
+        return []
     exhausted: list[tuple[dict[str, Any], str]] = []
-    for row, step_name, job_id in lost[:log_sample_cap]:
+    for row, step_name, job_id in unrecovered[:log_sample_cap]:
         if job_id is None:
             continue
         try:
@@ -8065,6 +8255,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_data_self_heal))
     findings.extend(_guarded_check(check_workflow_dispatch_queue))
     findings.extend(_guarded_check(check_cron_job_org_import_job_id_gaps))
+    findings.extend(_guarded_check(check_euro_ingest_cron_primary_drift))
     findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
     findings.extend(_guarded_check(check_scheduled_push_race_exhaustion, repo=repo, token=token))
     findings.extend(_guarded_check(check_thin_memo_learning_gap))

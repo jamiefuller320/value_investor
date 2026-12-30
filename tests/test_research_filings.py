@@ -1193,6 +1193,124 @@ def test_eng_20261220_03_fetch_megp_annual_ocf_when_yahoo_info_free_cashflow_is_
     assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
 
 
+def test_eng_20261230_02_ingest_refresh_then_fetch_backfills_megp_cashflow(
+    tmp_path: Path, monkeypatch
+):
+    """Regression (eng-20261230-02): ingest refresh + fetch backfill OCF/FCF when Yahoo cashflow is null."""
+    from types import SimpleNamespace
+
+    from value_investor import fetch as fetch_mod
+    from value_investor.models.piotroski import PiotroskiFScoreModel
+
+    monkeypatch.chdir(tmp_path)
+    sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    sources.mkdir(parents=True)
+    financials = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_762_000.0,
+                "Free Cash Flow": 25_153_000.0,
+            },
+        },
+    }
+    (sources / "financials_annual.json").write_text(json.dumps(financials), encoding="utf-8")
+
+    refresh = refresh_sources_yahoo_cashflow_metrics(ticker="MEGP.L", sources_dir=sources)
+    assert refresh["updated"] is True
+    assert refresh["operating_cashflow"] == pytest.approx(90_762_000.0)
+
+    class DummyTicker:
+        @property
+        def info(self):
+            return {
+                "longName": "ME Group International plc",
+                "marketCap": 2_000_000_000.0,
+                "netIncomeToCommon": 56_572_000.0,
+            }
+
+        @property
+        def fast_info(self):
+            return SimpleNamespace(market_cap=2_000_000_000.0)
+
+        @property
+        def balance_sheet(self):
+            return None
+
+        @property
+        def income_stmt(self):
+            return None
+
+        @property
+        def cashflow(self):
+            return None
+
+        financials = pd.DataFrame()
+        quarterly_financials = None
+
+    fetch_mod.fetch_company_metrics._cashflow_fallback_installed = False  # type: ignore[attr-defined]
+    install_fetch_cashflow_fallback()
+
+    with patch.object(fetch_mod.yf, "Ticker", lambda _sym: DummyTicker()):
+        metrics = fetch_mod.fetch_company_metrics("MEGP.L")
+
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
+    assert metrics.data_sources.get("operating_cashflow") == "yahoo_financials_annual"
+    assert metrics.data_sources.get("free_cashflow") == "yahoo_financials_annual"
+
+    row = metrics.to_dict()
+    row["net_income"] = 56_572_000.0
+    piotroski = PiotroskiFScoreModel().evaluate(row)
+    components = (piotroski.details or {}).get("components") or []
+    assert any(
+        c.get("name") == "positive operating cash flow" and c.get("passed") for c in components
+    )
+
+
+def test_eng_20261230_02_supplement_uses_richest_annual_when_caller_passes_thin_financials(
+    tmp_path: Path,
+    monkeypatch,
+):
+    """Prefer merged committed annual JSON when ingest hands in a thin ``financials`` payload."""
+    monkeypatch.chdir(tmp_path)
+    output_sources = tmp_path / "output" / "research" / "MEGP.L" / "sources"
+    output_sources.mkdir(parents=True)
+    thin = {
+        "ticker": "MEGP.L",
+        "cash_flow": {"2025": {"Free Cash Flow": 12_000_000.0}},
+        "cashflow_metrics": {},
+    }
+    (output_sources / "financials_annual.json").write_text(json.dumps(thin), encoding="utf-8")
+
+    committed_sources = tmp_path / "docs" / "data" / "research" / "MEGP.L" / "sources"
+    committed_sources.mkdir(parents=True)
+    rich = {
+        "ticker": "MEGP.L",
+        "cash_flow": {
+            "2025": {
+                "Operating Cash Flow": 90_762_000.0,
+                "Free Cash Flow": 25_153_000.0,
+            },
+        },
+    }
+    (committed_sources / "financials_annual.json").write_text(json.dumps(rich), encoding="utf-8")
+
+    metrics = CompanyMetrics(ticker="MEGP.L", operating_cashflow=None, free_cashflow=None)
+    filled = supplement_company_metrics_cashflow(
+        metrics,
+        financials=thin,
+        ticker="MEGP.L",
+        output_dir=Path("output"),
+        allow_live_fetch=False,
+    )
+
+    assert "operating_cashflow" in filled
+    assert "free_cashflow" in filled
+    assert metrics.operating_cashflow == pytest.approx(90_762_000.0)
+    assert metrics.free_cashflow == pytest.approx(25_153_000.0)
+
+
 def test_eng_20261222_03_fetch_syncs_megp_ocf_from_financials_annual_when_yahoo_empty(
     tmp_path: Path, monkeypatch
 ):

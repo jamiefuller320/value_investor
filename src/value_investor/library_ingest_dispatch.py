@@ -742,6 +742,27 @@ def apply_library_maintenance_schedule(evaluation: dict[str, Any]) -> dict[str, 
     return evaluation
 
 
+EURO_SPRINT_CRON_FIELDS = (
+    "cron_morning",
+    "cron_afternoon",
+    "cron_midafternoon",
+    "cron_evening",
+)
+
+
+def euro_sprint_cron_slots_promised(evaluation: dict[str, Any] | None = None) -> bool:
+    """True when cron-job.org euro sprint slots should fire (focus market sprinting).
+
+    When false (maintenance / exhausted / idle), library-ingest-maintenance owns
+    deepen and GitHub ``schedule`` backups for euro-ingest-loop are not a freshness
+    promise.
+    """
+    row = evaluation if evaluation is not None else load_euro_ingest_dispatch()
+    if not row:
+        return True
+    return any(bool(row.get(field)) for field in EURO_SPRINT_CRON_FIELDS)
+
+
 def cron_enabled_for_dispatch(evaluation: dict[str, Any]) -> dict[str, bool]:
     maintenance = bool(evaluation.get("cron_maintenance")) or bool(
         evaluation.get("should_run_library_maintenance")
@@ -776,7 +797,9 @@ __all__ = [
     "MODE_SPRINT",
     "SPRINT_CONFIG",
     "apply_library_maintenance_schedule",
+    "EURO_SPRINT_CRON_FIELDS",
     "cron_enabled_for_dispatch",
+    "euro_sprint_cron_slots_promised",
     "evaluate_euro_ingest_dispatch",
     "evaluate_library_ingest_dispatch",
     "PARALLEL_SPRINT_POLICY_KEYS",
