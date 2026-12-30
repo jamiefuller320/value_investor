@@ -1,6 +1,6 @@
 # NVR, Inc. (NVR) — Research memo
 
-_Version 31 · Updated 2026-12-29T22:36:42.885201+00:00 · Mode: structured_verdict_update_
+_Version 32 · Updated 2026-12-30T00:39:40.259825+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.74
 Call63: underperform
-Rationale: Empty late-29 Dec news and unchanged filings leave Q3 orders, margin and nine-month earnings trends weakening the buy case despite strong cash and repurchases.
+Rationale: No new disclosures on 30 Dec; on-file Q3 orders, margin and nine-month earnings trends still weaken the buy case despite strong cash and repurchases.
 RiskTags: cyclical, regulatory, competitive, leverage
 
 ## Weekly updates
@@ -154,5 +154,10 @@ Screen **buy** signal unchanged.
 
 ### 2026-12-29T22:36:42.885201+00:00
 No material change: empty news batch since the 20:38 UTC verdict and EDGAR re-fetch on 29 Dec (22:36 UTC) adds nothing after the 4 Nov Q3 10-Q.  
+On-file Q3 orders (−7%), 18.3% gross margin and nine-month net income (−30%) still dominate versus ~$1.1bn cash and buybacks.  
+Screen **buy** signal unchanged.
+
+### 2026-12-30T00:39:40.259825+00:00
+No material change: the news batch since 29 Dec (22:36 UTC) is empty and the 30 Dec EDGAR re-fetch adds nothing after the 4 Nov Q3 10-Q.  
 On-file Q3 orders (−7%), 18.3% gross margin and nine-month net income (−30%) still dominate versus ~$1.1bn cash and buybacks.  
 Screen **buy** signal unchanged.

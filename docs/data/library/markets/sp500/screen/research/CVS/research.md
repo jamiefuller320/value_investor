@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 77 · Updated 2026-12-29T22:15:15.732270+00:00 · Mode: structured_verdict_update_
+_Version 78 · Updated 2026-12-30T00:15:22.512436+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -384,3 +384,8 @@ No material change to the accumulate overlay versus the 18:48 refresh.
 Since 20:15 UTC on 29 Dec, the batch adds one UnitedHealth-only Mark Cuban/FTC Surgery Partners headline; CVS is not named (news only).  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; retail–insurance split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 20:15 refresh.
+
+### 2026-12-30T00:15:22.512436+00:00
+Since 29 Dec 22:15 UTC, one TIKR retiree dividend-comparison headline is commentary only, not filings.  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 29 Dec refresh.

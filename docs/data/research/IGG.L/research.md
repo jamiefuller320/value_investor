@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 52 · Updated 2026-12-29T22:22:20.485757+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2026-12-30T00:23:41.695814+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Empty post–20:23 news and 22:22 filings add nothing after 14 Dec; buy screen, £486m FCF and accumulate timing modestly confirm; EPS-basis and Jersey governance watches remain.
+Rationale: Empty 30 Dec news and filing pull add nothing after 14 Dec; buy screen, £486m FCF and accumulate timing modestly confirm; EPS-basis and Jersey governance watches remain.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -261,3 +261,8 @@ Buy screen unchanged on filing-backed FCF £486m (22 weeks, accumulate timing); 
 No new trading statements, accounts, or RNS since the 20:23 refresh; the 29 Dec 22:22 filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
 The post–20:23 news batch (`news_batch_20261229_222139.json`) is empty.  
 Buy screen unchanged on filing-backed FCF £486m (22 weeks, accumulate timing); EPS-basis and Jersey governance watch items persist.
+
+### 2026-12-30T00:23:41.695814+00:00
+No new trading statements, accounts, or RNS since the 29 Dec refresh; the 30 Dec filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+The post–22:22 news batch is empty.  
+Buy screen unchanged (22 weeks, accumulate timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches persist.

@@ -1,6 +1,6 @@
 # The Cigna Group (CI) — Research memo
 
-_Version 82 · Updated 2026-12-29T22:12:26.122489+00:00 · Mode: structured_verdict_update_
+_Version 83 · Updated 2026-12-30T00:11:34.081983+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -409,4 +409,9 @@ Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/C
 ### 2026-12-29T22:12:26.122489+00:00
 No material change since the 29 Dec 20:12 UTC refresh.  
 The 22:12 UTC news batch is empty; no new The Cigna Group SEC disclosures in supplied sources.  
+Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/CMS themes are unchanged.
+
+### 2026-12-30T00:11:34.081983+00:00
+No material change since the 29 Dec 22:12 UTC refresh.  
+The 30 Dec news batch is empty; no new The Cigna Group SEC disclosures in supplied sources.  
 Filing-backed ≥$30.60 adjusted-EPS floor, Evernorth margin, IFP exit and PBM/CMS themes are unchanged.

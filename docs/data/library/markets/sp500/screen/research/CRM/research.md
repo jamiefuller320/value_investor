@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 93 · Updated 2026-12-29T22:13:26.204759+00:00 · Mode: structured_verdict_update_
+_Version 94 · Updated 2026-12-30T00:13:03.436990+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -461,3 +461,8 @@ No material change.
 Since 20:13 UTC, Yahoo adds a sector video on a continuing “stealth SaaSpocalypse”; a Mizuho 2027 stock-pick piece is not CRM-specific.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged.  
 Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/Braze context are unchanged.
+
+### 2026-12-30T00:13:03.436990+00:00
+The 30 Dec news batch adds no articles since the 29 Dec 22:13 UTC refresh.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+No material change.
