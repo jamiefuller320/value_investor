@@ -872,7 +872,11 @@ def test_gap_fill_euro_catalogue_handoff_retries_primary_after_partial_missing_p
     patches = stubs + (
         patch(
             "value_investor.research.gap_fill_sources.refetch_missing_filing_bodies",
-            return_value={"fetched": 1, "with_body_after": 1, "note": "refetch_missing_filing_bodies"},
+            return_value={
+                "fetched": 1,
+                "with_body_after": 1,
+                "note": "refetch_missing_filing_bodies",
+            },
         ),
     )
     for stub in patches:
