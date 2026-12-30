@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-29T07:59:25.807269+00:00
+Track: `buy_tier_level` · updated 2026-12-30T00:48:48.823780+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **6** / 27 (22% count, 22% NAV)
+- Losers: **6** / 25 (24% count, 24% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -76,12 +76,6 @@ Track: `buy_tier_level` · updated 2026-12-29T07:59:25.807269+00:00
 - data_quality 1.00
 - conviction 50%
 
-### WHC.AX — weakening / watch_review (-0.7%)
-- research verdict neutral
-- conviction 25% below intact floor
-- still buy
-- cheapness family still passes
-
 ### WGX.AX — intact / hold_tolerate (+0.3%)
 - still buy
 - research accumulate
@@ -95,13 +89,6 @@ Track: `buy_tier_level` · updated 2026-12-29T07:59:25.807269+00:00
 - cheapness family still passes
 - data_quality 1.00
 - conviction 44%
-
-### WAF.AX — intact / hold_tolerate (+2.5%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 0.95
-- conviction 56%
 
 ### WDS.AX — weakening / watch_review (+3.2%)
 - research verdict caution
