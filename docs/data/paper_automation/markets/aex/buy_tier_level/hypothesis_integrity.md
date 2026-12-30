@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-29T08:02:21.585838+00:00
+Track: `buy_tier_level` · updated 2026-12-30T14:18:51.729451+00:00
 
 ## Portfolio loser feedback
 
@@ -34,10 +34,12 @@ Track: `buy_tier_level` · updated 2026-12-29T08:02:21.585838+00:00
 - data_quality 1.00
 - conviction 39%
 
-### AKZA.AS — weakening / watch_review (+0.4%)
-- research verdict neutral
+### AKZA.AS — intact / hold_tolerate (+0.4%)
 - still buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 59%
 
 ### AD.AS — intact / hold_tolerate (+1.6%)
 - still strong_buy

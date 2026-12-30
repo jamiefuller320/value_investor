@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-29T08:02:11.753350+00:00
+Track: `buy_tier_level` · updated 2026-12-30T14:18:49.921893+00:00
 
 ## Portfolio loser feedback
 
@@ -10,10 +10,12 @@ Track: `buy_tier_level` · updated 2026-12-29T08:02:11.753350+00:00
 
 ## Holding reviews
 
-### ACS.MC — weakening / watch_review (-2.4%)
-- research verdict neutral
+### ACS.MC — intact / hold_tolerate (-2.4%)
 - still buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 52%
 
 ### REP.MC — intact / hold_tolerate (-0.0%)
 - still strong_buy
