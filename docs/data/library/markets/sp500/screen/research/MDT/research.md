@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 34 · Updated 2026-12-30T00:34:32.934310+00:00 · Mode: structured_verdict_update_
+_Version 35 · Updated 2026-12-30T03:17:06.365633+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Empty 30 Dec batch; no filings since 2 Dec Q2 10-Q—filed growth and MiniMed separation support accumulate but only partly confirm the strong_buy screen.
+Rationale: Empty 03:16 batch; 2 Dec Q2 10-Q organic growth and MiniMed separation support accumulate but recall, leverage and litigation only partly align with strong_buy.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -178,4 +178,9 @@ Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separatio
 ### 2026-12-30T00:34:32.934310+00:00
 No material change since the 29 Dec 22:32 UTC refresh.  
 The 30 Dec news batch is empty; no new filings or company disclosures.  
+Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.
+
+### 2026-12-30T03:17:06.365633+00:00
+No material change since the 30 Dec 00:34 UTC refresh.  
+The 03:16 UTC news batch is empty; no new filings or company disclosures.  
 Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.

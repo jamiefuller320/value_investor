@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 78 · Updated 2026-12-30T00:15:22.512436+00:00 · Mode: structured_verdict_update_
+_Version 79 · Updated 2026-12-30T02:56:43.588449+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -389,3 +389,8 @@ No material change to the accumulate overlay versus the 20:15 refresh.
 Since 29 Dec 22:15 UTC, one TIKR retiree dividend-comparison headline is commentary only, not filings.  
 No new SEC extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.  
 No material change to the accumulate overlay versus the 29 Dec refresh.
+
+### 2026-12-30T02:56:43.588449+00:00
+Since 00:15 UTC on 30 Dec, one McKesson F2027 outlook piece mentions an extended CVS Health distribution relationship; CVS is peripheral (news only, not filings).  
+No new SEC extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay versus the 00:15 refresh.

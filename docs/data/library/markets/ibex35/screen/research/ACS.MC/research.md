@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 6 · Updated 2026-12-29T23:32:05.104956+00:00 · Mode: structured_verdict_update_
+_Version 7 · Updated 2026-12-30T02:12:47.306893+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -37,5 +37,10 @@ ESEF FY25 filing bodies still describe pension underfunding; structured year-in-
 
 ### 2026-12-29T23:32:05.104956+00:00
 No new articles in the since-last-run news batch (empty since 21:38 UTC); financials and filings were re-fetched at 23:30–23:31 UTC.  
+FY25 vendor FCF ~€2.30bn, net debt ~€2.31bn, screen filing FCF ~€1.30bn and TTM FCF ~€0 are unchanged.  
+ESEF FY25 filing bodies still describe pension underfunding; structured year-in-numbers extraction remains empty.
+
+### 2026-12-30T02:12:47.306893+00:00
+No new articles in the since-last-run news batch (empty since 23:32 UTC on 29 Dec); financials were re-fetched at 02:10 UTC and filings at 02:12 UTC on 30 Dec.  
 FY25 vendor FCF ~€2.30bn, net debt ~€2.31bn, screen filing FCF ~€1.30bn and TTM FCF ~€0 are unchanged.  
 ESEF FY25 filing bodies still describe pension underfunding; structured year-in-numbers extraction remains empty.
