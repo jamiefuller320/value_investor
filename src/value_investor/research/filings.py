@@ -4405,6 +4405,10 @@ _HOLDING_DISCLOSURE_PATTERNS = (
     r"\bform\s*8\.5\b",
     # Irish Takeover Panel EPT stubs (Form 38.5) and dealer disclosures on other issuers.
     r"\bform\s*38\.5\b",
+    # eng-20261230-04: BARC.L igc-20261230-01 — Investegate slugs drop spaces (form8-5…, irishform38-5…).
+    r"form8[\-\.]5",
+    r"form38[\-\.]5",
+    r"\birishform38\b",
     r"\birish takeover panel\b",
     r"\bept/non-ri\b",
     r"\bnotification of major holdings\b",
