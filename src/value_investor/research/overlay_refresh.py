@@ -93,6 +93,8 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     Finding family ``b5ab3b2028c26f3e`` (cron-job.org import jobId map incomplete): when
     ingest-loop cron slots are pending, Saturday deepen may not run; cold/archive hydrate
     notes must not block the UK primary ladder on Sunday ingest-improvement gap-closure.
+    Finding family ``7440e074b2d9fd6d`` (cron-job.org quota): same when daily API quota
+    blocks ingest-loop crons and Sunday gap-closure must deepen bodies from hydrate alone.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -537,6 +539,8 @@ def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
     trace: DTE.DE, TTE.PA, VOE.VI).
     Finding family ``b5ab3b2028c26f3e`` (cron-job.org import jobId map incomplete): same hydrate
     guard as UK when scheduled ingest-loop crons are not yet committed.
+    Finding family ``7440e074b2d9fd6d`` (cron-job.org quota): same when API quota blocks
+    scheduled ingest-loop runs.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -548,6 +552,35 @@ def _gap_fill_retry_euro_primary_body_refresh(payload: dict[str, Any]) -> bool:
     if int(body.get("fetched") or 0) <= 0:
         return True
     return note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH
+
+
+def _gap_fill_retry_exchange_filing_bodies_refresh(
+    payload: dict[str, Any],
+    *,
+    ladder_note: str,
+    refresh_key: str,
+) -> bool:
+    """True when gap-closure should run an ``exchange_filings_full`` ladder after ``prepare``.
+
+    ``prepare_gap_fill_source_pack`` only runs ``refetch_missing_filing_bodies`` for ASX,
+    TSX, and Asia library shards; a partial pass with ``fetched`` > 0 must not skip the
+    regional exchange re-ingest on ingest-improvement gap-closure. Finding family
+    ``afa8f40f7e8d96df`` (Automation scheduling needs attention): P1 filing body gaps when
+    factory ingest loops were behind.
+    Finding family ``7440e074b2d9fd6d`` (cron-job.org quota): missed ingest-loop crons when
+    daily API quota is exhausted leave thin ``prepare`` packs; cold/archive hydrate and
+    partial missing-body passes must not block ASX/TSX/Asia ladders on Sunday
+    ingest-improvement gap-closure (``ch_refetch`` is always present but empty on these packs,
+    so the UK primary retry helper wrongly skipped the ladder).
+    """
+    body = dict(payload.get("body_refetch") or {})
+    note = str(body.get("note") or "")
+    if ladder_note in note:
+        return False
+    prior = dict(payload.get(refresh_key) or {})
+    if ladder_note in str(prior.get("note") or ""):
+        return False
+    return True
 
 
 _GAP_FILL_TSX_ASIA_BUCKETS = frozenset({"tsx", "asia"})
@@ -2075,7 +2108,11 @@ def install_gap_fill_asx_filing_bodies_refresh_hook() -> None:
 
         asx_refresh: dict[str, Any] | None = None
         try:
-            if _gap_fill_retry_uk_primary_body_refresh(payload):
+            if _gap_fill_retry_exchange_filing_bodies_refresh(
+                payload,
+                ladder_note="refetch_asx_exchange_filing_bodies",
+                refresh_key="asx_exchange_body_refresh",
+            ):
                 asx_refresh = _refetch_asx_exchange_filing_bodies(
                     filings_dir,
                     ticker=ticker,
@@ -2429,7 +2466,16 @@ def install_gap_fill_tsx_asia_filing_bodies_refresh_hook() -> None:
 
         exchange_refresh: dict[str, Any] | None = None
         try:
-            if _gap_fill_retry_uk_primary_body_refresh(payload):
+            ladder_note = (
+                "refetch_tsx_exchange_filing_bodies"
+                if bucket == "tsx"
+                else "refetch_asia_exchange_filing_bodies"
+            )
+            if _gap_fill_retry_exchange_filing_bodies_refresh(
+                payload,
+                ladder_note=ladder_note,
+                refresh_key=refresh_key,
+            ):
                 refetch = (
                     _refetch_tsx_exchange_filing_bodies
                     if bucket == "tsx"
@@ -2448,12 +2494,7 @@ def install_gap_fill_tsx_asia_filing_bodies_refresh_hook() -> None:
                     payload.get(refresh_key) or payload.get("body_refetch") or {}
                 )
                 exchange_refresh.setdefault("ticker", ticker)
-                note = (
-                    "refetch_tsx_exchange_filing_bodies"
-                    if bucket == "tsx"
-                    else "refetch_asia_exchange_filing_bodies"
-                )
-                exchange_refresh.setdefault("note", note)
+                exchange_refresh.setdefault("note", ladder_note)
         except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
             logger.warning("TSX/Asia exchange body gap-fill refresh failed for %s: %s", ticker, exc)
             exchange_refresh = {"fetched": 0, "ticker": ticker, "note": str(exc)}

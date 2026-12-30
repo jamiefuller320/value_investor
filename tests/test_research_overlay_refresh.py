@@ -560,6 +560,47 @@ def test_gap_fill_retry_euro_primary_after_combined_archive_hydrate() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("refresh_key", "ladder_note", "ticker"),
+    [
+        ("asx_exchange_body_refresh", "refetch_asx_exchange_filing_bodies", "NEM.AX"),
+        ("tsx_exchange_body_refresh", "refetch_tsx_exchange_filing_bodies", "MRU.TO"),
+        ("asia_exchange_body_refresh", "refetch_asia_exchange_filing_bodies", "1109.HK"),
+    ],
+)
+def test_gap_fill_retry_exchange_ladder_after_partial_prepare_with_empty_ch_stub(
+    refresh_key: str,
+    ladder_note: str,
+    ticker: str,
+) -> None:
+    """eng-20261229-09 / 7440e074b2d9fd6d: cron quota thin packs must not skip exchange ladder."""
+    from value_investor.research.overlay_refresh import (
+        _gap_fill_retry_exchange_filing_bodies_refresh,
+    )
+
+    thin_prepare = {
+        "ch_refetch": {},
+        "body_refetch": {
+            "fetched": 2,
+            "note": "refetch_missing_filing_bodies",
+            "ticker": ticker,
+        },
+    }
+    assert _gap_fill_retry_exchange_filing_bodies_refresh(
+        thin_prepare,
+        ladder_note=ladder_note,
+        refresh_key=refresh_key,
+    )
+    assert not _gap_fill_retry_exchange_filing_bodies_refresh(
+        {
+            **thin_prepare,
+            "body_refetch": {**thin_prepare["body_refetch"], "note": ladder_note},
+        },
+        ladder_note=ladder_note,
+        refresh_key=refresh_key,
+    )
+
+
 def test_gap_fill_retry_us_exchange_body_refresh_after_partial_prepare() -> None:
     """eng-20261222-07 / a53db6458ccfa100: partial missing refetch must not skip EDGAR ladder."""
     from value_investor.research.overlay_refresh import _gap_fill_retry_us_exchange_body_refresh
