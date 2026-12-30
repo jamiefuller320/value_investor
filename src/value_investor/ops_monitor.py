@@ -1428,8 +1428,31 @@ def _check_schedule_derived_workflows(
     if workflows_dir is None or not Path(workflows_dir).is_dir():
         return
     covered = {str(spec["workflow"]) for spec in MONITORED_WORKFLOWS}
+    from value_investor.library_ingest_dispatch import (
+        euro_sprint_cron_slots_promised,
+        load_euro_ingest_dispatch,
+    )
+
+    euro_dispatch = load_euro_ingest_dispatch()
     for scheduled in schedule_watch.scheduled_workflows(Path(workflows_dir)):
         if scheduled.workflow in covered or scheduled.workflow in schedule_watch.EXEMPT:
+            continue
+        if scheduled.workflow == "euro-ingest-loop.yml" and not euro_sprint_cron_slots_promised(
+            euro_dispatch
+        ):
+            checks.append(
+                {
+                    "workflow": scheduled.workflow,
+                    "name": scheduled.name,
+                    "source": "schedule",
+                    "crons": list(scheduled.crons),
+                    "stale": False,
+                    "schedule_promise": False,
+                    "dispatch_mode": (euro_dispatch or {}).get("mode"),
+                    "recent_failures_24h": 0,
+                    "unresolved_failures_24h": 0,
+                }
+            )
             continue
         last_success = latest_workflow_run(
             scheduled.workflow, repo=repo, token=token, status="success"
@@ -1480,6 +1503,55 @@ def _check_schedule_derived_workflows(
                     ),
                 )
             )
+
+
+def check_euro_ingest_cron_primary_drift() -> list[OpsFinding]:
+    """Warn when sprint cron-job.org jobs are disabled while dispatch still wants them."""
+    from value_investor.cron_job_org_state import enabled_applied_map
+    from value_investor.euro_ingest_cron_sync import EURO_DISPATCH_TO_SPEC_KEY
+    from value_investor.library_ingest_dispatch import (
+        cron_enabled_for_dispatch,
+        load_euro_ingest_dispatch,
+    )
+
+    evaluation = load_euro_ingest_dispatch()
+    if not evaluation:
+        return []
+    desired = cron_enabled_for_dispatch(evaluation)
+    applied = enabled_applied_map()
+    sprint_keys = (
+        "morning",
+        "afternoon",
+        "midafternoon",
+        "evening",
+    )
+    drift: list[str] = []
+    for slot in sprint_keys:
+        spec_key = EURO_DISPATCH_TO_SPEC_KEY[slot]
+        want = bool(desired.get(slot))
+        have = applied.get(spec_key)
+        if want and have is False:
+            drift.append(spec_key)
+        if want and have is None:
+            drift.append(f"{spec_key} (never synced)")
+    if not drift:
+        return []
+    mode = str(evaluation.get("mode") or "")
+    return [
+        OpsFinding(
+            severity="warn",
+            category="workflows",
+            title="Euro ingest cron-job.org primary drift",
+            summary=(
+                f"Dispatch mode={mode} expects cron-job.org euro sprint jobs enabled, "
+                f"but committed enabled_applied is off for: {', '.join(drift)}. "
+                "Only late GitHub schedule backups will run until "
+                "`euro-ingest-dispatch --sync-cron` re-enables them (or import-ingest-crons). "
+                "See docs/ops/euro-depth-sprint.md."
+            ),
+            auto_fixable=False,
+        )
+    ]
 
 
 def check_cron_job_org_import_job_id_gaps(
@@ -8065,6 +8137,7 @@ def collect_ops_findings(
     findings.extend(_guarded_check(check_data_self_heal))
     findings.extend(_guarded_check(check_workflow_dispatch_queue))
     findings.extend(_guarded_check(check_cron_job_org_import_job_id_gaps))
+    findings.extend(_guarded_check(check_euro_ingest_cron_primary_drift))
     findings.extend(_guarded_check(check_scheduled_push_race, repo=repo, token=token))
     findings.extend(_guarded_check(check_scheduled_push_race_exhaustion, repo=repo, token=token))
     findings.extend(_guarded_check(check_thin_memo_learning_gap))

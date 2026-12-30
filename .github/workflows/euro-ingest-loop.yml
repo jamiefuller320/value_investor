@@ -64,11 +64,94 @@ permissions:
   actions: write
 
 concurrency:
-  group: euro-ingest-loop
+  # GitHub schedule backups sit in their own group so a late backup cannot
+  # supersede the queued cron-job.org primary; backup_guard skips covered slots.
+  group: euro-ingest-loop${{ github.event_name == 'schedule' && '-backup' || '' }}
   cancel-in-progress: false
 
 jobs:
+  schedule_promise:
+    runs-on: ubuntu-latest
+    outputs:
+      skip_workflow: ${{ steps.promise.outputs.skip_workflow }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'schedule'
+
+      - uses: actions/setup-python@v6
+        if: github.event_name == 'schedule'
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        if: github.event_name == 'schedule'
+        run: bash scripts/gha_pip_install.sh -e .
+
+      - name: Skip GitHub backup when euro sprint crons are off
+        id: promise
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "${EVENT}" != "schedule" ]; then
+            echo "skip_workflow=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ftse-library euro-ingest-dispatch --json --json-path /tmp/euro_dispatch_promise.json
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          data = json.loads(Path("/tmp/euro_dispatch_promise.json").read_text())
+          promised = any(
+              bool(data.get(k))
+              for k in (
+                  "cron_morning",
+                  "cron_afternoon",
+                  "cron_midafternoon",
+                  "cron_evening",
+              )
+          )
+          mode = data.get("mode", "")
+          out = Path(os.environ["GITHUB_OUTPUT"])
+          if promised:
+              out.write_text("skip_workflow=false\n", encoding="utf-8")
+          else:
+              out.write_text(
+                  f"skip_workflow=true\n"
+                  f"reason=dispatch_mode_{mode or 'unknown'}_sprint_crons_off\n",
+                  encoding="utf-8",
+              )
+          PY
+
+  backup_guard:
+    needs: schedule_promise
+    if: needs.schedule_promise.outputs.skip_workflow != 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'schedule'
+        with:
+          sparse-checkout: scripts/schedule_backup_guard.js
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+
+      - name: Skip GitHub backup when the primary covered this slot
+        id: guard
+        if: github.event_name == 'schedule'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const guard = require(`${process.env.GITHUB_WORKSPACE}/scripts/schedule_backup_guard.js`);
+            await guard({ github, context, core, workflowId: 'euro-ingest-loop.yml' });
+
   check:
+    needs: [schedule_promise, backup_guard]
+    if: >-
+      needs.schedule_promise.outputs.skip_workflow != 'true'
+      && needs.backup_guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.gate.outputs.should_run }}
