@@ -1,14 +1,14 @@
 # Umicore SA (UMI.BR) — Research memo
 
-_Version 1 · Updated 2026-12-29T07:28:46.460880+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-30T08:59:58.148300+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: caution
 Risk: medium
-Confidence: 0.68
-Call63: outperform
-Rationale: Cheap screen metrics align with filing-backed earnings recovery and strong H1 2026 adj. EBITDA, but FY2024 impairments, higher gearing, and unverified TTM FCF temper the strong-buy conviction.
-RiskTags: cyclical, leverage, competitive, pension
+Confidence: 0.58
+Call63: inline
+Rationale: FY2024 ESEF shows a €1.48bn group loss, Battery Materials impairments and gearing 42.6%; the screen’s value/quality metrics lean on normalised/Yahoo 2025 earnings and unverified TTM FCF versus filing OCF−capex (~€287–315m).
+RiskTags: cyclical, leverage, pension, accounting, competitive
