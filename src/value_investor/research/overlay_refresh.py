@@ -943,7 +943,9 @@ def install_ingest_improvement_strategy_book_instrument_refresh_hook() -> None:
     the bench backfill in that function's ``finally`` block never runs. Wrap publish reconcile
     so gap-closure batching still clears morning staleness without rememo or live signal changes.
     """
-    if getattr(install_ingest_improvement_strategy_book_instrument_refresh_hook, "_installed", False):
+    if getattr(
+        install_ingest_improvement_strategy_book_instrument_refresh_hook, "_installed", False
+    ):
         return
 
     from value_investor.research import ingest as ingest_mod
