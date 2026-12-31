@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T06:44:15.150930+00:00",
-  "updated_at": "2026-12-31T06:44:15.150930+00:00",
+  "generated_at": "2026-12-31T06:44:24.540110+00:00",
+  "updated_at": "2026-12-31T06:44:24.540110+00:00",
   "entries": [
     {
       "id": "ff-86d6f952f350e2c5-192109",
@@ -10227,7 +10227,7 @@
       "owner_label": null,
       "due_by": null,
       "pin_ticker": null,
-      "agent_dispatched": false
+      "agent_dispatched": true
     },
     {
       "id": "ff-f9f4e6d1d9416aa7-064415",
@@ -10251,7 +10251,7 @@
       "owner_label": null,
       "due_by": null,
       "pin_ticker": null,
-      "agent_dispatched": false
+      "agent_dispatched": true
     },
     {
       "id": "ff-106863a1d493d9f9-064415",
@@ -10271,8 +10271,8 @@
       "playbook": "",
       "task_id": "eng-20261231-03",
       "model": "composer-2.5",
-      "status": "dispatched",
-      "reason": "no safe playbook; composer-2.5 data task",
+      "status": "dispatch_failed",
+      "reason": "engineering task eng-20261231-03 is not on origin/main",
       "at": "2026-12-31T06:44:15.150930+00:00",
       "family_opened_at": "2026-12-29T12:49:21.092031+00:00",
       "workflow_file": "",
@@ -10280,7 +10280,9 @@
       "owner_label": null,
       "due_by": null,
       "pin_ticker": null,
-      "agent_dispatched": false
+      "agent_dispatched": false,
+      "counts_as_failed_attempt": true,
+      "failed_at": "2026-12-31T06:44:22.739829+00:00"
     },
     {
       "id": "ff-afa8f40f7e8d96df-064415",
@@ -10923,8 +10925,8 @@
         "playbook": "",
         "task_id": "eng-20261231-03",
         "model": "composer-2.5",
-        "status": "dispatched",
-        "reason": "no safe playbook; composer-2.5 data task",
+        "status": "dispatch_failed",
+        "reason": "engineering task eng-20261231-03 is not on origin/main",
         "at": "2026-12-31T06:44:15.150930+00:00",
         "family_opened_at": "2026-12-29T12:49:21.092031+00:00",
         "workflow_file": "",
@@ -10932,7 +10934,9 @@
         "owner_label": null,
         "due_by": null,
         "pin_ticker": null,
-        "agent_dispatched": false
+        "agent_dispatched": false,
+        "counts_as_failed_attempt": true,
+        "failed_at": "2026-12-31T06:44:22.739829+00:00"
       }
     ],
     "open_signatures": [
@@ -11482,7 +11486,7 @@
         "owner_label": null,
         "due_by": null,
         "pin_ticker": null,
-        "agent_dispatched": false
+        "agent_dispatched": true
       },
       {
         "id": "ff-f9f4e6d1d9416aa7-064415",
@@ -11506,36 +11510,7 @@
         "owner_label": null,
         "due_by": null,
         "pin_ticker": null,
-        "agent_dispatched": false
-      },
-      {
-        "id": "ff-106863a1d493d9f9-064415",
-        "kind": "finding",
-        "signature": "106863a1d493d9f9",
-        "title": "Annual income gaps for operating-decline (P1)",
-        "classification": "data_input",
-        "markets": [],
-        "names": [
-          "ALK.AX",
-          "CYL.AX",
-          "PMV.AX",
-          "WGX.AX"
-        ],
-        "count": 1,
-        "action": "dispatch",
-        "playbook": "",
-        "task_id": "eng-20261231-03",
-        "model": "composer-2.5",
-        "status": "dispatched",
-        "reason": "no safe playbook; composer-2.5 data task",
-        "at": "2026-12-31T06:44:15.150930+00:00",
-        "family_opened_at": "2026-12-29T12:49:21.092031+00:00",
-        "workflow_file": "",
-        "owner_job": null,
-        "owner_label": null,
-        "due_by": null,
-        "pin_ticker": null,
-        "agent_dispatched": false
+        "agent_dispatched": true
       }
     ],
     "success_rate": 0.955,
@@ -11549,10 +11524,10 @@
       "max_dispatches_per_day": 12,
       "max_family_dispatches_per_sweep": 3,
       "workflow_dispatch_reserve": 4,
-      "family_dispatches_today": 3,
+      "family_dispatches_today": 2,
       "max_merges_per_day": 6,
       "max_playbook_actions_per_signature_per_day": 2,
-      "dispatches_today": 3,
+      "dispatches_today": 2,
       "merges_today": 0,
       "dispatch_cap_reached": false,
       "merge_cap_reached": false
