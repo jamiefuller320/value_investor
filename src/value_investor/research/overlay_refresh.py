@@ -855,6 +855,24 @@ def _repo_root_from_dashboard_bundle(bundle_path: Path) -> Path | None:
     return None
 
 
+def _repo_root_from_ingest_publish_reconcile(
+    *,
+    data_dir: Path,
+    dest_dir: Path | None = None,
+    latest_path: Path | None = None,
+) -> Path | None:
+    """Repository root for ingest-improvement publish reconcile (scratch or committed dirs)."""
+    latest = Path(latest_path or Path(data_dir) / "latest.json")
+    root = _repo_root_from_dashboard_bundle(latest)
+    if root is not None:
+        return root
+    if dest_dir is not None:
+        reg = Path(dest_dir) / "data" / "strategy_book_registration.json"
+        if reg.is_file():
+            return Path(dest_dir).resolve().parent
+    return None
+
+
 def _parse_store_timestamp(value: Any) -> datetime | None:
     if not value:
         return None
@@ -915,6 +933,50 @@ def _maybe_refresh_strategy_book_instruments(repo_root: Path) -> None:
     maybe_refresh_strategy_book_regime_wait_shadow(repo_root=repo_root)
     maybe_refresh_strategy_book_slot_ranking_bench(repo_root=repo_root)
     maybe_refresh_strategy_book_pending_fill_memo_pass(repo_root=repo_root)
+
+
+def install_ingest_improvement_strategy_book_instrument_refresh_hook() -> None:
+    """Refresh observe-only strategy-book stores after every ingest-improvement reconcile.
+
+    Finding family ``f9f4e6d1d9416aa7`` (slot-ranking bench stale): ``reconcile_committed_research_overlay``
+    skips ``refresh_dashboard_bundle`` when ``reports[]`` already match committed verdicts, so
+    the bench backfill in that function's ``finally`` block never runs. Wrap publish reconcile
+    so gap-closure batching still clears morning staleness without rememo or live signal changes.
+    """
+    if getattr(
+        install_ingest_improvement_strategy_book_instrument_refresh_hook, "_installed", False
+    ):
+        return
+
+    from value_investor.research import ingest as ingest_mod
+
+    original = ingest_mod.reconcile_committed_research_publish
+    if getattr(original, "_strategy_book_instrument_refresh_hook", False):
+        install_ingest_improvement_strategy_book_instrument_refresh_hook._installed = True
+        return
+
+    def reconcile_committed_research_publish(  # type: ignore[no-redef]
+        *args: Any,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        try:
+            return original(*args, **kwargs)
+        finally:
+            data_dir = kwargs.get("data_dir")
+            if data_dir is None and args:
+                data_dir = args[0]
+            if data_dir is not None:
+                repo_root = _repo_root_from_ingest_publish_reconcile(
+                    data_dir=Path(data_dir),
+                    dest_dir=kwargs.get("dest_dir"),
+                    latest_path=kwargs.get("latest_path"),
+                )
+                if repo_root is not None:
+                    _maybe_refresh_strategy_book_instruments(repo_root)
+
+    reconcile_committed_research_publish._strategy_book_instrument_refresh_hook = True  # type: ignore[attr-defined]
+    ingest_mod.reconcile_committed_research_publish = reconcile_committed_research_publish
+    install_ingest_improvement_strategy_book_instrument_refresh_hook._installed = True
 
 
 def maybe_refresh_strategy_book_slot_ranking_bench(
@@ -1218,6 +1280,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
     install_gap_fill_tsx_asia_filing_bodies_refresh_hook()
     install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
     install_gap_fill_ch_parse_quality_refresh_hook()
+    install_ingest_improvement_strategy_book_instrument_refresh_hook()
 
 
 def _backfill_gate_fields_from_xbrl_extract(
@@ -2740,3 +2803,12 @@ def install_gap_fill_ch_parse_quality_refresh_hook() -> None:
     _prepare_with_ch_parse_quality._gap_fill_ch_parse_quality_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_ch_parse_quality
     install_gap_fill_ch_parse_quality_refresh_hook._installed = True  # type: ignore[attr-defined]
+
+
+try:
+    install_ingest_improvement_strategy_book_instrument_refresh_hook()
+except Exception:  # noqa: BLE001 — ingest may not be importable during partial loads
+    logger.debug(
+        "ingest-improvement strategy-book instrument refresh hook deferred",
+        exc_info=True,
+    )
