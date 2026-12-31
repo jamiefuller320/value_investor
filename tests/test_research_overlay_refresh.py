@@ -2485,3 +2485,66 @@ def test_gap_fill_smi_prepare_merges_ir_allowlist_after_stale_empty_pack(
     assert pack["ir_allowlist_body_refresh"]["mandatory"] is True
     assert pack["ir_allowlist_body_refresh"]["fetched"] == 2
     assert pack["ir_refetch"]["allowlist_count"] == 2
+
+
+def test_is_catalogue_handoff_sources_dir_recognizes_explorer_tree(tmp_path: Path) -> None:
+    from value_investor.research.overlay_refresh import _is_catalogue_handoff_sources_dir
+
+    sources = tmp_path / "docs/data/library/catalogue_explorer/research/GIMB_BR/sources"
+    sources.mkdir(parents=True)
+    assert _is_catalogue_handoff_sources_dir(sources)
+    library_shard = tmp_path / "docs/data/library/markets/dax/screen/research/IFX.DE/sources"
+    library_shard.mkdir(parents=True)
+    assert not _is_catalogue_handoff_sources_dir(library_shard)
+
+
+@patch("value_investor.research.overlay_refresh.install_gap_fill_peer_manifest_scope_guard")
+@patch("value_investor.research.gap_fill_sources.deepen_thin_filings_if_needed")
+def test_catalogue_handoff_ingest_runs_gap_fill_deepen(
+    mock_deepen: object,
+    _mock_guard: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20261231-04 / 9a35e3633b34cb6f: handoff ingest chains gap-closure deepen."""
+    import importlib
+
+    from value_investor.research import ingest as ingest_mod
+    from value_investor.research.overlay_refresh import install_catalogue_handoff_gap_fill_deepen_hook
+
+    importlib.reload(ingest_mod)
+    install_catalogue_handoff_gap_fill_deepen_hook._installed = False  # type: ignore[attr-defined]
+
+    def _thin_ingest(**_kwargs: object) -> dict[str, object]:
+        return {"filings_summary": {"with_body": 0, "total": 4}}
+
+    ingest_mod.ingest_research_sources = _thin_ingest  # type: ignore[assignment]
+    install_catalogue_handoff_gap_fill_deepen_hook()
+
+    mock_deepen.return_value = {  # type: ignore[attr-defined]
+        "skipped": False,
+        "with_body_before": 0,
+        "with_body_after": 2,
+        "improved": True,
+    }
+
+    sources = tmp_path / "library/catalogue_explorer/research/GIMB_BR/sources"
+    filings = sources / "filings"
+    filings.mkdir(parents=True)
+    write_json(
+        filings / "filings_index.json",
+        {"summary": {"with_body": 2, "total": 4}},
+        compact=True,
+    )
+
+    out = ingest_mod.ingest_research_sources(
+        ticker="GIMB.BR",
+        company_name="Gimbernat SA",
+        screening_snapshot={"ticker": "GIMB.BR", "signal": "buy"},
+        sources_dir=sources,
+        market=None,
+        include_filings=True,
+    )
+
+    mock_deepen.assert_called_once()  # type: ignore[attr-defined]
+    assert out["filings_deepen"]["improved"] is True
+    assert out["filings_summary"]["with_body"] == 2

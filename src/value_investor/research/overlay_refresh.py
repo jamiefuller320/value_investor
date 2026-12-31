@@ -1266,6 +1266,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
             install_gap_fill_tsx_asia_filing_bodies_refresh_hook()
             install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
             install_gap_fill_ch_parse_quality_refresh_hook()
+            install_catalogue_handoff_gap_fill_deepen_hook()
 
         ensure_gap_fill_peer_table_hooks_with_sec._sec_after_peer_installed = True  # type: ignore[attr-defined]
         ppt.ensure_gap_fill_peer_table_hooks = ensure_gap_fill_peer_table_hooks_with_sec
@@ -1280,6 +1281,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
     install_gap_fill_tsx_asia_filing_bodies_refresh_hook()
     install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
     install_gap_fill_ch_parse_quality_refresh_hook()
+    install_catalogue_handoff_gap_fill_deepen_hook()
     install_ingest_improvement_strategy_book_instrument_refresh_hook()
 
 
@@ -2770,6 +2772,106 @@ def install_gap_fill_ir_allowlist_filing_bodies_refresh_hook() -> None:
     _prepare_with_ir_allowlist_filing_bodies._gap_fill_ir_allowlist_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_ir_allowlist_filing_bodies
     install_gap_fill_ir_allowlist_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
+
+
+def _is_catalogue_handoff_sources_dir(sources_dir: Path) -> bool:
+    """True when ``sources_dir`` is a Trading 212 catalogue explorer research tree."""
+    resolved = Path(sources_dir).resolve()
+    if resolved.name != "sources":
+        return False
+    parts = resolved.parts
+    if "catalogue_explorer" not in parts:
+        return False
+    try:
+        idx = parts.index("catalogue_explorer")
+    except ValueError:
+        return False
+    return idx + 2 < len(parts) and parts[idx + 1] == "research"
+
+
+def install_catalogue_handoff_gap_fill_deepen_hook() -> None:
+    """Gap-closure deepen after T212 catalogue handoff ``ingest_research_sources`` runs.
+
+    Stream 2 handoff re-ingests call ``default_full_ingest`` without ``deepen_history``,
+    so thin filing bodies never reached ``prepare_gap_fill_source_pack`` euro-primary
+    retry even after eng merge for finding family ``9a35e3633b34cb6f`` (Catalogue handoff
+    deepen no-progress). Reuse ``deepen_thin_filings_if_needed`` and the installed gap-fill
+    hooks so catalogue deepen passes can fetch statutory bodies without rememo spray.
+    """
+    if getattr(install_catalogue_handoff_gap_fill_deepen_hook, "_installed", False):
+        return
+
+    from value_investor.research import ingest as ingest_mod
+
+    original = ingest_mod.ingest_research_sources
+    if getattr(original, "_catalogue_handoff_gap_fill_deepen_hook", False):
+        install_catalogue_handoff_gap_fill_deepen_hook._installed = True  # type: ignore[attr-defined]
+        return
+
+    def ingest_research_sources(  # type: ignore[no-redef]
+        *,
+        ticker: str,
+        company_name: str,
+        screening_snapshot: dict[str, Any],
+        sources_dir: Path,
+        since: datetime | None = None,
+        include_filings: bool = True,
+        market: str | None = None,
+        deepen_history: bool = False,
+        deadline_monotonic: float | None = None,
+    ) -> dict[str, Any]:
+        result = original(
+            ticker=ticker,
+            company_name=company_name,
+            screening_snapshot=screening_snapshot,
+            sources_dir=sources_dir,
+            since=since,
+            include_filings=include_filings,
+            market=market,
+            deepen_history=deepen_history,
+            deadline_monotonic=deadline_monotonic,
+        )
+        if (
+            not include_filings
+            or deepen_history
+            or (market or "").strip()
+            or not _is_catalogue_handoff_sources_dir(sources_dir)
+        ):
+            return result
+
+        install_gap_fill_peer_manifest_scope_guard()
+
+        from value_investor.research.gap_fill_sources import deepen_thin_filings_if_needed
+
+        filings_summary = dict(result.get("filings_summary") or {})
+        deepen_meta = deepen_thin_filings_if_needed(
+            ticker=ticker,
+            company_name=company_name,
+            sources_dir=Path(sources_dir),
+            market=None,
+            filings_summary=filings_summary,
+        )
+        merged = dict(result)
+        merged["filings_deepen"] = deepen_meta
+        if deepen_meta.get("skipped"):
+            return merged
+
+        index_path = Path(sources_dir) / "filings" / "filings_index.json"
+        resolved_index = resolve_json_path(index_path)
+        if resolved_index is not None:
+            try:
+                index_payload = read_json(resolved_index)
+                merged["filings_summary"] = dict(
+                    index_payload.get("summary") or filings_summary
+                )
+                merged["filings_sources"] = list(index_payload.get("sources_used") or [])
+            except (OSError, ValueError, TypeError):
+                pass
+        return merged
+
+    ingest_research_sources._catalogue_handoff_gap_fill_deepen_hook = True  # type: ignore[attr-defined]
+    ingest_mod.ingest_research_sources = ingest_research_sources
+    install_catalogue_handoff_gap_fill_deepen_hook._installed = True  # type: ignore[attr-defined]
 
 
 def install_gap_fill_ch_parse_quality_refresh_hook() -> None:
