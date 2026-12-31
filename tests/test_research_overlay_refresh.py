@@ -2509,7 +2509,9 @@ def test_catalogue_handoff_ingest_runs_gap_fill_deepen(
     import importlib
 
     from value_investor.research import ingest as ingest_mod
-    from value_investor.research.overlay_refresh import install_catalogue_handoff_gap_fill_deepen_hook
+    from value_investor.research.overlay_refresh import (
+        install_catalogue_handoff_gap_fill_deepen_hook,
+    )
 
     importlib.reload(ingest_mod)
     install_catalogue_handoff_gap_fill_deepen_hook._installed = False  # type: ignore[attr-defined]

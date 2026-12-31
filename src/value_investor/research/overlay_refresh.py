@@ -2861,9 +2861,7 @@ def install_catalogue_handoff_gap_fill_deepen_hook() -> None:
         if resolved_index is not None:
             try:
                 index_payload = read_json(resolved_index)
-                merged["filings_summary"] = dict(
-                    index_payload.get("summary") or filings_summary
-                )
+                merged["filings_summary"] = dict(index_payload.get("summary") or filings_summary)
                 merged["filings_sources"] = list(index_payload.get("sources_used") or [])
             except (OSError, ValueError, TypeError):
                 pass
