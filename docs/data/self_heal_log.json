@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T10:36:18.068337+00:00",
-  "updated_at": "2026-12-31T10:36:18.068337+00:00",
+  "generated_at": "2026-12-31T10:56:06.476698+00:00",
+  "updated_at": "2026-12-31T10:56:06.476698+00:00",
   "entries": [
     {
       "id": "ff-b84f1eda168f0c16-033140",
@@ -10289,13 +10289,16 @@
       "source": "workflow_fix_authority",
       "tier": "T2",
       "action": "dispatch",
-      "status": "dispatched",
+      "status": "dispatch_failed",
       "task_id": "eng-20261231-10",
       "workflow_file": "ci-main-nightly.yml",
       "signature": "unknown",
       "run_id": "52923985099",
       "rca_class": "regression_ci",
-      "reason": "supervised engineering task (no auto-merge)"
+      "reason": "engineering task eng-20261231-10 never reached the queue",
+      "counts_as_failed_attempt": true,
+      "agent_dispatched": false,
+      "failed_at": "2026-12-31T10:56:06.476698+00:00"
     },
     {
       "id": "ff-6b6e419465941688-103618",
@@ -10961,36 +10964,6 @@
     ],
     "open_signatures": [
       {
-        "id": "ff-5bc8b3ea9d39a874-022243",
-        "kind": "finding",
-        "signature": "5bc8b3ea9d39a874",
-        "title": "IR allowlist source probe failed",
-        "classification": "data_input",
-        "markets": [],
-        "names": [],
-        "count": 1,
-        "action": "dispatch",
-        "playbook": "",
-        "task_id": "eng-20261228-01",
-        "model": "composer-2.5",
-        "status": "awaiting_verify",
-        "reason": "engineering task eng-20261228-01 merged; waiting for the next run",
-        "at": "2026-12-28T02:22:43.239408+00:00",
-        "family_opened_at": "2026-12-27T08:02:13.027354+00:00",
-        "workflow_file": "",
-        "owner_job": null,
-        "owner_label": null,
-        "due_by": null,
-        "pin_ticker": null,
-        "agent_dispatched": false,
-        "counts_as_failed_attempt": true,
-        "failed_at": "2026-12-28T02:22:51.122877+00:00",
-        "merged": true,
-        "merged_at": "2026-12-28T08:47:58.619417+00:00",
-        "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1778",
-        "pr_number": 1778
-      },
-      {
         "id": "ff-6b6e419465941688-124921",
         "kind": "finding",
         "signature": "6b6e419465941688",
@@ -11640,19 +11613,6 @@
         "workflow_file": ""
       },
       {
-        "at": "2026-12-31T10:13:18.402059+00:00",
-        "source": "workflow_fix_authority",
-        "tier": "T2",
-        "action": "dispatch",
-        "status": "dispatched",
-        "task_id": "eng-20261231-10",
-        "workflow_file": "ci-main-nightly.yml",
-        "signature": "unknown",
-        "run_id": "52923985099",
-        "rca_class": "regression_ci",
-        "reason": "supervised engineering task (no auto-merge)"
-      },
-      {
         "id": "ff-6b6e419465941688-103618",
         "kind": "finding",
         "signature": "6b6e419465941688",
@@ -11763,10 +11723,10 @@
     ],
     "success_rate": 1.0,
     "fix_latency_seconds": 40158,
-    "verified": 21,
+    "verified": 20,
     "reverted": 0,
     "escalated": 0,
-    "decided": 21,
+    "decided": 20,
     "caps": {
       "scope": "global",
       "max_dispatches_per_day": 12,
@@ -11775,7 +11735,7 @@
       "family_dispatches_today": 8,
       "max_merges_per_day": 6,
       "max_playbook_actions_per_signature_per_day": 2,
-      "dispatches_today": 9,
+      "dispatches_today": 8,
       "merges_today": 2,
       "dispatch_cap_reached": false,
       "merge_cap_reached": false
