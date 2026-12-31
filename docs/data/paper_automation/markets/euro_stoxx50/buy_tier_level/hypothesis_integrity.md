@@ -1,51 +1,54 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-30T08:52:21.317477+00:00
+Track: `buy_tier_level` · updated 2026-12-31T07:47:46.927951+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **0** / 9 (0% count, 0% NAV)
+- Losers: **1** / 9 (11% count, 12% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
-- Balancing hint: `maintain`
+- Balancing hint: `tolerate_intact_losers`
+- Selection feedback:
+  - garp fails more often among losers (100% vs 50%)
 
 ## Holding reviews
 
-### ENI.MI — intact / hold_tolerate (-4.9%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 79%
-
-### MC.PA — intact / hold_tolerate (-4.2%)
+### MC.PA — intact / hold_tolerate (-5.4%)
+- price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 54%
 
-### SGO.PA — intact / hold_tolerate (-1.6%)
+### ENI.MI — intact / hold_tolerate (-3.0%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 78%
+
+### SGO.PA — intact / hold_tolerate (-1.8%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 69%
 
-### TTE.PA — intact / hold_tolerate (+0.5%)
+### TTE.PA — intact / hold_tolerate (+1.8%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 86%
 
-### AD.AS — intact / hold_tolerate (+2.0%)
+### AD.AS — intact / hold_tolerate (+2.1%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 53%
+- conviction 61%
 
-### DHL.DE — intact / hold_tolerate (+2.1%)
+### DHL.DE — intact / hold_tolerate (+2.5%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
@@ -59,14 +62,14 @@ Track: `buy_tier_level` · updated 2026-12-30T08:52:21.317477+00:00
 - data_quality 1.00
 - conviction 91%
 
-### SAN.PA — intact / hold_tolerate (+3.5%)
+### SAN.PA — intact / hold_tolerate (+3.3%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 62%
 
-### DTE.DE — intact / hold_tolerate (+9.0%)
+### DTE.DE — intact / hold_tolerate (+9.5%)
 - still buy
 - research accumulate
 - cheapness family still passes

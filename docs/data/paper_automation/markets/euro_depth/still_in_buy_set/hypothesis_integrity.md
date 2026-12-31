@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `still_in_buy_set` · updated 2026-12-29T08:04:51.416742+00:00
+Track: `still_in_buy_set` · updated 2026-12-31T07:50:05.511266+00:00
 
 ## Portfolio loser feedback
 
@@ -10,21 +10,21 @@ Track: `still_in_buy_set` · updated 2026-12-29T08:04:51.416742+00:00
 
 ## Holding reviews
 
-### TTE.PA — intact / hold_tolerate (-0.0%)
-- still buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 71%
-
-### OIZ.IR — intact / hold_tolerate (+0.2%)
+### OIZ.IR — intact / hold_tolerate (+1.9%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 67%
 
-### DG.PA — intact / hold_tolerate (+9.2%)
+### TTE.PA — intact / hold_tolerate (+2.0%)
+- still buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 71%
+
+### DG.PA — intact / hold_tolerate (+8.8%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes

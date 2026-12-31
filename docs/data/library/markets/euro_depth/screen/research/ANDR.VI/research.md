@@ -1,6 +1,6 @@
 # Andritz AG (ANDR.VI) — Research memo
 
-_Version 1 · Updated 2026-12-30T08:37:50.971185+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-31T07:25:45.686497+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,7 +8,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.68
-Call63: outperform
-Rationale: FY2025 filings back strong OCF, net liquidity and dividend headroom, but YoY revenue/earnings decline and project-timing cyclicality partly offset the screen’s quality–dividend story despite record backlog.
+Confidence: 0.62
+Call63: inline
+Rationale: FY2025 filing shows EPS €4.67 and net income down vs 2024 while Yahoo TTM flags +12.3% growth; OCF €652.7m and proposed DPS €2.70 support dividend screens, record backlog offsets revenue dip.
 RiskTags: cyclical, competitive, pension
