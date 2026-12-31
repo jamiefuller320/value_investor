@@ -42,6 +42,7 @@ def _normalize_ci_log_text(log_text: str) -> str:
         bodies.append(match.group("body") if match else line)
     return "\n".join(bodies)
 
+
 AUTO_MERGE_MAX_PATHS = 8
 AUTO_MERGE_SAFE_PREFIXES: tuple[str, ...] = (
     "tests/",
