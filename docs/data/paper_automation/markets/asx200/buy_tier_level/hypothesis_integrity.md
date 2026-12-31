@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-30T01:03:59.487185+00:00
+Track: `buy_tier_level` · updated 2026-12-31T00:48:44.050403+00:00
 
 ## Portfolio loser feedback
 
@@ -55,12 +55,10 @@ Track: `buy_tier_level` · updated 2026-12-30T01:03:59.487185+00:00
 - data_quality 0.95
 - conviction 52%
 
-### A2M.AX — intact / hold_tolerate (-2.0%)
+### A2M.AX — weakening / watch_review (-2.0%)
+- research verdict caution
 - still buy
-- research accumulate
 - cheapness family still passes
-- data_quality 0.95
-- conviction 48%
 
 ### JBH.AX — intact / hold_tolerate (-0.8%)
 - still buy
