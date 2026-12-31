@@ -2,7 +2,7 @@
   "schema_version": 1,
   "local_date": "2026-12-31",
   "timezone": "Europe/London",
-  "generated_at": "2026-12-31T14:21:35.238703Z",
+  "generated_at": "2026-12-31T16:15:07.765027Z",
   "refresh_deadline_local": "04:00",
   "stale_for_local_date": false,
   "focus_lines": [
@@ -30,7 +30,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Absolute availability on the serve order — no rememo/ingest spray on a green set; do not steal P1 for N201 or seal D.",
@@ -99,7 +99,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Fat sprint empty — maintenance + spare auto-advance only; no fourth equal sprint; no parallel eng spray from hub ambers.",
@@ -147,14 +147,8 @@
   "status_report": {
     "schema_version": 1,
     "local_date": "2026-12-31",
-    "ops_overall": "fail",
+    "ops_overall": "warn",
     "ops_findings": [
-      {
-        "severity": "fail",
-        "title": "Main workflow failed: CI main nightly",
-        "auto_fixable": false,
-        "category": "workflows"
-      },
       {
         "severity": "warn",
         "title": "Catalogue handoff deepen no-progress",
@@ -217,7 +211,13 @@
       },
       {
         "severity": "warn",
-        "title": "Recent workflow failure: CI main nightly",
+        "title": "Parked engineering tasks need manual review",
+        "auto_fixable": false,
+        "category": "engineering"
+      },
+      {
+        "severity": "warn",
+        "title": "Automation scheduling needs attention",
         "auto_fixable": false,
         "category": "workflows"
       }
@@ -262,19 +262,19 @@
         "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml"
       },
       {
-        "id": "eng-20261231-19",
+        "id": "eng-20261231-21",
         "status": "open",
         "title": "Finding family 7afaab6495bfe4ab: Library sector earnings_growth gaps (P1)"
       },
       {
-        "id": "eng-20261231-18",
+        "id": "eng-20261231-20",
         "status": "open",
         "title": "Finding family 04d8be864de3299d: Data pillar runner hours per complete name"
       },
       {
-        "id": "eng-20261231-15",
-        "status": "open",
-        "title": "Workflow fix (regression_ci): ci-main-nightly.yml"
+        "id": "eng-20261231-04",
+        "status": "pr_open",
+        "title": "Finding family 9a35e3633b34cb6f: Catalogue handoff deepen no-progress"
       }
     ],
     "queue_health_headline": "queue ready — dispatch next open task",
@@ -307,12 +307,12 @@
           ]
         }
       ],
-      "generated_at": "2026-12-31T14:20:40.912625+00:00"
+      "generated_at": "2026-12-31T16:14:14.787687+00:00"
     },
     "focus_relevant": true,
     "post_sell_cue_digest": {
       "present": true,
-      "generated_at": "2026-12-31T13:56:03.589260+00:00",
+      "generated_at": "2026-12-31T15:53:09.702828+00:00",
       "item_count": 6,
       "timing_cue_count": 4,
       "selection_cue_count": 2,
@@ -322,21 +322,21 @@
       "headline": "4 timing + 2 selection cues; control closed sells=56; current-epoch cue n=56; epoch_unknown=0"
     },
     "morning_digest": {
-      "headline": "8 failed GHA run(s); 16 open ops_warning warn/fail; 13 eng task(s) open/parked/pr_open",
+      "headline": "19 failed GHA run(s); 14 open ops_warning warn/fail; 11 eng task(s) open/parked/pr_open",
       "local_date": "2026-12-31",
-      "generated_at": "2026-12-31T14:21:27.333389Z",
+      "generated_at": "2026-12-31T16:14:59.615405Z",
       "mode": "observe_only"
     },
     "rows": [
       {
         "id": "ops",
         "label": "Ops",
-        "value": "overall=fail; fail:Main workflow failed: CI main nightly; warn:Catalogue handoff deepen no-progress; warn:Annual income gaps for operating-decline (P1); warn:Library sector earnings_growth gaps (P1); warn:Source hosts blocking cloud fetches"
+        "value": "overall=warn; warn:Catalogue handoff deepen no-progress; warn:Annual income gaps for operating-decline (P1); warn:Library sector earnings_growth gaps (P1); warn:Source hosts blocking cloud fetches; warn:IR allowlist sources unreachable"
       },
       {
         "id": "overnight_review",
         "label": "Overnight",
-        "value": "8 failed GHA run(s); 16 open ops_warning warn/fail; 13 eng task(s) open/parked/pr_open"
+        "value": "19 failed GHA run(s); 14 open ops_warning warn/fail; 11 eng task(s) open/parked/pr_open"
       },
       {
         "id": "scoreboard",
@@ -560,7 +560,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -683,7 +683,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -806,7 +806,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "hang_seng · ingest_deviation (ingest_deviation) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -896,128 +896,6 @@
       }
     },
     {
-      "task_ref": "gha:main-ci-red",
-      "source": "workflow_run_health",
-      "work_class": "surface",
-      "task_family": "main-ci-red",
-      "priority": 5,
-      "title": "Tier-0 main workflow failures (registry)",
-      "summary": "1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json",
-      "sort_bucket": "tier0_ci",
-      "closeable": true,
-      "close_action": "daily-focus-ack",
-      "close_payload": {
-        "focus_id": "gha:main-ci-red",
-        "decision": "accept"
-      },
-      "href": "#automation/daily",
-      "recommendation_id": "rec-d65bfa499f58",
-      "status": {
-        "state": "waiting",
-        "label": "Review open vs fixed-in-pass tier-0 failures",
-        "next_steps": [
-          "Open rows need follow-up if recovery does not clear the registry",
-          "Fixed-in-pass rows should clear after the next green main run"
-        ],
-        "waiting_on": [
-          {
-            "kind": "automation",
-            "ref": "workflow_run_health",
-            "detail": "tier-0 registry + fix-authority ladder"
-          }
-        ],
-        "ready": false,
-        "ready_reason": "open tier-0 registry failure(s)",
-        "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
-        "updated_by": "morning_builder",
-        "assessment": {
-          "where_we_are": "Tier-0 workflow_run_health registry: 1 still open, 0 fixed/healing this ops pass (task_ref gha:main-ci-red).",
-          "stage_label": "tier0:registry",
-          "stage_state": "waiting",
-          "stage_since": null,
-          "days_in_stage": null,
-          "stage_duration": "duration unknown",
-          "waiting_for": "tier-0 registry + fix-authority ladder",
-          "how_achieved": "Open rows need follow-up if recovery does not clear the registry",
-          "provenance": [
-            "status:waiting_on",
-            "status:next_steps",
-            "observe:where",
-            "observe:stage_label"
-          ],
-          "incomplete_fields": [
-            "stage_duration"
-          ],
-          "observe_only": true
-        }
-      },
-      "closed": false,
-      "prefer_discuss": true,
-      "workflow_run_health": {
-        "local_date": "2026-12-31",
-        "open_count": 1,
-        "fixed_in_pass_count": 0,
-        "items": [
-          {
-            "workflow_file": "ci-main-nightly.yml",
-            "display_name": "CI main nightly",
-            "unresolved_failures": 1,
-            "status": "open",
-            "rca_class": "regression_ci",
-            "signature_key": "unknown",
-            "latest_failure_run_id": 52923985099,
-            "latest_failure_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52923985099",
-            "main_fail_title": "Main workflow failed: CI main nightly",
-            "streak_title": "Workflow failure streak: CI main nightly",
-            "action_taken": null
-          }
-        ]
-      },
-      "assessment": {
-        "where_we_are": "Tier-0 workflow_run_health registry: 1 still open, 0 fixed/healing this ops pass (task_ref gha:main-ci-red).",
-        "stage_label": "tier0:registry",
-        "stage_state": "waiting",
-        "stage_since": null,
-        "days_in_stage": null,
-        "stage_duration": "duration unknown",
-        "waiting_for": "tier-0 registry + fix-authority ladder",
-        "how_achieved": "Open rows need follow-up if recovery does not clear the registry",
-        "provenance": [
-          "status:waiting_on",
-          "status:next_steps",
-          "observe:where",
-          "observe:stage_label"
-        ],
-        "incomplete_fields": [
-          "stage_duration"
-        ],
-        "observe_only": true
-      },
-      "recommendation": {
-        "id": "rec-d65bfa499f58",
-        "task_id": "gha:main-ci-red",
-        "summary": "Review tier-0 main workflow failures from workflow_run_health. 1 still open on the registry snapshot.",
-        "rationale": "1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json",
-        "accept_action": {
-          "kind": "focus-ack",
-          "payload": {
-            "focus_id": "gha:main-ci-red",
-            "decision": "accept"
-          }
-        },
-        "discuss_prompt": "Discuss daily recommendation `rec-d65bfa499f58` (`gha:main-ci-red`):\nTier-0 workflow_run_health registry surfacing (PR8).\n1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json\nSuggested options:\n1) Accept — observe-ack after reviewing open vs fixed-in-pass rows\n2) Discuss — escalate if recovery runs or ladder actions look wrong\n3) Use engineering queue / ci-fix for regression_ci on nightly\nContext: docs/data/workflow_run_health_hub.json + docs/data/workflow_run_health.json",
-        "priority": 5,
-        "options": [
-          "Accept — observe-ack after reviewing open vs fixed-in-pass rows",
-          "Discuss — escalate if recovery runs or ladder actions look wrong",
-          "Use engineering queue / ci-fix for regression_ci on nightly"
-        ],
-        "work_class": "surface",
-        "task_family": "main-ci-red"
-      }
-    },
-    {
       "task_ref": "gha:workflow-ci-failures",
       "source": "gha_failure_triage",
       "work_class": "surface",
@@ -1051,7 +929,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": "unmatched GHA/CI failure — not on the ci-fix allowlist",
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (5 type(s): finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:eeee48b8d9c08879 (+1)). Not on the ci-fix allowlist.",
@@ -1206,7 +1084,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 5 attention-parked eng tasks",
@@ -1234,11 +1112,11 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "5 attention-parked eng tasks",
-          "updated_at": "2026-12-31T14:21:27.065690+00:00",
+          "updated_at": "2026-12-31T16:14:59.393699+00:00",
           "fingerprint": "f09daace951e1d5b",
           "bullets": [
             "Parked tasks: 7 (attention ~5)",
-            "Queue-clearing pause active: False — evaluated 2026-12-31T13:55:00.997224+00:00",
+            "Queue-clearing pause active: False — evaluated 2026-12-31T15:52:22.273845+00:00",
             "Traffic pause active: False",
             "eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
             "eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable",
@@ -1267,11 +1145,11 @@
       "closed": false,
       "review_detail": {
         "headline": "5 attention-parked eng tasks",
-        "updated_at": "2026-12-31T14:21:27.065690+00:00",
+        "updated_at": "2026-12-31T16:14:59.393699+00:00",
         "fingerprint": "f09daace951e1d5b",
         "bullets": [
           "Parked tasks: 7 (attention ~5)",
-          "Queue-clearing pause active: False — evaluated 2026-12-31T13:55:00.997224+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-31T15:52:22.273845+00:00",
           "Traffic pause active: False",
           "eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
           "eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable",
@@ -1310,7 +1188,7 @@
         "id": "rec-b53aebf827c4",
         "task_id": "human:weekday-engineering-parked-backlog-clear",
         "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T13:55:00.997224+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T15:52:22.273845+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
@@ -1319,7 +1197,7 @@
             "finding_fingerprint": "f09daace951e1d5b"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-b53aebf827c4` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T13:55:00.997224+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 7 (attention ~5)\n- Queue-clearing pause active: False — evaluated 2026-12-31T13:55:00.997224+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-b53aebf827c4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-b53aebf827c4` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T15:52:22.273845+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 7 (attention ~5)\n- Queue-clearing pause active: False — evaluated 2026-12-31T15:52:22.273845+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-b53aebf827c4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 13,
         "options": [
           {
@@ -1401,7 +1279,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary indistinguishable_from_noise",
@@ -1429,7 +1307,7 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-          "updated_at": "2026-12-31T14:20:40.874554+00:00",
+          "updated_at": "2026-12-31T16:14:14.758673+00:00",
           "fingerprint": "083a08946eb85cbd",
           "bullets": [
             "ai_judgment_matched30_fair: total return -1.9% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1464,7 +1342,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-31T14:20:40.874554+00:00",
+        "updated_at": "2026-12-31T16:14:14.758673+00:00",
         "fingerprint": "083a08946eb85cbd",
         "bullets": [
           "ai_judgment_matched30_fair: total return -1.9% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.6% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1611,7 +1489,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Horizon scan + monthly ops hygiene",
@@ -1801,7 +1679,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Ingest deviations · 3 open",
@@ -1985,7 +1863,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 36 open",
@@ -2173,7 +2051,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -2201,7 +2079,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-31T13:56:04.081019+00:00",
+          "updated_at": "2026-12-31T15:53:10.122748+00:00",
           "fingerprint": "96a0d726993620a8",
           "bullets": [
             "Active uncommented cards: 12",
@@ -2232,7 +2110,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-31T13:56:04.081019+00:00",
+        "updated_at": "2026-12-31T15:53:10.122748+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2360,7 +2238,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -2388,7 +2266,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-31T13:56:04.073819+00:00",
+          "updated_at": "2026-12-31T15:53:10.116309+00:00",
           "fingerprint": "4aa384087c113c59",
           "bullets": [
             "Active uncommented cards: 12",
@@ -2419,7 +2297,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-31T13:56:04.073819+00:00",
+        "updated_at": "2026-12-31T15:53:10.116309+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2547,7 +2425,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 40 active",
@@ -2575,7 +2453,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 40 active",
-          "updated_at": "2026-12-31T13:56:03.816724+00:00",
+          "updated_at": "2026-12-31T15:53:09.899811+00:00",
           "fingerprint": "27d5755c8387557e",
           "bullets": [
             "Active uncommented cards: 40",
@@ -2606,7 +2484,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 40 active",
-        "updated_at": "2026-12-31T13:56:03.816724+00:00",
+        "updated_at": "2026-12-31T15:53:09.899811+00:00",
         "fingerprint": "27d5755c8387557e",
         "bullets": [
           "Active uncommented cards: 40",
@@ -2734,7 +2612,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2904,7 +2782,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3074,7 +2952,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3244,7 +3122,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3414,7 +3292,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3584,7 +3462,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3754,7 +3632,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3924,7 +3802,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4094,7 +3972,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4264,7 +4142,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Deferred idea triggers met",
@@ -4400,7 +4278,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Parked engineering tasks need manual review",
@@ -4537,7 +4415,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
@@ -4671,7 +4549,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T14:21:35.238703Z",
+        "updated_at": "2026-12-31T16:15:07.765027Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
@@ -4771,7 +4649,7 @@
       }
     }
   ],
-  "open_task_count": 26,
+  "open_task_count": 25,
   "recommendations": [
     {
       "id": "rec-1cd870847023",
@@ -4864,28 +4742,6 @@
       "task_family": "market-warning-triage"
     },
     {
-      "id": "rec-d65bfa499f58",
-      "task_id": "gha:main-ci-red",
-      "summary": "Review tier-0 main workflow failures from workflow_run_health. 1 still open on the registry snapshot.",
-      "rationale": "1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json",
-      "accept_action": {
-        "kind": "focus-ack",
-        "payload": {
-          "focus_id": "gha:main-ci-red",
-          "decision": "accept"
-        }
-      },
-      "discuss_prompt": "Discuss daily recommendation `rec-d65bfa499f58` (`gha:main-ci-red`):\nTier-0 workflow_run_health registry surfacing (PR8).\n1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json\nSuggested options:\n1) Accept — observe-ack after reviewing open vs fixed-in-pass rows\n2) Discuss — escalate if recovery runs or ladder actions look wrong\n3) Use engineering queue / ci-fix for regression_ci on nightly\nContext: docs/data/workflow_run_health_hub.json + docs/data/workflow_run_health.json",
-      "priority": 5,
-      "options": [
-        "Accept — observe-ack after reviewing open vs fixed-in-pass rows",
-        "Discuss — escalate if recovery runs or ladder actions look wrong",
-        "Use engineering queue / ci-fix for regression_ci on nightly"
-      ],
-      "work_class": "surface",
-      "task_family": "main-ci-red"
-    },
-    {
       "id": "rec-e3f0668a22fa",
       "task_id": "gha:workflow-ci-failures",
       "summary": "Triage unmatched workflow/CI failures in this one Daily-hub item. Accept observes for today; Discuss if the proposed fix is wrong.",
@@ -4911,7 +4767,7 @@
       "id": "rec-b53aebf827c4",
       "task_id": "human:weekday-engineering-parked-backlog-clear",
       "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T13:55:00.997224+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T15:52:22.273845+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
@@ -4920,7 +4776,7 @@
           "finding_fingerprint": "f09daace951e1d5b"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-b53aebf827c4` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T13:55:00.997224+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 7 (attention ~5)\n- Queue-clearing pause active: False — evaluated 2026-12-31T13:55:00.997224+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-b53aebf827c4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-b53aebf827c4` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T15:52:22.273845+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 7 (attention ~5)\n- Queue-clearing pause active: False — evaluated 2026-12-31T15:52:22.273845+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-b53aebf827c4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 13,
       "options": [
         {
@@ -6125,7 +5981,7 @@
   },
   "project_sync": {
     "notes_fingerprint": null,
-    "synced_at": "2026-12-31T14:21:35.238703Z",
+    "synced_at": "2026-12-31T16:15:07.765027Z",
     "method": "morning_builder_reads_committed_export_or_manual"
   },
   "illumination_hints": {
@@ -6133,7 +5989,7 @@
       "attention": true,
       "new_info": true,
       "reasons": [
-        "open_tasks=26"
+        "open_tasks=25"
       ]
     },
     "automation.human": {
