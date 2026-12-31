@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 36 · Updated 2026-12-30T22:07:29.636781+00:00 · Mode: structured_verdict_update_
+_Version 37 · Updated 2026-12-30T23:47:39.444824+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.60
 Call63: inline
-Rationale: Filing-tagged FY2025 FCF still supports the value case, but an empty news pull leaves Eliquis-cliff, milvexian and IRA risks unchanged, weakening full strong-buy alignment.
+Rationale: Filing-tagged FY2025 FCF still supports value entry, but unchanged milvexian, Eliquis-cliff and IRA overhangs keep research from fully confirming the strong-buy screen.
 RiskTags: regulatory, competitive, leverage, litigation, customer_concentration
 
 ## Weekly updates
@@ -162,4 +162,8 @@ No new issuer SEC filings in supplied sources; FY2025 SEC-tagged operating and f
 
 ### 2026-12-30T22:07:29.636781+00:00
 Since 19:14 UTC, the 30 Dec 22:07 news batch returned no articles; milvexian, Eliquis-cliff/IRA and dividend-cushion themes are unchanged.  
+30 Dec source refresh shows no new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-30T23:47:39.444824+00:00
+Since 22:07 UTC, the 30 Dec 23:47 news batch returned no articles; milvexian, Eliquis-cliff/IRA and dividend-cushion themes are unchanged.  
 30 Dec source refresh shows no new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.

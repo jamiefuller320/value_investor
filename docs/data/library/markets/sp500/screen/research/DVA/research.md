@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 86 · Updated 2026-12-30T22:16:56.404216+00:00 · Mode: structured_verdict_update_
+_Version 87 · Updated 2026-12-30T23:55:47.832253+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: outperform
-Rationale: No new filings or news; filing-backed FCF still supports strong_buy, while reimbursement, leverage, litigation and liquidity risks keep research only partly aligned.
+Rationale: Filing-backed FCF still supports the strong_buy screen, but reimbursement, leverage, litigation and holder-liquidity risks keep research only partly aligned.
 RiskTags: regulatory, leverage, litigation, liquidity
 
 ## Weekly updates
@@ -428,4 +428,9 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 ### 2026-12-30T22:16:56.404216+00:00
 No material change since the 30 December 19:22 UTC refresh.  
 The 22:16 UTC news batch adds no articles; the filing pack is unchanged.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-30T23:55:47.832253+00:00
+No material change since the 30 December 22:16 UTC refresh.  
+The 23:55 UTC news batch adds no articles; the filing pack is unchanged.  
 HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.

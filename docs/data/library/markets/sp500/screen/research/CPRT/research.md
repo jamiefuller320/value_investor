@@ -1,6 +1,6 @@
 # Copart, Inc. (CPRT) — Research memo
 
-_Version 4 · Updated 2026-12-29T23:04:59.239353+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-31T00:43:36.078524+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: inline
-Rationale: Filed Q1 margins and December term debt weaken the pure quality-compounder case, but net liquidity and the screen buy tier still partly align; ACV returns and DOJ scope stay unknown.
+Rationale: No new fundamentals since the filed Q1 10-Q and December debt; research still partly aligns with the buy screen but does not resolve margin or DOJ overhangs.
 RiskTags: cyclical, regulatory, competitive, governance, customer_concentration, key_person, litigation, leverage
 
 ## Weekly updates
@@ -28,3 +28,7 @@ Filings supplied here do not resolve margin persistence or the DOJ inquiry.
 Q1 FY2027 10-Q (filed 9 Dec) is now in the supplied filings; the 18 Dec 8-K adds a fully drawn $1.75bn term loan and expands revolving commitments to $1.75bn.  
 News since 4 Dec is mainly margin/ACV integration debate, fair-value and technical pieces, and a reported mid-December share bounce; the DOJ inquiry is not resolved in these sources.  
 The new debt modestly shifts the balance-sheet story versus the prior net-cash framing; margin persistence is still not settled in filings here.
+
+### 2026-12-31T00:43:36.078524+00:00
+No material fundamental change since the 29 Dec update; the 31 Dec news batch is a single options-chart syndication piece only.  
+Latest supplied filings remain the Q1 FY2027 10-Q and 18 Dec term-loan 8-K; DOJ scope and margin persistence are still unresolved here.

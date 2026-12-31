@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 4 · Updated 2026-12-30T21:41:06.310442+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2026-12-30T23:17:36.189887+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -29,3 +29,8 @@ News delta since the afternoon verdict is empty; eight ESEF annual filings remai
 No material change since the afternoon verdict on 30 December.
 Evening source refresh: vendor financials unchanged (FY2025 FCF about €2.3bn; TTM FCF still slightly negative).
 News delta since 18:41 UTC is empty; eight ESEF annual filings remain on file with full-text bodies.
+
+### 2026-12-30T23:17:36.189887+00:00
+No material change since the 21:41 UTC verdict on 30 December.
+Late-night source refresh: vendor financials unchanged (FY2025 FCF about €2.3bn; TTM FCF still slightly negative).
+News delta since 21:41 UTC is empty; eight ESEF annual filings remain on file with full-text bodies.

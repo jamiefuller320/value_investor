@@ -1,6 +1,6 @@
 # Genus plc (GNS.L) — Research memo
 
-_Version 58 · Updated 2026-12-30T23:01:49.853910+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2026-12-31T00:33:51.365987+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: No post-buyback RNS or news in this batch; unchanged FY27 consensus PBT guidance still modestly confirms the buy, with standing regulatory, cyclical, accounting and litigation risks.
+Rationale: No 31 Dec news and no post-buyback RNS; FY27 consensus-line PBT guidance still modestly supports the buy, with standing regulatory, cyclical, accounting and litigation risks.
 RiskTags: regulatory, cyclical, accounting, litigation
 
 ## Weekly updates
@@ -288,4 +288,9 @@ No material change to FY27 outlook or screen inputs in the supplied sources.
 ### 2026-12-30T23:01:49.853910+00:00
 The 30 December evening news batch (since 20:06 UTC) contains no company-specific articles.  
 Filings refetched on 30 December include no RNS after completion of the £60m share buyback on 2 December.  
+No material change to FY27 outlook or screen inputs in the supplied sources.
+
+### 2026-12-31T00:33:51.365987+00:00
+The 31 December news batch (since 30 December 23:01 UTC) has no company-specific articles.  
+Filings refetched on 31 December add no RNS after completion of the £60m share buyback programme on 2 December.  
 No material change to FY27 outlook or screen inputs in the supplied sources.

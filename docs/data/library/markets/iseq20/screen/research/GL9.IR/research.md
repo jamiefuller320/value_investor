@@ -1,6 +1,6 @@
 # Glanbia plc (GL9.IR) — Research memo
 
-_Version 81 · Updated 2026-12-30T22:23:49.306860+00:00 · Mode: structured_verdict_update_
+_Version 82 · Updated 2026-12-31T00:00:49.237008+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -403,4 +403,9 @@ Raised FY2026 adjusted-EPS outlook versus on-file Morgan Stanley competition and
 ### 2026-12-30T22:23:49.306860+00:00
 The 30 Dec 22:21 news batch adds no articles since the 19:28 refresh; the manifest is still generic quote pages and TradingView market-cap headlines only.  
 FY2025 screen OCF ($368.5m) and FCF (~$284m) are unchanged; Yahoo `quarterly_cashflow` is still empty, so TTM FCF remains unverified.  
+Raised FY2026 adjusted-EPS outlook versus on-file Morgan Stanley competition and whey-cost warnings is still the main tension.
+
+### 2026-12-31T00:00:49.237008+00:00
+The 30 Dec 23:59 news batch adds no articles since the 22:23 refresh; the manifest is still generic quote pages and TradingView market-cap headlines only.  
+FY2025 screen OCF ($368.5m) and FCF (~$283.7m) are unchanged after the 30 Dec financials pull; Yahoo `quarterly_cashflow` is still empty, so TTM FCF remains unverified.  
 Raised FY2026 adjusted-EPS outlook versus on-file Morgan Stanley competition and whey-cost warnings is still the main tension.

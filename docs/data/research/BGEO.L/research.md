@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 42 · Updated 2026-12-30T22:06:37.641596+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-30T23:46:43.728462+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.71
 Call63: outperform
-Rationale: Filing-aligned FCF, ~3.9× cover and the Citadele signing still support cheapness; with no new disclosures, statutory EPS decline, Piotroski 3/9 and leverage fails cap research below the strong-buy screen.
+Rationale: Filing-aligned FCF, ~3.9× cover and Citadele signing support cheapness; absent new disclosures, statutory EPS decline, Piotroski 3/9 and leverage still cap research below the strong-buy screen.
 RiskTags: regulatory, leverage, cyclical, competitive, other
 
 ## Weekly updates
@@ -219,3 +219,8 @@ Strong buy is week twenty-one (8/22 models, stable); filing-aligned FY2025 FCF a
 Empty news batch since the 30 Dec 19:13 refresh; the 22:02 fetch added no new RNS or company filings in the incremental window.  
 Strong buy remains week twenty-one (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged in the screening snapshot.  
 21 Dec Citadele signing terms and the screen fail set (statutory basic EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2026-12-30T23:46:43.728462+00:00
+Empty news batch since the 30 Dec 22:06 refresh; the 23:41 fetch added no new RNS or company filings.  
+Strong buy remains week twenty-one (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged in the screening snapshot.  
+21 Dec Citadele signing terms and the screen fail set (statutory EPS decline, Piotroski 3/9, leverage) are unchanged.

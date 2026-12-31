@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 80 · Updated 2026-12-30T23:08:29.707452+00:00 · Mode: structured_verdict_update_
+_Version 81 · Updated 2026-12-31T00:42:02.091402+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.60
 Call63: inline
-Rationale: Research confirms hold: the 30 Dec batch is share-move, SaaSpocalypse sorting and 2027 bounce commentary only; the 9 Dec 8-K set is unchanged.
+Rationale: Research confirms hold: the 31 Dec batch is empty and the 9 Dec FY2026 results 8-K plus Q3 10-Q pack are unchanged since the prior refresh.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -396,4 +396,9 @@ Quantitative screen signal remains **hold**.
 ### 2026-12-30T23:08:29.707452+00:00
 Since the 29 Dec refresh, the 30 Dec batch adds six items: Tuesday share-decline coverage, a beaten-down-tech 2027 comeback list naming ADBE, GuruFocus DCF upside, SaaSpocalypse sector winners/losers framing, and options noise; one Microsoft headline is unrelated.  
 No new SEC filings; the 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q pack remain the latest disclosures.  
+Quantitative screen signal remains **hold**.
+
+### 2026-12-31T00:42:02.091402+00:00
+No material change since the 30 Dec refresh.  
+The 31 Dec news batch returned zero articles; no new SEC filings beyond the 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q pack.  
 Quantitative screen signal remains **hold**.
