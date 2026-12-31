@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 84 · Updated 2026-12-31T02:35:37.707469+00:00 · Mode: structured_verdict_update_
+_Version 85 · Updated 2026-12-31T18:44:13.469943+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -419,3 +419,8 @@ No material change to the accumulate overlay versus the 22:15 refresh.
 Since 30 Dec 23:54 UTC the supplied news batch is empty; no new CVS headlines in the pack.  
 No new SEC body extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.  
 No material change.
+
+### 2026-12-31T18:44:13.469943+00:00
+Since 02:35 UTC, the batch adds Trefis stock-recovery commentary and New Year’s holiday-hours pieces; an Eli Lilly obesity headline is peer-only (news only, not filings).  
+No new SEC body extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay.

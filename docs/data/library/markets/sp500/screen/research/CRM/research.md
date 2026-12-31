@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 100 · Updated 2026-12-31T02:33:50.778174+00:00 · Mode: structured_verdict_update_
+_Version 101 · Updated 2026-12-31T18:41:50.294071+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Screen cheapness and ~$14.4bn FY26 FCF still fit strong_buy, but softer cRPO/Q4 guidance, higher debt and AI-competition sentiment keep research only partly supportive.
+Rationale: Strong_buy screen metrics and ~$14.4bn FY26 FCF persist, but post-earnings cRPO/Q4 guidance, leverage and new FY28-growth scepticism in coverage only partly align with the signal.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -495,3 +495,8 @@ Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/competitive themes are unc
 The 31 Dec news batch adds no articles since the 30 Dec 23:53 UTC refresh.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 No material change.
+
+### 2026-12-31T18:41:50.294071+00:00
+Yahoo (31 Dec) trims fair-value estimate to about US$240.59 from ~US$249.08 as coverage questions FY28 growth, AI and M&A quality—not issuer disclosure.  
+Montaka’s Q3 2026 letter names Salesforce among outperformers; peer cyber/ServiceNow pieces are sector-only.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.

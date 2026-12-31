@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 42 · Updated 2026-12-31T02:31:46.274216+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-31T18:39:54.484584+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Research stays neutral on Hold: Kalkine cites raised guidance but no new filing text; unchanged OCF/FCF and absent VES terms leave valuation/FCF-yield concerns vs buy-tier peers.
+Rationale: Research stays neutral on Hold: Kalkine rehashes VES/YTD themes without filing terms; unchanged OCF/FCF and empty quarterly cashflow keep valuation/FCF-yield concerns vs buy-tier peers.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -218,4 +218,9 @@ Screen signal remains Hold; VES deal terms are still absent from supplied filing
 ### 2026-12-31T02:31:46.274216+00:00
 Since the 30 Dec 23:51 refresh, the 31 Dec news batch adds one Kalkine headline on Codan raising guidance; no new filing text.
 Yahoo annuals re-fetched 31 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).
+Screen signal remains Hold; VES deal terms are still absent from supplied filings.
+
+### 2026-12-31T18:39:54.484584+00:00
+Since the 02:31 UTC refresh, the 18:39 news batch adds two Kalkine headlines (VES extending US defence software capabilities; among the ASX 200’s top stocks of the year); no new filing text.  
+Yahoo annuals re-fetched 31 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; VES deal terms are still absent from supplied filings.
