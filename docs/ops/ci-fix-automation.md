@@ -110,6 +110,14 @@ failed CI workflow:
 5. Commits with `chore(ci): …` and pushes when a fix was applied
 6. **Always posts a PR comment** with diagnosis (failure kinds, violations, pytest
    nodes, hints) — even when no automatic fix was possible
+7. When no patch was applied, **records a PR fix occasion** (`source=ci_pr_autofix`) so
+   `ftse-project-traffic common-issues` sees recurring pytest declines
+8. Dispatches **`repository_dispatch` `project-traffic`** after pytest no-fix so stuck
+   PR classification is not cron-only
+9. **`pr_ci_test_heal`:** on `cursor/eng-*` with pytest-only failures confined to
+   `tests/`, expands `allowed_paths` on the `pr_open` task on **main** and dispatches
+   `engineering-agent.yml` for one narrow heal round (deduped per head SHA in task
+   evidence). Main-branch `ci-fix-responder` uses the same log parser after nightly CI.
 
 **Guardrails:**
 
