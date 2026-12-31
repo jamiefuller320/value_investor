@@ -2,7 +2,7 @@
   "schema_version": 1,
   "local_date": "2026-12-31",
   "timezone": "Europe/London",
-  "generated_at": "2026-12-31T03:29:07.639671Z",
+  "generated_at": "2026-12-31T08:51:10.899936Z",
   "refresh_deadline_local": "04:00",
   "stale_for_local_date": false,
   "focus_lines": [
@@ -30,7 +30,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Absolute availability on the serve order — no rememo/ingest spray on a green set; do not steal P1 for N201 or seal D.",
@@ -99,7 +99,7 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Fat sprint empty — maintenance + spare auto-advance only; no fourth equal sprint; no parallel eng spray from hub ambers.",
@@ -147,8 +147,14 @@
   "status_report": {
     "schema_version": 1,
     "local_date": "2026-12-31",
-    "ops_overall": "warn",
+    "ops_overall": "fail",
     "ops_findings": [
+      {
+        "severity": "fail",
+        "title": "Main workflow failed: CI main nightly",
+        "auto_fixable": false,
+        "category": "workflows"
+      },
       {
         "severity": "warn",
         "title": "Catalogue handoff deepen no-progress",
@@ -214,15 +220,9 @@
         "title": "GHA failure needs Daily-hub triage",
         "auto_fixable": false,
         "category": "workflows"
-      },
-      {
-        "severity": "warn",
-        "title": "Data self-heal needs a human",
-        "auto_fixable": false,
-        "category": "ops"
       }
     ],
-    "strategy_finding_count": 94,
+    "strategy_finding_count": 93,
     "scoreboard_headline": "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.5% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
     "primary_track": "ai_judgment_matched30_fair",
     "control_track": "buy_tier_matched30_fair",
@@ -262,22 +262,22 @@
         "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml"
       },
       {
+        "id": "eng-20261231-09",
+        "status": "open",
+        "title": "Finding family a724a52304165188: Main workflow failed: CI main nightly"
+      },
+      {
+        "id": "eng-20261231-08",
+        "status": "open",
+        "title": "Finding family 7afaab6495bfe4ab: Library sector earnings_growth gaps (P1)"
+      },
+      {
         "id": "eng-20261231-07",
         "status": "open",
-        "title": "Finding family f9f4e6d1d9416aa7: Strategy book slot-ranking bench stale"
-      },
-      {
-        "id": "eng-20261228-06",
-        "status": "parked",
-        "title": "Finding family b678c7c2443e9810: New buy-tier not yet usable"
-      },
-      {
-        "id": "eng-20261228-05",
-        "status": "parked",
-        "title": "Finding family b84f1eda168f0c16: IR allowlist sources unreachable"
+        "title": "Finding family 04d8be864de3299d: Data pillar runner hours per complete name"
       }
     ],
-    "queue_health_headline": "Agent lane active.",
+    "queue_health_headline": "queue ready — dispatch next open task",
     "post_run_clearance": {
       "evaluated_at": "2026-12-30T16:46:10.731789+00:00",
       "trigger": "post_run_review_email",
@@ -307,12 +307,12 @@
           ]
         }
       ],
-      "generated_at": "2026-12-31T03:25:29.858632+00:00"
+      "generated_at": "2026-12-31T08:50:15.608643+00:00"
     },
     "focus_relevant": true,
     "post_sell_cue_digest": {
       "present": true,
-      "generated_at": "2026-12-31T03:06:36.220604+00:00",
+      "generated_at": "2026-12-31T08:25:44.030022+00:00",
       "item_count": 6,
       "timing_cue_count": 4,
       "selection_cue_count": 2,
@@ -322,21 +322,21 @@
       "headline": "4 timing + 2 selection cues; control closed sells=56; current-epoch cue n=56; epoch_unknown=0"
     },
     "morning_digest": {
-      "headline": "3 failed GHA run(s); 15 open ops_warning warn/fail; 13 eng task(s) open/parked/pr_open",
+      "headline": "1 failed GHA run(s); 18 open ops_warning warn/fail; 12 eng task(s) open/parked/pr_open",
       "local_date": "2026-12-31",
-      "generated_at": "2026-12-31T03:29:01.835875Z",
+      "generated_at": "2026-12-31T08:51:05.149143Z",
       "mode": "observe_only"
     },
     "rows": [
       {
         "id": "ops",
         "label": "Ops",
-        "value": "overall=warn; warn:Catalogue handoff deepen no-progress; warn:Annual income gaps for operating-decline (P1); warn:Library sector earnings_growth gaps (P1); warn:Source hosts blocking cloud fetches; warn:IR allowlist sources unreachable"
+        "value": "overall=fail; fail:Main workflow failed: CI main nightly; warn:Catalogue handoff deepen no-progress; warn:Annual income gaps for operating-decline (P1); warn:Library sector earnings_growth gaps (P1); warn:Source hosts blocking cloud fetches"
       },
       {
         "id": "overnight_review",
         "label": "Overnight",
-        "value": "3 failed GHA run(s); 15 open ops_warning warn/fail; 13 eng task(s) open/parked/pr_open"
+        "value": "1 failed GHA run(s); 18 open ops_warning warn/fail; 12 eng task(s) open/parked/pr_open"
       },
       {
         "id": "scoreboard",
@@ -376,7 +376,7 @@
       {
         "id": "strategy_findings",
         "label": "Learning signals",
-        "value": "94 strategy finding(s) — see Inputs (v2)"
+        "value": "93 strategy finding(s) — see Inputs (v2)"
       }
     ],
     "non_actionable_observes": [
@@ -560,7 +560,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -683,7 +683,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "euro_depth · ingest_deviation (focus/priority-slot head) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -806,7 +806,7 @@
         "ready": true,
         "ready_reason": "observe-safe Accept → dismiss",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "hang_seng · ingest_deviation (ingest_deviation) — proposed triage: dismiss. Observe-only; do not divert offline ingest / maintenance capacity on ritual ambers.",
@@ -896,13 +896,135 @@
       }
     },
     {
+      "task_ref": "gha:main-ci-red",
+      "source": "workflow_run_health",
+      "work_class": "surface",
+      "task_family": "main-ci-red",
+      "priority": 5,
+      "title": "Tier-0 main workflow failures (registry)",
+      "summary": "1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json",
+      "sort_bucket": "tier0_ci",
+      "closeable": true,
+      "close_action": "daily-focus-ack",
+      "close_payload": {
+        "focus_id": "gha:main-ci-red",
+        "decision": "accept"
+      },
+      "href": "#automation/daily",
+      "recommendation_id": "rec-d65bfa499f58",
+      "status": {
+        "state": "waiting",
+        "label": "Review open vs fixed-in-pass tier-0 failures",
+        "next_steps": [
+          "Open rows need follow-up if recovery does not clear the registry",
+          "Fixed-in-pass rows should clear after the next green main run"
+        ],
+        "waiting_on": [
+          {
+            "kind": "automation",
+            "ref": "workflow_run_health",
+            "detail": "tier-0 registry + fix-authority ladder"
+          }
+        ],
+        "ready": false,
+        "ready_reason": "open tier-0 registry failure(s)",
+        "blocked_reason": null,
+        "updated_at": "2026-12-31T08:51:10.899936Z",
+        "updated_by": "morning_builder",
+        "assessment": {
+          "where_we_are": "Tier-0 workflow_run_health registry: 1 still open, 0 fixed/healing this ops pass (task_ref gha:main-ci-red).",
+          "stage_label": "tier0:registry",
+          "stage_state": "waiting",
+          "stage_since": null,
+          "days_in_stage": null,
+          "stage_duration": "duration unknown",
+          "waiting_for": "tier-0 registry + fix-authority ladder",
+          "how_achieved": "Open rows need follow-up if recovery does not clear the registry",
+          "provenance": [
+            "status:waiting_on",
+            "status:next_steps",
+            "observe:where",
+            "observe:stage_label"
+          ],
+          "incomplete_fields": [
+            "stage_duration"
+          ],
+          "observe_only": true
+        }
+      },
+      "closed": false,
+      "prefer_discuss": true,
+      "workflow_run_health": {
+        "local_date": "2026-12-31",
+        "open_count": 1,
+        "fixed_in_pass_count": 0,
+        "items": [
+          {
+            "workflow_file": "ci-main-nightly.yml",
+            "display_name": "CI main nightly",
+            "unresolved_failures": 1,
+            "status": "open",
+            "rca_class": "regression_ci",
+            "signature_key": "unknown",
+            "latest_failure_run_id": 52923985099,
+            "latest_failure_url": "https://github.com/jamiefuller320/value_investor/actions/runs/52923985099",
+            "main_fail_title": "Main workflow failed: CI main nightly",
+            "streak_title": "Workflow failure streak: CI main nightly",
+            "action_taken": null
+          }
+        ]
+      },
+      "assessment": {
+        "where_we_are": "Tier-0 workflow_run_health registry: 1 still open, 0 fixed/healing this ops pass (task_ref gha:main-ci-red).",
+        "stage_label": "tier0:registry",
+        "stage_state": "waiting",
+        "stage_since": null,
+        "days_in_stage": null,
+        "stage_duration": "duration unknown",
+        "waiting_for": "tier-0 registry + fix-authority ladder",
+        "how_achieved": "Open rows need follow-up if recovery does not clear the registry",
+        "provenance": [
+          "status:waiting_on",
+          "status:next_steps",
+          "observe:where",
+          "observe:stage_label"
+        ],
+        "incomplete_fields": [
+          "stage_duration"
+        ],
+        "observe_only": true
+      },
+      "recommendation": {
+        "id": "rec-d65bfa499f58",
+        "task_id": "gha:main-ci-red",
+        "summary": "Review tier-0 main workflow failures from workflow_run_health. 1 still open on the registry snapshot.",
+        "rationale": "1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json",
+        "accept_action": {
+          "kind": "focus-ack",
+          "payload": {
+            "focus_id": "gha:main-ci-red",
+            "decision": "accept"
+          }
+        },
+        "discuss_prompt": "Discuss daily recommendation `rec-d65bfa499f58` (`gha:main-ci-red`):\nTier-0 workflow_run_health registry surfacing (PR8).\n1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json\nSuggested options:\n1) Accept — observe-ack after reviewing open vs fixed-in-pass rows\n2) Discuss — escalate if recovery runs or ladder actions look wrong\n3) Use engineering queue / ci-fix for regression_ci on nightly\nContext: docs/data/workflow_run_health_hub.json + docs/data/workflow_run_health.json",
+        "priority": 5,
+        "options": [
+          "Accept — observe-ack after reviewing open vs fixed-in-pass rows",
+          "Discuss — escalate if recovery runs or ladder actions look wrong",
+          "Use engineering queue / ci-fix for regression_ci on nightly"
+        ],
+        "work_class": "surface",
+        "task_family": "main-ci-red"
+      }
+    },
+    {
       "task_ref": "gha:workflow-ci-failures",
       "source": "gha_failure_triage",
       "work_class": "surface",
       "task_family": "workflow-ci-failures",
       "priority": 8,
-      "title": "Workflow/CI failures needing a proposed fix (4 types)",
-      "summary": "4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya",
+      "title": "Workflow/CI failures needing a proposed fix (5 types)",
+      "summary": "5 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 52923985099).",
       "sort_bucket": "gha_triage",
       "closeable": true,
       "close_action": "daily-focus-ack",
@@ -929,10 +1051,10 @@
         "ready": false,
         "ready_reason": null,
         "blocked_reason": "unmatched GHA/CI failure — not on the ci-fix allowlist",
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
-          "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (4 type(s): finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:eeee48b8d9c08879). Not on the ci-fix allowlist.",
+          "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (5 type(s): finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:eeee48b8d9c08879 (+1)). Not on the ci-fix allowlist.",
           "stage_label": "gha:triage_bundle",
           "stage_state": "waiting",
           "stage_since": null,
@@ -956,12 +1078,13 @@
       "prefer_discuss": true,
       "gha_failure": {
         "local_date": "2026-12-31",
-        "failure_count": 4,
+        "failure_count": 5,
         "kinds": [
           "finding_family:86d6f952f350e2c5",
           "finding_family:33bbf47ce71b0368",
           "finding_family:3b8f4418aa90d631",
-          "finding_family:eeee48b8d9c08879"
+          "finding_family:eeee48b8d9c08879",
+          "finding_family:270028474ac22aae"
         ],
         "failures": [
           {
@@ -995,11 +1118,19 @@
             "run_url": null,
             "proposed_solution": "Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya",
             "first_seen_at": "2026-12-31T00:13:24.786578Z"
+          },
+          {
+            "kind": "finding_family:270028474ac22aae",
+            "workflow": "ops-monitor",
+            "run_id": null,
+            "run_url": null,
+            "proposed_solution": "Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 52923985099).",
+            "first_seen_at": "2026-12-31T08:51:04.872580Z"
           }
         ]
       },
       "assessment": {
-        "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (4 type(s): finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:eeee48b8d9c08879). Not on the ci-fix allowlist.",
+        "where_we_are": "One Daily-hub bundle for unmatched workflow/CI failures (5 type(s): finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:eeee48b8d9c08879 (+1)). Not on the ci-fix allowlist.",
         "stage_label": "gha:triage_bundle",
         "stage_state": "waiting",
         "stage_since": null,
@@ -1022,7 +1153,7 @@
         "id": "rec-e3f0668a22fa",
         "task_id": "gha:workflow-ci-failures",
         "summary": "Triage unmatched workflow/CI failures in this one Daily-hub item. Accept observes for today; Discuss if the proposed fix is wrong.",
-        "rationale": "4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya",
+        "rationale": "5 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 52923985099).",
         "accept_action": {
           "kind": "focus-ack",
           "payload": {
@@ -1030,7 +1161,7 @@
             "decision": "accept"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
+        "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n5 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 52923985099).\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
         "priority": 8,
         "options": [
           "Accept — observe-ack this bundle for today (does not patch CI)",
@@ -1075,7 +1206,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: 5 attention-parked eng tasks",
@@ -1103,11 +1234,11 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "5 attention-parked eng tasks",
-          "updated_at": "2026-12-31T03:29:01.677427+00:00",
+          "updated_at": "2026-12-31T08:51:04.872580+00:00",
           "fingerprint": "f09daace951e1d5b",
           "bullets": [
             "Parked tasks: 7 (attention ~5)",
-            "Queue-clearing pause active: False — evaluated 2026-12-31T03:06:01.112479+00:00",
+            "Queue-clearing pause active: False — evaluated 2026-12-31T08:51:03.730077+00:00",
             "Traffic pause active: False",
             "eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
             "eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable",
@@ -1136,11 +1267,11 @@
       "closed": false,
       "review_detail": {
         "headline": "5 attention-parked eng tasks",
-        "updated_at": "2026-12-31T03:29:01.677427+00:00",
+        "updated_at": "2026-12-31T08:51:04.872580+00:00",
         "fingerprint": "f09daace951e1d5b",
         "bullets": [
           "Parked tasks: 7 (attention ~5)",
-          "Queue-clearing pause active: False — evaluated 2026-12-31T03:06:01.112479+00:00",
+          "Queue-clearing pause active: False — evaluated 2026-12-31T08:51:03.730077+00:00",
           "Traffic pause active: False",
           "eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
           "eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable",
@@ -1179,7 +1310,7 @@
         "id": "rec-b53aebf827c4",
         "task_id": "human:weekday-engineering-parked-backlog-clear",
         "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T03:06:01.112479+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
+        "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T08:51:03.730077+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
         "accept_action": {
           "kind": "human-task-ack",
           "payload": {
@@ -1188,7 +1319,7 @@
             "finding_fingerprint": "f09daace951e1d5b"
           }
         },
-        "discuss_prompt": "Discuss daily recommendation `rec-b53aebf827c4` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T03:06:01.112479+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 7 (attention ~5)\n- Queue-clearing pause active: False — evaluated 2026-12-31T03:06:01.112479+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-b53aebf827c4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+        "discuss_prompt": "Discuss daily recommendation `rec-b53aebf827c4` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T08:51:03.730077+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 7 (attention ~5)\n- Queue-clearing pause active: False — evaluated 2026-12-31T08:51:03.730077+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-b53aebf827c4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
         "priority": 13,
         "options": [
           {
@@ -1270,7 +1401,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Assessment scoreboard · primary indistinguishable_from_noise",
@@ -1298,7 +1429,7 @@
         "sort_bucket": "new_info",
         "analysis": {
           "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-          "updated_at": "2026-12-31T03:25:29.834713+00:00",
+          "updated_at": "2026-12-31T08:50:15.571017+00:00",
           "fingerprint": "083a08946eb85cbd",
           "bullets": [
             "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.5% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1333,7 +1464,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Assessment scoreboard · primary indistinguishable_from_noise",
-        "updated_at": "2026-12-31T03:25:29.834713+00:00",
+        "updated_at": "2026-12-31T08:50:15.571017+00:00",
         "fingerprint": "083a08946eb85cbd",
         "bullets": [
           "ai_judgment_matched30_fair: total return -1.8% vs FTAL.L +2.2% since 2026-10-15 — not yet distinguishable from the market. vs buy_tier_matched30_fair: +2.5% on the common window. Published hurdle, not this book: UK high earnings/price +2.72%/yr (t=2.55), cash earnings/price +3.24%/yr (t=2.73).",
@@ -1480,7 +1611,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Horizon scan + monthly ops hygiene",
@@ -1670,7 +1801,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Ingest deviations · 3 open",
@@ -1854,7 +1985,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=new_info · analysis: Triage queue · 36 open",
@@ -2042,7 +2173,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -2070,7 +2201,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-31T03:06:36.520727+00:00",
+          "updated_at": "2026-12-31T08:25:44.508653+00:00",
           "fingerprint": "96a0d726993620a8",
           "bullets": [
             "Active uncommented cards: 12",
@@ -2101,7 +2232,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-31T03:06:36.520727+00:00",
+        "updated_at": "2026-12-31T08:25:44.508653+00:00",
         "fingerprint": "96a0d726993620a8",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2229,7 +2360,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 12 active",
@@ -2257,7 +2388,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 12 active",
-          "updated_at": "2026-12-31T03:06:36.516619+00:00",
+          "updated_at": "2026-12-31T08:25:44.501555+00:00",
           "fingerprint": "4aa384087c113c59",
           "bullets": [
             "Active uncommented cards: 12",
@@ -2288,7 +2419,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 12 active",
-        "updated_at": "2026-12-31T03:06:36.516619+00:00",
+        "updated_at": "2026-12-31T08:25:44.501555+00:00",
         "fingerprint": "4aa384087c113c59",
         "bullets": [
           "Active uncommented cards: 12",
@@ -2416,7 +2547,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: Lifecycle queue · 49 active",
@@ -2444,7 +2575,7 @@
         "sort_bucket": "unacked",
         "analysis": {
           "headline": "Lifecycle queue · 49 active",
-          "updated_at": "2026-12-31T03:06:36.354048+00:00",
+          "updated_at": "2026-12-31T08:25:44.249408+00:00",
           "fingerprint": "b6853ce3cb7050cf",
           "bullets": [
             "Active uncommented cards: 49",
@@ -2475,7 +2606,7 @@
       "closed": false,
       "review_detail": {
         "headline": "Lifecycle queue · 49 active",
-        "updated_at": "2026-12-31T03:06:36.354048+00:00",
+        "updated_at": "2026-12-31T08:25:44.249408+00:00",
         "fingerprint": "b6853ce3cb7050cf",
         "bullets": [
           "Active uncommented cards: 49",
@@ -2603,7 +2734,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2773,7 +2904,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -2943,7 +3074,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3113,7 +3244,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3283,7 +3414,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3453,7 +3584,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3623,7 +3754,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3793,7 +3924,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -3963,7 +4094,7 @@
         "ready": true,
         "ready_reason": "proposal present · no blockers",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Human checklist gate · sort_bucket=unacked · analysis: See runbook for analysis inputs",
@@ -4133,7 +4264,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Deferred idea triggers met",
@@ -4269,7 +4400,7 @@
         "ready": true,
         "ready_reason": "cited push suggestion",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "ops finding (warn): Parked engineering tasks need manual review",
@@ -4406,7 +4537,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Per-lever fair-cost verdicts are independent of path P&L — exit lose + entry win is a factory timing signal, not a book rewrite — Falsify/promote: Volume gate met + thicker closed cohort; promote only via sealed observe design (F8), never mid-flight knob apply",
@@ -4540,7 +4671,7 @@
         "ready": true,
         "ready_reason": "quality-barred explore card",
         "blocked_reason": null,
-        "updated_at": "2026-12-31T03:29:07.639671Z",
+        "updated_at": "2026-12-31T08:51:10.899936Z",
         "updated_by": "morning_builder",
         "assessment": {
           "where_we_are": "Live hold/swap probability stays parked until closed cohorts mature — Falsify/promote: ready_for_probability_analysis true with hold+swap closed targets; else keep collecting (L117/N25)",
@@ -4640,7 +4771,7 @@
       }
     }
   ],
-  "open_task_count": 25,
+  "open_task_count": 26,
   "recommendations": [
     {
       "id": "rec-1cd870847023",
@@ -4733,10 +4864,32 @@
       "task_family": "market-warning-triage"
     },
     {
+      "id": "rec-d65bfa499f58",
+      "task_id": "gha:main-ci-red",
+      "summary": "Review tier-0 main workflow failures from workflow_run_health. 1 still open on the registry snapshot.",
+      "rationale": "1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json",
+      "accept_action": {
+        "kind": "focus-ack",
+        "payload": {
+          "focus_id": "gha:main-ci-red",
+          "decision": "accept"
+        }
+      },
+      "discuss_prompt": "Discuss daily recommendation `rec-d65bfa499f58` (`gha:main-ci-red`):\nTier-0 workflow_run_health registry surfacing (PR8).\n1 tier-0 workflow(s) with unresolved main failures (1 still open, 0 fixed/healing this ops pass).\n- [OPEN] CI main nightly (rca=regression_ci, unresolved=1) https://github.com/jamiefuller320/value_investor/actions/runs/52923985099\nRegistry: docs/data/workflow_run_health.json\nSuggested options:\n1) Accept — observe-ack after reviewing open vs fixed-in-pass rows\n2) Discuss — escalate if recovery runs or ladder actions look wrong\n3) Use engineering queue / ci-fix for regression_ci on nightly\nContext: docs/data/workflow_run_health_hub.json + docs/data/workflow_run_health.json",
+      "priority": 5,
+      "options": [
+        "Accept — observe-ack after reviewing open vs fixed-in-pass rows",
+        "Discuss — escalate if recovery runs or ladder actions look wrong",
+        "Use engineering queue / ci-fix for regression_ci on nightly"
+      ],
+      "work_class": "surface",
+      "task_family": "main-ci-red"
+    },
+    {
       "id": "rec-e3f0668a22fa",
       "task_id": "gha:workflow-ci-failures",
       "summary": "Triage unmatched workflow/CI failures in this one Daily-hub item. Accept observes for today; Discuss if the proposed fix is wrong.",
-      "rationale": "4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya",
+      "rationale": "5 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 52923985099).",
       "accept_action": {
         "kind": "focus-ack",
         "payload": {
@@ -4744,7 +4897,7 @@
           "decision": "accept"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n4 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
+      "discuss_prompt": "Discuss daily recommendation `rec-e3f0668a22fa` (`gha:workflow-ci-failures`):\nSingle open workflow/CI failure bundle for this local date.\n5 distinct failure type(s) this local date:\n- finding_family:86d6f952f350e2c5 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. GHA failure needs Daily-hub triage. Evidence: 5 distinct unmatched workflow/CI failure type(s) on 2026-12-30: finding_family:86d6f952f350e2c5, finding_family:33bbf47ce71b0368, finding_family:3b8f4418aa90d631, finding_family:270028474ac22aae, finding_family:eeee48b8d9c08879. Daily hub shows one bundled task with proposed solu\n- finding_family:33bbf47ce71b0368 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of Longer holds beat live exit buffer in replay. Markets: buy_tier_matched30_fair. Names: none named. Evidence: Faithful replay of logged passes with a longer exit buffer beats the live knob by ≥1%: buy_tier_matched30_fair: exit_confirm_screens 20 vs live 2 +3.9% over 36 passes (48 vs 122 trades; realised median hold 13.2d). Observe-only: candidate for a cold-start hold-buffer twin, not a\n- finding_family:3b8f4418aa90d631 (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Parked engineering tasks need manual review. Evidence: 5 parked task(s): eng-20261229-08, eng-20261229-07, eng-20261228-12, eng-20261228-10, eng-20261226-02\n- finding_family:eeee48b8d9c08879 (ops-monitor): Strategy proposal, do not auto-apply. open 3 days. Suggested change: owner review of SEC filing_aligned twin would change reconcile_fcf policy on US buy-tier. Markets: v0. Names: none named. Evidence: 80 US buy-tier memo name(s) where feeding SEC companyfacts into reconcile_fcf filing_aligned would change policy FCF/basis or mismatch flags vs the live Yahoo path (89 of 267 compared overall): FANG (nasdaq100) Yahoo filing_aligned/-703M → SEC filing_aligned/2,820M; GM (sp500) Ya\n- finding_family:270028474ac22aae (ops-monitor): Ops hub, not a data task. non-data workflow failure or human review belongs on the ops hub. Recent workflow failure: CI main nightly. Evidence: 1 unresolved run(s) since last success (failure; runs: 52923985099).\nSuggested options:\n1) Accept — observe-ack this bundle for today (does not patch CI)\n2) Discuss — proposed solution looks wrong or needs a signature\n3) Do not open a second Daily-hub rec for the same local date\nContext: docs/data/gha_failure_triage.json + Daily hub",
       "priority": 8,
       "options": [
         "Accept — observe-ack this bundle for today (does not patch CI)",
@@ -4758,7 +4911,7 @@
       "id": "rec-b53aebf827c4",
       "task_id": "human:weekday-engineering-parked-backlog-clear",
       "summary": "Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).",
-      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T03:06:01.112479+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
+      "rationale": "sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T08:51:03.730077+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml",
       "accept_action": {
         "kind": "human-task-ack",
         "payload": {
@@ -4767,7 +4920,7 @@
           "finding_fingerprint": "f09daace951e1d5b"
         }
       },
-      "discuss_prompt": "Discuss daily recommendation `rec-b53aebf827c4` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T03:06:01.112479+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 7 (attention ~5)\n- Queue-clearing pause active: False — evaluated 2026-12-31T03:06:01.112479+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-b53aebf827c4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
+      "discuss_prompt": "Discuss daily recommendation `rec-b53aebf827c4` (human task `weekday-engineering-parked-backlog-clear`):\nTitle: Clear engineering parked backlog when dispatch pauses\nSummary: Review new analysis on “Clear engineering parked backlog when dispatch pauses”, then Acknowledge (observe-only).\nRationale: sort_bucket=new_info Ack / Approve never auto-apply knobs, crons, or capital. analysis: 5 attention-parked eng tasks detail: Parked tasks: 7 (attention ~5); Queue-clearing pause active: False — evaluated 2026-12-31T08:51:03.730077+00:00; Traffic pause active: False; eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\nReview detail:\n- Parked tasks: 7 (attention ~5)\n- Queue-clearing pause active: False — evaluated 2026-12-31T08:51:03.730077+00:00\n- Traffic pause active: False\n- eng-20261226-02: Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml\n- eng-20261228-06: Finding family b678c7c2443e9810: New buy-tier not yet usable\n- eng-20261228-05: Finding family b84f1eda168f0c16: IR allowlist sources unreachable\nSuggested options:\n1) Accept → Acknowledge (observe-only)\n2) Defer / rewrite runbook expectation\n3) Open runbook\n4) Discuss in Project chat\nSay: discuss daily recommendation `rec-b53aebf827c4` — coordinator reads docs/data/daily_discuss_inbox.json and Project store docs/daily-discuss-inbox.md",
       "priority": 13,
       "options": [
         {
@@ -5972,7 +6125,7 @@
   },
   "project_sync": {
     "notes_fingerprint": null,
-    "synced_at": "2026-12-31T03:29:07.639671Z",
+    "synced_at": "2026-12-31T08:51:10.899936Z",
     "method": "morning_builder_reads_committed_export_or_manual"
   },
   "illumination_hints": {
@@ -5980,7 +6133,7 @@
       "attention": true,
       "new_info": true,
       "reasons": [
-        "open_tasks=25"
+        "open_tasks=26"
       ]
     },
     "automation.human": {
