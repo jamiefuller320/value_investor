@@ -354,3 +354,130 @@ jobs:
           print(body, end="")
           PY
           gh pr comment "$pr_number" --body-file /tmp/autofix_comment.md
+
+      - name: Record declined autofix + dispatch traffic
+        if: >-
+          steps.gate.outputs.skip != 'true'
+          && steps.autofix.outputs.fixed != 'true'
+        id: post_autofix
+        env:
+          BRANCH: ${{ steps.branch.outputs.branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f /tmp/autofix_result.json ]; then
+            exit 0
+          fi
+          pr_number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+          export PR_NUMBER="$pr_number"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          from value_investor.ci_pr_autofix import (
+              NoAutofixFollowup,
+              PrCiDiagnosis,
+              plan_pr_ci_test_heal_dispatch,
+              record_ci_autofix_pr_fix_occasion,
+              should_dispatch_project_traffic_after_no_autofix,
+          )
+
+          branch = os.environ["BRANCH"]
+          head_sha = os.environ.get("HEAD_SHA") or None
+          pr_raw = os.environ.get("PR_NUMBER") or ""
+          pr_number = int(pr_raw) if pr_raw.isdigit() else None
+
+          result = json.loads(Path("/tmp/autofix_result.json").read_text())
+          diagnosis = json.loads(Path("/tmp/ci_diagnosis.json").read_text()) if Path("/tmp/ci_diagnosis.json").exists() else (result.get("diagnosis") or {})
+          diag = PrCiDiagnosis(
+              kinds=list(diagnosis.get("kinds") or []),
+              branch=branch,
+              engineering_task_id=diagnosis.get("engineering_task_id"),
+              path_guard_violations=list(diagnosis.get("path_guard_violations") or []),
+              pytest_failures=list(diagnosis.get("pytest_failures") or []),
+              hints=list(diagnosis.get("hints") or []),
+          )
+          followup = None
+          if Path("/tmp/nofix_followup.json").exists():
+              raw = json.loads(Path("/tmp/nofix_followup.json").read_text())
+              followup = NoAutofixFollowup(
+                  why=str(raw.get("why") or ""),
+                  implementable=bool(raw.get("implementable")),
+                  action=str(raw.get("action") or "none"),
+                  detail=str(raw.get("detail") or ""),
+              )
+          record_ci_autofix_pr_fix_occasion(
+              diagnosis=diag,
+              followup=followup,
+              pr_number=pr_number,
+              branch=branch,
+              head_sha=head_sha,
+              apply=True,
+          )
+          plan = plan_pr_ci_test_heal_dispatch(branch=branch, diagnosis=diag, head_sha=head_sha)
+          Path("/tmp/pr_ci_test_heal_plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
+          out = Path(os.environ["GITHUB_OUTPUT"])
+          out.write_text(
+              f"dispatch_traffic={'true' if should_dispatch_project_traffic_after_no_autofix(diagnosis=diag, followup=followup) else 'false'}\n"
+              f"dispatch_eng={'true' if plan.get('dispatch_engineering_agent') else 'false'}\n"
+              f"heal_task_id={plan.get('task_id') or ''}\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Dispatch project traffic
+        if: steps.post_autofix.outputs.dispatch_traffic == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/dispatches" -f event_type=project-traffic
+
+      - name: Apply pr_ci_test_heal on main and dispatch agent
+        if: steps.post_autofix.outputs.dispatch_eng == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TASK_ID: ${{ steps.post_autofix.outputs.heal_task_id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout main
+          git pull --rebase origin main
+          pip install .
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          from value_investor.ci_pr_autofix import PrCiDiagnosis, commit_pr_ci_test_heal_and_mark_dispatched
+
+          plan = json.loads(Path("/tmp/pr_ci_test_heal_plan.json").read_text())
+          diagnosis = json.loads(Path("/tmp/ci_diagnosis.json").read_text())
+          diag = PrCiDiagnosis(
+              kinds=list(diagnosis.get("kinds") or []),
+              branch=str(diagnosis.get("branch") or ""),
+              engineering_task_id=diagnosis.get("engineering_task_id"),
+              path_guard_violations=list(diagnosis.get("path_guard_violations") or []),
+              pytest_failures=list(diagnosis.get("pytest_failures") or []),
+              hints=list(diagnosis.get("hints") or []),
+          )
+          task_id = os.environ["TASK_ID"]
+          commit_pr_ci_test_heal_and_mark_dispatched(
+              task_id=task_id,
+              pytest_failures=list(diag.pytest_failures),
+              head_sha=os.environ.get("HEAD_SHA") or None,
+          )
+          PY
+          git add docs/data/engineering_tasks.json docs/data/pr_fix_occasions.json
+          if git diff --staged --quiet; then
+            echo "No task file changes after heal plan"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: expand eng allowlist for pr_ci_test_heal [skip ci]"
+            bash scripts/agent_push_prep.sh --fetch
+            git push origin HEAD:main
+          fi
+          gh workflow run engineering-agent.yml -f "task_id=${TASK_ID}"

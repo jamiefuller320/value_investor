@@ -432,6 +432,11 @@ Also pinned in root [`AGENTS.md`](../../AGENTS.md#full-automation-wiring-require
 - Detect **queue merge-sync lag** (`pr_open`/`open` after GitHub merge) and hand it to the project-traffic PM controller; **email only if PM remediation cannot clear it**
 - Detect **automation waste** (engineering-agent Composer reburn; Cursor workflow fail loops) and hand remediable signals to project-traffic (`stop_automation_waste` parks + pause)
 - Warn **Open PR conflicts with main** (observe, `auto_fixable=False`) — see [Stale open PRs](#stale-open-prs)
+- Warn **Engineering PR CI not green** for `pr_open` tasks while the heal path may
+  still run (`auto_fixable=False`); severity becomes **fail** only after the heal
+  path is closed (dispatched or ineligible) and CI stays red on the same head for
+  ≥24h — see [Engineering PR CI not green](#engineering-pr-ci-not-green). Persists
+  `traffic_stuck_snapshot` from the embedded project-traffic pass
 - Suppress “recent workflow failure” alerts while a recovery run for that workflow is already in flight
 - Suppress workflow-overdue findings while a run is in flight, or before that workflow’s `WORKFLOW_EMAIL_READY_UTC` slot (Monday morning cliff / pending primary cron). Freshness itself is schedule-aware: `stale` is false until that wall-clock slot, so Sunday weekly jobs (~7d since last success) and weekday post-weekend ages do not create overdue rows or STALE colours before the first expected fire
 - `workflow_dispatch` overdue **ingest-loop** / **paper-auto** after email-ready when no run is active
@@ -1477,6 +1482,36 @@ or `mergeable_state` is `dirty`. The Daily hub maps it to the checklist card
 `adhoc-stale-open-pr-rebase`. The PR owner, or a conflict-resolve agent for
 `cursor/eng-*` branches, merges main / rebases, or closes the PR. Ops-monitor never
 rebases or closes PRs itself.
+
+### Engineering PR CI not green {#engineering-pr-ci-not-green}
+
+Daily ops-monitor (`collect_ops_findings` → `check_engineering_pr_ci_not_green`)
+raises a finding for each engineering task in `pr_open` whose open GitHub PR head
+is **not** CI-green per `ftse-project-traffic pr-green` (any required CI job failed
+on the current head SHA; partial pytest shard failures count).
+
+| Title | Severity | Category | auto_fixable |
+|-------|----------|----------|--------------|
+| `Engineering PR CI not green` | warn (fail when heal closed + ≥24h red on head) | engineering | false |
+
+The summary names the task id, PR number, branch, and failed check names. Remediation
+is event-driven (`ci-pr-autofix`, `engineering-hunter-fix` when eligible) plus
+weekday `project-traffic.yml` stuck-PR pause. See
+[`ci-fix-automation.md`](ci-fix-automation.md#pr-ci-monitoring) and
+[`project-traffic.md`](project-traffic.md).
+
+Persisted in committed `docs/data/ops_status.json` on each ops-monitor run that
+finalizes findings (plus `traffic_stuck_snapshot` from the embedded project-traffic
+pass). Related escalation when fix requests are exhausted:
+
+| Title | Severity | Category | auto_fixable |
+|-------|----------|----------|--------------|
+| `Engineering PR CI heal exhausted` | fail | engineering | false |
+
+Raised when project-traffic records `max_fix_requests_reached` for a stuck PR or
+the fix-request counter on `engineering_tasks.json` → `traffic_control.fix_requests`
+hits the policy cap while the PR is still CI-red (`docs/ops/project-traffic.md`).
+Email-highlighted on the ops bundle.
 
 ### Hunter allowlist URL monitor
 

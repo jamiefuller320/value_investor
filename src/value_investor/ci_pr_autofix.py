@@ -856,3 +856,145 @@ def run_pr_ci_autofix_pipeline(
 
 def write_autofix_result(path: Path, result: AutofixResult) -> None:
     path.write_text(json.dumps(result.to_dict(), indent=2) + "\n", encoding="utf-8")
+
+
+def record_ci_autofix_pr_fix_occasion(
+    *,
+    diagnosis: PrCiDiagnosis,
+    followup: NoAutofixFollowup | None,
+    pr_number: int | None,
+    branch: str,
+    head_sha: str | None = None,
+    path: Path | None = None,
+    apply: bool = True,
+) -> dict[str, Any] | None:
+    """Persist a fix occasion when autofix declines (feeds common-issues aggregates)."""
+    if pr_number is None:
+        return None
+    from value_investor.pr_fix_occasions import (
+        KIND_CI,
+        SOURCE_CI_AUTOFIX,
+        normalize_failure_reason,
+        record_pr_fix_occasion,
+    )
+
+    nodes = pytest_failure_node_ids(diagnosis)
+    reason = normalize_failure_reason(
+        kind=KIND_CI,
+        reason=(followup.why if followup else None) or "ci_pr_autofix_declined",
+        failed_check_names=[],
+    )
+    if nodes:
+        reason = f"pytest:{nodes[0]}" if len(nodes) == 1 else f"pytest:{nodes[0]} +{len(nodes) - 1}"
+    return record_pr_fix_occasion(
+        source=SOURCE_CI_AUTOFIX,
+        kind=KIND_CI,
+        failure_reason=reason,
+        pr_number=pr_number,
+        branch=branch,
+        task_id=diagnosis.engineering_task_id,
+        head_sha=head_sha,
+        notes=(followup.detail if followup else None),
+        path=path,
+        apply=apply,
+    )
+
+
+def should_dispatch_project_traffic_after_no_autofix(
+    *,
+    diagnosis: PrCiDiagnosis,
+    followup: NoAutofixFollowup | None,
+) -> bool:
+    """After pytest no-fix, nudge project-traffic to classify stuck PRs without waiting for cron."""
+    if followup and followup.action == "rerun_failed_ci":
+        return False
+    return "pytest" in list(diagnosis.kinds)
+
+
+def plan_pr_ci_test_heal_dispatch(
+    *,
+    branch: str,
+    diagnosis: PrCiDiagnosis,
+    head_sha: str | None,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+) -> dict[str, Any]:
+    """Expand allowlist and return dispatch plan for a narrow test-only heal round."""
+    from value_investor.pr_ci_test_heal import (
+        apply_pr_ci_test_heal_allowlist,
+        eligible_pr_ci_test_heal,
+    )
+
+    eligible, reason, task_id = eligible_pr_ci_test_heal(
+        branch=branch,
+        diagnosis_kinds=list(diagnosis.kinds),
+        pytest_failures=list(diagnosis.pytest_failures),
+        tasks_path=tasks_path,
+    )
+    plan: dict[str, Any] = {
+        "eligible": eligible,
+        "reason": reason,
+        "task_id": task_id,
+        "dispatch_engineering_agent": False,
+    }
+    if not eligible or not task_id:
+        return plan
+    from value_investor.ops_monitor import _github_repo, _github_token
+    from value_investor.pr_ci_test_heal import (
+        pytest_failures_also_fail_on_main,
+        record_pr_ci_test_heal_skip,
+    )
+
+    repo = _github_repo()
+    token = _github_token()
+    skip_heal, main_reason = pytest_failures_also_fail_on_main(
+        list(diagnosis.pytest_failures),
+        repo=repo,
+        token=token,
+    )
+    if skip_heal:
+        plan["reason"] = main_reason
+        plan["eligible"] = False
+        record_pr_ci_test_heal_skip(
+            task_id=task_id,
+            reason=main_reason,
+            head_sha=head_sha,
+            tasks_path=tasks_path,
+            apply=True,
+        )
+        return plan
+    expanded = apply_pr_ci_test_heal_allowlist(
+        task_id=task_id,
+        pytest_failures=list(diagnosis.pytest_failures),
+        head_sha=head_sha,
+        tasks_path=tasks_path,
+        apply=False,
+    )
+    if not expanded.get("applied") and expanded.get("reason") == "already_dispatched_for_head":
+        plan["reason"] = expanded["reason"]
+        return plan
+    plan["allowlist_preview"] = expanded
+    plan["dispatch_engineering_agent"] = True
+    return plan
+
+
+def commit_pr_ci_test_heal_and_mark_dispatched(
+    *,
+    task_id: str,
+    pytest_failures: list[dict[str, str]],
+    head_sha: str | None,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+) -> dict[str, Any]:
+    from value_investor.pr_ci_test_heal import (
+        apply_pr_ci_test_heal_allowlist,
+        mark_pr_ci_test_heal_dispatched,
+    )
+
+    expanded = apply_pr_ci_test_heal_allowlist(
+        task_id=task_id,
+        pytest_failures=pytest_failures,
+        head_sha=head_sha,
+        tasks_path=tasks_path,
+        apply=True,
+    )
+    mark_pr_ci_test_heal_dispatched(task_id=task_id, head_sha=head_sha, tasks_path=tasks_path)
+    return expanded

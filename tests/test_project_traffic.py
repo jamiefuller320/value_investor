@@ -70,13 +70,20 @@ def test_classify_stuck_prs_ci_and_conflict(monkeypatch, tmp_path: Path):
         if pr_number == 10:
             return {
                 "available": True,
-                "all_failed": True,
-                "any_success": False,
-                "completed_checks": 2,
-                "failed_check_names": ["CI / test"],
+                "all_failed": False,
+                "ci_red": True,
+                "any_success": True,
+                "completed_checks": 5,
+                "failed_check_names": ["test (1)"],
                 "latest_check_at": datetime.now(UTC) - timedelta(hours=1),
             }
-        return {"available": True, "all_failed": False, "any_success": True, "completed_checks": 1}
+        return {
+            "available": True,
+            "all_failed": False,
+            "ci_red": False,
+            "any_success": True,
+            "completed_checks": 1,
+        }
 
     monkeypatch.setattr(
         "value_investor.project_traffic._checks_failed_for_pr",
@@ -127,8 +134,8 @@ def test_classify_stuck_prs_ci_and_conflict(monkeypatch, tmp_path: Path):
     by_num = {row.number: row for row in stuck}
     assert "ci_failing" in by_num[10].reasons
     assert "merge_conflict" in by_num[11].reasons
-    assert by_num[10].failed_check_names == ["CI / test"]
-    assert by_num[10].failure_reason == "ci_failing:CI / test"
+    assert by_num[10].failed_check_names == ["test (1)"]
+    assert by_num[10].failure_reason == "ci_failing:test (1)"
     assert by_num[11].failure_reason == "merge_conflict:dirty"
 
 
@@ -209,9 +216,10 @@ def test_run_project_traffic_records_fix_occasions(tmp_path: Path, monkeypatch):
         lambda *a, **k: {
             "available": True,
             "all_failed": True,
+            "ci_red": True,
             "any_success": False,
             "completed_checks": 1,
-            "failed_check_names": ["CI / test"],
+            "failed_check_names": ["test (1)"],
             "latest_check_at": datetime.now(UTC) - timedelta(hours=2),
         },
     )
@@ -279,6 +287,7 @@ def test_run_project_traffic_dry_run(tmp_path: Path, monkeypatch):
         lambda *a, **k: {
             "available": True,
             "all_failed": True,
+            "ci_red": True,
             "any_success": False,
             "completed_checks": 1,
             "latest_check_at": datetime.now(UTC) - timedelta(hours=2),
@@ -707,6 +716,7 @@ def test_classify_stuck_prs_records_followup_without_log(monkeypatch, tmp_path: 
         lambda pr_number, **kwargs: {
             "available": True,
             "all_failed": True,
+            "ci_red": True,
             "failed_check_names": ["test (2)"],
             "latest_check_at": datetime.now(UTC) - timedelta(hours=1),
         },
