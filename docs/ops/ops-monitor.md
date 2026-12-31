@@ -432,7 +432,11 @@ Also pinned in root [`AGENTS.md`](../../AGENTS.md#full-automation-wiring-require
 - Detect **queue merge-sync lag** (`pr_open`/`open` after GitHub merge) and hand it to the project-traffic PM controller; **email only if PM remediation cannot clear it**
 - Detect **automation waste** (engineering-agent Composer reburn; Cursor workflow fail loops) and hand remediable signals to project-traffic (`stop_automation_waste` parks + pause)
 - Warn **Open PR conflicts with main** (observe, `auto_fixable=False`) — see [Stale open PRs](#stale-open-prs)
-- Fail **Engineering PR CI not green** for `pr_open` tasks (observe, `auto_fixable=False`) — see [Engineering PR CI not green](#engineering-pr-ci-not-green). Persists `traffic_stuck_snapshot` from the embedded project-traffic pass
+- Warn **Engineering PR CI not green** for `pr_open` tasks while the heal path may
+  still run (`auto_fixable=False`); severity becomes **fail** only after the heal
+  path is closed (dispatched or ineligible) and CI stays red on the same head for
+  ≥24h — see [Engineering PR CI not green](#engineering-pr-ci-not-green). Persists
+  `traffic_stuck_snapshot` from the embedded project-traffic pass
 - Suppress “recent workflow failure” alerts while a recovery run for that workflow is already in flight
 - Suppress workflow-overdue findings while a run is in flight, or before that workflow’s `WORKFLOW_EMAIL_READY_UTC` slot (Monday morning cliff / pending primary cron). Freshness itself is schedule-aware: `stale` is false until that wall-clock slot, so Sunday weekly jobs (~7d since last success) and weekday post-weekend ages do not create overdue rows or STALE colours before the first expected fire
 - `workflow_dispatch` overdue **ingest-loop** / **paper-auto** after email-ready when no run is active
@@ -1488,7 +1492,7 @@ on the current head SHA; partial pytest shard failures count).
 
 | Title | Severity | Category | auto_fixable |
 |-------|----------|----------|--------------|
-| `Engineering PR CI not green` | fail | engineering | false |
+| `Engineering PR CI not green` | warn (fail when heal closed + ≥24h red on head) | engineering | false |
 
 The summary names the task id, PR number, branch, and failed check names. Remediation
 is event-driven (`ci-pr-autofix`, `engineering-hunter-fix` when eligible) plus

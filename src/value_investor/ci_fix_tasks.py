@@ -53,6 +53,15 @@ AUTO_MERGE_SAFE_PREFIXES: tuple[str, ...] = (
 )
 
 
+def pytest_node_id(row: dict[str, str]) -> str:
+    """Stable pytest node id for comparing PR vs main failures."""
+    path = str(row.get("test_path") or "").strip()
+    name = str(row.get("test_name") or "").strip()
+    if path and name:
+        return f"{path}::{name}"
+    return path
+
+
 def parse_pytest_failures_from_log(log_text: str) -> list[dict[str, str]]:
     """Extract unique failed pytest node ids from CI log text."""
     normalized = _normalize_ci_log_text(log_text or "")

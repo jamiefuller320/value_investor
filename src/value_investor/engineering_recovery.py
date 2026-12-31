@@ -362,7 +362,17 @@ def _pr_check_state(
     failed_required = [
         name for name in failed_check_names if name in DEFAULT_EXPECTED_PR_JOB_CHECKS
     ]
+    required_failure_rows = [
+        row
+        for row in failures
+        if str(row.get("name") or "").strip() in DEFAULT_EXPECTED_PR_JOB_CHECKS
+    ]
     ci_red = bool(failed_required)
+    failure_times = [
+        ts
+        for row in required_failure_rows
+        if (ts := _parse_iso(str(row.get("completed_at") or ""))) is not None
+    ]
     return {
         "available": True,
         "head_sha": head_sha,
@@ -376,6 +386,7 @@ def _pr_check_state(
             (_parse_iso(str(row.get("completed_at") or "")) for row in relevant),
             default=None,
         ),
+        "earliest_required_failure_at": min(failure_times, default=None),
     }
 
 

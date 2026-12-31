@@ -1932,6 +1932,56 @@ def check_engineering_queue(
 
 ENGINEERING_PR_CI_NOT_GREEN_TITLE = "Engineering PR CI not green"
 ENGINEERING_PR_CI_ESCALATION_TITLE = "Engineering PR CI heal exhausted"
+ENGINEERING_PR_CI_RED_ESCALATE_HOURS = 24
+
+
+def _engineering_pr_ci_heal_path_closed(
+    task_row: dict[str, Any],
+    *,
+    head_sha: str,
+) -> bool:
+    from value_investor.pr_ci_test_heal import HEAL_INELIGIBLE_REASONS
+
+    evidence = task_row.get("evidence") if isinstance(task_row.get("evidence"), dict) else {}
+    heal = (
+        evidence.get("pr_ci_test_heal") if isinstance(evidence.get("pr_ci_test_heal"), dict) else {}
+    )
+    skip = (
+        evidence.get("pr_ci_test_heal_skip")
+        if isinstance(evidence.get("pr_ci_test_heal_skip"), dict)
+        else {}
+    )
+    if str(skip.get("reason") or "") in HEAL_INELIGIBLE_REASONS:
+        return True
+    if heal.get("dispatched") and str(heal.get("head_sha") or "") == head_sha:
+        return True
+    return False
+
+
+def _engineering_pr_ci_not_green_severity(
+    *,
+    task_row: dict[str, Any],
+    head_sha: str,
+    pr_number: int,
+    repo: str,
+    token: str,
+    now: datetime,
+) -> str:
+    """Warn while heal may still run; fail after sustained red once heal path is closed."""
+    if not _engineering_pr_ci_heal_path_closed(task_row, head_sha=head_sha):
+        return "warn"
+    from value_investor.engineering_recovery import _pr_check_state
+
+    check_state = _pr_check_state(pr_number, repo=repo, token=token)
+    first_fail = check_state.get("earliest_required_failure_at")
+    if not isinstance(first_fail, datetime):
+        return "warn"
+    if str(check_state.get("head_sha") or "") != head_sha:
+        return "warn"
+    age = now - first_fail
+    if age >= timedelta(hours=ENGINEERING_PR_CI_RED_ESCALATE_HOURS):
+        return "fail"
+    return "warn"
 
 
 def check_engineering_pr_ci_not_green(
@@ -1957,6 +2007,7 @@ def check_engineering_pr_ci_not_green(
         if isinstance(row, dict)
     }
     findings: list[OpsFinding] = []
+    now = datetime.now(UTC)
     for row in load_engineering_tasks(tasks_path).get("tasks") or []:
         if str(row.get("status") or "") != IN_FLIGHT_STATUS:
             continue
@@ -1977,14 +2028,24 @@ def check_engineering_pr_ci_not_green(
             continue
         failed = ", ".join(row.name for row in green.failing_checks[:6])
         pr_n = int(pr["number"])
+        severity = _engineering_pr_ci_not_green_severity(
+            task_row=row,
+            head_sha=str(green.head_sha),
+            pr_number=pr_n,
+            repo=repo,
+            token=token,
+            now=now,
+        )
         summary = (
             f"Task `{task_id}` PR #{pr_n} (`{branch}`) has failing CI: {failed}. "
             "ci-pr-autofix diagnoses pytest; traffic may pause dispatch. "
             "See docs/ops/ci-fix-automation.md#pr-ci-monitoring."
         )
+        if severity == "fail":
+            summary += f" Heal path closed and CI red on this head for ≥{ENGINEERING_PR_CI_RED_ESCALATE_HOURS}h — escalate."
         findings.append(
             OpsFinding(
-                severity="fail",
+                severity=severity,
                 category="engineering",
                 title=ENGINEERING_PR_CI_NOT_GREEN_TITLE,
                 summary=summary,

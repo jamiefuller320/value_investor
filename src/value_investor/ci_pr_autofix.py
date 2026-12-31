@@ -938,6 +938,30 @@ def plan_pr_ci_test_heal_dispatch(
     }
     if not eligible or not task_id:
         return plan
+    from value_investor.ops_monitor import _github_repo, _github_token
+    from value_investor.pr_ci_test_heal import (
+        pytest_failures_also_fail_on_main,
+        record_pr_ci_test_heal_skip,
+    )
+
+    repo = _github_repo()
+    token = _github_token()
+    skip_heal, main_reason = pytest_failures_also_fail_on_main(
+        list(diagnosis.pytest_failures),
+        repo=repo,
+        token=token,
+    )
+    if skip_heal:
+        plan["reason"] = main_reason
+        plan["eligible"] = False
+        record_pr_ci_test_heal_skip(
+            task_id=task_id,
+            reason=main_reason,
+            head_sha=head_sha,
+            tasks_path=tasks_path,
+            apply=True,
+        )
+        return plan
     expanded = apply_pr_ci_test_heal_allowlist(
         task_id=task_id,
         pytest_failures=list(diagnosis.pytest_failures),

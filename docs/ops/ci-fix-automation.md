@@ -117,7 +117,10 @@ failed CI workflow:
 9. **`pr_ci_test_heal`:** on `cursor/eng-*` with pytest-only failures confined to
    `tests/`, expands `allowed_paths` on the `pr_open` task on **main** and dispatches
    `engineering-agent.yml` for one narrow heal round (deduped per head SHA in task
-   evidence). Main-branch `ci-fix-responder` uses the same log parser after nightly CI.
+   evidence). **Skips** when every failing pytest node id also fails on the latest
+   **CI** or **CI Main Nightly** run on current `main` HEAD (`reason=fails_on_main`
+   in task evidence; `ci-fix-responder` owns the fix). Main-branch `ci-fix-responder`
+   uses the same log parser after nightly CI.
 
 **Guardrails:**
 
