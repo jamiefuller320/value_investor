@@ -2000,7 +2000,7 @@ def check_engineering_pr_ci_escalation(
     tasks_path: Path = COMMITTED_TASKS_PATH,
 ) -> list[OpsFinding]:
     """Escalate when stuck PRs exhausted traffic fix-request budget."""
-    from value_investor.project_traffic import get_traffic_control_state, _traffic_policy
+    from value_investor.project_traffic import _traffic_policy, get_traffic_control_state
 
     if traffic_report is None:
         return []

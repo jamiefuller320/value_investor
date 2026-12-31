@@ -91,11 +91,7 @@ def apply_pr_ci_test_heal_allowlist(
     row = dict(tasks[idx])
     evidence = dict(row.get("evidence") or {})
     prior = evidence.get("pr_ci_test_heal") or {}
-    if (
-        head_sha
-        and str(prior.get("head_sha") or "") == head_sha
-        and prior.get("dispatched")
-    ):
+    if head_sha and str(prior.get("head_sha") or "") == head_sha and prior.get("dispatched"):
         return {
             "applied": False,
             "reason": "already_dispatched_for_head",
