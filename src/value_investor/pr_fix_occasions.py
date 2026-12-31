@@ -21,12 +21,13 @@ DEFAULT_KEEP = 500
 
 SOURCE_HUMAN = "human_request"
 SOURCE_TRAFFIC = "traffic_controller"
+SOURCE_CI_AUTOFIX = "ci_pr_autofix"
 
 KIND_CI = "ci_check"
 KIND_MERGE = "merge_conflict"
 KIND_BOTH = "ci_and_merge"
 
-VALID_SOURCES = frozenset({SOURCE_HUMAN, SOURCE_TRAFFIC})
+VALID_SOURCES = frozenset({SOURCE_HUMAN, SOURCE_TRAFFIC, SOURCE_CI_AUTOFIX})
 VALID_KINDS = frozenset({KIND_CI, KIND_MERGE, KIND_BOTH})
 
 

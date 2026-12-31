@@ -2058,3 +2058,24 @@ Rules:
 
 When finished, write a short markdown report covering: conflicts touched, tests run, risks.
 """
+
+
+def traffic_stuck_snapshot_for_ops(report: TrafficControllerReport) -> dict[str, Any]:
+    """Compact stuck-PR slice for docs/data/ops_status.json."""
+    return {
+        "run_at": report.run_at,
+        "pause_active": report.pause_active,
+        "pause_reasons": list(report.pause_reasons),
+        "stuck_pr_count": len(report.stuck_prs),
+        "stuck_prs": [
+            {
+                "number": row.number,
+                "branch": row.branch,
+                "task_id": row.task_id,
+                "reasons": list(row.reasons),
+                "failed_check_names": list(row.failed_check_names or []),
+                "head_sha": row.head_sha,
+            }
+            for row in report.stuck_prs
+        ],
+    }

@@ -1,0 +1,98 @@
+"""pr_ci_test_heal narrow dispatch helpers."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from value_investor.ci_pr_autofix import (
+    PrCiDiagnosis,
+    plan_pr_ci_test_heal_dispatch,
+    record_ci_autofix_pr_fix_occasion,
+    should_dispatch_project_traffic_after_no_autofix,
+)
+from value_investor.pr_ci_test_heal import eligible_pr_ci_test_heal, pytest_failures_test_only
+from value_investor.pr_fix_occasions import SOURCE_CI_AUTOFIX, load_pr_fix_occasions
+from value_investor.storage import write_json
+
+
+def test_pytest_failures_test_only():
+    assert pytest_failures_test_only([{"test_path": "tests/test_foo.py", "test_name": "t"}])
+    assert not pytest_failures_test_only([{"test_path": "src/foo.py", "test_name": ""}])
+
+
+def test_eligible_pr_ci_test_heal(tmp_path: Path):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    write_json(
+        tasks_path,
+        {
+            "tasks": [
+                {
+                    "id": "eng-20261231-02",
+                    "status": "pr_open",
+                    "branch_name": "cursor/eng-20261231-02-1de3",
+                    "allowed_paths": ["src/x.py"],
+                }
+            ]
+        },
+        compact=False,
+    )
+    ok, reason, task_id = eligible_pr_ci_test_heal(
+        branch="cursor/eng-20261231-02-1de3",
+        diagnosis_kinds=["pytest"],
+        pytest_failures=[{"test_path": "tests/test_foo.py", "test_name": "t"}],
+        tasks_path=tasks_path,
+    )
+    assert ok and task_id == "eng-20261231-02"
+
+
+def test_record_ci_autofix_and_traffic_dispatch(tmp_path: Path):
+    log_path = tmp_path / "pr_fix_occasions.json"
+    diag = PrCiDiagnosis(
+        kinds=["pytest"],
+        branch="cursor/eng-20261231-02-1de3",
+        engineering_task_id="eng-20261231-02",
+        pytest_failures=[{"test_path": "tests/test_foo.py", "test_name": "t"}],
+    )
+    assert should_dispatch_project_traffic_after_no_autofix(diagnosis=diag, followup=None)
+    record_ci_autofix_pr_fix_occasion(
+        diagnosis=diag,
+        followup=None,
+        pr_number=99,
+        branch=diag.branch,
+        path=log_path,
+    )
+    payload = load_pr_fix_occasions(log_path)
+    assert payload["occasions"][0]["source"] == SOURCE_CI_AUTOFIX
+    assert payload["occasions"][0]["pr_number"] == 99
+
+
+def test_plan_pr_ci_test_heal_dispatch(tmp_path: Path):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    write_json(
+        tasks_path,
+        {
+            "tasks": [
+                {
+                    "id": "eng-20261231-02",
+                    "status": "pr_open",
+                    "branch_name": "cursor/eng-20261231-02-1de3",
+                    "allowed_paths": ["src/value_investor/foo.py"],
+                }
+            ]
+        },
+        compact=False,
+    )
+    diag = PrCiDiagnosis(
+        kinds=["pytest"],
+        branch="cursor/eng-20261231-02-1de3",
+        pytest_failures=[{"test_path": "tests/test_foo.py", "test_name": "t"}],
+    )
+    plan = plan_pr_ci_test_heal_dispatch(
+        branch=diag.branch,
+        diagnosis=diag,
+        head_sha="abc",
+        tasks_path=tasks_path,
+    )
+    assert plan["dispatch_engineering_agent"] is True
+    assert plan["task_id"] == "eng-20261231-02"

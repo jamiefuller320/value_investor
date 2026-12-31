@@ -275,6 +275,7 @@ class OpsMonitorReport:
     should_dispatch_engineering: bool = False
     email_deferred: bool = False
     email_defer_reasons: list[str] = field(default_factory=list)
+    traffic_stuck_snapshot: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         from value_investor.ops_finding_lanes import lane_registry_for_status
@@ -291,6 +292,7 @@ class OpsMonitorReport:
             "should_dispatch_engineering": self.should_dispatch_engineering,
             "email_deferred": self.email_deferred,
             "email_defer_reasons": self.email_defer_reasons,
+            "traffic_stuck_snapshot": self.traffic_stuck_snapshot,
         }
 
 
@@ -1989,6 +1991,83 @@ def check_engineering_pr_ci_not_green(
                 auto_fixable=False,
             )
         )
+    return findings
+
+
+def check_engineering_pr_ci_escalation(
+    *,
+    traffic_report: Any,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+) -> list[OpsFinding]:
+    """Escalate when stuck PRs exhausted traffic fix-request budget."""
+    from value_investor.project_traffic import get_traffic_control_state, _traffic_policy
+
+    if traffic_report is None:
+        return []
+    policy = _traffic_policy()
+    max_fix = max(1, int(policy.get("max_fix_requests_per_pr") or 2))
+    state = get_traffic_control_state(tasks_path=tasks_path)
+    history = state.get("fix_requests") if isinstance(state.get("fix_requests"), dict) else {}
+    stuck_by_number = {
+        int(row.number): row for row in list(getattr(traffic_report, "stuck_prs", []) or [])
+    }
+    findings: list[OpsFinding] = []
+    seen: set[int] = set()
+    for action in list(getattr(traffic_report, "actions", []) or []):
+        kind = str(getattr(action, "kind", "") or "")
+        detail = str(getattr(action, "detail", "") or "")
+        pr_number = getattr(action, "pr_number", None)
+        if kind != "skip_fix_request" or "max_fix_requests" not in detail:
+            continue
+        if not isinstance(pr_number, int) or pr_number in seen:
+            continue
+        seen.add(pr_number)
+        stuck = stuck_by_number.get(pr_number)
+        branch = getattr(stuck, "branch", None) if stuck else getattr(action, "branch", None)
+        task_id = getattr(stuck, "task_id", None) if stuck else None
+        findings.append(
+            OpsFinding(
+                severity="fail",
+                category="engineering",
+                title=ENGINEERING_PR_CI_ESCALATION_TITLE,
+                summary=(
+                    f"PR #{pr_number} ({branch or '?'}) hit max traffic fix requests ({max_fix}) "
+                    f"while CI remains red{f' for task `{task_id}`' if task_id else ''}. "
+                    "Human or coordinator must patch/tests or close the PR; dispatch stays paused "
+                    "while stuck. See docs/ops/project-traffic.md."
+                ),
+                auto_fixable=False,
+                email_highlight=True,
+            )
+        )
+    for pr_number, entry in history.items():
+        try:
+            num = int(pr_number)
+        except ValueError:
+            continue
+        if num in seen:
+            continue
+        if int(entry.get("count") or 0) < max_fix:
+            continue
+        if num not in stuck_by_number:
+            continue
+        stuck = stuck_by_number[num]
+        findings.append(
+            OpsFinding(
+                severity="fail",
+                category="engineering",
+                title=ENGINEERING_PR_CI_ESCALATION_TITLE,
+                summary=(
+                    f"PR #{num} ({stuck.branch}) has {int(entry.get('count') or 0)} traffic fix "
+                    f"requests at the cap ({max_fix}) with CI still failing"
+                    f"{f' (task `{stuck.task_id}`)' if stuck.task_id else ''}. "
+                    "Escalate to human/coordinator review."
+                ),
+                auto_fixable=False,
+                email_highlight=True,
+            )
+        )
+        seen.add(num)
     return findings
 
 
@@ -8410,6 +8489,7 @@ def run_ops_monitor(
 ) -> OpsMonitorReport:
     """Detect → safe auto-fix → re-verify → draft/email only remaining issues."""
     run_at = datetime.now(UTC).isoformat()
+    traffic_stuck_snapshot: dict[str, Any] | None = None
 
     if open_prs is None and _github_token():
         open_prs = list_open_pull_requests(repo=repo, token=token)
@@ -8518,6 +8598,7 @@ def run_ops_monitor(
             AUTOMATION_WASTE_REBURN_TITLE,
             QUEUE_MERGE_SYNC_FINDING_TITLE,
             run_project_traffic,
+            traffic_stuck_snapshot_for_ops,
         )
 
         traffic_report = run_project_traffic(
@@ -8528,6 +8609,13 @@ def run_ops_monitor(
             apply=apply_fixes,
             write_digest=True,
             recent_agent_failures=eng_failures,
+        )
+        traffic_stuck_snapshot = traffic_stuck_snapshot_for_ops(traffic_report)
+        findings.extend(
+            check_engineering_pr_ci_escalation(
+                traffic_report=traffic_report,
+                tasks_path=tasks_path,
+            )
         )
         if traffic_report.queue_sync_fixed_ids and not traffic_report.queue_sync_remaining_ids:
             action = "project-traffic PM remediated queue merge sync: " + ", ".join(
@@ -8810,6 +8898,7 @@ def run_ops_monitor(
         should_dispatch_engineering=should_dispatch,
         email_deferred=email_deferred,
         email_defer_reasons=email_defer_reasons,
+        traffic_stuck_snapshot=traffic_stuck_snapshot,
     )
 
     from value_investor.ops_status_store import write_ops_status_json
