@@ -1,15 +1,79 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-30T14:22:32.439608+00:00",
+    "local_time": "2026-12-31T07:47:19.184942+00:00",
     "trading_day": true,
-    "after_settle": true,
-    "market_open_at": "2026-12-30T08:00:00+00:00",
-    "settle_at": "2026-12-30T09:15:00+00:00",
-    "can_act": true,
-    "reason": "ok"
+    "after_settle": false,
+    "market_open_at": "2026-12-31T08:00:00+00:00",
+    "settle_at": "2026-12-31T09:15:00+00:00",
+    "can_act": false,
+    "reason": "before market open"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "bc9bfdc5-e32e-4d09-8b2b-80022bf8743e",
+      "fund_id": "03838038-4d8d-490e-ae4b-4b3e5a124730",
+      "acted_at": "2026-12-31T07:47:19.184942+00:00",
+      "ticker": "CAPD.L",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 0.948752,
+      "price": 96.2,
+      "gross": 91.27,
+      "cost": 0.05,
+      "net_cash": 91.22,
+      "note": "Automated trim",
+      "name": "Capital Limited",
+      "avg_cost_at_exit": 102.5569
+    },
+    {
+      "id": "5869435f-9b90-471b-afe1-946cac9609ae",
+      "fund_id": "03838038-4d8d-490e-ae4b-4b3e5a124730",
+      "acted_at": "2026-12-31T07:47:19.184942+00:00",
+      "ticker": "CARD.L",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 1.189964,
+      "price": 81.7,
+      "gross": 97.22,
+      "cost": 0.05,
+      "net_cash": 97.17,
+      "note": "Automated trim",
+      "name": "Card Factory plc",
+      "avg_cost_at_exit": 82.0189
+    },
+    {
+      "id": "332e743a-d531-4a24-a18d-4fa0762c5c77",
+      "fund_id": "03838038-4d8d-490e-ae4b-4b3e5a124730",
+      "acted_at": "2026-12-31T07:47:19.184942+00:00",
+      "ticker": "TRI.L",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 1.211681,
+      "price": 64.0,
+      "gross": 77.55,
+      "cost": 0.04,
+      "net_cash": 77.51,
+      "note": "Automated trim",
+      "name": "Trifast plc",
+      "avg_cost_at_exit": 68.2056
+    },
+    {
+      "id": "f5774f95-ec09-476f-82b5-038b90ad524e",
+      "fund_id": "03838038-4d8d-490e-ae4b-4b3e5a124730",
+      "acted_at": "2026-12-31T07:47:19.184942+00:00",
+      "ticker": "SBRE.L",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 1.497452,
+      "price": 176.6,
+      "gross": 264.45,
+      "cost": 1.45,
+      "net_cash": -265.9,
+      "note": "Automated buy",
+      "name": "Sabre Insurance Group plc"
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -23,7 +87,7 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1062.49,
+    "nav": 1062.03,
     "cash": 0.0,
     "max_positions": 120,
     "min_conviction": 0.0,
@@ -36,28 +100,35 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 354.16,
+    "target_sleeve_value": 265.51,
     "targets": [
       {
         "ticker": "CAPD.L",
         "name": "Capital Limited",
         "signal": "strong_buy",
         "conviction_score": 0.8292,
-        "price": 95.4
+        "price": 96.2
       },
       {
         "ticker": "CARD.L",
         "name": "Card Factory plc",
         "signal": "strong_buy",
         "conviction_score": 0.6960000000000001,
-        "price": 79.7
+        "price": 81.7
       },
       {
         "ticker": "TRI.L",
         "name": "Trifast plc",
         "signal": "buy",
         "conviction_score": 0.297,
-        "price": 66.0
+        "price": 64.0
+      },
+      {
+        "ticker": "SBRE.L",
+        "name": "Sabre Insurance Group plc",
+        "signal": "buy",
+        "conviction_score": 0.28400000000000003,
+        "price": 176.6
       }
     ],
     "anticipated_exits": [],
@@ -70,8 +141,8 @@
         "ticker": "CAPD.L",
         "name": "Capital Limited",
         "reason": "Already near equal-weight target",
-        "value": 354.16,
-        "target_value": 354.16,
+        "value": 265.86,
+        "target_value": 265.51,
         "conviction_score": 0.8292,
         "signal": "strong_buy"
       },
@@ -80,8 +151,8 @@
         "ticker": "CARD.L",
         "name": "Card Factory plc",
         "reason": "Already near equal-weight target",
-        "value": 354.19,
-        "target_value": 354.16,
+        "value": 265.86,
+        "target_value": 265.51,
         "conviction_score": 0.6960000000000001,
         "signal": "strong_buy"
       },
@@ -90,15 +161,25 @@
         "ticker": "TRI.L",
         "name": "Trifast plc",
         "reason": "Already near equal-weight target",
-        "value": 354.15,
-        "target_value": 354.16,
+        "value": 265.87,
+        "target_value": 265.51,
         "conviction_score": 0.297,
+        "signal": "buy"
+      },
+      {
+        "action": "hold",
+        "ticker": "SBRE.L",
+        "name": "Sabre Insurance Group plc",
+        "reason": "Already near equal-weight target",
+        "value": 264.45,
+        "target_value": 265.51,
+        "conviction_score": 0.28400000000000003,
         "signal": "buy"
       }
     ],
     "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 3 equal-weight sleeve(s); leave 3 near-target holding(s)."
+    "summary": "Next rebalance would target 4 equal-weight sleeve(s); leave 4 near-target holding(s)."
   },
   "alerts": [
     {
@@ -107,7 +188,7 @@
       "source": "paper",
       "severity": "info",
       "message": "Underwater but thesis intact \u2014 tolerate within loser band: price drawdown alone does not invalidate value thesis; still strong_buy",
-      "mark": 95.4,
+      "mark": 96.2,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "accumulate"
@@ -118,7 +199,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 79.7,
+      "mark": 81.7,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -127,12 +208,23 @@
       "ticker": "TRI.L",
       "name": "Trifast plc",
       "source": "paper",
-      "severity": "info",
-      "message": "No stop/target breach; continue monitoring",
-      "mark": 66.0,
+      "severity": "watch",
+      "message": "Underwater \u2014 re-check hypothesis: conviction 30% below intact floor; still buy",
+      "mark": 64.0,
       "stop_loss": null,
       "take_profit": null,
-      "timing_signal": "accumulate"
+      "timing_signal": "neutral"
+    },
+    {
+      "ticker": "SBRE.L",
+      "name": "Sabre Insurance Group plc",
+      "source": "paper",
+      "severity": "info",
+      "message": "No stop/target breach; continue monitoring",
+      "mark": 176.6,
+      "stop_loss": null,
+      "take_profit": null,
+      "timing_signal": "neutral"
     }
   ],
   "fund": {
@@ -156,7 +248,7 @@
     "holdings": {
       "CAPD.L": {
         "ticker": "CAPD.L",
-        "shares": 3.712359,
+        "shares": 2.763607,
         "avg_cost": 102.5569,
         "name": "Capital Limited",
         "sector": "Basic Materials",
@@ -167,7 +259,7 @@
       },
       "CARD.L": {
         "ticker": "CARD.L",
-        "shares": 4.444015,
+        "shares": 3.254051,
         "avg_cost": 82.0189,
         "name": "Card Factory plc",
         "sector": "Consumer Cyclical",
@@ -178,7 +270,7 @@
       },
       "TRI.L": {
         "ticker": "TRI.L",
-        "shares": 5.365834,
+        "shares": 4.154153,
         "avg_cost": 68.2056,
         "name": "Trifast plc",
         "sector": "Industrials",
@@ -186,6 +278,17 @@
         "stop_loss": null,
         "take_profit": null,
         "opened_at": "2026-11-19T08:40:25.533674+00:00"
+      },
+      "SBRE.L": {
+        "ticker": "SBRE.L",
+        "shares": 1.497452,
+        "avg_cost": 176.6,
+        "name": "Sabre Insurance Group plc",
+        "sector": "Financial Services",
+        "currency": "GBP",
+        "stop_loss": null,
+        "take_profit": null,
+        "opened_at": "2026-12-31T07:47:19.184942+00:00"
       }
     },
     "trades": [
@@ -3101,6 +3204,69 @@
         "net_cash": -91.55,
         "note": "Automated buy",
         "name": "Trifast plc"
+      },
+      {
+        "id": "bc9bfdc5-e32e-4d09-8b2b-80022bf8743e",
+        "fund_id": "03838038-4d8d-490e-ae4b-4b3e5a124730",
+        "acted_at": "2026-12-31T07:47:19.184942+00:00",
+        "ticker": "CAPD.L",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.948752,
+        "price": 96.2,
+        "gross": 91.27,
+        "cost": 0.05,
+        "net_cash": 91.22,
+        "note": "Automated trim",
+        "name": "Capital Limited",
+        "avg_cost_at_exit": 102.5569
+      },
+      {
+        "id": "5869435f-9b90-471b-afe1-946cac9609ae",
+        "fund_id": "03838038-4d8d-490e-ae4b-4b3e5a124730",
+        "acted_at": "2026-12-31T07:47:19.184942+00:00",
+        "ticker": "CARD.L",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 1.189964,
+        "price": 81.7,
+        "gross": 97.22,
+        "cost": 0.05,
+        "net_cash": 97.17,
+        "note": "Automated trim",
+        "name": "Card Factory plc",
+        "avg_cost_at_exit": 82.0189
+      },
+      {
+        "id": "332e743a-d531-4a24-a18d-4fa0762c5c77",
+        "fund_id": "03838038-4d8d-490e-ae4b-4b3e5a124730",
+        "acted_at": "2026-12-31T07:47:19.184942+00:00",
+        "ticker": "TRI.L",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 1.211681,
+        "price": 64.0,
+        "gross": 77.55,
+        "cost": 0.04,
+        "net_cash": 77.51,
+        "note": "Automated trim",
+        "name": "Trifast plc",
+        "avg_cost_at_exit": 68.2056
+      },
+      {
+        "id": "f5774f95-ec09-476f-82b5-038b90ad524e",
+        "fund_id": "03838038-4d8d-490e-ae4b-4b3e5a124730",
+        "acted_at": "2026-12-31T07:47:19.184942+00:00",
+        "ticker": "SBRE.L",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 1.497452,
+        "price": 176.6,
+        "gross": 264.45,
+        "cost": 1.45,
+        "net_cash": -265.9,
+        "note": "Automated buy",
+        "name": "Sabre Insurance Group plc"
       }
     ],
     "equity_curve": [
@@ -4711,9 +4877,25 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2026-12-31T07:47:19.184942+00:00",
+        "portfolio_value": 1062.03,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 4,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-30T14:22:32.439608+00:00",
+    "last_mark_at": "2026-12-31T07:47:19.184942+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -4721,12 +4903,12 @@
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (4 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "ftse_smallcap",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-30T14:22:32.465040+00:00",
+    "generated_at": "2026-12-31T07:47:19.200439+00:00",
     "observe_only": true,
     "open_count": 24,
     "closed_count": 14,
@@ -4833,7 +5015,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-30T14:22:32.468944+00:00",
+    "generated_at": "2026-12-31T07:47:19.204359+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -4888,7 +5070,7 @@
     "readiness": {
       "ready_for_probability_analysis": true,
       "hold_closed_count": 36,
-      "swap_closed_count": 18,
+      "swap_closed_count": 19,
       "hold_with_data_quality_count": 24,
       "gaps": [],
       "note": "Closed cohorts reached initial targets; probability strand analysis can begin."
@@ -4918,17 +5100,17 @@
         }
       },
       "closed": {
-        "count": 18,
+        "count": 19,
         "verdicts": {
           "exit_outperformed": 7,
-          "replacement_outperformed": 11
+          "replacement_outperformed": 12
         }
       }
     },
     "note": "Closed cohorts reached initial targets; probability strand analysis can begin.",
     "ingested_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
@@ -4940,8 +5122,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-30T14:22:32.474822+00:00",
-    "as_of": "2026-12-30T14:22:32.439608+00:00",
+    "updated_at": "2026-12-31T07:47:19.210359+00:00",
+    "as_of": "2026-12-31T07:47:19.184942+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -4953,41 +5135,43 @@
       "broken_urgency_boost": 0.28,
       "skip_underwater_urgency_when_intact": true
     },
-    "holding_count": 3,
-    "underwater_count": 1,
+    "holding_count": 4,
+    "underwater_count": 2,
     "thesis_status_counts": {
       "intact": 2,
-      "weakening": 1,
+      "weakening": 2,
       "broken": 0,
       "insufficient_data": 0
     },
     "portfolio_feedback": {
-      "holding_count": 3,
-      "loser_count": 1,
-      "loser_share": 0.3333,
-      "loser_nav_share": 0.3333,
+      "holding_count": 4,
+      "loser_count": 2,
+      "loser_share": 0.5,
+      "loser_nav_share": 0.5007,
       "loser_share_tolerance": 0.4,
       "loser_nav_tolerance": 0.35,
-      "within_tolerance": true,
+      "within_tolerance": false,
       "intact_loser_count": 1,
-      "weakening_loser_count": 0,
+      "weakening_loser_count": 1,
       "broken_loser_count": 0,
       "family_fail_rate_losers": {
         "cheapness": 0.0,
-        "quality": 0.0,
-        "dividend": 0.0,
-        "garp": 0.0,
-        "risk": 0.0
-      },
-      "family_fail_rate_non_losers": {
-        "cheapness": 0.0,
-        "quality": 1.0,
+        "quality": 0.5,
         "dividend": 0.5,
         "garp": 0.5,
         "risk": 0.0
       },
-      "selection_feedback_flags": [],
-      "balancing_hint": "tolerate_intact_losers",
+      "family_fail_rate_non_losers": {
+        "cheapness": 0.0,
+        "quality": 0.5,
+        "dividend": 0.0,
+        "garp": 0.5,
+        "risk": 0.0
+      },
+      "selection_feedback_flags": [
+        "dividend fails more often among losers (50% vs 0%)"
+      ],
+      "balancing_hint": "trim_weakening_losers",
       "note": "Value books should tolerate a share of underwater names when thesis facts remain intact; use broken/weakening losers for rotation and selection feedback \u2014 not crude mark stops."
     },
     "holdings": [
@@ -4998,8 +5182,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": true,
         "deep_underwater": false,
-        "unrealized_pct": -0.0698,
-        "mark": 95.4,
+        "unrealized_pct": -0.062,
+        "mark": 96.2,
         "avg_cost": 102.5569,
         "signal": "strong_buy",
         "timing_signal": "accumulate",
@@ -5037,13 +5221,13 @@
         "name": "Trifast plc",
         "thesis_status": "weakening",
         "recommended_action": "watch_review",
-        "underwater": false,
+        "underwater": true,
         "deep_underwater": false,
-        "unrealized_pct": -0.0323,
-        "mark": 66.0,
+        "unrealized_pct": -0.0617,
+        "mark": 64.0,
         "avg_cost": 68.2056,
         "signal": "buy",
-        "timing_signal": "accumulate",
+        "timing_signal": "neutral",
         "conviction_score": 0.297,
         "data_quality_score": 0.95,
         "passed_families": [
@@ -5079,8 +5263,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0283,
-        "mark": 79.7,
+        "unrealized_pct": -0.0039,
+        "mark": 81.7,
         "avg_cost": 82.0189,
         "signal": "strong_buy",
         "timing_signal": "neutral",
@@ -5112,6 +5296,46 @@
         ],
         "weaken_reasons": [],
         "broken_reasons": []
+      },
+      {
+        "ticker": "SBRE.L",
+        "name": "Sabre Insurance Group plc",
+        "thesis_status": "weakening",
+        "recommended_action": "watch_review",
+        "underwater": false,
+        "deep_underwater": false,
+        "unrealized_pct": 0.0,
+        "mark": 176.6,
+        "avg_cost": 176.6,
+        "signal": "buy",
+        "timing_signal": "neutral",
+        "conviction_score": 0.284,
+        "data_quality_score": 0.85,
+        "passed_families": [
+          "cheapness",
+          "quality",
+          "dividend",
+          "risk"
+        ],
+        "failed_families": [
+          "garp"
+        ],
+        "research_verdict": "accumulate",
+        "reasons": [
+          "conviction 28% below intact floor",
+          "still buy",
+          "research accumulate"
+        ],
+        "intact_reasons": [
+          "still buy",
+          "research accumulate",
+          "cheapness family still passes",
+          "data_quality 0.85"
+        ],
+        "weaken_reasons": [
+          "conviction 28% below intact floor"
+        ],
+        "broken_reasons": []
       }
     ],
     "note": "Hypothesis-first underwater review. Does not auto-sell. Feeds exit_urgency dampening/boost and portfolio balancing hints."
@@ -5121,7 +5345,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-30T14:22:32.482539+00:00",
+    "generated_at": "2026-12-31T07:47:19.217639+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -5161,19 +5385,19 @@
       }
     },
     "swap_rotation_by_thesis": {
-      "closed_rotation_count": 18,
-      "sell_legs_total": 37,
+      "closed_rotation_count": 19,
+      "sell_legs_total": 38,
       "sell_legs_unknown_thesis": 0,
       "by_thesis_status": {
         "intact": {
           "leg_count": 0
         },
         "weakening": {
-          "leg_count": 23,
-          "replacement_outperformed_rate": 0.7391,
+          "leg_count": 24,
+          "replacement_outperformed_rate": 0.75,
           "verdicts": {
             "exit_outperformed": 6,
-            "replacement_outperformed": 17
+            "replacement_outperformed": 18
           }
         },
         "broken": {
@@ -5192,7 +5416,7 @@
     "readiness": {
       "ready_for_thesis_outcome_analysis": true,
       "hold_closed_with_thesis": 36,
-      "swap_sell_legs_with_thesis": 37,
+      "swap_sell_legs_with_thesis": 38,
       "gaps": [],
       "note": "Enough closed thesis-labelled episodes for observe-only rate comparison."
     },
@@ -5203,8 +5427,8 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-30T14:22:32.496020+00:00",
-    "open_count": 0,
+    "generated_at": "2026-12-31T07:47:19.231643+00:00",
+    "open_count": 1,
     "closed_count": 37,
     "scored_count": 12,
     "scored_count_all": 37,
@@ -5264,14 +5488,14 @@
       "recommit_scored": 25
     },
     "note": "Counterfactual only \u2014 paper books still fill lump-sum (or graduated starter size). Compare across tracks before treating a cadence as model-independent.",
-    "ingested_this_pass": 0,
+    "ingested_this_pass": 1,
     "marked_this_pass": 0,
     "closed_this_pass": 0
   },
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-30T14:22:32.439608+00:00",
+    "generated_at": "2026-12-31T07:47:19.184942+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -5298,8 +5522,8 @@
     "open_count": 4,
     "closed_count": 12,
     "open_by_capital_status": {
-      "on_book": 3,
-      "off_book": 1,
+      "on_book": 4,
+      "off_book": 0,
       "never_funded": 0
     },
     "closed_by_capital_status": {
@@ -5320,50 +5544,158 @@
     "note": "Observe-only \u2014 does not change paper capital allocation. Stratify sleeve returns by capital_status; do not mix into NAV vs ^FTSE.",
     "ingested_this_pass": {
       "opened": 0,
-      "closed": 1,
-      "tagged_on_book": 0,
+      "closed": 0,
+      "tagged_on_book": 1,
       "tagged_off_book": 0
     }
   },
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-30T14:22:32.439608+00:00",
+    "generated_at": "2026-12-31T07:47:19.184942+00:00",
     "observe_only": true,
     "influences_live": false,
-    "judge_backend": "evidence_heuristic",
-    "judge_spec_id": "heuristic.v1",
-    "parent_spec_id": null,
+    "judge_backend": "llm",
+    "judge_spec_id": "llm.v1",
+    "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 0,
-    "card_count": 0,
+    "proposal_count": 1,
+    "card_count": 1,
     "verdict_counts": {
-      "agree": 0,
+      "agree": 1,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {},
+    "by_algo_action": {
+      "buy": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      }
+    },
     "disagree_vs_heuristic_count": 0,
-    "cards": [],
-    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B.",
+    "cards": [
+      {
+        "ticker": "SBRE.L",
+        "name": "Sabre Insurance Group plc",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "Effective screen_signal is buy and still_buyish is true at decision time.",
+          "conviction_rank 4 matches entry_rank 4 with rank_drop 0, so no hold-gate rank deterioration versus sleeve entry.",
+          "research_verdict accumulate with overlay_bound true aligns with buy into the buyish target set."
+        ],
+        "evidence": [
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 4
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 4
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level",
+        "logged_at": "2026-12-31T07:47:19.184942+00:00",
+        "proposal_id": "buy_tier_level:SBRE.L:buy:2026-12-31T07:47:19.184942+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      }
+    ],
+    "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
+    "llm_judge": {
+      "attempted": true,
+      "ok": true,
+      "fallback": null,
+      "llm_card_count": 1
+    },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-30T14:22:32.439608+00:00",
+      "generated_at": "2026-12-31T07:47:19.184942+00:00",
       "observe_only": true,
       "influences_live": false,
-      "judge_backend": "evidence_heuristic",
-      "judge_spec_id": "heuristic.v1",
-      "parent_spec_id": null,
+      "judge_backend": "llm",
+      "judge_spec_id": "llm.v1",
+      "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 0,
+      "card_count": 1,
       "verdict_counts": {
-        "agree": 0,
+        "agree": 1,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {},
+      "by_algo_action": {
+        "buy": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        }
+      },
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -5376,10 +5708,10 @@
         ],
         "note": "Hard veto stays parked (N173) until disagreement marks justify it. Shadow cards never change fills."
       },
-      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B."
+      "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-30T14:22:32.509664+00:00",
+  "generated_at": "2026-12-31T07:47:25.825281+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

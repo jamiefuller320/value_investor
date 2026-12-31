@@ -1,16 +1,16 @@
 # Hypothesis outcome link
 
-Track: `buy_tier_level` · 2026-12-30T08:52:19.601238+00:00
+Track: `buy_tier_level` · 2026-12-31T07:50:35.085040+00:00
 
 ## Readiness
 
 - Ready for thesis outcome analysis: **True**
-- Closed hold episodes with thesis: 77
+- Closed hold episodes with thesis: 78
 - Swap sell legs with thesis: 34
 
 ## Hold recovery by thesis
 
-- **weakening** (n=58): recovery 86%, sold underwater 10%, mean peak +5.3%
+- **weakening** (n=59): recovery 86%, sold underwater 10%, mean peak +5.6%
 - **broken** (n=19): recovery 84%, sold underwater 16%, mean peak +3.2%
 
 ## Swap rotation by sell thesis

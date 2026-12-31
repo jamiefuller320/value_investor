@@ -448,8 +448,13 @@ def test_ops_monitor_check_writes_store_without_parity_finding(tmp_path: Path):
     assert payload["rule_search"]["selection"] is None
 
 
+def _licensed_first_used(*, days_ago: int) -> str:
+    """ISO timestamp for licensed_data fixtures (stable relative to wall clock)."""
+    return (datetime.now(UTC) - timedelta(days=days_ago)).replace(microsecond=0).isoformat()
+
+
 def test_licensed_data_deletion_reminder(tmp_path: Path):
-    used = datetime(2026, 11, 1, tzinfo=UTC)
+    used = datetime.now(UTC).replace(microsecond=0) - timedelta(days=30)
     licensed = {"first_used_at": used.isoformat()}
     assert hsr._deletion_findings(licensed, now=used + timedelta(days=59)) == []
     (finding,) = hsr._deletion_findings(licensed, now=used + timedelta(days=60))
@@ -470,11 +475,12 @@ def test_status_refresh_keeps_licensed_data(tmp_path: Path):
         json.dumps(build_screen_premise_backtest(data_dir))
     )
     store = tmp_path / "replay.json"
-    store.write_text(json.dumps({"licensed_data": {"first_used_at": "2026-11-01T00:00:00+00:00"}}))
+    first_used = _licensed_first_used(days_ago=20)
+    store.write_text(json.dumps({"licensed_data": {"first_used_at": first_used}}))
     payload = hsr.refresh_historical_screen_replay(
         data_dir, store_path=store, premise_store_path=data_dir / "screen_premise_backtest.json"
     )
-    assert payload["licensed_data"]["first_used_at"].startswith("2026-11-01")
+    assert payload["licensed_data"]["first_used_at"] == first_used
 
 
 def _with_models(signals: pd.DataFrame) -> pd.DataFrame:
@@ -513,6 +519,8 @@ def test_per_model_diagnostics_and_committed_series():
 
 
 def test_midcap_sibling_status_findings_and_deletion(tmp_path: Path):
+    earliest_used = _licensed_first_used(days_ago=10)
+    later_used = _licensed_first_used(days_ago=5)
     reg = hsr.load_registration(hsr.MIDCAP_REGISTRATION_PATH)
     reg_path = tmp_path / "mid_reg.json"
     reg_path.write_text(json.dumps({**reg, "screen_code_fingerprint": "old"}))
@@ -521,7 +529,7 @@ def test_midcap_sibling_status_findings_and_deletion(tmp_path: Path):
         json.dumps(
             {
                 "holdout_reveals": [],
-                "licensed_data": {"first_used_at": "2026-11-01T00:00:00+00:00"},
+                "licensed_data": {"first_used_at": earliest_used},
             }
         )
     )
@@ -532,18 +540,23 @@ def test_midcap_sibling_status_findings_and_deletion(tmp_path: Path):
     assert finding["title"] == hsr.MIDCAP_STALE_REGISTRATION_TITLE
     assert "--universe midcap" in finding["summary"]
 
+    overdue = {
+        **block,
+        "licensed_data": {"first_used_at": _licensed_first_used(days_ago=hsr.DELETION_DUE_DAYS)},
+    }
+    overdue_titles = {f["title"] for f in hsr.findings_from_store({"midcap": overdue})}
+    assert overdue_titles == {hsr.MIDCAP_STALE_REGISTRATION_TITLE, hsr.DELETION_DUE_TITLE}
+
     spent = {**block, "holdout_reveals": [{"at": "a"}, {"at": "b"}]}
     titles = {f["title"] for f in hsr.findings_from_store({"midcap": spent})}
     assert titles == {hsr.MIDCAP_STALE_VERDICT_TITLE, hsr.MIDCAP_HOLDOUT_REUSED_TITLE}
 
-    early = hsr._earliest_licensed(
-        {"first_used_at": "2026-11-05T00:00:00+00:00"}, block["licensed_data"]
-    )
-    assert early["first_used_at"].startswith("2026-11-01")
+    early = hsr._earliest_licensed({"first_used_at": later_used}, block["licensed_data"])
+    assert early["first_used_at"] == earliest_used
     assert hsr._earliest_licensed({"first_used_at": "x", "deleted_at": "y"}, None) is None
 
     main = tmp_path / "historical_screen_replay.json"
-    main.write_text(json.dumps({"licensed_data": {"first_used_at": "2026-11-05T00:00:00+00:00"}}))
+    main.write_text(json.dumps({"licensed_data": {"first_used_at": later_used}}))
     hsr.confirm_deleted(main)
     assert json.loads(store_path.read_text())["licensed_data"]["deleted_at"]
     assert json.loads(main.read_text())["licensed_data"]["deleted_at"]

@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-29T08:03:08.869559+00:00
+Track: `buy_tier_level_native` · updated 2026-12-31T07:48:52.205787+00:00
 
 ## Portfolio loser feedback
 
@@ -17,8 +17,7 @@ Track: `buy_tier_level_native` · updated 2026-12-29T08:03:08.869559+00:00
 - data_quality 1.00
 - conviction 70%
 
-### WIT — weakening / watch_review (+1.4%)
+### WIT — weakening / watch_review (+0.9%)
 - research verdict neutral
-- conviction 34% below intact floor
-- still buy
+- still strong_buy
 - cheapness family still passes
