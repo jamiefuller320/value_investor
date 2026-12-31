@@ -722,7 +722,7 @@ def classify_stuck_prs(
         conflict, mergeable_state = pr_merge_conflict_state(row)
 
         check_state = _checks_failed_for_pr(number, repo=repo, token=token)
-        checks_failed = bool(check_state.get("available") and check_state.get("all_failed"))
+        checks_failed = bool(check_state.get("available") and check_state.get("ci_red"))
         if checks_failed:
             latest = check_state.get("latest_check_at")
             if isinstance(latest, datetime) and (now - latest) < min_age:

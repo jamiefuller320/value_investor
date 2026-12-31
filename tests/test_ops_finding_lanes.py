@@ -64,6 +64,8 @@ REPORT_WARN_FAIL_LANES: dict[str, str] = {
     "Workflow overdue: CI committed data invariants": LANE_OPS_WARNING,
     "Workflow overdue: CI main nightly": LANE_OPS_WARNING,
     "Parked engineering tasks need manual review": LANE_OPS_WARNING,
+    "Engineering PR CI not green": LANE_OPS_WARNING,
+    "Engineering PR CI heal exhausted": LANE_OPS_WARNING,
     "Overnight auto-review": LANE_OPS_WARNING,
     SCHEDULING_ROLLUP_TITLE: LANE_OPS_WARNING,
     "cron-job.org quota": LANE_OPS_WARNING,

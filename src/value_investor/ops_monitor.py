@@ -1928,6 +1928,70 @@ def check_engineering_queue(
     return findings, queue_dict
 
 
+ENGINEERING_PR_CI_NOT_GREEN_TITLE = "Engineering PR CI not green"
+ENGINEERING_PR_CI_ESCALATION_TITLE = "Engineering PR CI heal exhausted"
+
+
+def check_engineering_pr_ci_not_green(
+    *,
+    open_prs: list[dict[str, Any]] | None = None,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+    repo: str | None = None,
+    token: str | None = None,
+) -> list[OpsFinding]:
+    """Warn when a pr_open engineering task has an open PR whose head is not CI-green."""
+    from value_investor.engineering_queue import IN_FLIGHT_STATUS
+    from value_investor.pr_green import evaluate_pr_green
+
+    if not open_prs:
+        return []
+    repo = repo or _github_repo()
+    if not repo:
+        return []
+    token = token or _github_token()
+    pr_by_branch = {
+        str(row.get("headRefName") or row.get("head_branch") or "").strip(): row
+        for row in open_prs
+        if isinstance(row, dict)
+    }
+    findings: list[OpsFinding] = []
+    for row in load_engineering_tasks(tasks_path).get("tasks") or []:
+        if str(row.get("status") or "") != IN_FLIGHT_STATUS:
+            continue
+        branch = str(row.get("branch_name") or "").strip()
+        task_id = str(row.get("id") or "")
+        if not branch or not task_id:
+            continue
+        pr = pr_by_branch.get(branch)
+        if not isinstance(pr, dict) or pr.get("number") is None:
+            continue
+        try:
+            green = evaluate_pr_green(int(pr["number"]), repo=repo, wait=False)
+        except (OSError, ValueError, RuntimeError):
+            continue
+        if green.is_green:
+            continue
+        if not green.failing_checks:
+            continue
+        failed = ", ".join(row.name for row in green.failing_checks[:6])
+        pr_n = int(pr["number"])
+        summary = (
+            f"Task `{task_id}` PR #{pr_n} (`{branch}`) has failing CI: {failed}. "
+            "ci-pr-autofix diagnoses pytest; traffic may pause dispatch. "
+            "See docs/ops/ci-fix-automation.md#pr-ci-monitoring."
+        )
+        findings.append(
+            OpsFinding(
+                severity="fail",
+                category="engineering",
+                title=ENGINEERING_PR_CI_NOT_GREEN_TITLE,
+                summary=summary,
+                auto_fixable=False,
+            )
+        )
+    return findings
+
+
 def check_stale_open_prs(
     *,
     open_prs: list[dict[str, Any]] | None = None,
@@ -8285,6 +8349,15 @@ def collect_ops_findings(
     )
     engineering_findings.extend(
         _guarded_check(check_stale_open_prs, open_prs=open_prs, repo=repo, token=token)
+    )
+    engineering_findings.extend(
+        _guarded_check(
+            check_engineering_pr_ci_not_green,
+            open_prs=open_prs,
+            tasks_path=tasks_path,
+            repo=repo,
+            token=token,
+        )
     )
     if eng_failures is None:
         eng_failures = recent_workflow_failures(

@@ -344,6 +344,7 @@ def _pr_check_state(
             "head_sha": head_sha,
             "completed_checks": 0,
             "all_failed": False,
+            "ci_red": False,
             "any_success": False,
         }
 
@@ -356,13 +357,21 @@ def _pr_check_state(
     failed_check_names = [
         str(row.get("name") or "").strip() for row in failures if str(row.get("name") or "").strip()
     ]
+    from value_investor.pr_green import DEFAULT_EXPECTED_PR_JOB_CHECKS
+
+    failed_required = [
+        name for name in failed_check_names if name in DEFAULT_EXPECTED_PR_JOB_CHECKS
+    ]
+    ci_red = bool(failed_required)
     return {
         "available": True,
         "head_sha": head_sha,
         "completed_checks": len(relevant),
         "all_failed": bool(relevant) and len(successes) == 0 and len(failures) == len(relevant),
+        "ci_red": ci_red,
         "any_success": bool(successes),
         "failed_check_names": failed_check_names,
+        "failed_required_check_names": failed_required,
         "latest_check_at": max(
             (_parse_iso(str(row.get("completed_at") or "")) for row in relevant),
             default=None,

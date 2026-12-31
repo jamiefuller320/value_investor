@@ -1478,6 +1478,27 @@ or `mergeable_state` is `dirty`. The Daily hub maps it to the checklist card
 `cursor/eng-*` branches, merges main / rebases, or closes the PR. Ops-monitor never
 rebases or closes PRs itself.
 
+### Engineering PR CI not green {#engineering-pr-ci-not-green}
+
+Daily ops-monitor (`collect_ops_findings` → `check_engineering_pr_ci_not_green`)
+raises a finding for each engineering task in `pr_open` whose open GitHub PR head
+is **not** CI-green per `ftse-project-traffic pr-green` (any required CI job failed
+on the current head SHA; partial pytest shard failures count).
+
+| Title | Severity | Category | auto_fixable |
+|-------|----------|----------|--------------|
+| `Engineering PR CI not green` | fail | engineering | false |
+
+The summary names the task id, PR number, branch, and failed check names. Remediation
+is event-driven (`ci-pr-autofix`, `engineering-hunter-fix` when eligible) plus
+weekday `project-traffic.yml` stuck-PR pause. See
+[`ci-fix-automation.md`](ci-fix-automation.md#pr-ci-monitoring) and
+[`project-traffic.md`](project-traffic.md).
+
+Persisted in committed `docs/data/ops_status.json` on each ops-monitor run that
+finalizes findings. Related escalation when fix requests are exhausted:
+`Engineering PR CI heal exhausted` (see same doc § heal escalation).
+
 ### Hunter allowlist URL monitor
 
 Hourly `recover-engineering-queue` re-live-fetches allowlist URLs from hunter tasks

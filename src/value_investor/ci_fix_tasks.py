@@ -19,14 +19,28 @@ from value_investor.engineering_tasks import (
 )
 from value_investor.storage import write_json
 
+# GitHub Actions job logs prefix tab-separated columns before the pytest line body.
+_GHA_LOG_PREFIX_RE = re.compile(
+    r"^(?:[^\t]+\t)+(?:\d{4}-\d{2}-\d{2}T[^\t]+\t)?(?P<body>.*)$",
+)
+
 _PYTEST_FAILED_RE = re.compile(
-    r"^FAILED\s+(?P<path>tests/[^\s:]+\.py)::",
-    re.MULTILINE,
+    r"FAILED\s+(?P<path>tests/[^\s:]+\.py)::",
 )
 _SHORT_SUMMARY_RE = re.compile(
-    r"^FAILED\s+(?P<path>tests/[^\s:]+\.py)::(?P<name>[^\s]+)",
-    re.MULTILINE,
+    r"FAILED\s+(?P<path>tests/[^\s:]+\.py)::(?P<name>[^\s]+)",
 )
+
+
+def _normalize_ci_log_text(log_text: str) -> str:
+    """Strip GitHub Actions log prefixes so pytest lines are visible to parsers."""
+    if not log_text:
+        return ""
+    bodies: list[str] = []
+    for line in log_text.splitlines():
+        match = _GHA_LOG_PREFIX_RE.match(line)
+        bodies.append(match.group("body") if match else line)
+    return "\n".join(bodies)
 
 AUTO_MERGE_MAX_PATHS = 8
 AUTO_MERGE_SAFE_PREFIXES: tuple[str, ...] = (
@@ -40,9 +54,10 @@ AUTO_MERGE_SAFE_PREFIXES: tuple[str, ...] = (
 
 def parse_pytest_failures_from_log(log_text: str) -> list[dict[str, str]]:
     """Extract unique failed pytest node ids from CI log text."""
+    normalized = _normalize_ci_log_text(log_text or "")
     seen: set[str] = set()
     failures: list[dict[str, str]] = []
-    for match in _SHORT_SUMMARY_RE.finditer(log_text or ""):
+    for match in _SHORT_SUMMARY_RE.finditer(normalized):
         test_path = match.group("path")
         if test_path in seen:
             continue
@@ -55,7 +70,7 @@ def parse_pytest_failures_from_log(log_text: str) -> list[dict[str, str]]:
         )
     if failures:
         return failures
-    for match in _PYTEST_FAILED_RE.finditer(log_text or ""):
+    for match in _PYTEST_FAILED_RE.finditer(normalized):
         test_path = match.group("path")
         if test_path in seen:
             continue

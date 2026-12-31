@@ -22,12 +22,25 @@ FAILED tests/test_data_library.py::test_cli_list_and_status - json.decoder.JSOND
 8 failed, 519 passed in 71.88s
 """
 
+GHA_SAMPLE_LOG = """
+test (1)\tPytest (shard 1/4)\t2026-12-31T07:41:26.2990790Z =========================== short test summary info ============================
+test (1)\tPytest (shard 1/4)\t2026-12-31T07:41:26.2991366Z FAILED tests/test_historical_screen_replay.py::test_midcap_sibling_status_findings_and_deletion - ValueError: too many values to unpack (expected 1)
+test (1)\tPytest (shard 1/4)\t2026-12-31T07:41:26.2991917Z 1 failed, 1114 passed, 1 warning in 225.97s (0:03:45)
+"""
+
 
 def test_parse_pytest_failures_from_log_extracts_unique_tests():
     failures = parse_pytest_failures_from_log(SAMPLE_LOG)
     paths = {row["test_path"] for row in failures}
     assert "tests/test_ops_monitor.py" in paths
     assert "tests/test_data_library.py" in paths
+
+
+def test_parse_pytest_failures_from_log_strips_github_actions_prefixes():
+    failures = parse_pytest_failures_from_log(GHA_SAMPLE_LOG)
+    assert len(failures) == 1
+    assert failures[0]["test_path"] == "tests/test_historical_screen_replay.py"
+    assert failures[0]["test_name"] == "test_midcap_sibling_status_findings_and_deletion"
 
 
 def test_build_allowed_paths_for_failures_includes_tests_and_sources():
