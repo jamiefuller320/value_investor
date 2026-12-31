@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-30T14:22:41.868350+00:00
+Track: `buy_tier_level` · updated 2026-12-31T07:48:47.795359+00:00
 
 ## Portfolio loser feedback
 
@@ -10,24 +10,24 @@ Track: `buy_tier_level` · updated 2026-12-30T14:22:41.868350+00:00
 
 ## Holding reviews
 
-### ASM.AS — weakening / watch_review (-9.1%)
+### ASM.AS — weakening / watch_review (-9.8%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
 
-### ASML.AS — weakening / watch_review (-2.3%)
-- research verdict caution
-- still buy
-- cheapness family still passes
-
-### PRX.AS — intact / hold_tolerate (-2.2%)
+### PRX.AS — intact / hold_tolerate (-2.7%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 71%
 
-### ADYEN.AS — intact / hold_tolerate (-0.6%)
+### ASML.AS — weakening / watch_review (-2.6%)
+- research verdict caution
+- still buy
+- cheapness family still passes
+
+### ADYEN.AS — intact / hold_tolerate (-1.0%)
 - still buy
 - research accumulate
 - cheapness family still passes
@@ -41,26 +41,26 @@ Track: `buy_tier_level` · updated 2026-12-30T14:22:41.868350+00:00
 - data_quality 1.00
 - conviction 59%
 
-### AD.AS — intact / hold_tolerate (+1.6%)
+### AD.AS — intact / hold_tolerate (+1.7%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 72%
 
-### RAND.AS — weakening / watch_review (+4.6%)
+### RAND.AS — weakening / watch_review (+6.1%)
 - research verdict neutral
 - still buy
 - cheapness family still passes
 
-### WKL.AS — intact / hold_tolerate (+7.3%)
+### WKL.AS — intact / hold_tolerate (+8.0%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 64%
 
-### KPN.AS — intact / hold_tolerate (+10.0%)
+### KPN.AS — intact / hold_tolerate (+10.3%)
 - still buy
 - research accumulate
 - cheapness family still passes

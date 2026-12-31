@@ -1,14 +1,14 @@
 # Hypothesis outcome link
 
-Track: `still_in_buy_set` · 2026-12-29T08:04:51.418298+00:00
+Track: `still_in_buy_set` · 2026-12-31T07:50:05.513506+00:00
 
 ## Readiness
 
 - Ready for thesis outcome analysis: **False**
 - Closed hold episodes with thesis: 14
-- Swap sell legs with thesis: 0
+- Swap sell legs with thesis: 1
 - Gap: hold thesis buckets thin (broken=1; target >=3 each)
-- Gap: swap sell legs with thesis=0 (target >=5)
+- Gap: swap sell legs with thesis=1 (target >=5)
 
 ## Hold recovery by thesis
 
@@ -17,3 +17,4 @@ Track: `still_in_buy_set` · 2026-12-29T08:04:51.418298+00:00
 
 ## Swap rotation by sell thesis
 
+- **weakening** (legs=1): replacement won 100%

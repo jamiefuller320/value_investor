@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-30T14:22:42.662810+00:00
+Track: `buy_tier_level` · updated 2026-12-31T07:48:48.631997+00:00
 
 ## Portfolio loser feedback
 
@@ -10,7 +10,9 @@ Track: `buy_tier_level` · updated 2026-12-30T14:22:42.662810+00:00
 
 ## Holding reviews
 
-### UMI.BR — weakening / watch_review (+6.4%)
-- research verdict caution
+### UMI.BR — intact / hold_tolerate (+6.0%)
 - still strong_buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 76%

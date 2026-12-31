@@ -1,14 +1,14 @@
 # OMV Aktiengesellschaft (OMV.VI) — Research memo
 
-_Version 1 · Updated 2026-12-30T09:02:49.191885+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-31T07:22:11.470137+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: caution
 Risk: medium
-Confidence: 0.58
+Confidence: 0.66
 Call63: inline
-Rationale: FY25 filings back cheapness and 14% leverage, but organic FCF (~€1.5bn) and post-dividend FCF (~€180mn) tension the dividend/FCF yield pass vs proposed €4.40 DPS (141% payout); Energy earnings fell and Borealis is held-for-sale.
-RiskTags: cyclical, governance, regulatory, leverage, other
+Rationale: Filings support value/cash generation but weaken the screen: FY25 FCF EUR 2.5bn and EPS 3.11↓vs 4.25 clash with ~USD 8bn screen TTM FCF and Yahoo +89% growth; dividend family passes despite 141% payout and EUR 180m FCF after dividends.
+RiskTags: cyclical, leverage, governance, regulatory, other
