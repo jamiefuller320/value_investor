@@ -1,6 +1,6 @@
 # PEXA Group Limited (PXA.AX) — Research memo
 
-_Version 65 · Updated 2026-12-31T19:22:31.889078+00:00 · Mode: structured_verdict_update_
+_Version 66 · Updated 2026-12-31T23:08:55.029526+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -326,3 +326,8 @@ Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
 No material change: the 31 Dec evening news batch since the 03:08 verdict refresh contains no new articles.  
 Prior themes—Nov IPART final, FY27 guidance cuts, softer transfers, benchmark-index removal and UK spend—are unchanged on the on-file corpus.  
 Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified; filings re-fetched 31 Dec without new ASX disclosure.
+
+### 2026-12-31T23:08:55.029526+00:00
+No material change: the 31 Dec 23:08 news batch since the 19:22 refresh contains no new articles.  
+Prior themes—Nov IPART final, FY27 guidance cuts, softer transfers, benchmark-index removal and UK spend—are unchanged on the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.

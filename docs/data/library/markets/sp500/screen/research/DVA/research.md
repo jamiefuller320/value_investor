@@ -1,6 +1,6 @@
 # DaVita Inc. (DVA) — Research memo
 
-_Version 89 · Updated 2026-12-31T18:45:34.642309+00:00 · Mode: structured_verdict_update_
+_Version 90 · Updated 2026-12-31T22:34:43.189593+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.64
 Call63: outperform
-Rationale: Yahoo flags pre-earnings drift and valuation debate; filing FCF still supports strong_buy, but reimbursement, leverage, litigation and liquidity risks cap research alignment.
+Rationale: No new disclosures; filing free cash flow still supports strong_buy, but reimbursement, leverage, litigation and Berkshire-related liquidity risks limit how far research can align.
 RiskTags: regulatory, leverage, litigation, liquidity
 
 ## Weekly updates
@@ -443,4 +443,9 @@ HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the sc
 ### 2026-12-31T18:45:34.642309+00:00
 Since 02:36 UTC, Yahoo pieces debate valuation versus the K-LEAD kidney-care shift and flag softer three-month drift with earnings ahead; option quotes and generic forecasts are immaterial.  
 Vendor financials refreshed at 18:44 UTC; filing-backed cash and leverage picture unchanged; no new SEC filings in the pack.  
+HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.
+
+### 2026-12-31T22:34:43.189593+00:00
+No material change since the 31 December 18:45 UTC refresh.  
+The 22:34 UTC news batch adds no articles; the filing pack is unchanged.  
 HHS, leverage, litigation and Berkshire liquidity overlays are unchanged; the screen remains **strong_buy**.

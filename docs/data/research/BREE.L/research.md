@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 68 · Updated 2026-12-31T18:38:12.189391+00:00 · Mode: structured_verdict_update_
+_Version 69 · Updated 2026-12-31T22:27:30.885903+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -341,3 +341,8 @@ The 19 Nov trading update and H1 2026 interim results remain the latest financia
 The 18:37 news batch since the 02:29 refresh has no new articles.  
 Filings re-fetched at 18:37 show no indexed RNS since the 11 Dec GLG Partners holding notice; the 19 Nov trading update and H1 2026 interim results remain the latest disclosure.  
 No material change.
+
+### 2026-12-31T22:27:30.885903+00:00
+The 22:26 news batch since the 18:38 refresh has no new articles.  
+Filings re-fetched at 22:27 show no indexed RNS since the 11 Dec GLG Partners holding notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest financial disclosure; no material change.

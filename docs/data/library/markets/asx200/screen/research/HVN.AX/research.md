@@ -1,6 +1,6 @@
 # Harvey Norman Holdings Limited (HVN.AX) — Research memo
 
-_Version 42 · Updated 2026-12-31T18:53:20.893892+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2026-12-31T22:39:23.559617+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -219,3 +219,8 @@ Filing and financials re-fetch at 02:42 UTC unchanged: Jul–Oct preliminary PBT
 31 Dec news batch since 02:43 UTC: two Kalkine pieces on 2027 themes and retail trading/share buy-back—no new ASX disclosure since 24 Nov 2026.  
 Filing and financials re-fetch at 18:53 UTC unchanged: one trading update (−47% Jul–Oct preliminary PBT) with FY26 OCF/dividend themes in the pack.  
 No material change.
+
+### 2026-12-31T22:39:23.559617+00:00
+No material change.  
+31 Dec 22:39 UTC news batch since 18:53 returned no articles; no new ASX disclosure beyond the 24 Nov 2026 trading update.  
+Filing re-fetch at 22:39 UTC unchanged: Jul–Oct preliminary PBT −47% and FY26 OCF/dividend themes persist in the source pack.

@@ -1,6 +1,6 @@
 # Ninety One Group (N91.L) — Research memo
 
-_Version 47 · Updated 2026-12-31T19:09:51.214114+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2026-12-31T22:57:24.349496+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: inline
-Rationale: Procedural 31 Dec voting-rights RNS adds no trading update; H1 £4.2bn outflows and 43% one-year performance still temper +19% profit and the £80m buyback—research neutral on the buy screen.
+Rationale: Empty 31 Dec 22:56 UTC news since 19:09; H1 £4.2bn net outflows and 43% one-year performance still temper +19% profit and the £80m buyback—research neutral on the buy screen.
 RiskTags: cyclical, competitive, regulatory, governance, key_person, accounting
 
 ## Weekly updates
@@ -244,3 +244,8 @@ No material change.
 Total Voting Rights RNS (31 Dec): 648,406,089 ordinary shares in issue, nil treasury—procedural, consistent with the 21 Dec buyback cancellation.  
 TipRanks headline mirrors that filing; no new AUM, results or buyback RNS in the batch.  
 No material change to the accumulation thesis or risk tags.
+
+### 2026-12-31T22:57:24.349496+00:00
+No new RNS, filings or news in `news_batch_20261231_225623.json` since the 19:09 refresh.  
+H1 interim, 21 Dec buyback, 18 Dec Protea holding and 31 Dec voting-rights RNS remain the latest disclosures.  
+No material change; accumulation thesis and risk tags unchanged.

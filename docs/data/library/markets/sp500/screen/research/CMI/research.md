@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 93 · Updated 2026-12-31T18:41:30.941691+00:00 · Mode: structured_verdict_update_
+_Version 94 · Updated 2026-12-31T22:30:34.055281+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: inline
-Rationale: Q3 diluted EPS of $8.25 and ~$3.2bn TTM free cash flow support the buy screen; Barclays and Morgan Stanley Equal Weight cuts and thin syndicated news cap conviction.
+Rationale: Refreshed sources still show Q3 diluted EPS of $8.25 and ~$3.2bn TTM free cash flow, supporting the buy screen; Barclays and Morgan Stanley Equal Weight views and an empty news batch limit upside conviction.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -466,3 +466,8 @@ Refreshed financials still show Q3 diluted EPS of $8.25 and TTM free cash flow o
 The 31 Dec 18:40 UTC news batch adds syndicated Yahoo dividend pieces (including a reported $3bn buyback on 14 Dec) and a Caterpillar peer headline; one mis-tagged options quote is not Cummins-specific.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a buy.  
 No new verified SEC disclosure; Raymond James, Barclays and Morgan Stanley Equal Weight themes and filing risk tags are unchanged.
+
+### 2026-12-31T22:30:34.055281+00:00
+No material change since the 31 Dec 18:41 UTC refresh.  
+The 31 Dec 22:30 UTC news batch adds no articles; refreshed financials still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn.  
+Raymond James, Barclays and Morgan Stanley Equal Weight themes and filing risk tags are unchanged; no new verified SEC disclosure.

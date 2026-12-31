@@ -1,6 +1,6 @@
 # Dunelm Group plc (DNLM.L) — Research memo
 
-_Version 17 · Updated 2026-12-31T18:44:55.751448+00:00 · Mode: structured_verdict_update_
+_Version 18 · Updated 2026-12-31T22:34:21.309322+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -90,5 +90,10 @@ FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −
 
 ### 2026-12-31T18:44:55.751448+00:00
 Since the 02:36 refresh the news batch is empty; filings re-fetched 31 Dec add no trading or results RNS beyond 1 Dec voting rights and 4 Dec PDMR notices already in the memo.  
+No material change to company guidance in the supplied sources.  
+FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −0.8% are unchanged.
+
+### 2026-12-31T22:34:21.309322+00:00
+Since the 18:44 refresh the news batch is empty; filings re-fetched 31 Dec add no trading or results RNS beyond 1 Dec voting rights and 4 Dec PDMR notices already in the memo.  
 No material change to company guidance in the supplied sources.  
 FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −0.8% are unchanged.

@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 39 · Updated 2026-12-31T18:36:30.220800+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-31T22:25:18.480993+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -176,4 +176,8 @@ Milvexian, Eliquis-cliff/IRA and dividend-cushion narratives are unchanged.
 ### 2026-12-31T18:36:30.220800+00:00
 Since 02:28 UTC, 31 Dec press is mostly third-party fair-value debate (GuruFocus “fair” at $57.34 vs Simply Wall St “below fair value”); Gilead/Merck pieces and option quote pages are noise only.  
 Milvexian, Eliquis-cliff/IRA and dividend-cushion narratives are unchanged.  
+31 Dec source refresh shows no new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2026-12-31T22:25:18.480993+00:00
+Since 18:36 UTC on 31 Dec the 22:25 news batch returned no articles; milvexian, Eliquis-cliff/IRA and dividend-cushion narratives are unchanged.  
 31 Dec source refresh shows no new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
