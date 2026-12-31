@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 41 · Updated 2026-12-30T23:51:26.047206+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-31T02:31:46.274216+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Research stays neutral on Hold: empty news pull; unchanged filing OCF/FCF, absent VES terms and unverified TTM FCF keep prior valuation concerns vs buy-tier peers.
+Rationale: Research stays neutral on Hold: Kalkine cites raised guidance but no new filing text; unchanged OCF/FCF and absent VES terms leave valuation/FCF-yield concerns vs buy-tier peers.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -213,4 +213,9 @@ Screen signal remains Hold; VES deal terms are still absent from supplied filing
 ### 2026-12-30T23:51:26.047206+00:00
 No new articles in the 23:51 UTC news batch since the 22:12 refresh.  
 Yahoo annuals re-fetched 30 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; VES deal terms are still absent from supplied filings.
+
+### 2026-12-31T02:31:46.274216+00:00
+Since the 30 Dec 23:51 refresh, the 31 Dec news batch adds one Kalkine headline on Codan raising guidance; no new filing text.
+Yahoo annuals re-fetched 31 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).
 Screen signal remains Hold; VES deal terms are still absent from supplied filings.

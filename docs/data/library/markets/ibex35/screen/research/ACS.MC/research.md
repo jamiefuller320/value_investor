@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 5 · Updated 2026-12-30T23:17:36.189887+00:00 · Mode: structured_verdict_update_
+_Version 6 · Updated 2026-12-31T02:00:10.268411+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.58
 Call63: inline
-Rationale: ESEF FY2025 filings still support annual FCF and dividend headroom, but negative TTM FCF, unusual-item-heavy earnings, and leverage/pension risks only partly align research with the buy screen.
+Rationale: ESEF FY2025 cash generation and dividend headroom support the screen, but unusual-item-heavy earnings and leverage/pension risks mean research only partly confirms the buy case.
 RiskTags: cyclical, leverage, pension, accounting
 
 ## Weekly updates
@@ -34,3 +34,8 @@ News delta since 18:41 UTC is empty; eight ESEF annual filings remain on file wi
 No material change since the 21:41 UTC verdict on 30 December.
 Late-night source refresh: vendor financials unchanged (FY2025 FCF about €2.3bn; TTM FCF still slightly negative).
 News delta since 21:41 UTC is empty; eight ESEF annual filings remain on file with full-text bodies.
+
+### 2026-12-31T02:00:10.268411+00:00
+No material change since the 30 December 23:17 UTC verdict.
+Early-hours refresh on 31 December: vendor financials unchanged (FY2025 FCF about €2.3bn; TTM FCF about €1.3bn in the latest roll).
+News since 23:17 UTC is empty; eight ESEF filings remain on file with full-text bodies.

@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 67 · Updated 2026-12-31T00:36:37.140817+00:00 · Mode: structured_verdict_update_
+_Version 68 · Updated 2026-12-31T03:23:05.103609+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: outperform
-Rationale: No 31 Dec news; filing and screen TTM FCF align at £35M, but company-adj FCF, vendor TTM £19.5M, definition divergence and neutral timing still cap conviction below the strong_buy screen.
+Rationale: Empty 03:22 news; filing and screen TTM FCF still £35M, but company-adj FCF, vendor TTM £19.5M, definition divergence and neutral timing keep research below the strong_buy screen.
 RiskTags: cyclical, customer_concentration, key_person, governance, regulatory, accounting
 
 ## Weekly updates
@@ -336,3 +336,8 @@ Sources refreshed 30 Dec; Sep-26 vendor quarterly income (large unusual items) a
 No material change since the 30 Dec refresh: **strong_buy** screen, **stable** trend and **neutral** timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** and vendor TTM **£19.5M** unchanged.  
 The 31 Dec news batch has **no articles** since then—no new RNS or headlines.  
 Sources refreshed 31 Dec; Sep-26 vendor quarterly income (large unusual items) and quarterly cash flow are unchanged.
+
+### 2026-12-31T03:23:05.103609+00:00
+No material change since the 31 Dec 00:36 UTC refresh: **strong_buy** screen, **stable** trend and **neutral** timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** and vendor TTM **£19.5M** unchanged.  
+The 03:22 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sources refreshed 31 Dec 03:22; Sep-26 vendor quarterly income (large unusual items) and quarterly cash flow are unchanged.

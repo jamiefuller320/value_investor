@@ -1,6 +1,6 @@
 # Align Technology, Inc. (ALGN) — Research memo
 
-_Version 41 · Updated 2026-12-30T23:17:58.889135+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2026-12-31T02:00:24.799500+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -213,4 +213,9 @@ No material change.
 ### 2026-12-30T23:17:58.889135+00:00
 30 Dec refresh: 23 SEC filings unchanged; screening inputs still imply ~$602.5m TTM free cash flow on the Q3 2026 stack.  
 The 23:17 UTC news batch since the 21:41 late update returned no articles.  
+No material change.
+
+### 2026-12-31T02:00:24.799500+00:00
+31 Dec refresh: 23 SEC filings unchanged; screening inputs still imply ~$602.5m TTM free cash flow on the Q3 2026 stack.  
+Since the 30 Dec update, news is only a Yahoo stock-forecasts headline—not material to the case.  
 No material change.

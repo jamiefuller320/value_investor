@@ -1,6 +1,6 @@
 # Rio Tinto Group (RIO.L) — Research memo
 
-_Version 53 · Updated 2026-12-31T00:24:45.170397+00:00 · Mode: structured_verdict_update_
+_Version 54 · Updated 2026-12-31T03:10:48.273904+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Thirteen-pass strong buy supports cheapness; Hindalco MoU is secondary-only; unchanged ~0.73× FCF cover and FCF-yield/earnings-quality fails leave filings only partly aligned with the signal.
+Rationale: Empty news batch; thirteen-pass strong buy unchanged, but statutory ~0.73× FCF cover and FCF-yield/earnings-quality fails still leave filings only partly aligned with the signal.
 RiskTags: cyclical, regulatory, governance, pension, leverage, litigation, other
 
 ## Weekly updates
@@ -266,3 +266,8 @@ Filing view unchanged: ~0.73× statutory FCF dividend cover and FCF-yield/earnin
 30 Dec secondary Yahoo reports a memorandum of understanding with Hindalco for an India aluminium smelting joint venture (technology and capacity expansion); no RNS in `news_batch_20261231_002312.json`.  
 Strong buy screen unchanged: 13 model passes, one week at signal, improving/new (`screening_snapshot.json`).  
 Filing view unchanged: ~0.73× statutory FCF dividend cover and FCF-yield / earnings-quality screen fails.
+
+### 2026-12-31T03:10:48.273904+00:00
+No articles or RNS in `news_batch_20261231_030848.json` since the 31 Dec 00:24 verdict run.  
+Strong buy screen unchanged: 13 model passes, one week at signal, improving/new (`screening_snapshot.json`).  
+Filing view unchanged: ~0.73× statutory FCF dividend cover and FCF-yield/earnings-quality screen fails.

@@ -1,6 +1,6 @@
 # NatWest Group plc (NWG.L) — Research memo
 
-_Version 24 · Updated 2026-12-31T00:16:16.601856+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2026-12-31T03:01:14.223515+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -127,5 +127,10 @@ No material change.
 
 ### 2026-12-31T00:16:16.601856+00:00
 No new articles or RNS in the 31 Dec 00:14 news batch since the 30 Dec 22:44 refresh.  
+Quant screen remains **buy** (14w, stable); timing **neutral**, price ~4% below the 200-day MA (RSI not in snapshot).  
+No material change.
+
+### 2026-12-31T03:01:14.223515+00:00
+No new articles or RNS in the 31 Dec 02:58 news batch since the 00:16 refresh.  
 Quant screen remains **buy** (14w, stable); timing **neutral**, price ~4% below the 200-day MA (RSI not in snapshot).  
 No material change.

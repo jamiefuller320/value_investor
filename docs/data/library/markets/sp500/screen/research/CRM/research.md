@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 99 · Updated 2026-12-30T23:53:00.792588+00:00 · Mode: structured_verdict_update_
+_Version 100 · Updated 2026-12-31T02:33:50.778174+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -490,3 +490,8 @@ No material change.
 Since the 22:13 UTC refresh, MarketBeat (30 Dec) cites a ~2.2% share fall in a sell-versus-hold piece—not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 Post-earnings soft cRPO/Q4 guidance and 10-Q leverage/competitive themes are unchanged.
+
+### 2026-12-31T02:33:50.778174+00:00
+The 31 Dec news batch adds no articles since the 30 Dec 23:53 UTC refresh.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+No material change.

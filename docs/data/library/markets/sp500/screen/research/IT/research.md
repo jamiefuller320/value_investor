@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 82 · Updated 2026-12-31T00:02:12.311224+00:00 · Mode: structured_verdict_update_
+_Version 83 · Updated 2026-12-31T02:44:19.229656+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Empty 31 Dec news and no filings after the 7 Dec EVP 8-K leave filed Q3 as the anchor—research stays neutral on the screen’s strong buy.
+Rationale: Filed Q3 and the 7 Dec EVP 8-K are still the only anchors; thin year-end news leaves research neutral versus the screen’s strong buy, not a fuller confirmation.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -408,4 +408,9 @@ No material change to filed Q3 economics, guidance, or prior risk themes.
 ### 2026-12-31T00:02:12.311224+00:00
 Filings refreshed on 31 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 31 Dec news batch returned no articles since the 30 Dec 22:25 UTC pull.  
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2026-12-31T02:44:19.229656+00:00
+Filings refreshed at 02:44 UTC on 31 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 02:44 news batch has one generic “IT” ticker headline (Broadcom/Oracle)—not Gartner-specific coverage.  
 No material change to filed Q3 economics, guidance, or prior risk themes.

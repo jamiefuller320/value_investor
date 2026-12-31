@@ -1,6 +1,6 @@
 # Ross Stores, Inc. (ROST) — Research memo
 
-_Version 50 · Updated 2026-12-31T00:25:08.309771+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-31T03:11:04.459537+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Oct-period 10-Q still modestly confirms the buy screen; empty 00:24 UTC news and no SEC bodies after 7 Dec leave cyclical, competitive, leverage and tariff/regulatory risks unchanged.
+Rationale: Oct-period 10-Q still modestly confirms the buy screen; 03:10 UTC options-quote news only and no SEC bodies after 7 Dec leave cyclical, competitive, leverage and tariff/regulatory risks unchanged.
 RiskTags: cyclical, competitive, leverage, regulatory
 
 ## Weekly updates
@@ -250,4 +250,9 @@ No material change; cyclical, competitive, leverage and tariff/regulatory themes
 ### 2026-12-31T00:25:08.309771+00:00
 31 Dec news batch since 30 Dec 22:55 UTC is empty; no new Ross issuer disclosures.  
 Filings index re-fetched 31 Dec at 00:24 UTC with no new SEC bodies after the 7 Dec FY26 Q3 10-Q.  
+No material change; cyclical, competitive, leverage and tariff/regulatory themes in filings are unchanged.
+
+### 2026-12-31T03:11:04.459537+00:00
+03:10 UTC news since 00:25 adds one Yahoo Finance UK May-2027 call options quote headline only—no new Ross issuer disclosures.  
+Filings index re-fetched 31 Dec at 03:10 UTC with no new SEC bodies after the 7 Dec FY26 Q3 10-Q.  
 No material change; cyclical, competitive, leverage and tariff/regulatory themes in filings are unchanged.
