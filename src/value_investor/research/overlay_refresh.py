@@ -1289,6 +1289,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
             install_gap_fill_us_filing_bodies_refresh_hook()
             install_gap_fill_tsx_asia_filing_bodies_refresh_hook()
             install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
+            install_gap_fill_library_earnings_growth_backfill_hook()
             install_gap_fill_ch_parse_quality_refresh_hook()
             install_catalogue_handoff_gap_fill_deepen_hook()
 
@@ -1304,6 +1305,7 @@ def install_gap_fill_peer_manifest_scope_guard() -> None:
     install_gap_fill_us_filing_bodies_refresh_hook()
     install_gap_fill_tsx_asia_filing_bodies_refresh_hook()
     install_gap_fill_ir_allowlist_filing_bodies_refresh_hook()
+    install_gap_fill_library_earnings_growth_backfill_hook()
     install_gap_fill_ch_parse_quality_refresh_hook()
     install_catalogue_handoff_gap_fill_deepen_hook()
     install_ingest_improvement_strategy_book_instrument_refresh_hook()
@@ -2896,6 +2898,187 @@ def install_catalogue_handoff_gap_fill_deepen_hook() -> None:
     ingest_research_sources._catalogue_handoff_gap_fill_deepen_hook = True  # type: ignore[attr-defined]
     ingest_mod.ingest_research_sources = ingest_research_sources
     install_catalogue_handoff_gap_fill_deepen_hook._installed = True  # type: ignore[attr-defined]
+
+
+def _gap_fill_library_market_id(market: str | None, ticker: str) -> str | None:
+    """Library shard id for gap-fill earnings_growth backfill (excludes FTSE)."""
+    from value_investor.library_dedupe import research_home_market
+    from value_investor.research.market_store import is_ftse_market
+
+    mid = str(market or "").strip()
+    if mid and not is_ftse_market(mid):
+        return mid
+    home = research_home_market(_DEFAULT_LIBRARY_ROOT, ticker)
+    return str(home).strip() if home else None
+
+
+def _gap_fill_may_sync_financials_annual(
+    sources_dir: Path,
+    *,
+    library_root: Path,
+    market_id: str,
+    ticker: str,
+) -> bool:
+    """Copy gap-fill ``financials_annual.json`` onto the committed library shard when newer."""
+    import shutil
+
+    token = str(ticker or "").strip().upper()
+    if not token:
+        return False
+    src = Path(sources_dir) / "financials_annual.json"
+    if not src.is_file():
+        return False
+    dest = (
+        library_root
+        / "markets"
+        / market_id
+        / "screen"
+        / "research"
+        / token
+        / "sources"
+        / "financials_annual.json"
+    )
+    try:
+        if src.resolve() == dest.resolve():
+            return False
+    except OSError:
+        pass
+    try:
+        if dest.is_file() and src.stat().st_mtime <= dest.stat().st_mtime:
+            return False
+    except OSError:
+        pass
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dest)
+    return True
+
+
+def _refresh_library_earnings_growth_on_gap_fill(
+    *,
+    ticker: str,
+    market: str | None,
+    sources_dir: Path,
+) -> dict[str, Any]:
+    """Backfill committed library ``latest_signals.csv`` ``earnings_growth`` after gap-fill.
+
+    Finding family ``7afaab6495bfe4ab`` (Library sector earnings_growth gaps P1): sector
+    refresh already runs ``backfill_library_earnings_growth``, but ingest-improvement
+    gap-closure batching must stamp screen rows when gate/fundamental refresh lands
+    without waiting for a full sector-headwind publish.
+    """
+    from value_investor.research.library_earnings_growth_backfill import (
+        backfill_market_earnings_growth,
+    )
+
+    market_id = _gap_fill_library_market_id(market, ticker)
+    if not market_id:
+        return {"skipped": True, "note": "not_library_market", "ticker": ticker}
+    if _gap_fill_library_sources_dir(sources_dir, ticker=ticker, market=market) is None:
+        return {"skipped": True, "note": "not_library_gap_fill", "ticker": ticker}
+
+    token = str(ticker or "").strip().upper()
+    library_root = _DEFAULT_LIBRARY_ROOT
+    synced = _gap_fill_may_sync_financials_annual(
+        sources_dir,
+        library_root=library_root,
+        market_id=market_id,
+        ticker=token,
+    )
+    signals_path = library_root / "markets" / market_id / "screen" / "latest_signals.csv"
+    if not signals_path.is_file():
+        return {
+            "skipped": True,
+            "note": "missing_latest_signals",
+            "ticker": token,
+            "market": market_id,
+            "synced_financials": synced,
+        }
+    try:
+        result = backfill_market_earnings_growth(
+            library_root,
+            market_id,
+            tickers={token},
+            fetch_yahoo=True,
+            persist=True,
+        )
+    except Exception as exc:  # noqa: BLE001 — gap-fill pack is still usable
+        logger.warning(
+            "Library earnings_growth gap-fill backfill failed for %s (%s): %s",
+            token,
+            market_id,
+            exc,
+        )
+        return {
+            "skipped": False,
+            "error": str(exc),
+            "ticker": token,
+            "market": market_id,
+            "synced_financials": synced,
+        }
+    out: dict[str, Any] = {
+        "skipped": False,
+        "note": "library_earnings_growth_backfill",
+        "ticker": token,
+        "market": market_id,
+        "synced_financials": synced,
+    }
+    out.update(result)
+    return out
+
+
+def install_gap_fill_library_earnings_growth_backfill_hook() -> None:
+    """After inner gap-fill prepare, stamp library ``earnings_growth`` on screen rows.
+
+    Runs outside regional filing-body wrappers so SEC/XBRL gate refresh finishes before
+    metrics / annual-EPS / Yahoo ``earningsGrowth`` backfill. Finding family
+    ``7afaab6495bfe4ab`` (Library sector earnings_growth gaps P1).
+    """
+    if getattr(install_gap_fill_library_earnings_growth_backfill_hook, "_installed", False):
+        return
+    install_gap_fill_library_earnings_growth_backfill_hook._installed = True  # type: ignore[attr-defined]
+
+    from value_investor.research import gap_fill_sources
+
+    original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
+    if getattr(original_prepare, "_gap_fill_library_earnings_growth_hook", False):
+        return
+
+    def _prepare_with_library_earnings_growth(**kwargs: Any) -> dict[str, Any]:
+        payload = original_prepare(**kwargs)
+        ticker = str(kwargs.get("ticker") or "")
+        market = kwargs.get("market")
+        sources_dir = Path(kwargs["sources_dir"])
+        refresh = _refresh_library_earnings_growth_on_gap_fill(
+            ticker=ticker,
+            market=market,
+            sources_dir=sources_dir,
+        )
+        if refresh.get("skipped"):
+            return payload
+        payload = dict(payload)
+        payload["library_earnings_growth_backfill"] = refresh
+        map_path = sources_dir / "gap_fill_source_map.json"
+        resolved = resolve_json_path(map_path)
+        if resolved is not None:
+            try:
+                source_map = read_json(resolved)
+            except (OSError, ValueError, TypeError):
+                source_map = dict(payload)
+            else:
+                source_map = dict(source_map)
+            source_map["library_earnings_growth_backfill"] = refresh
+            instructions = str(source_map.get("instructions") or "")
+            if "library_earnings_growth_backfill" not in instructions:
+                source_map["instructions"] = (
+                    instructions.rstrip()
+                    + " Review library_earnings_growth_backfill when P1 sector_verdict "
+                    "gaps still lack earnings_growth on latest_signals.csv."
+                )
+            write_json(map_path, source_map, compact=False, compress=False)
+        return payload
+
+    _prepare_with_library_earnings_growth._gap_fill_library_earnings_growth_hook = True  # type: ignore[attr-defined]
+    gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_library_earnings_growth
 
 
 def install_gap_fill_ch_parse_quality_refresh_hook() -> None:
