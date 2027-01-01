@@ -8334,6 +8334,10 @@ def test_ingest_filings_euro_regime_includes_sec_dual_list(tmp_path: Path):
     ]
     with (
         patch("value_investor.research.filings.fetch_filings_euro_news", return_value=euro_rows),
+        patch("value_investor.research.filings.fetch_filings_esef_direct", return_value=[]),
+        patch("value_investor.research.filings.fetch_filings_belgium_official", return_value=[]),
+        patch("value_investor.research.filings.fetch_filings_investegate_company", return_value=[]),
+        patch("value_investor.research.filings.fetch_filings_ir_allowlist", return_value=[]),
         patch(
             "value_investor.research.filings._sec_edgar_supplement_allowed",
             return_value=True,
