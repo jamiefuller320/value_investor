@@ -1,6 +1,6 @@
 # Lion Finance Group PLC (BGEO.L) — Research memo
 
-_Version 47 · Updated 2026-12-31T23:52:32.516370+00:00 · Mode: structured_verdict_update_
+_Version 48 · Updated 2027-01-01T02:40:06.824798+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -242,5 +242,10 @@ Strong buy remains week twenty-one (8/22 models, stable); filing-aligned FY2025 
 
 ### 2026-12-31T23:52:32.516370+00:00
 Empty news batch since the 31 Dec 22:24 refresh; the 23:47 source re-fetch added no new RNS or company filings.  
+Strong buy remains week twenty-one (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged in the screening snapshot.  
+21 Dec Citadele signing terms and the screen fail set (statutory EPS decline, Piotroski 3/9, leverage) are unchanged.
+
+### 2027-01-01T02:40:06.824798+00:00
+Empty news batch since the 31 Dec refresh; the 1 Jan source re-fetch added no new RNS or company filings in the incremental window.  
 Strong buy remains week twenty-one (8/22 models, stable); filing-aligned FY2025 FCF and net dividend cover (~3.9×) are unchanged in the screening snapshot.  
 21 Dec Citadele signing terms and the screen fail set (statutory EPS decline, Piotroski 3/9, leverage) are unchanged.

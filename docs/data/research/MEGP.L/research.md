@@ -1,6 +1,6 @@
 # ME Group International plc (MEGP.L) — Research memo
 
-_Version 105 · Updated 2027-01-01T00:19:40.574083+00:00 · Mode: structured_verdict_update_
+_Version 106 · Updated 2027-01-01T03:07:14.173206+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: outperform
-Rationale: Empty 1 Jan news since 31 Dec; the 46-week stable strong-buy screen is neutral, but statutory sub-1× FCF cover and legacy governance/accounting flags still weaken full confirmation.
+Rationale: Empty 1 Jan news since 00:19; the 46-week stable strong-buy screen is neutral, but statutory sub-1× FCF cover and legacy governance/accounting flags still weaken full confirmation.
 RiskTags: accounting, cyclical, governance, competitive, key_person
 
 ## Weekly updates
@@ -525,4 +525,9 @@ H1 softness, the FY26 guidance cut and prior accounting/governance flags are unc
 ### 2027-01-01T00:19:40.574083+00:00
 No company filings or news in the 1 Jan 00:19 UTC batch since the 31 Dec 22:52 refresh (`articles` empty).  
 Quantitative screen remains **strong buy** (46 weeks, stable); statutory FCF cover is still below 1× (0.84× statutory vs 1.68× management).  
+H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.
+
+### 2027-01-01T03:07:14.173206+00:00
+No company filings or news in the 1 Jan 03:06 UTC batch since the 00:19 refresh (`articles` empty).  
+Quantitative screen remains strong buy (46 weeks, stable); statutory FCF cover still below 1× (0.84× statutory vs 1.68× management).  
 H1 softness, the FY26 guidance cut and prior accounting/governance flags are unchanged.

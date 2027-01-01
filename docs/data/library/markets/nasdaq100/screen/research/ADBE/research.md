@@ -1,6 +1,6 @@
 # Adobe Inc. (ADBE) — Research memo
 
-_Version 81 · Updated 2026-12-31T00:42:02.091402+00:00 · Mode: structured_verdict_update_
+_Version 82 · Updated 2027-01-01T03:35:14.950191+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,8 +9,8 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: neutral
 Risk: medium
 Confidence: 0.60
-Call63: inline
-Rationale: Research confirms hold: the 31 Dec batch is empty and the 9 Dec FY2026 results 8-K plus Q3 10-Q pack are unchanged since the prior refresh.
+Call63: underperform
+Rationale: Research slightly weakens hold: year-end news adds an AI-disruption downgrade headline; filings unchanged with the softer 9 Dec FY2027 outlook still the latest disclosure.
 RiskTags: competitive, regulatory, litigation, leverage, key_person
 
 ## Weekly updates
@@ -401,4 +401,9 @@ Quantitative screen signal remains **hold**.
 ### 2026-12-31T00:42:02.091402+00:00
 No material change since the 30 Dec refresh.  
 The 31 Dec news batch returned zero articles; no new SEC filings beyond the 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q pack.  
+Quantitative screen signal remains **hold**.
+
+### 2027-01-01T03:35:14.950191+00:00
+Since the 31 Dec refresh, the 1 Jan batch adds a Seeking Alpha AI-disruption downgrade headline, an Accenture versus Adobe 2027 piece, and heavy options noise; no new SEC filings.  
+The 9 Dec FY2026 results 8-K and Q3 FY2026 10-Q remain the latest disclosures.  
 Quantitative screen signal remains **hold**.

@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 62 · Updated 2027-01-01T00:09:00.859243+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2027-01-01T02:53:35.560923+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -310,4 +310,9 @@ Buy screen still buy (23 weeks, neutral timing; filing-backed FCF £486m); EPS-b
 ### 2027-01-01T00:09:00.859243+00:00
 No new trading statements, accounts, or RNS since the 31 Dec refresh; the 1 Jan filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
 Post–22:40 news batch is empty.  
+Buy screen still buy (23 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches unchanged.
+
+### 2027-01-01T02:53:35.560923+00:00
+No new trading statements, accounts, or RNS since the 1 Jan refresh; the filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+Post–00:09 news batch (`news_batch_20270101_025234.json`) is empty.  
 Buy screen still buy (23 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches unchanged.

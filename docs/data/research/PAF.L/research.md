@@ -1,6 +1,6 @@
 # Pan African Resources PLC (PAF.L) — Research memo
 
-_Version 69 · Updated 2027-01-01T00:28:27.193415+00:00 · Mode: structured_verdict_update_
+_Version 70 · Updated 2027-01-01T03:13:46.831631+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Filing-aligned FCF and a stable strong-buy screen support the case, but unresolved Nov AGM dissent still caps research conviction versus the screen.
+Rationale: Empty 1 Jan news; filing-aligned FCF and a stable strong-buy screen confirm value, but unresolved Nov AGM dissent still caps research conviction versus the screen.
 RiskTags: regulatory, cyclical, governance, pension, competitive, leverage, accounting, key_person
 
 ## Weekly updates
@@ -344,5 +344,10 @@ Strong buy screen unchanged (16/22 models, twelve weeks, stable timing); filing-
 
 ### 2027-01-01T00:28:27.193415+00:00
 No company RNS or incremental news since the 31 Dec refresh; the 1 Jan news batch is empty.  
+Strong buy screen unchanged (16/22 models, twelve weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
+19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.
+
+### 2027-01-01T03:13:46.831631+00:00
+No company RNS or incremental news since the 1 Jan 00:28 refresh; the 03:13 news batch is empty.  
 Strong buy screen unchanged (16/22 models, twelve weeks, stable timing); filing-aligned FCF ~£341m is unchanged.  
 19 Nov governance overlay (failed special resolution 18, material dissent, consultation promised) is unchanged.

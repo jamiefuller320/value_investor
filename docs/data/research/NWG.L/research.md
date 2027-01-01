@@ -1,6 +1,6 @@
 # NatWest Group plc (NWG.L) — Research memo
 
-_Version 28 · Updated 2027-01-01T00:26:15.751304+00:00 · Mode: structured_verdict_update_
+_Version 29 · Updated 2027-01-01T03:12:02.418382+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -147,5 +147,10 @@ No material change to the 30 Oct Q3 IMS narrative (impairments, surcharge/tax, r
 
 ### 2027-01-01T00:26:15.751304+00:00
 No new articles or RNS in the 1 Jan news batch since the 31 Dec refresh.  
+Quant screen remains **buy** (14w, stable); timing **neutral**, price ~4% below the 200-day MA (RSI not in snapshot).  
+No material change to the 30 Oct Q3 IMS narrative (impairments, surcharge/tax, rate overhang, CFO succession).
+
+### 2027-01-01T03:12:02.418382+00:00
+No new articles or RNS in the 1 Jan 03:09 news batch since the 00:26 refresh.  
 Quant screen remains **buy** (14w, stable); timing **neutral**, price ~4% below the 200-day MA (RSI not in snapshot).  
 No material change to the 30 Oct Q3 IMS narrative (impairments, surcharge/tax, rate overhang, CFO succession).

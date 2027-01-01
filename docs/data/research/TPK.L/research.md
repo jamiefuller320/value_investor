@@ -1,6 +1,6 @@
 # Travis Perkins plc (TPK.L) — Research memo
 
-_Version 25 · Updated 2027-01-01T00:38:28.704754+00:00 · Mode: structured_verdict_update_
+_Version 26 · Updated 2027-01-01T03:20:27.721262+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: Cheapness/risk and accumulate timing still fit buy; empty 1 Jan news and no RNS since Benelux completion leave research neutral on post-Q3 Merchanting with filing risks unchanged.
+Rationale: Buy screen and accumulate timing persist; empty 1 Jan news and no RNS since Benelux completion leave research neutral on post-Q3 Merchanting with filing risks unchanged.
 RiskTags: cyclical, competitive, accounting, leverage, pension, governance
 
 ## Weekly updates
@@ -134,3 +134,8 @@ Buy screen remains **buy** (cheapness/risk, ~7 weeks stable) with **accumulate**
 1 Jan 00:37 news batch is empty since the 31 Dec refresh; no RNS since the 30 Dec Toolstation Benelux completion notice.  
 Buy screen still **buy** (cheapness/risk, ~7 weeks stable) with **accumulate** timing per snapshot.  
 1 Jan filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks unchanged.
+
+### 2027-01-01T03:20:27.721262+00:00
+1 Jan 03:19 news batch is empty since the 00:38 refresh; no RNS since the 30 Dec Toolstation Benelux completion notice.  
+Buy screen still **buy** (cheapness/risk, ~7 weeks stable) with **accumulate** timing per snapshot.  
+03:19 filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks unchanged.

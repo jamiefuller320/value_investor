@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 86 · Updated 2027-01-01T00:09:24.625822+00:00 · Mode: structured_verdict_update_
+_Version 87 · Updated 2027-01-01T02:53:56.429572+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -428,4 +428,9 @@ No material change to filed Q3 economics, guidance, or prior risk themes.
 ### 2027-01-01T00:09:24.625822+00:00
 Filings refreshed at 00:09 UTC on 1 Jan add nothing after the 7 Dec EVP departure 8-K; Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 1 Jan news batch has no Gartner-specific items—only false-positive “IT” ticker headlines on Freeport-McMoRan, not Gartner Inc.  
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2027-01-01T02:53:56.429572+00:00
+Filings refreshed at 02:53 UTC on 1 Jan add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 02:53 news batch has no Gartner-specific items—only false-positive “IT” ticker headlines (Motley Fool, FB Financial, Freeport-McMoRan).  
 No material change to filed Q3 economics, guidance, or prior risk themes.

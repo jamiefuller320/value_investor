@@ -1,6 +1,6 @@
 # JD Sports Fashion Plc (JD.L) — Research memo
 
-_Version 79 · Updated 2027-01-01T00:14:20.510788+00:00 · Mode: structured_verdict_update_
+_Version 80 · Updated 2027-01-01T03:01:47.139297+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.69
 Call63: inline
-Rationale: Empty 1 Jan news and 00:13 UTC filings re-index add nothing; Buy cheapness and accumulate timing hold, but missing indexed FY27 Nov Q3 RNS and narrowed £700–750m guidance still temper the buy case.
+Rationale: Empty 1 Jan 03:01 UTC news and filings re-index add nothing; Buy cheapness and accumulate timing hold, but missing indexed FY27 Nov Q3 RNS and narrowed £700–750m guidance still temper the buy case.
 RiskTags: cyclical, competitive, leverage, customer_concentration, governance, other
 
 ## Weekly updates
@@ -395,4 +395,9 @@ Buy screen (8 weeks; accumulate timing; stable trend); FCF basis mismatch overla
 ### 2027-01-01T00:14:20.510788+00:00
 No material change since the 31 Dec refresh.  
 1 Jan news batch (since 22:47 UTC) is empty; filings re-index at 00:13 UTC adds nothing—still no indexed FY27 Nov Q3 trading RNS (indexed Q325 is Nov 2024).  
+Buy screen (8 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.
+
+### 2027-01-01T03:01:47.139297+00:00
+No material change since the 00:14 UTC refresh.  
+1 Jan 03:01 UTC news batch is empty; filings re-index (03:01 UTC) adds nothing—still no indexed FY27 Nov Q3 trading RNS (indexed Q325 is Nov 2024).  
 Buy screen (8 weeks; accumulate timing; stable trend); FCF basis mismatch overlay unchanged.

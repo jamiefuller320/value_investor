@@ -1,6 +1,6 @@
 # Fresnillo plc (FRES.L) — Research memo
 
-_Version 58 · Updated 2027-01-01T00:41:40.957385+00:00 · Mode: structured_verdict_update_
+_Version 59 · Updated 2027-01-01T03:24:02.637438+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: inline
-Rationale: Research confirms the buy screen on quality and cash but stays neutral: EPS growth inputs still diverge, cyclical Mexico risks persist, and the Nov CFO handover lacks confirmatory RNS.
+Rationale: Research confirms the buy screen on quality, cash and dividends but stays neutral while EPS growth inputs diverge, Mexico cyclical risks persist, and the CFO handover lacks confirmatory RNS.
 RiskTags: cyclical, regulatory, governance, key_person, other
 
 ## Weekly updates
@@ -291,3 +291,8 @@ The Nov CFO handover still has no confirmatory disclosure in this pull; H1 2026 
 No material change since the 31 Dec refresh; the 1 Jan news batch adds one Kalkine precious-metals commentary piece only.  
 Buy signal persists (42 weeks, conviction ~0.49); neutral timing with price ~21% below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
 1 Jan filings pull adds no RNS after 21 Oct 3Q26; the Nov CFO handover still has no confirmatory RNS; H1 2026 interim remains the latest accounts anchor.
+
+### 2027-01-01T03:24:02.637438+00:00
+No material change since the 00:41 UTC refresh; the 1 Jan 03:23 news batch contains no articles.  
+Buy signal persists (42 weeks, conviction ~0.49); neutral timing with price ~21% below the 200-day MA; adjusted vs normalised EPS growth still diverges in screen inputs.  
+1 Jan 03:23 filings pull adds no RNS after 21 Oct 3Q26; Nov CFO handover still has no confirmatory RNS; H1 2026 interim remains the latest accounts anchor.

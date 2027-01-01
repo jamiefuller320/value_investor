@@ -1,6 +1,6 @@
 # Carrefour SA (CA.PA) — Research memo
 
-_Version 40 · Updated 2026-12-31T23:56:57.607917+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2027-01-01T02:43:26.272374+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.44
 Call63: underperform
-Rationale: Research still weakens the strong-buy screen: empty late-31 Dec news; October profit warning and EU import barriers unchanged; annual OCF/FCF support cheapness but TTM FCF stays unverified.
+Rationale: Research still weakens the strong-buy screen: empty 1 Jan news; October profit warning and EU import barriers unchanged; annual OCF/FCF support cheapness but TTM FCF stays unverified.
 RiskTags: competitive, cyclical, pension, leverage, governance, regulatory
 
 ## Weekly updates
@@ -206,5 +206,10 @@ Quarterly cash flow remains empty; TTM FCF unverified per the screen prompt.
 
 ### 2026-12-31T23:56:57.607917+00:00
 No material change: the 31 Dec 23:55 UTC news batch since the 22:28 verdict returned no Carrefour headlines.  
+Yahoo annuals re-fetched unchanged (OCF €3.95bn, FCF €2.43bn); October profit-warning and EU import-barrier corpus unchanged—the screen stays strong buy.  
+Quarterly cash flow remains empty; TTM FCF unverified per the screen prompt.
+
+### 2027-01-01T02:43:26.272374+00:00
+No material change: the 1 Jan 02:42 UTC news batch since the 31 Dec 23:56 verdict returned no Carrefour headlines.  
 Yahoo annuals re-fetched unchanged (OCF €3.95bn, FCF €2.43bn); October profit-warning and EU import-barrier corpus unchanged—the screen stays strong buy.  
 Quarterly cash flow remains empty; TTM FCF unverified per the screen prompt.
