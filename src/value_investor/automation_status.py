@@ -169,7 +169,8 @@ WORKFLOW_SCHEDULES = {
         "cadence": (
             "Daily 07:30 UTC full pytest on main (GitHub schedule + external cron). "
             "Catches latent test coupling to docs/data commits that skip push CI. "
-            "Failures draft ci-fix tasks via ci-fix-responder. docs/ops/ci-fix-automation.md."
+            "Failures draft ci-fix tasks via ci-fix-responder (pytest FAILED lines or "
+            "docs/ write guard paths). docs/ops/ci-fix-automation.md."
         ),
         "workflow": "ci-main-nightly.yml",
     },

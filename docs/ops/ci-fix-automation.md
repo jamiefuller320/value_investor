@@ -28,7 +28,9 @@ with `failure` on **main** for:
 
 It does **not** draft tasks for pull-request CI failures (avoids queue spam).
 
-1. Parses `gh run view --log-failed` for `FAILED tests/...` lines
+1. Parses `gh run view --log-failed` for `FAILED tests/...` lines, then — when none
+   match — for **pytest docs/ write guard** output (`docs/ write guard` header and
+   git-porcelain lines under `docs/`)
 2. Calls `ftse-engineering draft-ci-fix`
 3. Commits `docs/data/engineering_tasks.json` when a new task is created
 4. Dispatches `engineering-queue.yml`
@@ -40,7 +42,7 @@ It does **not** draft tasks for pull-request CI failures (avoids queue spam).
 | `area` | `ci` |
 | `source` | `ci_failure` |
 | `priority_score` | `95.0` (jumps ahead of routine ingest/scoring) |
-| `allowed_paths` | Failing test file(s), inferred `src/` modules, `tests/conftest.py`, `.github/workflows/ci.yml` when relevant |
+| `allowed_paths` | Failing test file(s), inferred `src/` modules, `tests/conftest.py`, `.github/workflows/ci.yml` when relevant. **Docs/ write guard:** touched `docs/` paths plus shard `Running:` test modules and ingest-backlog hints (`evidence.failure_kind=docs_write_guard`). |
 | `auto_merge` | `true` only when scope is narrow and touches no `blocked_paths` |
 
 Deduping: skips when an open task with the same title or another open `ci_failure`
@@ -90,7 +92,7 @@ ftse-engineering try-auto-merge --branch cursor/eng-20260802-01-1de3
 When **CI fails on a `cursor/*` pull request**, `ci-pr-autofix.yml` runs after the
 failed CI workflow:
 
-1. Classifies failure kinds from failed job logs (ruff, pytest, path guard, data JSON)
+1. Classifies failure kinds from failed job logs (ruff, pytest, **docs write guard**, path guard, data JSON)
 2. Attempts **scoped ruff** autofix when applicable
 3. On **`cursor/eng-*` engineering branches**, attempts **path-guard autofix**
    when `engineering-path-guard` fails:
@@ -117,10 +119,12 @@ failed CI workflow:
 9. **`pr_ci_test_heal`:** on `cursor/eng-*` with pytest-only failures confined to
    `tests/`, expands `allowed_paths` on the `pr_open` task on **main** and dispatches
    `engineering-agent.yml` for one narrow heal round (deduped per head SHA in task
-   evidence). **Skips** when every failing pytest node id also fails on the latest
+   evidence).    **Skips** when every failing pytest node id also fails on the latest
    **CI** or **CI Main Nightly** run on current `main` HEAD (`reason=fails_on_main`
-   in task evidence; `ci-fix-responder` owns the fix). Main-branch `ci-fix-responder`
-   uses the same log parser after nightly CI.
+   in task evidence; `ci-fix-responder` owns the fix). For **docs/ write guard only**
+   (no `FAILED tests/` lines), the same `fails_on_main` skip applies when main CI logs
+   show the same committed `docs/` paths. Main-branch `ci-fix-responder` uses the same
+   parsers after nightly CI.
 
 **Guardrails:**
 

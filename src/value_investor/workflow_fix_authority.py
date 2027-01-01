@@ -353,6 +353,7 @@ def build_t2_allowed_paths(
     lane_paths = _allowed_paths_for(workflow_file)
     for path in lane_paths:
         add(path)
+    narrowed_regression_ci = False
     if rca_class == RCA_REGRESSION_CI and "FAILED tests/" in (log_text or ""):
         from value_investor.ci_fix_tasks import (
             build_allowed_paths_for_failures,
@@ -362,7 +363,19 @@ def build_t2_allowed_paths(
         failures = parse_pytest_failures_from_log(log_text)
         for path in build_allowed_paths_for_failures(failures):
             add(path)
-    else:
+        narrowed_regression_ci = bool(failures)
+    elif rca_class == RCA_REGRESSION_CI:
+        from value_investor.ci_fix_tasks import (
+            build_allowed_paths_for_docs_write_guard,
+            parse_docs_write_guard_paths,
+        )
+
+        guard_paths = parse_docs_write_guard_paths(log_text)
+        if guard_paths:
+            for path in build_allowed_paths_for_docs_write_guard(guard_paths, log_text=log_text):
+                add(path)
+            narrowed_regression_ci = True
+    if not narrowed_regression_ci:
         for prefix in _T2_BROAD_ALLOWED_PREFIXES:
             add(prefix)
         import re
