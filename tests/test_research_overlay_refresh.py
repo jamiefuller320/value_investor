@@ -2252,6 +2252,74 @@ def test_gap_fill_ftse_committed_hydrate_materializes_bodies(
     assert (gap_filings / "bodies" / f"{row_id}.txt").read_text(encoding="utf-8") == payload
 
 
+def test_gap_fill_hydrate_materializes_warm_lib_bodies_omitted_from_gap_index(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """eng-20270101-01 / 2cf58483b046652e: warm shard bodies hydrate when index lags."""
+    from value_investor.research.overlay_refresh import _gap_fill_hydrate_library_cold_filing_bodies
+
+    monkeypatch.chdir(tmp_path)
+    ticker = "ASY.L"
+    row_id = "warm_shard_only_body"
+    lib_sources = (
+        tmp_path / "docs" / "data" / "library" / "markets" / "aim" / "screen" / "research" / ticker
+    ) / "sources"
+    lib_filings = lib_sources / "filings"
+    lib_bodies = lib_filings / "bodies"
+    lib_bodies.mkdir(parents=True)
+    body_text = (
+        "AIM issuer annual report narrative with statutory accounts and disclosures. "
+        "Revenue and operating profit under IFRS rules for memo cited-source replay. "
+    )
+    (lib_bodies / f"{row_id}.txt").write_text(body_text, encoding="utf-8")
+    write_json(
+        lib_filings / "filings_index.json",
+        {
+            "filings": [{"id": row_id, "has_body": True, "headline": "Annual report"}],
+            "summary": {
+                "total": 1,
+                "with_body": 1,
+                "period_coverage": {
+                    "annual": {"total": 1, "with_body": 1},
+                    "interim": {"total": 0, "with_body": 0},
+                },
+            },
+        },
+        compact=True,
+    )
+
+    gap_sources = tmp_path / "gap_asy" / "sources"
+    gap_filings = gap_sources / "filings"
+    gap_filings.mkdir(parents=True)
+    write_json(
+        gap_filings / "filings_index.json",
+        {
+            "filings": [],
+            "summary": {
+                "total": 0,
+                "with_body": 0,
+                "period_coverage": {
+                    "annual": {"total": 0, "with_body": 0},
+                    "interim": {"total": 0, "with_body": 0},
+                },
+            },
+        },
+        compact=True,
+    )
+
+    out = _gap_fill_hydrate_library_cold_filing_bodies(
+        sources_dir=gap_sources,
+        ticker=ticker,
+        company_name="Asia Strategic",
+        market="aim",
+    )
+    assert out.get("skipped") is False
+    assert out["materialized"] == 1
+    assert (gap_filings / "bodies" / f"{row_id}.txt").read_text(encoding="utf-8") == body_text
+    assert out["with_body_after"] >= out["with_body_before"]
+
+
 def test_gap_fill_universe_archive_hydrate_materializes_bodies_from_cold_pack(
     tmp_path: Path,
 ) -> None:
