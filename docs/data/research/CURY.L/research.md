@@ -1,6 +1,6 @@
 # Currys plc (CURY.L) — Research memo
 
-_Version 56 · Updated 2027-01-01T18:38:11.619501+00:00 · Mode: structured_verdict_update_
+_Version 57 · Updated 2027-01-01T22:23:08.835136+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.77
 Call63: outperform
-Rationale: 17 Dec H1 profit and £152m net cash still confirm the strong-buy screen; evening 1 Jan filings refresh, no RNS since 18 Dec and empty news keep cyclical and lease risks capping overlay at accumulate.
+Rationale: 17 Dec H1 profit and £152m net cash confirm the strong buy; 1 Jan filings refresh and empty news since 18 Dec leave cyclical and lease risks capping overlay at accumulate.
 RiskTags: cyclical, competitive, pension, leverage, key_person, liquidity, litigation, other
 
 ## Weekly updates
@@ -288,4 +288,9 @@ No material change to filing-backed fundamentals since the 17 Dec unaudited H1 R
 ### 2027-01-01T18:38:11.619501+00:00
 Strong buy screen holds (~24 weeks; trend stable); filings index refreshed 1 Jan evening with no RNS since the 18 Dec Holding(s) in Company notice.  
 News batch since the morning refresh is empty.  
+No material change to filing-backed fundamentals since the 17 Dec unaudited H1 RNS; peak trading update is due 21 Jan.
+
+### 2027-01-01T22:23:08.835136+00:00
+Strong buy screen holds (~24 weeks; trend stable); filings index refreshed 1 Jan evening with no RNS since the 18 Dec Holding(s) in Company notice.  
+News batch since the 18:38 UTC refresh is empty.  
 No material change to filing-backed fundamentals since the 17 Dec unaudited H1 RNS; peak trading update is due 21 Jan.

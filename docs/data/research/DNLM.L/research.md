@@ -1,6 +1,6 @@
 # Dunelm Group plc (DNLM.L) — Research memo
 
-_Version 21 · Updated 2027-01-01T18:39:10.490112+00:00 · Mode: structured_verdict_update_
+_Version 22 · Updated 2027-01-01T22:24:16.209580+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: inline
-Rationale: Research stays neutral on the buy case: empty news and a 1 Jan filings refresh add no trading RNS; FY27 flat adjusted PBT and expected H1 profit pressure are unchanged.
+Rationale: Research stays neutral on the buy case: empty news since the last refresh and a 1 Jan filings re-fetch add no trading RNS; FY27 flat adjusted PBT and H1 pressure are unchanged.
 RiskTags: cyclical, competitive, key_person, leverage, governance
 
 ## Weekly updates
@@ -110,5 +110,10 @@ FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −
 
 ### 2027-01-01T18:39:10.490112+00:00
 Since the 02:47 refresh the news batch is empty; filings re-fetched 1 Jan (~18:38 UTC) add no trading or results RNS beyond 1 Dec voting rights and 4 Dec PDMR notices already in the memo.  
+No material change to company guidance in the supplied sources.  
+FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −0.8% are unchanged.
+
+### 2027-01-01T22:24:16.209580+00:00
+Since the 18:39 refresh the news batch is empty; filings re-fetched 1 Jan (~22:23 UTC) add no trading or results RNS beyond 1 Dec voting rights and 4 Dec PDMR notices already in the memo.  
 No material change to company guidance in the supplied sources.  
 FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −0.8% are unchanged.

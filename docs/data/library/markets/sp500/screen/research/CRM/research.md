@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 105 · Updated 2027-01-01T18:36:40.609895+00:00 · Mode: structured_verdict_update_
+_Version 106 · Updated 2027-01-01T22:21:45.485383+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Filing-backed FCF and screen cheapness support Strong Buy, but softer cRPO/Q4 outlook, debt load and sustained post-earnings weakness only partly confirm the signal.
+Rationale: FY26 FCF (~$14.4bn) and screen cheapness favour Strong Buy, but unchanged soft cRPO/Q4 outlook, leverage and post-earnings drift weaken full confirmation of the signal.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -518,5 +518,10 @@ Post-earnings soft cRPO/Q4 guidance and leverage/competitive AI themes are uncha
 
 ### 2027-01-01T18:36:40.609895+00:00
 1 Jan Yahoo adds post-earnings drift (~16.6% since the 2 Dec report), ~42% off the September high and sales-outpacing-the-share-price framing—not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+Post-earnings soft cRPO/Q4 guidance and leverage/competitive AI themes are unchanged.
+
+### 2027-01-01T22:21:45.485383+00:00
+Since the 18:36 UTC refresh, the batch adds only a sector-wide Yahoo Dow-index piece (Verizon/Exxon); no CRM-specific headlines.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 Post-earnings soft cRPO/Q4 guidance and leverage/competitive AI themes are unchanged.

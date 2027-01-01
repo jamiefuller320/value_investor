@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 89 · Updated 2027-01-01T18:38:30.227787+00:00 · Mode: structured_verdict_update_
+_Version 90 · Updated 2027-01-01T22:23:22.251616+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: outperform
-Rationale: Screen cheapness and Q3 cash flow still favour accumulate, but undisclosed split terms and MA/PBM regulatory overhang only partly confirm the strong-buy signal.
+Rationale: Screen cheapness and nine-month cash flow partly support strong buy; undisclosed split terms and MA/PBM regulatory overhang still limit how fully research confirms the screen.
 RiskTags: regulatory, competitive, leverage, litigation, cyclical, customer_concentration, pension, governance
 
 ## Weekly updates
@@ -444,3 +444,8 @@ No material change to the accumulate overlay versus the 00:01 refresh.
 Since the 02:46 UTC refresh, yfinance adds stock-recovery commentary citing a ~$80 close and shares roughly 28% below the July peak (news only, not filings).  
 A Fast Company New Year’s Day store-hours item is operational noise.  
 No new SEC body extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed—no material change to the accumulate overlay.
+
+### 2027-01-01T22:23:22.251616+00:00
+Since the 1 Jan 18:38 UTC refresh the supplied news batch is empty; no new CVS headlines in the pack.  
+No new SEC body extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.  
+No material change.

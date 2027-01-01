@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 97 · Updated 2027-01-01T18:36:12.303966+00:00 · Mode: structured_verdict_update_
+_Version 98 · Updated 2027-01-01T22:21:08.782278+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -486,3 +486,8 @@ Refreshed financials still show Q3 diluted EPS of $8.25 and TTM free cash flow o
 The 1 Jan 18:35 UTC news batch adds three mis-tagged Yahoo options-quote pages since the 02:45 UTC refresh; no Cummins-specific headlines.  
 Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; the screen remains a buy.  
 No new verified SEC disclosure; Raymond James, Barclays and Morgan Stanley Equal Weight themes and filing risk tags are unchanged.
+
+### 2027-01-01T22:21:08.782278+00:00
+No material change since the 1 Jan 18:36 UTC refresh.  
+The 1 Jan 22:20 UTC news batch is empty; refreshed financials still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn.  
+Raymond James, Barclays and Morgan Stanley Equal Weight themes and filing risk tags are unchanged; no new verified SEC disclosure.

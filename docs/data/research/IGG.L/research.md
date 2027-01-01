@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 64 · Updated 2027-01-01T18:47:14.693928+00:00 · Mode: structured_verdict_update_
+_Version 65 · Updated 2027-01-01T22:31:20.954436+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Empty post–02:53 news and no RNS after 14 Dec; buy screen and £486m FCF modestly support value at neutral timing; EPS-basis and Jersey/Underdog regulatory watches persist.
+Rationale: No disclosures after 14 Dec and empty post–18:47 news; persistent buy screen and £486m FCF modestly confirm value; Jersey, Underdog and EPS-basis watches unchanged.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -321,3 +321,8 @@ Buy screen still buy (23 weeks, neutral timing; filing-backed FCF £486m); EPS-b
 No new trading statements, accounts, or RNS since the 02:53 refresh; the 1 Jan filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
 Post–02:53 news batch (`news_batch_20270101_184630.json`) is empty.  
 Buy screen still buy (23 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches unchanged.
+
+### 2027-01-01T22:31:20.954436+00:00
+No new trading statements, accounts, or RNS since the 18:47 refresh; the 1 Jan filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+Post–18:47 news batch (`news_batch_20270101_223021.json`) is empty.  
+Buy screen still buy (23 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey/Underdog regulatory watches unchanged.
