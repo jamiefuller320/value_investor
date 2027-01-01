@@ -2178,3 +2178,34 @@ def test_committed_publish_dirs_committed_when_output_under_docs(tmp_path: Path,
     )
     assert data == Path("docs/data")
     assert dest == Path("docs")
+
+
+def test_resolve_ingest_backlog_path_scratch_when_output_not_under_docs(tmp_path: Path):
+    from value_investor.ingest_backlog import DEFAULT_BACKLOG_PATH
+    from value_investor.research.ingest_improvement import _resolve_ingest_backlog_path
+
+    resolved = _resolve_ingest_backlog_path(
+        tmp_path / "output",
+        DEFAULT_BACKLOG_PATH,
+    )
+    assert resolved == tmp_path / "committed_docs" / "data" / "ingest_backlog.json"
+
+
+def test_resolve_ingest_backlog_path_honours_explicit_override(tmp_path: Path):
+    from value_investor.ingest_backlog import DEFAULT_BACKLOG_PATH
+    from value_investor.research.ingest_improvement import _resolve_ingest_backlog_path
+
+    custom = tmp_path / "custom_backlog.json"
+    assert _resolve_ingest_backlog_path(tmp_path / "output", custom) == custom
+    assert _resolve_ingest_backlog_path(tmp_path / "output", DEFAULT_BACKLOG_PATH) != custom
+
+
+def test_resolve_ingest_backlog_path_committed_when_output_under_docs(tmp_path: Path, monkeypatch):
+    from value_investor.ingest_backlog import DEFAULT_BACKLOG_PATH
+    from value_investor.research.ingest_improvement import _resolve_ingest_backlog_path
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "docs" / "data").mkdir(parents=True)
+
+    resolved = _resolve_ingest_backlog_path(Path("docs/data"), DEFAULT_BACKLOG_PATH)
+    assert resolved == DEFAULT_BACKLOG_PATH
