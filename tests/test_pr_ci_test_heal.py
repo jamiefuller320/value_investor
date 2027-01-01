@@ -11,6 +11,7 @@ from value_investor.ci_pr_autofix import (
     should_dispatch_project_traffic_after_no_autofix,
 )
 from value_investor.pr_ci_test_heal import (
+    docs_write_guard_paths_all_on_main,
     eligible_pr_ci_test_heal,
     pytest_failures_all_on_main,
     pytest_failures_also_fail_on_main,
@@ -142,6 +143,47 @@ def test_plan_skips_heal_when_failures_on_main(tmp_path: Path, monkeypatch):
         tasks_path=tasks_path,
     )
     assert plan["eligible"] is False
+    assert plan["reason"] == "fails_on_main"
+    assert plan["dispatch_engineering_agent"] is False
+
+
+def test_docs_write_guard_paths_all_on_main():
+    paths = ["docs/data/ingest_backlog.json"]
+    assert docs_write_guard_paths_all_on_main(paths, {"docs/data/ingest_backlog.json"})
+    assert not docs_write_guard_paths_all_on_main(paths, {"docs/data/latest.json"})
+
+
+def test_plan_skips_heal_when_docs_write_guard_on_main(tmp_path: Path, monkeypatch):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    write_json(
+        tasks_path,
+        {
+            "tasks": [
+                {
+                    "id": "eng-20261231-02",
+                    "status": "pr_open",
+                    "branch_name": "cursor/eng-20261231-02-1de3",
+                    "allowed_paths": ["src/x.py"],
+                }
+            ]
+        },
+        compact=False,
+    )
+    diag = PrCiDiagnosis(
+        kinds=["docs_write_guard"],
+        branch="cursor/eng-20261231-02-1de3",
+        docs_write_guard_paths=["docs/data/ingest_backlog.json"],
+    )
+    monkeypatch.setattr(
+        "value_investor.pr_ci_test_heal.docs_write_guard_also_fail_on_main",
+        lambda *a, **k: (True, "fails_on_main"),
+    )
+    plan = plan_pr_ci_test_heal_dispatch(
+        branch=diag.branch,
+        diagnosis=diag,
+        head_sha="abc",
+        tasks_path=tasks_path,
+    )
     assert plan["reason"] == "fails_on_main"
     assert plan["dispatch_engineering_agent"] is False
 

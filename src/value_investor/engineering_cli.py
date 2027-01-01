@@ -1014,6 +1014,35 @@ def _cmd_draft_ci_fix(args: argparse.Namespace) -> int:
         return 2
 
     failures = parse_pytest_failures_from_log(log_text)
+    if not failures:
+        from value_investor.ci_fix_tasks import (
+            draft_ci_fix_docs_write_guard_task,
+            parse_docs_write_guard_paths,
+        )
+
+        doc_paths = parse_docs_write_guard_paths(log_text)
+        if doc_paths:
+            drafted = draft_ci_fix_docs_write_guard_task(
+                doc_paths,
+                log_text=log_text,
+                run_id=args.run_id,
+                run_url=args.run_url,
+                tasks_path=_resolve_tasks_path(args.tasks_path),
+            )
+            if args.json:
+                _print_json(
+                    {
+                        "drafted": drafted,
+                        "doc_paths": doc_paths,
+                        "reason": "docs_write_guard",
+                    }
+                )
+            elif drafted:
+                print(f"Drafted CI fix task(s) for docs write guard: {', '.join(drafted)}")
+            else:
+                print("No new CI fix task drafted for docs write guard (duplicate or empty)")
+            return 0 if drafted or not args.require_draft else 1
+
     if not failures and getattr(args, "workflow_file", None):
         from value_investor.workflow_failure_tasks import draft_workflow_failure_task
 

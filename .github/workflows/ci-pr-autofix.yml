@@ -255,6 +255,7 @@ jobs:
               engineering_task_id=diagnosis.get("engineering_task_id"),
               path_guard_violations=list(diagnosis.get("path_guard_violations") or []),
               pytest_failures=list(diagnosis.get("pytest_failures") or []),
+              docs_write_guard_paths=list(diagnosis.get("docs_write_guard_paths") or []),
               hints=list(diagnosis.get("hints") or []),
           )
           log_text = ""
@@ -328,6 +329,7 @@ jobs:
               engineering_task_id=diagnosis.get("engineering_task_id"),
               path_guard_violations=list(diagnosis.get("path_guard_violations") or []),
               pytest_failures=list(diagnosis.get("pytest_failures") or []),
+              docs_write_guard_paths=list(diagnosis.get("docs_write_guard_paths") or []),
               hints=list(diagnosis.get("hints") or []),
           )
           followup = None
@@ -397,6 +399,7 @@ jobs:
               engineering_task_id=diagnosis.get("engineering_task_id"),
               path_guard_violations=list(diagnosis.get("path_guard_violations") or []),
               pytest_failures=list(diagnosis.get("pytest_failures") or []),
+              docs_write_guard_paths=list(diagnosis.get("docs_write_guard_paths") or []),
               hints=list(diagnosis.get("hints") or []),
           )
           followup = None
@@ -461,6 +464,7 @@ jobs:
               engineering_task_id=diagnosis.get("engineering_task_id"),
               path_guard_violations=list(diagnosis.get("path_guard_violations") or []),
               pytest_failures=list(diagnosis.get("pytest_failures") or []),
+              docs_write_guard_paths=list(diagnosis.get("docs_write_guard_paths") or []),
               hints=list(diagnosis.get("hints") or []),
           )
           task_id = os.environ["TASK_ID"]

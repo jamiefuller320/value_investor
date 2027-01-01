@@ -45,6 +45,13 @@ Engineering path guard failed for eng-20260812-03:
   - outside allowed_paths: tests/test_trial_engineering_chain.py
 """
 
+DOCS_WRITE_GUARD_LOG = """
+============================== docs/ write guard ===============================
+Tests wrote to committed docs/ paths (run them from tmp_path, e.g. the isolated_cwd fixture, or pass explicit paths):
+   D docs/data/ingest_backlog.json
+=============================== warnings summary ===============================
+"""
+
 
 def test_classify_ci_log_failures_ruff():
     kinds = classify_ci_log_failures(RUFF_FORMAT_LOG)
@@ -60,6 +67,18 @@ def test_classify_ci_log_failures_pytest():
 def test_classify_ci_log_failures_path_guard():
     kinds = classify_ci_log_failures(PATH_GUARD_LOG)
     assert "path_guard" in kinds
+
+
+def test_classify_ci_log_failures_docs_write_guard_without_false_pytest():
+    kinds = classify_ci_log_failures(DOCS_WRITE_GUARD_LOG)
+    assert "docs_write_guard" in kinds
+    assert "pytest" not in kinds
+
+
+def test_diagnose_pr_ci_failure_includes_docs_write_guard_paths():
+    diag = diagnose_pr_ci_failure(branch="cursor/foo-1de3", log_text=DOCS_WRITE_GUARD_LOG)
+    assert "docs_write_guard" in diag.kinds
+    assert diag.docs_write_guard_paths == ["docs/data/ingest_backlog.json"]
 
 
 def test_parse_path_guard_violations():

@@ -9,6 +9,7 @@ from typing import Any
 
 from value_investor.ci_fix_tasks import (
     build_allowed_paths_for_failures,
+    parse_docs_write_guard_paths,
     parse_pytest_failures_from_log,
     pytest_node_id,
 )
@@ -25,11 +26,31 @@ HEAL_INELIGIBLE_REASONS = frozenset(
         "fails_on_main",
         "not_engineering_branch",
         "not_pytest_only",
+        "not_docs_write_guard_only",
         "failures_outside_tests",
         "no_pr_open_task",
         "missing_task_id",
     }
 )
+
+
+def resolve_pr_open_task_id(
+    *,
+    branch: str,
+    tasks_path: Path = COMMITTED_TASKS_PATH,
+) -> str | None:
+    """Task id for a pr_open engineering branch, if any."""
+    branch = str(branch or "").strip()
+    if not ENG_BRANCH_RE.match(branch):
+        return None
+    for row in load_engineering_tasks(tasks_path).get("tasks") or []:
+        if str(row.get("branch_name") or "").strip() != branch:
+            continue
+        if str(row.get("status") or "") != IN_FLIGHT_STATUS:
+            continue
+        task_id = str(row.get("id") or "")
+        return task_id or None
+    return None
 
 
 def pytest_failures_test_only(pytest_failures: list[dict[str, str]]) -> bool:
@@ -149,6 +170,110 @@ def pytest_failures_all_on_main(
     nodes = {pytest_node_id(row) for row in pytest_failures}
     nodes.discard("")
     return bool(nodes) and nodes <= main_node_ids
+
+
+def docs_write_guard_paths_all_on_main(
+    pr_paths: list[str],
+    main_paths: set[str],
+) -> bool:
+    """True when every PR guard path is also seen on latest main CI."""
+    if not pr_paths or not main_paths:
+        return False
+    normalized = {str(path).strip().removeprefix("./") for path in pr_paths if str(path).strip()}
+    return bool(normalized) and normalized <= main_paths
+
+
+def fetch_main_head_docs_write_guard_paths(
+    *,
+    repo: str,
+    token: str,
+    api_get: Any | None = None,
+    job_log_text: Any | None = None,
+    budget_limit: int = 8,
+) -> set[str] | None:
+    """Committed docs/ paths from write guard on latest main CI, or empty when green."""
+    from value_investor.ops_monitor import github_actions_job_log_text, github_api_get
+    from value_investor.workflow_run_health import (
+        _ApiBudget,
+        fetch_run_jobs_and_log,
+        fetch_workflow_run_list,
+    )
+
+    api_get = api_get or github_api_get
+    job_log_text = job_log_text or github_actions_job_log_text
+    budget = _ApiBudget(limit=budget_limit)
+    owner, name = repo.split("/", 1)
+    try:
+        ref = api_get(f"/repos/{owner}/{name}/git/ref/heads/main", token=token)
+        main_sha = str((ref or {}).get("object", {}).get("sha") or "").strip()
+    except (OSError, ValueError, RuntimeError):
+        return None
+    if not main_sha:
+        return None
+
+    candidates: list[dict[str, Any]] = []
+    for workflow_file in _MAIN_CI_WORKFLOWS:
+        try:
+            runs = fetch_workflow_run_list(
+                workflow_file,
+                repo=repo,
+                token=token,
+                budget=budget,
+                api_get=api_get,
+                per_page=5,
+            )
+        except RuntimeError:
+            continue
+        for row in runs:
+            if str(row.get("head_sha") or "") != main_sha:
+                continue
+            if str(row.get("status") or "").lower() != "completed":
+                continue
+            candidates.append(row)
+    if not candidates:
+        return None
+
+    latest = max(candidates, key=lambda row: str(row.get("created_at") or ""))
+    conclusion = str(latest.get("conclusion") or "").lower()
+    if conclusion == "success":
+        return set()
+    if conclusion not in {"failure", "cancelled", "timed_out"}:
+        return None
+
+    run_id = latest.get("id")
+    if run_id is None:
+        return None
+    try:
+        _, log_text = fetch_run_jobs_and_log(
+            int(run_id),
+            repo=repo,
+            token=token,
+            budget=budget,
+            api_get=api_get,
+            job_log_text=job_log_text,
+        )
+    except (OSError, ValueError, RuntimeError):
+        return None
+    return set(parse_docs_write_guard_paths(log_text))
+
+
+def docs_write_guard_also_fail_on_main(
+    guard_paths: list[str],
+    *,
+    repo: str | None = None,
+    token: str | None = None,
+    main_paths: set[str] | None = None,
+) -> tuple[bool, str]:
+    """Return (skip_heal, detail) when PR guard paths match a main CI write-guard break."""
+    if main_paths is None:
+        if not repo or not token:
+            return False, "main_lookup_unavailable"
+        main_paths = fetch_main_head_docs_write_guard_paths(repo=repo, token=token)
+    if main_paths is None:
+        return False, "main_lookup_failed"
+    if docs_write_guard_paths_all_on_main(guard_paths, main_paths):
+        return True, "fails_on_main"
+    return False, "pr_specific_docs_write_guard"
 
 
 def fetch_main_head_pytest_node_ids(

@@ -9,7 +9,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from value_investor.ci_fix_tasks import parse_pytest_failures_from_log
+from value_investor.ci_fix_tasks import (
+    DOCS_WRITE_GUARD_MARKER,
+    parse_docs_write_guard_paths,
+    parse_pytest_failures_from_log,
+)
 from value_investor.engineering_queue import is_engineering_branch, task_id_from_branch
 from value_investor.engineering_tasks import (
     COMMITTED_TASKS_PATH,
@@ -107,6 +111,7 @@ class PrCiDiagnosis:
     engineering_task_id: str | None = None
     path_guard_violations: list[str] = field(default_factory=list)
     pytest_failures: list[dict[str, str]] = field(default_factory=list)
+    docs_write_guard_paths: list[str] = field(default_factory=list)
     hints: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -116,6 +121,7 @@ class PrCiDiagnosis:
             "engineering_task_id": self.engineering_task_id,
             "path_guard_violations": list(self.path_guard_violations),
             "pytest_failures": list(self.pytest_failures),
+            "docs_write_guard_paths": list(self.docs_write_guard_paths),
             "hints": list(self.hints),
         }
 
@@ -128,7 +134,9 @@ def classify_ci_log_failures(log_text: str) -> list[str]:
         kinds.append("ruff_format")
     if any(marker in text for marker in RUFF_CHECK_MARKERS):
         kinds.append("ruff_check")
-    if "FAILED tests/" in text or "short test summary info" in text:
+    if DOCS_WRITE_GUARD_MARKER in text or parse_docs_write_guard_paths(text):
+        kinds.append("docs_write_guard")
+    if "FAILED tests/" in text or parse_pytest_failures_from_log(text):
         kinds.append("pytest")
     if "check_committed_data_json" in text:
         kinds.append("data_json")
@@ -177,6 +185,9 @@ def diagnose_pr_ci_failure(
     task_id = task_id_from_branch(branch) if is_engineering_branch(branch) else None
     path_violations = parse_path_guard_violations(log_text) if "path_guard" in kinds else []
     pytest_failures = parse_pytest_failures_from_log(log_text) if "pytest" in kinds else []
+    docs_guard_paths = (
+        parse_docs_write_guard_paths(log_text) if "docs_write_guard" in kinds else []
+    )
     hints: list[str] = []
     if "path_guard" in kinds and task_id:
         hints.append(
@@ -197,6 +208,12 @@ def diagnose_pr_ci_failure(
         )
     if "data_json" in kinds:
         hints.append("Committed data JSON check failed — regenerate or repair docs/data JSON.")
+    if "docs_write_guard" in kinds:
+        hints.append(
+            "Docs/ write guard: run tests against tmp_path (e.g. isolated_cwd / explicit "
+            "backlog_path). When main CI is red for the same paths, ci-fix-responder drafts "
+            "a main CI task — PR heal is skipped (fails_on_main)."
+        )
     if not kinds:
         hints.append("Could not classify CI failure from logs — inspect the failed job manually.")
     return PrCiDiagnosis(
@@ -205,6 +222,7 @@ def diagnose_pr_ci_failure(
         engineering_task_id=task_id,
         path_guard_violations=path_violations,
         pytest_failures=pytest_failures,
+        docs_write_guard_paths=docs_guard_paths,
         hints=hints,
     )
 
@@ -260,6 +278,16 @@ def assess_no_autofix_followup(
             implementable=False,
             action="none",
             detail="Repair or regenerate the JSON on the branch; a re-run will not help.",
+        )
+    if "docs_write_guard" in kinds and "pytest" not in kinds:
+        listed = ", ".join(f"`{path}`" for path in list(diagnosis.docs_write_guard_paths)[:4])
+        return NoAutofixFollowup(
+            why="Docs/ write guard failures are not auto-patched on PRs.",
+            implementable=False,
+            action="none",
+            detail=(
+                f"Isolate test fixtures (tmp_path / explicit paths). Touched: {listed or 'see log'}."
+            ),
         )
     autofixable = {"ruff_format", "ruff_check", "path_guard"}
     if any(kind in autofixable for kind in kinds) and "pytest" not in kinds:
@@ -352,6 +380,11 @@ def format_pr_ci_comment(
         lines.append("**Path guard violations**")
         for violation in diagnosis.path_guard_violations:
             lines.append(f"- `{violation}`")
+        lines.append("")
+    if diagnosis.docs_write_guard_paths:
+        lines.append("**Docs write guard (committed docs/)**")
+        for path in diagnosis.docs_write_guard_paths[:8]:
+            lines.append(f"- `{path}`")
         lines.append("")
     if diagnosis.pytest_failures:
         lines.append("**Pytest failures**")
@@ -758,6 +791,8 @@ def attempt_pr_ci_autofix(
             reason = "path guard failure — use engineering path expand autofix"
         elif "data_json" in kinds:
             reason = "committed data JSON check failed — not autofixable"
+        elif "docs_write_guard" in kinds:
+            reason = "docs/ write guard failure — not autofixable on PRs"
         elif not kinds:
             reason = "could not classify CI failure from log"
         return AutofixResult(fixed=False, kinds=kinds, reason=reason, logs=logs)
@@ -908,7 +943,8 @@ def should_dispatch_project_traffic_after_no_autofix(
     """After pytest no-fix, nudge project-traffic to classify stuck PRs without waiting for cron."""
     if followup and followup.action == "rerun_failed_ci":
         return False
-    return "pytest" in list(diagnosis.kinds)
+    kinds = list(diagnosis.kinds)
+    return "pytest" in kinds or ("docs_write_guard" in kinds and "pytest" not in kinds)
 
 
 def plan_pr_ci_test_heal_dispatch(
@@ -936,6 +972,39 @@ def plan_pr_ci_test_heal_dispatch(
         "task_id": task_id,
         "dispatch_engineering_agent": False,
     }
+
+    guard_paths = list(diagnosis.docs_write_guard_paths or [])
+    if "docs_write_guard" in diagnosis.kinds and not diagnosis.pytest_failures and guard_paths:
+        from value_investor.ops_monitor import _github_repo, _github_token
+        from value_investor.pr_ci_test_heal import (
+            docs_write_guard_also_fail_on_main,
+            record_pr_ci_test_heal_skip,
+            resolve_pr_open_task_id,
+        )
+
+        repo = _github_repo()
+        token = _github_token()
+        task_id_guard = resolve_pr_open_task_id(branch=branch, tasks_path=tasks_path)
+        if task_id_guard:
+            skip_heal, main_reason = docs_write_guard_also_fail_on_main(
+                guard_paths,
+                repo=repo,
+                token=token,
+            )
+            if skip_heal:
+                record_pr_ci_test_heal_skip(
+                    task_id=task_id_guard,
+                    reason=main_reason,
+                    head_sha=head_sha,
+                    tasks_path=tasks_path,
+                    apply=True,
+                    detail="docs_write_guard matches main CI",
+                )
+                plan["reason"] = main_reason
+                plan["eligible"] = False
+                plan["task_id"] = task_id_guard
+                return plan
+
     if not eligible or not task_id:
         return plan
     from value_investor.ops_monitor import _github_repo, _github_token
