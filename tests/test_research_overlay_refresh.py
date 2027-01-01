@@ -2888,6 +2888,28 @@ def _gap_fill_key_bodies_ready_index(tmp_path: Path) -> Path:
     return filings
 
 
+def test_gap_fill_skip_ir_allowlist_when_hydrate_and_key_bodies_ready_eng_20270101_08(
+    tmp_path: Path,
+) -> None:
+    """eng-20270101-08 / 04d8be864de3299d: hydrate packs must not re-fetch mandatory IR bodies."""
+    from value_investor.research.overlay_refresh import _gap_fill_should_refetch_ir_allowlist_bodies
+
+    filings_dir = _gap_fill_key_bodies_ready_index(tmp_path)
+    hydrate_payload = {
+        "ch_refetch": {},
+        "body_refetch": {
+            "fetched": 4,
+            "note": "library_cold_and_universe_archive_body_hydrate",
+        },
+        "ir_refetch": {"fetched": 0, "allowlist_count": 3},
+    }
+    assert not _gap_fill_should_refetch_ir_allowlist_bodies(
+        hydrate_payload,
+        filings_dir=filings_dir,
+        allowlist_count=3,
+    )
+
+
 def test_gap_fill_skip_regional_ladder_when_key_bodies_ready_eng_20261231_20(
     tmp_path: Path,
 ) -> None:

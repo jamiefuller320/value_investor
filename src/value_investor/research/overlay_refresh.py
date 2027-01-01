@@ -793,15 +793,27 @@ def _gap_fill_should_refetch_ir_allowlist_bodies(
     built before Richemont IR builtins landed left ``ir_refetch`` empty and ``total`` 0; retry
     until flip-lag key bodies (annual + interim when indexed) are present, not only when fetch
     counts match a stale ``body_refetch`` note.
+    Finding family ``04d8be864de3299d`` (Data pillar runner hours per complete name): cold/archive
+    hydrate notes must not schedule mandatory IR body fetches when flip-lag key bodies are already
+    on the gap-fill ``filings_index`` (regional ladder hooks already skip; IR ran second).
     """
     if allowlist_count <= 0:
         return False
-    if _gap_fill_retry_ir_allowlist_body_refresh(payload):
-        return True
     summary = _gap_fill_filings_index_summary(filings_dir)
     total = int(summary.get("total") or 0)
     period_coverage = dict(summary.get("period_coverage") or {})
-    return not _gap_fill_key_bodies_ready(period_coverage, total)
+    key_ready = _gap_fill_key_bodies_ready(period_coverage, total)
+    body = dict(payload.get("body_refetch") or {})
+    note = str(body.get("note") or "")
+    if key_ready and note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH:
+        if note != "refetch_ir_allowlist_filing_bodies":
+            return False
+        ir_fetched, _ = _gap_fill_ir_allowlist_refetch_counts(payload)
+        if ir_fetched >= allowlist_count:
+            return False
+    if _gap_fill_retry_ir_allowlist_body_refresh(payload):
+        return True
+    return not key_ready
 
 
 def _gap_fill_retry_ir_allowlist_body_refresh(payload: dict[str, Any]) -> bool:
