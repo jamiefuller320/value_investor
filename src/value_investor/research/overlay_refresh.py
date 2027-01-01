@@ -80,7 +80,41 @@ _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH = frozenset(
 )
 
 
-def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
+def _gap_fill_filings_dir_key_bodies_ready(filings_dir: Path) -> bool:
+    """True when the isolated gap-fill ``filings_index`` already satisfies flip-lag key bodies."""
+    summary = _gap_fill_filings_index_summary(filings_dir)
+    total = int(summary.get("total") or 0)
+    period_coverage = dict(summary.get("period_coverage") or {})
+    return _gap_fill_key_bodies_ready(period_coverage, total)
+
+
+def _gap_fill_should_run_regional_body_ladder(
+    payload: dict[str, Any],
+    *,
+    filings_dir: Path | None,
+    would_retry: bool,
+) -> bool:
+    """False when ``prepare`` already satisfied key bodies so gap-closure can skip heavy ladders.
+
+    Finding family ``04d8be864de3299d`` (Data pillar runner hours per complete name): library
+    sprint gap-closure must not re-run regional exchange/primary refetch when hydrate or thin
+    missing-body passes already left annual (and interim when indexed) bodies on disk.
+    """
+    if not would_retry:
+        return False
+    body = dict(payload.get("body_refetch") or {})
+    if int(body.get("fetched") or 0) <= 0:
+        return True
+    if filings_dir is not None and _gap_fill_filings_dir_key_bodies_ready(filings_dir):
+        return False
+    return True
+
+
+def _gap_fill_retry_uk_primary_body_refresh(
+    payload: dict[str, Any],
+    *,
+    filings_dir: Path | None = None,
+) -> bool:
     """True when gap-closure should deepen UK bodies after a thin ``prepare`` pass.
 
     ``prepare_gap_fill_source_pack`` runs UK primary then IR allowlist; a partial IR
@@ -95,6 +129,8 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     notes must not block the UK primary ladder on Sunday ingest-improvement gap-closure.
     Finding family ``7440e074b2d9fd6d`` (cron-job.org quota): same when daily API quota
     blocks ingest-loop crons and Sunday gap-closure must deepen bodies from hydrate alone.
+    Finding family ``04d8be864de3299d`` (Data pillar runner hours per complete name): skip the
+    UK primary ladder when hydrate already left key bodies on the gap-fill pack.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -104,10 +140,16 @@ def _gap_fill_retry_uk_primary_body_refresh(payload: dict[str, Any]) -> bool:
     if "refetch_uk_primary_filing_bodies" in str(uk.get("note") or ""):
         return False
     if "ch_refetch" not in payload:
-        return True
-    if int(body.get("fetched") or 0) <= 0:
-        return True
-    return note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH
+        would_retry = True
+    elif int(body.get("fetched") or 0) <= 0:
+        would_retry = True
+    else:
+        would_retry = note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH
+    return _gap_fill_should_run_regional_body_ladder(
+        payload,
+        filings_dir=filings_dir,
+        would_retry=would_retry,
+    )
 
 
 _DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
@@ -558,13 +600,19 @@ def _gap_fill_hydrate_universe_archive_filing_bodies(
     }
 
 
-def _gap_fill_retry_us_exchange_body_refresh(payload: dict[str, Any]) -> bool:
+def _gap_fill_retry_us_exchange_body_refresh(
+    payload: dict[str, Any],
+    *,
+    filings_dir: Path | None = None,
+) -> bool:
     """True when gap-closure should run the US EDGAR ladder after ``prepare``.
 
     US packs always include an empty ``ch_refetch`` stub. That must not be treated like a
     successful UK Companies House pass: a partial ``refetch_missing_filing_bodies`` fetch
     still needs ``exchange_filings_full``. Finding family ``a53db6458ccfa100`` (memo model
     comparison workflow failure).
+    Finding family ``04d8be864de3299d`` (Data pillar runner hours per complete name): skip
+    EDGAR ``exchange_filings_full`` when key bodies are already on the gap-fill pack.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -572,8 +620,14 @@ def _gap_fill_retry_us_exchange_body_refresh(payload: dict[str, Any]) -> bool:
         return False
     ch_fetched = int((payload.get("ch_refetch") or {}).get("fetched") or 0)
     if ch_fetched > 0:
-        return int(body.get("fetched") or 0) <= 0
-    return True
+        would_retry = int(body.get("fetched") or 0) <= 0
+    else:
+        would_retry = True
+    return _gap_fill_should_run_regional_body_ladder(
+        payload,
+        filings_dir=filings_dir,
+        would_retry=would_retry,
+    )
 
 
 def _gap_fill_retry_euro_primary_body_refresh(
@@ -581,6 +635,7 @@ def _gap_fill_retry_euro_primary_body_refresh(
     *,
     market: str | None = None,
     ticker: str = "",
+    filings_dir: Path | None = None,
 ) -> bool:
     """True when gap-closure should run ``refetch_euro_filings_primary_bodies`` after ``prepare``.
 
@@ -595,6 +650,8 @@ def _gap_fill_retry_euro_primary_body_refresh(
     Finding family ``9a35e3633b34cb6f`` (Catalogue handoff deepen no-progress): T212 handoffs
     with ``market=None`` must still run the euro primary ladder after a partial
     ``refetch_missing_filing_bodies`` pass that does not add key statutory bodies.
+    Finding family ``04d8be864de3299d`` (Data pillar runner hours per complete name): skip euro
+    primary when hydrate or catalogue missing-body passes already satisfied key bodies.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -604,12 +661,18 @@ def _gap_fill_retry_euro_primary_body_refresh(
     if "refetch_euro_filings_primary_bodies" in str(euro.get("note") or ""):
         return False
     if int(body.get("fetched") or 0) <= 0:
-        return True
-    if note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH:
-        return True
-    if _gap_fill_euro_catalogue_handoff(market, ticker) and note == "refetch_missing_filing_bodies":
-        return True
-    return False
+        would_retry = True
+    elif note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH:
+        would_retry = True
+    elif _gap_fill_euro_catalogue_handoff(market, ticker) and note == "refetch_missing_filing_bodies":
+        would_retry = True
+    else:
+        would_retry = False
+    return _gap_fill_should_run_regional_body_ladder(
+        payload,
+        filings_dir=filings_dir,
+        would_retry=would_retry,
+    )
 
 
 def _gap_fill_retry_exchange_filing_bodies_refresh(
@@ -617,6 +680,7 @@ def _gap_fill_retry_exchange_filing_bodies_refresh(
     *,
     ladder_note: str,
     refresh_key: str,
+    filings_dir: Path | None = None,
 ) -> bool:
     """True when gap-closure should run an ``exchange_filings_full`` ladder after ``prepare``.
 
@@ -630,6 +694,8 @@ def _gap_fill_retry_exchange_filing_bodies_refresh(
     partial missing-body passes must not block ASX/TSX/Asia ladders on Sunday
     ingest-improvement gap-closure (``ch_refetch`` is always present but empty on these packs,
     so the UK primary retry helper wrongly skipped the ladder).
+    Finding family ``04d8be864de3299d`` (Data pillar runner hours per complete name): skip
+    exchange ``exchange_filings_full`` when key bodies are already present on the pack.
     """
     body = dict(payload.get("body_refetch") or {})
     note = str(body.get("note") or "")
@@ -638,7 +704,11 @@ def _gap_fill_retry_exchange_filing_bodies_refresh(
     prior = dict(payload.get(refresh_key) or {})
     if ladder_note in str(prior.get("note") or ""):
         return False
-    return True
+    return _gap_fill_should_run_regional_body_ladder(
+        payload,
+        filings_dir=filings_dir,
+        would_retry=True,
+    )
 
 
 _GAP_FILL_TSX_ASIA_BUCKETS = frozenset({"tsx", "asia"})
@@ -1980,7 +2050,7 @@ def install_gap_fill_uk_filing_bodies_refresh_hook() -> None:
 
             # Full ``prepare_gap_fill_source_pack`` already ran UK primary refetch when it
             # fetched bodies; gap-closure may still be thin and needs a second pass.
-            if _gap_fill_retry_uk_primary_body_refresh(payload):
+            if _gap_fill_retry_uk_primary_body_refresh(payload, filings_dir=filings_dir):
                 uk_refresh = refetch_uk_primary_filing_bodies(
                     filings_dir,
                     ticker=ticker,
@@ -2096,6 +2166,7 @@ def install_gap_fill_euro_filing_bodies_refresh_hook() -> None:
                 payload,
                 market=market,
                 ticker=ticker,
+                filings_dir=filings_dir,
             ):
                 euro_refresh = refetch_euro_filings_primary_bodies(
                     filings_dir,
@@ -2255,6 +2326,7 @@ def install_gap_fill_asx_filing_bodies_refresh_hook() -> None:
                 payload,
                 ladder_note="refetch_asx_exchange_filing_bodies",
                 refresh_key="asx_exchange_body_refresh",
+                filings_dir=filings_dir,
             ):
                 asx_refresh = _refetch_asx_exchange_filing_bodies(
                     filings_dir,
@@ -2410,7 +2482,7 @@ def install_gap_fill_us_filing_bodies_refresh_hook() -> None:
 
         us_refresh: dict[str, Any] | None = None
         try:
-            if _gap_fill_retry_us_exchange_body_refresh(payload):
+            if _gap_fill_retry_us_exchange_body_refresh(payload, filings_dir=filings_dir):
                 us_refresh = _refetch_us_exchange_filing_bodies(
                     filings_dir,
                     ticker=ticker,
@@ -2618,6 +2690,7 @@ def install_gap_fill_tsx_asia_filing_bodies_refresh_hook() -> None:
                 payload,
                 ladder_note=ladder_note,
                 refresh_key=refresh_key,
+                filings_dir=filings_dir,
             ):
                 refetch = (
                     _refetch_tsx_exchange_filing_bodies

@@ -2741,3 +2741,111 @@ def test_gap_fill_prepare_library_earnings_growth_backfill_hook(
     )
     assert float(rows[0]["earnings_growth"]) == pytest.approx(0.05)
     assert committed_sources.is_dir()
+
+
+def _gap_fill_key_bodies_ready_index(tmp_path: Path) -> Path:
+    filings = tmp_path / "filings"
+    filings.mkdir(parents=True)
+    write_json(
+        filings / "filings_index.json",
+        {
+            "summary": {
+                "total": 2,
+                "with_body": 2,
+                "period_coverage": {
+                    "annual": {"total": 1, "with_body": 1},
+                    "interim": {"total": 1, "with_body": 1},
+                },
+            },
+            "filings": [],
+        },
+        compact=True,
+    )
+    return filings
+
+
+def test_gap_fill_skip_regional_ladder_when_key_bodies_ready_eng_20261231_20(
+    tmp_path: Path,
+) -> None:
+    """eng-20261231-20 / 04d8be864de3299d: skip heavy regional refetch when key bodies ready."""
+    from value_investor.research.overlay_refresh import (
+        _gap_fill_retry_euro_primary_body_refresh,
+        _gap_fill_retry_exchange_filing_bodies_refresh,
+        _gap_fill_retry_uk_primary_body_refresh,
+    )
+
+    filings_dir = _gap_fill_key_bodies_ready_index(tmp_path)
+    hydrate_payload = {
+        "ch_refetch": {},
+        "body_refetch": {
+            "fetched": 3,
+            "note": "library_cold_filing_bodies_hydrate",
+        },
+    }
+    assert not _gap_fill_retry_uk_primary_body_refresh(
+        hydrate_payload,
+        filings_dir=filings_dir,
+    )
+
+    catalogue_handoff = {
+        "body_refetch": {
+            "fetched": 2,
+            "note": "refetch_missing_filing_bodies",
+            "ticker": "GIMB.BR",
+        }
+    }
+    assert not _gap_fill_retry_euro_primary_body_refresh(
+        catalogue_handoff,
+        market=None,
+        ticker="GIMB.BR",
+        filings_dir=filings_dir,
+    )
+
+    thin_exchange = {
+        "ch_refetch": {},
+        "body_refetch": {
+            "fetched": 2,
+            "note": "refetch_missing_filing_bodies",
+            "ticker": "MRU.TO",
+        },
+    }
+    assert not _gap_fill_retry_exchange_filing_bodies_refresh(
+        thin_exchange,
+        ladder_note="refetch_tsx_exchange_filing_bodies",
+        refresh_key="tsx_exchange_body_refresh",
+        filings_dir=filings_dir,
+    )
+
+
+def test_gap_fill_still_retries_regional_ladder_when_key_bodies_missing(
+    tmp_path: Path,
+) -> None:
+    """eng-20261231-20: partial prepare must still deepen when flip-lag key bodies absent."""
+    from value_investor.storage import write_json as wj
+    from value_investor.research.overlay_refresh import _gap_fill_retry_euro_primary_body_refresh
+
+    filings = tmp_path / "thin_filings"
+    filings.mkdir()
+    wj(
+        filings / "filings_index.json",
+        {
+            "summary": {
+                "total": 1,
+                "with_body": 1,
+                "period_coverage": {"annual": {"total": 1, "with_body": 0}},
+            },
+            "filings": [],
+        },
+        compact=True,
+    )
+    assert _gap_fill_retry_euro_primary_body_refresh(
+        {
+            "body_refetch": {
+                "fetched": 2,
+                "note": "refetch_missing_filing_bodies",
+            }
+        },
+        market=None,
+        ticker="GIMB.BR",
+        filings_dir=filings,
+    )
