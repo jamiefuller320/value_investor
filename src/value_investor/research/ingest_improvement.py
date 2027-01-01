@@ -96,6 +96,18 @@ def _committed_publish_dirs(
     return data_dir, dest_dir
 
 
+def _resolve_ingest_backlog_path(output_dir: Path, backlog_path: Path) -> Path:
+    """Keep backlog writes off committed ``docs/data`` when ``output_dir`` is scratch."""
+    backlog_path = Path(backlog_path)
+    if backlog_path != DEFAULT_BACKLOG_PATH:
+        return backlog_path
+    if _output_dir_under_docs(output_dir):
+        return DEFAULT_BACKLOG_PATH
+    data_dir = output_dir.parent / "committed_docs" / "data"
+    _ensure_scratch_latest_json(data_dir)
+    return data_dir / "ingest_backlog.json"
+
+
 def refetch_ir_allowlist_filing_bodies(
     filings_dir: Path,
     ticker: str,
@@ -1311,6 +1323,7 @@ def _execute_ingest_improvement_pass(
     (library already split the same way). Discovery may use at most a quarter of
     the slot so body refetch still runs before the GHA step hard timeout.
     """
+    backlog_path = _resolve_ingest_backlog_path(output_dir, backlog_path)
     pass_errors: list[str] = []
     slot_started = time.monotonic()
     try:
