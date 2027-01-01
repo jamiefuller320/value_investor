@@ -168,7 +168,9 @@ def _isolated_ingest_backlog_path(monkeypatch, tmp_path: Path) -> None:
         kwargs.setdefault("backlog_path", backlog)
         return original_pass(*args, **kwargs)
 
-    monkeypatch.setattr(ingest_improvement, "run_ingest_improvement_pass", _pass_with_isolated_backlog)
+    monkeypatch.setattr(
+        ingest_improvement, "run_ingest_improvement_pass", _pass_with_isolated_backlog
+    )
     import sys
 
     for _name, module in list(sys.modules.items()):
