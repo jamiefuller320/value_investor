@@ -2618,3 +2618,126 @@ def test_catalogue_handoff_ingest_runs_gap_fill_deepen(
     mock_deepen.assert_called_once()  # type: ignore[attr-defined]
     assert out["filings_deepen"]["improved"] is True
     assert out["filings_summary"]["with_body"] == 2
+
+
+def _aim_library_earnings_gap_fixture(
+    library_root: Path,
+    *,
+    ticker: str = "KETL.L",
+    earnings_growth: float = 0.08,
+) -> Path:
+    """Minimal aim shard: screen row missing earnings_growth, metrics + research bind."""
+    import csv
+
+    market = "aim"
+    screen = library_root / "markets" / market / "screen"
+    metrics_dir = library_root / "markets" / market / "metrics"
+    screen.mkdir(parents=True)
+    metrics_dir.mkdir(parents=True)
+    (metrics_dir / "latest.json").write_text(
+        json.dumps([{"ticker": ticker, "earnings_growth": earnings_growth, "trailing_pe": 12}]),
+        encoding="utf-8",
+    )
+    with (screen / "latest_signals.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["ticker", "signal", "earnings_growth"])
+        writer.writeheader()
+        writer.writerow({"ticker": ticker, "signal": "buy", "earnings_growth": ""})
+    sources = screen / "research" / ticker / "sources"
+    filings = sources / "filings"
+    filings.mkdir(parents=True)
+    write_json(
+        filings / "filings_index.json",
+        {"summary": {"total": 1, "with_body": 1}, "filings": []},
+        compact=True,
+    )
+    return sources
+
+
+def test_refresh_library_earnings_growth_on_gap_fill_from_metrics(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """eng-20261231-21 / 7afaab6495bfe4ab: gap-fill stamps library earnings_growth from metrics."""
+    import csv
+
+    from value_investor.research.overlay_refresh import _refresh_library_earnings_growth_on_gap_fill
+
+    monkeypatch.setattr(
+        "value_investor.research.overlay_refresh._DEFAULT_LIBRARY_ROOT",
+        tmp_path,
+    )
+    ticker = "KETL.L"
+    sources = _aim_library_earnings_gap_fixture(tmp_path, ticker=ticker, earnings_growth=0.08)
+    refresh = _refresh_library_earnings_growth_on_gap_fill(
+        ticker=ticker,
+        market="aim",
+        sources_dir=sources,
+    )
+    assert refresh.get("skipped") is False
+    assert int(refresh.get("signals_updated") or 0) == 1
+    rows = list(
+        csv.DictReader(
+            (tmp_path / "markets" / "aim" / "screen" / "latest_signals.csv").open(encoding="utf-8")
+        )
+    )
+    assert float(rows[0]["earnings_growth"]) == pytest.approx(0.08)
+
+
+@patch(
+    "value_investor.research.library_earnings_growth_backfill._fetch_yahoo_earnings_growth",
+    return_value=None,
+)
+def test_gap_fill_prepare_library_earnings_growth_backfill_hook(
+    _mock_yahoo: object,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """eng-20261231-21: prepare_gap_fill_source_pack exports library_earnings_growth_backfill."""
+    import csv
+    import importlib
+
+    from value_investor.research import gap_fill_sources
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_library_earnings_growth_backfill_hook,
+    )
+
+    monkeypatch.setattr(
+        "value_investor.research.overlay_refresh._DEFAULT_LIBRARY_ROOT",
+        tmp_path,
+    )
+    ticker = "RWS.L"
+    committed_sources = _aim_library_earnings_gap_fixture(
+        tmp_path, ticker=ticker, earnings_growth=0.05
+    )
+    isolated = tmp_path / "gap_pack" / "sources"
+    isolated.mkdir(parents=True)
+
+    install_gap_fill_library_earnings_growth_backfill_hook._installed = False  # type: ignore[attr-defined]
+    importlib.reload(gap_fill_sources)
+    install_gap_fill_library_earnings_growth_backfill_hook()
+
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker=ticker,
+            company_name="RWS Holdings plc",
+            sources_dir=isolated,
+            open_questions=["sector earnings breadth"],
+            market="aim",
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    backfill = pack.get("library_earnings_growth_backfill") or {}
+    assert backfill.get("skipped") is False
+    assert int(backfill.get("signals_updated") or 0) == 1
+    rows = list(
+        csv.DictReader(
+            (tmp_path / "markets" / "aim" / "screen" / "latest_signals.csv").open(encoding="utf-8")
+        )
+    )
+    assert float(rows[0]["earnings_growth"]) == pytest.approx(0.05)
+    assert committed_sources.is_dir()
