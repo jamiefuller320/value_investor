@@ -14068,6 +14068,36 @@ def test_filing_lacks_material_body_excludes_barc_l_dealer_disclosure_noise():
     assert classify_filing_entity_type(rows[2]) == "holding_disclosure"
 
 
+def test_filing_lacks_material_body_excludes_barc_l_investegate_form83_compact_slugs():
+    """eng-20270101-02: BARC.L igc-20270101-01 — mangled Form8.3 Investegate major-holding stubs."""
+    from value_investor.research.filings import (
+        classify_filing_entity_type,
+        filing_counts_toward_body_penetration,
+        filing_lacks_material_body,
+    )
+
+    rows = [
+        {
+            "headline": "Form8.3SPROTTPHYSICALURANIUMTRUST(ACLOSED-ENDFUNDM",
+            "url": "https://www.investegate.co.uk/announcement/rns/barclays--barc/form8-3sprottphysicaluraniumtrust-aclosed-endfundm/9949199",
+            "source": "investegate_direct",
+            "period": "other",
+            "has_body": False,
+        },
+        {
+            "headline": "Form8.3SPROTTPHYSICALURANIUMTRUST(ACLOSED-ENDFUNDM",
+            "url": "https://www.investegate.co.uk/announcement/rns/barclays--barc/form8-3sprottphysicaluraniumtrust-aclosed-endfundm/9951498",
+            "source": "investegate_direct",
+            "period": "other",
+            "has_body": False,
+        },
+    ]
+    for row in rows:
+        assert classify_filing_entity_type(row) == "holding_disclosure"
+        assert filing_lacks_material_body(row) is False
+        assert filing_counts_toward_body_penetration(row) is False
+
+
 def test_filing_lacks_material_body_excludes_barc_l_investegate_compact_holding_slugs():
     """eng-20261230-04: BARC.L igc-20261230-01 — mangled Form8.5 / IrishForm38.5 Investegate headlines."""
     from value_investor.research.filings import (
