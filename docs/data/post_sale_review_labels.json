@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T13:54:13.555999+00:00",
+  "updated_at": "2027-01-01T06:23:04.944384+00:00",
   "influences_live": false,
   "observe_only": true,
   "package": "M",
@@ -15059,6 +15059,43 @@
         "geometry_readable": false,
         "geometry_unread_banner": null
       }
+    },
+    {
+      "event_id": "b68f1dec-a9d7-46d6-a0fc-a3551e1dd484",
+      "review_id": "i82910-runbook-check",
+      "parent_event_id": null,
+      "kind": "comment",
+      "tag_at_action": "new",
+      "text": "Trading 212 catalogue refresh — runbook / onboarding check (using this comment box because it is the only thread that reaches the factory agent; this is not a trade review).\n\nI am writing the ops runbook for the weekly t212-catalogue-refresh.yml workflow before handing it to the new ops person. The catalogue was last refreshed 2026-12-29 (now ~3 days old) and the 2026-12-21 run failed at the commit step. I want the wiring verified against the checkout you are running in.\n\nPlease reply with:\n1. The exact TRADING212_ENV / TRADING212_API_KEY / TRADING212_API_SECRET wiring lines from .github/workflows/t212-catalogue-refresh.yml (which steps receive them), and how src/value_investor/t212_client.py turns the key/secret into the Basic Authorization header for the live host.\n2. From the stored t212-catalogue-refresh run records, read-only via the GitHub API with the checkout's token (do not trigger a new run): what the 'Check Trading 212 secrets' step reported in the last run (ready=true or the soft-skip line), and which step failed in the 2026-12-21 run.\n3. Whether the session you are running in has TRADING212_API_KEY / TRADING212_API_SECRET / TRADING212_ENV set — and if so quote the values, so the runbook can confirm the reply job and the refresh job receive the same env.\n\nNo edits, no pushes and no dispatches — read-only runbook verification. If something is not visible from your checkout, say so and carry on with the rest.",
+      "acted_at": "2027-01-01T06:23:04.944199+00:00",
+      "acted_by": "dashboard",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_review_id": "reply:c3157a31d0af570c",
+      "snapshot": {}
+    },
+    {
+      "event_id": "08cc65f5-ab14-49c7-9b6f-6a869103d362",
+      "review_id": "reply:c3157a31d0af570c",
+      "parent_event_id": "b68f1dec-a9d7-46d6-a0fc-a3551e1dd484",
+      "parent_review_id": "i82910-runbook-check",
+      "kind": "reply",
+      "tag_at_action": "reply",
+      "text": "Post-sale review factory (observe / alignment only; influences_live=false; no knob, fill, or live-capital changes; Package M not Package L auto-tune). This thread is a routing placeholder, not a closed trade: episode fields are null and decision_reasons.buy / decision_reasons.sell are both join_ok=false (unknown — unjoinable; no structured trail). Dual horizon: at decision time there is no joinable buy/sell narrative here; post-hoc your ops runbook question is the relevant overlay — not chart geometry (none supplied).\n\n1) Workflow wiring (from checkout `.github/workflows/t212-catalogue-refresh.yml` as of 2027-01-01)\n• Step **Check Trading 212 secrets** (`id: secrets`): `env` maps `TRADING212_API_KEY: ${{ secrets.TRADING212_API_KEY }}` and `TRADING212_API_SECRET: ${{ secrets.TRADING212_API_SECRET }}`. If either is empty it logs `Soft-skip: TRADING212_API_KEY or TRADING212_API_SECRET missing — catalogue not refreshed`, sets `ready=false`, exit 0; else `ready=true`.\n• Step **Fetch catalogue and rebuild overlays** (only if `steps.secrets.outputs.ready == 'true'`): same key/secret from repo secrets, plus `TRADING212_ENV: live`; runs `ftse-library t212-catalogue --env live --root docs/data/library` and `ftse-library t212-overlay --root docs/data/library`.\n• Steps **Sync main before commit** and **Commit catalogue and overlay updates** (same `ready == 'true'` guard): no extra TRADING212 env; commit via `stefanzweifel/git-auto-commit-action@v6`.\n• `TRADING212_ENV` is not set on the secrets-check step; it is hard-coded to `live` only on the fetch step (and the CLI is also invoked with `--env live`).\n\nBasic Authorization for live host (`src/value_investor/t212_client.py`): `t212_credentials()` reads `TRADING212_API_KEY` / `TRADING212_API_SECRET` from args or environment. `t212_base_url()` uses `TRADING212_ENV` (or default `demo`); with `live` (also `real`/`prod`/`production`) the base is `https://live.trading212.com`. `_auth_header` builds `base64.b64encode(f\"{api_key}:{api_secret}\".encode()).decode(\"ascii\")` and returns `Basic {token}` on the `Authorization` header for GET requests (e.g. `/api/v0/equity/metadata/instruments`).\n\n2) Stored GitHub Actions run records (read-only API)\nNot available from this session: neither `GITHUB_TOKEN` nor `GH_TOKEN` is set, so `gh` / Actions API calls cannot run here. I cannot report what the latest run’s **Check Trading 212 secrets** step printed (`ready=true` vs soft-skip), nor which step failed on 2026-12-21, without you re-running the read-only queries where the checkout token is injected (e.g. `GH_TOKEN: ${{ github.token }}`). From repo files alone, a failure at the commit phase would correspond to workflow step name **Commit catalogue and overlay updates** — not verified against Actions logs in this checkout.\n\n3) This reply job’s environment\n`TRADING212_ENV`, `TRADING212_API_KEY`, and `TRADING212_API_SECRET` are all **unset** in this process; there are no values to quote. The catalogue refresh job is expected to receive key/secret from GitHub Actions **secrets** and `TRADING212_ENV=live` only on the fetch step — not from this agent shell. Compare secrets in repo Settings and step logs on a successful refresh run; do not rely on this job echoing credential material.\n\nCheckout note: `docs/data/library/t212_coverage/catalogue/fetched_at.json` is not present in this tree, so local catalogue age cannot be confirmed here (your ~2026-12-29 last refresh is not verifiable from these files).\n\nNo edits, pushes, or dispatches performed. Accept this reply or Comment with follow-ups (e.g. paste last-run log excerpts if API access stays blocked here).",
+      "acted_at": "2027-01-01T06:23:04.944215+00:00",
+      "acted_by": "factory_llm",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_kind": "llm",
+      "llm_attempted": true,
+      "llm_ok": true,
+      "human_comment_consideration": {
+        "stance": "partial",
+        "why": "Comment recorded and considered against structured buy/sell reasons; factory does not treat Comment as a sealed-knob order.",
+        "influences_live": false,
+        "geometry_readable": false,
+        "geometry_unread_banner": null
+      }
     }
   ],
   "actioned_review_ids": [
@@ -15205,7 +15242,8 @@
     "i75671-inj-probe2",
     "i75721-queue-check",
     "i75721-catalogue-diag",
-    "i-cipher-diag-1"
+    "i-cipher-diag-1",
+    "i82910-runbook-check"
   ],
   "active_replies": []
 }
