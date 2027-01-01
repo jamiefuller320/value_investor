@@ -1258,6 +1258,109 @@ def test_gap_fill_asia_prepare_retries_exchange_bodies_when_prepare_thin(
     assert pack["body_refetch"]["fetched"] == 2
 
 
+@patch("value_investor.research.filings.refetch_missing_filing_bodies", return_value={"fetched": 0})
+@patch(
+    "value_investor.research.filings.refetch_residual_filing_bodies", return_value={"fetched": 0}
+)
+@patch("value_investor.research.filings.reconcile_filings_index_body_flags", return_value={})
+@patch("value_investor.research.filings.ingest_filings", return_value={})
+@patch("value_investor.research.filings.ensure_hkex_direct_filings_ingested")
+def test_refetch_asia_exchange_ladder_calls_hkex_ensure_eng_20270101_07(
+    mock_hkex: object,
+    _mock_ingest: object,
+    _mock_reconcile: object,
+    _mock_residual: object,
+    _mock_missing: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20270101-07 / afa8f40f7e8d96df: Asia exchange ladder must re-ensure HKEX direct bodies."""
+    from value_investor.research.overlay_refresh import _refetch_asia_exchange_filing_bodies
+
+    mock_hkex.return_value = {  # type: ignore[attr-defined]
+        "fetched": 3,
+        "with_body_before": 0,
+        "with_body_after": 3,
+        "note": "ensure_hkex_direct_filings_ingested",
+    }
+    filings_dir = tmp_path / "filings"
+    filings_dir.mkdir()
+    result = _refetch_asia_exchange_filing_bodies(
+        filings_dir,
+        ticker="1093.HK",
+        company_name="CSPC Pharmaceutical Group",
+        sources_dir=tmp_path,
+        market="hang_seng",
+    )
+    mock_hkex.assert_called_once()  # type: ignore[attr-defined]
+    assert result["hkex_ensure"]["fetched"] == 3
+    assert result["fetched"] == 3
+    assert result["note"] == "refetch_asia_exchange_filing_bodies"
+
+
+def test_gap_fill_retry_exchange_after_hkex_prepare_partial_eng_20270101_07() -> None:
+    """eng-20270101-07: partial HKEX ensure on prepare must not skip Asia exchange ladder."""
+    from value_investor.research.overlay_refresh import (
+        _gap_fill_retry_exchange_filing_bodies_refresh,
+    )
+
+    thin_hk = {
+        "ch_refetch": {},
+        "body_refetch": {
+            "fetched": 2,
+            "note": "ensure_hkex_direct_filings_ingested",
+            "ticker": "1093.HK",
+        },
+    }
+    assert _gap_fill_retry_exchange_filing_bodies_refresh(
+        thin_hk,
+        ladder_note="refetch_asia_exchange_filing_bodies",
+        refresh_key="asia_exchange_body_refresh",
+    )
+
+
+@patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
+@patch("value_investor.research.overlay_refresh._refetch_asx_exchange_filing_bodies")
+def test_gap_fill_asx_hook_rewraps_prepare_after_reload_eng_20270101_07(
+    mock_asx: object,
+    mock_yahoo: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20270101-07: ASX hook must re-wrap prepare when gap_fill_sources is reloaded."""
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_asx_filing_bodies_refresh_hook,
+    )
+
+    install_gap_fill_asx_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
+    importlib.reload(gap_fill_sources)
+    install_gap_fill_asx_filing_bodies_refresh_hook()
+
+    mock_asx.return_value = {  # type: ignore[attr-defined]
+        "fetched": 1,
+        "with_body_after": 4,
+        "note": "refetch_asx_exchange_filing_bodies",
+        "ticker": "IMD.AX",
+    }
+    mock_yahoo.return_value = {"updated": True, "ticker": "IMD.AX"}  # type: ignore[attr-defined]
+
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="IMD.AX",
+            company_name="Imdex Limited",
+            sources_dir=tmp_path,
+            open_questions=["annual report filing bodies"],
+            market="asx200",
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_asx.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["asx_exchange_body_refresh"]["fetched"] == 1
+
+
 @patch("value_investor.research.filings.refresh_sources_yahoo_cashflow_metrics")
 @patch("value_investor.research.overlay_refresh._refetch_us_exchange_filing_bodies")
 def test_gap_fill_us_prepare_retries_edgar_bodies_when_prepare_thin(
