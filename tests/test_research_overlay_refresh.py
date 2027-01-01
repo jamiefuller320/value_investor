@@ -2821,8 +2821,8 @@ def test_gap_fill_still_retries_regional_ladder_when_key_bodies_missing(
     tmp_path: Path,
 ) -> None:
     """eng-20261231-20: partial prepare must still deepen when flip-lag key bodies absent."""
-    from value_investor.storage import write_json as wj
     from value_investor.research.overlay_refresh import _gap_fill_retry_euro_primary_body_refresh
+    from value_investor.storage import write_json as wj
 
     filings = tmp_path / "thin_filings"
     filings.mkdir()

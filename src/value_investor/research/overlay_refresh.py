@@ -664,7 +664,9 @@ def _gap_fill_retry_euro_primary_body_refresh(
         would_retry = True
     elif note in _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH:
         would_retry = True
-    elif _gap_fill_euro_catalogue_handoff(market, ticker) and note == "refetch_missing_filing_bodies":
+    elif (
+        _gap_fill_euro_catalogue_handoff(market, ticker) and note == "refetch_missing_filing_bodies"
+    ):
         would_retry = True
     else:
         would_retry = False
