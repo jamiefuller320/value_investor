@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 104 · Updated 2027-01-01T02:45:11.595351+00:00 · Mode: structured_verdict_update_
+_Version 105 · Updated 2027-01-01T18:36:40.609895+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Filing-backed FCF and Strong Buy metrics persist, but softer cRPO/Q4 guidance plus leverage and AI-competitive scepticism only partly support the screen signal.
+Rationale: Filing-backed FCF and screen cheapness support Strong Buy, but softer cRPO/Q4 outlook, debt load and sustained post-earnings weakness only partly confirm the signal.
 RiskTags: leverage, competitive
 
 ## Weekly updates
@@ -514,4 +514,9 @@ No material change.
 ### 2027-01-01T02:45:11.595351+00:00
 1 Jan GuruFocus notes CRM down ~0.3% and a GF Score of 85/100—not issuer disclosure.  
 No new primary filings since the 3 Dec 10-Q; FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+Post-earnings soft cRPO/Q4 guidance and leverage/competitive AI themes are unchanged.
+
+### 2027-01-01T18:36:40.609895+00:00
+1 Jan Yahoo adds post-earnings drift (~16.6% since the 2 Dec report), ~42% off the September high and sales-outpacing-the-share-price framing—not issuer disclosure.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 Post-earnings soft cRPO/Q4 guidance and leverage/competitive AI themes are unchanged.

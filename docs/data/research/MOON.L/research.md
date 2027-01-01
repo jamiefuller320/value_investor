@@ -1,6 +1,6 @@
 # Moonpig Group PLC (MOON.L) — Research memo
 
-_Version 41 · Updated 2027-01-01T03:08:37.891396+00:00 · Mode: structured_verdict_update_
+_Version 42 · Updated 2027-01-01T19:01:59.891798+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -212,5 +212,10 @@ Screen remains **buy** (7w, stable) with accumulate timing; leverage, liquidity 
 
 ### 2027-01-01T03:08:37.891396+00:00
 No new articles in the 1 Jan (03:07 UTC) news batch since the 00:22 refresh.  
+No new RNS since the 30 Dec Baillie Gifford TR-1 notice; 8 Dec H1 remains the latest earnings disclosure.  
+Screen remains **buy** (7w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.
+
+### 2027-01-01T19:01:59.891798+00:00
+No new articles in the 1 Jan (19:01 UTC) news batch since the 03:08 refresh.  
 No new RNS since the 30 Dec Baillie Gifford TR-1 notice; 8 Dec H1 remains the latest earnings disclosure.  
 Screen remains **buy** (7w, stable) with accumulate timing; leverage, liquidity and growth caveats unchanged.

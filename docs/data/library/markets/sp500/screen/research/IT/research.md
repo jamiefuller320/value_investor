@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 87 · Updated 2027-01-01T02:53:56.429572+00:00 · Mode: structured_verdict_update_
+_Version 88 · Updated 2027-01-01T18:47:42.603161+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Q3 filings and the 7 Dec EVP 8-K still anchor the memo; year-start IT-ticker noise with no Gartner items leaves research neutral on the screen’s strong buy.
+Rationale: Q3 2026 10-Q and the 7 Dec EVP 8-K still anchor the memo; the 1 Jan batch has no Gartner items, so research stays neutral on the screen’s strong buy.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -433,4 +433,9 @@ No material change to filed Q3 economics, guidance, or prior risk themes.
 ### 2027-01-01T02:53:56.429572+00:00
 Filings refreshed at 02:53 UTC on 1 Jan add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 02:53 news batch has no Gartner-specific items—only false-positive “IT” ticker headlines (Motley Fool, FB Financial, Freeport-McMoRan).  
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2027-01-01T18:47:42.603161+00:00
+Filings refreshed at 18:47 UTC on 1 Jan add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 18:47 news batch has no Gartner-specific items—only false-positive “IT” ticker headlines (Tesla, Lucid, Thomson Reuters peer AI coverage, and similar).  
 No material change to filed Q3 economics, guidance, or prior risk themes.

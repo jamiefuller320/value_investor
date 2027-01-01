@@ -1,6 +1,6 @@
 # Fair Isaac Corporation (FICO) — Research memo
 
-_Version 59 · Updated 2027-01-01T02:48:30.011593+00:00 · Mode: structured_verdict_update_
+_Version 60 · Updated 2027-01-01T18:39:58.282241+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Recap headlines on 2026 share collapse add no new filings; on-file results and screen metrics still confirm buy while leverage, CRA concentration and regulatory risks are unchanged.
+Rationale: Year-end worst-performer headlines add no filings; on-file results and screen metrics still confirm buy while leverage, CRA concentration and regulatory risks are unchanged.
 RiskTags: customer_concentration, leverage, regulatory, competitive
 
 ## Weekly updates
@@ -292,5 +292,10 @@ Screen remains **buy**; leverage, CRA concentration and mortgage-score regulator
 
 ### 2027-01-01T02:48:30.011593+00:00
 The 02:47 UTC batch adds a Nacionale recap of FICO as 2026’s worst S&P 500 stock and Stock Traders Daily chart resistance/support levels.  
+On-file SEC filings (through FY2026 10-K and Q3 FY2026 10-Q) are unchanged; no new company disclosures in this run.  
+Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.
+
+### 2027-01-01T18:39:58.282241+00:00
+The 18:39 UTC batch adds a Yahoo year-end S&P 500 recap naming FICO as the index’s worst 2026 performer, plus Jan 2027 call option chart pages.  
 On-file SEC filings (through FY2026 10-K and Q3 FY2026 10-Q) are unchanged; no new company disclosures in this run.  
 Screen remains **buy**; leverage, CRA concentration and mortgage-score regulatory debate are unchanged.

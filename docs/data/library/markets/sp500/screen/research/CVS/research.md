@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 88 · Updated 2027-01-01T02:46:58.137308+00:00 · Mode: structured_verdict_update_
+_Version 89 · Updated 2027-01-01T18:38:30.227787+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -439,3 +439,8 @@ No material change.
 Since 00:01 UTC on 1 Jan, one GuruFocus headline has GF Value ~$79.56 versus ~$79.63 (news only, not filings).
 No new SEC body extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.
 No material change to the accumulate overlay versus the 00:01 refresh.
+
+### 2027-01-01T18:38:30.227787+00:00
+Since the 02:46 UTC refresh, yfinance adds stock-recovery commentary citing a ~$80 close and shares roughly 28% below the July peak (news only, not filings).  
+A Fast Company New Year’s Day store-hours item is operational noise.  
+No new SEC body extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed—no material change to the accumulate overlay.

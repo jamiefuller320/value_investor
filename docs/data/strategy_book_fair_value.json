@@ -2,9 +2,9 @@
   "schema_version": 1,
   "influences_live": false,
   "registration_id": "owner-strategy-book-v0",
-  "generated_at": "2027-01-01T03:36:48.316944+00:00",
-  "observe_data_commit": "ed4180685ff1c3fc374b7638d160fd7f166a66f9",
-  "observe_generated_at": "2027-01-01T02:04:02.458685+00:00",
+  "generated_at": "2027-01-01T19:29:10.622817+00:00",
+  "observe_data_commit": "deb904f56debe8eb9bcd8cba8336a851cc33d96f",
+  "observe_generated_at": "2027-01-01T17:56:05.602350+00:00",
   "observe_store": "docs/data/strategy_book_observe.json",
   "observe_error": null,
   "constants": {
@@ -77,23 +77,23 @@
     "spans": {
       "GBP": {
         "first_as_of": "2026-07-17",
-        "last_as_of": "2026-12-31",
-        "points": 86
+        "last_as_of": "2027-01-01",
+        "points": 87
       },
       "EUR": {
         "first_as_of": "2026-07-17",
-        "last_as_of": "2026-12-31",
-        "points": 73
+        "last_as_of": "2027-01-01",
+        "points": 74
       },
       "AUD": {
         "first_as_of": "2026-07-18",
-        "last_as_of": "2026-12-31",
-        "points": 90
+        "last_as_of": "2027-01-01",
+        "points": 91
       },
       "CAD": {
         "first_as_of": "2026-07-18",
-        "last_as_of": "2026-12-31",
-        "points": 90
+        "last_as_of": "2027-01-01",
+        "points": 91
       },
       "CHF": {
         "first_as_of": "2026-10-01",
@@ -116,40 +116,40 @@
         "points": 71
       }
     },
-    "files_read": 90,
+    "files_read": 91,
     "unreadable_files": 0,
     "no_daily_series": []
   },
   "coverage": {
     "episodes": 651,
-    "with_range": 60,
-    "insufficient_data": 591,
+    "with_range": 62,
+    "insufficient_data": 589,
     "reasons": {
       "currency_sources_disagree": 7,
-      "financials_after_signal": 439,
+      "financials_after_signal": 429,
       "fx_rate_missing": 4,
       "implausible_multiple": 5,
       "non_positive_normalised_earnings": 4,
-      "reporting_currency_unstated": 119,
+      "reporting_currency_unstated": 127,
       "signal_close_missing": 13
     },
     "primary_episodes": 106,
-    "primary_with_range": 7,
-    "primary_insufficient_data": 99,
-    "primary_margin_median": -1.365842
+    "primary_with_range": 8,
+    "primary_insufficient_data": 98,
+    "primary_margin_median": -1.276729
   },
   "scoring": {
     "primary": {
       "population": "mature or closed episodes with a range",
-      "n": 7,
-      "n_with_range": 7,
+      "n": 8,
+      "n_with_range": 8,
       "verdict": "insufficient_data",
       "minimum_n": 12,
       "buckets": [
         {
           "id": "below_0",
           "rule": "margin < 0",
-          "n": 6,
+          "n": 7,
           "verdict": "insufficient_data",
           "median_fair_cost_return": null,
           "median_matched_excess": null,
@@ -176,9 +176,9 @@
       ],
       "recovery": {
         "verdict": "insufficient_data",
-        "n_closed_with_range": 7,
+        "n_closed_with_range": 8,
         "minimum_n": 12,
-        "reached_mid": 6,
+        "reached_mid": 7,
         "reached_low_only": 0,
         "not_reached": 1,
         "no_closes_in_window": 0
@@ -188,7 +188,7 @@
       "buy_on_signal": {
         "population": "mature or closed episodes with a range",
         "n": 2,
-        "n_with_range": 7,
+        "n_with_range": 6,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
@@ -232,8 +232,8 @@
       },
       "decline_rejected_shadow": {
         "population": "mature or closed episodes with a range",
-        "n": 17,
-        "n_with_range": 17,
+        "n": 16,
+        "n_with_range": 16,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
@@ -258,7 +258,7 @@
           {
             "id": "above_0.33",
             "rule": "margin > 0.33",
-            "n": 6,
+            "n": 5,
             "verdict": "insufficient_data",
             "median_fair_cost_return": null,
             "median_matched_excess": null,
@@ -267,25 +267,25 @@
         ],
         "recovery": {
           "verdict": "scored",
-          "n_closed_with_range": 17,
+          "n_closed_with_range": 16,
           "minimum_n": 12,
           "reached_mid": 8,
           "reached_low_only": 3,
-          "not_reached": 6,
+          "not_reached": 5,
           "no_closes_in_window": 0
         }
       },
       "draft_v0_exit": {
         "population": "mature or closed episodes with a range",
-        "n": 7,
-        "n_with_range": 7,
+        "n": 8,
+        "n_with_range": 8,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
           {
             "id": "below_0",
             "rule": "margin < 0",
-            "n": 6,
+            "n": 7,
             "verdict": "insufficient_data",
             "median_fair_cost_return": null,
             "median_matched_excess": null,
@@ -312,9 +312,9 @@
         ],
         "recovery": {
           "verdict": "insufficient_data",
-          "n_closed_with_range": 7,
+          "n_closed_with_range": 8,
           "minimum_n": 12,
-          "reached_mid": 6,
+          "reached_mid": 7,
           "reached_low_only": 0,
           "not_reached": 1,
           "no_closes_in_window": 0
@@ -322,15 +322,15 @@
       },
       "ladder_no_deadline": {
         "population": "mature or closed episodes with a range",
-        "n": 7,
-        "n_with_range": 7,
+        "n": 8,
+        "n_with_range": 8,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
           {
             "id": "below_0",
             "rule": "margin < 0",
-            "n": 6,
+            "n": 7,
             "verdict": "insufficient_data",
             "median_fair_cost_return": null,
             "median_matched_excess": null,
@@ -357,9 +357,9 @@
         ],
         "recovery": {
           "verdict": "insufficient_data",
-          "n_closed_with_range": 7,
+          "n_closed_with_range": 8,
           "minimum_n": 12,
-          "reached_mid": 6,
+          "reached_mid": 7,
           "reached_low_only": 0,
           "not_reached": 1,
           "no_closes_in_window": 0
@@ -368,7 +368,7 @@
       "leave_tier": {
         "population": "mature or closed episodes with a range",
         "n": 2,
-        "n_with_range": 7,
+        "n_with_range": 8,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
@@ -412,15 +412,15 @@
       },
       "primary": {
         "population": "mature or closed episodes with a range",
-        "n": 7,
-        "n_with_range": 7,
+        "n": 8,
+        "n_with_range": 8,
         "verdict": "insufficient_data",
         "minimum_n": 12,
         "buckets": [
           {
             "id": "below_0",
             "rule": "margin < 0",
-            "n": 6,
+            "n": 7,
             "verdict": "insufficient_data",
             "median_fair_cost_return": null,
             "median_matched_excess": null,
@@ -447,9 +447,9 @@
         ],
         "recovery": {
           "verdict": "insufficient_data",
-          "n_closed_with_range": 7,
+          "n_closed_with_range": 8,
           "minimum_n": 12,
-          "reached_mid": 6,
+          "reached_mid": 7,
           "reached_low_only": 0,
           "not_reached": 1,
           "no_closes_in_window": 0
@@ -799,8 +799,8 @@
       "fair_cost_return": 0.07221308724832204,
       "matched_excess": 0.03528665440539775,
       "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-18.",
+      "reason": "reporting_currency_unstated",
+      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 49.15,
       "entry_reference_unit": "CAD",
@@ -815,8 +815,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/tsx60/screen/research/ABX.TO/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
+        "financials_state": "file",
+        "fetched_at": "2026-11-03",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ABX.TO.json"
@@ -889,8 +889,8 @@
       "fair_cost_return": -0.07359324330531453,
       "matched_excess": -0.13606327933714812,
       "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
+      "reason": "reporting_currency_unstated",
+      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 221.68,
       "entry_reference_unit": "USD",
@@ -905,8 +905,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/nasdaq100/screen/research/ADBE/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
+        "financials_state": "file",
+        "fetched_at": "2026-09-23",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ADBE.json"
@@ -1210,9 +1210,9 @@
       "mature": false,
       "fair_cost_return": 0.03175998661013152,
       "matched_excess": -0.003817737716728116,
-      "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
+      "verdict": "range",
+      "reason": null,
+      "reason_detail": "",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 46.67,
       "entry_reference_unit": "USD",
@@ -1231,25 +1231,97 @@
           }
         ]
       },
-      "method": null,
+      "method": "normalised_earnings",
       "inputs": {
         "financials_path": "docs/data/library/markets/nasdaq100/screen/research/BKR/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
-        "eps_label": null,
-        "years": [],
+        "financials_state": "file",
+        "fetched_at": "2026-10-29",
+        "eps_label": "Diluted EPS",
+        "years": [
+          {
+            "year": 2022,
+            "eps": -0.61,
+            "fcf": 899000000.0,
+            "shares": 987000000.0,
+            "fcf_per_share": 0.910841
+          },
+          {
+            "year": 2023,
+            "eps": 1.91,
+            "fcf": 1838000000.0,
+            "shares": 1015000000.0,
+            "fcf_per_share": 1.810837
+          },
+          {
+            "year": 2024,
+            "eps": 2.98,
+            "fcf": 2054000000.0,
+            "shares": 1001000000.0,
+            "fcf_per_share": 2.051948
+          },
+          {
+            "year": 2025,
+            "eps": 2.6,
+            "fcf": 2537000000.0,
+            "shares": 994000000.0,
+            "fcf_per_share": 2.552314
+          }
+        ],
+        "share_label": "Diluted Average Shares",
+        "normalised_per_share": 1.72,
+        "latest_per_share": 2.6,
+        "normalised_unit": "EUR",
+        "implied_trailing_pe": 16.3345,
+        "implied_trailing_pe_close": 42.4697,
+        "implied_trailing_pe_eps": 2.6,
+        "implied_trailing_pe_currency": "EUR",
+        "fx": {
+          "pair": "USD per EUR",
+          "rate": 1.0989,
+          "as_of_rule": "latest macro marker on or before the signal session"
+        },
+        "normalised_per_share_price_units": 1.890108,
         "chart_path": "docs/data/charts/BKR.json"
       },
-      "range": null,
-      "margin_of_safety": null,
-      "reverse_dcf": null,
-      "fcf_per_share_cross_check": null,
+      "range": {
+        "low": 18.9011,
+        "mid": 28.3516,
+        "high": 37.8022,
+        "unit": "USD"
+      },
+      "margin_of_safety": -0.646115,
+      "reverse_dcf": {
+        "status": "computed",
+        "growth": 0,
+        "discounts": {
+          "value_low": 0.1,
+          "value_mid": 0.08,
+          "value_high": 0.06
+        },
+        "latest_per_share": 2.85714,
+        "low": 28.5714,
+        "mid": 35.7142,
+        "high": 47.619,
+        "cross_check": "inside_band",
+        "implied_earnings_yield": 0.040499
+      },
+      "fcf_per_share_cross_check": {
+        "method": "fcf_per_share",
+        "normalised_per_share": 2.012619,
+        "range": {
+          "low": 20.1262,
+          "mid": 30.1893,
+          "high": 40.2524
+        },
+        "cross_check": "inside_band"
+      },
       "recovery": {
-        "label": "no_range",
-        "reached_low": null,
-        "reached_mid": null,
-        "closes_used": 0
-      }
+        "label": "reached_mid",
+        "reached_low": true,
+        "reached_mid": true,
+        "closes_used": 15
+      },
+      "entry_vs_range": "above_high"
     },
     {
       "episode_id": "sp500:BMY:primary:2026-12-14",
@@ -1555,7 +1627,7 @@
       "matched_excess": -0.003097576770855576,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-12-23.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-23.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 5000.0,
       "entry_reference_unit": "GBX",
@@ -1571,7 +1643,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/aim/screen/research/CAM.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/CAM.L.json"
@@ -2172,7 +2244,7 @@
       "matched_excess": 0.028716547641933425,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-20.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-20.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 57.2,
       "entry_reference_unit": "GBX",
@@ -2195,7 +2267,7 @@
       "inputs": {
         "financials_path": "docs/data/research/DATA.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/DATA.L.json"
@@ -3153,7 +3225,7 @@
       "matched_excess": 0.03487213037075492,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-18.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-18.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 405.4,
       "entry_reference_unit": "GBX",
@@ -3176,7 +3248,7 @@
       "inputs": {
         "financials_path": "docs/data/research/HOC.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HOC.L.json"
@@ -5790,7 +5862,7 @@
       "matched_excess": 0.04605040033041171,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-11-16.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-16.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 17.21,
       "entry_reference_unit": "EUR",
@@ -5806,7 +5878,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/bel20/screen/research/UMI.BR/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/UMI.BR.json"
@@ -5976,11 +6048,18 @@
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": null,
+      "statement_currency": "GBP",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "GBP",
+        "sources": [
+          {
+            "source": "filing_body_unit",
+            "path": "docs/data/research/WIX.L/sources/filings/bodies/af05e5a105c5b7d4.txt",
+            "published_at": "2026-09-15",
+            "headline": "Wickes Group Plc \u2013 Interim Results 2026",
+            "currency": "GBP"
+          }
+        ]
       },
       "method": null,
       "inputs": {
@@ -6313,7 +6392,7 @@
       "matched_excess": 0.052528589716586346,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-11-12.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-12.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 21.04,
       "entry_reference_unit": "HKD",
@@ -6336,7 +6415,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/hang_seng/screen/research/6690.HK/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/6690.HK.json"
@@ -6506,8 +6585,8 @@
       "fair_cost_return": -0.02026740105283681,
       "matched_excess": 0.0008040686027283202,
       "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-30.",
+      "reason": "reporting_currency_unstated",
+      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 51.05,
       "entry_reference_unit": "CAD",
@@ -6522,8 +6601,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/tsx60/screen/research/ABX.TO/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
+        "financials_state": "file",
+        "fetched_at": "2026-11-03",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ABX.TO.json"
@@ -6597,7 +6676,7 @@
       "matched_excess": 0.0661261245190387,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 157.4,
       "entry_reference_unit": "GBX",
@@ -6620,7 +6699,7 @@
       "inputs": {
         "financials_path": "docs/data/research/ALFA.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ALFA.L.json"
@@ -6966,7 +7045,7 @@
       "matched_excess": 0.048478444801445884,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-06 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 593.0,
       "entry_reference_unit": "GBX",
@@ -6978,9 +7057,9 @@
         "sources": [
           {
             "source": "filing_body_unit",
-            "path": "docs/data/research/BAG.L/sources/filings/bodies/ch_SC005653_MzUyMDYzNzA3OGFkaXF6a2N4.txt",
-            "published_at": "2026-05-12",
-            "headline": "Companies House accounts \u2014 accounts-with-accounts-type-group",
+            "path": "docs/data/research/BAG.L/sources/filings/bodies/2add1064315590d8.txt",
+            "published_at": "2026-09-29",
+            "headline": "Interim Results",
             "currency": "GBP"
           }
         ]
@@ -6989,7 +7068,7 @@
       "inputs": {
         "financials_path": "docs/data/research/BAG.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-06",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/BAG.L.json"
@@ -7347,7 +7426,7 @@
       "matched_excess": 0.01969572204518384,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-11-11.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-11.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 3.6,
       "entry_reference_unit": "AUD",
@@ -7370,7 +7449,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/asx200/screen/research/BWP.AX/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/BWP.AX.json"
@@ -7399,7 +7478,7 @@
       "matched_excess": 0.011273142103916086,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-23 is after the signal session 2026-12-22.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-22.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 2078.0,
       "entry_reference_unit": "GBX",
@@ -7422,7 +7501,7 @@
       "inputs": {
         "financials_path": "docs/data/research/BWY.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-23",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/BWY.L.json"
@@ -7503,7 +7582,7 @@
       "matched_excess": -0.023778138575563955,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-11-09.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-09.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 5400.0,
       "entry_reference_unit": "GBX",
@@ -7519,7 +7598,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/aim/screen/research/CAM.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/CAM.L.json"
@@ -7852,7 +7931,7 @@
       "matched_excess": -0.02964655769414505,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-12-20.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-20.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": null,
       "entry_reference_unit": "GBX",
@@ -7875,7 +7954,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/aim/screen/research/CRW.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/CRW.L.json"
@@ -7956,7 +8035,7 @@
       "matched_excess": -0.06777318007919049,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 64.0,
       "entry_reference_unit": "GBX",
@@ -7979,7 +8058,7 @@
       "inputs": {
         "financials_path": "docs/data/research/DATA.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/DATA.L.json"
@@ -8120,7 +8199,7 @@
       "matched_excess": 0.009527326140182223,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-09 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 229.0,
       "entry_reference_unit": "GBX",
@@ -8143,7 +8222,7 @@
       "inputs": {
         "financials_path": "docs/data/research/DOM.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-09",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/DOM.L.json"
@@ -8170,9 +8249,9 @@
       "mature": false,
       "fair_cost_return": -0.021193112467305982,
       "matched_excess": -0.02849478053930503,
-      "verdict": "range",
-      "reason": null,
-      "reason_detail": "",
+      "verdict": "insufficient_data",
+      "reason": "financials_after_signal",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 227.0,
       "entry_reference_unit": "GBX",
@@ -8191,93 +8270,25 @@
           }
         ]
       },
-      "method": "normalised_earnings",
+      "method": null,
       "inputs": {
         "financials_path": "docs/data/research/DOM.L/sources/financials_annual.json",
-        "financials_state": "file",
-        "fetched_at": "2026-12-09",
-        "eps_label": "Diluted EPS",
-        "years": [
-          {
-            "year": 2022,
-            "eps": 0.187,
-            "fcf": 65400000.0,
-            "shares": 436037579.0,
-            "fcf_per_share": 0.149987
-          },
-          {
-            "year": 2023,
-            "eps": 0.279,
-            "fcf": 92700000.0,
-            "shares": 412321922.0,
-            "fcf_per_share": 0.224824
-          },
-          {
-            "year": 2024,
-            "eps": 0.228,
-            "fcf": 85000000.0,
-            "shares": 396301908.0,
-            "fcf_per_share": 0.214483
-          },
-          {
-            "year": 2025,
-            "eps": 0.15,
-            "fcf": 79800000.0,
-            "shares": 390266510.0,
-            "fcf_per_share": 0.204476
-          }
-        ],
-        "share_label": "Diluted Average Shares",
-        "normalised_per_share": 0.211,
-        "latest_per_share": 0.15,
-        "normalised_unit": "GBP",
-        "implied_trailing_pe": 15.1333,
-        "implied_trailing_pe_close": 2.27,
-        "implied_trailing_pe_eps": 0.15,
-        "implied_trailing_pe_currency": "GBP",
-        "fx": null,
-        "normalised_per_share_price_units": 21.1,
+        "financials_state": "file_after_signal",
+        "fetched_at": "2027-01-01",
+        "eps_label": null,
+        "years": [],
         "chart_path": "docs/data/charts/DOM.L.json"
       },
-      "range": {
-        "low": 211.0,
-        "mid": 316.5,
-        "high": 422.0,
-        "unit": "GBX"
-      },
-      "margin_of_safety": 0.28278,
-      "reverse_dcf": {
-        "status": "computed",
-        "growth": 0,
-        "discounts": {
-          "value_low": 0.1,
-          "value_mid": 0.08,
-          "value_high": 0.06
-        },
-        "latest_per_share": 15.0,
-        "low": 150.0,
-        "mid": 187.5,
-        "high": 250.0,
-        "cross_check": "outside_band",
-        "implied_earnings_yield": 0.092952
-      },
-      "fcf_per_share_cross_check": {
-        "method": "fcf_per_share",
-        "normalised_per_share": 19.84425,
-        "range": {
-          "low": 198.4425,
-          "mid": 297.6638,
-          "high": 396.885
-        },
-        "cross_check": "inside_band"
-      },
+      "range": null,
+      "margin_of_safety": null,
+      "reverse_dcf": null,
+      "fcf_per_share_cross_check": null,
       "recovery": {
         "label": "not_closed",
         "reached_low": null,
         "reached_mid": null,
         "closes_used": 0
-      },
-      "entry_vs_range": "between_low_and_mid"
+      }
     },
     {
       "episode_id": "ftse350:DSCV.L:buy_on_signal:2026-11-25",
@@ -8344,7 +8355,7 @@
       "matched_excess": 0.07567357659054112,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-25.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-25.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 3136.0,
       "entry_reference_unit": "GBX",
@@ -8360,7 +8371,7 @@
       "inputs": {
         "financials_path": "docs/data/research/EDV.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/EDV.L.json"
@@ -8892,7 +8903,7 @@
       "matched_excess": 0.04772480854613896,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 696.0,
       "entry_reference_unit": "GBX",
@@ -8915,7 +8926,7 @@
       "inputs": {
         "financials_path": "docs/data/research/GFRD.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/GFRD.L.json"
@@ -8944,7 +8955,7 @@
       "matched_excess": -0.023888149214993007,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 1047.6,
       "entry_reference_unit": "GBX",
@@ -8967,7 +8978,7 @@
       "inputs": {
         "financials_path": "docs/data/research/GFTU.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/GFTU.L.json"
@@ -9362,7 +9373,7 @@
       "matched_excess": 0.030271719907546554,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 1916.83,
       "entry_reference_unit": "GBX",
@@ -9378,7 +9389,7 @@
       "inputs": {
         "financials_path": "docs/data/research/GSK.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/GSK.L.json"
@@ -9407,7 +9418,7 @@
       "matched_excess": 0.016132965256467388,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 255.47,
       "entry_reference_unit": "GBX",
@@ -9423,7 +9434,7 @@
       "inputs": {
         "financials_path": "docs/data/research/HFD.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HFD.L.json"
@@ -9537,22 +9548,22 @@
       "matched_excess": 0.07058628644329305,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 1625.0,
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": "EUR",
+      "statement_currency": "GBP",
       "currency": {
-        "currency": "EUR",
+        "currency": "GBP",
         "sources": [
           {
             "source": "filing_body_unit",
-            "path": "docs/data/research/HIK.L/sources/filings/bodies/ch_05557934_MzMzNzcwNjQxNGFkaXF6a2N4.txt",
-            "published_at": "2022-04-29",
+            "path": "docs/data/research/HIK.L/sources/filings/bodies/ch_05557934_MzMwMDQ5MDMxNmFkaXF6a2N4.txt",
+            "published_at": "2021-05-14",
             "headline": "Companies House accounts \u2014 accounts-with-accounts-type-group",
-            "currency": "EUR"
+            "currency": "GBP"
           }
         ]
       },
@@ -9560,7 +9571,7 @@
       "inputs": {
         "financials_path": "docs/data/research/HIK.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HIK.L.json"
@@ -9589,7 +9600,7 @@
       "matched_excess": -0.02318701926084836,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-12-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 361.8,
       "entry_reference_unit": "GBX",
@@ -9612,7 +9623,7 @@
       "inputs": {
         "financials_path": "docs/data/research/HLN.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HLN.L.json"
@@ -9641,7 +9652,7 @@
       "matched_excess": -0.06476926014213197,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-15.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-15.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": null,
       "entry_reference_unit": "GBX",
@@ -9664,7 +9675,7 @@
       "inputs": {
         "financials_path": "docs/data/research/HOC.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HOC.L.json"
@@ -9778,7 +9789,7 @@
       "matched_excess": 0.01150849098366351,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-22 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 456.65,
       "entry_reference_unit": "GBX",
@@ -9794,7 +9805,7 @@
       "inputs": {
         "financials_path": "docs/data/research/IAG.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-22",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/IAG.L.json"
@@ -10795,7 +10806,7 @@
       "matched_excess": -0.0007151994795433058,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 4424.0,
       "entry_reference_unit": "GBX",
@@ -10818,7 +10829,7 @@
       "inputs": {
         "financials_path": "docs/data/research/MGNS.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/MGNS.L.json"
@@ -10899,7 +10910,7 @@
       "matched_excess": 0.15211218147283762,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 208.0,
       "entry_reference_unit": "GBX",
@@ -10915,7 +10926,7 @@
       "inputs": {
         "financials_path": "docs/data/research/MONY.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/MONY.L.json"
@@ -11504,7 +11515,7 @@
       "matched_excess": -0.007404672980725625,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 507.5,
       "entry_reference_unit": "GBX",
@@ -11527,7 +11538,7 @@
       "inputs": {
         "financials_path": "docs/data/research/OSB.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/OSB.L.json"
@@ -12179,7 +12190,7 @@
       "matched_excess": -0.12244361099340258,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-22 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 92.7,
       "entry_reference_unit": "GBX",
@@ -12202,7 +12213,7 @@
       "inputs": {
         "financials_path": "docs/data/research/RNK.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-22",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/RNK.L.json"
@@ -12231,7 +12242,7 @@
       "matched_excess": 0.025293243925852082,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-29.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-29.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": null,
       "entry_reference_unit": "GBX",
@@ -12254,7 +12265,7 @@
       "inputs": {
         "financials_path": "docs/data/research/RS1.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/RS1.L.json"
@@ -12380,7 +12391,7 @@
       "matched_excess": 0.09496932432998044,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 1138.5,
       "entry_reference_unit": "GBX",
@@ -12403,7 +12414,7 @@
       "inputs": {
         "financials_path": "docs/data/research/SN.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/SN.L.json"
@@ -12946,7 +12957,7 @@
       "matched_excess": 0.02446991592647285,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-12-13.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-13.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": null,
       "entry_reference_unit": "EUR",
@@ -12962,7 +12973,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/bel20/screen/research/UMI.BR/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/UMI.BR.json"
@@ -13264,11 +13275,18 @@
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": null,
+      "statement_currency": "GBP",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "GBP",
+        "sources": [
+          {
+            "source": "filing_body_unit",
+            "path": "docs/data/research/WIX.L/sources/filings/bodies/af05e5a105c5b7d4.txt",
+            "published_at": "2026-09-15",
+            "headline": "Wickes Group Plc \u2013 Interim Results 2026",
+            "currency": "GBP"
+          }
+        ]
       },
       "method": null,
       "inputs": {
@@ -14382,7 +14400,7 @@
       "matched_excess": 0.014399543686663581,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-28 is after the signal session 2026-11-10.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-10.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 4392.0,
       "entry_reference_unit": "GBX",
@@ -14398,7 +14416,7 @@
       "inputs": {
         "financials_path": "docs/data/research/CKN.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-28",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/CKN.L.json"
@@ -14427,7 +14445,7 @@
       "matched_excess": 0.002909698547861674,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-20 is after the signal session 2026-11-25.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-25.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 229.5,
       "entry_reference_unit": "GBX",
@@ -14443,7 +14461,7 @@
       "inputs": {
         "financials_path": "docs/data/research/COST.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-20",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/COST.L.json"
@@ -14637,7 +14655,7 @@
       "matched_excess": 0.010253991401697624,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-03 is after the signal session 2026-11-30.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-30.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 47.1,
       "entry_reference_unit": "GBX",
@@ -14660,7 +14678,7 @@
       "inputs": {
         "financials_path": "docs/data/research/DOCS.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-03",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/DOCS.L.json"
@@ -14687,9 +14705,9 @@
       "mature": false,
       "fair_cost_return": -0.0031662777129521326,
       "matched_excess": -0.004393752356317652,
-      "verdict": "range",
-      "reason": null,
-      "reason_detail": "",
+      "verdict": "insufficient_data",
+      "reason": "financials_after_signal",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-16.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 42.8,
       "entry_reference_unit": "GBX",
@@ -14708,93 +14726,25 @@
           }
         ]
       },
-      "method": "normalised_earnings",
+      "method": null,
       "inputs": {
         "financials_path": "docs/data/research/DOCS.L/sources/financials_annual.json",
-        "financials_state": "file",
-        "fetched_at": "2026-12-03",
-        "eps_label": "Diluted EPS",
-        "years": [
-          {
-            "year": 2023,
-            "eps": 0.129,
-            "fcf": 21300000.0,
-            "shares": 1001200000.0,
-            "fcf_per_share": 0.021274
-          },
-          {
-            "year": 2024,
-            "eps": 0.07,
-            "fcf": 139500000.0,
-            "shares": 985600000.0,
-            "fcf_per_share": 0.141538
-          },
-          {
-            "year": 2025,
-            "eps": 0.005,
-            "fcf": 177600000.0,
-            "shares": 974100000.0,
-            "fcf_per_share": 0.182322
-          },
-          {
-            "year": 2026,
-            "eps": 0.024,
-            "fcf": 130800000.0,
-            "shares": 979600000.0,
-            "fcf_per_share": 0.133524
-          }
-        ],
-        "share_label": "Diluted Average Shares",
-        "normalised_per_share": 0.057,
-        "latest_per_share": 0.024,
-        "normalised_unit": "GBP",
-        "implied_trailing_pe": 17.8333,
-        "implied_trailing_pe_close": 0.428,
-        "implied_trailing_pe_eps": 0.024,
-        "implied_trailing_pe_currency": "GBP",
-        "fx": null,
-        "normalised_per_share_price_units": 5.7,
+        "financials_state": "file_after_signal",
+        "fetched_at": "2027-01-01",
+        "eps_label": null,
+        "years": [],
         "chart_path": "docs/data/charts/DOCS.L.json"
       },
-      "range": {
-        "low": 57.0,
-        "mid": 85.5,
-        "high": 114.0,
-        "unit": "GBX"
-      },
-      "margin_of_safety": 0.499415,
-      "reverse_dcf": {
-        "status": "computed",
-        "growth": 0,
-        "discounts": {
-          "value_low": 0.1,
-          "value_mid": 0.08,
-          "value_high": 0.06
-        },
-        "latest_per_share": 2.4,
-        "low": 24.0,
-        "mid": 30.0,
-        "high": 40.0,
-        "cross_check": "outside_band",
-        "implied_earnings_yield": 0.133178
-      },
-      "fcf_per_share_cross_check": {
-        "method": "fcf_per_share",
-        "normalised_per_share": 11.966466,
-        "range": {
-          "low": 119.6647,
-          "mid": 179.497,
-          "high": 239.3293
-        },
-        "cross_check": "outside_band"
-      },
+      "range": null,
+      "margin_of_safety": null,
+      "reverse_dcf": null,
+      "fcf_per_share_cross_check": null,
       "recovery": {
-        "label": "not_reached",
-        "reached_low": false,
-        "reached_mid": false,
-        "closes_used": 2
-      },
-      "entry_vs_range": "below_low"
+        "label": "no_range",
+        "reached_low": null,
+        "reached_mid": null,
+        "closes_used": 0
+      }
     },
     {
       "episode_id": "euro_stoxx50:ENI.MI:decline_rejected_shadow:2026-12-16",
@@ -16009,7 +15959,7 @@
       "matched_excess": -0.01732600023397044,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-11-25.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-25.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 66.65,
       "entry_reference_unit": "EUR",
@@ -16025,7 +15975,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/atx/screen/research/OMV.VI/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/OMV.VI.json"
@@ -16054,7 +16004,7 @@
       "matched_excess": 0.009101573727646878,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-12-14.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-14.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 65.2,
       "entry_reference_unit": "EUR",
@@ -16070,7 +16020,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/atx/screen/research/OMV.VI/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/OMV.VI.json"
@@ -16684,23 +16634,30 @@
       "matched_excess": -0.017534894513920315,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-27 is after the signal session 2026-11-19.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 3574.5,
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": null,
+      "statement_currency": "EUR",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "EUR",
+        "sources": [
+          {
+            "source": "filing_body_unit",
+            "path": "docs/data/research/SHEL.L/sources/filings/bodies/ch_04366849_MzUwMzc2NjM2MGFkaXF6a2N4.txt",
+            "published_at": "2026-02-09",
+            "headline": "Companies House accounts \u2014 accounts-with-accounts-type-interim",
+            "currency": "EUR"
+          }
+        ]
       },
       "method": null,
       "inputs": {
         "financials_path": "docs/data/research/SHEL.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-27",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/SHEL.L.json"
@@ -16729,23 +16686,30 @@
       "matched_excess": 0.01558772758815476,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-27 is after the signal session 2026-12-16.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-16.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 3490.0,
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": null,
+      "statement_currency": "EUR",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "EUR",
+        "sources": [
+          {
+            "source": "filing_body_unit",
+            "path": "docs/data/research/SHEL.L/sources/filings/bodies/ch_04366849_MzU2MDQ1MDg0MmFkaXF6a2N4.txt",
+            "published_at": "2026-12-16",
+            "headline": "Companies House accounts \u2014 accounts-with-accounts-type-interim",
+            "currency": "EUR"
+          }
+        ]
       },
       "method": null,
       "inputs": {
         "financials_path": "docs/data/research/SHEL.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-27",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/SHEL.L.json"
@@ -17753,8 +17717,8 @@
       "fair_cost_return": 0.07221308724832204,
       "matched_excess": 0.03528665440539775,
       "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-18.",
+      "reason": "reporting_currency_unstated",
+      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 49.15,
       "entry_reference_unit": "CAD",
@@ -17769,8 +17733,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/tsx60/screen/research/ABX.TO/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
+        "financials_state": "file",
+        "fetched_at": "2026-11-03",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ABX.TO.json"
@@ -17843,8 +17807,8 @@
       "fair_cost_return": -0.07359324330531453,
       "matched_excess": -0.13606327933714812,
       "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
+      "reason": "reporting_currency_unstated",
+      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 221.68,
       "entry_reference_unit": "USD",
@@ -17859,8 +17823,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/nasdaq100/screen/research/ADBE/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
+        "financials_state": "file",
+        "fetched_at": "2026-09-23",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ADBE.json"
@@ -18164,9 +18128,9 @@
       "mature": false,
       "fair_cost_return": 0.09446920330283409,
       "matched_excess": 0.01678290606129436,
-      "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
+      "verdict": "range",
+      "reason": null,
+      "reason_detail": "",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 46.67,
       "entry_reference_unit": "USD",
@@ -18185,25 +18149,97 @@
           }
         ]
       },
-      "method": null,
+      "method": "normalised_earnings",
       "inputs": {
         "financials_path": "docs/data/library/markets/nasdaq100/screen/research/BKR/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
-        "eps_label": null,
-        "years": [],
+        "financials_state": "file",
+        "fetched_at": "2026-10-29",
+        "eps_label": "Diluted EPS",
+        "years": [
+          {
+            "year": 2022,
+            "eps": -0.61,
+            "fcf": 899000000.0,
+            "shares": 987000000.0,
+            "fcf_per_share": 0.910841
+          },
+          {
+            "year": 2023,
+            "eps": 1.91,
+            "fcf": 1838000000.0,
+            "shares": 1015000000.0,
+            "fcf_per_share": 1.810837
+          },
+          {
+            "year": 2024,
+            "eps": 2.98,
+            "fcf": 2054000000.0,
+            "shares": 1001000000.0,
+            "fcf_per_share": 2.051948
+          },
+          {
+            "year": 2025,
+            "eps": 2.6,
+            "fcf": 2537000000.0,
+            "shares": 994000000.0,
+            "fcf_per_share": 2.552314
+          }
+        ],
+        "share_label": "Diluted Average Shares",
+        "normalised_per_share": 1.72,
+        "latest_per_share": 2.6,
+        "normalised_unit": "EUR",
+        "implied_trailing_pe": 16.3345,
+        "implied_trailing_pe_close": 42.4697,
+        "implied_trailing_pe_eps": 2.6,
+        "implied_trailing_pe_currency": "EUR",
+        "fx": {
+          "pair": "USD per EUR",
+          "rate": 1.0989,
+          "as_of_rule": "latest macro marker on or before the signal session"
+        },
+        "normalised_per_share_price_units": 1.890108,
         "chart_path": "docs/data/charts/BKR.json"
       },
-      "range": null,
-      "margin_of_safety": null,
-      "reverse_dcf": null,
-      "fcf_per_share_cross_check": null,
+      "range": {
+        "low": 18.9011,
+        "mid": 28.3516,
+        "high": 37.8022,
+        "unit": "USD"
+      },
+      "margin_of_safety": -0.646115,
+      "reverse_dcf": {
+        "status": "computed",
+        "growth": 0,
+        "discounts": {
+          "value_low": 0.1,
+          "value_mid": 0.08,
+          "value_high": 0.06
+        },
+        "latest_per_share": 2.85714,
+        "low": 28.5714,
+        "mid": 35.7142,
+        "high": 47.619,
+        "cross_check": "inside_band",
+        "implied_earnings_yield": 0.040499
+      },
+      "fcf_per_share_cross_check": {
+        "method": "fcf_per_share",
+        "normalised_per_share": 2.012619,
+        "range": {
+          "low": 20.1262,
+          "mid": 30.1893,
+          "high": 40.2524
+        },
+        "cross_check": "inside_band"
+      },
       "recovery": {
-        "label": "no_range",
-        "reached_low": null,
-        "reached_mid": null,
-        "closes_used": 0
-      }
+        "label": "reached_mid",
+        "reached_low": true,
+        "reached_mid": true,
+        "closes_used": 8
+      },
+      "entry_vs_range": "above_high"
     },
     {
       "episode_id": "sp500:BMY:draft_v0_exit:2026-12-14",
@@ -18509,7 +18545,7 @@
       "matched_excess": -0.003097576770855576,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-12-23.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-23.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 5000.0,
       "entry_reference_unit": "GBX",
@@ -18525,7 +18561,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/aim/screen/research/CAM.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/CAM.L.json"
@@ -19126,7 +19162,7 @@
       "matched_excess": 0.07652687940469005,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-20.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-20.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 57.2,
       "entry_reference_unit": "GBX",
@@ -19149,7 +19185,7 @@
       "inputs": {
         "financials_path": "docs/data/research/DATA.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/DATA.L.json"
@@ -20107,7 +20143,7 @@
       "matched_excess": 0.03267444644558065,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-18.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-18.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 405.4,
       "entry_reference_unit": "GBX",
@@ -20130,7 +20166,7 @@
       "inputs": {
         "financials_path": "docs/data/research/HOC.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HOC.L.json"
@@ -22744,7 +22780,7 @@
       "matched_excess": 0.06348322426652905,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-11-16.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-16.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 17.21,
       "entry_reference_unit": "EUR",
@@ -22760,7 +22796,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/bel20/screen/research/UMI.BR/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/UMI.BR.json"
@@ -22930,11 +22966,18 @@
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": null,
+      "statement_currency": "GBP",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "GBP",
+        "sources": [
+          {
+            "source": "filing_body_unit",
+            "path": "docs/data/research/WIX.L/sources/filings/bodies/af05e5a105c5b7d4.txt",
+            "published_at": "2026-09-15",
+            "headline": "Wickes Group Plc \u2013 Interim Results 2026",
+            "currency": "GBP"
+          }
+        ]
       },
       "method": null,
       "inputs": {
@@ -23304,8 +23347,8 @@
       "fair_cost_return": 0.07221308724832204,
       "matched_excess": 0.03528665440539775,
       "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-18.",
+      "reason": "reporting_currency_unstated",
+      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 49.15,
       "entry_reference_unit": "CAD",
@@ -23320,8 +23363,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/tsx60/screen/research/ABX.TO/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
+        "financials_state": "file",
+        "fetched_at": "2026-11-03",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ABX.TO.json"
@@ -23394,8 +23437,8 @@
       "fair_cost_return": -0.07359324330531453,
       "matched_excess": -0.13606327933714812,
       "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
+      "reason": "reporting_currency_unstated",
+      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 221.68,
       "entry_reference_unit": "USD",
@@ -23410,8 +23453,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/nasdaq100/screen/research/ADBE/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
+        "financials_state": "file",
+        "fetched_at": "2026-09-23",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ADBE.json"
@@ -23715,9 +23758,9 @@
       "mature": false,
       "fair_cost_return": 0.03175998661013152,
       "matched_excess": -0.003817737716728116,
-      "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
+      "verdict": "range",
+      "reason": null,
+      "reason_detail": "",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 46.67,
       "entry_reference_unit": "USD",
@@ -23736,25 +23779,97 @@
           }
         ]
       },
-      "method": null,
+      "method": "normalised_earnings",
       "inputs": {
         "financials_path": "docs/data/library/markets/nasdaq100/screen/research/BKR/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
-        "eps_label": null,
-        "years": [],
+        "financials_state": "file",
+        "fetched_at": "2026-10-29",
+        "eps_label": "Diluted EPS",
+        "years": [
+          {
+            "year": 2022,
+            "eps": -0.61,
+            "fcf": 899000000.0,
+            "shares": 987000000.0,
+            "fcf_per_share": 0.910841
+          },
+          {
+            "year": 2023,
+            "eps": 1.91,
+            "fcf": 1838000000.0,
+            "shares": 1015000000.0,
+            "fcf_per_share": 1.810837
+          },
+          {
+            "year": 2024,
+            "eps": 2.98,
+            "fcf": 2054000000.0,
+            "shares": 1001000000.0,
+            "fcf_per_share": 2.051948
+          },
+          {
+            "year": 2025,
+            "eps": 2.6,
+            "fcf": 2537000000.0,
+            "shares": 994000000.0,
+            "fcf_per_share": 2.552314
+          }
+        ],
+        "share_label": "Diluted Average Shares",
+        "normalised_per_share": 1.72,
+        "latest_per_share": 2.6,
+        "normalised_unit": "EUR",
+        "implied_trailing_pe": 16.3345,
+        "implied_trailing_pe_close": 42.4697,
+        "implied_trailing_pe_eps": 2.6,
+        "implied_trailing_pe_currency": "EUR",
+        "fx": {
+          "pair": "USD per EUR",
+          "rate": 1.0989,
+          "as_of_rule": "latest macro marker on or before the signal session"
+        },
+        "normalised_per_share_price_units": 1.890108,
         "chart_path": "docs/data/charts/BKR.json"
       },
-      "range": null,
-      "margin_of_safety": null,
-      "reverse_dcf": null,
-      "fcf_per_share_cross_check": null,
+      "range": {
+        "low": 18.9011,
+        "mid": 28.3516,
+        "high": 37.8022,
+        "unit": "USD"
+      },
+      "margin_of_safety": -0.646115,
+      "reverse_dcf": {
+        "status": "computed",
+        "growth": 0,
+        "discounts": {
+          "value_low": 0.1,
+          "value_mid": 0.08,
+          "value_high": 0.06
+        },
+        "latest_per_share": 2.85714,
+        "low": 28.5714,
+        "mid": 35.7142,
+        "high": 47.619,
+        "cross_check": "inside_band",
+        "implied_earnings_yield": 0.040499
+      },
+      "fcf_per_share_cross_check": {
+        "method": "fcf_per_share",
+        "normalised_per_share": 2.012619,
+        "range": {
+          "low": 20.1262,
+          "mid": 30.1893,
+          "high": 40.2524
+        },
+        "cross_check": "inside_band"
+      },
       "recovery": {
-        "label": "no_range",
-        "reached_low": null,
-        "reached_mid": null,
-        "closes_used": 0
-      }
+        "label": "reached_mid",
+        "reached_low": true,
+        "reached_mid": true,
+        "closes_used": 15
+      },
+      "entry_vs_range": "above_high"
     },
     {
       "episode_id": "sp500:BMY:ladder_no_deadline:2026-12-14",
@@ -24060,7 +24175,7 @@
       "matched_excess": -0.003097576770855576,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-12-23.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-23.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 5000.0,
       "entry_reference_unit": "GBX",
@@ -24076,7 +24191,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/aim/screen/research/CAM.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/CAM.L.json"
@@ -24677,7 +24792,7 @@
       "matched_excess": 0.028716547641933425,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-20.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-20.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 57.2,
       "entry_reference_unit": "GBX",
@@ -24700,7 +24815,7 @@
       "inputs": {
         "financials_path": "docs/data/research/DATA.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/DATA.L.json"
@@ -25658,7 +25773,7 @@
       "matched_excess": 0.03487213037075492,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-18.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-18.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 405.4,
       "entry_reference_unit": "GBX",
@@ -25681,7 +25796,7 @@
       "inputs": {
         "financials_path": "docs/data/research/HOC.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HOC.L.json"
@@ -28295,7 +28410,7 @@
       "matched_excess": 0.04605040033041171,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-11-16.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-16.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 17.21,
       "entry_reference_unit": "EUR",
@@ -28311,7 +28426,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/bel20/screen/research/UMI.BR/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/UMI.BR.json"
@@ -28481,11 +28596,18 @@
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": null,
+      "statement_currency": "GBP",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "GBP",
+        "sources": [
+          {
+            "source": "filing_body_unit",
+            "path": "docs/data/research/WIX.L/sources/filings/bodies/af05e5a105c5b7d4.txt",
+            "published_at": "2026-09-15",
+            "headline": "Wickes Group Plc \u2013 Interim Results 2026",
+            "currency": "GBP"
+          }
+        ]
       },
       "method": null,
       "inputs": {
@@ -28855,8 +28977,8 @@
       "fair_cost_return": 0.0541761744966443,
       "matched_excess": 0.03555867063729998,
       "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-18.",
+      "reason": "reporting_currency_unstated",
+      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 49.15,
       "entry_reference_unit": "CAD",
@@ -28871,8 +28993,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/tsx60/screen/research/ABX.TO/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
+        "financials_state": "file",
+        "fetched_at": "2026-11-03",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ABX.TO.json"
@@ -28945,8 +29067,8 @@
       "fair_cost_return": -0.062201942951632894,
       "matched_excess": -0.08493813250008442,
       "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
+      "reason": "reporting_currency_unstated",
+      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 221.68,
       "entry_reference_unit": "USD",
@@ -28961,8 +29083,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/library/markets/nasdaq100/screen/research/ADBE/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
+        "financials_state": "file",
+        "fetched_at": "2026-09-23",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/ADBE.json"
@@ -29266,9 +29388,9 @@
       "mature": false,
       "fair_cost_return": 0.0638956706092389,
       "matched_excess": 0.010957940219784544,
-      "verdict": "insufficient_data",
-      "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
+      "verdict": "range",
+      "reason": null,
+      "reason_detail": "",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 46.67,
       "entry_reference_unit": "USD",
@@ -29287,25 +29409,97 @@
           }
         ]
       },
-      "method": null,
+      "method": "normalised_earnings",
       "inputs": {
         "financials_path": "docs/data/library/markets/nasdaq100/screen/research/BKR/sources/financials_annual.json",
-        "financials_state": "file_after_signal",
-        "fetched_at": "2027-01-01",
-        "eps_label": null,
-        "years": [],
+        "financials_state": "file",
+        "fetched_at": "2026-10-29",
+        "eps_label": "Diluted EPS",
+        "years": [
+          {
+            "year": 2022,
+            "eps": -0.61,
+            "fcf": 899000000.0,
+            "shares": 987000000.0,
+            "fcf_per_share": 0.910841
+          },
+          {
+            "year": 2023,
+            "eps": 1.91,
+            "fcf": 1838000000.0,
+            "shares": 1015000000.0,
+            "fcf_per_share": 1.810837
+          },
+          {
+            "year": 2024,
+            "eps": 2.98,
+            "fcf": 2054000000.0,
+            "shares": 1001000000.0,
+            "fcf_per_share": 2.051948
+          },
+          {
+            "year": 2025,
+            "eps": 2.6,
+            "fcf": 2537000000.0,
+            "shares": 994000000.0,
+            "fcf_per_share": 2.552314
+          }
+        ],
+        "share_label": "Diluted Average Shares",
+        "normalised_per_share": 1.72,
+        "latest_per_share": 2.6,
+        "normalised_unit": "EUR",
+        "implied_trailing_pe": 16.3345,
+        "implied_trailing_pe_close": 42.4697,
+        "implied_trailing_pe_eps": 2.6,
+        "implied_trailing_pe_currency": "EUR",
+        "fx": {
+          "pair": "USD per EUR",
+          "rate": 1.0989,
+          "as_of_rule": "latest macro marker on or before the signal session"
+        },
+        "normalised_per_share_price_units": 1.890108,
         "chart_path": "docs/data/charts/BKR.json"
       },
-      "range": null,
-      "margin_of_safety": null,
-      "reverse_dcf": null,
-      "fcf_per_share_cross_check": null,
+      "range": {
+        "low": 18.9011,
+        "mid": 28.3516,
+        "high": 37.8022,
+        "unit": "USD"
+      },
+      "margin_of_safety": -0.646115,
+      "reverse_dcf": {
+        "status": "computed",
+        "growth": 0,
+        "discounts": {
+          "value_low": 0.1,
+          "value_mid": 0.08,
+          "value_high": 0.06
+        },
+        "latest_per_share": 2.85714,
+        "low": 28.5714,
+        "mid": 35.7142,
+        "high": 47.619,
+        "cross_check": "inside_band",
+        "implied_earnings_yield": 0.040499
+      },
+      "fcf_per_share_cross_check": {
+        "method": "fcf_per_share",
+        "normalised_per_share": 2.012619,
+        "range": {
+          "low": 20.1262,
+          "mid": 30.1893,
+          "high": 40.2524
+        },
+        "cross_check": "inside_band"
+      },
       "recovery": {
         "label": "not_closed",
         "reached_low": null,
         "reached_mid": null,
         "closes_used": 0
-      }
+      },
+      "entry_vs_range": "above_high"
     },
     {
       "episode_id": "sp500:BMY:leave_tier:2026-12-14",
@@ -29611,7 +29805,7 @@
       "matched_excess": -0.003097576770855576,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-12-23.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-23.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 5000.0,
       "entry_reference_unit": "GBX",
@@ -29627,7 +29821,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/aim/screen/research/CAM.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/CAM.L.json"
@@ -30228,7 +30422,7 @@
       "matched_excess": -0.01377382414685483,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-20.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-20.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 57.2,
       "entry_reference_unit": "GBX",
@@ -30251,7 +30445,7 @@
       "inputs": {
         "financials_path": "docs/data/research/DATA.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/DATA.L.json"
@@ -31209,7 +31403,7 @@
       "matched_excess": -0.007373920851020618,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-30 is after the signal session 2026-11-18.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-18.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 405.4,
       "entry_reference_unit": "GBX",
@@ -31232,7 +31426,7 @@
       "inputs": {
         "financials_path": "docs/data/research/HOC.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-30",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HOC.L.json"
@@ -33846,7 +34040,7 @@
       "matched_excess": 0.0593174392516973,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-11-16.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-16.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 17.21,
       "entry_reference_unit": "EUR",
@@ -33862,7 +34056,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/bel20/screen/research/UMI.BR/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/UMI.BR.json"
@@ -34032,11 +34226,18 @@
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": null,
+      "statement_currency": "GBP",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "GBP",
+        "sources": [
+          {
+            "source": "filing_body_unit",
+            "path": "docs/data/research/WIX.L/sources/filings/bodies/af05e5a105c5b7d4.txt",
+            "published_at": "2026-09-15",
+            "headline": "Wickes Group Plc \u2013 Interim Results 2026",
+            "currency": "GBP"
+          }
+        ]
       },
       "method": null,
       "inputs": {
@@ -35104,7 +35305,7 @@
       "matched_excess": -0.009433756719548185,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-10 is after the signal session 2026-11-20.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-20.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 250.4,
       "entry_reference_unit": "GBX",
@@ -35120,7 +35321,7 @@
       "inputs": {
         "financials_path": "docs/data/research/HBR.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-10",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HBR.L.json"
@@ -35148,8 +35349,8 @@
       "fair_cost_return": -0.02012225832656372,
       "matched_excess": -0.006528420999889239,
       "verdict": "insufficient_data",
-      "reason": "reporting_currency_unstated",
-      "reason_detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
+      "reason": "financials_after_signal",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-11.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 246.0,
       "entry_reference_unit": "GBX",
@@ -35164,8 +35365,8 @@
       "method": null,
       "inputs": {
         "financials_path": "docs/data/research/HBR.L/sources/financials_annual.json",
-        "financials_state": "file",
-        "fetched_at": "2026-12-10",
+        "financials_state": "file_after_signal",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/HBR.L.json"
@@ -35629,7 +35830,7 @@
       "matched_excess": -0.01732600023397044,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-11-25.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-25.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 66.65,
       "entry_reference_unit": "EUR",
@@ -35645,7 +35846,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/atx/screen/research/OMV.VI/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/OMV.VI.json"
@@ -35674,7 +35875,7 @@
       "matched_excess": 0.009101573727646878,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-31 is after the signal session 2026-12-14.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-14.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 65.2,
       "entry_reference_unit": "EUR",
@@ -35690,7 +35891,7 @@
       "inputs": {
         "financials_path": "docs/data/library/markets/atx/screen/research/OMV.VI/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-31",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/OMV.VI.json"
@@ -36139,23 +36340,30 @@
       "matched_excess": -0.017534894513920315,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-27 is after the signal session 2026-11-19.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-11-19.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 3574.5,
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": null,
+      "statement_currency": "EUR",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "EUR",
+        "sources": [
+          {
+            "source": "filing_body_unit",
+            "path": "docs/data/research/SHEL.L/sources/filings/bodies/ch_04366849_MzUwMzc2NjM2MGFkaXF6a2N4.txt",
+            "published_at": "2026-02-09",
+            "headline": "Companies House accounts \u2014 accounts-with-accounts-type-interim",
+            "currency": "EUR"
+          }
+        ]
       },
       "method": null,
       "inputs": {
         "financials_path": "docs/data/research/SHEL.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-27",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/SHEL.L.json"
@@ -36184,23 +36392,30 @@
       "matched_excess": 0.01558772758815476,
       "verdict": "insufficient_data",
       "reason": "financials_after_signal",
-      "reason_detail": "financials fetched_at 2026-12-27 is after the signal session 2026-12-16.",
+      "reason_detail": "financials fetched_at 2027-01-01 is after the signal session 2026-12-16.",
       "entry_reference": "signal_session_close",
       "entry_reference_price": 3490.0,
       "entry_reference_unit": "GBX",
       "price_unit": "GBX",
       "major_currency": "GBP",
-      "statement_currency": null,
+      "statement_currency": "EUR",
       "currency": {
-        "reason": "reporting_currency_unstated",
-        "detail": "No point-in-time statement currency. screening_snapshot.fcf.currency is a ticker-suffix default and is not used. A bare $ on the screen note is not used.",
-        "sources": []
+        "currency": "EUR",
+        "sources": [
+          {
+            "source": "filing_body_unit",
+            "path": "docs/data/research/SHEL.L/sources/filings/bodies/ch_04366849_MzU2MDQ1MDg0MmFkaXF6a2N4.txt",
+            "published_at": "2026-12-16",
+            "headline": "Companies House accounts \u2014 accounts-with-accounts-type-interim",
+            "currency": "EUR"
+          }
+        ]
       },
       "method": null,
       "inputs": {
         "financials_path": "docs/data/research/SHEL.L/sources/financials_annual.json",
         "financials_state": "file_after_signal",
-        "fetched_at": "2026-12-27",
+        "fetched_at": "2027-01-01",
         "eps_label": null,
         "years": [],
         "chart_path": "docs/data/charts/SHEL.L.json"
