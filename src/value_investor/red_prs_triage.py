@@ -16,7 +16,6 @@ from value_investor.ci_fix_tasks import (
     build_allowed_paths_for_failures,
     draft_ci_fix_docs_write_guard_task,
     draft_ci_fix_task,
-    parse_docs_write_guard_paths,
 )
 from value_investor.ci_pr_autofix import (
     PrCiDiagnosis,
@@ -159,7 +158,9 @@ def _task_row_for_branch(branch: str, tasks_path: Path) -> dict[str, Any] | None
     return None
 
 
-def _list_pr_comments(pr_number: int, *, repo: str, token: str, limit: int = 40) -> list[dict[str, Any]]:
+def _list_pr_comments(
+    pr_number: int, *, repo: str, token: str, limit: int = 40
+) -> list[dict[str, Any]]:
     from value_investor.ops_monitor import github_api_get
 
     owner, name = repo.split("/", 1)
@@ -275,7 +276,9 @@ def classify_why_not_autofixed(
     evidence = (
         task_row.get("evidence") if task_row and isinstance(task_row.get("evidence"), dict) else {}
     )
-    heal = evidence.get("pr_ci_test_heal") if isinstance(evidence.get("pr_ci_test_heal"), dict) else {}
+    heal = (
+        evidence.get("pr_ci_test_heal") if isinstance(evidence.get("pr_ci_test_heal"), dict) else {}
+    )
     skip = (
         evidence.get("pr_ci_test_heal_skip")
         if isinstance(evidence.get("pr_ci_test_heal_skip"), dict)
@@ -283,7 +286,9 @@ def classify_why_not_autofixed(
     )
     skip_reason = str(skip.get("reason") or "")
     if skip_reason == "fails_on_main" and str(skip.get("head_sha") or "") == head_sha:
-        return "fails_on_main", str(skip.get("detail") or "Failures match main CI; PR heal skipped.")
+        return "fails_on_main", str(
+            skip.get("detail") or "Failures match main CI; PR heal skipped."
+        )
 
     if heal.get("dispatched") and str(heal.get("head_sha") or "") == head_sha:
         return (
@@ -432,7 +437,9 @@ def heal_dispatch_plan_readonly(
     if task_row:
         evidence = task_row.get("evidence") if isinstance(task_row.get("evidence"), dict) else {}
         heal = (
-            evidence.get("pr_ci_test_heal") if isinstance(evidence.get("pr_ci_test_heal"), dict) else {}
+            evidence.get("pr_ci_test_heal")
+            if isinstance(evidence.get("pr_ci_test_heal"), dict)
+            else {}
         )
         if heal.get("dispatched") and str(heal.get("head_sha") or "") == head_sha:
             plan["reason"] = "already_dispatched_for_head"
@@ -564,11 +571,16 @@ def triage_red_pull_request(
     task_id = (
         str(task_row.get("id") or "").strip()
         if task_row
-        else (diagnosis.engineering_task_id or resolve_pr_open_task_id(branch=branch, tasks_path=tasks_path))
+        else (
+            diagnosis.engineering_task_id
+            or resolve_pr_open_task_id(branch=branch, tasks_path=tasks_path)
+        )
     ) or None
 
     policy = policy or _traffic_policy()
-    traffic_state = traffic_state if traffic_state is not None else get_traffic_control_state(tasks_path)
+    traffic_state = (
+        traffic_state if traffic_state is not None else get_traffic_control_state(tasks_path)
+    )
     can_fix, skip_reason = _can_request_fix(
         traffic_state,
         pr_number=pr_number,
@@ -657,7 +669,9 @@ def triage_red_pull_request(
             run_id, _ = _latest_failed_ci_run_id(branch)
             if run_id:
                 ok, detail = _rerun_failed_ci_run(run_id)
-                action_taken = f"rerun_failed_ci: {detail}" if ok else f"rerun_failed_ci_skipped: {detail}"
+                action_taken = (
+                    f"rerun_failed_ci: {detail}" if ok else f"rerun_failed_ci_skipped: {detail}"
+                )
         elif why == "fails_on_main":
             ids = _draft_main_ci_fix_if_needed(
                 diagnosis,
@@ -783,8 +797,7 @@ def check_red_prs_triage_finding(report: RedPrsTriageReport) -> Any:
     initiate = [row for row in report.rows if row.lane == "initiate"]
     propose = [row for row in report.rows if row.lane == "propose"]
     preview = "; ".join(
-        f"#{row.pr_number} `{row.why_not_autofixed}`"
-        + (" (draft)" if row.draft else "")
+        f"#{row.pr_number} `{row.why_not_autofixed}`" + (" (draft)" if row.draft else "")
         for row in report.rows[:6]
     )
     extra = f" (+{report.red_count - 6} more)" if report.red_count > 6 else ""
