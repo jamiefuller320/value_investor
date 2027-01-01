@@ -1,6 +1,6 @@
 # Hollywood Bowl Group plc (BOWL.L) — Research memo
 
-_Version 62 · Updated 2026-12-31T22:26:36.672838+00:00 · Mode: structured_verdict_update_
+_Version 63 · Updated 2026-12-31T23:54:18.512480+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.76
 Call63: inline
-Rationale: FY26 cash generation and screen cheapness still confirm the buy signal; no new disclosure; guided UK H1 FY27 LFL softness limits near-term relative upside.
+Rationale: FY26 cash generation and screen cheapness confirm the buy signal; no new disclosure; guided UK H1 FY27 LFL softness limits near-term relative upside.
 RiskTags: cyclical, competitive, leverage, governance, accounting, other
 
 ## Weekly updates
@@ -310,4 +310,9 @@ Buy screen and accumulate timing unchanged; UK H1 FY27 LFL risk remains as flagg
 ### 2026-12-31T22:26:36.672838+00:00
 No material change: the 31 Dec 22:25 news pull adds no articles since the 18:37 refresh.  
 Filings show no new trading, results or guidance beyond the 30 Dec BlackRock notice, 22 Dec annual report and 2 Dec FY26 finals.  
+Buy screen and accumulate timing unchanged; UK H1 FY27 LFL risk remains as flagged.
+
+### 2026-12-31T23:54:18.512480+00:00
+No material change: the 31 Dec 23:53 news pull adds no articles since the 22:26 refresh.
+Filings re-fetched at 23:54 show no new trading, results or guidance beyond the 30 Dec BlackRock holdings notice, 22 Dec annual report and 2 Dec FY26 finals already captured.
 Buy screen and accumulate timing unchanged; UK H1 FY27 LFL risk remains as flagged.

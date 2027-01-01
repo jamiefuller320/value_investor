@@ -1,6 +1,6 @@
 # Salesforce, Inc. (CRM) — Research memo
 
-_Version 102 · Updated 2026-12-31T22:31:11.314373+00:00 · Mode: structured_verdict_update_
+_Version 103 · Updated 2026-12-31T23:59:19.660644+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -503,5 +503,10 @@ No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) a
 
 ### 2026-12-31T22:31:11.314373+00:00
 The 31 Dec 22:30 UTC news batch adds no articles since the 18:41 UTC refresh.  
+No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
+No material change.
+
+### 2026-12-31T23:59:19.660644+00:00
+The 31 Dec 23:58 UTC news batch adds no articles since the 22:31 UTC refresh.  
 No new primary filings since the 3 Dec 10-Q; filing-backed FY26 FCF (~$14.4bn) and the Strong Buy screen are unchanged in supplied sources.  
 No material change.

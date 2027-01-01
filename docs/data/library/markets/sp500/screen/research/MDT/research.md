@@ -1,6 +1,6 @@
 # Medtronic plc (MDT) — Research memo
 
-_Version 42 · Updated 2026-12-31T22:52:03.913304+00:00 · Mode: structured_verdict_update_
+_Version 43 · Updated 2027-01-01T00:19:08.844793+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: Tangential peer sensor-pricing press only; filed Q2 growth and MiniMed separation still support accumulate while recall, leverage and litigation leave strong_buy only partly confirmed.
+Rationale: No new disclosures; filed Q2 growth and MiniMed separation still support accumulate, while recall, leverage and litigation leave the strong_buy screen only partly confirmed.
 RiskTags: regulatory, competitive, leverage, litigation
 
 ## Weekly updates
@@ -218,4 +218,9 @@ Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separatio
 ### 2026-12-31T22:52:03.913304+00:00
 No material change since the 19:06 UTC refresh.  
 The 22:51 UTC batch adds only a tangential Yahoo piece on Abbott glucose-sensor price cuts; no new SEC disclosures.  
+Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.
+
+### 2027-01-01T00:19:08.844793+00:00
+No material change since the 31 Dec 22:52 UTC refresh.  
+The 1 Jan news batch is empty; no new filings or company disclosures.  
 Latest filed evidence remains the 2 Dec FY27 Q2 10-Q and prior recall, separation, leverage and litigation themes.

@@ -1,6 +1,6 @@
 # Open Text Corporation (OTEX.TO) — Research memo
 
-_Version 3 · Updated 2026-12-31T23:01:45.064636+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2027-01-01T00:27:04.559803+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.56
 Call63: inline
-Rationale: FY26 OCF and FCF improved YoY, but Sep-26 revenue trailed the prior-year quarter; ~$4.8bn net debt and large intangibles remain; no fresh filings—partly weakens the strong-buy case.
+Rationale: Empty 1 Jan news; FY26 FCF ~$808m and ~$4.8bn net debt unchanged; Sep-26 revenue trailed the prior-year quarter and no issuer filings partly weakens the strong-buy screen.
 RiskTags: leverage, competitive, accounting
 
 ## Weekly updates
@@ -23,4 +23,9 @@ Filing discovery index is empty at refresh—no new announcement text in the bun
 ### 2026-12-31T23:01:45.064636+00:00
 No material change.
 Latest news batch since the prior verdict is empty; screen cashflow inputs unchanged (FY26 FCF ~$808m).
+Filing discovery index remains empty—no new announcement bodies in the bundle.
+
+### 2027-01-01T00:27:04.559803+00:00
+No material change since the 31 Dec refresh.  
+Latest news batch (since 2026-12-31T23:01:45) is empty; screen cashflow inputs were re-touched on 1 Jan with filing-aligned FY26 FCF still ~$808m.  
 Filing discovery index remains empty—no new announcement bodies in the bundle.
