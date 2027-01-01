@@ -1,14 +1,14 @@
 # BWP Trust (BWP.AX) — Research memo
 
-_Version 1 · Updated 2026-12-31T08:32:35.523955+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2027-01-01T08:34:50.913236+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: accumulate
+Verdict: neutral
 Risk: medium
-Confidence: 0.68
+Confidence: 0.72
 Call63: inline
-Rationale: FY26 filings support rising FFO and 19.41c distributions (NTA $4.11, A3 rating), but screen cheapness leans on revaluation-heavy PAT and Yahoo OCF≈FCF ~matches cash paid—not filing FFO cover (~104%).
-RiskTags: customer_concentration, leverage, cyclical
+Rationale: FY26 filings back FFO and distribution growth and a stronger balance sheet, but screen cheapness/GARP lean on fair-value EPS while FY26 cash dividends marginally exceed reported operating cash and total distributions exceed FFO.
+RiskTags: customer_concentration, leverage, cyclical, accounting

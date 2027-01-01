@@ -1,6 +1,6 @@
 # Camellia Plc (CAM.L) — Research memo
 
-_Version 1 · Updated 2026-12-31T08:42:59.428343+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2027-01-01T08:47:49.259687+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,5 +10,5 @@ Verdict: caution
 Risk: medium
 Confidence: 0.68
 Call63: underperform
-Rationale: Filings support deep liquidity and P/B cheapness, but FY25 cash after capex is thin, the 260p dividend is reserve-funded, and the Oct-26 trading-loss outlook undercuts screen dividend/quality passes.
-RiskTags: cyclical, regulatory, litigation, liquidity
+Rationale: Deep book value and liquidity are real, but FY25 filing cash did not cover capex or the maintained 260p dividend (negative operating FCF), and the Oct-26 update guides a £3–5m FY26 trading loss versus FY25’s £1.0m profit, weakening the s...
+RiskTags: cyclical, litigation, liquidity, pension, other

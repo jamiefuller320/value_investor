@@ -1,14 +1,14 @@
 # Craneware plc (CRW.L) — Research memo
 
-_Version 1 · Updated 2026-12-31T08:43:57.200577+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2027-01-01T08:49:06.496182+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
-Verdict: neutral
+Verdict: accumulate
 Risk: medium
-Confidence: 0.62
-Call63: underperform
-Rationale: FY26 filings show ~$25.5m FCF (OCF ~$42.9m minus ~$17.4m capex/capitalised dev) vs screen filing-aligned ~$24.0m and Yahoo TTM ~$25.5m; 32p dividend held but final fell to 17p; flat ARR/NRR and FY27 ~$185m reset plus cyber costs unquanti...
-RiskTags: regulatory, competitive, leverage, liquidity, litigation
+Confidence: 0.68
+Call63: inline
+Rationale: FY26 filings back stable revenue, strong operating cash conversion and an unchanged 32p dividend, but 340B pressure (NRR 100%), July cyber exfiltration and higher bank debt after buybacks limit upside vs the buy-tier screen.
+RiskTags: regulatory, competitive, leverage, other
