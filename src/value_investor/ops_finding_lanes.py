@@ -125,6 +125,9 @@ OPS_FINDING_LANE_REGISTRY: dict[str, Lane] = {
     "UI state reconciliation drift": LANE_OPS_WARNING,
     "Committed dashboard data invariants failed": LANE_OPS_WARNING,
     "Committed artifact pair drift": LANE_OPS_WARNING,
+    "Red PRs triage": LANE_OPS_WARNING,
+    "Engineering PR CI not green": LANE_OPS_WARNING,
+    "Engineering PR CI heal exhausted": LANE_OPS_WARNING,
 }
 
 # Exact titles that are observe-only replay / scoreboards (not backlog items).

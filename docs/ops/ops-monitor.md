@@ -434,6 +434,12 @@ Also pinned in root [`AGENTS.md`](../../AGENTS.md#full-automation-wiring-require
 - Detect **queue merge-sync lag** (`pr_open`/`open` after GitHub merge) and hand it to the project-traffic PM controller; **email only if PM remediation cannot clear it**
 - Detect **automation waste** (engineering-agent Composer reburn; Cursor workflow fail loops) and hand remediable signals to project-traffic (`stop_automation_waste` parks + pause)
 - Warn **Open PR conflicts with main** (observe, `auto_fixable=False`) — see [Stale open PRs](#stale-open-prs)
+- Warn **Red PRs triage** for all open PRs with failing checks on the current head
+  (not only `cursor/eng-*`): structured why-not-auto-fixed codes, INITIATE safe
+  heals (`rerun --failed`, `pr_ci_test_heal`, main `ci_failure` queue) or PROPOSE
+  fix comments — see [Red PRs triage](ci-fix-automation.md#red-prs-triage).
+  Persists `red_prs_triage_snapshot` in `ops_status.json` (`auto_fixable` when
+  INITIATE ran; D3-safe warn severity).
 - Warn **Engineering PR CI not green** for `pr_open` tasks while the heal path may
   still run (`auto_fixable=False`); severity becomes **fail** only after the heal
   path is closed (dispatched or ineligible) and CI stays red on the same head for
@@ -1484,6 +1490,19 @@ or `mergeable_state` is `dirty`. The Daily hub maps it to the checklist card
 `adhoc-stale-open-pr-rebase`. The PR owner, or a conflict-resolve agent for
 `cursor/eng-*` branches, merges main / rebases, or closes the PR. Ops-monitor never
 rebases or closes PRs itself.
+
+### Red PRs triage {#red-prs-triage}
+
+Each ops-monitor run that finishes `run_ops_monitor` calls `run_red_prs_triage`
+(after project-traffic; also available as `ftse-project-traffic red-prs-triage`).
+
+| Title | Severity | Category | auto_fixable |
+|-------|----------|----------|--------------|
+| `Red PRs triage` | warn | engineering | true when INITIATE actions ran |
+
+Summary lists red PR count, initiate vs propose lanes, and per-PR why codes.
+Detail rows live in `red_prs_triage_snapshot` on the same `ops_status.json` write.
+Runbook: [`ci-fix-automation.md`](ci-fix-automation.md#red-prs-triage).
 
 ### Engineering PR CI not green {#engineering-pr-ci-not-green}
 
