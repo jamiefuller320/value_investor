@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-31T07:47:46.927951+00:00
+Track: `buy_tier_level` · updated 2027-01-01T08:05:58.424140+00:00
 
 ## Portfolio loser feedback
 
@@ -12,7 +12,7 @@ Track: `buy_tier_level` · updated 2026-12-31T07:47:46.927951+00:00
 
 ## Holding reviews
 
-### MC.PA — intact / hold_tolerate (-5.4%)
+### MC.PA — intact / hold_tolerate (-6.2%)
 - price drawdown alone does not invalidate value thesis
 - still buy
 - research accumulate
@@ -27,26 +27,33 @@ Track: `buy_tier_level` · updated 2026-12-31T07:47:46.927951+00:00
 - data_quality 1.00
 - conviction 78%
 
-### SGO.PA — intact / hold_tolerate (-1.8%)
+### SGO.PA — intact / hold_tolerate (-2.9%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
 - conviction 69%
 
-### TTE.PA — intact / hold_tolerate (+1.8%)
+### TTE.PA — intact / hold_tolerate (+1.5%)
 - still strong_buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 86%
+- conviction 87%
 
-### AD.AS — intact / hold_tolerate (+2.1%)
+### AD.AS — intact / hold_tolerate (+1.8%)
 - still buy
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 61%
+- conviction 70%
+
+### DG.PA — intact / hold_tolerate (+2.2%)
+- still strong_buy
+- research accumulate
+- cheapness family still passes
+- data_quality 1.00
+- conviction 91%
 
 ### DHL.DE — intact / hold_tolerate (+2.5%)
 - still strong_buy
@@ -55,14 +62,7 @@ Track: `buy_tier_level` · updated 2026-12-31T07:47:46.927951+00:00
 - data_quality 1.00
 - conviction 62%
 
-### DG.PA — intact / hold_tolerate (+3.3%)
-- still strong_buy
-- research accumulate
-- cheapness family still passes
-- data_quality 1.00
-- conviction 91%
-
-### SAN.PA — intact / hold_tolerate (+3.3%)
+### SAN.PA — intact / hold_tolerate (+3.6%)
 - still buy
 - research accumulate
 - cheapness family still passes
@@ -74,4 +74,4 @@ Track: `buy_tier_level` · updated 2026-12-31T07:47:46.927951+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 74%
+- conviction 73%

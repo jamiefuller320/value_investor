@@ -1,6 +1,6 @@
 # Strabag SE (STR.VI) — Research memo
 
-_Version 1 · Updated 2026-12-31T09:03:17.057347+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2027-01-01T07:42:34.732430+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,7 +8,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.76
+Confidence: 0.77
 Call63: outperform
-Rationale: Audited FY2025 ESEF and annual-report cash flows align screen OCF and filing-aligned FCF (~€1.10bn) with FY2025 OCF €1,803m less PPE capex €665m; proposed €2.90 dividend is comfortably FCF-covered, confirming the dividend family despite...
-RiskTags: cyclical, governance, pension, litigation, regulatory
+Rationale: FY2025 annual filings match screen OCF/FCF (€1,803m OCF, €665m capex, ~€1.14bn FCF) and amply cover the proposed €2.90 DPS; record backlog and margins support the strong buy, with Yahoo ~26% growth vs ~11% NI growth and current ratio ~1....
+RiskTags: cyclical, pension, litigation, regulatory, liquidity

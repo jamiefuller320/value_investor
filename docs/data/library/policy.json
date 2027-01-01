@@ -367,15 +367,15 @@
     "plan_monthly_usd": 20.0,
     "plan_refresh_day_of_month": 8,
     "surplus_day_before_refresh": true,
-    "estimated_spend_usd_this_cycle": 63.2,
-    "estimated_spend_usd_this_week": 522.16,
+    "estimated_spend_usd_this_cycle": 66.0,
+    "estimated_spend_usd_this_week": 524.96,
     "week_id": "2026-W53",
     "cycle_id": "2027-01-d8",
     "weekly_ops_cap_usd": 640.0,
     "weekly_ops_plan_credit_share_cap": 0.15,
     "token_usage_weekly_warning_raw_usd": null,
     "enforce_weekly_ops_cap": true,
-    "estimated_spend_weekly_ops_usd_this_week": 475.36,
+    "estimated_spend_weekly_ops_usd_this_week": 478.16,
     "estimated_spend_catalogue_overlay_usd_this_week": 0.0,
     "note": "Cursor Ultra $200 included pool is surplus-math metadata. weekly_ops_cap_usd ring-fences orchestrator Sunday runs (email + ladder) and strategy-book memos. On 2026-11-22 the owner lifted the practical memo cap because Composer credit is spare. The safety ceiling is $640 a week, four times the busier of the previous $160 L694 observe ceiling and the $124.50 weekly_ops cap. Current memo volume cannot reach it. A cycle-surplus revert stays at this ceiling. Ad-hoc depth passes use ladder.spend_since_checkpoint_usd. Rememo daily cap stays at 3.",
     "cycle_surplus_provisional": {
@@ -582,7 +582,7 @@
       "note": "Re-live-fetch allowlist URLs from recently merged hunter tasks in the scoped library markets. Known canonical replacements are applied in filings.py; otherwise queue verify-rework or a low-priority hunter_url_repair engineering task."
     }
   },
-  "updated_at": "2027-01-01T03:55:31.623289+00:00",
+  "updated_at": "2027-01-01T08:13:48.502417+00:00",
   "ingest_parity_markets": [
     "aex",
     "aim",
@@ -609,7 +609,7 @@
     "research_hard_cap": 100,
     "research_all_graduated": false,
     "last_run": {
-      "run_at": "2026-12-31T06:56:55.348589+00:00",
+      "run_at": "2027-01-01T06:56:38.587343+00:00",
       "focus_market": "euro_depth",
       "focus_market_after": "euro_depth",
       "screen_shortlist": 39,
@@ -647,11 +647,11 @@
         "spend_checkpoint_usd": 60.0,
         "spend_since_checkpoint_usd": 10.4,
         "weekly_ops_cap_usd": 640.0,
-        "estimated_spend_weekly_ops_usd_this_week": 367.36,
+        "estimated_spend_weekly_ops_usd_this_week": 478.16,
         "constraining": false,
         "near_limit": false,
         "budget_flag": "enforced",
-        "remaining_usd_before": 275.04,
+        "remaining_usd_before": 164.64,
         "dedupe": {
           "already_researched_count": 574,
           "fresh_skipped_count": 567,
@@ -667,7 +667,7 @@
             },
             {
               "ticker": "OMV.VI",
-              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_accumulate"
+              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_caution"
             },
             {
               "ticker": "STR.VI",
@@ -679,14 +679,14 @@
             },
             {
               "ticker": "UMI.BR",
-              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_caution"
+              "reason": "overlay_stale_adjusted_strong_buy_vs_verdict_accumulate"
             },
             {
               "ticker": "VOE.VI",
               "reason": "overlay_stale_adjusted_buy_vs_verdict_accumulate"
             }
           ],
-          "skipped_count": 385,
+          "skipped_count": 386,
           "skipped_sample": [
             {
               "market": "sp500",
@@ -705,12 +705,12 @@
             },
             {
               "market": "sp500",
-              "ticker": "CTSH",
+              "ticker": "MU",
               "reason": "fresh_memo"
             },
             {
               "market": "sp500",
-              "ticker": "MU",
+              "ticker": "CTSH",
               "reason": "fresh_memo"
             },
             {
@@ -740,12 +740,12 @@
             },
             {
               "market": "sp500",
-              "ticker": "ACN",
+              "ticker": "ROP",
               "reason": "fresh_memo"
             },
             {
               "market": "sp500",
-              "ticker": "ROP",
+              "ticker": "ACN",
               "reason": "fresh_memo"
             },
             {
@@ -780,12 +780,12 @@
             },
             {
               "market": "sp500",
-              "ticker": "CVS",
+              "ticker": "EOG",
               "reason": "fresh_memo"
             },
             {
               "market": "sp500",
-              "ticker": "CI",
+              "ticker": "CVS",
               "reason": "fresh_memo"
             }
           ],
@@ -805,7 +805,7 @@
             "ticker": "TTE.PA",
             "name": "TotalEnergies SE",
             "signal": "strong_buy",
-            "conviction_score": 0.8095
+            "conviction_score": 0.8181
           },
           {
             "market": "atx",
@@ -830,25 +830,23 @@
           },
           {
             "market": "euro_depth",
-            "ticker": "MELE.BR",
-            "name": "Melexis NV",
-            "signal": "buy",
-            "conviction_score": 0.6792
-          },
-          {
-            "market": "atx",
             "ticker": "VOE.VI",
             "name": "Voestalpine AG",
             "signal": "buy",
-            "conviction_score": 0.4788
+            "conviction_score": 0.5518
+          },
+          {
+            "market": "euro_depth",
+            "ticker": "MELE.BR",
+            "name": "Melexis NV",
+            "signal": "buy",
+            "conviction_score": 0.5433
           }
         ],
-        "executed": 6,
-        "created": 6,
+        "executed": 7,
+        "created": 7,
         "updated": 0,
-        "errors": [
-          "TTE.PA: Failed to perform, curl: (16) Error in the HTTP2 framing layer. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
-        ],
+        "errors": [],
         "rememo_seeds": [
           {
             "ticker": "UMI.BR",
@@ -896,6 +894,15 @@
             "home_bodies_after": 3
           },
           {
+            "ticker": "VOE.VI",
+            "focus_market": "euro_depth",
+            "action": "home_ahead_or_same_store",
+            "home_market": "euro_depth",
+            "canonical_bodies": 4,
+            "home_bodies_before": 4,
+            "home_bodies_after": 4
+          },
+          {
             "ticker": "MELE.BR",
             "focus_market": "euro_depth",
             "action": "home_ahead_or_same_store",
@@ -903,19 +910,10 @@
             "canonical_bodies": 5,
             "home_bodies_before": 5,
             "home_bodies_after": 5
-          },
-          {
-            "ticker": "VOE.VI",
-            "focus_market": "atx",
-            "action": "home_ahead_or_same_store",
-            "home_market": "euro_depth",
-            "canonical_bodies": 4,
-            "home_bodies_before": 4,
-            "home_bodies_after": 4
           }
         ],
-        "estimated_spend_usd": 2.4,
-        "remaining_usd_after": 272.64
+        "estimated_spend_usd": 2.8,
+        "remaining_usd_after": 161.84
       },
       "graduation": {
         "graduated": false,

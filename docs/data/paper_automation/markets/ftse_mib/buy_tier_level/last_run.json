@@ -1,13 +1,13 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-31T07:48:26.020152+00:00",
+    "local_time": "2027-01-01T08:07:02.247160+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-31T08:00:00+00:00",
-    "settle_at": "2026-12-31T09:15:00+00:00",
+    "market_open_at": "2027-01-01T08:00:00+00:00",
+    "settle_at": "2027-01-01T09:15:00+00:00",
     "can_act": false,
-    "reason": "before market open"
+    "reason": "waiting for open settle (75 min after 08:00 Europe/London)"
   },
   "trades": [],
   "plan": {
@@ -3473,9 +3473,26 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2027-01-01T08:07:02.247160+00:00",
+        "portfolio_value": 885.47,
+        "cash": 0.0,
+        "contributed_capital": 1000.0,
+        "positions": 4,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "EUR": 0.83152
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-31T07:48:26.020152+00:00",
+    "last_mark_at": "2027-01-01T08:07:02.247160+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -3488,7 +3505,7 @@
     "schema_version": 2,
     "market_id": "ftse_mib",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:48:26.049120+00:00",
+    "generated_at": "2027-01-01T08:07:02.345828+00:00",
     "observe_only": true,
     "open_count": 15,
     "closed_count": 1,
@@ -3587,7 +3604,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:48:26.051256+00:00",
+    "generated_at": "2027-01-01T08:07:02.347769+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -3695,8 +3712,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-31T07:48:26.054710+00:00",
-    "as_of": "2026-12-31T07:48:26.020152+00:00",
+    "updated_at": "2027-01-01T08:07:02.350924+00:00",
+    "as_of": "2027-01-01T08:07:02.247160+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -3916,7 +3933,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:48:26.059104+00:00",
+    "generated_at": "2027-01-01T08:07:02.354749+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -3995,7 +4012,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-31T07:48:26.067685+00:00",
+    "generated_at": "2027-01-01T08:07:02.362155+00:00",
     "open_count": 2,
     "closed_count": 18,
     "scored_count": 14,
@@ -4062,7 +4079,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:48:26.020152+00:00",
+    "generated_at": "2027-01-01T08:07:02.247160+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -4119,7 +4136,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:48:26.020152+00:00",
+    "generated_at": "2027-01-01T08:07:02.247160+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -4150,9 +4167,9 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "rebuy_skip is driven by algo_reason insufficient cash after higher-conviction fills, not a leave-buy-cohort sell",
-          "still_buyish true with screen_signal strong_buy and rank_drop 0 versus entry_rank 2 \u2014 no hold-gate rank deterioration",
-          "Skipping rebuy under cash constraint while name stays top-tier conviction_rank 2 is consistent with low-churn intent for still-buyish names"
+          "Rebuy deferral follows explicit insufficient-cash reason after higher-conviction fills, not a thesis-driven exit.",
+          "still_buyish remains true with strong_buy screen signal and rank_drop 0 versus entry_rank 2, so skipping rebuy avoids churn without implying leave-buy-cohort.",
+          "conviction_rank unchanged at 2; no evidence of decisive rank deterioration that would argue for forced exit over cash-priority skip."
         ],
         "evidence": [
           {
@@ -4196,8 +4213,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-31T07:48:26.020152+00:00",
-        "proposal_id": "buy_tier_level:MONC.MI:rebuy_skip:2026-12-31T07:48:26.020152+00:00",
+        "logged_at": "2027-01-01T08:07:02.247160+00:00",
+        "proposal_id": "buy_tier_level:MONC.MI:rebuy_skip:2027-01-01T08:07:02.247160+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -4232,9 +4249,9 @@
         "algo_reason": "Insufficient cash after higher-conviction fills",
         "shadow_verdict": "agree",
         "reasons": [
-          "rebuy_skip matches algo_reason insufficient cash after higher-conviction fills \u2014 operational allocation, not a discretionary exit",
-          "still_buyish true with rank_drop 0 at conviction_rank 3 and entry_rank 3 \u2014 within hold gate",
-          "research_verdict accumulate with overlay_bound true supports continued buyish framing; skip rebuy does not contradict screen_signal buy"
+          "Rebuy deferral is attributed to insufficient cash after higher-conviction fills, an operational constraint aligned with portfolio construction rather than sell thesis.",
+          "still_buyish true with buy signal, research_verdict accumulate, and rank_drop 0 at conviction_rank 3 matching entry_rank.",
+          "No cited signal of leave-buy-cohort; agree supports low-churn interpretation of skip versus veto-worthy sell while buyish."
         ],
         "evidence": [
           {
@@ -4277,12 +4294,6 @@
             "source": "derived",
             "detail": "Name remains buy/strong_buy on the decision screen",
             "value": true
-          },
-          {
-            "kind": "overlay_bound",
-            "source": "candidates",
-            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
-            "value": true
           }
         ],
         "judge_backend": "llm",
@@ -4290,8 +4301,8 @@
         "influences_live": false,
         "observe_only": true,
         "track_id": "buy_tier_level",
-        "logged_at": "2026-12-31T07:48:26.020152+00:00",
-        "proposal_id": "buy_tier_level:IG.MI:rebuy_skip:2026-12-31T07:48:26.020152+00:00",
+        "logged_at": "2027-01-01T08:07:02.247160+00:00",
+        "proposal_id": "buy_tier_level:IG.MI:rebuy_skip:2027-01-01T08:07:02.247160+00:00",
         "meta": {
           "still_buyish": true,
           "rank_drop": 0,
@@ -4330,7 +4341,7 @@
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-31T07:48:26.020152+00:00",
+      "generated_at": "2027-01-01T08:07:02.247160+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
@@ -4365,7 +4376,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-31T07:48:34.256501+00:00",
+  "generated_at": "2027-01-01T08:07:08.238193+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2027-01-01T00:51:42.476819+00:00
+Track: `buy_tier_level` · updated 2027-01-01T08:05:17.649634+00:00
 
 ## Portfolio loser feedback
 
@@ -72,7 +72,7 @@ Track: `buy_tier_level` · updated 2027-01-01T00:51:42.476819+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 56%
+- conviction 64%
 
 ### CQR.AX — intact / hold_tolerate (-0.5%)
 - still strong_buy
@@ -88,14 +88,16 @@ Track: `buy_tier_level` · updated 2027-01-01T00:51:42.476819+00:00
 - data_quality 1.00
 - conviction 50%
 
-### GGP.AX — weakening / watch_review (+0.0%)
-- conviction 31% below intact floor
+### GGP.AX — intact / hold_tolerate (+0.0%)
 - still buy
 - research accumulate
+- cheapness family still passes
+- data_quality 0.95
+- conviction 36%
 
 ### WHC.AX — weakening / watch_review (+0.0%)
 - research verdict neutral
-- conviction 26% below intact floor
+- conviction 25% below intact floor
 - still buy
 - cheapness family still passes
 
@@ -104,7 +106,7 @@ Track: `buy_tier_level` · updated 2027-01-01T00:51:42.476819+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 42%
+- conviction 41%
 
 ### CLW.AX — weakening / watch_review (+2.0%)
 - research verdict neutral

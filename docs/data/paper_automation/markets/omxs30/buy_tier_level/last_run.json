@@ -1,13 +1,13 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-31T07:49:17.234562+00:00",
+    "local_time": "2027-01-01T08:08:28.822634+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-31T08:00:00+00:00",
-    "settle_at": "2026-12-31T09:15:00+00:00",
+    "market_open_at": "2027-01-01T08:00:00+00:00",
+    "settle_at": "2027-01-01T09:15:00+00:00",
     "can_act": false,
-    "reason": "before market open"
+    "reason": "waiting for open settle (75 min after 08:00 Europe/London)"
   },
   "trades": [],
   "plan": {
@@ -218,7 +218,7 @@
       "mark": 454.4,
       "stop_loss": null,
       "take_profit": null,
-      "timing_signal": "accumulate"
+      "timing_signal": "neutral"
     },
     {
       "ticker": "TEL2-B.ST",
@@ -3527,9 +3527,26 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2027-01-01T08:08:28.822634+00:00",
+        "portfolio_value": 78.95,
+        "cash": 0.06,
+        "contributed_capital": 1000.0,
+        "positions": 11,
+        "reporting_currency": "GBP",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "GBP": 1.0,
+            "SEK": 0.07375
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-31T07:49:17.234562+00:00",
+    "last_mark_at": "2027-01-01T08:08:28.822634+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -3542,7 +3559,7 @@
     "schema_version": 2,
     "market_id": "omxs30",
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:49:17.309107+00:00",
+    "generated_at": "2027-01-01T08:08:28.898206+00:00",
     "observe_only": true,
     "open_count": 10,
     "closed_count": 0,
@@ -3621,7 +3638,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:49:17.310939+00:00",
+    "generated_at": "2027-01-01T08:08:28.899744+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -3675,29 +3692,29 @@
     },
     "readiness": {
       "ready_for_probability_analysis": false,
-      "hold_closed_count": 13,
+      "hold_closed_count": 14,
       "swap_closed_count": 1,
       "hold_with_data_quality_count": 18,
       "gaps": [
-        "hold_recovery closed episodes=13 (target >=15)",
+        "hold_recovery closed episodes=14 (target >=15)",
         "swap_rotation closed rotations=1 (target >=10)"
       ],
       "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met."
     },
     "hold_recovery": {
       "open": {
-        "count": 6,
-        "recovered_to_breakeven": 4,
+        "count": 5,
+        "recovered_to_breakeven": 3,
         "close_reasons": {
-          "open": 6
+          "open": 5
         }
       },
       "closed": {
-        "count": 13,
-        "recovered_to_breakeven": 13,
+        "count": 14,
+        "recovered_to_breakeven": 14,
         "close_reasons": {
           "sold_while_recovered": 10,
-          "recovered_max_window": 3
+          "recovered_max_window": 4
         }
       }
     },
@@ -3717,7 +3734,7 @@
     },
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
-      "hold_episodes": 1,
+      "hold_episodes": 0,
       "swap_rotations": 0
     },
     "checkpoints_added_this_pass": {
@@ -3730,8 +3747,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "updated_at": "2026-12-31T07:49:17.314068+00:00",
-    "as_of": "2026-12-31T07:49:17.234562+00:00",
+    "updated_at": "2027-01-01T08:08:28.902411+00:00",
+    "as_of": "2027-01-01T08:08:28.822634+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -3792,7 +3809,7 @@
         "mark": 454.4,
         "avg_cost": 505.088,
         "signal": "buy",
-        "timing_signal": "accumulate",
+        "timing_signal": "neutral",
         "conviction_score": 0.7116,
         "data_quality_score": 1.0,
         "passed_families": [
@@ -4233,27 +4250,27 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:49:17.318077+00:00",
+    "generated_at": "2027-01-01T08:08:28.905744+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
     },
     "hold_recovery_by_thesis": {
-      "closed_total": 13,
+      "closed_total": 14,
       "closed_unknown_thesis": 0,
-      "open_with_thesis": 6,
+      "open_with_thesis": 5,
       "by_thesis_status": {
         "intact": {
           "closed_count": 0
         },
         "weakening": {
-          "closed_count": 12,
+          "closed_count": 13,
           "recovery_rate": 1.0,
           "sold_underwater_rate": 0.0,
-          "mean_peak_unrealized_pct": 0.0739,
-          "mean_trough_unrealized_pct": -0.0077,
+          "mean_peak_unrealized_pct": 0.0732,
+          "mean_trough_unrealized_pct": -0.0115,
           "outcome_labels": {
-            "recovered": 12
+            "recovered": 13
           }
         },
         "broken": {
@@ -4296,7 +4313,7 @@
     },
     "readiness": {
       "ready_for_thesis_outcome_analysis": false,
-      "hold_closed_with_thesis": 13,
+      "hold_closed_with_thesis": 14,
       "swap_sell_legs_with_thesis": 4,
       "gaps": [
         "hold thesis buckets thin (broken=1; target >=3 each)",
@@ -4311,7 +4328,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level",
     "observe_only": true,
-    "generated_at": "2026-12-31T07:49:17.326904+00:00",
+    "generated_at": "2027-01-01T08:08:28.913208+00:00",
     "open_count": 2,
     "closed_count": 19,
     "scored_count": 13,
@@ -4380,7 +4397,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:49:17.234562+00:00",
+    "generated_at": "2027-01-01T08:08:28.822634+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -4437,7 +4454,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level",
-    "generated_at": "2026-12-31T07:49:17.234562+00:00",
+    "generated_at": "2027-01-01T08:08:28.822634+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -4464,7 +4481,7 @@
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level",
-      "generated_at": "2026-12-31T07:49:17.234562+00:00",
+      "generated_at": "2027-01-01T08:08:28.822634+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
@@ -4493,7 +4510,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-31T07:49:17.344299+00:00",
+  "generated_at": "2027-01-01T08:08:28.928620+00:00",
   "track_id": "buy_tier_level",
   "track_label": "Buy-tier level cohort (raw screen, Suite B costs, cold start)",
   "is_primary_learning_track": false,

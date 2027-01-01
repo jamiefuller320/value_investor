@@ -1,12 +1,12 @@
 # Hypothesis outcome link
 
-Track: `momentum_grace` · 2026-12-31T07:50:22.498709+00:00
+Track: `momentum_grace` · 2027-01-01T08:09:48.058790+00:00
 
 ## Readiness
 
 - Ready for thesis outcome analysis: **True**
 - Closed hold episodes with thesis: 36
-- Swap sell legs with thesis: 5
+- Swap sell legs with thesis: 6
 
 ## Hold recovery by thesis
 
@@ -14,4 +14,4 @@ Track: `momentum_grace` · 2026-12-31T07:50:22.498709+00:00
 
 ## Swap rotation by sell thesis
 
-- **weakening** (legs=5): replacement won 80%
+- **weakening** (legs=6): replacement won 67%

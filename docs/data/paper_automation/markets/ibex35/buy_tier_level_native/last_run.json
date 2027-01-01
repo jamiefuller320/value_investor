@@ -1,15 +1,47 @@
 {
   "acted": true,
   "gate": {
-    "local_time": "2026-12-31T07:48:24.923630+00:00",
+    "local_time": "2027-01-01T08:06:55.422632+00:00",
     "trading_day": true,
     "after_settle": false,
-    "market_open_at": "2026-12-31T08:00:00+00:00",
-    "settle_at": "2026-12-31T09:15:00+00:00",
+    "market_open_at": "2027-01-01T08:00:00+00:00",
+    "settle_at": "2027-01-01T09:15:00+00:00",
     "can_act": false,
-    "reason": "before market open"
+    "reason": "waiting for open settle (75 min after 08:00 Europe/London)"
   },
-  "trades": [],
+  "trades": [
+    {
+      "id": "9e66d9ff-8a56-4164-ac38-4be6f3cc274b",
+      "fund_id": "3584ff55-6111-4b75-8da7-74f0672551bb",
+      "acted_at": "2027-01-01T08:06:55.422632+00:00",
+      "ticker": "REP.MC",
+      "side": "sell",
+      "sizing_mode": "cash",
+      "shares": 0.490948,
+      "price": 29.45,
+      "gross": 14.46,
+      "cost": 0.0,
+      "net_cash": 14.45,
+      "note": "Automated trim",
+      "name": "Repsol, S.A.",
+      "avg_cost_at_exit": 28.3735
+    },
+    {
+      "id": "d89cf796-5d60-4cf0-831e-b2027446c367",
+      "fund_id": "3584ff55-6111-4b75-8da7-74f0672551bb",
+      "acted_at": "2027-01-01T08:06:55.422632+00:00",
+      "ticker": "AENA.MC",
+      "side": "buy",
+      "sizing_mode": "cash",
+      "shares": 0.412345,
+      "price": 27.8,
+      "gross": 11.46,
+      "cost": 0.0,
+      "net_cash": -11.47,
+      "note": "Automated buy",
+      "name": "Aena S.M.E., S.A."
+    }
+  ],
   "plan": {
     "rules": [
       "Universe: only strong_buy / buy names from the latest screen.",
@@ -23,8 +55,8 @@
       "Re-entry cooldown: wait 1 rebalance(s) after a full exit before buying the same name again.",
       "Dust guard: skip trim/top-up adjustments below \u00a310."
     ],
-    "nav": 1028.32,
-    "cash": 0.69,
+    "nav": 1031.0,
+    "cash": 3.68,
     "max_positions": 120,
     "min_conviction": 0.0,
     "sector_cap": 1.0,
@@ -36,28 +68,28 @@
     "rank_drop_exit_min": 3,
     "block_rebuy_while_in_candidates": false,
     "min_rebalance_notional_gbp": 10.0,
-    "target_sleeve_value": 342.77,
+    "target_sleeve_value": 343.67,
     "targets": [
       {
         "ticker": "REP.MC",
         "name": "Repsol, S.A.",
         "signal": "strong_buy",
-        "conviction_score": 0.8897,
-        "price": 28.95
+        "conviction_score": 0.884,
+        "price": 29.45
       },
       {
         "ticker": "AENA.MC",
         "name": "Aena S.M.E., S.A.",
         "signal": "buy",
         "conviction_score": 0.6998000000000001,
-        "price": 28.1
+        "price": 27.8
       },
       {
         "ticker": "ACS.MC",
         "name": "ACS, Actividades de Construcci\u00f3n y Servicios, S.A.",
         "signal": "buy",
         "conviction_score": 0.5151,
-        "price": 87.9
+        "price": 87.95
       }
     ],
     "anticipated_exits": [],
@@ -67,11 +99,21 @@
     "anticipated_holds": [
       {
         "action": "hold",
+        "ticker": "REP.MC",
+        "name": "Repsol, S.A.",
+        "reason": "Already near equal-weight target",
+        "value": 343.67,
+        "target_value": 343.67,
+        "conviction_score": 0.884,
+        "signal": "strong_buy"
+      },
+      {
+        "action": "hold",
         "ticker": "AENA.MC",
         "name": "Aena S.M.E., S.A.",
-        "reason": "Top-up below min trade size (\u00a310)",
-        "value": 335.79,
-        "target_value": 342.77,
+        "reason": "Already near equal-weight target",
+        "value": 343.67,
+        "target_value": 343.67,
         "conviction_score": 0.6998000000000001,
         "signal": "buy"
       },
@@ -79,16 +121,16 @@
         "action": "hold",
         "ticker": "ACS.MC",
         "name": "ACS, Actividades de Construcci\u00f3n y Servicios, S.A.",
-        "reason": "Already near equal-weight target",
-        "value": 339.8,
-        "target_value": 342.77,
+        "reason": "Top-up below min trade size (\u00a310)",
+        "value": 339.99,
+        "target_value": 343.67,
         "conviction_score": 0.5151,
         "signal": "buy"
       }
     ],
     "skipped": [],
     "waitlisted": [],
-    "summary": "Next rebalance would target 3 equal-weight sleeve(s); leave 2 near-target holding(s)."
+    "summary": "Next rebalance would target 3 equal-weight sleeve(s); leave 3 near-target holding(s)."
   },
   "alerts": [
     {
@@ -97,7 +139,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 28.1,
+      "mark": 27.8,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -108,7 +150,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 87.9,
+      "mark": 87.95,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -119,7 +161,7 @@
       "source": "paper",
       "severity": "info",
       "message": "No stop/target breach; continue monitoring",
-      "mark": 28.95,
+      "mark": 29.45,
       "stop_loss": null,
       "take_profit": null,
       "timing_signal": "neutral"
@@ -140,14 +182,14 @@
       "id": "3584ff55-6111-4b75-8da7-74f0672551bb",
       "created_at": "2026-09-27T07:04:22.824493+00:00"
     },
-    "cash": 0.69,
+    "cash": 3.68,
     "contributed_capital": 1000.0,
     "deposits_applied": 0,
     "holdings": {
       "AENA.MC": {
         "ticker": "AENA.MC",
-        "shares": 11.949797,
-        "avg_cost": 28.3203,
+        "shares": 12.362142,
+        "avg_cost": 28.3029,
         "name": "Aena S.M.E., S.A.",
         "sector": "Industrials",
         "currency": "EUR",
@@ -168,7 +210,7 @@
       },
       "REP.MC": {
         "ticker": "REP.MC",
-        "shares": 12.160448,
+        "shares": 11.6695,
         "avg_cost": 28.3735,
         "name": "Repsol, S.A.",
         "sector": "Energy",
@@ -802,6 +844,37 @@
         "gross": 11.8,
         "cost": 0.0,
         "net_cash": -11.8,
+        "note": "Automated buy",
+        "name": "Aena S.M.E., S.A."
+      },
+      {
+        "id": "9e66d9ff-8a56-4164-ac38-4be6f3cc274b",
+        "fund_id": "3584ff55-6111-4b75-8da7-74f0672551bb",
+        "acted_at": "2027-01-01T08:06:55.422632+00:00",
+        "ticker": "REP.MC",
+        "side": "sell",
+        "sizing_mode": "cash",
+        "shares": 0.490948,
+        "price": 29.45,
+        "gross": 14.46,
+        "cost": 0.0,
+        "net_cash": 14.45,
+        "note": "Automated trim",
+        "name": "Repsol, S.A.",
+        "avg_cost_at_exit": 28.3735
+      },
+      {
+        "id": "d89cf796-5d60-4cf0-831e-b2027446c367",
+        "fund_id": "3584ff55-6111-4b75-8da7-74f0672551bb",
+        "acted_at": "2027-01-01T08:06:55.422632+00:00",
+        "ticker": "AENA.MC",
+        "side": "buy",
+        "sizing_mode": "cash",
+        "shares": 0.412345,
+        "price": 27.8,
+        "gross": 11.46,
+        "cost": 0.0,
+        "net_cash": -11.47,
         "note": "Automated buy",
         "name": "Aena S.M.E., S.A."
       }
@@ -2190,9 +2263,25 @@
           "issues": []
         },
         "note": "Automated rebalance"
+      },
+      {
+        "at": "2027-01-01T08:06:55.422632+00:00",
+        "portfolio_value": 1031.0,
+        "cash": 3.68,
+        "contributed_capital": 1000.0,
+        "positions": 3,
+        "reporting_currency": "EUR",
+        "hedge_assumption": "none",
+        "fx": {
+          "rates": {
+            "EUR": 1.0
+          },
+          "issues": []
+        },
+        "note": "Automated rebalance"
       }
     ],
-    "last_mark_at": "2026-12-31T07:48:24.923630+00:00",
+    "last_mark_at": "2027-01-01T08:06:55.422632+00:00",
     "rebalance_state": {
       "exit_streak": {},
       "reentry_cooldown": {}
@@ -2200,12 +2289,12 @@
     "settled_corporate_actions": [],
     "unsettled_corporate_actions": []
   },
-  "note": "Rebalanced after open settle (0 trade(s)).",
+  "note": "Rebalanced after open settle (2 trade(s)).",
   "exit_shadow_review": {
     "schema_version": 2,
     "market_id": "ibex35",
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-31T07:48:24.930998+00:00",
+    "generated_at": "2027-01-01T08:06:55.428688+00:00",
     "observe_only": true,
     "open_count": 6,
     "closed_count": 0,
@@ -2284,7 +2373,7 @@
   "exit_timing_cohorts_review": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-31T07:48:24.932184+00:00",
+    "generated_at": "2027-01-01T08:06:55.429781+00:00",
     "framework": {
       "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
       "hold_recovery": {
@@ -2365,9 +2454,9 @@
     },
     "swap_rotation": {
       "open": {
-        "count": 5,
+        "count": 6,
         "verdicts": {
-          "open": 5
+          "open": 6
         }
       },
       "closed": {
@@ -2380,7 +2469,7 @@
     "note": "Framework collecting \u2014 probability estimates deferred until closed cohort targets met.",
     "ingested_this_pass": {
       "hold_episodes": 0,
-      "swap_rotations": 0
+      "swap_rotations": 1
     },
     "checkpoints_added_this_pass": {
       "hold_episodes": 0,
@@ -2392,8 +2481,8 @@
     "scope": "hypothesis_integrity",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "updated_at": "2026-12-31T07:48:24.933741+00:00",
-    "as_of": "2026-12-31T07:48:24.923630+00:00",
+    "updated_at": "2027-01-01T08:06:55.431219+00:00",
+    "as_of": "2027-01-01T08:06:55.422632+00:00",
     "config": {
       "underwater_pct": -0.05,
       "deep_underwater_pct": -0.15,
@@ -2450,8 +2539,8 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0294,
-        "mark": 87.9,
+        "unrealized_pct": -0.0288,
+        "mark": 87.95,
         "avg_cost": 90.5586,
         "signal": "buy",
         "timing_signal": "neutral",
@@ -2491,9 +2580,9 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": -0.0078,
-        "mark": 28.1,
-        "avg_cost": 28.3203,
+        "unrealized_pct": -0.0178,
+        "mark": 27.8,
+        "avg_cost": 28.3029,
         "signal": "buy",
         "timing_signal": "neutral",
         "conviction_score": 0.6998,
@@ -2531,12 +2620,12 @@
         "recommended_action": "hold_tolerate",
         "underwater": false,
         "deep_underwater": false,
-        "unrealized_pct": 0.0203,
-        "mark": 28.95,
+        "unrealized_pct": 0.0379,
+        "mark": 29.45,
         "avg_cost": 28.3735,
         "signal": "strong_buy",
         "timing_signal": "neutral",
-        "conviction_score": 0.8897,
+        "conviction_score": 0.884,
         "data_quality_score": 1.0,
         "passed_families": [
           "cheapness",
@@ -2552,14 +2641,14 @@
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 89%"
+          "conviction 88%"
         ],
         "intact_reasons": [
           "still strong_buy",
           "research accumulate",
           "cheapness family still passes",
           "data_quality 1.00",
-          "conviction 89%"
+          "conviction 88%"
         ],
         "weaken_reasons": [],
         "broken_reasons": []
@@ -2572,7 +2661,7 @@
     "scope": "hypothesis_outcome_link",
     "observe_only": true,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-31T07:48:24.935786+00:00",
+    "generated_at": "2027-01-01T08:06:55.433093+00:00",
     "stamped_this_pass": {
       "hold_episodes": 0,
       "swap_rotations": 0
@@ -2651,7 +2740,7 @@
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
     "observe_only": true,
-    "generated_at": "2026-12-31T07:48:24.939957+00:00",
+    "generated_at": "2027-01-01T08:06:55.436765+00:00",
     "open_count": 0,
     "closed_count": 8,
     "scored_count": 7,
@@ -2720,7 +2809,7 @@
   "sleeve_episodes_review": {
     "schema_version": 2,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-31T07:48:24.923630+00:00",
+    "generated_at": "2027-01-01T08:06:55.422632+00:00",
     "observe_only": true,
     "framework": {
       "purpose": "Observe-only dual-path sleeve lab: widest earliest/latest markers with capital_status tags (on_book / off_book / never_funded). NAV vs ^FTSE stays on the capital book; sleeve metrics stratify by tag.",
@@ -2777,7 +2866,7 @@
   "llm_agree_veto_shadow": {
     "schema_version": 1,
     "track_id": "buy_tier_level_native",
-    "generated_at": "2026-12-31T07:48:24.923630+00:00",
+    "generated_at": "2027-01-01T08:06:55.422632+00:00",
     "observe_only": true,
     "influences_live": false,
     "judge_backend": "llm",
@@ -2785,39 +2874,142 @@
     "parent_spec_id": "heuristic.v1",
     "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
     "principle": "Any LLM influence on a live capital/decision path must record durable justifying evidence in the decision trail; no silent LLM discretion. This shadow is observe-only (influences_live=false) until a promotion gate.",
-    "proposal_count": 0,
-    "card_count": 0,
+    "proposal_count": 1,
+    "card_count": 1,
     "verdict_counts": {
-      "agree": 0,
+      "agree": 1,
       "veto": 0,
       "abstain": 0
     },
-    "by_algo_action": {},
+    "by_algo_action": {
+      "buy": {
+        "agree": 1,
+        "veto": 0,
+        "abstain": 0
+      }
+    },
     "disagree_vs_heuristic_count": 0,
-    "cards": [],
+    "cards": [
+      {
+        "ticker": "AENA.MC",
+        "name": "Aena S.M.E., S.A.",
+        "algo_action": "buy",
+        "algo_reason": "Automated buy",
+        "shadow_verdict": "agree",
+        "reasons": [
+          "screen_signal is buy and still_buyish is true, so the name remains in the buyish cohort at decision time.",
+          "conviction_rank 2 with rank_drop 0 shows no deterioration versus entry_rank 2; no sell-side capacity-bump veto logic applies to this buy.",
+          "research_verdict accumulate with overlay_bound true is consistent with proceeding on the algo buy."
+        ],
+        "evidence": [
+          {
+            "kind": "screen_signal",
+            "source": "candidates",
+            "detail": "Effective signal at decision time",
+            "value": "buy"
+          },
+          {
+            "kind": "conviction_rank",
+            "source": "candidates",
+            "detail": "1-based conviction rank among buyish names",
+            "value": 2
+          },
+          {
+            "kind": "entry_rank",
+            "source": "rebalance_state",
+            "detail": "Conviction rank recorded at sleeve entry",
+            "value": 2
+          },
+          {
+            "kind": "rank_drop",
+            "source": "derived",
+            "detail": "current_rank \u2212 entry_rank (hold gate < 3)",
+            "value": 0
+          },
+          {
+            "kind": "research_verdict",
+            "source": "candidates",
+            "detail": "Research overlay verdict at decision time",
+            "value": "accumulate"
+          },
+          {
+            "kind": "still_buyish",
+            "source": "derived",
+            "detail": "Name remains buy/strong_buy on the decision screen",
+            "value": true
+          },
+          {
+            "kind": "overlay_bound",
+            "source": "candidates",
+            "detail": "Research overlay bound (verdict + adjusted_signal) at decision time",
+            "value": true
+          }
+        ],
+        "judge_backend": "llm",
+        "judge_spec_id": "llm.v1",
+        "influences_live": false,
+        "observe_only": true,
+        "track_id": "buy_tier_level_native",
+        "logged_at": "2027-01-01T08:06:55.422632+00:00",
+        "proposal_id": "buy_tier_level_native:AENA.MC:buy:2027-01-01T08:06:55.422632+00:00",
+        "meta": {
+          "still_buyish": true,
+          "rank_drop": 0,
+          "rank_drop_exit_min": 3,
+          "research_verdict": "accumulate",
+          "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
+          "judge_spec_id": "heuristic.v1",
+          "p1_live_inputs": {
+            "fcf_basis_overlay": false,
+            "key_filing_bodies": null,
+            "filings_with_body": null,
+            "overlay_bound": true,
+            "interim_eps_decline_pct": null,
+            "adjusted_eps_growth_pct": null
+          },
+          "heuristic_baseline": {
+            "shadow_verdict": "agree",
+            "reasons": [
+              "Buy into buyish target set \u2014 agree with algo selection."
+            ],
+            "judge_spec_id": "heuristic.v1"
+          },
+          "llm_merge": "ok"
+        },
+        "schema_version": 1,
+        "parent_spec_id": "heuristic.v1"
+      }
+    ],
     "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline.",
     "llm_judge": {
       "attempted": true,
       "ok": true,
-      "fallback": null
+      "fallback": null,
+      "llm_card_count": 1
     },
     "review": {
       "schema_version": 1,
       "track_id": "buy_tier_level_native",
-      "generated_at": "2026-12-31T07:48:24.923630+00:00",
+      "generated_at": "2027-01-01T08:06:55.422632+00:00",
       "observe_only": true,
       "influences_live": false,
       "judge_backend": "llm",
       "judge_spec_id": "llm.v1",
       "parent_spec_id": "heuristic.v1",
       "learning_question": "When the algo proposes sell/hold/rebuy, would an evidence-citing agree/veto disagree often enough to justify a later hard veto on the live capital path?",
-      "card_count": 0,
+      "card_count": 1,
       "verdict_counts": {
-        "agree": 0,
+        "agree": 1,
         "veto": 0,
         "abstain": 0
       },
-      "by_algo_action": {},
+      "by_algo_action": {
+        "buy": {
+          "agree": 1,
+          "veto": 0,
+          "abstain": 0
+        }
+      },
       "veto_sell_count": 0,
       "veto_sell_tickers": [],
       "promotion_gate": {
@@ -2833,7 +3025,7 @@
       "note": "Observe-only agree/veto shadow \u2014 never blocks fills. still_in_buy_set remains the algo capital-path twin; this is a parallel review layer. Cards carry judge_spec_id for later A/B. Phase-1 LLM judge active (llm.v1, parent heuristic.v1); heuristic baseline retained in card.meta.heuristic_baseline."
     }
   },
-  "generated_at": "2026-12-31T07:48:24.947344+00:00",
+  "generated_at": "2027-01-01T08:07:01.542527+00:00",
   "track_id": "buy_tier_level_native",
   "track_label": "Buy-tier level native (EUR reporting, no FX friction, cold-start capital epoch)",
   "is_primary_learning_track": false,

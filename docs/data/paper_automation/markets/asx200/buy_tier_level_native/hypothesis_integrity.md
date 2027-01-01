@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-31T07:46:55.603150+00:00
+Track: `buy_tier_level_native` · updated 2027-01-01T08:05:17.983303+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **5** / 27 (19% count, 19% NAV)
+- Losers: **5** / 26 (19% count, 19% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -71,7 +71,7 @@ Track: `buy_tier_level_native` · updated 2026-12-31T07:46:55.603150+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 56%
+- conviction 64%
 
 ### CQR.AX — intact / hold_tolerate (-0.7%)
 - still strong_buy
@@ -87,14 +87,16 @@ Track: `buy_tier_level_native` · updated 2026-12-31T07:46:55.603150+00:00
 - data_quality 1.00
 - conviction 50%
 
-### GGP.AX — weakening / watch_review (+0.0%)
-- conviction 31% below intact floor
+### GGP.AX — intact / hold_tolerate (+0.0%)
 - still buy
 - research accumulate
+- cheapness family still passes
+- data_quality 0.95
+- conviction 36%
 
 ### WHC.AX — weakening / watch_review (+0.0%)
 - research verdict neutral
-- conviction 26% below intact floor
+- conviction 25% below intact floor
 - still buy
 - cheapness family still passes
 
@@ -103,7 +105,7 @@ Track: `buy_tier_level_native` · updated 2026-12-31T07:46:55.603150+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 0.95
-- conviction 42%
+- conviction 41%
 
 ### CLW.AX — weakening / watch_review (+2.0%)
 - research verdict neutral
@@ -156,13 +158,6 @@ Track: `buy_tier_level_native` · updated 2026-12-31T07:46:55.603150+00:00
 - conviction 32% below intact floor
 - still buy
 - research accumulate
-
-### PLS.AX — weakening / watch_review (+9.6%)
-- left buy tier (hold)
-- research verdict caution
-- conviction 17% below intact floor
-- cheapness family still passes
-- data_quality 0.95
 
 ### RMD.AX — intact / hold_tolerate (+11.0%)
 - still buy

@@ -1,6 +1,6 @@
 # Melexis NV (MELE.BR) — Research memo
 
-_Version 1 · Updated 2026-12-31T08:35:20.517972+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2027-01-01T07:50:03.341440+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,7 +8,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: caution
 Risk: medium
-Confidence: 0.76
+Confidence: 0.70
 Call63: inline
-Rationale: Filings back yield and balance-sheet quality, but FY2025 earnings fell sharply, filing FCF covered well under 1× dividends, and flat H1-26 guidance undercuts the screen’s growth and dividend framing.
+Rationale: FY2025 filings weaken the buy case: EPS fell 34% and EBIT margin to 16%, filing FCF (~97m EUR) covered dividends paid (~148m EUR) below 1× though dividend screens pass, and H1-26 sales guidance is flat—partly offset by balance-sheet qual...
 RiskTags: cyclical, leverage, customer_concentration, competitive

@@ -1,6 +1,6 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level_native` · updated 2026-12-31T07:49:14.760328+00:00
+Track: `buy_tier_level_native` · updated 2027-01-01T08:08:14.035130+00:00
 
 ## Portfolio loser feedback
 
@@ -22,12 +22,14 @@ Track: `buy_tier_level_native` · updated 2026-12-31T07:49:14.760328+00:00
 - research accumulate
 - cheapness family still passes
 - data_quality 1.00
-- conviction 55%
+- conviction 63%
 
-### OMV.VI — weakening / watch_review (+2.3%)
-- research verdict caution
+### OMV.VI — intact / hold_tolerate (+2.3%)
 - still strong_buy
+- research accumulate
 - cheapness family still passes
+- data_quality 1.00
+- conviction 68%
 
 ### ANDR.VI — intact / hold_tolerate (+4.5%)
 - still buy

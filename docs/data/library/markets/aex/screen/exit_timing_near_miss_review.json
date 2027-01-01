@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track_id": "archive_near_miss",
-  "generated_at": "2026-12-31T07:44:16.696049+00:00",
+  "generated_at": "2027-01-01T08:02:59.935904+00:00",
   "framework": {
     "purpose": "Observe-only cohorts for hold-to-breakeven vs swap-success exit timing. Knob changes remain manual until cohorts mature (see deferred N25/L85/L117).",
     "hold_recovery": {
@@ -69,47 +69,54 @@
     "ready_for_probability_analysis": true,
     "hold_closed_count": 590,
     "swap_closed_count": 590,
-    "hold_with_data_quality_count": 590,
+    "hold_with_data_quality_count": 598,
     "gaps": [],
     "note": "Closed cohorts reached initial targets; probability strand analysis can begin."
   },
   "hold_recovery": {
     "open": {
-      "count": 0
+      "count": 8,
+      "recovered_to_breakeven": 0,
+      "close_reasons": {
+        "open": 8
+      }
     },
     "closed": {
       "count": 590,
       "recovered_to_breakeven": 507,
       "close_reasons": {
-        "recovered_max_window": 153,
-        "underwater_max_window": 26,
-        "underwater_archive_end": 57,
-        "recovered_archive_end": 354
+        "recovered_max_window": 160,
+        "underwater_max_window": 28,
+        "recovered_archive_end": 347,
+        "underwater_archive_end": 55
       }
     }
   },
   "swap_rotation": {
     "open": {
-      "count": 0
+      "count": 8,
+      "verdicts": {
+        "open": 8
+      }
     },
     "closed": {
       "count": 590,
       "verdicts": {
-        "replacement_outperformed": 395,
-        "exit_outperformed": 178,
+        "replacement_outperformed": 394,
+        "exit_outperformed": 179,
         "inconclusive": 17
       }
     }
   },
   "note": "Archive near-miss + held-book observe sim \u2014 priors only; pair with live learning_tracks_exit_timing.json for paper-track evidence. Wider gate: min_conviction=0.28, max_episodes_per_week=25.",
   "scope": "archive_near_miss",
-  "snapshot_count": 73,
+  "snapshot_count": 74,
   "episodes_opened": {
-    "hold_recovery": 590,
-    "hold_recovery_near_miss": 590,
+    "hold_recovery": 598,
+    "hold_recovery_near_miss": 598,
     "hold_recovery_held_book": 0,
-    "swap_rotation": 590,
-    "swap_rotation_near_miss": 590,
+    "swap_rotation": 598,
+    "swap_rotation_near_miss": 598,
     "swap_rotation_log_book": 0
   },
   "by_conviction_band": {

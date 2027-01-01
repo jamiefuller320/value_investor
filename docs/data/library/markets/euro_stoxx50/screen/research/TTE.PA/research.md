@@ -1,6 +1,6 @@
 # TotalEnergies SE (TTE.PA) — Research memo
 
-_Version 1 · Updated 2026-12-30T08:47:41.258137+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2027-01-01T07:38:09.592156+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -9,6 +9,6 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 Verdict: accumulate
 Risk: medium
 Confidence: 0.74
-Call63: outperform
-Rationale: AMF FY2025 cash flow (~$10.4bn after capex) covers dividends (~1.3×) but not buybacks; H1 2026 rebound supports the strong-buy screen while cyclical leverage limits full confirmation.
-RiskTags: cyclical, leverage, regulatory, other
+Call63: inline
+Rationale: FY2025 filings back cheapness and shareholder returns (CFFO $27.8bn, gearing 14.7%, DPS €3.40) but weaken the screen’s growth/FCF story vs FY2025 IFRS FCF ~$10.4bn and ~13% EPS decline, with liquidity below 1.0×.
+RiskTags: cyclical, leverage, liquidity, regulatory
