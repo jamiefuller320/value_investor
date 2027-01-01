@@ -379,6 +379,19 @@ def test_annual_income_decline_revenue_gap_detects_asx_eps_only_latest_fy() -> N
     }
 
 
+def test_annual_income_decline_revenue_gap_cleared_when_revenue_label_unified() -> None:
+    """eng-20270101-06 / 106863a1d493d9f9: coerce aligns FY labels before decline _select_series."""
+    from value_investor.research.overlay_refresh import _annual_income_decline_revenue_gap
+
+    financials = {
+        "income_statement": {
+            "2024": {"Operating Revenue": 172_991_000.0},
+            "2025": {"Total Revenue": 150_000_000.0, "Diluted EPS": 0.0539},
+        }
+    }
+    assert _annual_income_decline_revenue_gap(financials) is None
+
+
 @patch("value_investor.ftse_statement_fetch.fetch_one_annual_statement")
 def test_refresh_annual_income_decline_fetches_yahoo_when_merge_insufficient(
     mock_fetch: object,
@@ -462,6 +475,117 @@ def test_gap_fill_asx_prepare_runs_annual_income_decline_refresh(
             stub.stop()
 
     mock_annual_income.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["annual_income_decline_refresh"]["gap_after"] is None
+
+
+@patch("value_investor.research.overlay_refresh._refresh_annual_income_decline_on_sources")
+@patch("value_investor.research.overlay_refresh._refresh_gate_fields_on_sources")
+def test_gap_fill_euro_prepare_runs_annual_income_decline_refresh(
+    mock_gate: object,
+    mock_annual_income: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20270101-06 / 106863a1d493d9f9: euro_depth OIZ.IR needs Yahoo annual refresh too."""
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_sec_companyfacts_refresh_hook,
+    )
+
+    install_gap_fill_sec_companyfacts_refresh_hook()
+    mock_gate.return_value = {"skipped": True, "note": "no_gate_field_gap", "ticker": "OIZ.IR"}  # type: ignore[attr-defined]
+    mock_annual_income.return_value = {  # type: ignore[attr-defined]
+        "skipped": False,
+        "ticker": "OIZ.IR",
+        "gap_before": {"why": "revenue_yoy_not_evaluable"},
+        "gap_after": None,
+        "note": "annual_income_decline_refresh",
+        "synced_library_financials": True,
+    }
+
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="OIZ.IR",
+            company_name="Origin Enterprises",
+            sources_dir=tmp_path,
+            open_questions=["decline_verdict revenue YoY"],
+            market="euro_depth",
+        )
+    finally:
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_annual_income.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["annual_income_decline_refresh"]["gap_after"] is None
+
+
+@patch("value_investor.research.overlay_refresh._sync_gap_fill_financials_to_library")
+@patch("value_investor.ftse_statement_fetch.fetch_one_annual_statement")
+def test_refresh_annual_income_decline_syncs_library_financials_when_newer(
+    mock_fetch: object,
+    mock_sync: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20270101-06: gap-closure should copy thickened annual income onto the library shard."""
+    from value_investor.ftse_statement_fetch import StatementFetch
+    from value_investor.research.overlay_refresh import (
+        install_gap_fill_sec_companyfacts_refresh_hook,
+    )
+
+    isolated = tmp_path / "isolated" / "sources"
+    isolated.mkdir(parents=True)
+    write_json(
+        isolated / "financials_annual.json",
+        {
+            "ticker": "ALK.AX",
+            "income_statement": {
+                "2024": {"Operating Revenue": 172_991_000.0},
+                "2025": {"Diluted EPS": 0.0539},
+            },
+        },
+        compact=True,
+    )
+
+    def _write_revenue(ticker: str, *, sources_dir: Path | None = None, **_: object):
+        payload = {
+            "ticker": ticker,
+            "income_statement": {
+                "2024": {"Operating Revenue": 172_991_000.0, "Diluted EPS": 0.0289},
+                "2025": {"Total Revenue": 150_000_000.0, "Diluted EPS": 0.0539},
+            },
+        }
+        path = Path(sources_dir) / "financials_annual.json"
+        write_json(path, payload, compact=True)
+        return StatementFetch(ticker=ticker, payload=payload, written=path, dry_run=False)
+
+    mock_fetch.side_effect = _write_revenue  # type: ignore[attr-defined]
+    mock_sync.return_value = True  # type: ignore[attr-defined]
+
+    install_gap_fill_sec_companyfacts_refresh_hook()
+    mock_gate = patch(
+        "value_investor.research.overlay_refresh._refresh_gate_fields_on_sources",
+        return_value={"skipped": True, "note": "no_gate_field_gap", "ticker": "ALK.AX"},
+    )
+    stubs = _stub_gap_fill_refetches()
+    for stub in stubs:
+        stub.start()
+    mock_gate.start()
+    try:
+        pack = gap_fill_sources.prepare_gap_fill_source_pack(
+            ticker="ALK.AX",
+            company_name="Alkane Resources",
+            sources_dir=isolated,
+            open_questions=["decline_verdict revenue YoY"],
+            market="asx200",
+        )
+    finally:
+        mock_gate.stop()
+        for stub in reversed(stubs):
+            stub.stop()
+
+    mock_sync.assert_called_once()  # type: ignore[attr-defined]
+    assert pack["annual_income_decline_refresh"]["synced_library_financials"] is True
     assert pack["annual_income_decline_refresh"]["gap_after"] is None
 
 

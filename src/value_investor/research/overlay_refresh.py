@@ -69,6 +69,11 @@ def _gap_fill_euro_filing_bodies_eligible(market: str | None, ticker: str) -> bo
     return bool((market or "").strip())
 
 
+def _gap_fill_annual_income_decline_eligible(bucket: str) -> bool:
+    """True when Yahoo annual re-fetch can close decline revenue YoY gaps (non-US buckets)."""
+    return bucket in {"asx", "euro", "uk"}
+
+
 _GAP_FILL_HYDRATE_NOTES_NEED_REGIONAL_REFETCH = frozenset(
     {
         "refetch_ir_allowlist_filing_bodies",
@@ -1692,7 +1697,7 @@ def _refresh_annual_income_decline_on_sources(
 ) -> dict[str, Any]:
     """Re-fetch Yahoo annual rows when supplemental merge still lacks revenue YoY.
 
-    Runs on ASX gap-closure batching; does not rememo or run the UK/ESEF gate ladder.
+    Runs on ASX / euro / UK gap-closure batching; does not rememo or run the ESEF gate ladder.
     Finding family ``106863a1d493d9f9`` (Annual income gaps for operating-decline P1).
     """
     from value_investor.quarterly_history_backfill import load_financials_dict
@@ -1900,11 +1905,22 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
                     sources_dir=sources_dir,
                 )
                 annual_income_refresh: dict[str, Any] | None = None
-                if bucket == "asx":
+                if _gap_fill_annual_income_decline_eligible(bucket):
                     annual_income_refresh = _refresh_annual_income_decline_on_sources(
                         ticker=ticker,
                         sources_dir=sources_dir,
                     )
+                    if annual_income_refresh is not None and not annual_income_refresh.get(
+                        "skipped"
+                    ):
+                        synced = _sync_gap_fill_financials_to_library(
+                            sources_dir,
+                            ticker=ticker,
+                            market=market,
+                        )
+                        if synced:
+                            annual_income_refresh = dict(annual_income_refresh)
+                            annual_income_refresh["synced_library_financials"] = True
                 if not gate_refresh.get("skipped") or (
                     annual_income_refresh is not None and not annual_income_refresh.get("skipped")
                 ):
@@ -1947,8 +1963,8 @@ def install_gap_fill_sec_companyfacts_refresh_hook() -> None:
                             and not annual_income_refresh.get("skipped")
                         ):
                             extra += (
-                                " Review annual_income_decline_refresh.gap_after when ASX "
-                                "Yahoo annual rows still lack evaluable revenue YoY for decline."
+                                " Review annual_income_decline_refresh.gap_after when Yahoo "
+                                "annual rows still lack evaluable revenue YoY for decline."
                             )
                         if extra:
                             source_map["instructions"] = instructions.rstrip() + extra
@@ -2985,6 +3001,26 @@ def _gap_fill_library_market_id(market: str | None, ticker: str) -> str | None:
         return mid
     home = research_home_market(_DEFAULT_LIBRARY_ROOT, ticker)
     return str(home).strip() if home else None
+
+
+def _sync_gap_fill_financials_to_library(
+    sources_dir: Path,
+    *,
+    ticker: str,
+    market: str | None,
+) -> bool:
+    """Copy refreshed ``financials_annual.json`` from an isolated gap-fill pack to library."""
+    market_id = _gap_fill_library_market_id(market, ticker)
+    if not market_id:
+        return False
+    if _gap_fill_library_sources_dir(sources_dir, ticker=ticker, market=market) is None:
+        return False
+    return _gap_fill_may_sync_financials_annual(
+        sources_dir,
+        library_root=_DEFAULT_LIBRARY_ROOT,
+        market_id=market_id,
+        ticker=ticker,
+    )
 
 
 def _gap_fill_may_sync_financials_annual(
