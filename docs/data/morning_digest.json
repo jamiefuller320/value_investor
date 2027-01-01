@@ -1,55 +1,111 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2027-01-01T10:14:51.730080Z",
+  "generated_at": "2027-01-01T21:56:27.493731Z",
   "local_date": "2027-01-01",
   "timezone": "Europe/London",
-  "window_start_utc": "2026-12-31T18:00:00Z",
-  "headline": "2 failed GHA run(s); 15 open ops_warning warn/fail; 7 eng task(s) open/parked/pr_open",
+  "window_start_utc": "2027-01-01T18:00:00Z",
+  "headline": "6 failed GHA run(s); 19 open ops_warning warn/fail; 11 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
-      "runs_in_window": 200,
-      "scheduled_runs": 8,
-      "failure_runs": 2,
+      "runs_in_window": 194,
+      "scheduled_runs": 20,
+      "failure_runs": 6,
       "failures_by_lane": {
-        "meta": 2
+        "meta": 6
       },
       "failures_by_suggested_tier": {
-        "T3": 2
+        "T3": 6
       },
       "failures": [
         {
-          "run_id": 53081809207,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53081809207",
-          "workflow_file": "engineering-agent.yml",
-          "workflow_name": "FTSE Engineering Agent",
-          "event": "workflow_dispatch",
-          "conclusion": "failure",
-          "created_at": "2027-01-01T03:23:50Z",
+          "run_id": 53199032027,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53199032027",
+          "workflow_file": "data-self-heal.yml",
+          "workflow_name": "Data self-heal",
+          "event": "workflow_run",
+          "conclusion": "cancelled",
+          "created_at": "2027-01-01T21:01:05Z",
           "lane": "meta",
           "suggested_tier": "T3",
-          "suggested_action": "daily_hub",
-          "suggested_reason": "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
           "log_excerpt": ""
         },
         {
-          "run_id": 53077483289,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53077483289",
-          "workflow_file": "engineering-agent.yml",
-          "workflow_name": "FTSE Engineering Agent",
-          "event": "workflow_dispatch",
-          "conclusion": "failure",
-          "created_at": "2027-01-01T02:42:34Z",
+          "run_id": 53198697896,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53198697896",
+          "workflow_file": "data-self-heal.yml",
+          "workflow_name": "Data self-heal",
+          "event": "workflow_run",
+          "conclusion": "cancelled",
+          "created_at": "2027-01-01T20:58:24Z",
           "lane": "meta",
           "suggested_tier": "T3",
-          "suggested_action": "daily_hub",
-          "suggested_reason": "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 53196820513,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53196820513",
+          "workflow_file": "ci.yml",
+          "workflow_name": "CI",
+          "event": "push",
+          "conclusion": "cancelled",
+          "created_at": "2027-01-01T20:42:21Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 53196789410,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53196789410",
+          "workflow_file": "ci.yml",
+          "workflow_name": "CI",
+          "event": "push",
+          "conclusion": "cancelled",
+          "created_at": "2027-01-01T20:42:05Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 53185752732,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53185752732",
+          "workflow_file": "engineering-queue.yml",
+          "workflow_name": "FTSE Engineering Queue",
+          "event": "workflow_dispatch",
+          "conclusion": "cancelled",
+          "created_at": "2027-01-01T19:10:23Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 53177801920,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53177801920",
+          "workflow_file": "data-self-heal.yml",
+          "workflow_name": "Data self-heal",
+          "event": "workflow_run",
+          "conclusion": "cancelled",
+          "created_at": "2027-01-01T18:05:38Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
           "log_excerpt": ""
         }
       ]
     },
     "ops_warns": {
-      "open_count": 15,
+      "open_count": 19,
       "top": [
         {
           "severity": "warn",
@@ -95,7 +151,19 @@
         },
         {
           "severity": "warn",
-          "title": "Strategy book memo-ranking memo pass cut short",
+          "title": "Strategy book memo-free shadow stale",
+          "category": "research",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "Strategy book regime-wait shadow stale",
+          "category": "research",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "Strategy book memo-ranking shadow stale",
           "category": "research",
           "lane": "ops_warning"
         },
@@ -113,26 +181,14 @@
         },
         {
           "severity": "warn",
+          "title": "Strategy book memo model shadow stale",
+          "category": "research",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
           "title": "GHA failure needs Daily-hub triage",
           "category": "workflows",
-          "lane": "ops_warning"
-        },
-        {
-          "severity": "warn",
-          "title": "Parked engineering tasks need manual review",
-          "category": "engineering",
-          "lane": "ops_warning"
-        },
-        {
-          "severity": "warn",
-          "title": "Automation scheduling needs attention",
-          "category": "workflows",
-          "lane": "ops_warning"
-        },
-        {
-          "severity": "warn",
-          "title": "Data self-heal finding families need a root cause",
-          "category": "ops",
           "lane": "ops_warning"
         },
         {
@@ -144,7 +200,7 @@
       ]
     },
     "engineering_queue": {
-      "open_count": 7,
+      "open_count": 11,
       "head": [
         {
           "id": "eng-20261229-08",
@@ -172,9 +228,9 @@
           "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml"
         },
         {
-          "id": "eng-20261228-06",
-          "status": "parked",
-          "title": "Finding family b678c7c2443e9810: New buy-tier not yet usable"
+          "id": "eng-20270101-10",
+          "status": "open",
+          "title": "Root cause 7afaab6495bfe4ab: Library sector earnings_growth gaps (P1)"
         }
       ]
     },
@@ -188,11 +244,15 @@
       ]
     },
     "self_heal": {
-      "open_entries": 383
+      "open_entries": 390
     }
   },
   "owner_decisions_pending": [
-    "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
-    "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake."
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Run cancelled (superseded or manual); overnight pass skips log fetch."
   ]
 }
