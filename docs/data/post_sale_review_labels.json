@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T06:23:04.944384+00:00",
+  "updated_at": "2027-01-01T06:33:53.769087+00:00",
   "influences_live": false,
   "observe_only": true,
   "package": "M",
@@ -15096,6 +15096,43 @@
         "geometry_readable": false,
         "geometry_unread_banner": null
       }
+    },
+    {
+      "event_id": "063963e7-8fb3-4909-ab21-c9adadd0660c",
+      "review_id": "i82910-runlog-check",
+      "parent_event_id": null,
+      "kind": "comment",
+      "tag_at_action": "new",
+      "text": "Follow-up on the t212-catalogue-refresh runbook check — one more read-only item.\n\nYou noted the Actions API was not reachable because GITHUB_TOKEN / GH_TOKEN is not exported in your shell. The checkout itself usually carries the Actions token inside the repo git config (actions/checkout persists an http.https://github.com/.extraheader entry), so a read-only GET with curl using that same credential should work from the checkout.\n\nWith it, please:\n- download and quote the failing step's error lines from the failed 2026-12-21 run (run id 50743382607);\n- quote what the 'Check Trading 212 secrets' step reported in the successful 2026-12-29 run (run id 52453832347) — the ready=true line or the soft-skip line.\n\nRead-only GETs only — no dispatch, no push, no edits. If the log download is not permitted or the step output is not readable, just say so.",
+      "acted_at": "2027-01-01T06:33:53.768930+00:00",
+      "acted_by": "dashboard",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_review_id": "reply:dd1a15dce567e915",
+      "snapshot": {}
+    },
+    {
+      "event_id": "77b3b49c-984f-445d-aa09-492b2bf8eb38",
+      "review_id": "reply:dd1a15dce567e915",
+      "parent_event_id": "063963e7-8fb3-4909-ab21-c9adadd0660c",
+      "parent_review_id": "i82910-runlog-check",
+      "kind": "reply",
+      "tag_at_action": "reply",
+      "text": "Read-only follow-up on the t212-catalogue-refresh runbook (2027-01-01 memo; `influences_live` false — observation only, no knob or capital changes). This package has no sealed trade episode (ticker/entry/exit null); `decision_reasons.buy` and `decision_reasons.sell` are both **Unknown — unjoinable (no structured trail)** (`join_ok: false`), so any prior “missed pattern” / premature-exit label is owner post-hoc overlay only — not weighable against a mechanical sell code here. Dual horizon: (near) the 2026-12-21 run failed on push after a local catalogue commit; (far) the 2026-12-29 run completed the fetch/overlay path with secrets present.\n\n**Credential:** used read-only GitHub REST GETs with `http.https://github.com/.extraheader` from this checkout (no dispatch, push, or edits).\n\n**Failed run 50743382607 (2026-12-21)** — failing step **Commit catalogue and overlay updates** (`stefanzweifel/git-auto-commit-action@v6`). Quoted error lines from the job log:\n- `! [rejected]            main -> main (fetch first)`\n- `error: failed to push some refs to 'https://github.com/jamiefuller320/value_investor'`\n- `hint: Updates were rejected because the remote contains work that you do not have locally.`\n- `Error: Invalid status code: 1` (from git-auto-commit-action after push exit 1)\n\n**Successful run 52453832347 (2026-12-29)** — step **Check Trading 212 secrets**: the Soft-skip stdout line did **not** appear in the log. The step env shows `TRADING212_API_KEY: ***` and `TRADING212_API_SECRET: ***`; the workflow immediately ran **Fetch catalogue and rebuild overlays** (live fetch output present). `ready=true` is written only to `GITHUB_OUTPUT`, not echoed to stdout — so there is no separate runtime `ready=true` log line, only the taken branch consistent with secrets present (not the Soft-skip / `ready=false` path).\n\nNo `post_hoc_human_geometry` in this memo; no chart levels cited.\n\nAccept this reply, or Comment with further read-only asks.",
+      "acted_at": "2027-01-01T06:33:53.768946+00:00",
+      "acted_by": "factory_llm",
+      "source": "dashboard_bridge",
+      "influences_live": false,
+      "reply_kind": "llm",
+      "llm_attempted": true,
+      "llm_ok": true,
+      "human_comment_consideration": {
+        "stance": "partial",
+        "why": "Comment recorded and considered against structured buy/sell reasons; factory does not treat Comment as a sealed-knob order.",
+        "influences_live": false,
+        "geometry_readable": false,
+        "geometry_unread_banner": null
+      }
     }
   ],
   "actioned_review_ids": [
@@ -15243,7 +15280,8 @@
     "i75721-queue-check",
     "i75721-catalogue-diag",
     "i-cipher-diag-1",
-    "i82910-runbook-check"
+    "i82910-runbook-check",
+    "i82910-runlog-check"
   ],
   "active_replies": []
 }
