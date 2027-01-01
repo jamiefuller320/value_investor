@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T03:26:39.205616+00:00",
+  "generated_at": "2027-01-01T08:41:42.378263+00:00",
   "as_of": "2027-01-01",
   "observe_only": true,
   "influences_live": false,
@@ -100,13 +100,13 @@
     "markets": 22,
     "sectors": 210,
     "sound": 59,
-    "headwind": 51,
-    "insufficient_data": 100,
+    "headwind": 50,
+    "insufficient_data": 101,
     "buy_tier_names": 441,
-    "buy_tier_in_headwind_sector": 220,
-    "buy_tier_in_insufficient_data_sector": 4,
+    "buy_tier_in_headwind_sector": 219,
+    "buy_tier_in_insufficient_data_sector": 5,
     "buy_tier_sectors": 133,
-    "buy_tier_sectors_insufficient_data": 42,
+    "buy_tier_sectors_insufficient_data": 43,
     "report_names": 1732,
     "names_with_chart_file": 1731,
     "chart_file_coverage_share": 0.999423,
@@ -114,8 +114,8 @@
     "buy_tier_by_basis": {
       "own_market": {
         "sound": 201,
-        "headwind": 193,
-        "insufficient_data": 3
+        "headwind": 192,
+        "insufficient_data": 4
       },
       "regional": {
         "sound": 16,
@@ -131,8 +131,8 @@
       },
       "not_used": {
         "sound": 66,
-        "headwind": 6,
-        "insufficient_data": 3
+        "headwind": 5,
+        "insufficient_data": 4
       }
     },
     "regional_sectors": 31,
@@ -652,20 +652,29 @@
       "ftse_smallcap": {
         "sectors": 10,
         "sound": 5,
-        "headwind": 2,
-        "insufficient_data": 3,
+        "headwind": 1,
+        "insufficient_data": 4,
         "members": 75,
         "buy_tier_names": 10,
         "buy_tier_by_verdict": {
           "sound": 7,
-          "headwind": 3,
-          "insufficient_data": 0
+          "headwind": 2,
+          "insufficient_data": 1
         },
-        "buy_tier_in_headwind_sector": 3,
-        "buy_tier_in_insufficient_data_sector": 0,
+        "buy_tier_in_headwind_sector": 2,
+        "buy_tier_in_insufficient_data_sector": 1,
         "buy_tier_sectors": 6,
-        "buy_tier_sectors_insufficient_data": 0,
-        "buy_tier_insufficient_data": [],
+        "buy_tier_sectors_insufficient_data": 1,
+        "buy_tier_insufficient_data": [
+          {
+            "ticker": "APTD.L",
+            "sector": "Technology",
+            "reasons": [
+              "earnings breadth"
+            ],
+            "sector_basis": "own_market"
+          }
+        ],
         "buy_tier_missing_sector": [],
         "names_with_chart_file": 75,
         "chart_file_coverage_share": 1.0,
@@ -673,14 +682,14 @@
         "as_of": "2027-01-01",
         "earnings_inputs": {
           "v0_screen_fields": {},
-          "earnings_growth_names": 56,
+          "earnings_growth_names": 53,
           "earnings_growth_used": true
         },
         "buy_tier_by_basis": {
           "own_market": {
             "sound": 7,
-            "headwind": 3,
-            "insufficient_data": 0
+            "headwind": 2,
+            "insufficient_data": 1
           },
           "regional": {
             "sound": 0,
@@ -696,8 +705,8 @@
           },
           "not_used": {
             "sound": 0,
-            "headwind": 1,
-            "insufficient_data": 0
+            "headwind": 0,
+            "insufficient_data": 1
           }
         }
       },
@@ -7496,11 +7505,16 @@
       "screen_date": "2026-12-31",
       "scope": "own_market",
       "earnings_fallback_used": false,
-      "verdict": "headwind",
+      "verdict": "insufficient_data",
       "reasons": [
         {
-          "code": "OPERATING_DECLINE_BREADTH_HEADWIND",
-          "detail": "100.0% of 4 covered members are declining.",
+          "code": "INSUFFICIENT_CORE_COVERAGE",
+          "detail": "Missing sufficient earnings breadth; each needs 4+ members and 60% coverage.",
+          "source": "docs/data/latest.json; docs/data/charts/{TICKER}.json"
+        },
+        {
+          "code": "OPERATING_DECLINE_STORE_THIN_FALLBACK",
+          "detail": "Operating-decline coverage was 1/4; material screen fields were the fallback.",
           "source": "docs/data/operating_decline_gate.json names[].verdict"
         }
       ],
@@ -7518,21 +7532,21 @@
         "sector_drawdown_from_1y_high": -0.209521,
         "sector_drawdown_member_count": 4,
         "sector_drawdown_lookback_trading_days": 252,
-        "earnings_declining_count": 4,
-        "earnings_member_count": 4,
-        "earnings_coverage_share": 1.0,
-        "earnings_component": "operating_decline_store",
+        "earnings_declining_count": 1,
+        "earnings_member_count": 1,
+        "earnings_coverage_share": 0.25,
+        "earnings_component": "unavailable",
         "earnings_declining_share": 1.0,
         "earnings_fields_used": [],
-        "operating_declining_count": 4,
-        "operating_decline_member_count": 4,
-        "operating_decline_coverage_share": 1.0,
+        "operating_declining_count": 1,
+        "operating_decline_member_count": 1,
+        "operating_decline_coverage_share": 0.25,
         "operating_declining_share": 1.0,
         "fund_or_trust_member_count": 0,
         "operating_decline_store_present": true,
-        "operating_decline_component_available": true,
+        "operating_decline_component_available": false,
         "earnings_breadth_sources": {
-          "decline_store": 4,
+          "decline_store": 1,
           "screen_earnings_growth": 0
         },
         "earnings_fallback_used": false,
@@ -27778,9 +27792,9 @@
       "APTD.L": {
         "market": "ftse_smallcap",
         "sector": "Technology",
-        "sector_verdict": "headwind",
+        "sector_verdict": "insufficient_data",
         "sector_basis": "own_market",
-        "own_market_verdict": "headwind",
+        "own_market_verdict": "insufficient_data",
         "screen_date": "2026-12-31",
         "earnings_fallback_used": false,
         "deciding_sector_key": "ftse_smallcap:Technology"
@@ -27788,9 +27802,9 @@
       "TTG.L": {
         "market": "ftse_smallcap",
         "sector": "Technology",
-        "sector_verdict": "headwind",
+        "sector_verdict": "insufficient_data",
         "sector_basis": "own_market",
-        "own_market_verdict": "headwind",
+        "own_market_verdict": "insufficient_data",
         "screen_date": "2026-12-31",
         "earnings_fallback_used": false,
         "deciding_sector_key": "ftse_smallcap:Technology"
@@ -27798,9 +27812,9 @@
       "VID.L": {
         "market": "ftse_smallcap",
         "sector": "Technology",
-        "sector_verdict": "headwind",
+        "sector_verdict": "insufficient_data",
         "sector_basis": "own_market",
-        "own_market_verdict": "headwind",
+        "own_market_verdict": "insufficient_data",
         "screen_date": "2026-12-31",
         "earnings_fallback_used": false,
         "deciding_sector_key": "ftse_smallcap:Technology"
@@ -27808,9 +27822,9 @@
       "XAR.L": {
         "market": "ftse_smallcap",
         "sector": "Technology",
-        "sector_verdict": "headwind",
+        "sector_verdict": "insufficient_data",
         "sector_basis": "own_market",
-        "own_market_verdict": "headwind",
+        "own_market_verdict": "insufficient_data",
         "screen_date": "2026-12-31",
         "earnings_fallback_used": false,
         "deciding_sector_key": "ftse_smallcap:Technology"

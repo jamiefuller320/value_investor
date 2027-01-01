@@ -1,23 +1,51 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2027-01-01T02:48:47.127621Z",
+  "generated_at": "2027-01-01T08:54:01.204493Z",
   "local_date": "2027-01-01",
   "timezone": "Europe/London",
   "window_start_utc": "2026-12-31T18:00:00Z",
-  "headline": "2 failed GHA run(s); 14 open ops_warning warn/fail; 10 eng task(s) open/parked/pr_open",
+  "headline": "3 failed GHA run(s); 15 open ops_warning warn/fail; 8 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
-      "runs_in_window": 192,
-      "scheduled_runs": 31,
-      "failure_runs": 2,
+      "runs_in_window": 200,
+      "scheduled_runs": 10,
+      "failure_runs": 3,
       "failures_by_lane": {
-        "meta": 2
+        "meta": 3
       },
       "failures_by_suggested_tier": {
-        "T3": 2
+        "T3": 3
       },
       "failures": [
+        {
+          "run_id": 53081809207,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53081809207",
+          "workflow_file": "engineering-agent.yml",
+          "workflow_name": "FTSE Engineering Agent",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2027-01-01T03:23:50Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 53077483289,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53077483289",
+          "workflow_file": "engineering-agent.yml",
+          "workflow_name": "FTSE Engineering Agent",
+          "event": "workflow_dispatch",
+          "conclusion": "failure",
+          "created_at": "2027-01-01T02:42:34Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
         {
           "run_id": 53075036343,
           "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53075036343",
@@ -31,25 +59,11 @@
           "suggested_action": "ignore",
           "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
           "log_excerpt": ""
-        },
-        {
-          "run_id": 53034793710,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53034793710",
-          "workflow_file": "data-self-heal.yml",
-          "workflow_name": "Data self-heal",
-          "event": "workflow_run",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-31T20:38:58Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
         }
       ]
     },
     "ops_warns": {
-      "open_count": 14,
+      "open_count": 15,
       "top": [
         {
           "severity": "warn",
@@ -107,8 +121,20 @@
         },
         {
           "severity": "warn",
+          "title": "Strategy book slot-ranking bench stale",
+          "category": "research",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
           "title": "GHA failure needs Daily-hub triage",
           "category": "workflows",
+          "lane": "ops_warning"
+        },
+        {
+          "severity": "warn",
+          "title": "Overnight auto-review",
+          "category": "ops",
           "lane": "ops_warning"
         },
         {
@@ -127,18 +153,12 @@
           "severity": "warn",
           "title": "Data self-heal finding families need a root cause",
           "category": "ops",
-          "lane": "ops_warning"
-        },
-        {
-          "severity": "warn",
-          "title": "Overnight auto-review",
-          "category": "ops",
-          "lane": "ops_warning"
+          "lane": null
         }
       ]
     },
     "engineering_queue": {
-      "open_count": 10,
+      "open_count": 8,
       "head": [
         {
           "id": "eng-20261229-08",
@@ -166,9 +186,9 @@
           "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml"
         },
         {
-          "id": "eng-20270101-01",
-          "status": "open",
-          "title": "Finding family 2cf58483b046652e: Memo cited sources not reproducible from git"
+          "id": "eng-20261228-06",
+          "status": "parked",
+          "title": "Finding family b678c7c2443e9810: New buy-tier not yet usable"
         }
       ]
     },
@@ -182,11 +202,12 @@
       ]
     },
     "self_heal": {
-      "open_entries": 382
+      "open_entries": 384
     }
   },
   "owner_decisions_pending": [
-    "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+    "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+    "Hard failure (failure) on `engineering-agent.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "Run cancelled (superseded or manual); overnight pass skips log fetch."
   ]
 }
