@@ -45,6 +45,7 @@ from value_investor.project_traffic import (
     get_traffic_control_state,
     post_pr_comment,
 )
+from value_investor.storage import read_json, write_json
 
 logger = logging.getLogger(__name__)
 
@@ -134,6 +135,80 @@ def red_prs_triage_snapshot_for_ops(report: RedPrsTriageReport) -> dict[str, Any
 
 def _utcnow() -> datetime:
     return datetime.now(UTC)
+
+
+def load_red_prs_triage_store(data_dir: Path | None = None) -> dict[str, Any]:
+    path = Path(data_dir or "docs/data") / RED_PRS_TRIAGE_STORE
+    if not path.is_file():
+        return {"flake_reruns": {}}
+    try:
+        payload = read_json(path)
+    except (OSError, ValueError, TypeError):
+        return {"flake_reruns": {}}
+    if not isinstance(payload, dict):
+        return {"flake_reruns": {}}
+    if not isinstance(payload.get("flake_reruns"), dict):
+        payload["flake_reruns"] = {}
+    return payload
+
+
+def save_red_prs_triage_store(
+    store: dict[str, Any],
+    *,
+    data_dir: Path | None = None,
+    apply: bool = True,
+) -> None:
+    if not apply:
+        return
+    data_dir = Path(data_dir or "docs/data")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    store = dict(store)
+    store["updated_at"] = _utcnow().isoformat().replace("+00:00", "Z")
+    write_json(data_dir / RED_PRS_TRIAGE_STORE, store, compact=False)
+
+
+def flake_rerun_key(pr_number: int, head_sha: str) -> str:
+    return f"{int(pr_number)}:{str(head_sha or '').strip()}"
+
+
+def flake_rerun_already_recorded(
+    store: dict[str, Any],
+    *,
+    pr_number: int,
+    head_sha: str,
+) -> bool:
+    reruns = store.get("flake_reruns")
+    if not isinstance(reruns, dict):
+        return False
+    return flake_rerun_key(pr_number, head_sha) in reruns
+
+
+def flake_rerun_may_run(
+    *,
+    run_attempt: int,
+    store: dict[str, Any],
+    pr_number: int,
+    head_sha: str,
+) -> bool:
+    """At most one triage-initiated flake rerun per head (and never after run_attempt > 1)."""
+    if int(run_attempt) > 1:
+        return False
+    return not flake_rerun_already_recorded(store, pr_number=pr_number, head_sha=head_sha)
+
+
+def record_flake_rerun(
+    store: dict[str, Any],
+    *,
+    pr_number: int,
+    head_sha: str,
+    run_id: str | None,
+) -> None:
+    reruns = dict(store.get("flake_reruns") or {})
+    reruns[flake_rerun_key(pr_number, head_sha)] = {
+        "at": _utcnow().isoformat().replace("+00:00", "Z"),
+        "run_id": str(run_id) if run_id else None,
+    }
+    store["flake_reruns"] = reruns
 
 
 def _open_ci_failure_task_ids(tasks_path: Path = COMMITTED_TASKS_PATH) -> list[str]:
@@ -497,13 +572,13 @@ def _draft_main_ci_fix_if_needed(
     apply: bool,
     repo: str | None,
     token: str | None,
-) -> list[str]:
-    """Queue main CI fix task when fails_on_main and none open (main branch only JSON)."""
+) -> tuple[list[str], bool]:
+    """Return (open or drafted task ids, True when this call newly drafted a task)."""
     open_ids = _open_ci_failure_task_ids(tasks_path)
     if open_ids:
-        return open_ids
+        return open_ids, False
     if not apply:
-        return []
+        return [], False
 
     main_nodes = fetch_main_head_pytest_node_ids(repo=repo or "", token=token or "")
     if diagnosis.pytest_failures and main_nodes is not None:
@@ -511,7 +586,9 @@ def _draft_main_ci_fix_if_needed(
             list(diagnosis.pytest_failures),
             tasks_path=tasks_path,
         )
-        return drafted or open_ids
+        if drafted:
+            return drafted, True
+        return [], False
 
     if diagnosis.docs_write_guard_paths:
         main_paths = fetch_main_head_docs_write_guard_paths(repo=repo or "", token=token or "")
@@ -520,8 +597,9 @@ def _draft_main_ci_fix_if_needed(
                 list(diagnosis.docs_write_guard_paths),
                 tasks_path=tasks_path,
             )
-            return drafted or open_ids
-    return open_ids
+            if drafted:
+                return drafted, True
+    return [], False
 
 
 def triage_red_pull_request(
@@ -533,6 +611,8 @@ def triage_red_pull_request(
     traffic_state: dict[str, Any] | None = None,
     policy: dict[str, Any] | None = None,
     apply: bool = False,
+    triage_store: dict[str, Any] | None = None,
+    data_dir: Path | None = None,
 ) -> RedPrTriageRow | None:
     from value_investor.ops_monitor import _github_repo, _github_token
 
@@ -579,7 +659,9 @@ def triage_red_pull_request(
 
     policy = policy or _traffic_policy()
     traffic_state = (
-        traffic_state if traffic_state is not None else get_traffic_control_state(tasks_path)
+        traffic_state
+        if traffic_state is not None
+        else get_traffic_control_state(tasks_path=tasks_path)
     )
     can_fix, skip_reason = _can_request_fix(
         traffic_state,
@@ -627,14 +709,55 @@ def triage_red_pull_request(
         why = "fails_on_main"
         why_detail = "Pytest failures also fail on current main CI HEAD."
 
+    if triage_store is None:
+        triage_store = load_red_prs_triage_store(data_dir or Path(tasks_path).parent)
+    store = triage_store
+    flake_rerun_ok = (
+        followup.action == "rerun_failed_ci"
+        and followup.implementable
+        and flake_rerun_may_run(
+            run_attempt=run_attempt,
+            store=store,
+            pr_number=pr_number,
+            head_sha=head_sha,
+        )
+    )
+    if followup.action == "rerun_failed_ci" and followup.implementable and not flake_rerun_ok:
+        if flake_rerun_already_recorded(store, pr_number=pr_number, head_sha=head_sha):
+            why_detail = (
+                f"{why_detail} Triage flake rerun already recorded for head `{head_sha[:12]}…`."
+            ).strip()
+        elif run_attempt > 1:
+            why = "budget_or_attempts_exhausted"
+            why_detail = f"CI run_attempt={run_attempt}; triage does not repeat automatic re-run."
+    lane_followup_action = (
+        followup.action
+        if flake_rerun_ok
+        else ("none" if followup.action == "rerun_failed_ci" else followup.action)
+    )
+
     lane = decide_lane(
         branch=branch,
         why=why,
-        followup_action=followup.action,
-        followup_implementable=followup.implementable,
+        followup_action=lane_followup_action,
+        followup_implementable=followup.implementable if flake_rerun_ok else False,
         heal_plan=heal_plan,
         is_engineering=is_engineering,
     )
+    if (
+        followup.action == "rerun_failed_ci"
+        and followup.implementable
+        and not flake_rerun_ok
+        and heal_plan.get("dispatch_engineering_agent")
+    ):
+        lane = "initiate"
+    elif (
+        followup.action == "rerun_failed_ci"
+        and followup.implementable
+        and not flake_rerun_ok
+        and why == "fails_on_main"
+    ):
+        lane = "initiate"
 
     main_tasks = _open_ci_failure_task_ids(tasks_path)
     _, proposed_files = format_propose_comment(
@@ -665,27 +788,45 @@ def triage_red_pull_request(
 
     action_taken: str | None = None
     if lane == "initiate":
-        if followup.action == "rerun_failed_ci" and followup.implementable:
-            run_id, _ = _latest_failed_ci_run_id(branch)
-            if run_id:
+        if followup.action == "rerun_failed_ci" and followup.implementable and flake_rerun_ok:
+            run_id, attempt = _latest_failed_ci_run_id(branch)
+            if run_id and attempt <= 1:
                 ok, detail = _rerun_failed_ci_run(run_id)
+                if ok:
+                    record_flake_rerun(
+                        store,
+                        pr_number=pr_number,
+                        head_sha=head_sha,
+                        run_id=run_id,
+                    )
+                    save_red_prs_triage_store(
+                        store,
+                        data_dir=data_dir or Path(tasks_path).parent,
+                        apply=True,
+                    )
                 action_taken = (
                     f"rerun_failed_ci: {detail}" if ok else f"rerun_failed_ci_skipped: {detail}"
                 )
+            else:
+                action_taken = "rerun_failed_ci_skipped: run_attempt_or_run_lookup"
         elif why == "fails_on_main":
-            ids = _draft_main_ci_fix_if_needed(
+            ids, newly_drafted = _draft_main_ci_fix_if_needed(
                 diagnosis,
                 tasks_path=tasks_path,
                 apply=True,
                 repo=repo,
                 token=token,
             )
+            if not ids:
+                ids = _open_ci_failure_task_ids(tasks_path)
             row.main_ci_fix_task_ids = ids
-            if ids:
+            if newly_drafted and ids:
                 action_taken = f"main_ci_fix_task_queued: {', '.join(ids)}"
                 from value_investor.ops_monitor import dispatch_workflow
 
                 dispatch_workflow("engineering-queue.yml", repo=repo, token=token)
+            elif ids:
+                action_taken = f"main_ci_fix_task_existing: {', '.join(ids)}"
             else:
                 action_taken = "fails_on_main_no_main_task_drafted"
         elif heal_plan.get("dispatch_engineering_agent") and task_id and is_engineering:
@@ -753,6 +894,8 @@ def run_red_prs_triage(
 
     traffic_state = get_traffic_control_state(tasks_path=tasks_path)
     policy = _traffic_policy()
+    data_dir = Path(tasks_path).parent
+    triage_store = load_red_prs_triage_store(data_dir)
     rows: list[RedPrTriageRow] = []
     actions: list[dict[str, Any]] = []
 
@@ -768,6 +911,8 @@ def run_red_prs_triage(
                 traffic_state=traffic_state,
                 policy=policy,
                 apply=apply,
+                triage_store=triage_store,
+                data_dir=data_dir,
             )
         except (OSError, ValueError, RuntimeError) as exc:
             logger.warning("Red PR triage skipped a PR: %s", exc)
@@ -817,6 +962,7 @@ def check_red_prs_triage_finding(report: RedPrsTriageReport) -> Any:
 
 __all__ = [
     "RED_PRS_TRIAGE_TITLE",
+    "RED_PRS_TRIAGE_STORE",
     "ActionLane",
     "RedPrTriageRow",
     "RedPrsTriageReport",
@@ -824,7 +970,12 @@ __all__ = [
     "check_red_prs_triage_finding",
     "classify_why_not_autofixed",
     "decide_lane",
+    "flake_rerun_already_recorded",
+    "flake_rerun_key",
+    "flake_rerun_may_run",
     "format_propose_comment",
+    "load_red_prs_triage_store",
+    "record_flake_rerun",
     "red_prs_triage_snapshot_for_ops",
     "run_red_prs_triage",
     "triage_red_pull_request",

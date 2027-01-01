@@ -298,7 +298,9 @@ failed-job logs) and records **why not auto-fixed**, for example:
 
 **Lanes (safe automation only):**
 
-- **INITIATE** — one `gh run rerun --failed` for suspected flakes; dispatch
+- **INITIATE** — one `gh run rerun --failed` for suspected flakes (at most once per
+  head SHA, recorded in `docs/data/red_prs_triage.json`; skipped when `run_attempt > 1`);
+  dispatch
   `pr_ci_test_heal` / `engineering-agent.yml` on eligible `cursor/eng-*` branches;
   when `fails_on_main`, draft/confirm an open main `ci_failure` task and nudge
   `engineering-queue.yml`. Never pushes to non-engineering PRs.

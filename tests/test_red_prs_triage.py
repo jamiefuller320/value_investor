@@ -6,10 +6,13 @@ from pathlib import Path
 
 from value_investor.ci_pr_autofix import PrCiDiagnosis, diagnose_pr_ci_failure
 from value_investor.red_prs_triage import (
+    _draft_main_ci_fix_if_needed,
     classify_why_not_autofixed,
     decide_lane,
+    flake_rerun_may_run,
     format_propose_comment,
     heal_dispatch_plan_readonly,
+    record_flake_rerun,
     run_red_prs_triage,
     triage_red_pull_request,
 )
@@ -162,6 +165,113 @@ def test_run_red_prs_triage_classifies_red_pr(tmp_path: Path, monkeypatch):
     assert row.pr_number == 99
     assert row.why_not_autofixed in {"autofix_declined", "heal_skipped", "non_engineering_branch"}
     assert row.lane == "propose"
+
+
+def test_flake_rerun_may_run_once_per_head():
+    store: dict = {"flake_reruns": {}}
+    assert flake_rerun_may_run(run_attempt=1, store=store, pr_number=9, head_sha="abc") is True
+    record_flake_rerun(store, pr_number=9, head_sha="abc", run_id="123")
+    assert flake_rerun_may_run(run_attempt=1, store=store, pr_number=9, head_sha="abc") is False
+    assert flake_rerun_may_run(run_attempt=2, store=store, pr_number=9, head_sha="def") is False
+
+
+def test_flake_rerun_not_dispatched_twice_on_apply(tmp_path: Path, monkeypatch):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    data_dir = tmp_path
+    write_json(tasks_path, {"tasks": []}, compact=False)
+    pr = {"number": 50, "headRefName": "cursor/eng-20270101-01-1de3", "draft": False}
+    reruns: list[str] = []
+
+    def fake_green(pr_number, **kwargs):
+        from value_investor.pr_green import PrGreenResult, UnifiedCheck
+
+        return PrGreenResult(
+            pr_number=pr_number,
+            head_sha="head50",
+            checks=[UnifiedCheck(name="test (1)", category="fail", url="", source="check_run")],
+        )
+
+    live_fetch_log = (
+        "FAILED tests/test_foo.py::test_has_fetchable_ir\nassert None is not None\nURLError\n"
+    )
+    monkeypatch.setattr("value_investor.red_prs_triage.evaluate_pr_green", fake_green)
+    monkeypatch.setattr(
+        "value_investor.red_prs_triage.fetch_latest_failed_ci_context",
+        lambda branch: (live_fetch_log, "", 1),
+    )
+    monkeypatch.setattr(
+        "value_investor.red_prs_triage._list_pr_comments",
+        lambda *a, **k: [{"body": "## CI monitoring\nno automatic fix"}],
+    )
+    monkeypatch.setattr(
+        "value_investor.red_prs_triage._latest_failed_ci_run_id",
+        lambda branch: ("999", 1),
+    )
+    monkeypatch.setattr(
+        "value_investor.red_prs_triage._rerun_failed_ci_run",
+        lambda run_id: (reruns.append(run_id) or True, "ok"),
+    )
+    monkeypatch.setattr("value_investor.red_prs_triage.post_pr_comment", lambda **k: (True, "ok"))
+
+    row1 = triage_red_pull_request(
+        pr,
+        tasks_path=tasks_path,
+        data_dir=data_dir,
+        repo="org/repo",
+        token="tok",
+        apply=True,
+    )
+    assert row1 is not None
+    assert reruns == ["999"]
+    row2 = triage_red_pull_request(
+        pr,
+        tasks_path=tasks_path,
+        data_dir=data_dir,
+        repo="org/repo",
+        token="tok",
+        apply=True,
+    )
+    assert row2 is not None
+    assert reruns == ["999"]
+    assert row2.lane == "propose"
+
+
+def test_fails_on_main_dispatches_queue_only_when_newly_drafted(tmp_path: Path, monkeypatch):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    write_json(
+        tasks_path,
+        {
+            "tasks": [
+                {
+                    "id": "eng-20270101-99",
+                    "status": "open",
+                    "source": "ci_failure",
+                    "title": "CI fix: tests/test_x.py",
+                }
+            ]
+        },
+        compact=False,
+    )
+    diagnosis = PrCiDiagnosis(
+        kinds=["pytest"],
+        branch="cursor/eng-20270101-01-1de3",
+        pytest_failures=[{"test_path": "tests/test_x.py", "test_name": "test_y"}],
+    )
+    dispatched: list[str] = []
+    monkeypatch.setattr(
+        "value_investor.ops_monitor.dispatch_workflow",
+        lambda wf, **k: dispatched.append(wf),
+    )
+    ids, drafted = _draft_main_ci_fix_if_needed(
+        diagnosis,
+        tasks_path=tasks_path,
+        apply=True,
+        repo="org/repo",
+        token="tok",
+    )
+    assert ids == ["eng-20270101-99"]
+    assert drafted is False
+    assert dispatched == []
 
 
 def test_triage_skips_green_pr(tmp_path: Path, monkeypatch):
