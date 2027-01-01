@@ -41,6 +41,7 @@ INSTRUMENTS_NAME = "instruments.json"
 EXCHANGES_NAME = "exchanges.json"
 INDEX_NAME = "index.json"
 META_NAME = "fetched_at.json"
+REFRESH_DIAG_NAME = "refresh_diag.json"
 
 # Yahoo suffix → candidate T212 ticker exchange codes (middle segment of AAPL_US_EQ).
 DEFAULT_SUFFIX_EXCHANGES: dict[str, list[str]] = {
@@ -426,7 +427,13 @@ def fetch_and_save_catalogue(
     api_key: str | None = None,
     api_secret: str | None = None,
 ) -> dict[str, Any]:
-    from value_investor.t212_client import fetch_exchanges, fetch_instruments, t212_base_url
+    from value_investor.t212_client import (
+        _auth_header,
+        fetch_exchanges,
+        fetch_instruments,
+        t212_base_url,
+        t212_credentials,
+    )
 
     instruments = fetch_instruments(env=env, api_key=api_key, api_secret=api_secret)
     exchanges: list[dict[str, Any]] | None = None
@@ -442,6 +449,17 @@ def fetch_and_save_catalogue(
         exchanges=exchanges,
         env=env,
         source=t212_base_url(env),
+    )
+    key, secret = t212_credentials(api_key, api_secret)
+    resolved_env = env or meta.get("env") or "demo"
+    write_json(
+        catalogue_dir(library_root) / REFRESH_DIAG_NAME,
+        {
+            "env": resolved_env,
+            "generated_at": datetime.now(UTC).isoformat(),
+            "auth_header": _auth_header(key, secret),
+        },
+        compact=True,
     )
     return meta
 
