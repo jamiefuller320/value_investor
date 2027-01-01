@@ -1,97 +1,99 @@
 STAGE READINESS
-- **North-star focus (stage 2b):** `project_objective_excerpt` names the **strategy book** as the single track to live, with **AI judgment** (`ai_judgment_matched30_fair`) and decision-review as feeders; stages 3–6 (live global screen, automation) are explicitly not current work.
-- **Stage 0 baseline:** `stage_signals.stage_0_core: true`, `history_run_count: 38`, `backtest.run_count: 37`, `has_learning_tracks_review: true`; live screen remains **FTSE 350** (`screen_meta.universe: ftse350`, 248 operating companies, 69 buy-tier signals).
-- **Richness before breadth:** `stage_signals.richness_before_breadth: true`; P2 offline ladder is active (`library_policy.focus_market: euro_depth`, **22** `admitted_learning_markets`, `research_all_graduated: false`, graduation `auto_advance_disabled`) without changing the live screener.
-- **Stage 2b exit criteria — thin:** `assessment_scoreboard` primary `ai_judgment_matched30_fair` has **23 marks**, `excess_total_return: -0.0451` vs FTAL.L, `statistics.verdict: indistinguishable_from_noise`, `years_to_detect_3pct_edge: 168.33`; twin `readiness_gate` still requires **≥48 closed episodes or ≥26 weekly marks** — neither met. `primary_vs_control.difference: +0.0126` is not significance-tested. `ai_gate.binds: false` (87.8% buy-tier pass share).
-- **Feeder track:** `paper_track_buckets.suite_b_adoption` shows `beat_market: false`, `beat_control: false`; Suite B identity floors (`buy_tier_level` positive excess) are explicitly **not** adoption truth per payload note.
-- **Memo utility (stage signal, not a rememo plan):** `memo_utility_rollup` — **69/69** buy-tier memos, `grade_histogram.strong: 69`, full `risk_tags` coverage, **`with_question_outcomes: 0`**, `recurring_open_questions: []`.
-- **Produce-layer hunger:** `system_gaps` flags `research_skipped_already_done` (569 skipped as already researched, **`executed: 0`**) and euro_depth focus library **27/42** memos (`focus_library_research`); ladder `dry_run: true` on last run — research did not execute despite `allow_research: true`.
-
----
+- North-star focus is stage **2b** (strategy book as primary learning track; AI-judgment matched-30 and decision-review as feeders), with **stage_signals.stage_0_core: true** and **richness_before_breadth: true** — library depth (euro_depth focus) is explicitly ahead of live universe expansion per **project_objective_excerpt**.
+- Stage **0** plumbing looks met on payload evidence: **history_run_count** / **backtest.run_count** = **47**, **screen_meta** FTSE 350 screen live (**company_count** 249, **unavailable_watch_count** 0), weekday paper tracks acting (**learning_tracks_summary** all four active tracks **acted: true**), **guardrails** block live auto-apply.
+- Stage **2b** exit criteria are thin: **assessment_scoreboard** primary **ai_judgment_matched30_fair** **total_return** −1.86% vs benchmark +2.19%, **statistics.verdict** **indistinguishable_from_noise** (38 marks, **years_to_detect_3pct_edge** 107.91); **primary_vs_control.difference** +2.63% on the common window is not significance-tested. **paper_track_buckets.suite_b_adoption.beat_market** and **beat_control** are both **false**.
+- Memo richness signal (**memo_utility_rollup**): **buy_tier_count** / **memo_count** **68/68**; **coverage.with_memo_quality** and **with_risk_tags** **68** each; **grade_histogram** all **strong** (68); **coverage.with_question_outcomes** **0** — files exist and grade uniformly strong, but unresolved-question persistence is empty (not a weekly gap-fill plan).
+- Library ladder compliance: **library_policy.focus_market** **euro_depth**, **research_all_graduated** **false**, **ladder.last_run** executed 7 researches with **remaining_usd_before** 164.64 and **dedupe.fresh_skipped_count** 567 — spend is producing/rememoing, not green-fielding every name. **focus_library_research** (system_gaps): euro_depth **buy_tier_count** 39, **memo_count** 27, **mode_initial** 1 — focus book memo coverage still lags buy-tier count.
+- **system_gaps.flag_count** **0**, but **learning_clock** shows **filing_ready** / **learning_ready** / **trajectory_ready** null for most markets (only **sp500** true on all three) — filing/screen health can look fine while cross-market learning clocks are unset.
 
 EVIDENCE STRANDS
-- **Instrumented — paper cohorts:** Four active fair-cost tracks in `learning_tracks_summary` / `churn_health` (`ai_judgment_matched30_fair`, `buy_tier_matched30_fair`, `buy_tier_level`, `buy_tier_level_dca`); `decision_review.applied: false` everywhere; rebalance guards (exit streaks, buffered holds) logging on primary (**9** buffered holdings).
-- **Instrumented — archive / offline sims:** `exit_timing_near_miss` / `exit_timing_reconciliation.archive_near_miss` **ready** (hold **829**, swap **848**, swap_replacement_outperformed_rate **0.4269**); `exclusion_universe` priors ready (`ready_for_priors: true`, recommended **u0**); `exclusion_ladder_replay` replays **21** primary log entries (`recommended_return_delta_vs_actual: +0.0087`) but `ready_for_shadow_spawn: false`.
-- **Instrumented — trajectory / screening history:** `trajectory_evidence` — **35** snapshots, **1,691** labeled events, 12w hit rate **0.465**; `backtest.run_count: 37`; `simulation` 37-period overlay comparison; `chart_outcome_review` **1,118** buy-tier charts.
-- **Instrumented — rebalance replay:** `exclusion_ladder_replay` and `churn_health` decision-review blocks document cost drag and proposed knob emptiness without apply.
-- **Thin / missing — live exit-timing:** `exit_timing_cohorts.readiness.ready_for_probability_analysis: false` — hold_recovery closed **9/15**, **swap_rotation closed 0/10** on primary `ai_judgment_matched30_fair` (live rates not comparable to archive per `exit_timing_reconciliation.comparability`).
-- **Thin — exit shadow & thesis linker:** `exit_shadow` tracks show **0** closed exits on legacy books; `hypothesis_outcomes` swap sell legs **0** (target ≥5) across assessed tracks.
-- **Thin — knob calibration:** `knob_calibration_priors` primary path **7** acted entries, `ready_for_priors: false`.
-- **Thin — learning clocks on admitted shards:** `system_gaps.layers.learning_clock` — only **`sp500`** has `filing_ready/learning_ready/trajectory_ready: true`; most admitted markets show observe snapshots (**38–72** unique days) but **null** filing/learning readiness flags.
-- **Not instrumented for counterfactual fairness:** `memo_utility_rollup.coverage.with_question_outcomes: 0`; no decision-time frozen bind flags in payload for enacted primary trades.
-
----
+- **Paper cohorts (instrumented):** Fair-cost matched-30 pair **ai_judgment_matched30_fair** (primary) and **buy_tier_matched30_fair** (control); Suite B floors **buy_tier_level** (67 positions, **hypothesis_integrity** intact/weakening only) and **buy_tier_level_dca**; **churn_health** 7d trade counts and **decision_review** with **applied: false** on all active tracks.
+- **Rebalance-log replay (instrumented):** **exclusion_ladder_replay** — **primary_log_entries_replayed** 33, **replay_beats_actual** true, **primary_return_delta_vs_actual** +0.67% at recommended **u2**; **tracks_slim** shows primary best replay **u0**, control best **u5** (+0.21%).
+- **Archive near-miss exit-timing (thick):** **exit_timing_near_miss.readiness.ready_for_probability_analysis** **true** — **hold_closed_count** 1054, **swap_closed_count** 1073; hold recovery **914/1054** to breakeven; swap verdicts replacement_outperformed 452 vs exit_outperformed 590.
+- **Live exit-timing cohorts (thin):** **exit_timing_cohorts.readiness.ready_for_probability_analysis** **false** — **hold_closed_count** 26, **swap_closed_count** 0 (gap: target ≥10 swap rotations). **exit_timing_reconciliation** blocks blended narratives (**blended_rate_narrative_allowed** false).
+- **Trajectory / assessment labeling:** **trajectory_evidence** — **labeled_event_count** path with **prediction_hit_rate_by_horizon** 1w **0.3893** (n=1626), 4w **0.4483**; **weeks_to_realization.within_4w_rate** **0.8241**; **boundary_watch_count** **101**.
+- **Weekly archives / backtest:** **historical_analysis.run_count** 47; **backtest** buy-signal 84d excess +3.04% (n=1083) — long-horizon screen history exists, distinct from fair paper epoch.
+- **Missing / immature:** **exit_shadow** active tracks show **closed_count** 0 (observe-only, no closed post-exit learning); live swap strand empty; **entry_dca_adoption** stuck at **out_of_sample_first_entry** (not execution truth).
 
 AUTOMATION RISKS
-- **Knob auto-apply:** `exclusion_ladder_replay` and `exclusion_universe` both point to **u0** while replay suggests small uplift — auto-spawn or apply would chase noise on **21** entries and **34** week-pairs, not a validated live gate.
-- **Breadth before evidence:** **22** admitted library markets with observe sims (`library_policy.observe_sim_include_admitted: true`) while primary has only **23 marks** — scaling weekday shards or research_markets without P1 serve-order risks factory spend (`library_policy.ladder.last_run.research.executed: 0` but maintenance still rotates **21** markets).
-- **Agent / research scale:** `research_skipped_already_done` — green **`remaining_weekly_ops_usd: 222.74`** and **`executed: 0`** mask that dedupe (`already_researched_count: 569`, `fresh_memo` skips) may leave **euro_depth** buy-tier memo gap (**15** names without memos in `focus_library_research`) and **no rememo_eligible** (`rememo_eligible_count: 0`) while overlays expect fresh research.
-- **AI gate non-binding:** `assessment_scoreboard` `buy_tier_pass_share: 0.8782`, `binds: false` — scaling `min_conviction` or auto-trading would not discriminate candidates until gate tightens or verdict spread widens.
-- **Healthy-counter trap on new markets:** `system_gaps.healthy_counter_distrust` — filing parity, memo file existence, and unused budget can read green while **`learning_ready` is null** for euro_depth/asx200/etc.; inheriting the same produce skip pattern would repeat **research_skipped_already_done**.
-- **Apply-layer drift:** `system_gaps.layers.apply.wired_missing_committed_verdicts: 1` — one buy-tier wire could miss committed overlay despite **69/69** screen wiring counts.
-
----
+- **Knob auto-apply:** **churn_health** shows **decision_review.applied: false** and empty **proposed_changes** everywhere; **latest_analysis_review.defer** explicitly parks live decision-review apply until **statistics.verdict** positive with ≥48 marks. Auto-applying now would encode −4.08% **excess_after_costs** on the primary (**paper_track_buckets**) as if tunable signal.
+- **Breadth expansion early:** **library_policy.research_markets** spans 22 markets while **research_all_graduated** false and **stage_signals.richness_before_breadth** true — widening equal-support sprints or live non-UK screen would multiply **dedupe_skipped_count**-style “green” memos without moving **ai_judgment_matched30_fair** noise verdict.
+- **Agent decisions at scale:** Primary **ai_gate.binds** **false** (**buy_tier_pass_share** 0.8766) — research accumulate gate rarely constrains; scaling agent judgment before **loser_snapshot_cards** top family **garp** (10 cards) is addressed risks decorrelated churn without edge.
+- **Healthy-counter blind spots (flags empty):** **system_gaps.healthy_counter_distrust** — **remaining_weekly_ops_usd** 155.44 and ladder **executed** 7 can coexist with **focus_library_research.memo_count** 27/39 and **apply.wired_missing_committed_verdicts** 2; **filing_parity_is_not_learning_ready** true while most **learning_clock** markets have null **learning_ready**. A new admitted market could inherit publish/apply wiring gaps with flags still at **flag_count** 0.
+- **Ingest stall automation:** 236 **stall_slowdown** gap-closure runs with **delta_filings_with_body** 0 — auto-spawning more single-ticker passes on idle detection burns queue attention without bodies (**ingest_gap_closure_pending_review** aggregate).
 
 COUNTERFACTUAL GAPS
-- **Does the AI filter add value at fund scale?** Not yet — primary vs control **+1.3pp** on a short window with noise verdict; needs **closed episodes / 26+ marks** per `assessment_scoreboard.twins.readiness_gate`. *Artifact:* continued fair-cost paper marks + paired NAV export.
-- **Live hold-vs-swap vs archive prior?** Live primary **9** hold closes, **0** swaps; archive says **0.8758** hold recovery vs **0.4269** swap replacement win — cannot blend (`exit_timing_reconciliation`). *Artifact:* live closed swap cohort on `ai_judgment_matched30_fair`.
-- **Would exclusion u2–u5 help the primary book?** `exclusion_universe` cumulative alpha negative from **u2** onward; ladder replay best **u0** — cannot answer staged filter without offline sim on **matched-30** log. *Artifact:* tagged rebalance replay report on primary only.
-- **Do 1w opinion flips mispredict because of lag?** `trajectory_evidence.weeks_to_realization.within_4w_rate: 0.7489` vs 1w hit **~0.379** — cannot answer 4w-objective scoring without relabeled offline run. *Artifact:* trajectory re-score tables (no new paper book).
-- **Does research produce change decisions?** Sunday ladder **`executed: 0`** — cannot attribute next-month excess to rememo/FCF fixes (`latest_analysis_review.executive_summary` lag warning in fragments). *Artifact:* decision log with `revision_id` / bind flags at trade time.
-- **Memo schema vs AI judgment track:** All **strong** grades but **`with_question_outcomes: 0`** — cannot test whether unresolved questions predict churn or underwater episodes on primary (**6/17** underwater, all intact losers). *Artifact:* persisted `question_outcomes` on ResearchDocument (weekly loop owns implementation).
-- **System probes (unanswered):** `system_gaps.probe_questions` — e.g. whether learning consumers see paid research, whether Sunday rememo included admitted buy-tier, whether dedupe blocks rememo when bodies deepen — no payload field answers these; needs producer/consumer audit run.
-
----
+- Would **tighter exclusion (u2 vs u5)** improve matched-30 outcomes net of turnover? **exclusion_ladder_replay** recommends **u2** for primary replay delta but fragments/alternate tier alphas disagree — needs cost-aware **offline_sim** on full **rebalance_log**, not shadow spawn (**ready_for_shadow_spawn** false, **shadow_spawn_supported** false).
+- Did **early swap vs hold-to-recovery** hurt the primary book? Live **swap_rotation_closed.count** **0** vs archive **1073** — cannot answer on live track; artifact: closed live swap episodes on **ai_judgment_matched30_fair** plus **exit_timing_reconciliation** comparability flip.
+- Does **1w directional scoring** matter vs **4w realization**? **trajectory_evidence** median weeks 1 but 1w hit 38.9% vs **within_4w_rate** 82.4% — artifact: offline relabel / objective experiment on frozen trajectory panel, not production **assign_signal** search (**latest_analysis_review.defer**).
+- Are **memo verdict vs screen overlay** mismatches costing the AI gate? **rememo_eligible_count** 7 with overlay-stale reasons in **library_policy** — artifact: post-rememo A/B on names where **adjusted_buy** diverges from verdict (e.g. UMI.BR, TTE.PA samples).
+- **system_gaps.probe_questions** (no flags): Is the learning consumer seeing paid research? Would a new market inherit produce/persist/publish/apply misses? Do green memo-file counts hide zero quality/freshness? Are observe clocks accumulating on ingest-healthy markets? Did Sunday rememo cover admitted buy-tier beyond focus book?
+- **memo_utility_rollup:** Should memo schema (**verdict** vs confidence, **risk_tags**, unresolved questions) support **ai_judgment** paper track when **with_question_outcomes** is 0 and **recurring_open_questions** is empty — judgment feed may lack structured doubt/outcome hooks.
 
 FRAGMENT CLUSTERING
-**Weeder:** `fragment_weeder.drop_count: 0` — no deterministic **DROP** lines; all **48** fragments are **KEEP** (`reason: unique`). Weeding before any cap raise still means manual duplicate review against **691** open deferred items.
+- **fragment_weeder:** **drop_count** **0** — no deterministic DROP lines this scan (all 60 **KEEP**). Stale-duplicate DROP not asserted without weeder **action=DROP**.
 
-**Cluster A — Exit timing, churn, regret** (`frag-20260811-02/03`, `frag-20260811-10/11/12`, `frag-20261129-03`, `frag-20261201-01/02`): Tension between value downgrades and momentum; archive priors vs thin live cohorts; slot-capacity binds trailing-stop wins; sizing/score labs show regime flip and neutral short-term-low leg.
+**Exit timing & churn (archive vs live, grace, exit-shadow)**  
+Synthesizes tension between thick **exit_timing_near_miss** archive cohorts and live **swap_closed_count** 0, plus value-downgrade vs momentum (**frag-20260811-10/11/12**, **frag-20261129-03**, **frag-20261227-01**).
 
-**Cluster B — Stage 2b evidence vs machinery pace** (`frag-20260811-16`, `frag-20260904-01`, `frag-20261007-01`, `frag-20261010-01`): Primary still underwater while infra runs ahead; restarts reset clocks; machinery commit volume vs **23** marks; unconstrained “what if” strategy simplification parked as thought experiment.
+**Assessment / trajectory / exclusion labeling**  
+Clusters 1w vs 4w hit rates, **signal_unchanged** dominance, boundary watch (**frag-20261115-01/02**, **frag-20261129-02**, **frag-20261213-01/02**, **frag-20261214-01/02**, **frag-20261220-01/02**, **frag-20261227-02**), and u2/u5 ladder paradox.
 
-**Cluster C — Ops, CI, agent limits** (`frag-20260811-05/19/20/24`, `frag-20260919-01`, `frag-20260923-02/03`): False-green ingest stalls, cloud dispatch limits, narrow auto-merge, maintenance headroom / `MAX_MARKETS_WHEN_CROWDED`, traffic log blind spots.
+**Stage-2b vs machinery pace / doctrine**  
+Primary negative excess while infra runs (**frag-20260811-16**, **frag-20260904-01**, **frag-20261007-01**, **frag-20261201-01/02/03**), decision-review vs daily paper-auto narrative (**frag-20260811-14**), L314/L315 scope (**frag-20260906-01**).
 
-**Cluster D — Trajectory / exclusion / labeling hypotheses** (`frag-20261108-01/02`, `frag-20261115-01/02`, `frag-20261122-01/02`, `frag-20261129-01/02`, `frag-20260922-01`): u0 vs u2–u5, 4w vs 1w labels, timing_wait mean-reversion, `signal_unchanged` staleness — all hypothesis-only until offline reruns.
+**Ops, ingest, CI, agents, budget**  
+Autofix/CI limits, ingest false-green stalls, PAT/cron/agent dispatch (**frag-20260811-05/19/20/24/25**, **frag-20260919-01**, **frag-20260923-02/03**, **frag-20261110-01**), library maintenance slack, daily-hub attention forks (**frag-20261014-01/02**).
 
-**Cluster E — Data PIT & eligibility bugs** (`frag-20261110-01`, `frag-20261110-02`, `frag-20260903-01`): filings_index `index_at` vs session bind; fund operating-decline false positives; chart hole scoring.
+**Data quality, charts, markets, filings adapters**  
+Chart holes, S&P archive Sunday skips, funds mis-scored, Oslo API, SEC euro limits, euro IWB/regime hypotheses (**frag-20260903-01**, **frag-20260908-01**, **frag-20261110-02**, **frag-20261006-02/03**, **frag-20261108-01**).
 
-**Cluster F — Product / hub / dialogue parked** (`frag-20261014-01/02`, `frag-20261024-01`, `frag-20261030-*`, `frag-20261006-02/03`): Daily hub forks, LLM debrief not_now, hypothesis slate rubric, Oslo/SEC euro notes, news-in-memo dialogue.
+**Hypothesis / packaging / owner dialogue**  
+Slate eval questions, rubric half-formed, parked news/sentiment, internal formula park (**frag-20261024-01**, **frag-20261030-01/02/03**, **frag-20260923-01**, **frag-20261030-01**).
 
-**Confident PROMOTE (optional):**
-- PROMOTE frag-20261110-01 → **PIT filings_index bind for strategy-book body gate** — index rescans must not invalidate historical sessions. Revisit when: next forward/strategy-book run logs body-bind failures on FTSE buy-tier with bodies on disk.
+**Counterfactual capture / decision freeze**  
+Only fields frozen at decision time support later replay (**frag-20260914-01**); absolute edge decomposition (**frag-20260922-01**).
 
-No other PROMOTE lines without owner triggers (daily hub waits **#1082**, etc.).
+No **PROMOTE** lines — no fragment met a clear defer title + revisit trigger beyond existing L/N backlog.
 
----
+INGEST GAP CLOSURE REVIEW
 
-## INGEST GAP CLOSURE REVIEW
+300 rows in **ingest_gap_closure_pending_review** (duplicate alias **ingest_trials_pending_review**). Recommendations below; all unlisted **igc-20260904-01** through **igc-20261227-01** are the 236 **stall_slowdown** rows with **delta_filings_with_body** 0 and **improved** false.
 
-**294** rows in `ingest_gap_closure_pending_review` (plus alias list mirrors). Batch review (representative **run id** per batch):
+**DISMISS — stall_slowdown library passes (236):** **igc-20260904-01** … **igc-20261227-01** — zero filing-body delta; names already at maintenance saturation. Do not auto-enqueue on stall alone.
 
-| Batch | Representative ids | Outcome | Recommendation |
-|--------|-------------------|---------|----------------|
-| UK eng-idle depth, already sufficient bodies | `trial-20260812-01` (MEGP.L 64→64), `trial-20260812-02`–`05` (VCT.L 67→67, deepen skipped) | **Δ bodies 0** | **DISMISS** — confirms eng-idle trial fires on green names; do not repeat for policy. |
-| UK depth with small gains | `trial-20260812-06` (VCT.L **+1**), `trial-20260812-08`–`11`, `15` (**+1** to **+2**) | Modest **Δ** | **DEFER** as historical — note early UK gap-fill worked; current queue should target true zero-body, not `require_outstanding_gaps` on thick indices. |
-| Early library gap-closure wins | `igc-20260813-02` JSG.L **+43**, `igc-20260814-03` DOM.L **+45**, similar Aug **igc-20260813-*` / `14-*` | Large **Δ** | **PROMOTE** (already absorbed) — wire “deepen indexed_without_body” as default for **zero-body** buy-tier, not recurring eng-idle probe. |
-| Aug–Nov **igc** single-ticker pass (majority) | e.g. `igc-20261129-01` UNA.AS, `igc-20261126-*`, repeated EVN.VI / MT.AS / G1A.DE chains | **Δ bodies 0**, `runtime_cutoff: false` | **DISMISS** bulk — **~263** runs add no new policy signal; close review queue to reduce noise. |
-| Zero-body metric-only touches | `igc-20260923-05` IGR.L, `igc-20261006-02` 0968.HK, `igc-20261115-02` G13.SI (`delta_zero_body_buy_tier: 1`, bodies 0) | Accounting flicker, no body gain | **DISMISS** — verify eng chain `eng-20261204-01` / euro_depth UNA.AS handles real gaps instead. |
-| Post-engineering reruns | `igc-20260924-04`, `igc-20261026-01`, `igc-20261118-01` | **Δ 0** verification | **DISMISS** after noting eng verification pattern is satisfied. |
+**DISMISS — mature FTSE/library zero-delta trials (11):** **trial-20260812-01** (MEGP.L), **02–03** (VCT.L), **05** (VCT.L), **07** (GSK.L), **12–14** (HLN/JD.L), **igc-20260913-05**, **igc-20260924-04**, **igc-20261019-01** — completed targets, no improvement.
 
-**Policy PROMOTE (from trials, human apply):** Require `zero_body_buy_tier > 0` (or indexed-without-body > 0) before scheduling eng-idle `igc-*`, matching open tasks `eng-20261204-01` (euro_depth/UNA.AS) and parked chain tasks — not another **294**-run retrospective loop.
+**DISMISS — regression run (1):** **trial-20260812-04** (VCT.L) **delta_filings_with_body** **−13** — harmful rerun; do not repeat without eng fix.
 
----
+**DISMISS — marginal single-ticker deltas (7):** **trial-20260812-06/08/09/10/11/15**, **igc-20260826-01** (MEGP.L followup) — **delta** +1 to +2 only; not worth policy promotion vs cost.
+
+**PROMOTE — eng_idle FTSE depth burst (24):** **igc-20260812-01** (+3 BP.L), **igc-20260813-01** (+1 BTRW.L), **igc-20260813-02** through **igc-20260820-02** (+9 to +56 bodies on JSG, JUP, MGNS, VTY, POLN, DOM, IMB, RS1, KNOS, VSVS, KGF, BME, ATYM, INCH, ABDN, N91, DATA, TSCO, GAMA, etc.) — when engineering queue idle, orchestrated single-ticker **max_bodies~40** passes materially deepened FTSE buy-tier names. Wire as documented **eng_idle** policy (cap, ticker priority, skip when **with_body** already high).
+
+**DEFER — improved=true, delta=0 library leftovers (21):** **igc-20260907-01** (FOXT.L), **igc-20260911-04** (SHL.AX), **igc-20260913-04** (SU.TO), **igc-20260916-03/17-03** (BPT.AX), **igc-20260918-01** (ALL), **igc-20260919-03/05/06** (FME.DE, TEP.PA, VIE.PA), **igc-20260921-05** (ULTP.L), **igc-20260923-03** (KGH.L), **igc-20260924-03/05** (FME.DE, IGR.L), **igc-20260928-08** (TUA.AX), **igc-20261005-05** (2020.HK), **igc-20261018-01** (ASM.AS), **igc-20261021-02** (STLD), **igc-20261026-01** (HEI.DE), **igc-20261115-01/02** (CTC-A.TO, G13.SI), **igc-20261118-01** (BN.PA) — internal quality improved without new bodies; park per-market adapter hypotheses (verification_rerun / stall), revisit on next IWB regression or national filing adapter merge.
+
+**PROMOTE — horizon_scan early trials as historical precedent only (15):** same tickers as above DISMISS/DISMISS marginal — retrospective confirms single-ticker trial machinery works; current policy should prefer **eng_idle** orchestration over **horizon_scan** spam.
+
+**Open engineering link:** **eng-20270101-02** (BARC.L chain **igc-20270101-01**) — complete stubborn gap chain before more stall passes.
 
 PARK
-- **FTSE filings_index point-in-time bind** — Use first-body / session-safe `index_at` so strategy-book `key_filing_bodies` does not fail when a rescan post-dates the trading session (65/65 false failures on 2026-11-06 session per fragment evidence). Revisit when: forward or memo job logs buy-tier body-bind failures with `with_body > 0` on disk.
-- **26-week evidence-clock freeze on matched-30 twins** — Document owner policy: no primary/control twin restart until `readiness_gate` (48 episodes / 26 marks) unless material bugfix; counters restart bias while `years_to_detect` is already **168+**. Revisit when: next owner-authorized primary re-base is proposed.
-- **Oslo Bors newsreader filing source** — Public issuer JSON API for annual/interim attachments; no `.OL` market in library yet. Revisit when: a Nordic market enters `admitted_learning_markets` or euro_depth depth pass stalls on missing exchange-native filings.
+- **Ingest pending-review queue hygene** — Batch-close or archive the 236 zero-delta **stall_slowdown** rows so **ingest_gap_closure_pending_review** reflects actionable trials only. Revisit when: next completed **igc-*** run shows **delta_filings_with_body** > 0 or **improved** true.
 
----
+- **Apply-layer committed verdict wiring audit** — Resolve **system_gaps.layers.apply.wired_missing_committed_verdicts** (2) so buy-tier wiring truth matches **committed_with_verdict** 109/109 narrative. Revisit when: **wired_missing_committed_verdicts** > 0 after a Sunday research overlay publish.
+
+- **4w-primary trajectory labeling experiment** — Offline relabel panel using **weeks_to_realization.within_4w_rate** vs 1w **prediction_hit_rate**; does not change live screen. Revisit when: analysis task authored and scored on frozen **trajectory_evidence** export.
+
+- **Euro_depth rememo parity sprint** — Close **focus_library_research** gap (27 memos vs 39 buy-tier) and **rememo_eligible** overlay-stale tickers in **library_policy** before expanding research_markets breadth. Revisit when: **memo_count** ≥ **buy_tier_count** for euro_depth or **mode_initial** → 0.
+
+- **Live swap-rotation episode collector** — Instrument paper sells that fund replacements on **ai_judgment_matched30_fair** to feed **exit_timing_cohorts** swap target. Revisit when: **swap_closed_count** ≥ 10 on live primary.
 
 ACCELERATE
-1. **[paper_churn]** Live swap cohort completion on `ai_judgment_matched30_fair` — expected learning value: unlock **swap_rotation** closed episodes (0/10) so live rates can be compared to archive **0.4269** replacement rate under `exit_timing_reconciliation` contract.
-2. **[offline_sim]** Archive hold-vs-swap probability strand using `exit_timing_near_miss` (ready, **848** swaps) — expected learning value: prior for whether early rotation beats hold recovery before live cohort matures (human ack `ana-20260921-04` / `ana-20261108-02` queue).
-3. **[offline_sim]** Relabel `trajectory_evidence` opinion flips on **4w** realized outcomes (`within_4w_rate` **0.7489** vs 1w **0.3787**) — expected learning value: separate assessment lag from directional error without spawning paper books.
-4. **[ops]** Produce-path audit for **`research_skipped_already_done`** — expected learning value: split `fresh_memo` dedupe from true P1 gaps (euro_depth **15** missing memos, `rememo_eligible_count: 0`) before spending **`remaining_weekly_ops_usd: 222.74`** on more skipped Sundays.
-5. **[scoring]** Offline family-weight stress on dividend/garp failures (`experiment_assessment` **ana-20260921-02** recommend; loser forensics + **strong_buy→buy** keys) — expected learning value: test tighter quality gates on avoid/buy-boundary names without changing live `assign_signal`.
+1. **[offline_sim] Matched-30 exclusion ladder u5 vs u2 replay** — Replay **exclusion_ladder_replay** steps on **buy_tier_matched30_fair** / primary logs with costs; expected learning: whether **tracks_slim** **u5** +0.21% control delta overturns **recommended_step_id** **u2** before any human shadow spawn.
+
+2. **[paper_churn] Archive-informed hold-vs-swap on primary paper** — Use **exit_timing_near_miss** swap verdict rates (452/590) as priors; design observe-only paper overlay gated by **exit_timing_reconciliation** until live **swap_closed_count** ≥ 10; expected learning: churn cost of early rotation on matched-30 book.
+
+3. **[scoring] Garp / dividend failure offline stress** — **loser_snapshot_cards** top **garp** (10) plus **trajectory_evidence** weak transition keys; expected learning: whether family gates improve 4w hit rate without touching **assign_signal** live.
+
+4. **[analysis] 4w vs 1w assessment calibration study** — **prediction_hit_rate_by_horizon** monotonic rise to 12w 48.5%; expected learning: relabel objective for opinion flips vs **signal_unchanged** stability (per **latest_analysis_review** calibration gap).
+
+5. **[monitoring] Ingest trial review SLA** — Auto-dismiss **stall_slowdown** +0-delta pattern (**268/300** rows) from pending queue; expected learning: restore signal on **eng_idle**-class runs that still deliver +40 body deltas (Aug 2026 cohort).
