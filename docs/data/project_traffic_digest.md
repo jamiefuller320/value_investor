@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2027-01-01T17:37:04.923573+00:00`
+Generated: `2027-01-01T20:25:45.504041+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -33,13 +33,15 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - _(none)_
 
 ## Merges today (monitor independent verify)
+- `data_self_heal`/verified PR #1839 `eng-20270101-06` — Root cause 106863a1d493d9f9: Annual income gaps for operating-decline (P1)
+- `human`/human PR #1838 `eng-20270101-02` — Close stubborn ingest gaps for BARC.L (chain 1/3: 0/0 bodies, run igc-20270101-01)
 - `data_self_heal`/verified PR #1837 `eng-20261231-20` — Finding family 04d8be864de3299d: Data pillar runner hours per complete name
 - `data_self_heal`/verified PR #1836 `eng-20261231-21` — Finding family 7afaab6495bfe4ab: Library sector earnings_growth gaps (P1)
 - `data_self_heal`/verified PR #1835 `eng-20270101-01` — Finding family 2cf58483b046652e: Memo cited sources not reproducible from git
 - `data_self_heal`/verified PR #1834 `eng-20261231-04` — Finding family 9a35e3633b34cb6f: Catalogue handoff deepen no-progress
 
 ## PR fix occasions — common failure reasons
-- Occasion count: 500
+- Occasion count: 501
 - `validate failed` — 12×
 - `validate check failed` — 6×
 - `merge_conflict:dirty` — 6×
