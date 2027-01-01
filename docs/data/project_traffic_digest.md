@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2027-01-01T21:56:38.684288+00:00`
+Generated: `2027-01-01T23:00:18.440198+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -25,14 +25,16 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=active; headline=Merge lane active; agent lane active. _(source: docs/data/queue_health.json)_
-- [ok] Ops monitor overall=warn at 2027-01-01T07:48:27.302732+00:00 _(source: docs/data/ops_status.json)_
+- [ok] Queue health overall=active; headline=Agent lane active. _(source: docs/data/queue_health.json)_
+- [ok] Ops monitor overall=warn at 2027-01-01T21:02:14.959903+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
-- _(none)_
+- `remediate_queue_merge_sync` — detected merge sync lag for 1 task(s): eng-20270101-05 (not applied)
+- `remediate_queue_merge_sync` — PM remediated queue merge sync: fixed=['eng-20270101-05']; remaining=['none'] (applied)
 
 ## Merges today (monitor independent verify)
+- `data_self_heal`/verified PR #1844 `eng-20270101-05` — Root cause 6b6e419465941688: Strategy book memo-ranking memo pass cut short
 - `data_self_heal`/verified PR #1842 `eng-20270101-08` — Root cause 04d8be864de3299d: Data pillar runner hours per complete name
 - `data_self_heal`/verified PR #1839 `eng-20270101-06` — Root cause 106863a1d493d9f9: Annual income gaps for operating-decline (P1)
 - `human`/human PR #1838 `eng-20270101-02` — Close stubborn ingest gaps for BARC.L (chain 1/3: 0/0 bodies, run igc-20270101-01)
@@ -51,22 +53,6 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - `merge conflict with main` — 3×
 - `Ruff F841 unused dismissable in market_warning_triage.propose_triage` — 2×
 - `CI validate failed` — 2×
-
-## Ops-monitor email handoff
-- Email subject: `FTSE Ops Monitor — WARN`
-- Findings: 18 (open=17, resolved=1)
-- [open] WARN Catalogue handoff deepen no-progress — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Annual income gaps for operating-decline (P1) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Library sector earnings_growth gaps (P1) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Source hosts blocking cloud fetches — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN IR allowlist sources unreachable — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Sector headwind gate price chart coverage gap — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book memo-free shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book regime-wait shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book memo-ranking shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Memo cited sources not reproducible from git — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book slot-ranking bench stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Strategy book memo model shadow stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 
 ## Merge authority
 - Status: **scoped_auto_merge**
