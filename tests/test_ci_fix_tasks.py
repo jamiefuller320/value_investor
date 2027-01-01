@@ -15,10 +15,6 @@ from value_investor.ci_fix_tasks import (
     task_allowed_paths_eligible_for_auto_merge,
     task_eligible_for_auto_merge,
 )
-
-_FIXTURE_LOG = (
-    Path(__file__).resolve().parent / "fixtures/ci_logs/docs-write-guard-53162160905.log"
-)
 from value_investor.engineering_tasks import BLOCKED_PATHS, EngineeringTask, load_engineering_tasks
 
 SAMPLE_LOG = """
@@ -80,14 +76,18 @@ def test_draft_ci_fix_task_appends_open_task(tmp_path: Path):
     assert task["priority_score"] == 95.0
 
 
+def _docs_write_guard_fixture_log() -> Path:
+    return Path(__file__).resolve().parent / "fixtures/ci_logs/docs-write-guard-53162160905.log"
+
+
 def test_parse_docs_write_guard_paths_from_run_53162160905_fixture():
-    log_text = _FIXTURE_LOG.read_text(encoding="utf-8")
+    log_text = _docs_write_guard_fixture_log().read_text(encoding="utf-8")
     paths = parse_docs_write_guard_paths(log_text)
     assert paths == ["docs/data/ingest_backlog.json"]
 
 
 def test_build_allowed_paths_for_docs_write_guard_includes_ingest_tests():
-    log_text = _FIXTURE_LOG.read_text(encoding="utf-8")
+    log_text = _docs_write_guard_fixture_log().read_text(encoding="utf-8")
     doc_paths = parse_docs_write_guard_paths(log_text)
     allowed = build_allowed_paths_for_docs_write_guard(doc_paths, log_text=log_text)
     assert "docs/data/ingest_backlog.json" in allowed
@@ -100,7 +100,7 @@ def test_build_allowed_paths_for_docs_write_guard_includes_ingest_tests():
 def test_draft_ci_fix_docs_write_guard_task_appends_open_task(tmp_path: Path):
     tasks_path = tmp_path / "engineering_tasks.json"
     tasks_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
-    log_text = _FIXTURE_LOG.read_text(encoding="utf-8")
+    log_text = _docs_write_guard_fixture_log().read_text(encoding="utf-8")
     doc_paths = parse_docs_write_guard_paths(log_text)
     drafted = draft_ci_fix_docs_write_guard_task(
         doc_paths,
