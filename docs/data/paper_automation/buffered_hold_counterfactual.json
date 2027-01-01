@@ -2,25 +2,18 @@
   "scope": "buffered_hold_counterfactual_multi",
   "observe_only": true,
   "lookback_days": 7,
-  "as_of": "2027-01-01T08:31:23.168717+00:00",
+  "as_of": "2027-01-01T11:32:39.851338+00:00",
   "tracks": {
     "ai_judgment_matched30_fair": {
       "scope": "buffered_hold_counterfactual",
       "observe_only": true,
       "track_id": "ai_judgment_matched30_fair",
       "lookback_days": 7,
-      "as_of": "2027-01-01T08:31:23.110555+00:00",
+      "as_of": "2027-01-01T11:32:39.772008+00:00",
       "churn_context": {
-        "exit_streak": {
-          "RKT.L": 1,
-          "BGEO.L": 1,
-          "GEN.L": 1,
-          "INCH.L": 1,
-          "TW.L": 1,
-          "N91.L": 1
-        },
-        "buffered_holdings": 6,
-        "full_exits_in_window": 2,
+        "exit_streak": {},
+        "buffered_holdings": 0,
+        "full_exits_in_window": 4,
         "log_entries_in_window": 5
       },
       "variants": {
@@ -38,27 +31,27 @@
             "candidate_source": "auto"
           },
           "used_screen_buy_tier_pool": false,
-          "log_entries_total": 73,
+          "log_entries_total": 74,
           "log_entries_replayed": 5,
           "lookback_days": 7,
-          "replay_from": "2026-12-25T11:31:39.001858+00:00",
-          "replay_to": "2026-12-31T11:31:13.422865+00:00",
-          "simulated_nav": 974.39,
+          "replay_from": "2026-12-28T09:33:48.985592+00:00",
+          "replay_to": "2027-01-01T11:31:57.149257+00:00",
+          "simulated_nav": 973.03,
           "baseline_nav": 976.98,
-          "simulated_return": -0.0027,
-          "simulated_total_costs": 3.42,
-          "simulated_cost_drag": 0.0034,
-          "simulated_trade_count": 53,
+          "simulated_return": -0.004,
+          "simulated_total_costs": 4.21,
+          "simulated_cost_drag": 0.0042,
+          "simulated_trade_count": 70,
           "used_logged_knobs": false,
           "held_price_fills": 0,
           "held_price_avg_cost_fallbacks": 0,
           "limitations": "Replay covers logged rebalance passes only; pre-logging history needs archive lab (L111). Names never in screen_buy_tier (hold/avoid on raw screen) still need full archive replay. Technical track replays stops/targets from logged trade_plan snapshots.",
-          "actual_nav": 976.27,
-          "actual_return_over_window": -0.0007,
-          "actual_total_costs_over_window": 0.45,
-          "actual_cost_drag_over_window": 0.0004,
-          "return_delta_vs_actual": -0.0019,
-          "cost_drag_delta_vs_actual": -0.003
+          "actual_nav": 975.07,
+          "actual_return_over_window": -0.002,
+          "actual_total_costs_over_window": 0.83,
+          "actual_cost_drag_over_window": 0.0008,
+          "return_delta_vs_actual": -0.0021,
+          "cost_drag_delta_vs_actual": -0.0034
         },
         "2": {
           "scope": "rebalance_log_replay",
@@ -74,126 +67,25 @@
             "candidate_source": "auto"
           },
           "used_screen_buy_tier_pool": false,
-          "log_entries_total": 73,
+          "log_entries_total": 74,
           "log_entries_replayed": 5,
           "lookback_days": 7,
-          "replay_from": "2026-12-25T11:31:39.001858+00:00",
-          "replay_to": "2026-12-31T11:31:13.422865+00:00",
-          "simulated_nav": 976.27,
+          "replay_from": "2026-12-28T09:33:48.985592+00:00",
+          "replay_to": "2027-01-01T11:31:57.149257+00:00",
+          "simulated_nav": 975.05,
           "baseline_nav": 976.98,
-          "simulated_return": -0.0007,
-          "simulated_total_costs": 0.46,
-          "simulated_cost_drag": 0.0005,
-          "simulated_trade_count": 7,
+          "simulated_return": -0.002,
+          "simulated_total_costs": 0.85,
+          "simulated_cost_drag": 0.0008,
+          "simulated_trade_count": 12,
           "used_logged_knobs": false,
           "held_price_fills": 0,
           "held_price_avg_cost_fallbacks": 0,
           "limitations": "Replay covers logged rebalance passes only; pre-logging history needs archive lab (L111). Names never in screen_buy_tier (hold/avoid on raw screen) still need full archive replay. Technical track replays stops/targets from logged trade_plan snapshots.",
-          "actual_nav": 976.27,
-          "actual_return_over_window": -0.0007,
-          "actual_total_costs_over_window": 0.45,
-          "actual_cost_drag_over_window": 0.0004,
-          "return_delta_vs_actual": 0.0,
-          "cost_drag_delta_vs_actual": -0.0
-        }
-      },
-      "comparison": {
-        "exit_confirm_variants": [
-          1,
-          2
-        ],
-        "trade_count_delta_lower_minus_higher": 46,
-        "cost_drag_delta_lower_minus_higher": 0.0029,
-        "return_delta_lower_minus_higher": -0.002,
-        "return_delta_vs_actual_lower_minus_higher": -0.0019
-      },
-      "limitations": "Observe-only replay of logged passes in the lookback window; does not mutate live exit_confirm_screens. Lower screen count exits sooner (more churn); higher count buffers longer."
-    },
-    "buy_tier_matched30_fair": {
-      "scope": "buffered_hold_counterfactual",
-      "observe_only": true,
-      "track_id": "buy_tier_matched30_fair",
-      "lookback_days": 7,
-      "as_of": "2027-01-01T08:31:23.165636+00:00",
-      "churn_context": {
-        "exit_streak": {
-          "RKT.L": 1,
-          "INCH.L": 1
-        },
-        "buffered_holdings": 2,
-        "full_exits_in_window": 2,
-        "log_entries_in_window": 5
-      },
-      "variants": {
-        "1": {
-          "scope": "rebalance_log_replay",
-          "knobs": {
-            "max_positions": 30,
-            "skip_timing_wait": true,
-            "min_conviction": 0.0,
-            "sector_cap": 0.2,
-            "use_adjusted_signal": false,
-            "require_research_accumulate": false,
-            "exit_confirm_screens": 1,
-            "reentry_cooldown_screens": 1,
-            "candidate_source": "auto"
-          },
-          "used_screen_buy_tier_pool": true,
-          "log_entries_total": 73,
-          "log_entries_replayed": 5,
-          "lookback_days": 7,
-          "replay_from": "2026-12-25T11:31:52.597717+00:00",
-          "replay_to": "2026-12-31T11:31:31.094841+00:00",
-          "simulated_nav": 953.35,
-          "baseline_nav": 955.52,
-          "simulated_return": -0.0023,
-          "simulated_total_costs": 0.9,
-          "simulated_cost_drag": 0.0009,
-          "simulated_trade_count": 10,
-          "used_logged_knobs": false,
-          "held_price_fills": 0,
-          "held_price_avg_cost_fallbacks": 0,
-          "limitations": "Replay covers logged rebalance passes only; pre-logging history needs archive lab (L111). Names never in screen_buy_tier (hold/avoid on raw screen) still need full archive replay. Technical track replays stops/targets from logged trade_plan snapshots.",
-          "actual_nav": 955.03,
-          "actual_return_over_window": -0.0005,
-          "actual_total_costs_over_window": 0.36,
-          "actual_cost_drag_over_window": 0.0004,
-          "return_delta_vs_actual": -0.0018,
-          "cost_drag_delta_vs_actual": -0.0005
-        },
-        "2": {
-          "scope": "rebalance_log_replay",
-          "knobs": {
-            "max_positions": 30,
-            "skip_timing_wait": true,
-            "min_conviction": 0.0,
-            "sector_cap": 0.2,
-            "use_adjusted_signal": false,
-            "require_research_accumulate": false,
-            "exit_confirm_screens": 2,
-            "reentry_cooldown_screens": 1,
-            "candidate_source": "auto"
-          },
-          "used_screen_buy_tier_pool": true,
-          "log_entries_total": 73,
-          "log_entries_replayed": 5,
-          "lookback_days": 7,
-          "replay_from": "2026-12-25T11:31:52.597717+00:00",
-          "replay_to": "2026-12-31T11:31:31.094841+00:00",
-          "simulated_nav": 955.01,
-          "baseline_nav": 955.52,
-          "simulated_return": -0.0005,
-          "simulated_total_costs": 0.37,
-          "simulated_cost_drag": 0.0004,
-          "simulated_trade_count": 4,
-          "used_logged_knobs": false,
-          "held_price_fills": 0,
-          "held_price_avg_cost_fallbacks": 0,
-          "limitations": "Replay covers logged rebalance passes only; pre-logging history needs archive lab (L111). Names never in screen_buy_tier (hold/avoid on raw screen) still need full archive replay. Technical track replays stops/targets from logged trade_plan snapshots.",
-          "actual_nav": 955.03,
-          "actual_return_over_window": -0.0005,
-          "actual_total_costs_over_window": 0.36,
-          "actual_cost_drag_over_window": 0.0004,
+          "actual_nav": 975.07,
+          "actual_return_over_window": -0.002,
+          "actual_total_costs_over_window": 0.83,
+          "actual_cost_drag_over_window": 0.0008,
           "return_delta_vs_actual": -0.0,
           "cost_drag_delta_vs_actual": -0.0
         }
@@ -203,10 +95,108 @@
           1,
           2
         ],
-        "trade_count_delta_lower_minus_higher": 6,
-        "cost_drag_delta_lower_minus_higher": 0.0005,
-        "return_delta_lower_minus_higher": -0.0018,
-        "return_delta_vs_actual_lower_minus_higher": -0.0018
+        "trade_count_delta_lower_minus_higher": 58,
+        "cost_drag_delta_lower_minus_higher": 0.0034,
+        "return_delta_lower_minus_higher": -0.002,
+        "return_delta_vs_actual_lower_minus_higher": -0.0021
+      },
+      "limitations": "Observe-only replay of logged passes in the lookback window; does not mutate live exit_confirm_screens. Lower screen count exits sooner (more churn); higher count buffers longer."
+    },
+    "buy_tier_matched30_fair": {
+      "scope": "buffered_hold_counterfactual",
+      "observe_only": true,
+      "track_id": "buy_tier_matched30_fair",
+      "lookback_days": 7,
+      "as_of": "2027-01-01T11:32:39.844322+00:00",
+      "churn_context": {
+        "exit_streak": {},
+        "buffered_holdings": 0,
+        "full_exits_in_window": 4,
+        "log_entries_in_window": 5
+      },
+      "variants": {
+        "1": {
+          "scope": "rebalance_log_replay",
+          "knobs": {
+            "max_positions": 30,
+            "skip_timing_wait": true,
+            "min_conviction": 0.0,
+            "sector_cap": 0.2,
+            "use_adjusted_signal": false,
+            "require_research_accumulate": false,
+            "exit_confirm_screens": 1,
+            "reentry_cooldown_screens": 1,
+            "candidate_source": "auto"
+          },
+          "used_screen_buy_tier_pool": true,
+          "log_entries_total": 74,
+          "log_entries_replayed": 5,
+          "lookback_days": 7,
+          "replay_from": "2026-12-28T09:34:03.810534+00:00",
+          "replay_to": "2027-01-01T11:32:07.499697+00:00",
+          "simulated_nav": 952.77,
+          "baseline_nav": 955.52,
+          "simulated_return": -0.0029,
+          "simulated_total_costs": 1.07,
+          "simulated_cost_drag": 0.0011,
+          "simulated_trade_count": 12,
+          "used_logged_knobs": false,
+          "held_price_fills": 0,
+          "held_price_avg_cost_fallbacks": 0,
+          "limitations": "Replay covers logged rebalance passes only; pre-logging history needs archive lab (L111). Names never in screen_buy_tier (hold/avoid on raw screen) still need full archive replay. Technical track replays stops/targets from logged trade_plan snapshots.",
+          "actual_nav": 953.99,
+          "actual_return_over_window": -0.0016,
+          "actual_total_costs_over_window": 0.72,
+          "actual_cost_drag_over_window": 0.0007,
+          "return_delta_vs_actual": -0.0013,
+          "cost_drag_delta_vs_actual": -0.0004
+        },
+        "2": {
+          "scope": "rebalance_log_replay",
+          "knobs": {
+            "max_positions": 30,
+            "skip_timing_wait": true,
+            "min_conviction": 0.0,
+            "sector_cap": 0.2,
+            "use_adjusted_signal": false,
+            "require_research_accumulate": false,
+            "exit_confirm_screens": 2,
+            "reentry_cooldown_screens": 1,
+            "candidate_source": "auto"
+          },
+          "used_screen_buy_tier_pool": true,
+          "log_entries_total": 74,
+          "log_entries_replayed": 5,
+          "lookback_days": 7,
+          "replay_from": "2026-12-28T09:34:03.810534+00:00",
+          "replay_to": "2027-01-01T11:32:07.499697+00:00",
+          "simulated_nav": 953.96,
+          "baseline_nav": 955.52,
+          "simulated_return": -0.0016,
+          "simulated_total_costs": 0.72,
+          "simulated_cost_drag": 0.0007,
+          "simulated_trade_count": 8,
+          "used_logged_knobs": false,
+          "held_price_fills": 0,
+          "held_price_avg_cost_fallbacks": 0,
+          "limitations": "Replay covers logged rebalance passes only; pre-logging history needs archive lab (L111). Names never in screen_buy_tier (hold/avoid on raw screen) still need full archive replay. Technical track replays stops/targets from logged trade_plan snapshots.",
+          "actual_nav": 953.99,
+          "actual_return_over_window": -0.0016,
+          "actual_total_costs_over_window": 0.72,
+          "actual_cost_drag_over_window": 0.0007,
+          "return_delta_vs_actual": -0.0,
+          "cost_drag_delta_vs_actual": 0.0
+        }
+      },
+      "comparison": {
+        "exit_confirm_variants": [
+          1,
+          2
+        ],
+        "trade_count_delta_lower_minus_higher": 4,
+        "cost_drag_delta_lower_minus_higher": 0.0004,
+        "return_delta_lower_minus_higher": -0.0013,
+        "return_delta_vs_actual_lower_minus_higher": -0.0013
       },
       "limitations": "Observe-only replay of logged passes in the lookback window; does not mutate live exit_confirm_screens. Lower screen count exits sooner (more churn); higher count buffers longer."
     }
@@ -214,16 +204,9 @@
   "summary": {
     "ai_judgment_matched30_fair": {
       "churn_context": {
-        "exit_streak": {
-          "RKT.L": 1,
-          "BGEO.L": 1,
-          "GEN.L": 1,
-          "INCH.L": 1,
-          "TW.L": 1,
-          "N91.L": 1
-        },
-        "buffered_holdings": 6,
-        "full_exits_in_window": 2,
+        "exit_streak": {},
+        "buffered_holdings": 0,
+        "full_exits_in_window": 4,
         "log_entries_in_window": 5
       },
       "comparison": {
@@ -231,21 +214,18 @@
           1,
           2
         ],
-        "trade_count_delta_lower_minus_higher": 46,
-        "cost_drag_delta_lower_minus_higher": 0.0029,
+        "trade_count_delta_lower_minus_higher": 58,
+        "cost_drag_delta_lower_minus_higher": 0.0034,
         "return_delta_lower_minus_higher": -0.002,
-        "return_delta_vs_actual_lower_minus_higher": -0.0019
+        "return_delta_vs_actual_lower_minus_higher": -0.0021
       },
       "logged_exit_confirm_screens": 2
     },
     "buy_tier_matched30_fair": {
       "churn_context": {
-        "exit_streak": {
-          "RKT.L": 1,
-          "INCH.L": 1
-        },
-        "buffered_holdings": 2,
-        "full_exits_in_window": 2,
+        "exit_streak": {},
+        "buffered_holdings": 0,
+        "full_exits_in_window": 4,
         "log_entries_in_window": 5
       },
       "comparison": {
@@ -253,10 +233,10 @@
           1,
           2
         ],
-        "trade_count_delta_lower_minus_higher": 6,
-        "cost_drag_delta_lower_minus_higher": 0.0005,
-        "return_delta_lower_minus_higher": -0.0018,
-        "return_delta_vs_actual_lower_minus_higher": -0.0018
+        "trade_count_delta_lower_minus_higher": 4,
+        "cost_drag_delta_lower_minus_higher": 0.0004,
+        "return_delta_lower_minus_higher": -0.0013,
+        "return_delta_vs_actual_lower_minus_higher": -0.0013
       },
       "logged_exit_confirm_screens": 2
     }
