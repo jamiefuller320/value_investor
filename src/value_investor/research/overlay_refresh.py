@@ -104,6 +104,8 @@ def _gap_fill_should_run_regional_body_ladder(
     Finding family ``04d8be864de3299d`` (Data pillar runner hours per complete name): library
     sprint gap-closure must not re-run regional exchange/primary refetch when hydrate or thin
     missing-body passes already left annual (and interim when indexed) bodies on disk.
+    Finding family ``6b6e419465941688`` (Strategy book memo-ranking memo pass cut short): skipping
+    heavy ladders after sibling hydrate preserves ingest-improvement runtime for observe memos.
     """
     if not would_retry:
         return False
@@ -160,6 +162,46 @@ def _gap_fill_retry_uk_primary_body_refresh(
 _DEFAULT_LIBRARY_ROOT = Path("docs/data/library")
 
 
+def _gap_fill_append_library_sibling_sources(
+    ordered: list[Path],
+    *,
+    library_root: Path,
+    market_id: str,
+    ticker: str,
+) -> None:
+    """Peer ``sources/`` trees for one library focus market (memo-ranking bind roots)."""
+    from value_investor.research.market_store import is_ftse_market, library_research_dirs
+
+    if is_ftse_market(market_id):
+        return
+    # Finding family ``6b6e419465941688`` (Strategy book memo-ranking memo pass cut short):
+    # L694 binds key filing bodies from sibling library research shards; gap-closure hydrate
+    # must read every peer tree (including catalogue handoffs that pass ``market=None``).
+    for research_dir in library_research_dirs(library_root, market_id):
+        sibling_sources = research_dir / ticker / "sources"
+        if sibling_sources.is_dir():
+            ordered.append(sibling_sources)
+
+
+def _gap_fill_append_archive_sibling_market_ids(
+    ordered: list[str],
+    seen: set[str],
+    *,
+    library_root: Path,
+    market_id: str,
+) -> None:
+    """Universe archive packs may live under sibling shard ids for the same ticker."""
+    from value_investor.research.market_store import is_ftse_market, library_research_dirs
+
+    if is_ftse_market(market_id):
+        return
+    for research_dir in library_research_dirs(library_root, market_id):
+        sibling_market = research_dir.parent.parent.name
+        if sibling_market and sibling_market not in seen:
+            ordered.append(sibling_market)
+            seen.add(sibling_market)
+
+
 def _gap_fill_library_sources_candidate_dirs(
     *,
     ticker: str,
@@ -202,15 +244,12 @@ def _gap_fill_library_sources_candidate_dirs(
         if home and home != mid:
             _append_research_market(home)
         if not is_ftse_market(mid):
-            from value_investor.research.market_store import library_research_dirs
-
-            # Finding family ``6b6e419465941688`` (Strategy book memo-ranking memo pass cut
-            # short): L694 binds key filing bodies from sibling library research shards.
-            # Gap-closure hydrate must see every peer ``sources/`` tree, not only the focus market.
-            for research_dir in library_research_dirs(root, mid):
-                sibling_sources = research_dir / ticker / "sources"
-                if sibling_sources.is_dir():
-                    ordered.append(sibling_sources)
+            _gap_fill_append_library_sibling_sources(
+                ordered,
+                library_root=root,
+                market_id=mid,
+                ticker=ticker,
+            )
     else:
         if _gap_fill_market_bucket(market, ticker) == "uk":
             from value_investor.research.market_store import DEFAULT_DATA_DIR
@@ -223,6 +262,12 @@ def _gap_fill_library_sources_candidate_dirs(
         home = research_home_market(root, ticker)
         if home:
             _append_research_market(home)
+            _gap_fill_append_library_sibling_sources(
+                ordered,
+                library_root=root,
+                market_id=home,
+                ticker=ticker,
+            )
 
     ordered.append(catalogue_sources_dir(root, ticker))
     deduped: list[Path] = []
@@ -430,6 +475,14 @@ def _gap_fill_archive_market_ids(
     if home and home not in seen:
         ordered.append(home)
         seen.add(home)
+    focus_market = mid or (home or "")
+    if focus_market:
+        _gap_fill_append_archive_sibling_market_ids(
+            ordered,
+            seen,
+            library_root=root,
+            market_id=focus_market,
+        )
     return ordered
 
 
