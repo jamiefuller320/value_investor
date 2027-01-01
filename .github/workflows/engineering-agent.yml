@@ -173,6 +173,7 @@ jobs:
         if: >-
           github.event.inputs.compile_only != 'true'
           && github.event.inputs.pr_only != 'true'
+          && steps.task.outputs.skip_agent != 'true'
         continue-on-error: true
         run: bash scripts/gha_commit_engineering_spend.sh
 
@@ -180,6 +181,7 @@ jobs:
         if: >-
           github.event.inputs.compile_only != 'true'
           && github.event.inputs.pr_only != 'true'
+          && steps.task.outputs.skip_agent != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -199,6 +201,7 @@ jobs:
         if: >-
           github.event.inputs.compile_only != 'true'
           && github.event.inputs.pr_only != 'true'
+          && steps.task.outputs.skip_agent != 'true'
         id: branch
         run: |
           TASK_ID="${{ steps.task.outputs.task_id }}"
@@ -243,6 +246,7 @@ jobs:
         if: >-
           github.event.inputs.compile_only != 'true'
           && github.event.inputs.pr_only != 'true'
+          && steps.task.outputs.skip_agent != 'true'
           && steps.branch.outputs.has_changes == 'false'
         id: no_diff
         run: |
@@ -277,6 +281,7 @@ jobs:
       - name: Push branch and open draft PR
         if: >-
           github.event.inputs.compile_only != 'true'
+          && steps.task.outputs.skip_agent != 'true'
           && (github.event.inputs.pr_only == 'true' || steps.branch.outputs.has_changes == 'true')
         id: pr
         env:
