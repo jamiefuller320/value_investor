@@ -1,6 +1,6 @@
 # Jack Henry & Associates, Inc. (JKHY) — Research memo
 
-_Version 38 · Updated 2026-12-31T02:50:21.317413+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2027-01-01T00:14:38.483668+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Empty 02:49 UTC news batch; ~$507m FCF buy and Q1 FY27 filings unchanged—research confirms the screen; 15 Dec Barclays cyber cut still uncorroborated in SEC extracts.
+Rationale: Empty 1 Jan news batch; filings re-fetched 00:14 UTC leave Q1 FY27 and ~$507m FCF unchanged—research confirms the buy screen; 15 Dec Barclays cyber cut still uncorroborated in SEC extracts.
 RiskTags: competitive, regulatory, litigation
 
 ## Weekly updates
@@ -197,3 +197,18 @@ Filings and screen inputs are unchanged; Q1 FY27, FY26 10-K and the ~$507m FCF *
 No material change since the 31 Dec 00:07 UTC run.  
 The 31 Dec 02:49 UTC news batch is empty, with no new SEC or operational detail.  
 Filings and screen inputs unchanged; Q1 FY27, FY26 10-K and ~$507m FCF buy signal stand; 15 Dec Barclays cyber cut still uncorroborated in SEC extracts.
+
+### 2026-12-31T19:01:28.608678+00:00
+No material change since the 31 Dec 02:50 UTC run.  
+The 19:00 UTC news batch has one Yahoo May 2027 options quote page only, with no new SEC or operational detail.  
+Filings and screen inputs unchanged; Q1 FY27, FY26 10-K and ~$507m FCF buy signal stand; 15 Dec Barclays cyber cut still uncorroborated in SEC extracts.
+
+### 2026-12-31T22:47:21.667751+00:00
+No material change since the 31 Dec 19:01 UTC run.  
+The 22:47 UTC news batch is empty, with no new SEC or operational detail.  
+Filings unchanged; Q1 FY27, FY26 10-K and ~$507m FCF **buy** signal stand; 15 Dec Barclays cyber cut still uncorroborated in SEC extracts.
+
+### 2027-01-01T00:14:38.483668+00:00
+No material change since the 31 Dec 22:47 UTC run.  
+The 1 Jan 00:14 UTC news batch is empty, with no new SEC or operational detail.  
+Filings re-fetched 1 Jan; Q1 FY27, FY26 10-K and ~$507m FCF **buy** signal stand; 15 Dec Barclays cyber cut still uncorroborated in SEC extracts.

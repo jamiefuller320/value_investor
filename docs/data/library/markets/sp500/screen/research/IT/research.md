@@ -1,6 +1,6 @@
 # Gartner, Inc. (IT) — Research memo
 
-_Version 83 · Updated 2026-12-31T02:44:19.229656+00:00 · Mode: structured_verdict_update_
+_Version 86 · Updated 2027-01-01T00:09:24.625822+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: Filed Q3 and the 7 Dec EVP 8-K are still the only anchors; thin year-end news leaves research neutral versus the screen’s strong buy, not a fuller confirmation.
+Rationale: Q3 filings and the 7 Dec EVP 8-K still anchor the memo; year-start IT-ticker noise with no Gartner items leaves research neutral on the screen’s strong buy.
 RiskTags: competitive, leverage, cyclical, litigation, key_person
 
 ## Weekly updates
@@ -413,4 +413,19 @@ No material change to filed Q3 economics, guidance, or prior risk themes.
 ### 2026-12-31T02:44:19.229656+00:00
 Filings refreshed at 02:44 UTC on 31 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
 The 02:44 news batch has one generic “IT” ticker headline (Broadcom/Oracle)—not Gartner-specific coverage.  
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2026-12-31T18:55:00.334398+00:00
+Filings refreshed at 18:54 UTC on 31 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.
+The 18:54 news batch has no Gartner-specific items—only generic “IT” ticker noise (Nvidia, Berkshire, year-end market commentary).
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2026-12-31T22:41:13.633633+00:00
+Filings refreshed at 22:40 UTC on 31 Dec add nothing after the 7 Dec EVP departure 8-K; the Q3 2026 Form 10-Q and 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 22:40 news batch has no Gartner-specific items—only generic “IT” ticker noise (SoFi, Netflix, IonQ, Plug Power, and similar).  
+No material change to filed Q3 economics, guidance, or prior risk themes.
+
+### 2027-01-01T00:09:24.625822+00:00
+Filings refreshed at 00:09 UTC on 1 Jan add nothing after the 7 Dec EVP departure 8-K; Q3 2026 Form 10-Q and the 3 Nov earnings 8-K remain the latest economic disclosures.  
+The 1 Jan news batch has no Gartner-specific items—only false-positive “IT” ticker headlines on Freeport-McMoRan, not Gartner Inc.  
 No material change to filed Q3 economics, guidance, or prior risk themes.

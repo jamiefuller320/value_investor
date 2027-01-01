@@ -1,6 +1,6 @@
 # Yangzijiang Shipbuilding (Holdings) Ltd. (BS6.SI) — Research memo
 
-_Version 95 · Updated 2026-12-31T02:29:55.327560+00:00 · Mode: structured_verdict_update_
+_Version 98 · Updated 2026-12-31T23:55:17.749126+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.49
 Call63: underperform
-Rationale: Research still weakens the screen buy: no filed metrics, FY2025 FCF below cash dividends, TTM cash unverified; cyclical, governance and accounting risks unchanged.
+Rationale: Research still weakens the screen buy: zero filed metrics, FY2025 FCF below cash dividends, TTM cash unverified; cyclical, governance and accounting risks persist.
 RiskTags: cyclical, governance, accounting
 
 ## Weekly updates
@@ -475,4 +475,19 @@ The screen still shows zero filed metrics; filing corpus unchanged (five bodies)
 ### 2026-12-31T02:29:55.327560+00:00
 The 31 Dec news batch adds no articles since the 30 Dec refresh; no new company results or filings.  
 Yahoo annuals at 02:29 UTC are unchanged: FY2025 free cash flow (~CNY 2.51bn) still trails cash dividends (~CNY 2.61bn); quarterly cashflow remains empty (TTM suppressed).  
+The screen still shows zero filed metrics; filing corpus unchanged (five bodies)—no material change.
+
+### 2026-12-31T18:38:30.470522+00:00
+The 31 Dec 18:38 UTC news batch since the 02:29 refresh adds no articles; no new company results or filings.  
+Yahoo annuals at 18:38 UTC are unchanged: FY2025 free cash flow (~CNY 2.51bn) still trails cash dividends (~CNY 2.61bn); quarterly cashflow remains empty (TTM suppressed).  
+The screen still shows zero filed metrics; filing corpus unchanged (five bodies)—no material change.
+
+### 2026-12-31T22:27:44.908153+00:00
+The 31 Dec 22:27 UTC news batch since the 18:38 refresh returned no articles; no new company results or filings.  
+Yahoo annuals at 22:27 UTC are unchanged: FY2025 free cash flow (~CNY 2.51bn) still trails cash dividends (~CNY 2.61bn); quarterly cashflow remains empty (TTM suppressed).  
+The screen still shows zero filed metrics; filing corpus unchanged (five bodies)—no material change.
+
+### 2026-12-31T23:55:17.749126+00:00
+The 31 Dec 23:55 UTC news batch since the 22:27 refresh returned no articles; no new company results or filings.  
+Yahoo annuals at 23:55 UTC are unchanged: FY2025 free cash flow (~CNY 2.51bn) still trails cash dividends (~CNY 2.61bn); quarterly cashflow remains empty (TTM suppressed).  
 The screen still shows zero filed metrics; filing corpus unchanged (five bodies)—no material change.

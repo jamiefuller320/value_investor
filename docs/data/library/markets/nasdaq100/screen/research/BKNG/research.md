@@ -1,6 +1,6 @@
 # Booking Holdings Inc. (BKNG) — Research memo
 
-_Version 83 · Updated 2026-12-31T02:27:43.083827+00:00 · Mode: structured_verdict_update_
+_Version 86 · Updated 2026-12-31T23:53:14.004738+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.75
 Call63: outperform
-Rationale: ~$9.1bn on-file FCF and stable screen cashflow inputs confirm the buy case; no news since the prior verdict and filings unchanged, so research neither adds nor reduces conviction.
+Rationale: On-file ~$9.1bn FCF and unchanged screen cashflow still confirm the buy; empty news and no new filings in the 23:52 UTC refresh leave conviction unchanged.
 RiskTags: regulatory, cyclical, competitive, leverage
 
 ## Weekly updates
@@ -415,4 +415,19 @@ No material change.
 ### 2026-12-31T02:27:43.083827+00:00
 No articles in the 02:27 UTC news batch since the 30 Dec 23:47 UTC structured verdict.  
 EDGAR re-fetch at 02:27 UTC still shows 23 filings and 22 bodies; the 13 Nov 8-K remains without a body extract.  
+No material change.
+
+### 2026-12-31T18:36:07.396714+00:00
+Since the 02:27 UTC verdict, four items are mostly options-chart stubs plus a Zacks “trending stock” piece; supplied summaries add no fundamentals.  
+EDGAR re-fetch at 18:35 UTC still shows 23 filings and 22 bodies; the 13 Nov 8-K remains without a body extract.  
+Filing-backed fundamentals and the buy screen are unchanged.
+
+### 2026-12-31T22:24:58.912070+00:00
+Since the 18:36 UTC verdict, the 22:24 news batch is one Yahoo Jul 2027 put options stub; the supplied summary adds no fundamentals.  
+EDGAR re-fetch at 22:24 UTC still shows 23 filings and 22 bodies; the 13 Nov 8-K remains without a body extract.  
+No material change to filing-backed fundamentals or the buy screen.
+
+### 2026-12-31T23:53:14.004738+00:00
+No articles in the 23:52 UTC news batch since the 22:24 UTC structured verdict.  
+EDGAR re-fetch at 23:52 UTC still shows 23 filings and 22 bodies; the 13 Nov 8-K remains without a body extract.  
 No material change.

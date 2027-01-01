@@ -1,6 +1,6 @@
 # Fidelity National Information Services, Inc. (FIS) — Research memo
 
-_Version 96 · Updated 2026-12-31T02:37:08.670233+00:00 · Mode: structured_verdict_update_
+_Version 99 · Updated 2027-01-01T00:03:33.954781+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.72
 Call63: underperform
-Rationale: On-file Q3 leverage, paused buybacks, trimmed outlook and litigation still weaken the strong buy case; no new issuer disclosure since the 21 Dec CFO 8-K.
+Rationale: On-file Q3 leverage, paused buybacks and trimmed outlook still weaken strong_buy; empty year-start news adds no new issuer disclosure since 21 Dec.
 RiskTags: leverage, governance, litigation, competitive
 
 ## Weekly updates
@@ -477,4 +477,19 @@ No material change: Q3 leverage, paused buybacks, trimmed outlook and litigation
 ### 2026-12-31T02:37:08.670233+00:00
 No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
 The 31 Dec news batch since the 30 Dec refresh adds no articles.  
+No material change: Q3 leverage, paused buybacks, trimmed outlook and litigation are unchanged.
+
+### 2026-12-31T18:46:29.839394+00:00
+No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
+The incremental batch is only Yahoo listed-options chart pages, with no issuer-specific disclosure.  
+No material change: Q3 leverage, paused buybacks, trimmed outlook and litigation are unchanged.
+
+### 2026-12-31T22:35:29.684486+00:00
+No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
+The 31 Dec news batch since the 18:46 UTC refresh contains no articles.  
+No material change: Q3 leverage, paused buybacks, trimmed outlook and litigation are unchanged.
+
+### 2027-01-01T00:03:33.954781+00:00
+No new SEC filings since the 21 Dec 8-K appointing Peter Walker as CFO from 18 Jan 2027.  
+The 1 Jan news batch since the 31 Dec refresh adds no articles.  
 No material change: Q3 leverage, paused buybacks, trimmed outlook and litigation are unchanged.

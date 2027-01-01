@@ -1,6 +1,6 @@
 # Premier Foods plc (PFD.L) — Research memo
 
-_Version 73 · Updated 2026-12-31T03:22:01.343562+00:00 · Mode: structured_verdict_update_
+_Version 74 · Updated 2027-01-01T00:46:59.973508+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: H1 and Openway support the buy screen, but unconfirmed completion plus FCF, ROE and liquidity gaps keep the accumulate overlay measured.
+Rationale: Empty incremental news keeps Nov H1 and the Openway deal anchoring a persistent buy screen, but unconfirmed completion and FCF, ROE and liquidity optics still limit conviction.
 RiskTags: customer_concentration, regulatory, pension, competitive, liquidity, leverage
 
 ## Weekly updates
@@ -368,3 +368,8 @@ Buy screen persists (eighth week, stable); no material change to the accumulate 
 No new RNS or indexed filings since the 00:35 UTC refresh; the 31 Dec 03:21 UTC filings pull still shows no disclosure after the 21 Dec routine PDMR notice.  
 The news batch since the early-morning refresh is empty—no filing-backed operating news.  
 Buy screen persists (eighth week, stable); latest material disclosure remains the 7 Dec Openway agreement RNS, with separate completion not confirmed in indexed filings.
+
+### 2027-01-01T00:46:59.973508+00:00
+No new RNS or indexed filings since the 31 Dec refresh; the 1 Jan news batch is empty.  
+Latest material disclosure remains the 7 Dec Openway agreement RNS, with separate completion not confirmed in indexed filings.  
+Buy screen persists (eighth week, stable); no material change to the accumulate overlay.

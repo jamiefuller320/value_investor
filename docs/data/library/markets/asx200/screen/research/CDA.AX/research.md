@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 42 · Updated 2026-12-31T02:31:46.274216+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2026-12-31T23:57:26.503337+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Research stays neutral on Hold: Kalkine cites raised guidance but no new filing text; unchanged OCF/FCF and absent VES terms leave valuation/FCF-yield concerns vs buy-tier peers.
+Rationale: Research stays neutral on Hold: empty late-31 Dec news; unchanged filing-aligned cash metrics and absent VES terms keep prior valuation and FCF-yield concerns versus buy-tier peers.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -218,4 +218,19 @@ Screen signal remains Hold; VES deal terms are still absent from supplied filing
 ### 2026-12-31T02:31:46.274216+00:00
 Since the 30 Dec 23:51 refresh, the 31 Dec news batch adds one Kalkine headline on Codan raising guidance; no new filing text.
 Yahoo annuals re-fetched 31 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).
+Screen signal remains Hold; VES deal terms are still absent from supplied filings.
+
+### 2026-12-31T18:39:54.484584+00:00
+Since the 02:31 UTC refresh, the 18:39 news batch adds two Kalkine headlines (VES extending US defence software capabilities; among the ASX 200’s top stocks of the year); no new filing text.  
+Yahoo annuals re-fetched 31 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; VES deal terms are still absent from supplied filings.
+
+### 2026-12-31T22:29:10.273056+00:00
+No new articles in the 22:28 UTC news batch since the 18:39 refresh.  
+Yahoo annuals re-fetched 31 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; VES deal terms are still absent from supplied filings.
+
+### 2026-12-31T23:57:26.503337+00:00
+No new articles in the 23:56 UTC news batch since the 22:29 refresh.  
+Yahoo annuals re-fetched 31 Dec are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; VES deal terms are still absent from supplied filings.

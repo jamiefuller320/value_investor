@@ -1,6 +1,6 @@
 # PEXA Group Limited (PXA.AX) — Research memo
 
-_Version 64 · Updated 2026-12-31T03:08:46.470392+00:00 · Mode: structured_verdict_update_
+_Version 67 · Updated 2027-01-01T00:35:29.175722+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: high
 Confidence: 0.55
 Call63: underperform
-Rationale: On-file research still weakens the screen buy: Nov IPART outcome, cut FY27 guidance and softer transfers outweigh cheapness and deleveraging; screen TTM FCF remains unverified.
+Rationale: Empty 1 Jan news; Nov IPART, FY27 cuts and soft transfers still outweigh cheapness and deleveraging; Yahoo quarterly cashflow empty so screen TTM FCF stays unverified.
 RiskTags: regulatory, cyclical, competitive, accounting, leverage, liquidity, governance
 
 ## Weekly updates
@@ -319,5 +319,20 @@ Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
 
 ### 2026-12-31T03:08:46.470392+00:00
 No material change: the 31 Dec 03:08 news batch since the 00:23 verdict refresh contains no new articles.  
+Prior themes—Nov IPART final, FY27 guidance cuts, softer transfers, benchmark-index removal and UK spend—are unchanged on the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
+
+### 2026-12-31T19:22:31.889078+00:00
+No material change: the 31 Dec evening news batch since the 03:08 verdict refresh contains no new articles.  
+Prior themes—Nov IPART final, FY27 guidance cuts, softer transfers, benchmark-index removal and UK spend—are unchanged on the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified; filings re-fetched 31 Dec without new ASX disclosure.
+
+### 2026-12-31T23:08:55.029526+00:00
+No material change: the 31 Dec 23:08 news batch since the 19:22 refresh contains no new articles.  
+Prior themes—Nov IPART final, FY27 guidance cuts, softer transfers, benchmark-index removal and UK spend—are unchanged on the on-file corpus.  
+Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.
+
+### 2027-01-01T00:35:29.175722+00:00
+No material change: the 1 Jan news batch since the 31 Dec 23:08 refresh contains no new articles.  
 Prior themes—Nov IPART final, FY27 guidance cuts, softer transfers, benchmark-index removal and UK spend—are unchanged on the on-file corpus.  
 Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.

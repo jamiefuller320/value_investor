@@ -1,6 +1,6 @@
 # Cummins Inc. (CMI) — Research memo
 
-_Version 92 · Updated 2026-12-31T02:33:19.790152+00:00 · Mode: structured_verdict_update_
+_Version 95 · Updated 2026-12-31T23:58:49.349030+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.63
 Call63: inline
-Rationale: Q3 diluted EPS of $8.25 and ~$3.5bn TTM free cash flow support the buy screen; Barclays and Morgan Stanley Equal Weight cuts and thin new disclosure cap conviction.
+Rationale: Q3 diluted EPS of $8.25 and roughly $3.5bn TTM free cash flow still support the buy screen, but Barclays and Morgan Stanley Equal Weight ratings and an empty news batch cap conviction.
 RiskTags: regulatory, cyclical, customer_concentration, litigation, leverage
 
 ## Weekly updates
@@ -460,4 +460,19 @@ Refreshed financials still show Q3 diluted EPS of $8.25 and TTM free cash flow o
 ### 2026-12-31T02:33:19.790152+00:00
 No material change since the 30 Dec 23:52 UTC refresh.  
 The 31 Dec 02:32 UTC news batch is empty; no new verified SEC disclosure in the supplied sources.  
+Refreshed financials still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; Raymond James, Barclays and Morgan Stanley Equal Weight themes are unchanged.
+
+### 2026-12-31T18:41:30.941691+00:00
+The 31 Dec 18:40 UTC news batch adds syndicated Yahoo dividend pieces (including a reported $3bn buyback on 14 Dec) and a Caterpillar peer headline; one mis-tagged options quote is not Cummins-specific.  
+Refreshed sources still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn; the screen remains a buy.  
+No new verified SEC disclosure; Raymond James, Barclays and Morgan Stanley Equal Weight themes and filing risk tags are unchanged.
+
+### 2026-12-31T22:30:34.055281+00:00
+No material change since the 31 Dec 18:41 UTC refresh.  
+The 31 Dec 22:30 UTC news batch adds no articles; refreshed financials still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.2bn.  
+Raymond James, Barclays and Morgan Stanley Equal Weight themes and filing risk tags are unchanged; no new verified SEC disclosure.
+
+### 2026-12-31T23:58:49.349030+00:00
+No material change since the 31 Dec 22:30 UTC refresh.  
+The 31 Dec 23:58 UTC news batch is empty; no new verified SEC disclosure in the supplied sources.  
 Refreshed financials still show Q3 diluted EPS of $8.25 and TTM free cash flow of about $3.5bn; Raymond James, Barclays and Morgan Stanley Equal Weight themes are unchanged.

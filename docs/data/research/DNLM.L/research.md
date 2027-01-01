@@ -1,6 +1,6 @@
 # Dunelm Group plc (DNLM.L) — Research memo
 
-_Version 16 · Updated 2026-12-31T02:36:11.057269+00:00 · Mode: structured_verdict_update_
+_Version 19 · Updated 2027-01-01T00:02:04.993459+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: inline
-Rationale: Research stays neutral on the buy case: empty news since the last refresh and filings re-fetched 31 Dec add no trading RNS; FY27 flat adjusted PBT and expected H1 profit pressure are unchanged.
+Rationale: Research stays neutral on the buy case: empty news and 1 Jan filings add no trading RNS; FY27 flat adjusted PBT and expected H1 profit pressure are unchanged.
 RiskTags: cyclical, competitive, key_person, leverage, governance
 
 ## Weekly updates
@@ -85,5 +85,20 @@ FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −
 
 ### 2026-12-31T02:36:11.057269+00:00
 Since the 30 Dec 23:55 refresh the news batch is empty; filings re-fetched 31 Dec add no trading or results RNS beyond 1 Dec voting rights and 4 Dec PDMR notices already in the memo.  
+No material change to company guidance in the supplied sources.  
+FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −0.8% are unchanged.
+
+### 2026-12-31T18:44:55.751448+00:00
+Since the 02:36 refresh the news batch is empty; filings re-fetched 31 Dec add no trading or results RNS beyond 1 Dec voting rights and 4 Dec PDMR notices already in the memo.  
+No material change to company guidance in the supplied sources.  
+FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −0.8% are unchanged.
+
+### 2026-12-31T22:34:21.309322+00:00
+Since the 18:44 refresh the news batch is empty; filings re-fetched 31 Dec add no trading or results RNS beyond 1 Dec voting rights and 4 Dec PDMR notices already in the memo.  
+No material change to company guidance in the supplied sources.  
+FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −0.8% are unchanged.
+
+### 2027-01-01T00:02:04.993459+00:00
+Since the 31 Dec refresh the news batch is empty; filings re-fetched 1 Jan add no trading or results RNS beyond 1 Dec voting rights and 4 Dec PDMR notices already in the memo.  
 No material change to company guidance in the supplied sources.  
 FY27 broadly flat adjusted PBT, H1 PBT expected below prior year, and Q1 LFL −0.8% are unchanged.

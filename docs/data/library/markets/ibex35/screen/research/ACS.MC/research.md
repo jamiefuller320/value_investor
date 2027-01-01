@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 6 · Updated 2026-12-31T02:00:10.268411+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2026-12-31T23:21:03.818179+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,34 +8,24 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.58
-Call63: inline
-Rationale: ESEF FY2025 cash generation and dividend headroom support the screen, but unusual-item-heavy earnings and leverage/pension risks mean research only partly confirms the buy case.
-RiskTags: cyclical, leverage, pension, accounting
+Confidence: 0.62
+Call63: outperform
+Rationale: No new disclosures; vendor FCF ~€2.3bn v filing-aligned ~€1.3bn and FY2025 unusuals ~€566m still temper headline quality—screen cheapness/dividend mildly confirms buy, not full conviction.
+RiskTags: cyclical, leverage, pension, accounting, governance
 
 ## Weekly updates
 
-### 2026-12-30T16:51:04.322573+00:00
-Sources were refreshed on 30 December; vendor financials are unchanged (FY2025 FCF about €2.3bn, Yahoo TTM FCF still slightly negative).
-Since the morning verdict, news is only third-party technical commentary—no new ACS filings or operating updates in the batch.
-ESEF annual bodies (including FY2025 cash-flow notes and pension disclosures) remain on file with full text coverage.
+### 2026-12-31T17:59:08.437805+00:00
+31 Dec source refresh: filing-aligned FCF ~€1.3bn vs vendor ~€2.3bn; FY2025 unusual items ~€566m and normalised income well below reported—unchanged from the prior read.  
+Since the morning memo, news is only third-party commentary on range-bound trade near €86.86 support; no new filings or company statements in the batch.  
+IBEX35 buy screen unchanged (5/22 models, ~55% composite; cheapness, dividend, GARP, risk families).
 
-### 2026-12-30T18:41:00.625892+00:00
-No material change.
-Late refresh on 30 December: vendor financials unchanged (FY2025 FCF about €2.3bn; TTM FCF still slightly negative).
-News delta since the afternoon verdict is empty; eight ESEF annual filings remain on file with full-text bodies.
+### 2026-12-31T21:45:17.553735+00:00
+Evening vendor refresh only: filing-aligned FCF ~€1.3bn vs vendor ~€2.3bn and FY2025 unusual items ~€566m are unchanged from the afternoon memo.  
+News batch since 17:59 UTC is empty—no new filings or company statements.  
+IBEX35 buy screen unchanged (5/22 models, ~55% composite; cheapness, dividend, GARP, risk).
 
-### 2026-12-30T21:41:06.310442+00:00
-No material change since the afternoon verdict on 30 December.
-Evening source refresh: vendor financials unchanged (FY2025 FCF about €2.3bn; TTM FCF still slightly negative).
-News delta since 18:41 UTC is empty; eight ESEF annual filings remain on file with full-text bodies.
-
-### 2026-12-30T23:17:36.189887+00:00
-No material change since the 21:41 UTC verdict on 30 December.
-Late-night source refresh: vendor financials unchanged (FY2025 FCF about €2.3bn; TTM FCF still slightly negative).
-News delta since 21:41 UTC is empty; eight ESEF annual filings remain on file with full-text bodies.
-
-### 2026-12-31T02:00:10.268411+00:00
-No material change since the 30 December 23:17 UTC verdict.
-Early-hours refresh on 31 December: vendor financials unchanged (FY2025 FCF about €2.3bn; TTM FCF about €1.3bn in the latest roll).
-News since 23:17 UTC is empty; eight ESEF filings remain on file with full-text bodies.
+### 2026-12-31T23:21:03.818179+00:00
+23:20 UTC vendor refresh only: FY2025 unusual items ~€566m, vendor FCF ~€2.3bn and TTM ~€1.26bn are unchanged from the evening memo.  
+News since 21:45 UTC is empty—no new company statements or filings in the batch.  
+IBEX35 buy screen unchanged (adjusted buy; snapshot conviction ~47%).

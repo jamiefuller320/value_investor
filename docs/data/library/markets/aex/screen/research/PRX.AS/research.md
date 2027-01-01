@@ -1,41 +1,31 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 6 · Updated 2026-12-31T03:07:58.574807+00:00 · Mode: structured_verdict_update_
+_Version 4 · Updated 2027-01-01T00:34:43.143696+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
 
 ## RESEARCH VERDICT
 Verdict: accumulate
-Risk: medium
-Confidence: 0.58
+Risk: high
+Confidence: 0.65
 Call63: outperform
-Rationale: Empty news batch; filing-aligned ~US$1.4bn group FCF partly supports the buy screen, but zero model passes and unverified TTM cashflow still limit research conviction.
-RiskTags: governance, customer_concentration, competitive, regulatory, leverage, accounting
+Rationale: Empty 1 Jan news batch; FY26 filing-aligned FCF ~US$1.4bn still supports buy, offset by zero families pass, unverified TTM cash and Tencent-heavy associates.
+RiskTags: customer_concentration, governance, leverage, accounting, competitive
 
 ## Weekly updates
 
-### 2026-12-30T18:07:30.561275+00:00
-No articles in the 30 Dec news batch since the morning memo refresh.
-Screen remains buy with zero quantitative models passing; Yahoo quarterly cashflow still empty.
-No material change to the filing-backed FCF or Tencent-concentration picture.
+### 2026-12-31T19:21:43.102081+00:00
+No indexed news since the 31 Dec morning verdict refresh (`news_batch_20261231_191937.json` is empty).  
+FY26 filing-aligned OCF ~US$1.6bn and FCF ~US$1.4bn are unchanged; Yahoo quarterly cashflow is still empty, so screen TTM FCF remains unverified.  
+Buy screen and accumulate overlay unchanged.
 
-### 2026-12-30T19:54:59.051037+00:00
-Empty 19:53 UTC news batch; no headlines since the 18:07 memo refresh.  
-Buy screen unchanged with zero quantitative families passing; Yahoo `quarterly_cashflow` still empty.  
-No material change to filing-backed ~US$1.4bn group FCF or Tencent-concentration risks.
+### 2026-12-31T23:08:16.496238+00:00
+No new articles in the 31 Dec 23:06 news batch since the 19:21 verdict refresh.  
+Financials re-fetched 31 Dec 23:06; FY26 filing-aligned OCF ~US$1.6bn and FCF ~US$1.4bn are unchanged and Yahoo quarterly cash-flow is still empty.  
+Buy screen and accumulate overlay unchanged.
 
-### 2026-12-30T22:52:59.664588+00:00
-Empty 22:51 UTC news batch; no headlines since the 19:54 memo refresh.  
-Buy screen unchanged with zero quantitative families passing; Yahoo `quarterly_cashflow` still empty.  
-No material change to filing-backed ~US$1.4bn group FCF or Tencent-concentration risks.
-
-### 2026-12-31T00:22:37.608622+00:00
-Empty 00:21 UTC 31 Dec news batch; no headlines since the 22:52 memo refresh.  
-Buy screen unchanged with zero quantitative families passing; Yahoo `quarterly_cashflow` still empty.  
-No material change to filing-backed ~US$1.4bn group FCF or Tencent-concentration risks.
-
-### 2026-12-31T03:07:58.574807+00:00
-Empty 03:06 UTC 31 Dec news batch; no headlines since the 00:22 memo refresh.  
-Buy screen unchanged with zero quantitative families passing; Yahoo `quarterly_cashflow` still empty.  
-No material change to filing-backed ~US$1.4bn group FCF or Tencent-concentration risks.
+### 2027-01-01T00:34:43.143696+00:00
+No new articles in `news_batch_20270101_003242.json` since the 31 Dec 23:08 verdict refresh.  
+Financials re-fetched 1 Jan 00:32; FY26 OCF ~US$1.6bn and FCF ~US$1.4bn are unchanged; Yahoo quarterly cash-flow is still empty.  
+Buy screen and accumulate overlay unchanged.

@@ -1,6 +1,6 @@
 # Strabag SE (STR.VI) — Research memo
 
-_Version 1 · Updated 2026-12-31T07:24:18.058704+00:00 · Mode: structured_verdict_
+_Version 1 · Updated 2026-12-31T09:03:17.057347+00:00 · Mode: structured_verdict_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -8,7 +8,7 @@ _Phase B structured verdict (essay sections omitted on scheduled path)._
 ## RESEARCH VERDICT
 Verdict: accumulate
 Risk: medium
-Confidence: 0.73
+Confidence: 0.76
 Call63: outperform
-Rationale: FY2025 filings support cheapness/quality—OCF ~€1.80bn and filing FCF ~€1.14bn cover the proposed €2.90 dividend—but screen ~26% earnings growth (Yahoo) overshoots audited EPS +8%, so IFRS 15 estimate risk lingers on the GARP case.
-RiskTags: cyclical, pension, governance, litigation, accounting
+Rationale: Audited FY2025 ESEF and annual-report cash flows align screen OCF and filing-aligned FCF (~€1.10bn) with FY2025 OCF €1,803m less PPE capex €665m; proposed €2.90 dividend is comfortably FCF-covered, confirming the dividend family despite...
+RiskTags: cyclical, governance, pension, litigation, regulatory

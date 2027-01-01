@@ -1,6 +1,6 @@
 # Partners Group Holding AG (PGHN.SW) — Research memo
 
-_Version 44 · Updated 2026-12-31T03:06:38.957661+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2027-01-01T00:32:40.414039+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.61
 Call63: inline
-Rationale: Research stays neutral on the buy signal: empty 31 Dec news batch and no new disclosures; zero families pass and empty quarterly cash-flow still leave TTM FCF unverified.
+Rationale: Research stays neutral on the buy signal: empty 1 Jan news batch and no new disclosures; zero families pass and empty quarterly cash-flow still leave TTM FCF unverified.
 RiskTags: cyclical, key_person, leverage, competitive, liquidity
 
 ## Weekly updates
@@ -228,3 +228,18 @@ Financials were re-fetched 31 Dec but metrics are unchanged; quarterly cash-flow
 No new articles in the 31 Dec 03:03 news batch since the 00:21 verdict refresh.  
 December sell-side downgrade, evergreen outflow, Grizzly and undervaluation-comment themes in the pack are unchanged.  
 Financials were re-fetched 31 Dec but metrics are unchanged; quarterly cash-flow is still empty, so screen TTM FCF remains unverified.
+
+### 2026-12-31T19:19:35.539877+00:00
+No new articles in the 31 Dec 19:14 news batch since the 03:06 verdict refresh.  
+December sell-side downgrade, evergreen outflow, Grizzly and undervaluation-comment themes in the pack are unchanged.  
+Financials were re-fetched 31 Dec evening but metrics are unchanged; quarterly cash-flow is still empty, so screen TTM FCF remains unverified.
+
+### 2026-12-31T23:06:05.388309+00:00
+No new articles in the 31 Dec 23:02 news batch since the 19:19 verdict refresh.  
+December sell-side downgrade, evergreen outflow, Grizzly and undervaluation-comment themes in the pack are unchanged.  
+Financials were re-fetched 31 Dec 23:02 but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.
+
+### 2027-01-01T00:32:40.414039+00:00
+No new articles in the 1 Jan news batch since the 31 Dec verdict refresh.  
+December sell-side downgrade, evergreen outflow, Grizzly and undervaluation-comment themes in the pack are unchanged.  
+Financials were re-fetched 1 Jan but metrics are unchanged; quarterly cash-flow is still empty so screen TTM FCF remains unverified.

@@ -47,6 +47,10 @@ flowchart LR
 
 ## CI why step
 
+Stuck CI detection uses the same notion of red as `pr-green`: any **failed required
+CI job** on the PR head (`validate`, `engineering-path-guard`, `test (0)`–`(3)`),
+not an all-checks-failed gate. One red pytest shard still counts as stuck.
+
 Every traffic run that classifies a CI-red `cursor/*` PR calls
 `explain_stuck_ci` (same rules as `ci-pr-autofix`). The fix-request comment and
 the digest claim record **why** no code patch was applied and whether a

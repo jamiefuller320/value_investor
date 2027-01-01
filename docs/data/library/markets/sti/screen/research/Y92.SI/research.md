@@ -1,6 +1,6 @@
 # Thai Beverage Public Company Limited (Y92.SI) — Research memo
 
-_Version 40 · Updated 2026-12-31T03:14:12.587713+00:00 · Mode: structured_verdict_update_
+_Version 41 · Updated 2027-01-01T00:40:01.766782+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.62
 Call63: inline
-Rationale: Research neutral on hold: empty 31 Dec news batch; Yahoo quarterly cashflow still empty so screen TTM FCF unverified; governance, leverage and cyclical themes unchanged.
+Rationale: Research neutral on hold: empty 1 Jan news batch; Yahoo quarterly cashflow still empty so screen TTM FCF unverified; governance, leverage and cyclical themes unchanged.
 RiskTags: governance, leverage, cyclical, regulatory
 
 ## Weekly updates
@@ -209,3 +209,8 @@ Hold on the refreshed 31 Dec snapshot; Yahoo `quarterly_cashflow` is still empty
 No material change.  
 Empty 03:13 UTC 31 Dec news batch since the 00:27 UTC verdict refresh; H2 FY2026 call themes, filing-pack gaps and Sabeco-dividend context are unchanged.  
 Hold on the refreshed 31 Dec snapshot; Yahoo `quarterly_cashflow` is still empty, so TTM FCF remains unverified per screening prompts.
+
+### 2027-01-01T00:40:01.766782+00:00
+No material change.  
+Empty 1 Jan news batch since the 03:14 UTC 31 Dec verdict refresh; H2 FY2026 call themes, filing-pack gaps and Sabeco-dividend context are unchanged.  
+Hold on the refreshed 1 Jan snapshot; Yahoo `quarterly_cashflow` is still empty, so TTM FCF remains unverified per screening prompts.

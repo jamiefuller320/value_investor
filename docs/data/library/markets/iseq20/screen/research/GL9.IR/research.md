@@ -1,6 +1,6 @@
 # Glanbia plc (GL9.IR) — Research memo
 
-_Version 83 · Updated 2026-12-31T02:42:35.301152+00:00 · Mode: structured_verdict_update_
+_Version 86 · Updated 2027-01-01T00:07:49.661302+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -413,4 +413,19 @@ Raised FY2026 adjusted-EPS outlook versus on-file Morgan Stanley competition and
 ### 2026-12-31T02:42:35.301152+00:00
 The 31 Dec 02:41 news batch adds no articles since the 00:00 refresh.  
 FY2025 screen OCF ($368.5m) and FCF (~$283.7m) are unchanged after the 31 Dec financials pull; Yahoo `quarterly_cashflow` is still empty, so TTM FCF remains unverified.  
+Raised FY2026 adjusted-EPS outlook versus on-file Morgan Stanley competition and whey-cost warnings is still the main tension.
+
+### 2026-12-31T18:52:56.877123+00:00
+The 31 Dec 18:50 news batch adds no articles since the 02:42 refresh.  
+FY2025 screen OCF ($368.5m) and FCF (~$283.7m) are unchanged after the 18:50 financials and filings pull; Yahoo `quarterly_cashflow` is still empty, so TTM FCF remains unverified.  
+Raised FY2026 adjusted-EPS outlook versus on-file Morgan Stanley competition and whey-cost warnings is still the main tension.
+
+### 2026-12-31T22:38:59.533705+00:00
+The 31 Dec 22:38 news batch adds no articles since the 18:52 refresh; the manifest is still generic quote pages and TradingView market-cap headlines only.  
+FY2025 screen OCF ($368.5m) and FCF (~$283.7m) are unchanged; Yahoo `quarterly_cashflow` is still empty, so TTM FCF remains unverified.  
+Raised FY2026 adjusted-EPS outlook versus on-file Morgan Stanley competition and whey-cost warnings is still the main tension.
+
+### 2027-01-01T00:07:49.661302+00:00
+The 1 Jan news batch adds no articles since the 31 Dec 22:38 refresh; the manifest is still generic quote pages and TradingView market-cap headlines only.  
+FY2025 screen OCF ($368.5m) and FCF (~$283.7m) are unchanged after the 1 Jan financials pull; Yahoo `quarterly_cashflow` is still empty, so TTM FCF remains unverified.  
 Raised FY2026 adjusted-EPS outlook versus on-file Morgan Stanley competition and whey-cost warnings is still the main tension.

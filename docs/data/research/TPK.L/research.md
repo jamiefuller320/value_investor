@@ -1,6 +1,6 @@
 # Travis Perkins plc (TPK.L) — Research memo
 
-_Version 22 · Updated 2026-12-31T03:12:29.544276+00:00 · Mode: structured_verdict_update_
+_Version 25 · Updated 2027-01-01T00:38:28.704754+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.67
 Call63: outperform
-Rationale: Cheapness/risk and accumulate timing still fit buy; no RNS or news since Benelux completion—research neutral on post-Q3 Merchanting volumes and UK construction.
+Rationale: Cheapness/risk and accumulate timing still fit buy; empty 1 Jan news and no RNS since Benelux completion leave research neutral on post-Q3 Merchanting with filing risks unchanged.
 RiskTags: cyclical, competitive, accounting, leverage, pension, governance
 
 ## Weekly updates
@@ -119,3 +119,18 @@ Buy screen remains **buy** (cheapness/risk, ~7 weeks stable) with **accumulate**
 31 Dec 03:11 news batch is empty since the 00:26 refresh; no RNS since the 30 Dec Benelux completion notice.  
 Buy screen remains **buy** (cheapness/risk, ~7 weeks stable) with **accumulate** timing per snapshot.  
 03:12 filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks are unchanged.
+
+### 2026-12-31T19:26:45.354443+00:00
+31 Dec 19:25 news batch is one third-party Kalkine piece (FTSE 250 merchants and Toolstation); no RNS since the 30 Dec Benelux completion notice.  
+Buy screen remains **buy** (cheapness/risk, ~7 weeks stable) with **accumulate** timing per snapshot.  
+19:26 filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks are unchanged.
+
+### 2026-12-31T23:12:25.513092+00:00
+31 Dec 23:11 news batch is empty since the 19:26 refresh; no RNS since the 30 Dec Benelux completion notice.  
+Buy screen remains **buy** (cheapness/risk, ~7 weeks stable) with **accumulate** timing per snapshot.  
+23:12 filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks unchanged.
+
+### 2027-01-01T00:38:28.704754+00:00
+1 Jan 00:37 news batch is empty since the 31 Dec refresh; no RNS since the 30 Dec Toolstation Benelux completion notice.  
+Buy screen still **buy** (cheapness/risk, ~7 weeks stable) with **accumulate** timing per snapshot.  
+1 Jan filing re-fetch adds no new disclosures; post–15 Oct Q3 trading and balance-sheet risks unchanged.

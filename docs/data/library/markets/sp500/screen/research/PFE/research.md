@@ -1,6 +1,6 @@
 # Pfizer, Inc. (PFE) — Research memo
 
-_Version 71 · Updated 2026-12-31T03:22:27.373033+00:00 · Mode: structured_verdict_update_
+_Version 72 · Updated 2027-01-01T00:47:34.038053+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: high
 Confidence: 0.75
 Call63: underperform
-Rationale: Empty 03:22 news leaves the 15 Dec below-Street 2027 guide and thin dividend–FCF cover in charge; research still weakens the screen buy case.
+Rationale: Year-end press reiterates 2027 dividend and patent-cliff strain with no filings since below-Street 15 Dec guidance; research still weakens the screen buy case.
 RiskTags: regulatory, competitive, leverage, litigation, accounting
 
 ## Weekly updates
@@ -347,4 +347,9 @@ No new SEC filings since the **15 Dec 2026 8-K**; below-Street 2027 outlook, div
 ### 2026-12-31T03:22:27.373033+00:00
 No material change since the 00:36 refresh.  
 The 03:22 news batch is empty; no Pfizer-specific items.  
+No new SEC filings since the 15 Dec 2026 8-K; below-Street 2027 outlook, dividend–FCF strain and Japan/Canada LNP litigation are unchanged.
+
+### 2027-01-01T00:47:34.038053+00:00
+The 1 Jan batch adds press on 2027 dividend safety and a GuruFocus valuation piece after a modest share move; most items are options quote pages.  
+Eli Lilly commentary is sector-only; no new issuer fundamentals beyond press.  
 No new SEC filings since the 15 Dec 2026 8-K; below-Street 2027 outlook, dividend–FCF strain and Japan/Canada LNP litigation are unchanged.

@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 48 · Updated 2026-12-31T02:21:31.544164+00:00 · Mode: structured_verdict_update_
+_Version 51 · Updated 2026-12-31T23:47:36.457756+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: FY2025 and H126 metrics on file still support screen cheapness and payout; thin news and no new accounts leave research modestly confirming the buy case while key risks stay open.
+Rationale: FY2025 and on-file H1 FY26 metrics still underpin cheapness and dividend; empty news and unchanged accounts modestly confirm buy while regulatory, leverage and litigation stay unresolved.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -249,3 +249,18 @@ Regulatory, leverage and litigation concerns remain unresolved; reported Investe
 No new headlines since the 30 Dec 23:41 refresh (`articles` is empty in this batch).
 The buy screen remains **buy** (21 weeks stable; cheapness, dividend, risk); on-file FY2025/H126 metrics are unchanged after the 31 Dec sources refetch.
 Regulatory, leverage and litigation concerns are still unresolved; reported Investec deal capital impact is not in issuer accounts in this batch.
+
+### 2026-12-31T18:29:38.386017+00:00
+No new headlines since the 31 Dec 02:21 refresh (`articles` is empty in the 18:00 batch).  
+The buy screen remains **buy** (21 weeks stable; cheapness, dividend, risk); on-file FY2025/H126 metrics are unchanged after the 31 Dec afternoon sources refetch.  
+Regulatory, leverage and litigation concerns are still unresolved; reported Investec deal capital impact is not in issuer accounts in this batch.
+
+### 2026-12-31T22:17:42.191058+00:00
+No new headlines since the 31 Dec 18:29 refresh (`articles` is empty in the 21:46 batch).  
+The buy screen remains **buy** (21 weeks stable; cheapness, dividend, risk); on-file FY2025/H126 metrics are unchanged after the 31 Dec evening sources refetch.  
+Regulatory, leverage and litigation concerns remain unresolved; reported Investec deal capital impact is not in issuer accounts in this batch.
+
+### 2026-12-31T23:47:36.457756+00:00
+No new headlines since the 31 Dec 22:17 refresh (`articles` is empty in the 23:21 batch).  
+The buy screen remains **buy** (21 weeks stable; cheapness, dividend, risk); on-file FY2025 and H1 FY26 metrics are unchanged after the late 31 Dec sources refetch.  
+Regulatory, leverage and litigation concerns remain unresolved; reported Investec deal capital impact is not in issuer accounts in this batch.

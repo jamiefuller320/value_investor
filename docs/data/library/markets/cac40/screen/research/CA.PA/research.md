@@ -1,6 +1,6 @@
 # Carrefour SA (CA.PA) — Research memo
 
-_Version 37 · Updated 2026-12-31T02:31:12.815852+00:00 · Mode: structured_verdict_update_
+_Version 40 · Updated 2026-12-31T23:56:57.607917+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.44
 Call63: underperform
-Rationale: Research still weakens the strong-buy screen: October profit warning and EU import barriers are unchanged; annual OCF/FCF support cheapness but TTM FCF stays unverified with empty quarterly cashflow.
+Rationale: Research still weakens the strong-buy screen: empty late-31 Dec news; October profit warning and EU import barriers unchanged; annual OCF/FCF support cheapness but TTM FCF stays unverified.
 RiskTags: competitive, cyclical, pension, leverage, governance, regulatory
 
 ## Weekly updates
@@ -192,4 +192,19 @@ Quarterly cash flow remains empty; TTM FCF unverified per the screen prompt.
 ### 2026-12-31T02:31:12.815852+00:00
 No material change: the 31 Dec 02:29 UTC news batch since the 30 Dec 23:51 verdict returned no Carrefour headlines.  
 Yahoo annuals unchanged (OCF €3.95bn, FCF €2.43bn); October profit-warning and EU import-barrier corpus unchanged—the screen stays strong buy.  
+Quarterly cash flow remains empty; TTM FCF unverified per the screen prompt.
+
+### 2026-12-31T18:39:31.111411+00:00
+No material change: the 31 Dec 18:38 UTC news batch since the 02:31 verdict returned no Carrefour headlines.  
+Yahoo annuals re-fetched unchanged (OCF €3.95bn, FCF €2.43bn); October profit-warning and EU import-barrier corpus unchanged—the screen stays strong buy.  
+Quarterly cash flow remains empty; TTM FCF unverified per the screen prompt.
+
+### 2026-12-31T22:28:45.144038+00:00
+No material change: the 31 Dec 22:27 UTC news batch since the 18:39 verdict returned no Carrefour headlines.  
+Yahoo annuals re-fetched unchanged (OCF €3.95bn, FCF €2.43bn); October profit-warning and EU import-barrier corpus unchanged—the screen stays strong buy.  
+Quarterly cash flow remains empty; TTM FCF unverified per the screen prompt.
+
+### 2026-12-31T23:56:57.607917+00:00
+No material change: the 31 Dec 23:55 UTC news batch since the 22:28 verdict returned no Carrefour headlines.  
+Yahoo annuals re-fetched unchanged (OCF €3.95bn, FCF €2.43bn); October profit-warning and EU import-barrier corpus unchanged—the screen stays strong buy.  
 Quarterly cash flow remains empty; TTM FCF unverified per the screen prompt.

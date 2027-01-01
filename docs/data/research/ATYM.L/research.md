@@ -1,6 +1,6 @@
 # Atalaya Mining Copper, S.A. (ATYM.L) — Research memo
 
-_Version 84 · Updated 2026-12-31T02:00:54.737589+00:00 · Mode: structured_verdict_update_
+_Version 87 · Updated 2026-12-31T23:21:51.743062+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.74
 Call63: outperform
-Rationale: Q3/YTD cash generation and the 7 Dec Touro DIA still support the buy screen; accumulate fits neutral timing, with the 17 Dec AGM governance dissent limiting upside conviction.
+Rationale: Q3/YTD cash generation and the 7 Dec Touro DIA support the buy screen; accumulate fits neutral timing, with 17 Dec AGM governance dissent capping upside conviction.
 RiskTags: cyclical, regulatory, governance, leverage, other
 
 ## Weekly updates
@@ -420,4 +420,19 @@ Buy screen remains stable with neutral timing; filing set unchanged.
 ### 2026-12-31T02:00:54.737589+00:00
 No material change since the 30 Dec refresh: the 17 Dec shareholder-consultation RNS is still the latest company disclosure in the filing set.  
 The news batch since 23:18 UTC on 30 Dec (to 31 Dec 02:00 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-31T18:00:02.037572+00:00
+No material change since the 31 Dec early refresh: the 17 Dec shareholder-consultation RNS is still the latest company disclosure in the filing set.  
+The news batch since 02:00 UTC (to 31 Dec 17:59 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-31T21:46:09.746133+00:00
+No material change since the 31 Dec 18:00 UTC refresh: the 17 Dec shareholder-consultation RNS is still the latest company disclosure in the filing set.  
+The news batch since 18:00 UTC (to 31 Dec 21:45 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2026-12-31T23:21:51.743062+00:00
+No material change since the 31 Dec 21:46 UTC refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+The news batch since 21:46 UTC (to 31 Dec 23:21 UTC) returned no new articles.  
 Buy screen remains stable with neutral timing; filing set unchanged.

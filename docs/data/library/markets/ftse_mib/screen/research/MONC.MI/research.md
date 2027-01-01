@@ -1,6 +1,6 @@
 # Moncler S.p.A. (MONC.MI) — Research memo
 
-_Version 58 · Updated 2026-12-31T02:57:06.924155+00:00 · Mode: structured_verdict_update_
+_Version 61 · Updated 2027-01-01T00:21:27.576522+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: neutral
 Risk: medium
 Confidence: 0.58
 Call63: underperform
-Rationale: Empty 31 Dec news since 00:12; research still weakens strong buy on flat Q3 revenue, Morgan Stanley underweight (Nov), and ~€740m screen FCF unverified with empty quarterly cash flow.
+Rationale: Empty 1 Jan news since 31 Dec 22:55; research still weakens strong buy on flat Q3 revenue, Morgan Stanley underweight (Nov), and ~€740m screen FCF unverified with empty quarterly cash flow.
 RiskTags: cyclical, competitive, key_person, leverage
 
 ## Weekly updates
@@ -290,4 +290,19 @@ No material change.
 ### 2026-12-31T02:57:06.924155+00:00
 News batch since 31 Dec 00:12 UTC is empty; financials and filings re-pulled at ~02:55 UTC add no new disclosure in the pack.  
 Flat Q3 group revenue, Morgan Stanley underweight (Nov), and screen FCF (~€740m) still unverified with empty quarterly cash-flow data remain the drivers.  
+No material change.
+
+### 2026-12-31T19:08:12.257408+00:00
+News batch since 31 Dec 02:57 UTC is empty; financials and filings re-pulled at ~19:06 UTC add no new disclosure in the pack.  
+Flat Q3 group revenue, Morgan Stanley underweight (Nov), and screen FCF (~€740m) still unverified with empty quarterly cash-flow data remain the drivers.  
+No material change.
+
+### 2026-12-31T22:55:32.686210+00:00
+News batch since 31 Dec 19:08 UTC is empty; financials and filings re-pulled at ~22:52 UTC add no new disclosure in the pack.  
+Flat Q3 group revenue, Morgan Stanley underweight (Nov), and screen FCF (~€740m) still unverified with empty quarterly cash-flow data remain the drivers.  
+No material change.
+
+### 2027-01-01T00:21:27.576522+00:00
+News batch since 31 Dec 22:55 UTC is empty; financials and filings re-pulled on 1 Jan ~00:19 UTC add no new disclosure in the pack.  
+Flat Q3 group revenue, Morgan Stanley underweight (Nov), and screen FCF (~€740m) still unverified with empty Yahoo quarterly cash-flow data remain the drivers.  
 No material change.

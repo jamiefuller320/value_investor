@@ -1,6 +1,6 @@
 # News Corporation (NWSA) — Research memo
 
-_Version 72 · Updated 2026-12-31T03:01:36.587432+00:00 · Mode: structured_verdict_update_
+_Version 75 · Updated 2027-01-01T00:26:35.317527+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.68
 Call63: inline
-Rationale: Empty 31 Dec news and no filings after the routine 30 Dec repurchase 8-K; Q1 beat and buybacks still offset by negative Sep FCF and zero families passing—research neutral vs screen buy.
+Rationale: Empty 1 Jan news since the 31 Dec refresh; filing add is routine buy-back 8-K only—Q1 beat and repurchases offset by negative Sep FCF and zero families passing; research neutral vs screen buy.
 RiskTags: competitive, governance, litigation, cyclical, key_person
 
 ## Weekly updates
@@ -360,4 +360,19 @@ Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and 
 ### 2026-12-31T03:01:36.587432+00:00
 News batch since the 31 Dec 00:16 UTC refresh is empty.  
 The 31 Dec EDGAR re-fetch (03:01 UTC) shows no SEC items after the routine 30 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
+
+### 2026-12-31T19:13:21.654728+00:00
+News batch since the 31 Dec 03:01 UTC refresh is empty.  
+The 31 Dec 19:12 UTC EDGAR re-fetch shows no SEC items after the routine 30 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
+
+### 2026-12-31T23:01:14.556074+00:00
+News batch since the 31 Dec 19:13 UTC refresh is empty.  
+The 31 Dec 23:00 UTC EDGAR re-fetch shows no SEC items after the routine 30 Dec repurchase 8-K.  
+Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
+
+### 2027-01-01T00:26:35.317527+00:00
+News batch since the 31 Dec 23:01 UTC refresh is empty.  
+The 1 Jan 00:26 UTC EDGAR pull adds a routine 31 Dec Item 8.01 ASX repurchase 8-K (30 Dec event) only; nothing after it in the index.  
 Q1 FY2027 themes unchanged: earnings beat, negative Sep-quarter FCF ($89m), and zero quantitative families passing.
