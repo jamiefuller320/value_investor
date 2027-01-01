@@ -1,10 +1,10 @@
 # Hypothesis integrity (in-portfolio)
 
-Track: `buy_tier_level` · updated 2026-12-31T07:46:43.205698+00:00
+Track: `buy_tier_level` · updated 2027-01-01T00:48:28.292367+00:00
 
 ## Portfolio loser feedback
 
-- Losers: **6** / 27 (22% count, 22% NAV)
+- Losers: **6** / 26 (23% count, 23% NAV)
 - Tolerance: count ≤ 40%, NAV ≤ 35% → within band
 - Balancing hint: `tolerate_intact_losers`
 
@@ -157,13 +157,6 @@ Track: `buy_tier_level` · updated 2026-12-31T07:46:43.205698+00:00
 - conviction 32% below intact floor
 - still buy
 - research accumulate
-
-### PLS.AX — weakening / watch_review (+9.6%)
-- left buy tier (hold)
-- research verdict caution
-- conviction 17% below intact floor
-- cheapness family still passes
-- data_quality 0.95
 
 ### RMD.AX — intact / hold_tolerate (+13.2%)
 - still buy
