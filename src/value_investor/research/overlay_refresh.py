@@ -255,6 +255,9 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
     Finding family ``b19065ad1a3c35bb`` (library cold dual-write workflow failure).
     Finding family ``88469199871c41df`` (FTSE ingest loop workflow failure): isolated
     gap-closure must read committed ``docs/data/research`` bodies before UK refetch.
+    Finding family ``2cf58483b046652e`` (Memo cited sources not reproducible from git):
+    warm committed bodies must copy into isolated gap packs even when ``filings_index``
+    lags (otherwise ingest-improvement never reconciles ``with_body`` before commit).
     """
     from value_investor.library_remote import (
         LibraryDataMissError,
@@ -313,6 +316,27 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
             continue
         local_path.write_text(text, encoding="utf-8")
         materialized += 1
+
+    if lib_bodies.is_dir() and lib_sources.resolve() != sources_dir.resolve():
+        for lib_path in sorted(lib_bodies.glob("*.txt")):
+            if materialized >= max_bodies:
+                break
+            local_path = bodies_dir / lib_path.name
+            if local_path.is_file():
+                continue
+            if not filing_body_path_exists(lib_path):
+                continue
+            attempted += 1
+            try:
+                text = read_filing_body_text(lib_path)
+            except (OSError, LibraryDataMissError) as exc:
+                if isinstance(exc, LibraryDataMissError):
+                    note_library_data_miss(exc)
+                continue
+            if not str(text or "").strip():
+                continue
+            local_path.write_text(text, encoding="utf-8")
+            materialized += 1
 
     reconcile: dict[str, Any] = {
         "restored": 0,
@@ -1660,6 +1684,8 @@ def install_gap_fill_library_cold_filing_bodies_hydrate_hook() -> None:
     Finding family ``1c855b1331d7883f`` (Universe filing archive pack workflow failure).
     Finding family ``6b6e419465941688`` (Strategy book memo-ranking memo pass cut short):
     sibling library bind roots must hydrate before regional refetch on ingest-improvement.
+    Finding family ``2cf58483b046652e`` (Memo cited sources not reproducible from git):
+    library shard warm bodies (e.g. ASY.L, NWS.AX) must land before regional refetch.
     """
     if getattr(install_gap_fill_library_cold_filing_bodies_hydrate_hook, "_installed", False):
         return
