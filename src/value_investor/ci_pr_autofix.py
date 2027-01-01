@@ -185,9 +185,7 @@ def diagnose_pr_ci_failure(
     task_id = task_id_from_branch(branch) if is_engineering_branch(branch) else None
     path_violations = parse_path_guard_violations(log_text) if "path_guard" in kinds else []
     pytest_failures = parse_pytest_failures_from_log(log_text) if "pytest" in kinds else []
-    docs_guard_paths = (
-        parse_docs_write_guard_paths(log_text) if "docs_write_guard" in kinds else []
-    )
+    docs_guard_paths = parse_docs_write_guard_paths(log_text) if "docs_write_guard" in kinds else []
     hints: list[str] = []
     if "path_guard" in kinds and task_id:
         hints.append(
