@@ -152,6 +152,31 @@ def _is_repo_docs_path(path: Path | str) -> bool:
 
 
 @pytest.fixture(autouse=True)
+def _isolated_ingest_backlog_path(monkeypatch, tmp_path: Path) -> None:
+    """Route default ingest backlog I/O off committed ``docs/data/ingest_backlog.json``.
+
+    ``run_ingest_improvement_pass`` binds ``DEFAULT_BACKLOG_PATH`` at def time, so
+    monkeypatching the module constant does not change the default kwarg; inject
+    ``backlog_path`` via a thin wrapper instead.
+    """
+    backlog = tmp_path / "ingest_backlog.json"
+    import value_investor.research.ingest_improvement as ingest_improvement
+
+    original_pass = ingest_improvement.run_ingest_improvement_pass
+
+    def _pass_with_isolated_backlog(*args, **kwargs):
+        kwargs.setdefault("backlog_path", backlog)
+        return original_pass(*args, **kwargs)
+
+    monkeypatch.setattr(ingest_improvement, "run_ingest_improvement_pass", _pass_with_isolated_backlog)
+    import sys
+
+    for _name, module in list(sys.modules.items()):
+        if getattr(module, "run_ingest_improvement_pass", None) is original_pass:
+            monkeypatch.setattr(module, "run_ingest_improvement_pass", _pass_with_isolated_backlog)
+
+
+@pytest.fixture(autouse=True)
 def _forbid_library_screen_into_repo_docs(monkeypatch, request):
     """Fail the offending test when a real library screen targets committed docs/.
 
