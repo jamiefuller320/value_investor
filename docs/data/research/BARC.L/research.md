@@ -1,6 +1,6 @@
 # Barclays PLC (BARC.L) — Research memo
 
-_Version 52 · Updated 2027-01-01T02:34:36.890966+00:00 · Mode: structured_verdict_update_
+_Version 53 · Updated 2027-01-01T18:23:27.129890+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.66
 Call63: outperform
-Rationale: FY2025 and on-file H1 FY26 metrics still underpin cheapness and dividend; empty news and unchanged filings modestly confirm buy while regulatory, leverage and litigation stay unresolved.
+Rationale: FY2025 and H1 FY26 filings still underpin cheapness and dividend; empty news and refetched sources modestly confirm the buy screen while regulatory, leverage and litigation stay unresolved.
 RiskTags: regulatory, leverage, litigation, cyclical
 
 ## Weekly updates
@@ -269,3 +269,8 @@ Regulatory, leverage and litigation concerns remain unresolved; reported Investe
 No new headlines since the 31 Dec 23:47 refresh (`articles` is empty in the 1 Jan batch).  
 The buy screen remains **buy** (21 weeks stable; cheapness, dividend, risk); on-file FY2025 and H1 FY26 metrics are unchanged after the 1 Jan sources refetch.  
 Regulatory, leverage and litigation concerns remain unresolved; reported Investec deal capital impact is not in issuer accounts in this batch.
+
+### 2027-01-01T18:23:27.129890+00:00
+No new headlines since the 1 Jan 02:34 refresh (`articles` is empty in the 18:01 batch).  
+Afternoon sources refetch (filings, financials, news manifest) leaves on-file FY2025 and H1 FY26 metrics unchanged; no new annual or interim accounts.  
+Buy screen remains **buy** (21 weeks stable; cheapness, dividend, risk); regulatory, leverage and litigation concerns are still unresolved; reported Investec deal capital impact is not in issuer accounts in this batch.

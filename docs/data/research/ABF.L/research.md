@@ -1,6 +1,6 @@
 # Associated British Foods plc (ABF.L) — Research memo
 
-_Version 27 · Updated 2027-01-01T02:07:34.507727+00:00 · Mode: structured_verdict_update_
+_Version 28 · Updated 2027-01-01T17:59:41.663342+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: caution
 Risk: medium
 Confidence: 0.70
 Call63: underperform
-Rationale: Buy screen rests on valuation, but research still weakens it: FY2027 Sugar loss guidance and unresolved dual FCF definitions; no new disclosures in the refresh.
+Rationale: The buy screen leans on valuation and timing, but filings still weaken it: FY2027 Sugar outlook and unresolved dual FCF definitions; no new disclosures in this refresh.
 RiskTags: cyclical, competitive, regulatory, pension, accounting, governance, other
 
 ## Weekly updates
@@ -142,5 +142,10 @@ FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap 
 
 ### 2027-01-01T02:07:34.507727+00:00
 News batch since the 31 December refresh is empty; no new secondary coverage in the supplied set.  
+Filings index refreshed on 1 January 2027; still no trading or results RNS after the 21 December CEO PDMR nominee notice.  
+FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.
+
+### 2027-01-01T17:59:41.663342+00:00
+News batch since the 1 January refresh is empty; no new secondary coverage in the supplied set.  
 Filings index refreshed on 1 January 2027; still no trading or results RNS after the 21 December CEO PDMR nominee notice.  
 FY2027 Sugar-led outlook cautions and the statutory vs management FCF basis gap are unchanged.

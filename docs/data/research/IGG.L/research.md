@@ -1,6 +1,6 @@
 # IG Group Holdings plc (IGG.L) — Research memo
 
-_Version 63 · Updated 2027-01-01T02:53:35.560923+00:00 · Mode: structured_verdict_update_
+_Version 64 · Updated 2027-01-01T18:47:14.693928+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.72
 Call63: outperform
-Rationale: Empty 1 Jan news and no post-14 Dec RNS; buy screen and £486m FCF modestly confirm value at neutral timing; EPS-basis and Jersey governance watches persist.
+Rationale: Empty post–02:53 news and no RNS after 14 Dec; buy screen and £486m FCF modestly support value at neutral timing; EPS-basis and Jersey/Underdog regulatory watches persist.
 RiskTags: regulatory, cyclical, leverage, competitive, governance, liquidity
 
 ## Weekly updates
@@ -315,4 +315,9 @@ Buy screen still buy (23 weeks, neutral timing; filing-backed FCF £486m); EPS-b
 ### 2027-01-01T02:53:35.560923+00:00
 No new trading statements, accounts, or RNS since the 1 Jan refresh; the filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
 Post–00:09 news batch (`news_batch_20270101_025234.json`) is empty.  
+Buy screen still buy (23 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches unchanged.
+
+### 2027-01-01T18:47:14.693928+00:00
+No new trading statements, accounts, or RNS since the 02:53 refresh; the 1 Jan filing pull adds nothing after the 14 Dec Janus Henderson TR-1 notice.  
+Post–02:53 news batch (`news_batch_20270101_184630.json`) is empty.  
 Buy screen still buy (23 weeks, neutral timing; filing-backed FCF £486m); EPS-basis and Jersey governance watches unchanged.

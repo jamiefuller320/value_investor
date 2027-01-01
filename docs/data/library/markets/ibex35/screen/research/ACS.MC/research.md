@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 1 · Updated 2027-01-01T08:56:55.754343+00:00 · Mode: structured_verdict_
+_Version 2 · Updated 2027-01-01T18:00:36.740618+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,5 +10,12 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.58
 Call63: inline
-Rationale: FY2025 ESEF cash-flow notes tie to vendor FY25 OCF, but screen filing-aligned FCF (~€1.3bn) and ~35% growth outpace FY25 reported EPS uplift (~15%) and weaker TTM FCF (~€1.26bn); net debt rose and filings lack interim detail.
+Rationale: FY25 ESEF operating cash flow supports the screen’s FCF-yield case, but filing-aligned FCF (~€1.3bn), weaker TTM FCF, higher net debt and absent interim filings still temper conviction versus buy.
 RiskTags: cyclical, leverage, governance, pension, accounting, key_person
+
+## Weekly updates
+
+### 2027-01-01T18:00:36.740618+00:00
+News batch since the morning run returned no articles; no discrete ACS developments in supplied sources.
+Financials refetch (17:59 UTC) leaves FY25 OCF/FCF and TTM FCF (~€1.26bn) unchanged; two minor FY25 vendor fields carried forward only.
+Filings index still has no interim bodies; FY2025 ESEF annual remains the latest substantive disclosure.
