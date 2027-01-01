@@ -310,6 +310,35 @@ def _isolated_cron_job_org_committed_state(monkeypatch, tmp_path_factory):
     cron_import_title_to_key.cache_clear()
 
 
+@pytest.fixture(autouse=True)
+def _isolated_ingest_backlog_committed_path(monkeypatch, tmp_path_factory):
+    """Keep ingest backlog writes off committed docs/data/ingest_backlog.json.
+
+    ``run_ingest_improvement_pass`` completes with ``record_ingest_backlog_after_pass``
+    unlinking the default path when there is no runtime cutoff.
+    """
+    from value_investor import ingest_backlog
+    from value_investor.research import ingest_improvement
+
+    backlog_path = tmp_path_factory.mktemp("ingest_backlog") / "ingest_backlog.json"
+    committed = ingest_backlog.DEFAULT_BACKLOG_PATH.resolve()
+    real_record = ingest_backlog.record_ingest_backlog_after_pass
+    real_load = ingest_backlog.load_ingest_backlog
+
+    def guarded_record(*, path: Path = ingest_backlog.DEFAULT_BACKLOG_PATH, **kwargs):
+        effective = backlog_path if Path(path).resolve() == committed else path
+        return real_record(path=effective, **kwargs)
+
+    def guarded_load(path: Path = ingest_backlog.DEFAULT_BACKLOG_PATH):
+        effective = backlog_path if Path(path).resolve() == committed else path
+        return real_load(effective)
+
+    monkeypatch.setattr(ingest_backlog, "record_ingest_backlog_after_pass", guarded_record)
+    monkeypatch.setattr(ingest_backlog, "load_ingest_backlog", guarded_load)
+    monkeypatch.setattr(ingest_improvement, "record_ingest_backlog_after_pass", guarded_record)
+    monkeypatch.setattr(ingest_improvement, "load_ingest_backlog", guarded_load)
+
+
 @pytest.fixture
 def pinned_weekday_noon_utc() -> datetime:
     return weekday_noon_utc()
