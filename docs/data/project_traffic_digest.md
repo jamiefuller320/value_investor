@@ -1,6 +1,6 @@
 # Project traffic — end-of-day digest
 
-Generated: `2027-01-02T03:24:29.114356+00:00`
+Generated: `2027-01-02T08:39:29.782682+00:00`
 Trajectory: **on_track**
 Dispatch pause: **inactive** (stuck PRs: 0)
 
@@ -25,14 +25,15 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [ok] Stage 5 (Self-improving automation): not_started _(source: docs/data/project_progress.json)_
 - [ok] Progress report present (generated_at=2026-09-30T20:08:50+00:00) _(source: docs/data/progress_report.json)_
 - [ok] So-what / human_gate keys present: ['counts', 'generated_at', 'high_severity', 'high_severity_groups', 'human_gate_groups', 'human_gates_preview', 'learning_path_gap_groups'] _(source: docs/data/progress_report.json)_
-- [ok] Queue health overall=idle; headline=Queue and hunter idle. _(source: docs/data/queue_health.json)_
-- [ok] Ops monitor overall=warn at 2027-01-01T21:02:14.959903+00:00 _(source: docs/data/ops_status.json)_
+- [ok] Queue health overall=blocked; headline=Orphan pr_open state (1 pr_open, 0 open) — recover-queue should reconcile or mark merged. _(source: docs/data/queue_health.json)_
+- [ok] Ops monitor overall=warn at 2027-01-02T02:33:04.427794+00:00 _(source: docs/data/ops_status.json)_
 - [ok] Traffic pause_active=False; stuck_pr_count=0 _(source: docs/data/engineering_tasks.json#traffic_control)_
 
 ## Traffic actions
 - _(none)_
 
 ## Merges today (monitor independent verify)
+- `data_self_heal`/verified PR #1849 `eng-20270102-05` — Root cause 9a35e3633b34cb6f: Catalogue handoff deepen no-progress
 - `data_self_heal`/verified PR #1848 `eng-20270102-02` — Root cause 2cf58483b046652e: Memo cited sources not reproducible from git
 - `data_self_heal`/verified PR #1847 `eng-20270102-01` — Root cause 7afaab6495bfe4ab: Library sector earnings_growth gaps (P1)
 - `data_self_heal`/verified PR #1846 `eng-20270101-07` — Root cause afa8f40f7e8d96df: Automation scheduling needs attention
@@ -50,7 +51,8 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 
 ## Ops-monitor email handoff
 - Email subject: `FTSE Ops Monitor — WARN`
-- Findings: 14 (open=14, resolved=0)
+- Findings: 16 (open=15, resolved=1)
+- [open] WARN Weekly ops budget nearly exhausted — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Catalogue handoff deepen no-progress — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Annual income gaps for operating-decline (P1) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Library sector earnings_growth gaps (P1) — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
@@ -61,8 +63,7 @@ Dispatch pause: **inactive** (stuck PRs: 0)
 - [open] WARN Memo cited sources not reproducible from git — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN Strategy book slot-ranking bench stale — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
 - [open] WARN GHA failure needs Daily-hub triage — planned: `cancel_recovered_workflow_failure` (PM v1: cancel open workflow_failure eng tasks when the workflow has succeeded after the minting failure; else rerun/dispatch / eng draft; no recovered workflow_failure rows to cancel — keep rerun/eng path)
-- [open] WARN Parked engineering tasks need manual review — planned: `human_triage` (Surface in PM digest for human / eng follow-up)
-- [open] WARN Automation scheduling needs attention — planned: `cancel_recovered_workflow_failure` (PM v1: cancel open workflow_failure eng tasks when the workflow has succeeded after the minting failure; else rerun/dispatch / eng draft; no recovered workflow_failure rows to cancel — keep rerun/eng path)
+- [resolved] WARN Orphaned pr_open engineering tasks — planned: `remediate_queue_merge_sync` (PM v1: recover/mark-merged engineering queue reconciliation; cleared lag=['none'])
 
 ## Merge authority
 - Status: **scoped_auto_merge**
