@@ -192,15 +192,14 @@ def _cmd_pr_green(args: argparse.Namespace) -> int:
 
 
 def _cmd_red_prs_triage(args: argparse.Namespace) -> int:
-    from value_investor.ops_monitor import list_open_pull_requests
+    from value_investor.ops_monitor import default_github_repo
     from value_investor.red_prs_triage import run_red_prs_triage
 
     open_prs = _load_open_prs(args.open_prs_json)
-    if open_prs is None:
-        open_prs = list_open_pull_requests()
     report = run_red_prs_triage(
         open_prs=open_prs,
         tasks_path=args.tasks_path,
+        repo=default_github_repo(),
         apply=not args.dry_run,
         include_drafts=not args.skip_drafts,
     )

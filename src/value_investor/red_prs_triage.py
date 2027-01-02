@@ -614,9 +614,9 @@ def triage_red_pull_request(
     triage_store: dict[str, Any] | None = None,
     data_dir: Path | None = None,
 ) -> RedPrTriageRow | None:
-    from value_investor.ops_monitor import _github_repo, _github_token
+    from value_investor.ops_monitor import _github_token, default_github_repo
 
-    repo = repo or _github_repo() or ""
+    repo = repo or default_github_repo()
     token = token or _github_token() or ""
     number = pr.get("number")
     if number is None:
@@ -698,16 +698,14 @@ def triage_red_pull_request(
     if heal_plan.get("reason") == "already_dispatched_for_head":
         why = "heal_dispatched_still_red"
         why_detail = "pr_ci_test_heal already recorded for this head SHA."
-    elif (
-        why == "unknown"
-        and not heal_plan.get("eligible")
-        and str(heal_plan.get("reason") or "") in HEAL_INELIGIBLE_REASONS
-    ):
-        why = "heal_skipped"
-        why_detail = f"pr_ci_test_heal ineligible ({heal_plan['reason']})."
-    elif why == "unknown" and heal_plan.get("reason") == "fails_on_main":
-        why = "fails_on_main"
-        why_detail = "Pytest failures also fail on current main CI HEAD."
+    elif not heal_plan.get("eligible"):
+        heal_reason = str(heal_plan.get("reason") or "")
+        if heal_reason == "fails_on_main":
+            why = "fails_on_main"
+            why_detail = "Pytest failures also fail on current main CI HEAD."
+        elif heal_reason and why in {"autofix_declined", "autofix_never_ran", "unknown"}:
+            why = "heal_skipped"
+            why_detail = f"pr_ci_test_heal ineligible ({heal_reason})."
 
     if triage_store is None:
         triage_store = load_red_prs_triage_store(data_dir or Path(tasks_path).parent)
@@ -881,14 +879,20 @@ def triage_red_pull_request(
 
 def run_red_prs_triage(
     *,
-    open_prs: list[dict[str, Any]] | None,
+    open_prs: list[dict[str, Any]] | None = None,
     tasks_path: Path = COMMITTED_TASKS_PATH,
     repo: str | None = None,
     token: str | None = None,
     apply: bool = False,
     include_drafts: bool = True,
 ) -> RedPrsTriageReport:
+    from value_investor.ops_monitor import _github_token, default_github_repo, list_open_pull_requests
+
     run_at = _utcnow().isoformat().replace("+00:00", "Z")
+    repo = repo or default_github_repo()
+    token = token or _github_token()
+    if open_prs is None:
+        open_prs = list_open_pull_requests(repo=repo, token=token) if token else []
     if not open_prs:
         return RedPrsTriageReport(run_at=run_at, red_count=0)
 

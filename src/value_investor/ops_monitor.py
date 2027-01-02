@@ -317,6 +317,14 @@ def _github_repo() -> str | None:
     return None
 
 
+DEFAULT_GITHUB_REPOSITORY = "jamiefuller320/value_investor"
+
+
+def default_github_repo() -> str:
+    """Repo slug for GitHub API / pr-green when GITHUB_REPOSITORY is unset (local CLI)."""
+    return _github_repo() or DEFAULT_GITHUB_REPOSITORY
+
+
 def github_api_get(path: str, *, token: str | None = None) -> Any:
     token = token or _github_token()
     if not token:
@@ -8796,9 +8804,8 @@ def run_ops_monitor(
         )
 
         triage_report = run_red_prs_triage(
-            open_prs=open_prs,
             tasks_path=tasks_path,
-            repo=repo,
+            repo=repo or default_github_repo(),
             token=token,
             apply=apply_fixes,
         )

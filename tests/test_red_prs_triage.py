@@ -274,6 +274,148 @@ def test_fails_on_main_dispatches_queue_only_when_newly_drafted(tmp_path: Path, 
     assert dispatched == []
 
 
+def test_run_red_prs_triage_fetches_open_prs_when_none(tmp_path: Path, monkeypatch):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    write_json(tasks_path, {"tasks": []}, compact=False)
+    fetched: list[str] = []
+
+    def fake_list(*, repo, token):
+        fetched.append(repo)
+        return []
+
+    monkeypatch.setattr("value_investor.ops_monitor.list_open_pull_requests", fake_list)
+    report = run_red_prs_triage(
+        open_prs=None,
+        tasks_path=tasks_path,
+        repo="org/repo",
+        token="tok",
+        apply=False,
+    )
+    assert report.red_count == 0
+    assert fetched == ["org/repo"]
+
+
+def test_autofix_declined_becomes_heal_skipped_when_heal_ineligible(tmp_path: Path, monkeypatch):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    branch = "cursor/eng-20270102-04-1de3"
+    write_json(
+        tasks_path,
+        {
+            "tasks": [
+                {
+                    "id": "eng-20270102-04",
+                    "status": "pr_open",
+                    "branch_name": branch,
+                    "allowed_paths": ["src/foo.py"],
+                }
+            ]
+        },
+        compact=False,
+    )
+    pr = {"number": 1850, "headRefName": branch, "draft": False}
+    log = (
+        "FAILED tests/test_research_overlay_refresh.py::test_ingest_publish_hook\n"
+        "AssertionError: expected once\n"
+    )
+
+    def fake_green(pr_number, **kwargs):
+        from value_investor.pr_green import PrGreenResult, UnifiedCheck
+
+        return PrGreenResult(
+            pr_number=pr_number,
+            head_sha="a3244b4",
+            checks=[UnifiedCheck(name="test (1)", category="fail", url="", source="check_run")],
+        )
+
+    monkeypatch.setattr("value_investor.red_prs_triage.evaluate_pr_green", fake_green)
+    monkeypatch.setattr(
+        "value_investor.red_prs_triage.fetch_latest_failed_ci_context",
+        lambda branch: (log, "diff", 1),
+    )
+    monkeypatch.setattr(
+        "value_investor.red_prs_triage._list_pr_comments",
+        lambda *a, **k: [{"body": "## CI monitoring\nCI failed and **no automatic fix** was applied."}],
+    )
+    monkeypatch.setattr(
+        "value_investor.red_prs_triage.heal_dispatch_plan_readonly",
+        lambda **k: {
+            "eligible": False,
+            "reason": "no_pr_open_task",
+            "dispatch_engineering_agent": False,
+        },
+    )
+
+    row = triage_red_pull_request(
+        pr,
+        tasks_path=tasks_path,
+        repo="org/repo",
+        token="tok",
+        apply=False,
+    )
+    assert row is not None
+    assert row.why_not_autofixed == "heal_skipped"
+    assert "no_pr_open_task" in row.why_detail
+    assert row.lane == "propose"
+
+
+def test_engineering_pytest_heal_initiate_lane(tmp_path: Path, monkeypatch):
+    tasks_path = tmp_path / "engineering_tasks.json"
+    branch = "cursor/eng-20270102-04-1de3"
+    write_json(
+        tasks_path,
+        {
+            "tasks": [
+                {
+                    "id": "eng-20270102-04",
+                    "status": "pr_open",
+                    "branch_name": branch,
+                    "allowed_paths": ["src/value_investor/research/overlay_refresh.py"],
+                }
+            ]
+        },
+        compact=False,
+    )
+    pr = {"number": 1850, "headRefName": branch, "draft": False}
+    log = (
+        "FAILED tests/test_research_overlay_refresh.py::test_ingest_publish_hook\n"
+        "AssertionError: Expected mock to have been called once.\n"
+    )
+
+    def fake_green(pr_number, **kwargs):
+        from value_investor.pr_green import PrGreenResult, UnifiedCheck
+
+        return PrGreenResult(
+            pr_number=pr_number,
+            head_sha="a3244b4",
+            checks=[UnifiedCheck(name="test (1)", category="fail", url="", source="check_run")],
+        )
+
+    monkeypatch.setattr("value_investor.red_prs_triage.evaluate_pr_green", fake_green)
+    monkeypatch.setattr(
+        "value_investor.red_prs_triage.fetch_latest_failed_ci_context",
+        lambda branch: (log, "", 1),
+    )
+    monkeypatch.setattr(
+        "value_investor.red_prs_triage._list_pr_comments",
+        lambda *a, **k: [{"body": "## CI monitoring\n**no automatic fix** pytest"}],
+    )
+    monkeypatch.setattr(
+        "value_investor.pr_ci_test_heal.pytest_failures_also_fail_on_main",
+        lambda *a, **k: (False, "pr_specific_failures"),
+    )
+
+    row = triage_red_pull_request(
+        pr,
+        tasks_path=tasks_path,
+        repo="org/repo",
+        token="tok",
+        apply=False,
+    )
+    assert row is not None
+    assert row.lane == "initiate"
+    assert row.why_not_autofixed == "autofix_declined"
+
+
 def test_triage_skips_green_pr(tmp_path: Path, monkeypatch):
     tasks_path = tmp_path / "engineering_tasks.json"
     write_json(tasks_path, {"tasks": []}, compact=False)

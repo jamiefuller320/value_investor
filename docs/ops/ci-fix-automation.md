@@ -274,7 +274,8 @@ WORKFLOW_DISPATCH_PAT=… CRONJOB_API_KEY=… ./scripts/import_cron_jobs.py --jo
 
 ## Red PRs triage (all open red PRs) {#red-prs-triage}
 
-Daily **ops-monitor** (after embedded project-traffic) and
+Daily **ops-monitor** (after embedded project-traffic), the **project-traffic**
+cron (weekday 12:30 / 17:30 UTC, with `--apply` when not dry-run), and
 `ftse-project-traffic red-prs-triage` classify **every open non-draft PR** whose
 current head is not CI-green (`ftse-project-traffic pr-green` semantics — any
 required check failed). Draft PRs are included when cheap and marked `draft` in
@@ -299,7 +300,9 @@ failed-job logs) and records **why not auto-fixed**, for example:
 **Lanes (safe automation only):**
 
 - **INITIATE** — one `gh run rerun --failed` for suspected flakes (at most once per
-  head SHA, recorded in `docs/data/red_prs_triage.json`; skipped when `run_attempt > 1`);
+  head SHA, recorded in committed `docs/data/red_prs_triage.json`; skipped when `run_attempt > 1`);
+  eligible `pr_ci_test_heal` on `cursor/eng-*` pytest-only failures (INITIATE takes
+  precedence over a prior `autofix_declined` comment);
   dispatch
   `pr_ci_test_heal` / `engineering-agent.yml` on eligible `cursor/eng-*` branches;
   when `fails_on_main`, draft/confirm an open main `ci_failure` task and nudge

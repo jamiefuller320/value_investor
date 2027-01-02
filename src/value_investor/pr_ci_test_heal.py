@@ -74,11 +74,14 @@ def eligible_pr_ci_test_heal(
     branch = str(branch or "").strip()
     if not ENG_BRANCH_RE.match(branch):
         return False, "not_engineering_branch", None
-    kinds = [str(k) for k in diagnosis_kinds]
-    if kinds != ["pytest"]:
-        return False, "not_pytest_only", None
-    if not pytest_failures_test_only(pytest_failures):
-        return False, "failures_outside_tests", None
+    if pytest_failures_test_only(pytest_failures) and pytest_failures:
+        pass
+    else:
+        kinds = [str(k) for k in diagnosis_kinds]
+        if kinds != ["pytest"]:
+            return False, "not_pytest_only", None
+        if not pytest_failures_test_only(pytest_failures):
+            return False, "failures_outside_tests", None
     data = load_engineering_tasks(tasks_path)
     task_row = next(
         (
