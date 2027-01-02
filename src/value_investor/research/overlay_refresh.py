@@ -3056,86 +3056,136 @@ def _is_catalogue_handoff_sources_dir(sources_dir: Path) -> bool:
     return idx + 2 < len(parts) and parts[idx + 1] == "research"
 
 
+def _merge_catalogue_handoff_gap_fill_deepen(
+    result: dict[str, Any],
+    *,
+    ticker: str,
+    company_name: str,
+    sources_dir: Path,
+) -> dict[str, Any]:
+    """Run gap-closure deepen on a catalogue handoff ingest result when bodies are thin."""
+    install_gap_fill_peer_manifest_scope_guard()
+
+    from value_investor.research.gap_fill_sources import deepen_thin_filings_if_needed
+
+    filings_summary = dict(result.get("filings_summary") or {})
+    deepen_meta = deepen_thin_filings_if_needed(
+        ticker=ticker,
+        company_name=company_name,
+        sources_dir=Path(sources_dir),
+        market=None,
+        filings_summary=filings_summary,
+    )
+    merged = dict(result)
+    merged["filings_deepen"] = deepen_meta
+    if deepen_meta.get("skipped"):
+        return merged
+
+    index_path = Path(sources_dir) / "filings" / "filings_index.json"
+    resolved_index = resolve_json_path(index_path)
+    if resolved_index is not None:
+        try:
+            index_payload = read_json(resolved_index)
+            merged["filings_summary"] = dict(index_payload.get("summary") or filings_summary)
+            merged["filings_sources"] = list(index_payload.get("sources_used") or [])
+        except (OSError, ValueError, TypeError):
+            pass
+    return merged
+
+
 def install_catalogue_handoff_gap_fill_deepen_hook() -> None:
-    """Gap-closure deepen after T212 catalogue handoff ``ingest_research_sources`` runs.
+    """Gap-closure deepen after T212 catalogue handoff ingest runs.
 
     Stream 2 handoff re-ingests call ``default_full_ingest`` without ``deepen_history``,
     so thin filing bodies never reached ``prepare_gap_fill_source_pack`` euro-primary
     retry even after eng merge for finding family ``9a35e3633b34cb6f`` (Catalogue handoff
     deepen no-progress). Reuse ``deepen_thin_filings_if_needed`` and the installed gap-fill
     hooks so catalogue deepen passes can fetch statutory bodies without rememo spray.
+
+    Finding family ``9a35e3633b34cb6f`` (root cause): most buy-tier handoffs reuse a library
+    filings symlink via ``default_full_ingest`` and never enter ``ingest_research_sources``,
+    so the ingest-only hook from eng-20261231-04 never ran gap-closure deepen on deepen passes.
     """
     if getattr(install_catalogue_handoff_gap_fill_deepen_hook, "_installed", False):
         return
 
     from value_investor.research import ingest as ingest_mod
 
-    original = ingest_mod.ingest_research_sources
-    if getattr(original, "_catalogue_handoff_gap_fill_deepen_hook", False):
-        install_catalogue_handoff_gap_fill_deepen_hook._installed = True  # type: ignore[attr-defined]
-        return
+    original_ingest = ingest_mod.ingest_research_sources
+    if not getattr(original_ingest, "_catalogue_handoff_gap_fill_deepen_hook", False):
 
-    def ingest_research_sources(  # type: ignore[no-redef]
-        *,
-        ticker: str,
-        company_name: str,
-        screening_snapshot: dict[str, Any],
-        sources_dir: Path,
-        since: datetime | None = None,
-        include_filings: bool = True,
-        market: str | None = None,
-        deepen_history: bool = False,
-        deadline_monotonic: float | None = None,
-    ) -> dict[str, Any]:
-        result = original(
-            ticker=ticker,
-            company_name=company_name,
-            screening_snapshot=screening_snapshot,
-            sources_dir=sources_dir,
-            since=since,
-            include_filings=include_filings,
-            market=market,
-            deepen_history=deepen_history,
-            deadline_monotonic=deadline_monotonic,
-        )
-        if (
-            not include_filings
-            or deepen_history
-            or (market or "").strip()
-            or not _is_catalogue_handoff_sources_dir(sources_dir)
-        ):
-            return result
+        def ingest_research_sources(  # type: ignore[no-redef]
+            *,
+            ticker: str,
+            company_name: str,
+            screening_snapshot: dict[str, Any],
+            sources_dir: Path,
+            since: datetime | None = None,
+            include_filings: bool = True,
+            market: str | None = None,
+            deepen_history: bool = False,
+            deadline_monotonic: float | None = None,
+        ) -> dict[str, Any]:
+            result = original_ingest(
+                ticker=ticker,
+                company_name=company_name,
+                screening_snapshot=screening_snapshot,
+                sources_dir=sources_dir,
+                since=since,
+                include_filings=include_filings,
+                market=market,
+                deepen_history=deepen_history,
+                deadline_monotonic=deadline_monotonic,
+            )
+            if (
+                not include_filings
+                or deepen_history
+                or (market or "").strip()
+                or not _is_catalogue_handoff_sources_dir(sources_dir)
+            ):
+                return result
+            return _merge_catalogue_handoff_gap_fill_deepen(
+                result,
+                ticker=ticker,
+                company_name=company_name,
+                sources_dir=Path(sources_dir),
+            )
 
-        install_gap_fill_peer_manifest_scope_guard()
+        ingest_research_sources._catalogue_handoff_gap_fill_deepen_hook = True  # type: ignore[attr-defined]
+        ingest_mod.ingest_research_sources = ingest_research_sources
 
-        from value_investor.research.gap_fill_sources import deepen_thin_filings_if_needed
+    from value_investor import catalogue_explorer as catalogue_mod
 
-        filings_summary = dict(result.get("filings_summary") or {})
-        deepen_meta = deepen_thin_filings_if_needed(
-            ticker=ticker,
-            company_name=company_name,
-            sources_dir=Path(sources_dir),
-            market=None,
-            filings_summary=filings_summary,
-        )
-        merged = dict(result)
-        merged["filings_deepen"] = deepen_meta
-        if deepen_meta.get("skipped"):
-            return merged
+    original_full_ingest = catalogue_mod.default_full_ingest
+    if not getattr(original_full_ingest, "_catalogue_handoff_gap_fill_deepen_hook", False):
 
-        index_path = Path(sources_dir) / "filings" / "filings_index.json"
-        resolved_index = resolve_json_path(index_path)
-        if resolved_index is not None:
-            try:
-                index_payload = read_json(resolved_index)
-                merged["filings_summary"] = dict(index_payload.get("summary") or filings_summary)
-                merged["filings_sources"] = list(index_payload.get("sources_used") or [])
-            except (OSError, ValueError, TypeError):
-                pass
-        return merged
+        def default_full_ingest(  # type: ignore[no-redef]
+            instrument: dict[str, Any],
+            screen: dict[str, Any],
+            library_root: Path,
+        ) -> dict[str, Any]:
+            result = original_full_ingest(instrument, screen, library_root)
+            if not isinstance(result, dict) or not result.get("reused_library_filings"):
+                return result
 
-    ingest_research_sources._catalogue_handoff_gap_fill_deepen_hook = True  # type: ignore[attr-defined]
-    ingest_mod.ingest_research_sources = ingest_research_sources
+            from value_investor.catalogue_explorer import _ingest_yahoo
+            from value_investor.catalogue_universe import catalogue_sources_dir
+
+            yahoo = _ingest_yahoo(instrument)
+            company_name = str(instrument.get("shortName") or instrument.get("name") or yahoo)
+            sources_dir = catalogue_sources_dir(Path(library_root), yahoo)
+            if not _is_catalogue_handoff_sources_dir(sources_dir):
+                return result
+            return _merge_catalogue_handoff_gap_fill_deepen(
+                result,
+                ticker=yahoo,
+                company_name=company_name,
+                sources_dir=sources_dir,
+            )
+
+        default_full_ingest._catalogue_handoff_gap_fill_deepen_hook = True  # type: ignore[attr-defined]
+        catalogue_mod.default_full_ingest = default_full_ingest
+
     install_catalogue_handoff_gap_fill_deepen_hook._installed = True  # type: ignore[attr-defined]
 
 
