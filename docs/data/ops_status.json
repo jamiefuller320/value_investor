@@ -1201,6 +1201,16 @@
       "fixed": false,
       "action_taken": null,
       "lane": "ops_warning"
+    },
+    {
+      "severity": "warn",
+      "category": "engineering",
+      "title": "Red PRs triage",
+      "summary": "1 open PR(s) with failing checks on current head: #1850 `heal_dispatched_still_red`. Initiate lane: 0; propose lane: 1. See docs/ops/ci-fix-automation.md#red-prs-triage and ops_status.red_prs_triage_snapshot.",
+      "auto_fixable": false,
+      "fixed": false,
+      "action_taken": null,
+      "lane": "ops_warning"
     }
   ],
   "finding_lane_registry": {
@@ -1369,6 +1379,11 @@
     {
       "action": "complete_names_drafted",
       "detail": "target_id=memo_delivery, task_id=eng-20270102-11, round=2, reused_existing=False, slot=memo_delivery"
+    },
+    {
+      "action": "red_prs_triage",
+      "pr_number": 1850,
+      "detail": "propose_comment: GraphQL: Resource not accessible by integration (addComment)"
     }
   ],
   "drafted_task_ids": [
@@ -1823,10 +1838,35 @@
     "stuck_prs": []
   },
   "red_prs_triage_snapshot": {
-    "run_at": "2027-01-02T08:39:16.829714Z",
-    "red_count": 0,
+    "run_at": "2027-01-02T19:06:18.585834Z",
+    "red_count": 1,
     "initiate_count": 0,
-    "propose_count": 0,
-    "rows": []
+    "propose_count": 1,
+    "rows": [
+      {
+        "pr_number": 1850,
+        "branch": "cursor/eng-20270102-04-1de3",
+        "head_sha": "a3244b4ed54a8a9fd7ba6bc2109fbff56fdeb722",
+        "draft": false,
+        "failing_checks": [
+          "test (1)"
+        ],
+        "diagnosis_kinds": [
+          "pytest"
+        ],
+        "why_not_autofixed": "heal_dispatched_still_red",
+        "why_detail": "pr_ci_test_heal already recorded for this head SHA.",
+        "lane": "propose",
+        "task_id": "eng-20270102-04",
+        "main_ci_fix_task_ids": [],
+        "proposed_files": [
+          "tests/test_research_overlay_refresh.py",
+          "tests/conftest.py",
+          ".github/workflows/ci.yml",
+          ".github/workflows/ci-main-nightly.yml"
+        ],
+        "action_taken": "propose_comment: GraphQL: Resource not accessible by integration (addComment)"
+      }
+    ]
   }
 }
