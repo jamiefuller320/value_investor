@@ -3007,6 +3007,55 @@ def test_catalogue_handoff_ingest_runs_gap_fill_deepen(
     assert out["filings_summary"]["with_body"] == 2
 
 
+@patch("value_investor.research.gap_fill_sources.deepen_thin_filings_if_needed")
+def test_catalogue_handoff_library_reuse_runs_gap_fill_deepen(
+    mock_deepen: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20270102-05 / 9a35e3633b34cb6f: reused library filings must still gap-closure deepen."""
+    from value_investor.catalogue_explorer import default_full_ingest
+    from value_investor.research.overlay_refresh import (
+        install_catalogue_handoff_gap_fill_deepen_hook,
+    )
+
+    install_catalogue_handoff_gap_fill_deepen_hook._installed = False  # type: ignore[attr-defined]
+    install_catalogue_handoff_gap_fill_deepen_hook()
+
+    lib_root = tmp_path / "library"
+    filings = (
+        lib_root
+        / "markets"
+        / "bel20"
+        / "screen"
+        / "research"
+        / "GIMB.BR"
+        / "sources"
+        / "filings"
+    )
+    filings.mkdir(parents=True)
+    (filings / "filings_index.json").write_text(
+        json.dumps({"summary": {"total": 4, "with_body": 0}}),
+        encoding="utf-8",
+    )
+
+    mock_deepen.return_value = {  # type: ignore[attr-defined]
+        "skipped": False,
+        "with_body_before": 0,
+        "with_body_after": 2,
+        "improved": True,
+    }
+
+    out = default_full_ingest(
+        {"ticker": "GIMB_BE_EQ", "shortName": "Gimbernat SA", "home_yahoo": "GIMB.BR"},
+        {"signal": "buy"},
+        lib_root,
+    )
+
+    assert out["reused_library_filings"] is True
+    mock_deepen.assert_called_once()  # type: ignore[attr-defined]
+    assert out["filings_deepen"]["improved"] is True
+
+
 def _aim_library_earnings_gap_fixture(
     library_root: Path,
     *,
