@@ -8313,7 +8313,25 @@
         "model": "composer-2.5",
         "merge_class": "data_self_heal",
         "markets": [],
-        "names": []
+        "names": [],
+        "pr_ci_test_heal": {
+          "at": "2027-01-02T15:10:25.264994+00:00",
+          "head_sha": "a3244b4ed54a8a9fd7ba6bc2109fbff56fdeb722",
+          "pytest_failures": [
+            {
+              "test_path": "tests/test_research_overlay_refresh.py",
+              "test_name": "test_ingest_publish_hook_refreshes_when_overlay_skips_bundle"
+            }
+          ],
+          "paths_added": [
+            "tests/test_research_overlay_refresh.py",
+            "tests/conftest.py",
+            ".github/workflows/ci.yml",
+            ".github/workflows/ci-main-nightly.yml"
+          ],
+          "dispatched": true,
+          "dispatched_at": "2027-01-02T15:10:25.319697+00:00"
+        }
       },
       "acceptance_criteria": [
         "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
@@ -8321,7 +8339,11 @@
         "Existing ingest-improvement pass can fetch new bodies on the next dry run"
       ],
       "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
+        "src/value_investor/research/overlay_refresh.py",
+        "tests/test_research_overlay_refresh.py",
+        "tests/conftest.py",
+        ".github/workflows/ci.yml",
+        ".github/workflows/ci-main-nightly.yml"
       ],
       "blocked_paths": [
         "src/value_investor/paper_fund.py",
@@ -28710,7 +28732,7 @@
   "traffic_control": {
     "stuck_pr_count": 0,
     "stuck_reasons": [],
-    "evaluated_at": "2027-01-02T08:42:28.174575+00:00",
+    "evaluated_at": "2027-01-02T15:10:11.857632+00:00",
     "pause_active": false,
     "automation_waste_active": false,
     "automation_waste_signals": [
