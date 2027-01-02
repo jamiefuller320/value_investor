@@ -329,6 +329,50 @@ def _gap_fill_library_sources_dir(
     return best_candidate
 
 
+def _gap_fill_merge_lib_filings_index_for_hydrated_bodies(
+    *,
+    filings_dir: Path,
+    lib_sources: Path,
+    gap_payload: dict[str, Any],
+    materialized_ids: set[str],
+) -> int:
+    """Merge bind-root index rows for warm-hydrated bodies missing from the gap pack index.
+
+    Finding family ``2cf58483b046652e`` (Memo cited sources not reproducible from git):
+    ingest-improvement must reconcile ``with_body`` on rows that now have ``bodies/*.txt``
+    even when the isolated gap ``filings_index.json`` started empty or stale.
+    """
+    from value_investor.research.filings import merge_filings, summarize_filings
+    from value_investor.storage import read_json, write_json
+
+    tokens = {str(token or "").strip() for token in materialized_ids if str(token or "").strip()}
+    if not tokens:
+        return 0
+    lib_index = Path(lib_sources) / "filings" / "filings_index.json"
+    if not lib_index.is_file():
+        return 0
+    try:
+        lib_payload = read_json(lib_index)
+    except (OSError, ValueError, TypeError):
+        return 0
+    lib_rows: list[dict[str, Any]] = [
+        dict(row)
+        for row in lib_payload.get("filings") or []
+        if isinstance(row, dict) and str(row.get("id") or "").strip() in tokens
+    ]
+    if not lib_rows:
+        return 0
+    gap_filings = list(gap_payload.get("filings") or [])
+    merged = merge_filings(gap_filings, lib_rows)
+    if merged == gap_filings:
+        return 0
+    gap_payload = dict(gap_payload)
+    gap_payload["filings"] = merged
+    gap_payload["summary"] = summarize_filings(merged)
+    write_json(filings_dir / "filings_index.json", gap_payload, compact=True, compress=False)
+    return len(lib_rows)
+
+
 def _gap_fill_hydrate_library_cold_filing_bodies(
     *,
     sources_dir: Path,
@@ -382,6 +426,7 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
     bodies_dir.mkdir(parents=True, exist_ok=True)
     materialized = 0
     attempted = 0
+    materialized_ids: set[str] = set()
 
     for row in filings:
         if materialized >= max_bodies:
@@ -408,6 +453,7 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
             continue
         local_path.write_text(text, encoding="utf-8")
         materialized += 1
+        materialized_ids.add(row_id)
 
     if lib_bodies.is_dir() and lib_sources.resolve() != sources_dir.resolve():
         for lib_path in sorted(lib_bodies.glob("*.txt")):
@@ -429,6 +475,16 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
                 continue
             local_path.write_text(text, encoding="utf-8")
             materialized += 1
+            materialized_ids.add(lib_path.stem)
+
+    index_rows_merged = 0
+    if materialized_ids and lib_sources.resolve() != sources_dir.resolve():
+        index_rows_merged = _gap_fill_merge_lib_filings_index_for_hydrated_bodies(
+            filings_dir=filings_dir,
+            lib_sources=lib_sources,
+            gap_payload=payload,
+            materialized_ids=materialized_ids,
+        )
 
     reconcile: dict[str, Any] = {
         "restored": 0,
@@ -450,6 +506,7 @@ def _gap_fill_hydrate_library_cold_filing_bodies(
         "materialized": materialized,
         "with_body_before": before,
         "with_body_after": int(reconcile.get("with_body_after") or before),
+        "index_rows_merged": index_rows_merged,
         "reconcile": reconcile,
         "note": "gap_fill_library_cold_filing_bodies_hydrate",
     }
