@@ -3108,7 +3108,11 @@ def _gap_fill_library_screen_shard_has_ticker(
     if not token or not market:
         return False
     signals_path = (
-        Path(library_root or _DEFAULT_LIBRARY_ROOT) / "markets" / market / "screen" / "latest_signals.csv"
+        Path(library_root or _DEFAULT_LIBRARY_ROOT)
+        / "markets"
+        / market
+        / "screen"
+        / "latest_signals.csv"
     )
     if not signals_path.is_file():
         return False
@@ -3164,9 +3168,7 @@ def _sync_gap_fill_financials_to_library(
     market_id = _gap_fill_library_market_id(market, ticker)
     if not market_id:
         return False
-    if not _gap_fill_library_earnings_growth_eligible(
-        sources_dir, ticker=ticker, market=market
-    ):
+    if not _gap_fill_library_earnings_growth_eligible(sources_dir, ticker=ticker, market=market):
         return False
     return _gap_fill_may_sync_financials_annual(
         sources_dir,
@@ -3237,9 +3239,7 @@ def _refresh_library_earnings_growth_on_gap_fill(
     market_id = _gap_fill_library_market_id(market, ticker)
     if not market_id:
         return {"skipped": True, "note": "not_library_market", "ticker": ticker}
-    if not _gap_fill_library_earnings_growth_eligible(
-        sources_dir, ticker=ticker, market=market
-    ):
+    if not _gap_fill_library_earnings_growth_eligible(sources_dir, ticker=ticker, market=market):
         return {"skipped": True, "note": "not_library_gap_fill", "ticker": ticker}
 
     token = str(ticker or "").strip().upper()
