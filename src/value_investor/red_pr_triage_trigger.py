@@ -7,7 +7,6 @@ import logging
 import os
 import subprocess
 import time
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
