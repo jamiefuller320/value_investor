@@ -1158,6 +1158,49 @@ def _maybe_refresh_strategy_book_instruments(repo_root: Path) -> None:
     maybe_refresh_strategy_book_pending_fill_memo_pass(repo_root=repo_root)
 
 
+def _refresh_strategy_book_after_ingest_reconcile(
+    *,
+    data_dir: Any = None,
+    dest_dir: Any = None,
+    latest_path: Any = None,
+) -> None:
+    if data_dir is None:
+        return
+    repo_root = _repo_root_from_ingest_publish_reconcile(
+        data_dir=Path(data_dir),
+        dest_dir=Path(dest_dir) if dest_dir is not None else None,
+        latest_path=Path(latest_path) if latest_path is not None else None,
+    )
+    if repo_root is not None:
+        _maybe_refresh_strategy_book_instruments(repo_root)
+
+
+def _complete_in_flight_ingest_reconcile_instrument_refresh() -> None:
+    """Refresh instruments for the active ingest reconcile still on the stack.
+
+    ``ingest_improvement`` binds ``reconcile_committed_research_publish`` before this hook
+    installs (mid-overlay import). The stale reference has no ``finally`` wrapper, and when
+    ``overlay_targets`` is empty the overlay never calls ``refresh_dashboard_bundle``.
+    """
+    import inspect
+
+    for frame_info in inspect.stack()[1:]:
+        if frame_info.function not in (
+            "reconcile_committed_research_publish",
+            "reconcile_committed_research_overlay",
+        ):
+            continue
+        if "value_investor/research/ingest.py" not in frame_info.filename.replace("\\", "/"):
+            continue
+        locals_ = frame_info.frame.f_locals
+        _refresh_strategy_book_after_ingest_reconcile(
+            data_dir=locals_.get("data_dir"),
+            dest_dir=locals_.get("dest_dir"),
+            latest_path=locals_.get("latest_path"),
+        )
+        return
+
+
 def install_ingest_improvement_strategy_book_instrument_refresh_hook() -> None:
     """Refresh observe-only strategy-book stores after every ingest-improvement reconcile.
 
@@ -1166,39 +1209,57 @@ def install_ingest_improvement_strategy_book_instrument_refresh_hook() -> None:
     the bench backfill in that function's ``finally`` block never runs. Wrap publish reconcile
     so gap-closure batching still clears morning staleness without rememo or live signal changes.
     """
-    if getattr(
-        install_ingest_improvement_strategy_book_instrument_refresh_hook, "_installed", False
-    ):
-        return
-
     from value_investor.research import ingest as ingest_mod
 
-    original = ingest_mod.reconcile_committed_research_publish
-    if getattr(original, "_strategy_book_instrument_refresh_hook", False):
-        install_ingest_improvement_strategy_book_instrument_refresh_hook._installed = True
-        return
+    installed_any = False
 
-    def reconcile_committed_research_publish(  # type: ignore[no-redef]
-        *args: Any,
-        **kwargs: Any,
-    ) -> dict[str, Any]:
-        try:
-            return original(*args, **kwargs)
-        finally:
-            data_dir = kwargs.get("data_dir")
-            if data_dir is None and args:
-                data_dir = args[0]
-            if data_dir is not None:
-                repo_root = _repo_root_from_ingest_publish_reconcile(
-                    data_dir=Path(data_dir),
+    original_publish = ingest_mod.reconcile_committed_research_publish
+    if not getattr(original_publish, "_strategy_book_instrument_refresh_hook", False):
+
+        def reconcile_committed_research_publish(  # type: ignore[no-redef]
+            *args: Any,
+            **kwargs: Any,
+        ) -> dict[str, Any]:
+            try:
+                return original_publish(*args, **kwargs)
+            finally:
+                data_dir = kwargs.get("data_dir")
+                if data_dir is None and args:
+                    data_dir = args[0]
+                _refresh_strategy_book_after_ingest_reconcile(
+                    data_dir=data_dir,
                     dest_dir=kwargs.get("dest_dir"),
                     latest_path=kwargs.get("latest_path"),
                 )
-                if repo_root is not None:
-                    _maybe_refresh_strategy_book_instruments(repo_root)
 
-    reconcile_committed_research_publish._strategy_book_instrument_refresh_hook = True  # type: ignore[attr-defined]
-    ingest_mod.reconcile_committed_research_publish = reconcile_committed_research_publish
+        reconcile_committed_research_publish._strategy_book_instrument_refresh_hook = True  # type: ignore[attr-defined]
+        ingest_mod.reconcile_committed_research_publish = reconcile_committed_research_publish
+        installed_any = True
+
+    original_overlay = ingest_mod.reconcile_committed_research_overlay
+    if not getattr(original_overlay, "_strategy_book_instrument_refresh_hook", False):
+
+        def reconcile_committed_research_overlay(  # type: ignore[no-redef]
+            *args: Any,
+            **kwargs: Any,
+        ) -> dict[str, Any]:
+            try:
+                return original_overlay(*args, **kwargs)
+            finally:
+                data_dir = kwargs.get("data_dir")
+                if data_dir is None and args:
+                    data_dir = args[0]
+                _refresh_strategy_book_after_ingest_reconcile(
+                    data_dir=data_dir,
+                    latest_path=kwargs.get("latest_path"),
+                )
+
+        reconcile_committed_research_overlay._strategy_book_instrument_refresh_hook = True  # type: ignore[attr-defined]
+        ingest_mod.reconcile_committed_research_overlay = reconcile_committed_research_overlay
+        installed_any = True
+
+    if installed_any:
+        _complete_in_flight_ingest_reconcile_instrument_refresh()
     install_ingest_improvement_strategy_book_instrument_refresh_hook._installed = True
 
 
