@@ -1890,7 +1890,6 @@ def test_ingest_publish_hook_refreshes_when_overlay_skips_bundle(
 ) -> None:
     """eng-20270102-04 / f9f4e6d1d9416aa7: stale publish import still backfills bench store."""
     import value_investor.research.ingest as ingest_mod
-    import value_investor.research.overlay_refresh as overlay_refresh_mod
 
     importlib.reload(ingest_mod)
     stale_publish = ingest_mod.reconcile_committed_research_publish
