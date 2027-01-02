@@ -1495,6 +1495,14 @@ rebases or closes PRs itself.
 
 Each ops-monitor run that finishes `run_ops_monitor` calls `run_red_prs_triage`
 (after project-traffic; also available as `ftse-project-traffic red-prs-triage`).
+When the daily **gate skips** the full monitor (already finalized today), the
+**`red_prs_triage_catchup` job** still runs `ftse-ops-monitor red-prs-triage-catchup`
+and commits `red_prs_triage_snapshot` into `docs/data/ops_status.json`.
+
+Primary **event-driven** triage is **`.github/workflows/red-pr-triage.yml`** (CI
+failure on `cursor/*`; waits for ci-pr-autofix). Cron slots here and on
+project-traffic remain the **backstop**.
+
 Triage **re-fetches open PRs at triage time** (it does not reuse the ops-monitor
 start-of-run PR list). The project-traffic workflow also runs triage with apply
 on its weekday schedule; dedupe is per head SHA via PR comments, task heal

@@ -119,6 +119,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     overnight_p.set_defaults(func=_cmd_overnight_review)
 
+    triage_catchup_p = sub.add_parser(
+        "red-prs-triage-catchup",
+        parents=[common],
+        help="Run red-PR triage when full ops-monitor was gated; patch ops_status snapshot",
+    )
+    triage_catchup_p.set_defaults(func=_cmd_red_prs_triage_catchup)
+
     args = parser.parse_args(argv)
     return int(args.func(args))
 
@@ -189,6 +196,26 @@ def _cmd_run(args: argparse.Namespace) -> int:
         if report.should_dispatch_engineering:
             print("  engineering queue ready to dispatch")
     return exit_rc
+
+
+def _cmd_red_prs_triage_catchup(args: argparse.Namespace) -> int:
+    from value_investor.engineering_tasks import COMMITTED_TASKS_PATH
+    from value_investor.ops_monitor import _github_token, default_github_repo
+    from value_investor.red_prs_triage import patch_ops_status_red_prs_triage, run_red_prs_triage
+
+    report = run_red_prs_triage(
+        tasks_path=COMMITTED_TASKS_PATH,
+        repo=default_github_repo(),
+        token=_github_token(),
+        apply=not args.no_apply,
+    )
+    if not args.no_apply:
+        patch_ops_status_red_prs_triage(report, status_path=args.status_path)
+    if args.json:
+        print(json.dumps(report.to_dict(), indent=2))
+    else:
+        print(f"red_prs={report.red_count} actions={len(report.actions)}")
+    return 0
 
 
 def _cmd_probe_ir_sources(args: argparse.Namespace) -> int:

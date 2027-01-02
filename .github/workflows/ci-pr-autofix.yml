@@ -371,6 +371,7 @@ jobs:
           if [ ! -f /tmp/autofix_result.json ]; then
             exit 0
           fi
+          git fetch origin main
           pr_number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
           export PR_NUMBER="$pr_number"
           python3 - <<'PY'
@@ -419,7 +420,15 @@ jobs:
               head_sha=head_sha,
               apply=True,
           )
-          plan = plan_pr_ci_test_heal_dispatch(branch=branch, diagnosis=diag, head_sha=head_sha)
+          from value_investor.red_pr_triage_trigger import main_engineering_tasks_snapshot_path
+
+          main_tasks = main_engineering_tasks_snapshot_path()
+          plan = plan_pr_ci_test_heal_dispatch(
+              branch=branch,
+              diagnosis=diag,
+              head_sha=head_sha,
+              tasks_path=main_tasks,
+          )
           Path("/tmp/pr_ci_test_heal_plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
           out = Path(os.environ["GITHUB_OUTPUT"])
           out.write_text(

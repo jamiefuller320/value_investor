@@ -22,6 +22,7 @@ slice of a PM agent.
 | Comment on stuck PRs requesting CI fix / conflict resolve, including **why** CI autofix did not patch and whether a follow-up is implementable | Yes |
 | Dispatch scoped `engineering-conflict-resolve.yml` for `cursor/eng-*` | Yes |
 | Rely on existing `ci-pr-autofix` / hunter-fix on CI failure | Yes (event-driven) |
+| **`red-pr-triage.yml`** after CI on `cursor/*` (settle + wait for autofix; heal dedupe) | Yes (event-driven; crons backstop) |
 | Remediate queue merge-sync lag (`pr_open` after GitHub merge) via recover/mark-merged | Yes |
 | Cancel open `workflow_failure` eng tasks when the named workflow has succeeded after the minting failure | Yes |
 | Independent verify + scoped auto-merge for **ingest_narrow** / **scoring_narrow** / **compile_cap_drain** | Yes (deterministic path/CI/tests gate; policy keys under `engineering.auto_merge`) |

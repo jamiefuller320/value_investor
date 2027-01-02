@@ -274,6 +274,22 @@ WORKFLOW_DISPATCH_PAT=… CRONJOB_API_KEY=… ./scripts/import_cron_jobs.py --jo
 
 ## Red PRs triage (all open red PRs) {#red-prs-triage}
 
+### Triggers (event-driven + cron backstop)
+
+| Trigger | When | Apply? |
+|---------|------|--------|
+| **`red-pr-triage.yml`** | `workflow_run` after **CI** fails on a same-repo `cursor/*` PR; waits for settle + **ci-pr-autofix** then triages that branch only (single event-driven owner) | yes |
+| **`red-pr-triage.yml`** | `repository_dispatch` `red-pr-triage` for **manual / ad-hoc** runs only (not chained from ci-pr-autofix) | optional |
+| **`ci-pr-autofix.yml`** | `plan_pr_ci_test_heal_dispatch` reads **`engineering_tasks.json` from `origin/main`** (not the PR branch) for eligibility | heal when eligible |
+| **ops-monitor** | Full daily run embeds triage after project-traffic | yes |
+| **ops-monitor** | **`red_prs_triage_catchup` job** when the daily gate skips the full monitor (13:15 catch-up still triages) | yes |
+| **project-traffic** | Weekday crons + `repository_dispatch` | yes (dedicated step) |
+
+Per-branch concurrency: `red-pr-triage-<branch>`. Skips when the PR head’s latest commit
+is already `chore(ci):` (loop guard). Dedupe: `docs/data/red_prs_triage.json` flake reruns,
+`pr_ci_test_heal` evidence on **main** `engineering_tasks.json`, and INITIATE does not
+repeat heal when ci-pr-autofix already dispatched for the head.
+
 Daily **ops-monitor** (after embedded project-traffic), the **project-traffic**
 cron (weekday 12:30 / 17:30 UTC, with `--apply` when not dry-run), and
 `ftse-project-traffic red-prs-triage` classify **every open non-draft PR** whose
