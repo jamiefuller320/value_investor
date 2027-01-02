@@ -1,6 +1,6 @@
 # Taylor Wimpey plc (TW.L) — Research memo
 
-_Version 70 · Updated 2027-01-01T19:17:51.747503+00:00 · Mode: structured_verdict_update_
+_Version 71 · Updated 2027-01-02T03:39:52.643973+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: outperform
-Rationale: Strong Buy (14 models) on empty 1 Jan news and annual-only filings; ~0.38× statutory FCF cover partly supports the screen; H1 trading remains unverified from primary sources.
+Rationale: Strong Buy (14 models) is partly supported by cheapness/dividend/risk families, but annual-only filings and ~0.38× statutory FCF cover leave H1 trading and dividend sustainability unverified from primary sources.
 RiskTags: regulatory, cyclical, governance, pension, competitive, liquidity, leverage, litigation
 
 ## Weekly updates
@@ -349,5 +349,10 @@ No filing-verified change to trading, completions or distributions.
 
 ### 2027-01-01T19:17:51.747503+00:00
 Since the 03:20 refresh, the 1 Jan evening news batch is empty and the 19:17 filings reconcile remains annual-only (no interim or trading-update RNS).  
+Strong Buy holds with 14 models; ~0.38× statutory FCF dividend cover and price ~9% below the 200-day MA are unchanged.  
+No filing-verified change to trading, completions or distributions.
+
+### 2027-01-02T03:39:52.643973+00:00
+Since the 1 Jan evening refresh, the 2 Jan news batch is empty and the filings reconcile remains annual-only (no interim or trading-update RNS).  
 Strong Buy holds with 14 models; ~0.38× statutory FCF dividend cover and price ~9% below the 200-day MA are unchanged.  
 No filing-verified change to trading, completions or distributions.

@@ -1,6 +1,6 @@
 # Codan Limited (CDA.AX) — Research memo
 
-_Version 49 · Updated 2027-01-02T00:32:07.176418+00:00 · Mode: structured_verdict_update_
+_Version 50 · Updated 2027-01-02T02:56:15.857415+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.65
 Call63: underperform
-Rationale: Research stays neutral on Hold: empty 2 Jan news; unchanged filing-aligned cash and missing VES terms in filings keep prior valuation and FCF-yield concerns versus buy-tier peers.
+Rationale: Research stays neutral on Hold: no new news or filings; unchanged filing-aligned cash and missing VES terms leave prior valuation and FCF-yield concerns versus buy-tier peers.
 RiskTags: cyclical, customer_concentration, competitive
 
 ## Weekly updates
@@ -252,5 +252,10 @@ Screen signal remains Hold; VES deal terms are still absent from supplied filing
 
 ### 2027-01-02T00:32:07.176418+00:00
 No new articles in the 2 Jan UTC news batch since the 1 Jan evening verdict refresh.  
+Yahoo annuals re-fetched 2 Jan are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
+Screen signal remains Hold; VES deal terms are still absent from supplied filings.
+
+### 2027-01-02T02:56:15.857415+00:00
+No new articles in the 02:55 UTC news batch since the 00:32 verdict refresh.  
 Yahoo annuals re-fetched 2 Jan are unchanged: OCF ~$249m and FCF ~$186m; quarterly cashflow still empty (TTM FCF unverified).  
 Screen signal remains Hold; VES deal terms are still absent from supplied filings.

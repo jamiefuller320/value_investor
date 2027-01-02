@@ -1,6 +1,6 @@
 # JB Hi-Fi Limited (JBH.AX) — Research memo
 
-_Version 46 · Updated 2027-01-02T00:53:25.852390+00:00 · Mode: structured_verdict_update_
+_Version 47 · Updated 2027-01-02T03:17:29.187772+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -238,4 +238,9 @@ The 22:46 UTC news batch returned no articles; filings re-indexed at 22:46 (40 i
 ### 2027-01-02T00:53:25.852390+00:00
 No material change since the 1 Jan 22:47 UTC refresh.  
 The 2 Jan news batch returned no articles; filings re-indexed at 00:53 UTC (40 items) with no post–Oct Q1 FY27 sales update.  
+~A$613.7m filing-reconciled FCF; screen buy and accumulate overlay unchanged.
+
+### 2027-01-02T03:17:29.187772+00:00
+No material change since the 2 Jan 00:53 UTC refresh.  
+The 03:16 UTC news batch returned no articles; filings re-indexed at 03:17 (40 items) with no post–Oct Q1 FY27 sales update.  
 ~A$613.7m filing-reconciled FCF; screen buy and accumulate overlay unchanged.

@@ -1,6 +1,6 @@
 # Bristol-Myers Squibb Company (BMY) — Research memo
 
-_Version 45 · Updated 2027-01-02T00:28:21.070394+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2027-01-02T02:52:42.505932+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -204,3 +204,8 @@ Since 18:29 UTC, the 22:14 news batch returned no articles; milvexian, Eliquis-c
 Since 1 Jan 22:15 UTC, the 2 Jan news batch returned no articles; milvexian, Eliquis-cliff/IRA and dividend-cushion narratives are unchanged.  
 Press still treats 2 Feb 2027 earnings as a valuation test; no fresh Bristol-Myers corporate news in this pull.  
 2 Jan source refresh shows no new issuer SEC filings; FY2025 SEC-tagged operating and free cash flow remain $14.2bn and $12.8bn.
+
+### 2027-01-02T02:52:42.505932+00:00
+Since 00:28 UTC, the 2 Jan 02:52 news batch returned no articles; milvexian, Eliquis-cliff/IRA and dividend-cushion themes are unchanged.  
+02:52 source refresh shows no new issuer SEC filings; FY2025 operating and free cash flow remain $14.2bn and $12.8bn.  
+2 Feb 2027 earnings remain the next known valuation catalyst; no fresh Bristol-Myers corporate news in this pull.

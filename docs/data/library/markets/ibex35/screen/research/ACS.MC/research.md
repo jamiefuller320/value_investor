@@ -1,6 +1,6 @@
 # ACS, Actividades de Construcción y Servicios, S.A. (ACS.MC) — Research memo
 
-_Version 4 · Updated 2027-01-01T23:46:32.773721+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2027-01-02T02:23:11.677192+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -28,4 +28,9 @@ Filings index still has no interim bodies; FY2025 ESEF annual remains the latest
 ### 2027-01-01T23:46:32.773721+00:00
 News batch since 21:41 UTC returned no articles; no discrete ACS developments in supplied sources.  
 Financials refetch (~23:45 UTC) leaves FY25 OCF/FCF and TTM FCF (~€1.26bn) unchanged; FY22–25 EBITDA vendor rows still carried forward only.  
+Filings index still has no interim bodies; FY2025 ESEF annual remains the latest substantive disclosure; year-in-numbers extract is still empty.
+
+### 2027-01-02T02:23:11.677192+00:00
+News batch since 23:46 UTC returned no articles; no discrete ACS developments in supplied sources.  
+Financials refetch (~02:21 UTC) leaves FY25 OCF/FCF and TTM FCF (~€1.26bn) unchanged; two further minor FY25 vendor fields carried forward only.  
 Filings index still has no interim bodies; FY2025 ESEF annual remains the latest substantive disclosure; year-in-numbers extract is still empty.

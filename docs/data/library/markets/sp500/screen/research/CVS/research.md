@@ -1,6 +1,6 @@
 # CVS Health Corporation (CVS) — Research memo
 
-_Version 91 · Updated 2027-01-02T00:35:30.115341+00:00 · Mode: structured_verdict_update_
+_Version 92 · Updated 2027-01-02T03:00:24.011902+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -454,3 +454,8 @@ No material change.
 Since the 1 Jan 22:23 UTC refresh the supplied news batch is empty; no new CVS headlines in the pack.  
 No new SEC body extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.  
 No material change.
+
+### 2027-01-02T03:00:24.011902+00:00
+Since the 2 Jan 00:35 UTC refresh the supplied news batch is empty; no new CVS headlines in the pack.  
+No new SEC body extracts beyond the 4 Nov Q3 10-Q; H1 2028 retail–insurance split economics remain undisclosed in filings.  
+No material change to the accumulate overlay.

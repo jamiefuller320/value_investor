@@ -1,6 +1,6 @@
 # Atalaya Mining Copper, S.A. (ATYM.L) — Research memo
 
-_Version 91 · Updated 2027-01-01T23:47:41.404805+00:00 · Mode: structured_verdict_update_
+_Version 92 · Updated 2027-01-02T02:24:00.338698+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -455,4 +455,9 @@ Buy screen remains stable with neutral timing; filing set unchanged.
 ### 2027-01-01T23:47:41.404805+00:00
 No material change since the 1 Jan 21:41 UTC refresh: the 17 Dec shareholder-consultation RNS is still the latest company disclosure in the filing set.  
 The news batch since 21:41 UTC on 1 Jan (to 1 Jan 23:46 UTC) returned no new articles.  
+Buy screen remains stable with neutral timing; filing set unchanged.
+
+### 2027-01-02T02:24:00.338698+00:00
+No material change since the 1 Jan refresh: the 17 Dec shareholder-consultation RNS remains the latest company disclosure in the filing set.  
+The news batch since 23:47 UTC on 1 Jan (to 2 Jan 02:23 UTC) returned no new articles.  
 Buy screen remains stable with neutral timing; filing set unchanged.

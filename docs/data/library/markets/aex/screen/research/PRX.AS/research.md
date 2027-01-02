@@ -1,6 +1,6 @@
 # Prosus N.V. (PRX.AS) — Research memo
 
-_Version 4 · Updated 2027-01-02T01:13:49.341602+00:00 · Mode: structured_verdict_update_
+_Version 5 · Updated 2027-01-02T03:35:50.474441+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -28,4 +28,9 @@ Buy signal and conviction overlay (~0.66) stand with zero quantitative model pas
 ### 2027-01-02T01:13:49.341602+00:00
 No articles in the 01:12 news batch since the 23:04 verdict refresh.  
 Sources re-fetched at 01:12; Yahoo FCF US$1.4bn and FY26 filing metrics are unchanged; year-in-numbers and IR extracts remain empty.  
+Buy signal with conviction ~0.66 persists; zero screen families pass and quarterly cash flow is still empty.
+
+### 2027-01-02T03:35:50.474441+00:00
+No articles in the 03:34 news batch since the 01:13 verdict refresh.  
+Sources re-fetched at 03:34; filings, Yahoo FCF US$1.4bn and FY26 metrics are unchanged; year-in-numbers and IR extracts remain empty.  
 Buy signal with conviction ~0.66 persists; zero screen families pass and quarterly cash flow is still empty.

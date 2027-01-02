@@ -1,6 +1,6 @@
 # Volex plc (VLX.L) — Research memo
 
-_Version 71 · Updated 2027-01-01T19:27:02.282428+00:00 · Mode: structured_verdict_update_
+_Version 72 · Updated 2027-01-02T03:49:20.093700+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -355,4 +355,9 @@ Sources refreshed 1 Jan 03:29; Sep-26 vendor quarterly income (large unusual ite
 ### 2027-01-01T19:27:02.282428+00:00
 No material change since the 1 Jan 03:30 UTC refresh: **strong_buy** screen, **stable** trend and **neutral** timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** and vendor TTM **£19.5M** unchanged.  
 The 19:26 UTC news batch has **no articles** since then—no new RNS or headlines.  
+Sep-26 vendor quarterly income (large unusual items) and quarterly cash flow are unchanged in sources.
+
+### 2027-01-02T03:49:20.093700+00:00
+No material change since the 1 Jan 19:27 UTC refresh: **strong_buy** screen, **stable** trend and **neutral** timing; filing and screen TTM FCF remain **£35M** with company-adj **$22.3M** and vendor TTM **£19.5M** unchanged.  
+The 2 Jan 03:48 UTC news batch has **no articles** since then—no new RNS or headlines.  
 Sep-26 vendor quarterly income (large unusual items) and quarterly cash flow are unchanged in sources.
