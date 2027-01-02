@@ -918,7 +918,7 @@ def fetch_latest_failed_ci_context(branch: str) -> tuple[str, str, int]:
             "--limit",
             "1",
             "--json",
-            "databaseId,conclusion,runAttempt",
+            "databaseId,conclusion,attempt",
         ],
         check=False,
         capture_output=True,
@@ -934,9 +934,9 @@ def fetch_latest_failed_ci_context(branch: str) -> tuple[str, str, int]:
         return "", "", 1
     row = rows[0] if isinstance(rows[0], dict) else {}
     if str(row.get("conclusion") or "") != "failure":
-        return "", "", int(row.get("runAttempt") or 1)
+        return "", "", int(row.get("attempt") or row.get("runAttempt") or 1)
     run_id = str(row.get("databaseId") or "")
-    attempt = int(row.get("runAttempt") or 1)
+    attempt = int(row.get("attempt") or row.get("runAttempt") or 1)
     log_text = ""
     if run_id:
         logged = subprocess.run(

@@ -294,7 +294,7 @@ def _latest_failed_ci_run_id(branch: str) -> tuple[str | None, int]:
             "--limit",
             "1",
             "--json",
-            "databaseId,conclusion,runAttempt",
+            "databaseId,conclusion,attempt",
         ],
         check=False,
         capture_output=True,
@@ -310,8 +310,10 @@ def _latest_failed_ci_run_id(branch: str) -> tuple[str | None, int]:
         return None, 1
     row = rows[0]
     if str(row.get("conclusion") or "") != "failure":
-        return str(row.get("databaseId") or "") or None, int(row.get("runAttempt") or 1)
-    return str(row.get("databaseId") or "") or None, int(row.get("runAttempt") or 1)
+        attempt = int(row.get("attempt") or row.get("runAttempt") or 1)
+        return str(row.get("databaseId") or "") or None, attempt
+    attempt = int(row.get("attempt") or row.get("runAttempt") or 1)
+    return str(row.get("databaseId") or "") or None, attempt
 
 
 def _rerun_failed_ci_run(run_id: str) -> tuple[bool, str]:
