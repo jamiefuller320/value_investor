@@ -3057,6 +3057,117 @@ def test_gap_fill_prepare_library_earnings_growth_backfill_hook(
     assert committed_sources.is_dir()
 
 
+def _library_earnings_gap_screen_only(
+    library_root: Path,
+    *,
+    market: str,
+    ticker: str,
+) -> Path:
+    """Screen shard with no committed research bindings (cold P1 earnings_growth gap)."""
+    import csv
+
+    screen = library_root / "markets" / market / "screen"
+    screen.mkdir(parents=True)
+    with (screen / "latest_signals.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["ticker", "signal", "earnings_growth"])
+        writer.writeheader()
+        writer.writerow({"ticker": ticker, "signal": "hold", "earnings_growth": ""})
+    isolated = library_root / "gap_pack" / market / ticker / "sources"
+    isolated.mkdir(parents=True)
+    return isolated
+
+
+@patch(
+    "value_investor.research.library_earnings_growth_backfill._fetch_yahoo_earnings_growth",
+    return_value=None,
+)
+def test_refresh_library_earnings_growth_cold_shard_from_isolated_financials_eng_20270102_01(
+    _mock_yahoo: object,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """eng-20270102-01 / 7afaab6495bfe4ab: DAX gap-fill syncs annual EPS without filings_index."""
+    import csv
+
+    from value_investor.research.overlay_refresh import _refresh_library_earnings_growth_on_gap_fill
+
+    monkeypatch.setattr(
+        "value_investor.research.overlay_refresh._DEFAULT_LIBRARY_ROOT",
+        tmp_path,
+    )
+    ticker = "VOW3.DE"
+    market = "dax"
+    isolated = _library_earnings_gap_screen_only(tmp_path, market=market, ticker=ticker)
+    write_json(
+        isolated / "financials_annual.json",
+        {
+            "ticker": ticker,
+            "income_statement": {
+                "2024": {"Diluted EPS": 10.0},
+                "2025": {"Diluted EPS": 11.0},
+            },
+        },
+        compact=True,
+    )
+    refresh = _refresh_library_earnings_growth_on_gap_fill(
+        ticker=ticker,
+        market=market,
+        sources_dir=isolated,
+    )
+    assert refresh.get("skipped") is False
+    assert refresh.get("synced_financials") is True
+    assert int(refresh.get("signals_updated") or 0) == 1
+    assert int(refresh.get("from_annual_eps") or 0) == 1
+    rows = list(
+        csv.DictReader(
+            (tmp_path / "markets" / market / "screen" / "latest_signals.csv").open(encoding="utf-8")
+        )
+    )
+    assert float(rows[0]["earnings_growth"]) == pytest.approx(0.1)
+
+
+@patch(
+    "value_investor.research.library_earnings_growth_backfill._fetch_yahoo_earnings_growth",
+    return_value=None,
+)
+def test_refresh_library_earnings_growth_euro_stoxx_cold_shard_eng_20270102_01(
+    _mock_yahoo: object,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """eng-20270102-01: euro_stoxx50 names backfill when only latest_signals binds the shard."""
+    import csv
+
+    from value_investor.research.overlay_refresh import _refresh_library_earnings_growth_on_gap_fill
+
+    monkeypatch.setattr(
+        "value_investor.research.overlay_refresh._DEFAULT_LIBRARY_ROOT",
+        tmp_path,
+    )
+    ticker = "SAN.PA"
+    market = "euro_stoxx50"
+    isolated = _library_earnings_gap_screen_only(tmp_path, market=market, ticker=ticker)
+    metrics_dir = tmp_path / "markets" / market / "metrics"
+    metrics_dir.mkdir(parents=True)
+    (metrics_dir / "latest.json").write_text(
+        json.dumps([{"ticker": ticker, "earnings_growth": -0.02, "trailing_pe": 9.5}]),
+        encoding="utf-8",
+    )
+    refresh = _refresh_library_earnings_growth_on_gap_fill(
+        ticker=ticker,
+        market=market,
+        sources_dir=isolated,
+    )
+    assert refresh.get("skipped") is False
+    assert int(refresh.get("from_metrics") or 0) == 1
+    rows = list(
+        csv.DictReader(
+            (tmp_path / "markets" / market / "screen" / "latest_signals.csv").open(encoding="utf-8")
+        )
+    )
+    assert float(rows[0]["earnings_growth"]) == pytest.approx(-0.02)
+
+
 def _gap_fill_key_bodies_ready_index(tmp_path: Path) -> Path:
     filings = tmp_path / "filings"
     filings.mkdir(parents=True)

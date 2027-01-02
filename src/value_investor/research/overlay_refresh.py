@@ -3094,6 +3094,66 @@ def _gap_fill_library_market_id(market: str | None, ticker: str) -> str | None:
     return str(home).strip() if home else None
 
 
+def _gap_fill_library_screen_shard_has_ticker(
+    *,
+    ticker: str,
+    market_id: str,
+    library_root: Path | None = None,
+) -> bool:
+    """Whether ``latest_signals.csv`` already lists the ticker on a library market shard."""
+    import csv
+
+    token = str(ticker or "").strip().upper()
+    market = str(market_id or "").strip()
+    if not token or not market:
+        return False
+    signals_path = (
+        Path(library_root or _DEFAULT_LIBRARY_ROOT) / "markets" / market / "screen" / "latest_signals.csv"
+    )
+    if not signals_path.is_file():
+        return False
+    try:
+        with signals_path.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                if str(row.get("ticker") or "").strip().upper() == token:
+                    return True
+    except OSError:
+        return False
+    return False
+
+
+def _gap_fill_library_earnings_growth_eligible(
+    sources_dir: Path,
+    *,
+    ticker: str,
+    market: str | None,
+) -> bool:
+    """Library gap-fill may stamp ``earnings_growth`` without a warm committed filings index.
+
+    Finding family ``7afaab6495bfe4ab``: DAX/ATX/Euro names often stay cold-only while
+    ``latest_signals.csv`` already lists the ticker — the prior gate required a local
+    ``filings_index.json`` on the shard and skipped backfill entirely.
+    """
+    if _gap_fill_library_sources_dir(sources_dir, ticker=ticker, market=market) is not None:
+        return True
+    market_id = _gap_fill_library_market_id(market, ticker)
+    if not market_id:
+        return False
+    resolved = Path(sources_dir).resolve()
+    library_root = _DEFAULT_LIBRARY_ROOT.resolve()
+    try:
+        resolved.relative_to(library_root)
+        return True
+    except ValueError:
+        pass
+    if _gap_fill_library_screen_shard_has_ticker(ticker=ticker, market_id=market_id):
+        return True
+    mid = str(market or "").strip()
+    if mid and (Path(sources_dir) / "financials_annual.json").is_file():
+        return True
+    return False
+
+
 def _sync_gap_fill_financials_to_library(
     sources_dir: Path,
     *,
@@ -3104,7 +3164,9 @@ def _sync_gap_fill_financials_to_library(
     market_id = _gap_fill_library_market_id(market, ticker)
     if not market_id:
         return False
-    if _gap_fill_library_sources_dir(sources_dir, ticker=ticker, market=market) is None:
+    if not _gap_fill_library_earnings_growth_eligible(
+        sources_dir, ticker=ticker, market=market
+    ):
         return False
     return _gap_fill_may_sync_financials_annual(
         sources_dir,
@@ -3175,7 +3237,9 @@ def _refresh_library_earnings_growth_on_gap_fill(
     market_id = _gap_fill_library_market_id(market, ticker)
     if not market_id:
         return {"skipped": True, "note": "not_library_market", "ticker": ticker}
-    if _gap_fill_library_sources_dir(sources_dir, ticker=ticker, market=market) is None:
+    if not _gap_fill_library_earnings_growth_eligible(
+        sources_dir, ticker=ticker, market=market
+    ):
         return {"skipped": True, "note": "not_library_gap_fill", "ticker": ticker}
 
     token = str(ticker or "").strip().upper()
