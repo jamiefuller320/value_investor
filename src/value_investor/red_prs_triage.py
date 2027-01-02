@@ -886,7 +886,11 @@ def run_red_prs_triage(
     apply: bool = False,
     include_drafts: bool = True,
 ) -> RedPrsTriageReport:
-    from value_investor.ops_monitor import _github_token, default_github_repo, list_open_pull_requests
+    from value_investor.ops_monitor import (
+        _github_token,
+        default_github_repo,
+        list_open_pull_requests,
+    )
 
     run_at = _utcnow().isoformat().replace("+00:00", "Z")
     repo = repo or default_github_repo()
