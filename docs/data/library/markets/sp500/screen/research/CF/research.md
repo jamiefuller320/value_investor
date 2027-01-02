@@ -1,6 +1,6 @@
 # CF Industries Holdings, Inc. (CF) — Research memo
 
-_Version 45 · Updated 2027-01-01T22:20:22.583411+00:00 · Mode: structured_verdict_update_
+_Version 46 · Updated 2027-01-02T00:32:23.476187+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -233,4 +233,9 @@ No material change.
 ### 2027-01-01T22:20:22.583411+00:00
 On-disk SEC filings are unchanged since the 18:34 UTC refresh; the Q3 2026 10-Q, Faustina acquisition and 7 Dec chief accounting officer 8-K remain the latest anchors.  
 The 22:20 UTC news batch returned no articles since the prior refresh.  
+No material change.
+
+### 2027-01-02T00:32:23.476187+00:00
+On-disk SEC filings are unchanged since the 1 Jan refresh; the Q3 2026 10-Q, Faustina acquisition and 7 Dec chief accounting officer 8-K remain the latest anchors.  
+The 2 Jan 00:32 UTC news batch returned no articles since the prior refresh.  
 No material change.

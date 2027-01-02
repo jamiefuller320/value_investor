@@ -1,6 +1,6 @@
 # NVR, Inc. (NVR) — Research memo
 
-_Version 44 · Updated 2027-01-01T22:56:33.974494+00:00 · Mode: structured_verdict_update_
+_Version 45 · Updated 2027-01-02T01:04:17.801691+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -220,4 +220,9 @@ On-file Q3 orders (~−7%), ~18.3% gross margin and nine-month net income (~−3
 ### 2027-01-01T22:56:33.974494+00:00
 No material change: the news batch since the 19:03 UTC verdict is empty and the 1 Jan EDGAR re-fetch (22:56 UTC) adds nothing after the 4 Nov Q3 10-Q.  
 On-file Q3 homebuilding weakness, softer margins and nine-month earnings still dominate versus ~$1.1bn cash, $900m senior notes and ongoing buybacks.  
+Quantitative screen **buy** signal unchanged.
+
+### 2027-01-02T01:04:17.801691+00:00
+No material change: the news batch since the 1 Jan verdict is empty and the 2 Jan EDGAR re-fetch adds nothing after the 4 Nov Q3 10-Q.  
+On-file Q3 orders (~−7%), ~18.3% gross margin and nine-month net income (~−30%) still dominate versus ~$1.1bn cash, $900m senior notes and buybacks.  
 Quantitative screen **buy** signal unchanged.

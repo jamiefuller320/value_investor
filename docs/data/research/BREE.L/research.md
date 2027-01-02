@@ -1,6 +1,6 @@
 # Breedon Group plc (BREE.L) — Research memo
 
-_Version 73 · Updated 2027-01-01T22:16:46.191816+00:00 · Mode: structured_verdict_update_
+_Version 74 · Updated 2027-01-02T00:29:39.791348+00:00 · Mode: structured_verdict_update_
 
 _Phase B structured verdict (essay sections omitted on scheduled path)._
 
@@ -10,7 +10,7 @@ Verdict: accumulate
 Risk: medium
 Confidence: 0.71
 Call63: outperform
-Rationale: On-file H1 2026 and the 19 Nov trading update still support the buy screen on cash and asset backing; low-end FY26 EBITDA guidance and H2 energy-cost pressure remain the main offsets.
+Rationale: On-file H1 2026 and the 19 Nov update still support the buy screen on cash and asset backing; low-end FY26 EBITDA and H2 energy-cost pressure remain the main offsets, with no new disclosure.
 RiskTags: cyclical, regulatory, leverage, competitive, key_person, governance, other
 
 ## Weekly updates
@@ -365,4 +365,9 @@ The 19 Nov trading update and H1 2026 interim results remain the latest financia
 ### 2027-01-01T22:16:46.191816+00:00
 The 22:16 news batch since the 18:30 refresh is one third-party Yahoo piece on UK CBAM and industrial materials; it adds no financial disclosure beyond the 19 Nov trading update CBAM note.  
 Filings re-fetched at 22:16 show no indexed RNS since the 11 Dec GLG Partners holding notice.  
+The 19 Nov trading update and H1 2026 interim results remain the latest financial disclosure; no material change.
+
+### 2027-01-02T00:29:39.791348+00:00
+The 00:29 news batch since the 1 Jan refresh has no new articles.  
+Filings re-fetched at 00:29 show no indexed RNS since the 11 Dec GLG Partners holding notice.  
 The 19 Nov trading update and H1 2026 interim results remain the latest financial disclosure; no material change.
