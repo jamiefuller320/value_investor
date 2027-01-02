@@ -1,23 +1,80 @@
 {
   "schema_version": 1,
   "mode": "observe_only",
-  "generated_at": "2027-01-01T21:56:27.493731Z",
-  "local_date": "2027-01-01",
+  "generated_at": "2027-01-02T02:48:53.963194Z",
+  "local_date": "2027-01-02",
   "timezone": "Europe/London",
   "window_start_utc": "2027-01-01T18:00:00Z",
-  "headline": "6 failed GHA run(s); 19 open ops_warning warn/fail; 11 eng task(s) open/parked/pr_open",
+  "headline": "7 failed GHA run(s); 19 open ops_warning warn/fail; 8 eng task(s) open/parked/pr_open",
   "sections": {
     "actions_overnight": {
-      "runs_in_window": 194,
-      "scheduled_runs": 20,
-      "failure_runs": 6,
+      "runs_in_window": 200,
+      "scheduled_runs": 22,
+      "failure_runs": 7,
       "failures_by_lane": {
-        "meta": 6
+        "meta": 6,
+        "strategy": 1
       },
       "failures_by_suggested_tier": {
-        "T3": 6
+        "T3": 7
       },
       "failures": [
+        {
+          "run_id": 53226782078,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53226782078",
+          "workflow_file": "engineering-auto-merge.yml",
+          "workflow_name": "Engineering Auto Merge",
+          "event": "workflow_run",
+          "conclusion": "failure",
+          "created_at": "2027-01-02T01:02:53Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "daily_hub",
+          "suggested_reason": "Hard failure (failure) on `engineering-auto-merge.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 53223491309,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53223491309",
+          "workflow_file": "ci.yml",
+          "workflow_name": "CI",
+          "event": "push",
+          "conclusion": "cancelled",
+          "created_at": "2027-01-02T00:32:53Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 53212496443,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53212496443",
+          "workflow_file": "ci.yml",
+          "workflow_name": "CI",
+          "event": "push",
+          "conclusion": "cancelled",
+          "created_at": "2027-01-01T22:55:02Z",
+          "lane": "meta",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
+        {
+          "run_id": 53203724797,
+          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53203724797",
+          "workflow_file": "strategy-book-demo-near-close.yml",
+          "workflow_name": "Strategy book demo near-close",
+          "event": "schedule",
+          "conclusion": "cancelled",
+          "created_at": "2027-01-01T21:40:07Z",
+          "lane": "strategy",
+          "suggested_tier": "T3",
+          "suggested_action": "ignore",
+          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
+          "log_excerpt": ""
+        },
         {
           "run_id": 53199032027,
           "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53199032027",
@@ -54,48 +111,6 @@
           "event": "push",
           "conclusion": "cancelled",
           "created_at": "2027-01-01T20:42:21Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 53196789410,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53196789410",
-          "workflow_file": "ci.yml",
-          "workflow_name": "CI",
-          "event": "push",
-          "conclusion": "cancelled",
-          "created_at": "2027-01-01T20:42:05Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 53185752732,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53185752732",
-          "workflow_file": "engineering-queue.yml",
-          "workflow_name": "FTSE Engineering Queue",
-          "event": "workflow_dispatch",
-          "conclusion": "cancelled",
-          "created_at": "2027-01-01T19:10:23Z",
-          "lane": "meta",
-          "suggested_tier": "T3",
-          "suggested_action": "ignore",
-          "suggested_reason": "Run cancelled (superseded or manual); overnight pass skips log fetch.",
-          "log_excerpt": ""
-        },
-        {
-          "run_id": 53177801920,
-          "run_url": "https://github.com/jamiefuller320/value_investor/actions/runs/53177801920",
-          "workflow_file": "data-self-heal.yml",
-          "workflow_name": "Data self-heal",
-          "event": "workflow_run",
-          "conclusion": "cancelled",
-          "created_at": "2027-01-01T18:05:38Z",
           "lane": "meta",
           "suggested_tier": "T3",
           "suggested_action": "ignore",
@@ -193,14 +208,14 @@
         },
         {
           "severity": "warn",
-          "title": "Overnight auto-review",
-          "category": "ops",
+          "title": "Orphaned pr_open engineering tasks",
+          "category": "engineering",
           "lane": "ops_warning"
         }
       ]
     },
     "engineering_queue": {
-      "open_count": 11,
+      "open_count": 8,
       "head": [
         {
           "id": "eng-20261229-08",
@@ -228,14 +243,14 @@
           "title": "Data self-heal 96e1b5db1b7a39c0: ingest-loop.yml"
         },
         {
-          "id": "eng-20270101-10",
-          "status": "open",
-          "title": "Root cause 7afaab6495bfe4ab: Library sector earnings_growth gaps (P1)"
+          "id": "eng-20270102-02",
+          "status": "pr_open",
+          "title": "Root cause 2cf58483b046652e: Memo cited sources not reproducible from git"
         }
       ]
     },
     "hub_escalations": {
-      "local_date": "2027-01-01",
+      "local_date": "2027-01-02",
       "failure_kinds": [
         "finding_family:86d6f952f350e2c5",
         "finding_family:33bbf47ce71b0368",
@@ -248,6 +263,7 @@
     }
   },
   "owner_decisions_pending": [
+    "Hard failure (failure) on `engineering-auto-merge.yml` but job log empty or unavailable — inspect in Daily hub; not a flake.",
     "Run cancelled (superseded or manual); overnight pass skips log fetch.",
     "Run cancelled (superseded or manual); overnight pass skips log fetch.",
     "Run cancelled (superseded or manual); overnight pass skips log fetch.",
