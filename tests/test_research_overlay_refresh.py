@@ -2634,7 +2634,9 @@ def test_gap_fill_hydrate_materializes_warm_lib_bodies_omitted_from_gap_index(
     assert out["index_rows_merged"] == 1
     assert out["with_body_after"] == 1
     gap_index = read_json(gap_filings / "filings_index.json")
-    assert any(row.get("id") == row_id and row.get("has_body") for row in gap_index.get("filings") or [])
+    assert any(
+        row.get("id") == row_id and row.get("has_body") for row in gap_index.get("filings") or []
+    )
 
 
 def test_gap_fill_hydrate_merges_nws_ax_lib_index_when_gap_index_empty(
@@ -2669,7 +2671,9 @@ def test_gap_fill_hydrate_merges_nws_ax_lib_index_when_gap_index_empty(
     write_json(
         lib_filings / "filings_index.json",
         {
-            "filings": [{"id": row_id, "has_body": True, "headline": "Annual report", "period": "annual"}],
+            "filings": [
+                {"id": row_id, "has_body": True, "headline": "Annual report", "period": "annual"}
+            ],
             "summary": {
                 "total": 1,
                 "with_body": 1,
