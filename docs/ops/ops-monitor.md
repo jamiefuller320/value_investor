@@ -1500,8 +1500,8 @@ When the daily **gate skips** the full monitor (already finalized today), the
 and commits `red_prs_triage_snapshot` into `docs/data/ops_status.json`.
 
 Primary **event-driven** triage is **`.github/workflows/red-pr-triage.yml`** (CI
-failure on `cursor/*`, plus `repository_dispatch` from ci-pr-autofix). Cron slots
-here and on project-traffic remain the **backstop**.
+failure on `cursor/*`; waits for ci-pr-autofix). Cron slots here and on
+project-traffic remain the **backstop**.
 
 Triage **re-fetches open PRs at triage time** (it does not reuse the ops-monitor
 start-of-run PR list). The project-traffic workflow also runs triage with apply

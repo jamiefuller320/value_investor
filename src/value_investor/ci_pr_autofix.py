@@ -935,14 +935,6 @@ def record_ci_autofix_pr_fix_occasion(
     )
 
 
-def should_dispatch_red_pr_triage_after_no_autofix(
-    *,
-    plan: dict[str, Any],
-) -> bool:
-    """Event-driven triage owns follow-up when ci-pr-autofix did not dispatch heal."""
-    return not bool(plan.get("dispatch_engineering_agent"))
-
-
 def should_dispatch_project_traffic_after_no_autofix(
     *,
     diagnosis: PrCiDiagnosis,

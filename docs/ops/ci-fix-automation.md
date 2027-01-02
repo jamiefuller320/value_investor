@@ -278,8 +278,8 @@ WORKFLOW_DISPATCH_PAT=… CRONJOB_API_KEY=… ./scripts/import_cron_jobs.py --jo
 
 | Trigger | When | Apply? |
 |---------|------|--------|
-| **`red-pr-triage.yml`** | `workflow_run` after **CI** fails on a same-repo `cursor/*` PR; waits for settle + **ci-pr-autofix** then triages that branch only | yes |
-| **`red-pr-triage.yml`** | `repository_dispatch` `red-pr-triage` from **ci-pr-autofix** when heal was **not** dispatched (single heal owner) | yes |
+| **`red-pr-triage.yml`** | `workflow_run` after **CI** fails on a same-repo `cursor/*` PR; waits for settle + **ci-pr-autofix** then triages that branch only (single event-driven owner) | yes |
+| **`red-pr-triage.yml`** | `repository_dispatch` `red-pr-triage` for **manual / ad-hoc** runs only (not chained from ci-pr-autofix) | optional |
 | **`ci-pr-autofix.yml`** | `plan_pr_ci_test_heal_dispatch` reads **`engineering_tasks.json` from `origin/main`** (not the PR branch) for eligibility | heal when eligible |
 | **ops-monitor** | Full daily run embeds triage after project-traffic | yes |
 | **ops-monitor** | **`red_prs_triage_catchup` job** when the daily gate skips the full monitor (13:15 catch-up still triages) | yes |

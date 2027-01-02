@@ -34,41 +34,6 @@ def main_engineering_tasks_snapshot_path(dest: Path | None = None) -> Path:
     return out
 
 
-def heal_already_recorded_for_head(
-    *,
-    branch: str,
-    head_sha: str,
-    tasks_path: Path = COMMITTED_TASKS_PATH,
-) -> bool:
-    """True when main task JSON already marks pr_ci_test_heal for this head."""
-    from value_investor.pr_ci_test_heal import ENG_BRANCH_RE, resolve_pr_open_task_id
-
-    head_sha = str(head_sha or "").strip()
-    branch = str(branch or "").strip()
-    if not head_sha or not ENG_BRANCH_RE.match(branch):
-        return False
-    task_id = resolve_pr_open_task_id(branch=branch, tasks_path=tasks_path)
-    if not task_id:
-        return False
-    try:
-        from value_investor.engineering_tasks import load_engineering_tasks
-
-        data = load_engineering_tasks(tasks_path)
-        row = next(
-            (r for r in data.get("tasks") or [] if str(r.get("id") or "") == task_id),
-            None,
-        )
-    except (OSError, ValueError, TypeError):
-        return False
-    if not isinstance(row, dict):
-        return False
-    evidence = row.get("evidence") if isinstance(row.get("evidence"), dict) else {}
-    block = (
-        evidence.get("pr_ci_test_heal") if isinstance(evidence.get("pr_ci_test_heal"), dict) else {}
-    )
-    return bool(block.get("dispatched")) and str(block.get("head_sha") or "").strip() == head_sha
-
-
 def wait_for_ci_pr_autofix_after_ci(
     *,
     branch: str,
@@ -230,7 +195,6 @@ __all__ = [
     "DEFAULT_SETTLE_SECONDS",
     "DEFAULT_WAIT_AUTOFIX_SECONDS",
     "dispatch_red_pr_triage_repository_event",
-    "heal_already_recorded_for_head",
     "main_engineering_tasks_snapshot_path",
     "run_event_driven_red_prs_triage",
     "wait_for_ci_pr_autofix_after_ci",

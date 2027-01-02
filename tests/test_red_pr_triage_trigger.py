@@ -4,56 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from value_investor.ci_pr_autofix import (
-    PrCiDiagnosis,
-    plan_pr_ci_test_heal_dispatch,
-    should_dispatch_red_pr_triage_after_no_autofix,
-)
+from value_investor.ci_pr_autofix import PrCiDiagnosis, plan_pr_ci_test_heal_dispatch
 from value_investor.engineering_queue import IN_FLIGHT_STATUS
-from value_investor.red_pr_triage_trigger import heal_already_recorded_for_head
 from value_investor.red_prs_triage import run_red_prs_triage
 from value_investor.storage import write_json
-
-
-def test_should_dispatch_red_pr_triage_only_when_heal_not_dispatched():
-    assert should_dispatch_red_pr_triage_after_no_autofix(
-        plan={"dispatch_engineering_agent": False}
-    )
-    assert not should_dispatch_red_pr_triage_after_no_autofix(
-        plan={"dispatch_engineering_agent": True}
-    )
-
-
-def test_heal_already_recorded_for_head(tmp_path: Path):
-    tasks_path = tmp_path / "engineering_tasks.json"
-    write_json(
-        tasks_path,
-        {
-            "tasks": [
-                {
-                    "id": "eng-20270102-04",
-                    "status": IN_FLIGHT_STATUS,
-                    "branch_name": "cursor/eng-20270102-04-1de3",
-                    "evidence": {
-                        "pr_ci_test_heal": {
-                            "dispatched": True,
-                            "head_sha": "abc123",
-                        }
-                    },
-                }
-            ]
-        },
-    )
-    assert heal_already_recorded_for_head(
-        branch="cursor/eng-20270102-04-1de3",
-        head_sha="abc123",
-        tasks_path=tasks_path,
-    )
-    assert not heal_already_recorded_for_head(
-        branch="cursor/eng-20270102-04-1de3",
-        head_sha="other",
-        tasks_path=tasks_path,
-    )
 
 
 def test_plan_pr_ci_test_heal_uses_main_task_status(tmp_path: Path, monkeypatch):
