@@ -2381,15 +2381,15 @@ def install_gap_fill_asx_filing_bodies_refresh_hook() -> None:
     then residual body download (``exchange_filings_full``). Finding family
     ``7ab91c91d4840e7a`` (data_self_heal ingest lane): same hook chain as UK/euro so
     ingest-improvement dry runs thicken bodies without rememo spray.
+    Finding family ``afa8f40f7e8d96df`` (Automation scheduling needs attention): P1
+    ``IMD.AX`` filing bodies when factory ingest loops lag. Re-wraps ``prepare`` when
+    test isolation reloads ``gap_fill_sources`` but leaves ``_installed`` set (eng-20270101-07).
     """
-    if getattr(install_gap_fill_asx_filing_bodies_refresh_hook, "_installed", False):
-        return
-    install_gap_fill_asx_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
-
     from value_investor.research import gap_fill_sources
 
     original_prepare = gap_fill_sources.prepare_gap_fill_source_pack
     if getattr(original_prepare, "_gap_fill_asx_filing_bodies_hook", False):
+        install_gap_fill_asx_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
         return
 
     def _prepare_with_asx_filing_bodies(**kwargs: Any) -> dict[str, Any]:
@@ -2475,6 +2475,7 @@ def install_gap_fill_asx_filing_bodies_refresh_hook() -> None:
 
     _prepare_with_asx_filing_bodies._gap_fill_asx_filing_bodies_hook = True  # type: ignore[attr-defined]
     gap_fill_sources.prepare_gap_fill_source_pack = _prepare_with_asx_filing_bodies
+    install_gap_fill_asx_filing_bodies_refresh_hook._installed = True  # type: ignore[attr-defined]
 
 
 def _refetch_us_exchange_filing_bodies(
@@ -2642,14 +2643,30 @@ def _refetch_exchange_filings_full_bodies(
     max_bodies: int,
     note: str,
 ) -> dict[str, Any]:
-    """Re-ingest exchange filings then deepen bodies (exchange_filings_full ladder)."""
+    """Re-ingest exchange filings then deepen bodies (exchange_filings_full ladder).
+
+    Finding family ``afa8f40f7e8d96df`` (Automation scheduling needs attention): Asia gap-closure
+    must re-run ``ensure_hkex_direct_filings_ingested`` on the exchange ladder, not only on the
+    thin ``prepare`` pass, so ``1093.HK`` / ``1109.HK`` pins deepen when ingest loops were behind.
+    """
     from value_investor.research.filings import (
+        ensure_hkex_direct_filings_ingested,
         ingest_filings,
         prune_orphaned_filing_bodies,
         reconcile_filings_index_body_flags,
         refetch_missing_filing_bodies,
         refetch_residual_filing_bodies,
     )
+
+    hkex_ensure: dict[str, Any] = {}
+    if _gap_fill_market_bucket(market, ticker) == "asia":
+        hkex_ensure = ensure_hkex_direct_filings_ingested(
+            sources_dir,
+            ticker=ticker,
+            company_name=company_name,
+            market=market,
+            deepen_history=True,
+        )
 
     ingest_filings(
         ticker=ticker,
@@ -2671,10 +2688,16 @@ def _refetch_exchange_filings_full_bodies(
     )
     missing = refetch_missing_filing_bodies(filings_dir, max_bodies=max_bodies)
     prune_orphaned_filing_bodies(filings_dir)
-    before = int(missing.get("with_body_before") or residual.get("with_body_before") or 0)
+    before = int(
+        hkex_ensure.get("with_body_before")
+        or missing.get("with_body_before")
+        or residual.get("with_body_before")
+        or 0
+    )
     after = int(missing.get("with_body_after") or residual.get("with_body_after") or before)
-    fetched = int(residual.get("fetched") or 0) + int(missing.get("fetched") or 0)
-    return {
+    hkex_fetched = int(hkex_ensure.get("fetched") or 0)
+    fetched = hkex_fetched + int(residual.get("fetched") or 0) + int(missing.get("fetched") or 0)
+    result: dict[str, Any] = {
         "attempted": int(residual.get("attempted") or 0) + int(missing.get("attempted") or 0),
         "fetched": fetched,
         "with_body_before": before,
@@ -2684,6 +2707,9 @@ def _refetch_exchange_filings_full_bodies(
         "ticker": ticker,
         "note": note,
     }
+    if hkex_ensure:
+        result["hkex_ensure"] = hkex_ensure
+    return result
 
 
 def _refetch_tsx_exchange_filing_bodies(
@@ -2733,7 +2759,7 @@ def install_gap_fill_tsx_asia_filing_bodies_refresh_hook() -> None:
     gap-closure batching needs a second pass that re-ingests exchange filings then
     residual body download (``exchange_filings_full``). Finding family
     ``afa8f40f7e8d96df`` (Automation scheduling needs attention): P1 ``filing_bodies``
-    gaps on ``MRU.TO`` and ``1109.HK`` skipped the regional hook chain while factory
+    gaps on ``MRU.TO``, ``1109.HK``, and ``1093.HK`` skipped the regional hook chain while factory
     ingest loops were behind; Sunday ingest-improvement dry runs can deepen bodies without
     rememo spray. Re-wraps ``prepare`` when autouse test isolation reloads the module but
     leaves ``_installed`` set (eng-20261229-06).
