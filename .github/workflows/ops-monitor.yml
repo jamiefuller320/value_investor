@@ -113,6 +113,45 @@ jobs:
             core.info(`Skipping — ops monitor already finalized today (run ${prior[0].id})`);
             core.setOutput('should_run', 'false');
 
+  red_prs_triage_catchup:
+    needs: check
+    if: needs.check.outputs.should_run == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Configure git author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Red PRs triage catch-up (ops-monitor gate skipped full run)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_DISPATCH_PAT: ${{ secrets.WORKFLOW_DISPATCH_PAT }}
+        run: ftse-ops-monitor red-prs-triage-catchup --json
+
+      - name: Commit triage catch-up artifacts
+        env:
+          GHA_COMMIT_OWNED: >-
+            docs/data/engineering_tasks.json
+            docs/data/red_prs_triage.json
+            docs/data/pr_fix_occasions.json
+            docs/data/ops_status.json
+          COMMIT_MESSAGE: "chore: ops-monitor red PR triage catch-up [skip ci]"
+          GHA_COMMIT_LABEL: Ops monitor triage catch-up
+        run: bash scripts/gha_commit_artifacts.sh
+
   monitor:
     needs: check
     if: needs.check.outputs.should_run == 'true'

@@ -371,6 +371,7 @@ jobs:
           if [ ! -f /tmp/autofix_result.json ]; then
             exit 0
           fi
+          git fetch origin main
           pr_number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
           export PR_NUMBER="$pr_number"
           python3 - <<'PY'
@@ -384,6 +385,7 @@ jobs:
               plan_pr_ci_test_heal_dispatch,
               record_ci_autofix_pr_fix_occasion,
               should_dispatch_project_traffic_after_no_autofix,
+              should_dispatch_red_pr_triage_after_no_autofix,
           )
 
           branch = os.environ["BRANCH"]
@@ -419,11 +421,20 @@ jobs:
               head_sha=head_sha,
               apply=True,
           )
-          plan = plan_pr_ci_test_heal_dispatch(branch=branch, diagnosis=diag, head_sha=head_sha)
+          from value_investor.red_pr_triage_trigger import main_engineering_tasks_snapshot_path
+
+          main_tasks = main_engineering_tasks_snapshot_path()
+          plan = plan_pr_ci_test_heal_dispatch(
+              branch=branch,
+              diagnosis=diag,
+              head_sha=head_sha,
+              tasks_path=main_tasks,
+          )
           Path("/tmp/pr_ci_test_heal_plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
           out = Path(os.environ["GITHUB_OUTPUT"])
           out.write_text(
               f"dispatch_traffic={'true' if should_dispatch_project_traffic_after_no_autofix(diagnosis=diag, followup=followup) else 'false'}\n"
+              f"dispatch_red_pr_triage={'true' if should_dispatch_red_pr_triage_after_no_autofix(plan=plan) else 'false'}\n"
               f"dispatch_eng={'true' if plan.get('dispatch_engineering_agent') else 'false'}\n"
               f"heal_task_id={plan.get('task_id') or ''}\n",
               encoding="utf-8",
@@ -436,6 +447,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --method POST "repos/${GITHUB_REPOSITORY}/dispatches" -f event_type=project-traffic
+
+      - name: Dispatch red PR triage follow-up
+        if: steps.post_autofix.outputs.dispatch_red_pr_triage == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.branch.outputs.branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          export PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+          python3 - <<'PY'
+          import os
+
+          from value_investor.red_pr_triage_trigger import dispatch_red_pr_triage_repository_event
+
+          pr_raw = os.environ.get("PR_NUMBER") or ""
+          pr_number = int(pr_raw) if pr_raw.isdigit() else None
+          dispatch_red_pr_triage_repository_event(
+              branch=os.environ["BRANCH"],
+              head_sha=os.environ.get("HEAD_SHA") or "",
+              pr_number=pr_number,
+              autofix_dispatched_heal=False,
+          )
+          PY
 
       - name: Apply pr_ci_test_heal on main and dispatch agent
         if: steps.post_autofix.outputs.dispatch_eng == 'true'

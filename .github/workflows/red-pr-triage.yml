@@ -1,0 +1,131 @@
+name: Red PR Triage
+
+# Event-driven red-PR triage after cursor/* CI fails. Waits for ci-pr-autofix to
+# finish (heal owner) then applies triage for the failing branch only.
+# Cron backstop remains ops-monitor catch-up and project-traffic.
+# See docs/ops/ci-fix-automation.md#red-prs-triage.
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+  repository_dispatch:
+    types: [red-pr-triage]
+
+permissions:
+  contents: write
+  actions: write
+  pull-requests: write
+
+concurrency:
+  group: red-pr-triage-${{ github.event.workflow_run.head_branch || github.event.client_payload.branch || 'dispatch' }}
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    if: >-
+      (
+        github.event_name == 'workflow_run'
+        && github.event.workflow_run.conclusion == 'failure'
+        && github.event.workflow_run.event == 'pull_request'
+        && startsWith(github.event.workflow_run.head_branch, 'cursor/')
+        && github.event.workflow_run.head_repository.full_name == github.repository
+      )
+      || github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Configure git author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Skip latest commit is CI bot loop
+        id: loop_gate
+        env:
+          BRANCH: >-
+            ${{
+              github.event.workflow_run.head_branch
+              || github.event.client_payload.branch
+            }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags origin "$BRANCH"
+          subject="$(git log -1 --pretty=%s "origin/$BRANCH")"
+          if echo "$subject" | grep -q '^chore(ci):'; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run event-driven red PR triage
+        if: steps.loop_gate.outputs.skip != 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_DISPATCH_PAT: ${{ secrets.WORKFLOW_DISPATCH_PAT }}
+          EVENT_NAME: ${{ github.event_name }}
+          WF_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          WF_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WF_CREATED: ${{ github.event.workflow_run.created_at }}
+          WF_RUN_ID: ${{ github.event.workflow_run.id }}
+          PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+
+          from value_investor.red_pr_triage_trigger import run_event_driven_red_prs_triage
+
+          event = os.environ["EVENT_NAME"]
+          if event == "repository_dispatch":
+              payload = json.loads(os.environ.get("PAYLOAD") or "{}")
+              branch = str(payload.get("branch") or "")
+              head_sha = str(payload.get("head_sha") or "") or None
+              pr_raw = payload.get("pr_number")
+              pr_number = int(pr_raw) if pr_raw is not None and str(pr_raw).isdigit() else None
+              skip_autofix_wait = True
+              ci_created = None
+          else:
+              branch = os.environ["WF_BRANCH"]
+              head_sha = os.environ.get("WF_HEAD_SHA") or None
+              pr_number = None
+              skip_autofix_wait = False
+              ci_created = os.environ.get("WF_CREATED") or None
+
+          report = run_event_driven_red_prs_triage(
+              branch=branch,
+              head_sha=head_sha,
+              pr_number=pr_number,
+              apply=True,
+              ci_run_created_at=ci_created,
+              wait_for_autofix=not skip_autofix_wait,
+          )
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Commit triage artifacts
+        if: steps.loop_gate.outputs.skip != 'true'
+        env:
+          GHA_COMMIT_OWNED: >-
+            docs/data/engineering_tasks.json
+            docs/data/red_prs_triage.json
+            docs/data/pr_fix_occasions.json
+            docs/data/ops_status.json
+          COMMIT_MESSAGE: "chore: event-driven red PR triage [skip ci]"
+          GHA_COMMIT_LABEL: Red PR triage
+        run: bash scripts/gha_commit_artifacts.sh

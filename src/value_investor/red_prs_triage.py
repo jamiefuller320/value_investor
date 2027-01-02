@@ -879,6 +879,48 @@ def triage_red_pull_request(
     return row
 
 
+def patch_ops_status_red_prs_triage(
+    report: RedPrsTriageReport,
+    *,
+    status_path: Path | None = None,
+) -> None:
+    """Merge triage snapshot and finding into committed ops_status.json."""
+    from value_investor.ops_monitor import DEFAULT_STATUS_PATH
+    from value_investor.ops_status_store import write_ops_status_json
+    from value_investor.storage import read_json
+
+    path = Path(status_path or DEFAULT_STATUS_PATH)
+    try:
+        payload = read_json(path) if path.is_file() else {}
+    except (OSError, ValueError, TypeError):
+        payload = {}
+    if not isinstance(payload, dict):
+        payload = {}
+    snapshot = red_prs_triage_snapshot_for_ops(report)
+    payload["red_prs_triage_snapshot"] = snapshot
+    triage_finding = check_red_prs_triage_finding(report)
+    findings = list(payload.get("findings") or [])
+    findings = [
+        row
+        for row in findings
+        if not (isinstance(row, dict) and row.get("title") == RED_PRS_TRIAGE_TITLE)
+    ]
+    if triage_finding is not None:
+        findings.append(triage_finding.to_dict())
+    payload["findings"] = findings
+    auto_fixes = list(payload.get("auto_fixes") or [])
+    for action in report.actions:
+        auto_fixes.append(
+            {
+                "action": "red_prs_triage",
+                "pr_number": action.get("pr_number"),
+                "detail": action.get("detail"),
+            }
+        )
+    payload["auto_fixes"] = auto_fixes
+    write_ops_status_json(path, payload, compact=False)
+
+
 def run_red_prs_triage(
     *,
     open_prs: list[dict[str, Any]] | None = None,
@@ -887,6 +929,8 @@ def run_red_prs_triage(
     token: str | None = None,
     apply: bool = False,
     include_drafts: bool = True,
+    only_pr_numbers: frozenset[int] | None = None,
+    only_branches: frozenset[str] | None = None,
 ) -> RedPrsTriageReport:
     from value_investor.ops_monitor import (
         _github_token,
@@ -911,6 +955,16 @@ def run_red_prs_triage(
 
     for raw in open_prs:
         if not include_drafts and bool(raw.get("draft") or raw.get("isDraft")):
+            continue
+        number = raw.get("number")
+        branch_name = str(raw.get("headRefName") or raw.get("head", {}).get("ref") or "").strip()
+        if only_pr_numbers is not None:
+            try:
+                if int(number) not in only_pr_numbers:
+                    continue
+            except (TypeError, ValueError):
+                continue
+        if only_branches is not None and branch_name not in only_branches:
             continue
         try:
             row = triage_red_pull_request(
@@ -985,6 +1039,7 @@ __all__ = [
     "flake_rerun_may_run",
     "format_propose_comment",
     "load_red_prs_triage_store",
+    "patch_ops_status_red_prs_triage",
     "record_flake_rerun",
     "red_prs_triage_snapshot_for_ops",
     "run_red_prs_triage",
