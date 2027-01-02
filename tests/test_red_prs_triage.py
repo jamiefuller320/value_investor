@@ -334,7 +334,9 @@ def test_autofix_declined_becomes_heal_skipped_when_heal_ineligible(tmp_path: Pa
     )
     monkeypatch.setattr(
         "value_investor.red_prs_triage._list_pr_comments",
-        lambda *a, **k: [{"body": "## CI monitoring\nCI failed and **no automatic fix** was applied."}],
+        lambda *a, **k: [
+            {"body": "## CI monitoring\nCI failed and **no automatic fix** was applied."}
+        ],
     )
     monkeypatch.setattr(
         "value_investor.red_prs_triage.heal_dispatch_plan_readonly",
