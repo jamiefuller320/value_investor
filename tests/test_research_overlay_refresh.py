@@ -1883,6 +1883,49 @@ def test_refresh_dashboard_bundle_refreshes_slot_ranking_bench_without_documents
     mock_bench.assert_called_once()  # type: ignore[attr-defined]
 
 
+@patch("value_investor.research.overlay_refresh._maybe_refresh_strategy_book_instruments")
+def test_ingest_publish_hook_refreshes_when_overlay_skips_bundle(
+    mock_instruments: object,
+    tmp_path: Path,
+) -> None:
+    """eng-20270102-04 / f9f4e6d1d9416aa7: stale publish import still backfills bench store."""
+    import value_investor.research.ingest as ingest_mod
+    import value_investor.research.overlay_refresh as overlay_refresh_mod
+
+    importlib.reload(ingest_mod)
+    stale_publish = ingest_mod.reconcile_committed_research_publish
+    assert not getattr(stale_publish, "_strategy_book_instrument_refresh_hook", False)
+
+    data_dir = tmp_path / "docs" / "data"
+    data_dir.mkdir(parents=True)
+    (data_dir / "strategy_book_registration.json").write_text("{}", encoding="utf-8")
+    write_json(
+        data_dir / "latest.json",
+        {"reports": [{"ticker": "AAA.L", "signal": "buy", "research_verdict": "buy"}]},
+        compact=True,
+    )
+    cohesion = {
+        "committed_not_wired_in_universe": [],
+        "report_verdict_drift_in_universe": [],
+    }
+    with (
+        patch.object(ingest_mod, "research_overlay_cohesion_metrics", return_value=cohesion),
+        patch.object(ingest_mod, "reconcile_committed_research_index", return_value={}),
+        patch.object(ingest_mod, "reconcile_committed_overlay_index", return_value={}),
+        patch(
+            "value_investor.scoring.snapshot.sync_committed_research_verdict_snapshots",
+            return_value=0,
+        ),
+    ):
+        stale_publish(
+            data_dir=data_dir,
+            dest_dir=tmp_path / "docs",
+            output_dir=tmp_path / "output",
+        )
+
+    mock_instruments.assert_called_once()  # type: ignore[attr-defined]
+
+
 @patch("value_investor.strategy_book_memo_job.run_pending_fill_memo_pass")
 def test_maybe_refresh_strategy_book_pending_fill_memo_pass_when_missing(
     mock_run: object,
