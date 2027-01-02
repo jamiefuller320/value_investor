@@ -1,0 +1,205 @@
+{
+  "ticker": "SVNLY",
+  "company_name": "SVNLY",
+  "market": null,
+  "built_at": "2027-01-02T11:41:46.850190+00:00",
+  "inventory": {
+    "available": {
+      "filings_index": true,
+      "filings_bodies": false,
+      "yahoo_financials": true,
+      "yahoo_quarterly_cashflow": true,
+      "yahoo_quarterly_income": true,
+      "news_manifest": true,
+      "screening_snapshot": true,
+      "screen_run_manifest": false,
+      "ir_presentation_metrics": true,
+      "macro_context": false,
+      "alternate_news": true
+    },
+    "thin": [
+      "filings_bodies",
+      "screen_run_manifest",
+      "macro_context"
+    ],
+    "filings_body_files": 0,
+    "filings_indexed_bodies": 0,
+    "filings_summary": {
+      "total": 0,
+      "annual": 0,
+      "interim": 0,
+      "trading_update": 0,
+      "other": 0,
+      "with_body": 0,
+      "period_coverage": {
+        "annual": {
+          "total": 0,
+          "with_body": 0
+        },
+        "interim": {
+          "total": 0,
+          "with_body": 0
+        },
+        "trading_update": {
+          "total": 0,
+          "with_body": 0
+        },
+        "other": {
+          "total": 0,
+          "with_body": 0
+        }
+      }
+    },
+    "period_coverage": {
+      "annual": {
+        "total": 0,
+        "with_body": 0
+      },
+      "interim": {
+        "total": 0,
+        "with_body": 0
+      },
+      "trading_update": {
+        "total": 0,
+        "with_body": 0
+      },
+      "other": {
+        "total": 0,
+        "with_body": 0
+      }
+    },
+    "news_article_count": 22,
+    "evidence_ladder": [
+      "filings_bodies",
+      "filings_index",
+      "yahoo_financials",
+      "yahoo_quarterly_cashflow",
+      "news_manifest",
+      "alternate_news",
+      "screening_snapshot",
+      "screen_run_manifest",
+      "ir_presentation_metrics",
+      "macro_context"
+    ]
+  },
+  "body_refetch": {
+    "attempted": 0,
+    "fetched": 0,
+    "with_body_before": 0,
+    "with_body_after": 0,
+    "note": "refetch_missing_filing_bodies"
+  },
+  "ch_refetch": {},
+  "investegate_refetch": {},
+  "ticker_rns_refetch": {},
+  "ir_refetch": {},
+  "screen_run_manifest": {
+    "attached": false,
+    "reason": "not_ftse350"
+  },
+  "ir_presentation_metrics": {
+    "bridge_count": 0,
+    "segment_split_count": 0,
+    "lease_maturity_count": 0,
+    "mandatory": false,
+    "path": "docs/data/library/catalogue_explorer/research/SVNLY/sources/ir_presentation_metrics.json"
+  },
+  "filing_interim_financials": {
+    "has_interim_highlights": false,
+    "has_trading_advertising": false,
+    "corporate_action_count": 0,
+    "has_half_year_comparison": false,
+    "path": "docs/data/library/catalogue_explorer/research/SVNLY/sources/filing_interim_financials.json"
+  },
+  "ch_annual_year_in_numbers": {
+    "year_count": 0,
+    "latest_secured_workload_to_revenue_ratio": null,
+    "path": "docs/data/library/catalogue_explorer/research/SVNLY/sources/ch_annual_year_in_numbers.json"
+  },
+  "alternate_news_added": 0,
+  "alternate_news_path": "docs/data/library/catalogue_explorer/research/SVNLY/sources/alternate_news.json",
+  "planned_alternate_sources": [
+    {
+      "id": "sec_exhibits",
+      "label": "SEC EDGAR 10-K/10-Q exhibits and MD&A deeper extract",
+      "why": "Risk factors and liquidity notes may be truncated in short bodies",
+      "score": "3"
+    },
+    {
+      "id": "company_ir_presentation",
+      "label": "Company IR earnings presentation",
+      "why": "Non-GAAP reconciliations and FCF bridges",
+      "score": "3"
+    },
+    {
+      "id": "exchange_filings_full",
+      "label": "Exchange filing full-text re-pull",
+      "why": "Announcement index without body text",
+      "score": "3"
+    },
+    {
+      "id": "sec_companyfacts",
+      "label": "SEC XBRL companyfacts (sec_companyfacts.json)",
+      "why": "Filed annual OCF, PP&E capex and dividends paid per 10-K with accession and filed date; statutory FCF and dividend cover without Yahoo",
+      "score": "1"
+    }
+  ],
+  "evidence_ladder": [
+    "filings_bodies",
+    "filings_index",
+    "yahoo_financials",
+    "yahoo_quarterly_cashflow",
+    "news_manifest",
+    "alternate_news",
+    "screening_snapshot",
+    "screen_run_manifest",
+    "ir_presentation_metrics",
+    "macro_context"
+  ],
+  "instructions": "Walk evidence_ladder in order. Cite what was tried. Prefer filings/bodies/*.txt when present. Use screen_run_manifest.json for universe-level signal counts and ir_presentation_metrics.json for presentation-grade FCF/dividend bridge lines, segment revenue splits, and IFRS 16 lease maturity tables. Use ch_annual_year_in_numbers.json for CH annual revenue, adjusted operating profit, secured workload, and margin/backlog ratios when present. Use sec_companyfacts.json (US names) for filed annual OCF, capex and dividends paid before falling back to Yahoo. If still unresolved, pick from planned_alternate_sources and emit RESEARCH MODEL SUGGESTIONS for ingest/prompt/scoring improvements. Compare sec_companyfacts_refresh vs yahoo_cashflow_metrics_refresh when FCF basis diverges on US buy-tier names. Compare us_exchange_body_refresh vs yahoo_cashflow_metrics_refresh when deepening sp500/nasdaq comparison-manifest filing bodies (observe-only).",
+  "sec_companyfacts_refresh": {
+    "written": false,
+    "ticker": "SVNLY",
+    "note": "cik_unresolved"
+  },
+  "yahoo_cashflow_metrics_refresh": {
+    "updated": false,
+    "financials_updated": false,
+    "snapshot_updated": false,
+    "operating_cashflow": -46294000000.0,
+    "fcf_canonical_overlay": {
+      "filing_aligned": -47387000000.0,
+      "filing_aligned_source": "financials_annual",
+      "yahoo_ttm": -83925000000.0,
+      "filing_vs_yahoo_ttm_delta": 36538000000.0,
+      "fiscal_year": "2025"
+    },
+    "ticker": "SVNLY"
+  },
+  "us_exchange_body_refresh": {
+    "attempted": 0,
+    "fetched": 0,
+    "with_body_before": 0,
+    "with_body_after": 0,
+    "residual": {
+      "attempted": 0,
+      "fetched": 0,
+      "pruned": 0,
+      "pruned_noise": 0,
+      "pruned_unfetchable": 0,
+      "with_body_before": 0,
+      "with_body_after": 0,
+      "deadline_hit": false,
+      "note": "no residual gaps"
+    },
+    "missing_refetch": {
+      "attempted": 0,
+      "fetched": 0,
+      "with_body_before": 0,
+      "with_body_after": 0,
+      "note": "refetch_missing_filing_bodies"
+    },
+    "ticker": "SVNLY",
+    "note": "refetch_us_exchange_filing_bodies"
+  }
+}
