@@ -272,6 +272,54 @@ Register the cron job:
 WORKFLOW_DISPATCH_PAT=… CRONJOB_API_KEY=… ./scripts/import_cron_jobs.py --job ci-main-nightly
 ```
 
+## Red PRs triage (all open red PRs) {#red-prs-triage}
+
+Daily **ops-monitor** (after embedded project-traffic) and
+`ftse-project-traffic red-prs-triage` classify **every open non-draft PR** whose
+current head is not CI-green (`ftse-project-traffic pr-green` semantics — any
+required check failed). Draft PRs are included when cheap and marked `draft` in
+`ops_status.json` → `red_prs_triage_snapshot`.
+
+For each red PR the controller reads existing evidence only (`ci-pr-autofix` PR
+comments, `engineering_tasks.json` heal/skip evidence, traffic fix-request budget,
+failed-job logs) and records **why not auto-fixed**, for example:
+
+| Code | Meaning |
+|------|---------|
+| `autofix_never_ran` | No `## CI monitoring` autofix comment yet |
+| `autofix_declined` | Autofix commented without pushing a fix |
+| `heal_skipped` | `pr_ci_test_heal` ineligible (reason in evidence) |
+| `heal_dispatched_still_red` | Heal dispatched for this head and still red |
+| `fails_on_main` | Same failure as main CI — main `ci_failure` task owns the fix |
+| `non_engineering_branch` | Outside `cursor/eng-*` heal scope |
+| `budget_or_attempts_exhausted` | Traffic fix cap or repeat CI attempt |
+| `flaky_suspected` | Live-fetch flake eligible for one safe re-run |
+| `unknown` | Unclassified |
+
+**Lanes (safe automation only):**
+
+- **INITIATE** — one `gh run rerun --failed` for suspected flakes (at most once per
+  head SHA, recorded in `docs/data/red_prs_triage.json`; skipped when `run_attempt > 1`);
+  dispatch
+  `pr_ci_test_heal` / `engineering-agent.yml` on eligible `cursor/eng-*` branches;
+  when `fails_on_main`, draft/confirm an open main `ci_failure` task and nudge
+  `engineering-queue.yml`. Never pushes to non-engineering PRs.
+- **PROPOSE** — post a single `## Red PR triage (ops-monitor)` PR comment per head
+  SHA (failing checks, cause, suggested files) and surface the row in ops-monitor.
+  No code push, no merge.
+
+| Ops finding | Severity | auto_fixable |
+|-------------|----------|--------------|
+| `Red PRs triage` | warn | true when any INITIATE action ran |
+
+Persisted: `docs/data/ops_status.json` → `red_prs_triage_snapshot` (warn-only;
+does not redden overall status on its own).
+
+```bash
+# Read-only classification against GitHub
+ftse-project-traffic red-prs-triage --dry-run --json
+```
+
 ## Related
 
 - [ops-monitor.md](ops-monitor.md) — daily ops drafting for workflow overdue

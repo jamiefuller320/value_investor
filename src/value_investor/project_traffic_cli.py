@@ -191,6 +191,33 @@ def _cmd_pr_green(args: argparse.Namespace) -> int:
     return result.exit_code
 
 
+def _cmd_red_prs_triage(args: argparse.Namespace) -> int:
+    from value_investor.ops_monitor import list_open_pull_requests
+    from value_investor.red_prs_triage import run_red_prs_triage
+
+    open_prs = _load_open_prs(args.open_prs_json)
+    if open_prs is None:
+        open_prs = list_open_pull_requests()
+    report = run_red_prs_triage(
+        open_prs=open_prs,
+        tasks_path=args.tasks_path,
+        apply=not args.dry_run,
+        include_drafts=not args.skip_drafts,
+    )
+    payload = report.to_dict()
+    if args.json:
+        _print_json(payload)
+    else:
+        print(f"red_prs={report.red_count} actions={len(report.actions)}")
+        for row in report.rows:
+            draft = " draft" if row.draft else ""
+            print(
+                f"  PR #{row.pr_number}{draft} {row.branch} "
+                f"why={row.why_not_autofixed} lane={row.lane}"
+            )
+    return 0
+
+
 def _cmd_common_issues(args: argparse.Namespace) -> int:
     payload = load_pr_fix_occasions(args.log_path)
     summary = summarize_common_failure_reasons(
@@ -317,6 +344,24 @@ def main(argv: list[str] | None = None) -> int:
     )
     pr_green_p.add_argument("--json", action="store_true")
     pr_green_p.set_defaults(func=_cmd_pr_green)
+
+    triage_p = sub.add_parser(
+        "red-prs-triage",
+        help="Classify open red PRs, initiate safe heals, or propose fixes",
+    )
+    triage_p.add_argument("--open-prs-json", default=None)
+    triage_p.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Classify only; do not rerun CI, dispatch agents, or post comments",
+    )
+    triage_p.add_argument(
+        "--skip-drafts",
+        action="store_true",
+        help="Omit draft pull requests",
+    )
+    triage_p.add_argument("--json", action="store_true")
+    triage_p.set_defaults(func=_cmd_red_prs_triage)
 
     common_p = sub.add_parser(
         "common-issues",

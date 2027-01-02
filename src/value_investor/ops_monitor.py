@@ -276,6 +276,7 @@ class OpsMonitorReport:
     email_deferred: bool = False
     email_defer_reasons: list[str] = field(default_factory=list)
     traffic_stuck_snapshot: dict[str, Any] | None = None
+    red_prs_triage_snapshot: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         from value_investor.ops_finding_lanes import lane_registry_for_status
@@ -293,6 +294,7 @@ class OpsMonitorReport:
             "email_deferred": self.email_deferred,
             "email_defer_reasons": self.email_defer_reasons,
             "traffic_stuck_snapshot": self.traffic_stuck_snapshot,
+            "red_prs_triage_snapshot": self.red_prs_triage_snapshot,
         }
 
 
@@ -8551,6 +8553,7 @@ def run_ops_monitor(
     """Detect → safe auto-fix → re-verify → draft/email only remaining issues."""
     run_at = datetime.now(UTC).isoformat()
     traffic_stuck_snapshot: dict[str, Any] | None = None
+    red_prs_triage_snapshot: dict[str, Any] | None = None
 
     if open_prs is None and _github_token():
         open_prs = list_open_pull_requests(repo=repo, token=token)
@@ -8785,6 +8788,35 @@ def run_ops_monitor(
     except Exception:  # noqa: BLE001 — traffic controller must not fail ops monitor
         logger.exception("project traffic controller failed")
 
+    try:
+        from value_investor.red_prs_triage import (
+            check_red_prs_triage_finding,
+            red_prs_triage_snapshot_for_ops,
+            run_red_prs_triage,
+        )
+
+        triage_report = run_red_prs_triage(
+            open_prs=open_prs,
+            tasks_path=tasks_path,
+            repo=repo,
+            token=token,
+            apply=apply_fixes,
+        )
+        red_prs_triage_snapshot = red_prs_triage_snapshot_for_ops(triage_report)
+        triage_finding = check_red_prs_triage_finding(triage_report)
+        if triage_finding is not None:
+            findings.append(triage_finding)
+        for action in triage_report.actions:
+            auto_fixes.append(
+                {
+                    "action": "red_prs_triage",
+                    "pr_number": action.get("pr_number"),
+                    "detail": action.get("detail"),
+                }
+            )
+    except Exception:  # noqa: BLE001 — triage must not fail ops monitor
+        logger.exception("red PRs triage failed")
+
     email_deferred, email_defer_reasons = evaluate_email_deferral(findings, workflow_checks)
 
     drafted_ids: list[str] = []
@@ -8960,6 +8992,7 @@ def run_ops_monitor(
         email_deferred=email_deferred,
         email_defer_reasons=email_defer_reasons,
         traffic_stuck_snapshot=traffic_stuck_snapshot,
+        red_prs_triage_snapshot=red_prs_triage_snapshot,
     )
 
     from value_investor.ops_status_store import write_ops_status_json
