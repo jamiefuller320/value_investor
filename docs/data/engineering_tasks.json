@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2027-01-02T00:24:16.084288+00:00",
+  "compiled_at": "2027-01-02T00:56:24.948139+00:00",
   "run_at": null,
-  "task_count": 457,
+  "task_count": 458,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -8255,6 +8255,87 @@
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
     },
     {
+      "id": "eng-20261221-07",
+      "area": "ingest",
+      "title": "Finding family 7ab91c91d4840e7a: Orphaned pr_open engineering tasks",
+      "summary": "data defect for Orphaned pr_open engineering tasks. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "7ab91c91d4840e7a",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": false,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "merged",
+      "branch_name": "cursor/eng-20261221-07-1de3",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1669",
+      "pr_number": 1669,
+      "merged_at": "2026-12-21T14:24:30.241379+00:00",
+      "no_diff_count": 0
+    },
+    {
+      "id": "eng-20270102-02",
+      "area": "ingest",
+      "title": "Root cause 2cf58483b046652e: Memo cited sources not reproducible from git",
+      "summary": "root cause for Memo cited sources not reproducible from git. open 3 days. Markets: none named. Names: SCT.L, ASY.L, NWS.AX. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "2cf58483b046652e",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": [
+          "SCT.L",
+          "ASY.L",
+          "NWS.AX"
+        ]
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
       "id": "eng-20270102-01",
       "area": "ingest",
       "title": "Root cause 7afaab6495bfe4ab: Library sector earnings_growth gaps (P1)",
@@ -10043,47 +10124,6 @@
       "completed_at": "2026-12-21T17:30:37.755781+00:00",
       "merged_at": "2026-12-21T18:26:09.394862+00:00",
       "no_diff_count": 0
-    },
-    {
-      "id": "eng-20261221-07",
-      "area": "ingest",
-      "title": "Finding family 7ab91c91d4840e7a: Orphaned pr_open engineering tasks",
-      "summary": "data defect for Orphaned pr_open engineering tasks. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "7ab91c91d4840e7a",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": false,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "merged",
-      "branch_name": "cursor/eng-20261221-07-1de3",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1669",
-      "pr_number": 1669,
-      "no_diff_count": 0,
-      "merged_at": "2026-12-21T14:24:30.241379+00:00"
     },
     {
       "id": "eng-20261220-08",
@@ -28648,7 +28688,7 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "generated_at": "2027-01-02T00:24:16.084288+00:00",
+  "generated_at": "2027-01-02T00:56:24.948139+00:00",
   "data_self_heal_compiled": true,
   "queue_block_notify": {
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
