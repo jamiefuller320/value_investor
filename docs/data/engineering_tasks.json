@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2027-01-02T00:56:24.948139+00:00",
+  "compiled_at": "2027-01-02T07:21:03.356367+00:00",
   "run_at": null,
-  "task_count": 458,
+  "task_count": 460,
   "tasks": [
     {
       "id": "eng-20260914-02",
@@ -8255,6 +8255,123 @@
       "cancelled_at": "2026-12-26T11:48:08.314688+00:00"
     },
     {
+      "id": "eng-20270102-05",
+      "area": "ingest",
+      "title": "Root cause 9a35e3633b34cb6f: Catalogue handoff deepen no-progress",
+      "summary": "root cause for Catalogue handoff deepen no-progress. open 3 days. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "9a35e3633b34cb6f",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20270102-04",
+      "area": "ingest",
+      "title": "Root cause f9f4e6d1d9416aa7: Strategy book slot-ranking bench stale",
+      "summary": "root cause for Strategy book slot-ranking bench stale. open 3 days. Markets: none named. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "f9f4e6d1d9416aa7",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "open"
+    },
+    {
+      "id": "eng-20270101-05",
+      "area": "ingest",
+      "title": "Root cause 6b6e419465941688: Strategy book memo-ranking memo pass cut short",
+      "summary": "root cause for Strategy book memo-ranking memo pass cut short. recurred after a fix. Markets: time_budget. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
+      "priority": "high",
+      "priority_score": 90.0,
+      "source": "data_self_heal",
+      "evidence": {
+        "signature": "6b6e419465941688",
+        "kind": "finding",
+        "classification": "data_input",
+        "root_cause": true,
+        "model": "composer-2.5",
+        "merge_class": "data_self_heal",
+        "markets": [
+          "time_budget"
+        ],
+        "names": []
+      },
+      "acceptance_criteria": [
+        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
+        "Do not change live signal thresholds or paper-fund behaviour",
+        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
+      ],
+      "allowed_paths": [
+        "src/value_investor/research/overlay_refresh.py"
+      ],
+      "blocked_paths": [
+        "src/value_investor/paper_fund.py",
+        "src/value_investor/simulator.py",
+        "src/value_investor/paper_automation_cli.py",
+        ".github/workflows/paper-auto.yml",
+        "docs/data/library/policy.json"
+      ],
+      "auto_merge": true,
+      "status": "merged",
+      "result_path": "output/engineering_result_eng-20270101-05.md",
+      "branch_name": "cursor/eng-20270101-05-1de3",
+      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1844",
+      "pr_number": 1844,
+      "completed_at": "2027-01-01T21:28:46.303252+00:00",
+      "merged_at": "2027-01-01T23:00:20.968486+00:00",
+      "no_diff_count": 0
+    },
+    {
       "id": "eng-20261221-07",
       "area": "ingest",
       "title": "Finding family 7ab91c91d4840e7a: Orphaned pr_open engineering tasks",
@@ -8632,51 +8749,6 @@
       "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1839",
       "pr_number": 1839,
       "merged_at": "2027-01-01T20:03:28.972264+00:00"
-    },
-    {
-      "id": "eng-20270101-05",
-      "area": "ingest",
-      "title": "Root cause 6b6e419465941688: Strategy book memo-ranking memo pass cut short",
-      "summary": "root cause for Strategy book memo-ranking memo pass cut short. open 3 days. Markets: time_budget. Names: none named. Data lane only; no strategy knob. Use existing gap-closure batching. No rememo or ingest spray.",
-      "priority": "high",
-      "priority_score": 90.0,
-      "source": "data_self_heal",
-      "evidence": {
-        "signature": "6b6e419465941688",
-        "kind": "finding",
-        "classification": "data_input",
-        "root_cause": true,
-        "model": "composer-2.5",
-        "merge_class": "data_self_heal",
-        "markets": [
-          "time_budget"
-        ],
-        "names": []
-      },
-      "acceptance_criteria": [
-        "Add or extend fetch logic with a focused regression test for src/value_investor/research/overlay_refresh.py",
-        "Do not change live signal thresholds or paper-fund behaviour",
-        "Existing ingest-improvement pass can fetch new bodies on the next dry run"
-      ],
-      "allowed_paths": [
-        "src/value_investor/research/overlay_refresh.py"
-      ],
-      "blocked_paths": [
-        "src/value_investor/paper_fund.py",
-        "src/value_investor/simulator.py",
-        "src/value_investor/paper_automation_cli.py",
-        ".github/workflows/paper-auto.yml",
-        "docs/data/library/policy.json"
-      ],
-      "auto_merge": true,
-      "status": "merged",
-      "result_path": "output/engineering_result_eng-20270101-05.md",
-      "branch_name": "cursor/eng-20270101-05-1de3",
-      "no_diff_count": 0,
-      "completed_at": "2027-01-01T21:28:46.303252+00:00",
-      "pr_url": "https://github.com/jamiefuller320/value_investor/pull/1844",
-      "pr_number": 1844,
-      "merged_at": "2027-01-01T23:00:20.968486+00:00"
     },
     {
       "id": "eng-20261229-06",
@@ -28699,7 +28771,7 @@
     },
     "resumed_at": "2026-12-05T18:09:26.136471+00:00"
   },
-  "generated_at": "2027-01-02T00:56:24.948139+00:00",
+  "generated_at": "2027-01-02T07:21:03.356367+00:00",
   "data_self_heal_compiled": true,
   "queue_block_notify": {
     "last_fingerprint": "clash_blocked|no dispatch-eligible open task — 1 pr_open (allowlist/file/merge clash with in-flight PRs)",
