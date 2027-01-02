@@ -63,11 +63,10 @@ def heal_already_recorded_for_head(
     if not isinstance(row, dict):
         return False
     evidence = row.get("evidence") if isinstance(row.get("evidence"), dict) else {}
-    block = evidence.get("pr_ci_test_heal") if isinstance(evidence.get("pr_ci_test_heal"), dict) else {}
-    return (
-        bool(block.get("dispatched"))
-        and str(block.get("head_sha") or "").strip() == head_sha
+    block = (
+        evidence.get("pr_ci_test_heal") if isinstance(evidence.get("pr_ci_test_heal"), dict) else {}
     )
+    return bool(block.get("dispatched")) and str(block.get("head_sha") or "").strip() == head_sha
 
 
 def wait_for_ci_pr_autofix_after_ci(

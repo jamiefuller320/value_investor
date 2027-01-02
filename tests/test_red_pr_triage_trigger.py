@@ -16,7 +16,9 @@ from value_investor.storage import write_json
 
 
 def test_should_dispatch_red_pr_triage_only_when_heal_not_dispatched():
-    assert should_dispatch_red_pr_triage_after_no_autofix(plan={"dispatch_engineering_agent": False})
+    assert should_dispatch_red_pr_triage_after_no_autofix(
+        plan={"dispatch_engineering_agent": False}
+    )
     assert not should_dispatch_red_pr_triage_after_no_autofix(
         plan={"dispatch_engineering_agent": True}
     )
@@ -86,7 +88,9 @@ def test_plan_pr_ci_test_heal_uses_main_task_status(tmp_path: Path, monkeypatch)
     diag = PrCiDiagnosis(
         kinds=["pytest"],
         branch="cursor/eng-20270102-04-1de3",
-        pytest_failures=[{"test_path": "tests/test_foo.py", "node_id": "tests/test_foo.py::test_x"}],
+        pytest_failures=[
+            {"test_path": "tests/test_foo.py", "node_id": "tests/test_foo.py::test_x"}
+        ],
     )
     monkeypatch.setattr(
         "value_investor.pr_ci_test_heal.pytest_failures_also_fail_on_main",
