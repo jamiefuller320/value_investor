@@ -1,44 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:06:41.012527+00:00",
+  "updated_at": "2027-01-02T08:56:41.236013+00:00",
   "occasion_count": 500,
   "occasions": [
-    {
-      "id": "prf-20260925-012",
-      "recorded_at": "2026-09-25T12:12:40.247612+00:00",
-      "source": "human_request",
-      "kind": "merge_conflict",
-      "failure_reason": "rebase after main advanced (root ingest_critical_path asx200 vs euro; L466 ID collision with #851)",
-      "pr_number": 852,
-      "branch": "cursor/euro-deepen-thin-da77",
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [],
-      "notes": "Kept main asx200 root critical path; euro under markets/euro_depth. Renumbered IR/ESEF defer L466->L467; retained #851 L466 thin_memo autofixable label.",
-      "details": {}
-    },
-    {
-      "id": "prf-20260925-013",
-      "recorded_at": "2026-09-25T12:15:25.893014+00:00",
-      "source": "human_request",
-      "kind": "ci_check",
-      "failure_reason": "validate ruff_format on research/filings.py urlunsplit",
-      "pr_number": 852,
-      "branch": "cursor/euro-deepen-thin-da77",
-      "title": null,
-      "url": null,
-      "task_id": null,
-      "head_sha": null,
-      "mergeable_state": null,
-      "failed_check_names": [
-        "CI / validate"
-      ],
-      "notes": "job 108066561124; format filings.py around urlunsplit ~3009",
-      "details": {}
-    },
     {
       "id": "prf-20260925-014",
       "recorded_at": "2026-09-25T13:17:39.211524+00:00",
@@ -9155,6 +9119,44 @@
       ],
       "notes": "F401 parse_docs_write_guard_paths; format red_prs_triage.py",
       "details": {}
+    },
+    {
+      "id": "prf-20270102-001",
+      "recorded_at": "2027-01-02T08:55:12.394949+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "ruff I001 import sort in red_prs_triage.py",
+      "pr_number": 1851,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "validate"
+      ],
+      "notes": null,
+      "details": {}
+    },
+    {
+      "id": "prf-20270102-002",
+      "recorded_at": "2027-01-02T08:56:41.236013+00:00",
+      "source": "human_request",
+      "kind": "ci_check",
+      "failure_reason": "ruff format test_red_prs_triage.py",
+      "pr_number": 1851,
+      "branch": null,
+      "title": null,
+      "url": null,
+      "task_id": null,
+      "head_sha": null,
+      "mergeable_state": null,
+      "failed_check_names": [
+        "validate"
+      ],
+      "notes": null,
+      "details": {}
     }
   ],
   "common_issues": {
@@ -9372,7 +9374,7 @@
         ]
       },
       {
-        "failure_reason": "rebase after main advanced (root ingest_critical_path asx200 vs euro; L466 ID collision with #851)",
+        "failure_reason": "rebase after #851 merged (issuer_identifiers + L466 already on main vs L467 IR/ESEF)",
         "count": 1,
         "sources": {
           "human_request": 1
@@ -9382,24 +9384,24 @@
         ]
       },
       {
-        "failure_reason": "validate ruff_format on research/filings.py urlunsplit",
+        "failure_reason": "ruff format: missing blank line in test_import_cron_jobs.py after dashboard-bridge cron test",
         "count": 1,
         "sources": {
           "human_request": 1
         },
         "recent_prs": [
-          852
+          856
         ]
       }
     ],
     "by_kind": [
       {
         "kind": "ci_check",
-        "count": 294
+        "count": 295
       },
       {
         "kind": "merge_conflict",
-        "count": 205
+        "count": 204
       },
       {
         "kind": "ci_and_merge",

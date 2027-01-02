@@ -1495,6 +1495,10 @@ rebases or closes PRs itself.
 
 Each ops-monitor run that finishes `run_ops_monitor` calls `run_red_prs_triage`
 (after project-traffic; also available as `ftse-project-traffic red-prs-triage`).
+Triage **re-fetches open PRs at triage time** (it does not reuse the ops-monitor
+start-of-run PR list). The project-traffic workflow also runs triage with apply
+on its weekday schedule; dedupe is per head SHA via PR comments, task heal
+evidence, and `docs/data/red_prs_triage.json`.
 
 | Title | Severity | Category | auto_fixable |
 |-------|----------|----------|--------------|

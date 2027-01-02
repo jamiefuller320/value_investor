@@ -93,6 +93,25 @@ jobs:
               print(f"  PR #{row.get('number')} {row.get('branch')} {row.get('reasons')}")
           PY
 
+      - name: Red PRs triage
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_DISPATCH_PAT: ${{ secrets.WORKFLOW_DISPATCH_PAT }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          ARGS=(red-prs-triage --json)
+          if [ "${DRY_RUN:-}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          ftse-project-traffic "${ARGS[@]}" | tee /tmp/red_prs_triage.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("/tmp/red_prs_triage.json").read_text())
+          print(f"red_prs={data.get('red_count')} actions={len(data.get('actions') or [])}")
+          PY
+
       - name: Commit traffic artifacts
         if: github.event.inputs.dry_run != 'true'
         env:
@@ -101,6 +120,7 @@ jobs:
             docs/data/project_traffic_digest.json
             docs/data/project_traffic_digest.md
             docs/data/pr_fix_occasions.json
+            docs/data/red_prs_triage.json
             docs/data/queue_health.json
             docs/data/automation.json
             docs/data/latest.json
