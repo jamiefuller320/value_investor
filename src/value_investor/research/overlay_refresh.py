@@ -3172,9 +3172,7 @@ def install_catalogue_handoff_gap_fill_deepen_hook() -> None:
             from value_investor.catalogue_universe import catalogue_sources_dir
 
             yahoo = _ingest_yahoo(instrument)
-            company_name = str(
-                instrument.get("shortName") or instrument.get("name") or yahoo
-            )
+            company_name = str(instrument.get("shortName") or instrument.get("name") or yahoo)
             sources_dir = catalogue_sources_dir(Path(library_root), yahoo)
             if not _is_catalogue_handoff_sources_dir(sources_dir):
                 return result

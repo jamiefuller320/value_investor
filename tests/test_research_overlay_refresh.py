@@ -3023,14 +3023,7 @@ def test_catalogue_handoff_library_reuse_runs_gap_fill_deepen(
 
     lib_root = tmp_path / "library"
     filings = (
-        lib_root
-        / "markets"
-        / "bel20"
-        / "screen"
-        / "research"
-        / "GIMB.BR"
-        / "sources"
-        / "filings"
+        lib_root / "markets" / "bel20" / "screen" / "research" / "GIMB.BR" / "sources" / "filings"
     )
     filings.mkdir(parents=True)
     (filings / "filings_index.json").write_text(
